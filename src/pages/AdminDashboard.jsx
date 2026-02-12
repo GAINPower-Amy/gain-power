@@ -1,0 +1,251 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import {
+  Shield, Building2, CheckCircle2, XCircle, Eye, Flag, Star,
+  Briefcase, Calendar, Users, FileText, Download
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "sonner";
+
+export default function AdminDashboard() {
+  const [user, setUser] = useState(null);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      if (!auth) return base44.auth.redirectToLogin();
+      const me = await base44.auth.me();
+      if (me.role !== "admin") return;
+      setUser(me);
+    })();
+  }, []);
+
+  const { data: pendingOrgs = [] } = useQuery({
+    queryKey: ["admin-pending"],
+    queryFn: () => base44.entities.Organization.filter({ status: "pending_approval" }, "-created_date"),
+    enabled: !!user,
+  });
+
+  const { data: allOrgs = [] } = useQuery({
+    queryKey: ["admin-all-orgs"],
+    queryFn: () => base44.entities.Organization.list("-created_date", 500),
+    enabled: !!user,
+  });
+
+  const { data: reports = [] } = useQuery({
+    queryKey: ["admin-reports"],
+    queryFn: () => base44.entities.Report.filter({ status: "open" }, "-created_date"),
+    enabled: !!user,
+  });
+
+  const { data: allJobs = [] } = useQuery({
+    queryKey: ["admin-jobs"],
+    queryFn: () => base44.entities.Job.list("-created_date", 200),
+    enabled: !!user,
+  });
+
+  const { data: allEvents = [] } = useQuery({
+    queryKey: ["admin-events"],
+    queryFn: () => base44.entities.Event.list("-created_date", 200),
+    enabled: !!user,
+  });
+
+  const handleApprove = async (orgId) => {
+    await base44.entities.Organization.update(orgId, { status: "approved" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
+    toast.success("Organization approved");
+  };
+
+  const handleDeny = async (orgId) => {
+    await base44.entities.Organization.update(orgId, { status: "denied" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending"] });
+    toast.success("Organization denied");
+  };
+
+  const toggleFeatured = async (type, id, current) => {
+    if (type === "org") await base44.entities.Organization.update(id, { featured: !current });
+    if (type === "job") await base44.entities.Job.update(id, { featured: !current });
+    if (type === "event") await base44.entities.Event.update(id, { featured: !current });
+    queryClient.invalidateQueries();
+    toast.success("Updated");
+  };
+
+  const toggleVerified = async (orgId, current) => {
+    await base44.entities.Organization.update(orgId, { is_verified: !current });
+    queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
+    toast.success("Updated");
+  };
+
+  const resolveReport = async (id) => {
+    await base44.entities.Report.update(id, { status: "resolved" });
+    queryClient.invalidateQueries({ queryKey: ["admin-reports"] });
+    toast.success("Report resolved");
+  };
+
+  const exportCSV = (data, filename) => {
+    if (!data.length) return;
+    const headers = Object.keys(data[0]).filter((k) => !["__v"].includes(k));
+    const csv = [headers.join(","), ...data.map((row) => headers.map((h) => `"${String(row[h] || "").replace(/"/g, '""')}"`).join(","))].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `${filename}.csv`;
+    a.click();
+  };
+
+  if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+
+  const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
+  const publishedJobs = allJobs.filter((j) => j.status === "published").length;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      <div className="flex items-center gap-3 mb-8">
+        <Shield className="w-6 h-6" />
+        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+      </div>
+
+      {/* Stats */}
+      <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
+        {[
+          { label: "Total Orgs", value: allOrgs.length, sub: `${approvedOrgs} approved`, icon: Building2 },
+          { label: "Pending", value: pendingOrgs.length, sub: "awaiting review", icon: Users },
+          { label: "Jobs", value: allJobs.length, sub: `${publishedJobs} published`, icon: Briefcase },
+          { label: "Reports", value: reports.length, sub: "open", icon: Flag },
+        ].map((s) => (
+          <div key={s.label} className="border border-black/8 rounded-xl p-4">
+            <s.icon className="w-5 h-5 text-black/30 mb-2" />
+            <p className="text-2xl font-bold">{s.value}</p>
+            <p className="text-xs text-black/40">{s.label} · {s.sub}</p>
+          </div>
+        ))}
+      </div>
+
+      <Tabs defaultValue="approvals">
+        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
+          <TabsTrigger value="approvals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Approvals ({pendingOrgs.length})
+          </TabsTrigger>
+          <TabsTrigger value="orgs" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            All Organizations
+          </TabsTrigger>
+          <TabsTrigger value="featured" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Featured
+          </TabsTrigger>
+          <TabsTrigger value="reports" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Reports ({reports.length})
+          </TabsTrigger>
+        </TabsList>
+
+        <TabsContent value="approvals" className="py-6">
+          {pendingOrgs.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending approvals.</p>
+          ) : (
+            <div className="space-y-3">
+              {pendingOrgs.map((org) => (
+                <div key={org.id} className="border border-black/8 rounded-xl p-5 flex items-center gap-4">
+                  <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
+                    {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{org.org_name?.[0]}</span>}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold">{org.org_name}</p>
+                    <p className="text-xs text-black/40">{org.org_type?.replace(/_/g, " ")} · {org.primary_location || "No location"}</p>
+                  </div>
+                  <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
+                  <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApprove(org.id)}>
+                    <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
+                  </Button>
+                  <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDeny(org.id)}>
+                    <XCircle className="w-4 h-4 mr-1" /> Deny
+                  </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="orgs" className="py-6">
+          <div className="flex justify-end mb-4">
+            <Button variant="outline" size="sm" className="rounded-full" onClick={() => exportCSV(allOrgs, "organizations")}>
+              <Download className="w-4 h-4 mr-1" /> Export CSV
+            </Button>
+          </div>
+          <div className="space-y-2">
+            {allOrgs.map((org) => (
+              <div key={org.id} className="border border-black/8 rounded-lg p-3 flex items-center gap-3 text-sm">
+                <span className="font-medium flex-1 min-w-0 truncate">{org.org_name}</span>
+                <Badge className={`text-[10px] ${org.status === "approved" ? "bg-green-50 text-green-700" : org.status === "pending_approval" ? "bg-yellow-50 text-yellow-700" : "bg-red-50 text-red-700"}`}>{org.status}</Badge>
+                <Button variant="ghost" size="sm" className="text-xs" onClick={() => toggleVerified(org.id, org.is_verified)}>
+                  {org.is_verified ? <CheckCircle2 className="w-4 h-4 text-[#12ccf7]" /> : <CheckCircle2 className="w-4 h-4 text-black/20" />}
+                </Button>
+                <Button variant="ghost" size="sm" className="text-xs" onClick={() => toggleFeatured("org", org.id, org.featured)}>
+                  <Star className={`w-4 h-4 ${org.featured ? "fill-[#bffa30] text-[#bffa30]" : "text-black/20"}`} />
+                </Button>
+                <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}><Button variant="ghost" size="icon" className="h-8 w-8"><Eye className="w-3 h-3" /></Button></Link>
+              </div>
+            ))}
+          </div>
+        </TabsContent>
+
+        <TabsContent value="featured" className="py-6">
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-semibold mb-3">Featured Jobs</h3>
+              <div className="space-y-2">
+                {allJobs.map((j) => (
+                  <div key={j.id} className="border border-black/8 rounded-lg p-3 flex items-center gap-3 text-sm">
+                    <span className="flex-1 truncate">{j.title} — {j.org_name}</span>
+                    <Button variant="ghost" size="sm" onClick={() => toggleFeatured("job", j.id, j.featured)}>
+                      <Star className={`w-4 h-4 ${j.featured ? "fill-[#bffa30] text-[#bffa30]" : "text-black/20"}`} />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+            <div>
+              <h3 className="font-semibold mb-3">Featured Events</h3>
+              <div className="space-y-2">
+                {allEvents.map((e) => (
+                  <div key={e.id} className="border border-black/8 rounded-lg p-3 flex items-center gap-3 text-sm">
+                    <span className="flex-1 truncate">{e.title}</span>
+                    <Button variant="ghost" size="sm" onClick={() => toggleFeatured("event", e.id, e.featured)}>
+                      <Star className={`w-4 h-4 ${e.featured ? "fill-[#bffa30] text-[#bffa30]" : "text-black/20"}`} />
+                    </Button>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </TabsContent>
+
+        <TabsContent value="reports" className="py-6">
+          {reports.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No open reports.</p>
+          ) : (
+            <div className="space-y-3">
+              {reports.map((r) => (
+                <div key={r.id} className="border border-black/8 rounded-xl p-4">
+                  <div className="flex items-center gap-3">
+                    <Flag className="w-4 h-4 text-red-500" />
+                    <span className="font-medium text-sm">{r.content_type} #{r.content_id}</span>
+                    <Badge variant="outline" className="text-[10px]">{r.reason}</Badge>
+                    <Button size="sm" variant="outline" className="ml-auto rounded-full" onClick={() => resolveReport(r.id)}>Resolve</Button>
+                  </div>
+                  {r.notes && <p className="text-xs text-black/40 mt-2">{r.notes}</p>}
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+      </Tabs>
+    </div>
+  );
+}

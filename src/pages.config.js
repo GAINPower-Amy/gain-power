@@ -70,6 +70,7 @@ import OrgTeamEdit from './pages/OrgTeamEdit';
 import OrgPostEdit from './pages/OrgPostEdit';
 import OrgEventEdit from './pages/OrgEventEdit';
 import OrgJobEdit from './pages/OrgJobEdit';
+import AdminDashboard from './pages/AdminDashboard';
 import __Layout from './Layout.jsx';
 
 
@@ -97,6 +98,7 @@ export const PAGES = {
     "OrgPostEdit": OrgPostEdit,
     "OrgEventEdit": OrgEventEdit,
     "OrgJobEdit": OrgJobEdit,
+    "AdminDashboard": AdminDashboard,
 }
 
 export const pagesConfig = {
