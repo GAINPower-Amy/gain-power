@@ -56,6 +56,13 @@ import Events from './pages/Events';
 import EventDetail from './pages/EventDetail';
 import Posts from './pages/Posts';
 import PostDetail from './pages/PostDetail';
+import Join from './pages/Join';
+import About from './pages/About';
+import Contact from './pages/Contact';
+import TeamPage from './pages/TeamPage';
+import ProgramIdea from './pages/ProgramIdea';
+import ProgramRootsCamp from './pages/ProgramRootsCamp';
+import ProgramCareerFairs from './pages/ProgramCareerFairs';
 import __Layout from './Layout.jsx';
 
 
@@ -69,6 +76,13 @@ export const PAGES = {
     "EventDetail": EventDetail,
     "Posts": Posts,
     "PostDetail": PostDetail,
+    "Join": Join,
+    "About": About,
+    "Contact": Contact,
+    "TeamPage": TeamPage,
+    "ProgramIdea": ProgramIdea,
+    "ProgramRootsCamp": ProgramRootsCamp,
+    "ProgramCareerFairs": ProgramCareerFairs,
 }
 
 export const pagesConfig = {

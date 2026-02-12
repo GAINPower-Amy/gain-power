@@ -1,0 +1,124 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { base44 } from "@/api/base44Client";
+import { User, Building2, Heart, ArrowRight, Check } from "lucide-react";
+import { Button } from "@/components/ui/button";
+
+const INDIVIDUAL_FEATURES = [
+  "Member-only resources & content",
+  "Early access to events",
+  "Career development tools",
+  "Community networking",
+  "Newsletter & updates",
+];
+
+const ORG_PLANS = [
+  { name: "Small", price: "$99/mo", seats: "Up to 3 admins", features: ["Directory listing", "Public org profile", "Team page", "Publish posts & events"] },
+  { name: "Medium", price: "$249/mo", seats: "Up to 10 admins", features: ["Everything in Small", "Featured placement", "Priority support", "Analytics dashboard"], highlight: true },
+  { name: "Large", price: "$499/mo", seats: "Up to 25 admins", features: ["Everything in Medium", "Custom branding", "API access", "Dedicated account manager"] },
+];
+
+export default function Join() {
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div className="text-center mb-16">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Join GAINPower</h1>
+        <p className="text-black/50 mt-3 max-w-xl mx-auto">
+          Whether you're an individual looking to connect or an organization ready to be listed — there's a place for you.
+        </p>
+      </div>
+
+      {/* Individual Membership */}
+      <div className="border border-black/8 rounded-2xl p-8 md:p-10 mb-8">
+        <div className="flex items-start gap-4 mb-6">
+          <div className="w-12 h-12 rounded-xl bg-[#12ccf7]/10 flex items-center justify-center shrink-0">
+            <User className="w-6 h-6 text-[#12ccf7]" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">Individual Membership</h2>
+            <p className="text-sm text-black/50 mt-1">For professionals in the progressive ecosystem</p>
+          </div>
+        </div>
+        <div className="grid md:grid-cols-2 gap-8">
+          <div>
+            <ul className="space-y-3">
+              {INDIVIDUAL_FEATURES.map((f) => (
+                <li key={f} className="flex items-center gap-2 text-sm">
+                  <Check className="w-4 h-4 text-[#00bf63] shrink-0" /> {f}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div className="space-y-4">
+            <div className="border border-black/8 rounded-xl p-5 flex justify-between items-center">
+              <div>
+                <p className="font-semibold">Monthly</p>
+                <p className="text-2xl font-bold mt-1">$10<span className="text-sm font-normal text-black/40">/month</span></p>
+              </div>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
+                Join <ArrowRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+            <div className="border border-black/8 rounded-xl p-5 flex justify-between items-center">
+              <div>
+                <p className="font-semibold">Annual <span className="text-xs text-[#00bf63] ml-1">Save 17%</span></p>
+                <p className="text-2xl font-bold mt-1">$99<span className="text-sm font-normal text-black/40">/year</span></p>
+              </div>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
+                Join <ArrowRight className="w-4 h-4 ml-1" />
+              </Button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Organization Membership */}
+      <div className="mb-8">
+        <div className="flex items-center gap-4 mb-6">
+          <div className="w-12 h-12 rounded-xl bg-[#bffa30]/20 flex items-center justify-center shrink-0">
+            <Building2 className="w-6 h-6 text-black" />
+          </div>
+          <div>
+            <h2 className="text-xl font-bold">Organization Membership</h2>
+            <p className="text-sm text-black/50 mt-1">List your org in the directory and connect with the ecosystem</p>
+          </div>
+        </div>
+        <div className="grid md:grid-cols-3 gap-4">
+          {ORG_PLANS.map((plan) => (
+            <div key={plan.name} className={`border rounded-2xl p-6 ${plan.highlight ? "border-black shadow-lg" : "border-black/8"}`}>
+              {plan.highlight && (
+                <span className="text-[10px] font-semibold bg-[#bffa30] px-2 py-0.5 rounded-full uppercase tracking-wider">Most Popular</span>
+              )}
+              <h3 className="text-lg font-bold mt-2">{plan.name}</h3>
+              <p className="text-2xl font-bold mt-2">{plan.price}</p>
+              <p className="text-xs text-black/40 mt-1">{plan.seats}</p>
+              <ul className="space-y-2 mt-5">
+                {plan.features.map((f) => (
+                  <li key={f} className="flex items-start gap-2 text-sm">
+                    <Check className="w-4 h-4 text-[#00bf63] shrink-0 mt-0.5" /> {f}
+                  </li>
+                ))}
+              </ul>
+              <Button className={`w-full mt-6 rounded-full ${plan.highlight ? "bg-black text-white hover:bg-black/80" : "bg-white text-black border border-black/20 hover:bg-black/5"}`} onClick={() => base44.auth.redirectToLogin()}>
+                Get Started
+              </Button>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Donate */}
+      <div className="bg-black rounded-2xl p-8 md:p-10 text-white text-center">
+        <Heart className="w-8 h-8 mx-auto text-[#eb00b0]" />
+        <h2 className="text-xl font-bold mt-4">Support Our Mission</h2>
+        <p className="text-white/50 text-sm mt-2 max-w-md mx-auto">
+          GAINPower is a nonprofit organization. Your donation helps us strengthen progressive infrastructure.
+        </p>
+        <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 mt-6">
+          Donate
+        </Button>
+      </div>
+    </div>
+  );
+}
