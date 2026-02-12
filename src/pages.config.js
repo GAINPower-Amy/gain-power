@@ -50,6 +50,12 @@
 import Home from './pages/Home';
 import Directory from './pages/Directory';
 import OrgProfile from './pages/OrgProfile';
+import Jobs from './pages/Jobs';
+import JobDetail from './pages/JobDetail';
+import Events from './pages/Events';
+import EventDetail from './pages/EventDetail';
+import Posts from './pages/Posts';
+import PostDetail from './pages/PostDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -57,6 +63,12 @@ export const PAGES = {
     "Home": Home,
     "Directory": Directory,
     "OrgProfile": OrgProfile,
+    "Jobs": Jobs,
+    "JobDetail": JobDetail,
+    "Events": Events,
+    "EventDetail": EventDetail,
+    "Posts": Posts,
+    "PostDetail": PostDetail,
 }
 
 export const pagesConfig = {

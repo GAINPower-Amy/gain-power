@@ -1,0 +1,62 @@
+import React from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
+import ReactMarkdown from "react-markdown";
+import moment from "moment";
+
+export default function PostDetail() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const postId = urlParams.get("id");
+
+  const { data: post, isLoading } = useQuery({
+    queryKey: ["post", postId],
+    queryFn: async () => { const r = await base44.entities.Post.filter({ id: postId }); return r[0]; },
+    enabled: !!postId,
+  });
+
+  if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-64 bg-black/5 rounded" /></div></div>;
+  if (!post) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><FileText className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Post not found.</p></div>;
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <Link to={createPageUrl("Posts")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
+        <ArrowLeft className="w-4 h-4" /> Back to Posts
+      </Link>
+
+      {post.featured_image && (
+        <div className="rounded-2xl overflow-hidden mb-8">
+          <img src={post.featured_image} alt={post.title} className="w-full h-auto" />
+        </div>
+      )}
+
+      <h1 className="text-2xl md:text-3xl font-bold leading-tight">{post.title}</h1>
+
+      <div className="flex items-center gap-4 mt-4 flex-wrap text-sm text-black/40">
+        {post.author_name && <span>By {post.author_name}</span>}
+        {post.org_name && (
+          <Link to={createPageUrl("OrgProfile") + `?id=${post.org_id}`} className="flex items-center gap-1 hover:text-[#144fd9]">
+            <Building2 className="w-3 h-3" /> {post.org_name}
+          </Link>
+        )}
+        {post.published_at && (
+          <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {moment(post.published_at).format("MMMM D, YYYY")}</span>
+        )}
+      </div>
+
+      {post.tags?.length > 0 && (
+        <div className="flex flex-wrap gap-2 mt-4">
+          {post.tags.map((t) => <span key={t} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{t}</span>)}
+        </div>
+      )}
+
+      {post.body && (
+        <div className="prose prose-sm max-w-none mt-8">
+          <ReactMarkdown>{post.body}</ReactMarkdown>
+        </div>
+      )}
+    </div>
+  );
+}
