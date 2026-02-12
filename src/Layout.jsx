@@ -283,7 +283,7 @@ export default function Layout({ children, currentPageName }) {
                 <span className="font-bold text-lg">GAINPower</span>
               </div>
               <p className="text-white/50 text-sm leading-relaxed">
-                Greater American Information Network — powering progressive infrastructure.
+                Grassroots Advocacy, Initiatives and Network — powering progressive infrastructure.
               </p>
             </div>
             <div>

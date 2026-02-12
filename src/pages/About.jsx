@@ -7,7 +7,7 @@ export default function About() {
       <div className="mb-12">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">About GAINPower</h1>
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
-          The Greater American Information Network (GAIN) is the premier directory and community platform for Democratic and progressive campaigns, causes, and the organizations that power them.
+          Grassroots Advocacy, Initiatives and Network (GAIN) is the premier directory and community platform for Democratic and progressive campaigns, causes, and the organizations that power them.
         </p>
       </div>
 
