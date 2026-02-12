@@ -1,0 +1,117 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const STATUS_COLORS = {
+  draft: "bg-black/5 text-black/50",
+  pending_approval: "bg-yellow-50 text-yellow-700",
+  approved: "bg-green-50 text-green-700",
+  denied: "bg-red-50 text-red-700",
+  suspended: "bg-red-50 text-red-700",
+};
+
+export default function OrgDashboard() {
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      if (!auth) return base44.auth.redirectToLogin();
+      setUser(await base44.auth.me());
+    })();
+  }, []);
+
+  const { data: memberships = [] } = useQuery({
+    queryKey: ["my-memberships", user?.email],
+    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  const { data: allOrgs = [] } = useQuery({
+    queryKey: ["all-orgs-for-memberships"],
+    queryFn: () => base44.entities.Organization.list("-created_date", 500),
+    enabled: memberships.length > 0,
+  });
+
+  const myOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
+
+  if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+
+  return (
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">My Organizations</h1>
+          <p className="text-black/50 text-sm mt-1">Manage your organization profiles</p>
+        </div>
+        <Link to={createPageUrl("OrgEdit")}>
+          <Button className="bg-black text-white hover:bg-black/80 rounded-full">
+            <Plus className="w-4 h-4 mr-2" /> New Organization
+          </Button>
+        </Link>
+      </div>
+
+      {myOrgs.length === 0 ? (
+        <div className="text-center py-20 border border-black/8 rounded-2xl">
+          <Building2 className="w-12 h-12 text-black/10 mx-auto" />
+          <p className="mt-4 text-black/40">You haven't created any organizations yet.</p>
+          <Link to={createPageUrl("OrgEdit")}>
+            <Button className="mt-4 bg-black text-white hover:bg-black/80 rounded-full">
+              <Plus className="w-4 h-4 mr-2" /> Create Your First Organization
+            </Button>
+          </Link>
+        </div>
+      ) : (
+        <div className="space-y-4">
+          {myOrgs.map((org) => {
+            const membership = memberships.find((m) => m.org_id === org.id);
+            return (
+              <div key={org.id} className="border border-black/8 rounded-xl p-5 hover:border-black/20 transition-all">
+                <div className="flex items-center gap-4">
+                  <div className="w-14 h-14 rounded-xl bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                    {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="text-xl font-bold text-black/15">{org.org_name?.[0]}</span>}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2">
+                      <h3 className="font-semibold">{org.org_name}</h3>
+                      <Badge className={`text-[10px] ${STATUS_COLORS[org.status]}`}>{org.status?.replace("_", " ")}</Badge>
+                      {membership && <Badge variant="outline" className="text-[10px] border-black/10">{membership.org_role}</Badge>}
+                    </div>
+                    {org.tagline && <p className="text-xs text-black/40 mt-0.5 line-clamp-1">{org.tagline}</p>}
+                  </div>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}>
+                      <Button variant="ghost" size="icon" className="rounded-full"><Eye className="w-4 h-4" /></Button>
+                    </Link>
+                    <Link to={createPageUrl("OrgEdit") + `?id=${org.id}`}>
+                      <Button variant="ghost" size="icon" className="rounded-full"><Edit className="w-4 h-4" /></Button>
+                    </Link>
+                  </div>
+                </div>
+                <div className="flex gap-2 mt-4 flex-wrap">
+                  {[
+                    { label: "Team", page: "OrgTeamEdit", icon: Users },
+                    { label: "Posts", page: "OrgPostEdit", icon: FileText },
+                    { label: "Events", page: "OrgEventEdit", icon: Calendar },
+                    { label: "Jobs", page: "OrgJobEdit", icon: Briefcase },
+                  ].map((item) => (
+                    <Link key={item.label} to={createPageUrl(item.page) + `?org_id=${org.id}`}>
+                      <Button variant="outline" size="sm" className="rounded-full text-xs border-black/10">
+                        <item.icon className="w-3 h-3 mr-1" /> Manage {item.label}
+                      </Button>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </div>
+  );
+}

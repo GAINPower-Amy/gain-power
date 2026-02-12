@@ -63,6 +63,13 @@ import TeamPage from './pages/TeamPage';
 import ProgramIdea from './pages/ProgramIdea';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import ProgramCareerFairs from './pages/ProgramCareerFairs';
+import UserDashboard from './pages/UserDashboard';
+import OrgDashboard from './pages/OrgDashboard';
+import OrgEdit from './pages/OrgEdit';
+import OrgTeamEdit from './pages/OrgTeamEdit';
+import OrgPostEdit from './pages/OrgPostEdit';
+import OrgEventEdit from './pages/OrgEventEdit';
+import OrgJobEdit from './pages/OrgJobEdit';
 import __Layout from './Layout.jsx';
 
 
@@ -83,6 +90,13 @@ export const PAGES = {
     "ProgramIdea": ProgramIdea,
     "ProgramRootsCamp": ProgramRootsCamp,
     "ProgramCareerFairs": ProgramCareerFairs,
+    "UserDashboard": UserDashboard,
+    "OrgDashboard": OrgDashboard,
+    "OrgEdit": OrgEdit,
+    "OrgTeamEdit": OrgTeamEdit,
+    "OrgPostEdit": OrgPostEdit,
+    "OrgEventEdit": OrgEventEdit,
+    "OrgJobEdit": OrgJobEdit,
 }
 
 export const pagesConfig = {

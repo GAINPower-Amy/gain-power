@@ -1,0 +1,228 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { ArrowLeft, Upload, Save, Check } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
+
+const ORG_TYPES = [
+  { value: "political_consulting", label: "Political Consulting Firm" },
+  { value: "tech_data_vendor", label: "Tech / Data Vendor" },
+  { value: "creative_media_vendor", label: "Creative / Media Vendor" },
+  { value: "legal_compliance_accounting", label: "Legal / Compliance / Accounting" },
+  { value: "fundraising_vendor", label: "Fundraising Vendor" },
+  { value: "field_organizing_vendor", label: "Field / Organizing Vendor" },
+  { value: "training_coaching", label: "Training / Coaching" },
+  { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy Organization" },
+  { value: "other", label: "Other" },
+];
+
+export default function OrgEdit() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const orgId = urlParams.get("id");
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [form, setForm] = useState({
+    org_name: "", org_type: "", tagline: "", about: "", website: "",
+    primary_location: "", remote_only: false, contact_email: "", show_contact_email: false,
+    social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
+    categories: [], tags: [],
+    values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
+    values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
+    women_owned: false, bipoc_owned: false,
+  });
+  const [valuesAgreed, setValuesAgreed] = useState(false);
+  const [tagsInput, setTagsInput] = useState("");
+  const [catsInput, setCatsInput] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      if (!auth) return base44.auth.redirectToLogin();
+      setUser(await base44.auth.me());
+    })();
+  }, []);
+
+  const { data: existingOrg } = useQuery({
+    queryKey: ["edit-org", orgId],
+    queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
+    enabled: !!orgId,
+  });
+
+  useEffect(() => {
+    if (existingOrg) {
+      setForm({ ...form, ...existingOrg });
+      setTagsInput(existingOrg.tags?.join(", ") || "");
+      setCatsInput(existingOrg.categories?.join(", ") || "");
+      setValuesAgreed(true);
+    }
+  }, [existingOrg]);
+
+  const handleFileUpload = async (e, field) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    setForm({ ...form, [field]: file_url });
+  };
+
+  const handleSave = async () => {
+    if (!form.org_name || !form.org_type) { toast.error("Name and type are required"); return; }
+    if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
+    setSaving(true);
+
+    const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
+    const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
+    const data = { ...form, slug, tags, categories };
+
+    if (orgId) {
+      await base44.entities.Organization.update(orgId, data);
+      toast.success("Organization updated");
+    } else {
+      data.status = "pending_approval";
+      const newOrg = await base44.entities.Organization.create(data);
+      await base44.entities.OrgMembership.create({ org_id: newOrg.id, user_email: user.email, org_role: "owner" });
+      toast.success("Organization submitted for approval");
+      navigate(createPageUrl("OrgDashboard"));
+    }
+    setSaving(false);
+  };
+
+  const updateField = (field, value) => setForm({ ...form, [field]: value });
+
+  if (!user) return null;
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
+        <ArrowLeft className="w-4 h-4" /> Back
+      </Link>
+
+      <h1 className="text-2xl font-bold mb-8">{orgId ? "Edit Organization" : "New Organization"}</h1>
+
+      <div className="space-y-6">
+        {/* Basic Info */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
+          <div>
+            <Label>Organization Name *</Label>
+            <Input value={form.org_name} onChange={(e) => updateField("org_name", e.target.value)} className="mt-1 rounded-lg" />
+          </div>
+          <div>
+            <Label>Type *</Label>
+            <Select value={form.org_type} onValueChange={(v) => updateField("org_type", v)}>
+              <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select type" /></SelectTrigger>
+              <SelectContent>
+                {ORG_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label>Tagline (max 120 chars)</Label>
+            <Input value={form.tagline} onChange={(e) => updateField("tagline", e.target.value.slice(0, 120))} className="mt-1 rounded-lg" />
+          </div>
+          <div>
+            <Label>About (Markdown supported)</Label>
+            <Textarea value={form.about} onChange={(e) => updateField("about", e.target.value)} rows={6} className="mt-1 rounded-lg" />
+          </div>
+        </div>
+
+        {/* Images */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Images</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label>Logo</Label>
+              {form.logo && <img src={form.logo} className="w-16 h-16 rounded-xl object-cover mt-1 mb-2" />}
+              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "logo")} className="mt-1" />
+            </div>
+            <div>
+              <Label>Cover Image</Label>
+              {form.cover_image && <img src={form.cover_image} className="w-full h-16 rounded-xl object-cover mt-1 mb-2" />}
+              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "cover_image")} className="mt-1" />
+            </div>
+          </div>
+        </div>
+
+        {/* Location & Contact */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Location & Contact</h2>
+          <Input placeholder="Website URL" value={form.website} onChange={(e) => updateField("website", e.target.value)} className="rounded-lg" />
+          <Input placeholder="Primary Location (City, State)" value={form.primary_location} onChange={(e) => updateField("primary_location", e.target.value)} className="rounded-lg" />
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.remote_only} onCheckedChange={(v) => updateField("remote_only", v)} /> Remote Only</label>
+          <Input placeholder="Contact Email" value={form.contact_email} onChange={(e) => updateField("contact_email", e.target.value)} className="rounded-lg" />
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.show_contact_email} onCheckedChange={(v) => updateField("show_contact_email", v)} /> Show contact email publicly</label>
+        </div>
+
+        {/* Social */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
+          <Input placeholder="LinkedIn URL" value={form.social_linkedin} onChange={(e) => updateField("social_linkedin", e.target.value)} className="rounded-lg" />
+          <Input placeholder="X / Twitter URL" value={form.social_twitter} onChange={(e) => updateField("social_twitter", e.target.value)} className="rounded-lg" />
+          <Input placeholder="Instagram URL" value={form.social_instagram} onChange={(e) => updateField("social_instagram", e.target.value)} className="rounded-lg" />
+          <Input placeholder="YouTube URL" value={form.social_youtube} onChange={(e) => updateField("social_youtube", e.target.value)} className="rounded-lg" />
+        </div>
+
+        {/* Tags & Categories */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Tags & Categories</h2>
+          <div>
+            <Label>Categories (comma-separated)</Label>
+            <Input value={catsInput} onChange={(e) => setCatsInput(e.target.value)} placeholder="e.g. Digital, Polling, Direct Mail" className="mt-1 rounded-lg" />
+          </div>
+          <div>
+            <Label>Services / Tags (comma-separated)</Label>
+            <Input value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="e.g. Media Buying, SMS, Fundraising" className="mt-1 rounded-lg" />
+          </div>
+        </div>
+
+        {/* Identity */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Identity</h2>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.women_owned} onCheckedChange={(v) => updateField("women_owned", v)} /> Women-Owned</label>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.bipoc_owned} onCheckedChange={(v) => updateField("bipoc_owned", v)} /> BIPOC-Owned</label>
+        </div>
+
+        {/* Values */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Values Alignment</h2>
+          {[
+            ["values_pro_democracy", "Pro-Democracy"],
+            ["values_reproductive_freedom", "Reproductive Freedom"],
+            ["values_union_friendly", "Union-Friendly"],
+            ["values_climate_action", "Climate Action"],
+            ["values_racial_justice", "Racial Justice"],
+            ["values_gender_equity", "Gender Equity"],
+          ].map(([key, label]) => (
+            <label key={key} className="flex items-center gap-2 text-sm">
+              <Checkbox checked={form[key]} onCheckedChange={(v) => updateField(key, v)} /> {label}
+            </label>
+          ))}
+        </div>
+
+        {/* Agreement */}
+        <div className="bg-black/[0.02] border border-black/10 rounded-xl p-5">
+          <label className="flex items-start gap-3 text-sm">
+            <Checkbox checked={valuesAgreed} onCheckedChange={setValuesAgreed} className="mt-0.5" />
+            <span>
+              I agree that this platform is values-based and pro-democracy. Organizations promoting Trump/MAGA/right-wing partisan efforts are not permitted. My organization aligns with these principles.
+            </span>
+          </label>
+        </div>
+
+        <Button onClick={handleSave} disabled={saving} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
+          <Save className="w-4 h-4 mr-2" /> {saving ? "Saving..." : orgId ? "Save Changes" : "Submit for Approval"}
+        </Button>
+      </div>
+    </div>
+  );
+}
