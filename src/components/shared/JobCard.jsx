@@ -1,0 +1,69 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../../utils";
+import { MapPin, Clock, Briefcase, Building2 } from "lucide-react";
+import { Badge } from "@/components/ui/badge";
+import moment from "moment";
+
+const EMPLOYMENT_LABELS = {
+  full_time: "Full-Time",
+  part_time: "Part-Time",
+  contract: "Contract",
+  fellowship: "Fellowship",
+  intern: "Internship",
+};
+
+const LOCATION_LABELS = {
+  remote: "Remote",
+  hybrid: "Hybrid",
+  on_site: "On-Site",
+};
+
+export default function JobCard({ job }) {
+  return (
+    <Link
+      to={createPageUrl("JobDetail") + `?id=${job.id}`}
+      className="group block bg-white border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-md transition-all duration-300"
+    >
+      <div className="flex gap-4">
+        <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
+          {job.org_logo ? (
+            <img src={job.org_logo} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <Building2 className="w-5 h-5 text-black/20" />
+          )}
+        </div>
+        <div className="min-w-0 flex-1">
+          <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">
+            {job.title}
+          </h3>
+          <p className="text-xs text-black/50 mt-0.5">{job.org_name}</p>
+          <div className="flex items-center gap-3 mt-2 flex-wrap">
+            {job.employment_type && (
+              <Badge variant="outline" className="text-[10px] border-black/10 text-black/60">
+                {EMPLOYMENT_LABELS[job.employment_type] || job.employment_type}
+              </Badge>
+            )}
+            {job.location_type && (
+              <span className="flex items-center gap-1 text-[10px] text-black/40">
+                <MapPin className="w-3 h-3" />
+                {LOCATION_LABELS[job.location_type]}
+              </span>
+            )}
+            {job.location_text && (
+              <span className="text-[10px] text-black/40">{job.location_text}</span>
+            )}
+          </div>
+          {job.compensation_range && (
+            <p className="text-xs text-black/40 mt-1.5">{job.compensation_range}</p>
+          )}
+        </div>
+        {job.featured && (
+          <span className="text-[10px] font-semibold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase tracking-wider h-fit shrink-0">
+            Featured
+          </span>
+        )}
+      </div>
+    </Link>
+  );
+}
