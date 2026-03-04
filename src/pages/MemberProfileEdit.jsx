@@ -1,0 +1,308 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { ArrowLeft, Save, Upload } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { toast } from "sonner";
+
+const HOW_HEARD_OPTIONS = [
+  "A colleague or friend",
+  "Social media",
+  "A GAIN event",
+  "Email newsletter",
+  "Google / web search",
+  "Other",
+];
+
+export default function MemberProfileEdit() {
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [existingProfile, setExistingProfile] = useState(null);
+  const [saving, setSaving] = useState(false);
+  const [step, setStep] = useState(1); // 1 = screening, 2 = full profile
+
+  const [screening, setScreening] = useState({
+    screening_how_you_work: "",
+    screening_background: "",
+    screening_how_heard: "",
+    linkedin_url: "",
+  });
+
+  const [profile, setProfile] = useState({
+    full_name: "",
+    pronouns: "",
+    headshot: "",
+    bio: "",
+    location: "",
+    current_title: "",
+    current_employer: "",
+    twitter_url: "",
+    website_url: "",
+    skills: [],
+    values_pro_democracy: false,
+    values_reproductive_freedom: false,
+    values_union_friendly: false,
+    values_climate_action: false,
+    values_racial_justice: false,
+    values_gender_equity: false,
+  });
+
+  const [skillsInput, setSkillsInput] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      if (!auth) return base44.auth.redirectToLogin();
+      const me = await base44.auth.me();
+      setUser(me);
+      setProfile((p) => ({ ...p, full_name: me.full_name || "" }));
+
+      const existing = await base44.entities.MemberProfile.filter({ user_email: me.email });
+      if (existing[0]) {
+        const ep = existing[0];
+        setExistingProfile(ep);
+        setScreening({
+          screening_how_you_work: ep.screening_how_you_work || "",
+          screening_background: ep.screening_background || "",
+          screening_how_heard: ep.screening_how_heard || "",
+          linkedin_url: ep.linkedin_url || "",
+        });
+        setProfile({
+          full_name: ep.full_name || me.full_name || "",
+          pronouns: ep.pronouns || "",
+          headshot: ep.headshot || "",
+          bio: ep.bio || "",
+          location: ep.location || "",
+          current_title: ep.current_title || "",
+          current_employer: ep.current_employer || "",
+          twitter_url: ep.twitter_url || "",
+          website_url: ep.website_url || "",
+          skills: ep.skills || [],
+          values_pro_democracy: ep.values_pro_democracy || false,
+          values_reproductive_freedom: ep.values_reproductive_freedom || false,
+          values_union_friendly: ep.values_union_friendly || false,
+          values_climate_action: ep.values_climate_action || false,
+          values_racial_justice: ep.values_racial_justice || false,
+          values_gender_equity: ep.values_gender_equity || false,
+        });
+        setSkillsInput((ep.skills || []).join(", "));
+        setStep(2); // go straight to profile edit if already submitted screening
+      }
+    })();
+  }, []);
+
+  const handleHeadshotUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    setProfile((p) => ({ ...p, headshot: file_url }));
+  };
+
+  const handleScreeningNext = () => {
+    if (!screening.screening_how_you_work || !screening.screening_background) {
+      toast.error("Please answer the required questions");
+      return;
+    }
+    setStep(2);
+  };
+
+  const handleSave = async () => {
+    if (!profile.full_name || !profile.current_title) {
+      toast.error("Name and current title are required");
+      return;
+    }
+    setSaving(true);
+    const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
+    const data = {
+      ...profile,
+      ...screening,
+      skills,
+      user_email: user.email,
+    };
+
+    if (existingProfile) {
+      await base44.entities.MemberProfile.update(existingProfile.id, data);
+      toast.success("Profile updated");
+    } else {
+      await base44.entities.MemberProfile.create(data);
+      toast.success("Profile submitted for review! You'll be notified once approved.");
+    }
+    setSaving(false);
+    navigate(createPageUrl("UserDashboard"));
+  };
+
+  if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+
+  return (
+    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+      <Link to={createPageUrl("UserDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
+        <ArrowLeft className="w-4 h-4" /> Back
+      </Link>
+
+      <h1 className="text-2xl font-bold mb-2">{existingProfile ? "Edit Your Profile" : "Create Your Member Profile"}</h1>
+      {!existingProfile && (
+        <p className="text-black/50 text-sm mb-8">Your profile will be reviewed by our team before being approved for the community.</p>
+      )}
+
+      {/* Step indicators */}
+      {!existingProfile && (
+        <div className="flex items-center gap-2 mb-8">
+          {[1, 2].map((s) => (
+            <React.Fragment key={s}>
+              <div className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-semibold border-2 transition-all ${step >= s ? "bg-black text-white border-black" : "bg-white text-black/30 border-black/20"}`}>{s}</div>
+              {s < 2 && <div className={`flex-1 h-0.5 ${step > s ? "bg-black" : "bg-black/10"}`} />}
+            </React.Fragment>
+          ))}
+          <span className="text-xs text-black/40 ml-2">{step === 1 ? "Screening Questions" : "Your Profile"}</span>
+        </div>
+      )}
+
+      {step === 1 && (
+        <div className="space-y-6">
+          <div className="bg-[#bffa30]/10 border border-[#bffa30]/40 rounded-xl p-4 text-sm text-black/70">
+            GAIN is a community for people working in Democratic politics and democracy work. Please answer these short questions so we can verify you're a good fit.
+          </div>
+
+          <div>
+            <Label>How do you work in Democratic politics or democracy work? <span className="text-red-500">*</span></Label>
+            <Textarea
+              value={screening.screening_how_you_work}
+              onChange={(e) => setScreening({ ...screening, screening_how_you_work: e.target.value })}
+              placeholder="e.g. I work as a digital strategist for Democratic campaigns..."
+              rows={4}
+              className="mt-1 rounded-lg"
+            />
+          </div>
+
+          <div>
+            <Label>What is your professional background? <span className="text-red-500">*</span></Label>
+            <Textarea
+              value={screening.screening_background}
+              onChange={(e) => setScreening({ ...screening, screening_background: e.target.value })}
+              placeholder="e.g. 8 years in field organizing, currently at..."
+              rows={4}
+              className="mt-1 rounded-lg"
+            />
+          </div>
+
+          <div>
+            <Label>LinkedIn URL <span className="text-black/30 font-normal">(optional but helpful for verification)</span></Label>
+            <Input
+              value={screening.linkedin_url}
+              onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })}
+              placeholder="https://linkedin.com/in/yourname"
+              className="mt-1 rounded-lg"
+            />
+          </div>
+
+          <div>
+            <Label>How did you hear about GAIN?</Label>
+            <Select value={screening.screening_how_heard} onValueChange={(v) => setScreening({ ...screening, screening_how_heard: v })}>
+              <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select one" /></SelectTrigger>
+              <SelectContent>
+                {HOW_HEARD_OPTIONS.map((o) => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+
+          <Button onClick={handleScreeningNext} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
+            Next: Your Profile →
+          </Button>
+        </div>
+      )}
+
+      {step === 2 && (
+        <div className="space-y-6">
+          {/* Basic Info */}
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label>Full Name <span className="text-red-500">*</span></Label>
+                <Input value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} className="mt-1 rounded-lg" />
+              </div>
+              <div>
+                <Label>Pronouns</Label>
+                <Input value={profile.pronouns} onChange={(e) => setProfile({ ...profile, pronouns: e.target.value })} placeholder="e.g. she/her" className="mt-1 rounded-lg" />
+              </div>
+            </div>
+            <div>
+              <Label>Headshot</Label>
+              {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
+              <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
+              <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+            </div>
+            <div>
+              <Label>Bio</Label>
+              <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="mt-1 rounded-lg" />
+            </div>
+            <div>
+              <Label>Location</Label>
+              <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
+            </div>
+          </div>
+
+          {/* Work */}
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Current Role</h2>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label>Job Title <span className="text-red-500">*</span></Label>
+                <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
+              </div>
+              <div>
+                <Label>Employer / Organization</Label>
+                <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
+              </div>
+            </div>
+            <div>
+              <Label>Skills & Expertise <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+              <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Digital Strategy, Voter Contact, Fundraising" className="mt-1 rounded-lg" />
+            </div>
+          </div>
+
+          {/* Links */}
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
+            <Input value={screening.linkedin_url} onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })} placeholder="LinkedIn URL" className="rounded-lg" />
+            <Input value={profile.twitter_url} onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value })} placeholder="X / Twitter URL" className="rounded-lg" />
+            <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
+          </div>
+
+          {/* Values */}
+          <div className="space-y-3">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Values Alignment</h2>
+            {[
+              ["values_pro_democracy", "Pro-Democracy"],
+              ["values_reproductive_freedom", "Reproductive Freedom"],
+              ["values_union_friendly", "Union-Friendly"],
+              ["values_climate_action", "Climate Action"],
+              ["values_racial_justice", "Racial Justice"],
+              ["values_gender_equity", "Gender Equity"],
+            ].map(([key, label]) => (
+              <label key={key} className="flex items-center gap-2 text-sm">
+                <Checkbox checked={profile[key]} onCheckedChange={(v) => setProfile({ ...profile, [key]: v })} /> {label}
+              </label>
+            ))}
+          </div>
+
+          <div className="flex gap-3">
+            {!existingProfile && (
+              <Button variant="outline" onClick={() => setStep(1)} className="rounded-full">← Back</Button>
+            )}
+            <Button onClick={handleSave} disabled={saving} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
+              <Save className="w-4 h-4 mr-2" /> {saving ? "Saving..." : existingProfile ? "Save Changes" : "Submit for Review"}
+            </Button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}
