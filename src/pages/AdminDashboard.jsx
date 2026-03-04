@@ -101,6 +101,30 @@ export default function AdminDashboard() {
     toast.success("Report resolved");
   };
 
+  const handleApproveMember = async (id) => {
+    await base44.entities.MemberProfile.update(id, { status: "approved" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-members"] });
+    toast.success("Member approved");
+  };
+
+  const handleDenyMember = async (id) => {
+    await base44.entities.MemberProfile.update(id, { status: "denied" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-members"] });
+    toast.success("Member denied");
+  };
+
+  const handleApproveMemberPost = async (id) => {
+    await base44.entities.MemberPost.update(id, { status: "published", published_at: new Date().toISOString() });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-member-posts"] });
+    toast.success("Post approved and published");
+  };
+
+  const handleDenyMemberPost = async (id) => {
+    await base44.entities.MemberPost.update(id, { status: "denied" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-member-posts"] });
+    toast.success("Post denied");
+  };
+
   const exportCSV = (data, filename) => {
     if (!data.length) return;
     const headers = Object.keys(data[0]).filter((k) => !["__v"].includes(k));
