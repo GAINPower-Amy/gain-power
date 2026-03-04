@@ -248,7 +248,7 @@ export default function Home() {
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Ready?</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight">
               Join the<br />
-              <span className="text-[#bffa30]">Movement.</span>
+              <span className="text-[#12ccf7]">Movement.</span>
             </h2>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
