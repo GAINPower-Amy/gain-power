@@ -336,7 +336,7 @@ export default function Home() {
             </Link>
             <Link to={createPageUrl("Directory")}>
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
-                Browse Directory
+                Browse Marketplace
               </Button>
             </Link>
           </div>
