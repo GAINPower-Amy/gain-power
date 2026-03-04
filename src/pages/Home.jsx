@@ -259,7 +259,7 @@ export default function Home() {
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={createPageUrl("Directory")}>
                 <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
-                  Browse The Marketplace
+                  Browse Democracy Services
                 </Button>
               </Link>
               <Link to={createPageUrl("Join")}>
