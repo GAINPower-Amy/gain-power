@@ -87,12 +87,12 @@ export default function Home() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search orgs, jobs, services..."
-                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#bffa30]/50"
-                />
-                <Button
+                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
+                  />
+                  <Button
                   type="submit"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
-                >
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-black hover:bg-white/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
+                  >
                   Search
                 </Button>
               </div>
