@@ -74,6 +74,7 @@ import UserDashboard from './pages/UserDashboard';
 import MemberProfileEdit from './pages/MemberProfileEdit';
 import MemberProfileView from './pages/MemberProfileView';
 import People from './pages/People';
+import Feed from './pages/Feed';
 import __Layout from './Layout.jsx';
 
 
@@ -105,6 +106,7 @@ export const PAGES = {
     "MemberProfileEdit": MemberProfileEdit,
     "MemberProfileView": MemberProfileView,
     "People": People,
+    "Feed": Feed,
 }
 
 export const pagesConfig = {
