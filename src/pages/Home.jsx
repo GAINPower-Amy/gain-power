@@ -297,19 +297,19 @@ export default function Home() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">Our Mission</p>
             <p className="text-sm leading-relaxed text-black/70">
-              We diversify, demystify, and democratize democracy work — connecting progressive political professionals with the staff, consultants, technology, and creative talent they need to win.
+            We built the marketplace progressive campaigns deserve — every product, service, tool, and vendor you need to run, organize, and win, curated and values-aligned.
             </p>
-          </div>
-          <div>
+            </div>
+            <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#48f1d0] mb-3">Who We Serve</p>
             <p className="text-sm leading-relaxed text-black/70">
-              Campaign managers, field organizers, political strategists, creative freelancers, content creators, technologists, pollsters, fundraisers, and emerging progressive talent — across every role in the ecosystem.
+            Campaigns, ballot measures, party committees, advocacy groups, PACs, and causes of all sizes — from local school board races to national campaigns — looking for trusted, progressive vendors.
             </p>
-          </div>
-          <div>
+            </div>
+            <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-3">What Makes Us Unique</p>
             <p className="text-sm leading-relaxed text-black/70">
-              The only platform where you can find full-time staff, hire a consultant, source a vendor, or discover a freelance creator — all values-aligned, all under one roof, across all 50 states.
+            One place to find everything — consultants, software, creative production, field tools, fundraising platforms, research firms, and more — all vetted, all values-aligned, all progressive.
             </p>
           </div>
         </div>
