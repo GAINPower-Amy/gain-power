@@ -9,7 +9,7 @@ export default function MemberPostCard({ post, currentUser }) {
   return (
     <div className="border border-black/8 rounded-2xl p-5 hover:border-black/15 transition-all">
       <div className="flex items-start gap-3">
-        <Link to={createPageUrl("MemberProfileView") + `?email=${post.author_email}`}>
+        <div>
           <div className="w-9 h-9 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
             {post.author_headshot
               ? <img src={post.author_headshot} alt={post.author_name} className="w-full h-full object-cover" />
