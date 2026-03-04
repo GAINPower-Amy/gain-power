@@ -63,19 +63,19 @@ export default function Home() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
             <Zap className="w-3 h-3" />
-            Staff · Consultants · Vendors · Creatives · Tech
+            The Campaign Products &amp; Services Marketplace
           </div>
 
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
-            Find your<br />
-            <span className="text-[#12ccf7]">People.</span><br />
-            <span className="text-white/20">Your Talent.</span>
+            Everything<br />
+            <span className="text-[#12ccf7]">Campaigns</span><br />
+            <span className="text-white/20">Need to Win.</span>
           </h1>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
-              The only values-aligned community for progressive politics — connecting campaigns, causes, and candidates with the staff, consultants, tech vendors, creatives, and freelancers they need to win.
+              The only values-aligned marketplace for progressive campaigns — find every product, service, vendor, consultant, and tool you need, all in one place.
             </p>
 
             {/* Search */}
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: "Community Members", value: "105k+" },
-              { label: "Organizations & Vendors", value: "6,000+" },
+              { label: "Organizations", value: "6,000+" },
               { label: "States Represented", value: "50" },
               { label: "Active Profiles", value: "22k+" },
             ].map((s) => (
@@ -121,8 +121,8 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { label: "Democracy Services", sublabel: "Consultants, vendors, tech & freelancers", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
-              { label: "Find Jobs & Staff", sublabel: "Open roles across the ecosystem", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
+              { label: "Democracy Services", sublabel: "Staff, consultants, tech & creators", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
+              { label: "Find Jobs", sublabel: "Open roles across the ecosystem", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
               { label: "Events", sublabel: "Training, convenings & career fairs", page: "Events", icon: Calendar, accent: "#eb00b0" },
               { label: "Community", sublabel: "News, posts & perspectives", page: "Posts", icon: FileText, accent: "#ffaffc" },
             ].map((item, i) => (
@@ -251,10 +251,10 @@ export default function Home() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">GAINPower Democracy Services</p>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-4">
-              Find the talent & services<br />your campaign needs —<br /><span className="text-[#12ccf7]">values-aligned, always.</span>
+              The only values-aligned<br />democracy services directory<br /><span className="text-[#12ccf7]">in progressive politics.</span>
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-md">
-              From staff and strategists to creative freelancers, content creators, tech vendors, and political consulting firms — find everyone you need to build and win, all in one place.
+              Campaigns, ballot measures, causes, and advocacy efforts need people they can trust. Find full-time staff, political consultants, strategists, technology vendors, creative freelancers, content creators, and field organizers — all values-aligned, all in one place.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={createPageUrl("Directory")}>
@@ -270,14 +270,14 @@ export default function Home() {
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
-          {[
-            { label: "Political Consulting", count: "Strategists, GCs & managers" },
-            { label: "Political Tech & Data", count: "CRMs, targeting & analytics" },
-            { label: "Creative & Freelancers", count: "Content creators, design & ads" },
-            { label: "Field & Organizing", count: "Ground game & canvassing" },
-            { label: "Fundraising", count: "Digital, direct mail & events" },
-            { label: "Talent & Staffing", count: "Find & recruit campaign staff" },
-          ].map((cat) => (
+            {[
+              { label: "Political Consulting", count: "Find strategists & GCs" },
+              { label: "Political Tech & Data", count: "CRMs, targeting & analytics" },
+              { label: "Creative & Media", count: "Ads, design & content" },
+              { label: "Field & Organizing", count: "Ground game & canvassing" },
+              { label: "Fundraising", count: "Digital, direct mail & events" },
+              { label: "Legal & Compliance", count: "FEC, ethics & filing" },
+            ].map((cat) => (
               <Link
                 key={cat.label}
                 to={createPageUrl("Directory")}
@@ -297,19 +297,19 @@ export default function Home() {
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">Our Mission</p>
             <p className="text-sm leading-relaxed text-black/70">
-              We diversify, demystify, and democratize democracy work — bridging the employment gaps created by electoral cycles and political transitions for thousands of progressive professionals.
+              We diversify, demystify, and democratize democracy work — connecting progressive political professionals with the staff, consultants, technology, and creative talent they need to win.
             </p>
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#48f1d0] mb-3">Who We Serve</p>
             <p className="text-sm leading-relaxed text-black/70">
-              Campaigns, causes, and candidates looking to hire staff or find services. Consultants, freelancers, content creators, tech vendors, and political professionals looking to connect and grow — across all 50 states.
+              Campaign managers, field organizers, political strategists, creative freelancers, content creators, technologists, pollsters, fundraisers, and emerging progressive talent — across every role in the ecosystem.
             </p>
           </div>
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-3">What Makes Us Unique</p>
             <p className="text-sm leading-relaxed text-black/70">
-              One hub for everything: find staff, hire consultants, discover political tech, connect with creative freelancers, and access democracy services — all values-aligned, all in progressive politics.
+              The only platform where you can find full-time staff, hire a consultant, source a vendor, or discover a freelance creator — all values-aligned, all under one roof, across all 50 states.
             </p>
           </div>
         </div>
@@ -325,7 +325,7 @@ export default function Home() {
               <span className="text-[#12ccf7]">Movement.</span>
             </h2>
             <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
-              Whether you're a seasoned campaign professional, an emerging leader, or an organization driving change — GAIN Power is your space to connect, grow, and make an impact.
+              Whether you're a campaign professional, a creative freelancer, a political tech founder, or an organization looking for talent — GAIN Power is your home base for progressive politics.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
