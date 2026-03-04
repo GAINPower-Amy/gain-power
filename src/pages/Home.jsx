@@ -271,12 +271,12 @@ export default function Home() {
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: "Political Consulting", count: "Find strategists & GCs" },
-              { label: "Political Tech & Data", count: "CRMs, targeting & analytics" },
-              { label: "Creative & Media", count: "Ads, design & content" },
+              { label: "Political Consulting", count: "Strategists, GCs & managers" },
+              { label: "Political Tech & Software", count: "CRMs, targeting & analytics" },
+              { label: "Creative & Design", count: "Ads, mail, digital & video" },
               { label: "Field & Organizing", count: "Ground game & canvassing" },
-              { label: "Fundraising", count: "Digital, direct mail & events" },
-              { label: "Legal & Compliance", count: "FEC, ethics & filing" },
+              { label: "Fundraising Tools", count: "Digital, direct mail & events" },
+              { label: "Research & Polling", count: "Surveys, focus groups & data" },
             ].map((cat) => (
               <Link
                 key={cat.label}
