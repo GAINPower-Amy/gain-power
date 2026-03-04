@@ -108,7 +108,7 @@ export default function Home() {
               { label: "Members", value: "500+" },
             ].map((s) => (
               <div key={s.label}>
-                <p className="text-3xl md:text-4xl font-black text-white">{s.value}</p>
+                <p className="text-3xl md:text-4xl font-black text-[#12ccf7]">{s.value}</p>
                 <p className="text-xs text-white/30 mt-1 uppercase tracking-wider">{s.label}</p>
               </div>
             ))}
