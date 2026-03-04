@@ -63,19 +63,19 @@ export default function Home() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
             <Zap className="w-3 h-3" />
-            The Progressive Power Network
+            The Progressive Community &amp; Marketplace
           </div>
 
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
-            Build<br />
-            <span className="text-[#12ccf7]">Power.</span><br />
-            <span className="text-white/20">Together.</span>
+            Find your<br />
+            <span className="text-[#12ccf7]">People.</span><br />
+            <span className="text-white/20">Your Vendors.</span>
           </h1>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
-              The community and platform for the people and organizations that power progressive politics and our democracy — connecting talent, opportunities, and resources across the full arc of a career.
+              The only values-aligned community and marketplace for progressive politics — connecting campaigns, causes, and candidates with the firms, freelancers, and political tech they need to win.
             </p>
 
             {/* Search */}
