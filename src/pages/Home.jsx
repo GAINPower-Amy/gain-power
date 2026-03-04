@@ -121,10 +121,10 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { label: "Browse Directory", page: "Directory", icon: Building2, accent: "#12ccf7" },
-              { label: "Find Jobs", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
-              { label: "Events", page: "Events", icon: Calendar, accent: "#eb00b0" },
-              { label: "Read Posts", page: "Posts", icon: FileText, accent: "#48f1d0" },
+              { label: "The Marketplace", sublabel: "Firms, freelancers & political tech", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
+              { label: "Find Jobs", sublabel: "Open roles across the ecosystem", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
+              { label: "Events", sublabel: "Training, convenings & career fairs", page: "Events", icon: Calendar, accent: "#eb00b0" },
+              { label: "Community", sublabel: "News, posts & perspectives", page: "Posts", icon: FileText, accent: "#ffaffc" },
             ].map((item, i) => (
               <Link
                 key={item.page}
