@@ -47,58 +47,58 @@
  *
  * The mainPage value must match a key in the PAGES object exactly.
  */
-import Home from './pages/Home';
-import Directory from './pages/Directory';
-import OrgProfile from './pages/OrgProfile';
-import Jobs from './pages/Jobs';
-import JobDetail from './pages/JobDetail';
-import Events from './pages/Events';
-import EventDetail from './pages/EventDetail';
-import Posts from './pages/Posts';
-import PostDetail from './pages/PostDetail';
-import Join from './pages/Join';
 import About from './pages/About';
+import AdminDashboard from './pages/AdminDashboard';
 import Contact from './pages/Contact';
-import TeamPage from './pages/TeamPage';
-import ProgramIdea from './pages/ProgramIdea';
-import ProgramRootsCamp from './pages/ProgramRootsCamp';
-import ProgramCareerFairs from './pages/ProgramCareerFairs';
-import UserDashboard from './pages/UserDashboard';
+import Directory from './pages/Directory';
+import EventDetail from './pages/EventDetail';
+import Events from './pages/Events';
+import Home from './pages/Home';
+import JobDetail from './pages/JobDetail';
+import Jobs from './pages/Jobs';
+import Join from './pages/Join';
 import OrgDashboard from './pages/OrgDashboard';
 import OrgEdit from './pages/OrgEdit';
-import OrgTeamEdit from './pages/OrgTeamEdit';
-import OrgPostEdit from './pages/OrgPostEdit';
 import OrgEventEdit from './pages/OrgEventEdit';
 import OrgJobEdit from './pages/OrgJobEdit';
-import AdminDashboard from './pages/AdminDashboard';
+import OrgPostEdit from './pages/OrgPostEdit';
+import OrgProfile from './pages/OrgProfile';
+import OrgTeamEdit from './pages/OrgTeamEdit';
+import PostDetail from './pages/PostDetail';
+import Posts from './pages/Posts';
+import ProgramCareerFairs from './pages/ProgramCareerFairs';
+import ProgramIdea from './pages/ProgramIdea';
+import ProgramRootsCamp from './pages/ProgramRootsCamp';
+import TeamPage from './pages/TeamPage';
+import UserDashboard from './pages/UserDashboard';
 import __Layout from './Layout.jsx';
 
 
 export const PAGES = {
-    "Home": Home,
-    "Directory": Directory,
-    "OrgProfile": OrgProfile,
-    "Jobs": Jobs,
-    "JobDetail": JobDetail,
-    "Events": Events,
-    "EventDetail": EventDetail,
-    "Posts": Posts,
-    "PostDetail": PostDetail,
-    "Join": Join,
     "About": About,
+    "AdminDashboard": AdminDashboard,
     "Contact": Contact,
-    "TeamPage": TeamPage,
-    "ProgramIdea": ProgramIdea,
-    "ProgramRootsCamp": ProgramRootsCamp,
-    "ProgramCareerFairs": ProgramCareerFairs,
-    "UserDashboard": UserDashboard,
+    "Directory": Directory,
+    "EventDetail": EventDetail,
+    "Events": Events,
+    "Home": Home,
+    "JobDetail": JobDetail,
+    "Jobs": Jobs,
+    "Join": Join,
     "OrgDashboard": OrgDashboard,
     "OrgEdit": OrgEdit,
-    "OrgTeamEdit": OrgTeamEdit,
-    "OrgPostEdit": OrgPostEdit,
     "OrgEventEdit": OrgEventEdit,
     "OrgJobEdit": OrgJobEdit,
-    "AdminDashboard": AdminDashboard,
+    "OrgPostEdit": OrgPostEdit,
+    "OrgProfile": OrgProfile,
+    "OrgTeamEdit": OrgTeamEdit,
+    "PostDetail": PostDetail,
+    "Posts": Posts,
+    "ProgramCareerFairs": ProgramCareerFairs,
+    "ProgramIdea": ProgramIdea,
+    "ProgramRootsCamp": ProgramRootsCamp,
+    "TeamPage": TeamPage,
+    "UserDashboard": UserDashboard,
 }
 
 export const pagesConfig = {

@@ -139,16 +139,22 @@ export default function OrgEdit() {
         {/* Images */}
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Images</h2>
-          <div className="grid grid-cols-2 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
             <div>
               <Label>Logo</Label>
-              {form.logo && <img src={form.logo} className="w-16 h-16 rounded-xl object-cover mt-1 mb-2" />}
+              {form.logo && <img src={form.logo} className="w-16 h-16 rounded-xl object-cover mt-2 mb-2" />}
               <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "logo")} className="mt-1" />
+              <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
+                <strong>Recommended:</strong> 400×400px, square format (1:1 ratio). PNG or SVG with transparent background preferred. Max 2MB. Your logo appears as a small square thumbnail throughout the directory.
+              </p>
             </div>
             <div>
               <Label>Cover Image</Label>
-              {form.cover_image && <img src={form.cover_image} className="w-full h-16 rounded-xl object-cover mt-1 mb-2" />}
+              {form.cover_image && <img src={form.cover_image} className="w-full h-20 rounded-xl object-cover mt-2 mb-2" />}
               <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "cover_image")} className="mt-1" />
+              <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
+                <strong>Recommended:</strong> 1500×500px, wide banner format (3:1 ratio). JPG or PNG. Max 5MB. Appears as a full-width banner at the top of your organization profile page. Avoid placing important content near the edges.
+              </p>
             </div>
           </div>
         </div>
