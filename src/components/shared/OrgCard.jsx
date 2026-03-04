@@ -30,7 +30,7 @@ export default function OrgCard({ org }) {
           <div className="w-full h-full bg-gradient-to-br from-black/5 to-black/10" />
         )}
         {org.featured && (
-          <span className="absolute top-3 right-3 text-[10px] font-semibold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+          <span className="absolute top-3 right-3 text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
             Featured
           </span>
         )}
