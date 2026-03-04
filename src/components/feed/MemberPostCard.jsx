@@ -15,7 +15,7 @@ export default function MemberPostCard({ post, currentUser }) {
               ? <img src={post.author_headshot} alt={post.author_name} className="w-full h-full object-cover" />
               : <span className="text-sm font-bold text-black/20">{post.author_name?.[0]}</span>}
           </div>
-        </Link>
+        </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="font-semibold text-sm">{post.author_name}</span>
