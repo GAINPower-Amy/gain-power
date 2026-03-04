@@ -253,7 +253,7 @@ export default function Home() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link to={createPageUrl("Join")}>
-              <Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+              <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
                 Join GAINPower
               </Button>
             </Link>
