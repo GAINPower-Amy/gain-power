@@ -241,6 +241,30 @@ export default function Home() {
         </section>
       )}
 
+      {/* ── MISSION STRIP ── */}
+      <section className="mt-20 border-y border-black/8 bg-black/[0.02]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 grid md:grid-cols-3 gap-10">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">Our Mission</p>
+            <p className="text-sm leading-relaxed text-black/70">
+              We diversify, demystify, and democratize democracy work — bridging the employment gaps created by electoral cycles and political transitions for thousands of progressive professionals.
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#48f1d0] mb-3">Who We Serve</p>
+            <p className="text-sm leading-relaxed text-black/70">
+              Campaign professionals, advocacy organizers, democratic consultants, civic engagement leaders, government service professionals, movement artists, and emerging democracy talent — across all 50 states.
+            </p>
+          </div>
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-3">What Makes Us Unique</p>
+            <p className="text-sm leading-relaxed text-black/70">
+              Unlike organizations limited by advocacy or electoral firewalls, GAIN Power serves as a neutral convener, talent developer, and infrastructure builder across the entire progressive ecosystem.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA BANNER ── */}
       <section className="mt-24 bg-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
@@ -250,6 +274,9 @@ export default function Home() {
               Join the<br />
               <span className="text-[#12ccf7]">Movement.</span>
             </h2>
+            <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
+              Whether you're a seasoned campaign professional, an emerging leader, or an organization driving change — GAIN Power is your space to connect, grow, and make an impact.
+            </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link to={createPageUrl("Join")}>
