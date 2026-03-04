@@ -242,22 +242,23 @@ export default function Home() {
       )}
 
       {/* ── CTA BANNER ── */}
-      <section className="mt-24 bg-[#bffa30]">
+      <section className="mt-24 bg-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-black/40 mb-2">Ready?</p>
-            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-black leading-tight">
-              Join the<br />Movement.
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Ready?</p>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight">
+              Join the<br />
+              <span className="text-[#bffa30]">Movement.</span>
             </h2>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link to={createPageUrl("Join")}>
-              <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+              <Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
                 Join GAINPower
               </Button>
             </Link>
             <Link to={createPageUrl("Directory")}>
-              <Button variant="outline" className="border-black/30 text-black hover:bg-black/5 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
                 Browse Directory
               </Button>
             </Link>
