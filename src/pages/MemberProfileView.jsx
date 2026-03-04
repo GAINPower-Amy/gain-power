@@ -1,0 +1,208 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+
+const VALUES_LABELS = {
+  values_pro_democracy: "Pro-Democracy",
+  values_reproductive_freedom: "Reproductive Freedom",
+  values_union_friendly: "Union-Friendly",
+  values_climate_action: "Climate Action",
+  values_racial_justice: "Racial Justice",
+  values_gender_equity: "Gender Equity",
+};
+
+export default function MemberProfileView() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const profileId = urlParams.get("id");
+  const [user, setUser] = useState(null);
+  const [myProfile, setMyProfile] = useState(null);
+  const [isFollowing, setIsFollowing] = useState(false);
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      if (!auth) return base44.auth.redirectToLogin();
+      const me = await base44.auth.me();
+      setUser(me);
+      const mp = await base44.entities.MemberProfile.filter({ user_email: me.email });
+      setMyProfile(mp[0] || null);
+    })();
+  }, []);
+
+  const { data: profile, isLoading } = useQuery({
+    queryKey: ["member-profile", profileId],
+    queryFn: async () => {
+      const r = await base44.entities.MemberProfile.filter({ id: profileId, status: "approved" });
+      return r[0];
+    },
+    enabled: !!profileId,
+  });
+
+  const { data: follows = [] } = useQuery({
+    queryKey: ["member-follow", profileId, user?.email],
+    queryFn: () => base44.entities.MemberFollow.filter({ follower_email: user.email, following_email: profile?.user_email }),
+    enabled: !!user && !!profile,
+  });
+
+  const { data: memberships = [] } = useQuery({
+    queryKey: ["member-orgs", profile?.user_email],
+    queryFn: () => base44.entities.OrgMembership.filter({ user_email: profile.user_email }),
+    enabled: !!profile,
+  });
+
+  const { data: allOrgs = [] } = useQuery({
+    queryKey: ["all-orgs-for-member"],
+    queryFn: () => base44.entities.Organization.filter({ status: "approved" }),
+    enabled: memberships.length > 0,
+  });
+
+  useEffect(() => {
+    setIsFollowing(follows.length > 0);
+  }, [follows]);
+
+  const handleFollow = async () => {
+    if (!user) return base44.auth.redirectToLogin();
+    if (isFollowing) {
+      await base44.entities.MemberFollow.delete(follows[0].id);
+      setIsFollowing(false);
+    } else {
+      await base44.entities.MemberFollow.create({ follower_email: user.email, following_email: profile.user_email });
+      setIsFollowing(true);
+    }
+    queryClient.invalidateQueries({ queryKey: ["member-follow", profileId, user?.email] });
+  };
+
+  const isOwnProfile = user?.email === profile?.user_email;
+  const memberOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
+  const values = Object.entries(VALUES_LABELS).filter(([key]) => profile?.[key]);
+
+  if (isLoading) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20">
+        <div className="animate-pulse space-y-6">
+          <div className="flex gap-6"><div className="w-24 h-24 bg-black/5 rounded-full" /><div className="flex-1 space-y-3"><div className="h-6 bg-black/5 rounded w-1/2" /><div className="h-4 bg-black/5 rounded w-1/3" /></div></div>
+        </div>
+      </div>
+    );
+  }
+
+  if (!profile) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <p className="text-black/40">Profile not found or not yet approved.</p>
+      </div>
+    );
+  }
+
+  // Gate: myProfile must be approved to view others
+  if (!isOwnProfile && myProfile?.status !== "approved") {
+    return (
+      <div className="max-w-3xl mx-auto px-4 py-20 text-center">
+        <p className="text-black/40 font-medium">Your profile must be approved to view member profiles.</p>
+        <Link to={createPageUrl("MemberProfileEdit")}><Button className="mt-4 bg-black text-white rounded-full">Complete Your Profile</Button></Link>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      {/* Header */}
+      <div className="flex flex-col sm:flex-row gap-6 items-start">
+        <div className="w-24 h-24 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+          {profile.headshot
+            ? <img src={profile.headshot} alt={profile.full_name} className="w-full h-full object-cover" />
+            : <span className="text-3xl font-bold text-black/15">{profile.full_name?.[0]}</span>}
+        </div>
+        <div className="flex-1">
+          <div className="flex items-start justify-between gap-4 flex-wrap">
+            <div>
+              <h1 className="text-2xl font-bold">{profile.full_name}</h1>
+              {profile.pronouns && <span className="text-xs text-black/40">{profile.pronouns}</span>}
+              {profile.current_title && (
+                <p className="text-black/60 text-sm mt-1">
+                  {profile.current_title}{profile.current_employer ? ` · ${profile.current_employer}` : ""}
+                </p>
+              )}
+              {profile.location && (
+                <p className="flex items-center gap-1 text-xs text-black/40 mt-1">
+                  <MapPin className="w-3 h-3" /> {profile.location}
+                </p>
+              )}
+            </div>
+            <div className="flex gap-2">
+              {isOwnProfile ? (
+                <Link to={createPageUrl("MemberProfileEdit")}>
+                  <Button variant="outline" size="sm" className="rounded-full"><Edit className="w-4 h-4 mr-1.5" /> Edit Profile</Button>
+                </Link>
+              ) : (
+                <Button variant={isFollowing ? "outline" : "default"} size="sm" className={`rounded-full ${!isFollowing ? "bg-black text-white" : ""}`} onClick={handleFollow}>
+                  {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
+                </Button>
+              )}
+            </div>
+          </div>
+
+          {/* Social links */}
+          <div className="flex gap-3 mt-3">
+            {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Linkedin className="w-4 h-4" /></a>}
+            {profile.twitter_url && <a href={profile.twitter_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Twitter className="w-4 h-4" /></a>}
+            {profile.website_url && <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Globe className="w-4 h-4" /></a>}
+          </div>
+        </div>
+      </div>
+
+      <div className="mt-8 space-y-8">
+        {profile.bio && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">About</h2>
+            <p className="text-sm leading-relaxed text-black/70">{profile.bio}</p>
+          </div>
+        )}
+
+        {profile.skills?.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Skills & Expertise</h2>
+            <div className="flex flex-wrap gap-2">
+              {profile.skills.map((s) => (
+                <span key={s} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{s}</span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {values.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Values</h2>
+            <div className="flex flex-wrap gap-2">
+              {values.map(([key, label]) => (
+                <Badge key={key} className="bg-[#48f1d0]/10 text-[#00bf63] border-0 text-xs">{label}</Badge>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {memberOrgs.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Organizations</h2>
+            <div className="flex flex-wrap gap-3">
+              {memberOrgs.map((org) => (
+                <Link key={org.id} to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="flex items-center gap-2 border border-black/10 rounded-xl px-3 py-2 hover:border-black/30 transition-all">
+                  <div className="w-6 h-6 rounded bg-black/5 flex items-center justify-center overflow-hidden">
+                    {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="text-[10px] font-bold text-black/20">{org.org_name?.[0]}</span>}
+                  </div>
+                  <span className="text-xs font-medium">{org.org_name}</span>
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
