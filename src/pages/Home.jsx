@@ -102,10 +102,10 @@ export default function Home() {
           {/* Stats bar */}
           <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { label: "Organizations", value: "200+" },
-              { label: "Job Listings", value: "50+" },
-              { label: "Events", value: "30+" },
-              { label: "Members", value: "500+" },
+              { label: "Community Members", value: "100k+" },
+              { label: "Organizations", value: "6,000+" },
+              { label: "States Represented", value: "50" },
+              { label: "Active Profiles", value: "22k+" },
             ].map((s) => (
               <div key={s.label}>
                 <p className="text-3xl md:text-4xl font-black text-[#12ccf7]">{s.value}</p>
