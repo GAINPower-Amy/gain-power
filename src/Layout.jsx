@@ -167,6 +167,11 @@ export default function Layout({ children, currentPageName }) {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to={createPageUrl("MemberProfileEdit")} className="cursor-pointer">
+                        <Users className="w-4 h-4 mr-2" /> My Profile
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to={createPageUrl("OrgDashboard")} className="cursor-pointer">
                         <Building2 className="w-4 h-4 mr-2" /> My Organizations
                       </Link>
