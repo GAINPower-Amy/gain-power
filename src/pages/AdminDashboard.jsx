@@ -190,7 +190,7 @@ export default function AdminDashboard() {
 
         <TabsContent value="approvals" className="py-6">
           {pendingOrgs.length === 0 ? (
-            <p className="text-center py-12 text-black/30">No pending approvals.</p>
+            <p className="text-center py-12 text-black/30">No pending org approvals.</p>
           ) : (
             <div className="space-y-3">
               {pendingOrgs.map((org) => (
@@ -209,6 +209,90 @@ export default function AdminDashboard() {
                   <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDeny(org.id)}>
                     <XCircle className="w-4 h-4 mr-1" /> Deny
                   </Button>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="members" className="py-6">
+          {pendingMembers.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending member approvals.</p>
+          ) : (
+            <div className="space-y-4">
+              {pendingMembers.map((member) => (
+                <div key={member.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                      {member.headshot ? <img src={member.headshot} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{member.full_name?.[0]}</span>}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold">{member.full_name}</p>
+                      <p className="text-xs text-black/40">{member.current_title}{member.current_employer ? ` · ${member.current_employer}` : ""}</p>
+                      <p className="text-xs text-black/30">{member.user_email}</p>
+                    </div>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveMember(member.id)}>
+                        <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
+                      </Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyMember(member.id)}>
+                        <XCircle className="w-4 h-4 mr-1" /> Deny
+                      </Button>
+                    </div>
+                  </div>
+                  <div className="space-y-3 bg-black/[0.02] rounded-xl p-4 text-sm">
+                    {member.screening_how_you_work && (
+                      <div>
+                        <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">How they work in Democratic politics</p>
+                        <p className="text-black/70">{member.screening_how_you_work}</p>
+                      </div>
+                    )}
+                    {member.screening_background && (
+                      <div>
+                        <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Professional Background</p>
+                        <p className="text-black/70">{member.screening_background}</p>
+                      </div>
+                    )}
+                    {member.linkedin_url && (
+                      <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] hover:underline block">
+                        LinkedIn: {member.linkedin_url}
+                      </a>
+                    )}
+                    {member.screening_how_heard && (
+                      <p className="text-xs text-black/40">Heard about GAIN via: {member.screening_how_heard}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="member-posts" className="py-6">
+          {pendingMemberPosts.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending member posts.</p>
+          ) : (
+            <div className="space-y-4">
+              {pendingMemberPosts.map((post) => (
+                <div key={post.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-start gap-3 mb-3">
+                    <div className="w-9 h-9 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                      {post.author_headshot ? <img src={post.author_headshot} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{post.author_name?.[0]}</span>}
+                    </div>
+                    <div>
+                      <p className="font-semibold text-sm">{post.author_name}</p>
+                      <p className="text-xs text-black/30">{post.author_email}</p>
+                    </div>
+                  </div>
+                  <p className="text-sm text-black/70 leading-relaxed mb-4 whitespace-pre-line">{post.body}</p>
+                  <div className="flex gap-2">
+                    <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveMemberPost(post.id)}>
+                      <CheckCircle2 className="w-4 h-4 mr-1" /> Approve & Publish
+                    </Button>
+                    <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyMemberPost(post.id)}>
+                      <XCircle className="w-4 h-4 mr-1" /> Deny
+                    </Button>
+                  </div>
                 </div>
               ))}
             </div>
