@@ -249,17 +249,17 @@ export default function Home() {
         <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#12ccf7] blur-[160px] opacity-10 pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 relative grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">GAINPower Democracy Services</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">GAINPower Campaign Marketplace</p>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-4">
-              The only values-aligned<br />democracy services directory<br /><span className="text-[#12ccf7]">in progressive politics.</span>
+              Every product & service<br />your campaign needs —<br /><span className="text-[#12ccf7]">all in one place.</span>
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-md">
-              Campaigns, ballot measures, causes, and advocacy efforts need people they can trust. Find full-time staff, political consultants, strategists, technology vendors, creative freelancers, content creators, and field organizers — all values-aligned, all in one place.
+              Stop searching across dozens of sites. GAIN Power is the one-stop marketplace for progressive campaigns — find vendors, tools, software, consultants, creative services, and more, all values-aligned.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={createPageUrl("Directory")}>
                 <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
-                  Browse Democracy Services
+                  Browse the Marketplace
                 </Button>
               </Link>
               <Link to={createPageUrl("Join")}>
