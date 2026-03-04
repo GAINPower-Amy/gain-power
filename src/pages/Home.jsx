@@ -91,7 +91,7 @@ export default function Home() {
                   />
                   <Button
                   type="submit"
-                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-white text-black hover:bg-white/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
                   >
                   Search
                 </Button>
