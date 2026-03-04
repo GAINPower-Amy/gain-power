@@ -18,6 +18,8 @@ const NAV_ITEMS = [
   { label: "Jobs", page: "Jobs", icon: Briefcase },
   { label: "Events", page: "Events", icon: Calendar },
   { label: "Posts", page: "Posts", icon: FileText },
+  { label: "People", page: "People", icon: Users },
+  { label: "Feed", page: "Feed", icon: Monitor },
   {
     label: "Programs", icon: Award, children: [
       { label: "Powerful IDEA Awards", page: "ProgramIdea" },
