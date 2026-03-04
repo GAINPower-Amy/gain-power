@@ -55,8 +55,8 @@ export default function Home() {
         />
 
         {/* Color blobs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#bffa30] blur-[200px] opacity-10 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#eb00b0] blur-[180px] opacity-10 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#12ccf7] blur-[200px] opacity-15 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#12ccf7] blur-[180px] opacity-10 pointer-events-none" />
 
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-28 md:pb-20">
 
