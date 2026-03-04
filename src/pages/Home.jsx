@@ -321,11 +321,11 @@ export default function Home() {
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Ready?</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight">
-              Join the<br />
-              <span className="text-[#12ccf7]">Movement.</span>
+              Find What<br />
+              <span className="text-[#12ccf7]">You Need.</span>
             </h2>
             <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
-              Whether you're a campaign professional, a creative freelancer, a political tech founder, or an organization looking for talent — GAIN Power is your home base for progressive politics.
+              Whether you're running for office, managing a campaign, or powering an advocacy effort — GAIN Power is the one-stop marketplace for every product and service you need to win.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
