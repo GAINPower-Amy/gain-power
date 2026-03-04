@@ -61,7 +61,7 @@ export default function Home() {
         <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-28 md:pb-20">
 
           {/* Eyebrow */}
-          <div className="inline-flex items-center gap-2 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
+          <div className="inline-flex items-center gap-2 bg-white/10 text-white/60 text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
             <Zap className="w-3 h-3" />
             The Progressive Power Network
           </div>
