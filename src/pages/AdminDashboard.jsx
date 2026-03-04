@@ -141,6 +141,7 @@ export default function AdminDashboard() {
 
   const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
+  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length;
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -153,7 +154,7 @@ export default function AdminDashboard() {
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-8">
         {[
           { label: "Total Orgs", value: allOrgs.length, sub: `${approvedOrgs} approved`, icon: Building2 },
-          { label: "Pending", value: pendingOrgs.length, sub: "awaiting review", icon: Users },
+          { label: "Pending", value: totalPending, sub: "awaiting review", icon: Users },
           { label: "Jobs", value: allJobs.length, sub: `${publishedJobs} published`, icon: Briefcase },
           { label: "Reports", value: reports.length, sub: "open", icon: Flag },
         ].map((s) => (
@@ -166,9 +167,15 @@ export default function AdminDashboard() {
       </div>
 
       <Tabs defaultValue="approvals">
-        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
+        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
           <TabsTrigger value="approvals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            Approvals ({pendingOrgs.length})
+            Org Approvals ({pendingOrgs.length})
+          </TabsTrigger>
+          <TabsTrigger value="members" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Member Approvals ({pendingMembers.length})
+          </TabsTrigger>
+          <TabsTrigger value="member-posts" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Member Posts ({pendingMemberPosts.length})
           </TabsTrigger>
           <TabsTrigger value="orgs" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             All Organizations
