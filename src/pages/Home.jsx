@@ -122,7 +122,7 @@ export default function Home() {
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
               { label: "Browse Directory", page: "Directory", icon: Building2, accent: "#12ccf7" },
-              { label: "Find Jobs", page: "Jobs", icon: Briefcase, accent: "#bffa30" },
+              { label: "Find Jobs", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
               { label: "Events", page: "Events", icon: Calendar, accent: "#eb00b0" },
               { label: "Read Posts", page: "Posts", icon: FileText, accent: "#48f1d0" },
             ].map((item, i) => (
