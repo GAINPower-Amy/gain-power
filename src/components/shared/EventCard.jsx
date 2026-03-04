@@ -56,7 +56,7 @@ export default function EventCard({ event }) {
         </div>
         {event.featured && (
           <div className="p-3">
-            <span className="text-[10px] font-semibold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+            <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
               Featured
             </span>
           </div>
