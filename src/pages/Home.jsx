@@ -154,8 +154,8 @@ export default function Home() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
           <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Democracy Services</p>
-              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Consultants & Orgs</h2>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Campaign Marketplace</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Vendors & Services</h2>
             </div>
             <Link
               to={createPageUrl("Directory")}
