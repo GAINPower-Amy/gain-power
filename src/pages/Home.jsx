@@ -121,7 +121,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { label: "Democracy Services", sublabel: "Staff, consultants, tech & creators", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
+              { label: "Campaign Marketplace", sublabel: "Products, services & vendors", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
               { label: "Find Jobs", sublabel: "Open roles across the ecosystem", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
               { label: "Events", sublabel: "Training, convenings & career fairs", page: "Events", icon: Calendar, accent: "#eb00b0" },
               { label: "Community", sublabel: "News, posts & perspectives", page: "Posts", icon: FileText, accent: "#ffaffc" },
