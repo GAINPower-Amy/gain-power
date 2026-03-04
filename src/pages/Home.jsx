@@ -87,7 +87,7 @@ export default function Home() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search orgs, jobs, services..."
-                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30"
+                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#12ccf7]/50"
                   />
                   <Button
                   type="submit"
