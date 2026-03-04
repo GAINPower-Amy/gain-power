@@ -69,7 +69,7 @@ export default function Home() {
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
             Build<br />
-            <span className="text-[#12ccf7]">Power.</span><br />
+            <span className="text-white">Power.</span><br />
             <span className="text-white/20">Together.</span>
           </h1>
 
