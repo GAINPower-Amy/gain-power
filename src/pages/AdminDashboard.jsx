@@ -32,6 +32,18 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: pendingMembers = [] } = useQuery({
+    queryKey: ["admin-pending-members"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "pending_approval" }, "-created_date"),
+    enabled: !!user,
+  });
+
+  const { data: pendingMemberPosts = [] } = useQuery({
+    queryKey: ["admin-pending-member-posts"],
+    queryFn: () => base44.entities.MemberPost.filter({ status: "pending_approval" }, "-created_date"),
+    enabled: !!user,
+  });
+
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["admin-all-orgs"],
     queryFn: () => base44.entities.Organization.list("-created_date", 500),
