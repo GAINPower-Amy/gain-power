@@ -249,12 +249,12 @@ export default function Home() {
         <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#12ccf7] blur-[160px] opacity-10 pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 relative grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">The GAINPower Marketplace</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">GAINPower Democracy Services</p>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-4">
-              The only values-aligned<br />vendor directory in<br /><span className="text-[#12ccf7]">progressive politics.</span>
+              The only values-aligned<br />democracy services directory<br /><span className="text-[#12ccf7]">in progressive politics.</span>
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-md">
-              Hundreds of thousands of campaigns, ballot measures, and advocacy efforts need vendors they can trust. Find political consulting firms, tech vendors, creatives, pollsters, field organizers, and freelancers — all vetted, all values-aligned.
+              Hundreds of thousands of campaigns, ballot measures, and advocacy efforts need consultants they can trust. Find political consulting firms, tech vendors, creatives, pollsters, field organizers, and freelancers — all vetted, all values-aligned.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
               <Link to={createPageUrl("Directory")}>
