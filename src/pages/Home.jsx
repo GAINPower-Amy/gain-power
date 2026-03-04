@@ -63,7 +63,7 @@ export default function Home() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
             <Zap className="w-3 h-3" />
-            The Progressive Community &amp; Democracy Services
+            Staff · Consultants · Vendors · Creatives · Tech
           </div>
 
           {/* Big headline */}
