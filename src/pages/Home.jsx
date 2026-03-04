@@ -75,7 +75,7 @@ export default function Home() {
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
-              The directory and community for Democratic and progressive campaigns, causes, and the organizations that power them.
+              The community and platform for the people and organizations that power progressive politics and our democracy — connecting talent, opportunities, and resources across the full arc of a career.
             </p>
 
             {/* Search */}
