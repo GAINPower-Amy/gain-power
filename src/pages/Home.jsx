@@ -244,6 +244,53 @@ export default function Home() {
         </section>
       )}
 
+      {/* ── MARKETPLACE PROMO ── */}
+      <section className="mt-20 bg-black text-white overflow-hidden relative">
+        <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#12ccf7] blur-[160px] opacity-10 pointer-events-none" />
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 relative grid md:grid-cols-2 gap-10 items-center">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">The GAINPower Marketplace</p>
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-4">
+              The only values-aligned<br />vendor directory in<br /><span className="text-[#12ccf7]">progressive politics.</span>
+            </h2>
+            <p className="text-white/50 text-sm leading-relaxed max-w-md">
+              Hundreds of thousands of campaigns, ballot measures, and advocacy efforts need vendors they can trust. Find political consulting firms, tech vendors, creatives, pollsters, field organizers, and freelancers — all vetted, all values-aligned.
+            </p>
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link to={createPageUrl("Directory")}>
+                <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+                  Browse The Marketplace
+                </Button>
+              </Link>
+              <Link to={createPageUrl("Join")}>
+                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+                  List Your Organization
+                </Button>
+              </Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-3">
+            {[
+              { label: "Political Consulting", count: "Find strategists & GCs" },
+              { label: "Political Tech & Data", count: "CRMs, targeting & analytics" },
+              { label: "Creative & Media", count: "Ads, design & content" },
+              { label: "Field & Organizing", count: "Ground game & canvassing" },
+              { label: "Fundraising", count: "Digital, direct mail & events" },
+              { label: "Legal & Compliance", count: "FEC, ethics & filing" },
+            ].map((cat) => (
+              <Link
+                key={cat.label}
+                to={createPageUrl("Directory")}
+                className="group p-4 border border-white/10 rounded-xl hover:border-[#12ccf7]/40 hover:bg-white/5 transition-all"
+              >
+                <p className="text-white text-xs font-bold">{cat.label}</p>
+                <p className="text-white/30 text-[10px] mt-1">{cat.count}</p>
+              </Link>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* ── MISSION STRIP ── */}
       <section className="mt-20 border-y border-black/8 bg-black/[0.02]">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 grid md:grid-cols-3 gap-10">
