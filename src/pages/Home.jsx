@@ -3,13 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, ChevronRight } from "lucide-react";
+import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
-import SectionHeader from "../components/shared/SectionHeader";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -42,101 +41,126 @@ export default function Home() {
     }
   };
 
-  const stats = [
-    { label: "Organizations", value: "200+", icon: Building2 },
-    { label: "Job Listings", value: "50+", icon: Briefcase },
-    { label: "Events", value: "30+", icon: Calendar },
-    { label: "Members", value: "500+", icon: Users },
-  ];
-
   return (
-    <div>
-      {/* Hero */}
-      <section className="relative bg-black text-white overflow-hidden">
-        <div className="absolute inset-0 opacity-10">
-          <div className="absolute top-20 left-10 w-64 h-64 rounded-full bg-[#12ccf7] blur-[120px]" />
-          <div className="absolute bottom-10 right-20 w-80 h-80 rounded-full bg-[#eb00b0] blur-[120px]" />
-          <div className="absolute top-40 right-40 w-48 h-48 rounded-full bg-[#bffa30] blur-[100px]" />
-        </div>
-        <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-24 md:py-36 text-center">
-          <p className="text-xs font-semibold tracking-[0.2em] uppercase text-white/50 mb-4">
+    <div className="bg-white">
+      {/* ── HERO ── */}
+      <section className="bg-black text-white relative overflow-hidden">
+        {/* Grid texture overlay */}
+        <div
+          className="absolute inset-0 opacity-[0.04]"
+          style={{
+            backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
+            backgroundSize: "60px 60px",
+          }}
+        />
+
+        {/* Color blobs */}
+        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#bffa30] blur-[200px] opacity-10 pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#eb00b0] blur-[180px] opacity-10 pointer-events-none" />
+
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+
+          {/* Eyebrow */}
+          <div className="inline-flex items-center gap-2 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
+            <Zap className="w-3 h-3" />
             The Progressive Power Network
-          </p>
-          <h1 className="text-4xl md:text-6xl lg:text-7xl font-bold tracking-tight leading-[1.05]">
-            Build power.
-            <br />
-            <span className="text-[#12ccf7]">Together.</span>
+          </div>
+
+          {/* Big headline */}
+          <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
+            Build<br />
+            <span className="text-[#12ccf7]">Power.</span><br />
+            <span className="text-white/20">Together.</span>
           </h1>
-          <p className="text-white/50 text-base md:text-lg max-w-xl mx-auto mt-6 leading-relaxed">
-            The directory and community for Democratic and progressive campaigns, causes, and the organizations that power them.
-          </p>
 
-          <form onSubmit={handleSearch} className="mt-10 max-w-lg mx-auto">
-            <div className="relative">
-              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-white/30" />
-              <input
-                type="text"
-                value={searchQuery}
-                onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder="Search organizations, services, jobs..."
-                className="w-full pl-14 pr-5 py-4 bg-white/10 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-white/30 backdrop-blur-sm"
-              />
-              <Button
-                type="submit"
-                className="absolute right-2 top-1/2 -translate-y-1/2 bg-white text-black hover:bg-white/90 rounded-full px-5 text-sm font-medium"
-              >
-                Search
-              </Button>
-            </div>
-          </form>
+          <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
+            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
+              The directory and community for Democratic and progressive campaigns, causes, and the organizations that power them.
+            </p>
 
-          <div className="flex flex-wrap justify-center gap-6 md:gap-10 mt-14">
-            {stats.map((stat) => (
-              <div key={stat.label} className="text-center">
-                <p className="text-2xl md:text-3xl font-bold">{stat.value}</p>
-                <p className="text-xs text-white/40 mt-1">{stat.label}</p>
+            {/* Search */}
+            <form onSubmit={handleSearch}>
+              <div className="relative">
+                <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+                <input
+                  type="text"
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  placeholder="Search orgs, jobs, services..."
+                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#bffa30]/50"
+                />
+                <Button
+                  type="submit"
+                  className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
+                >
+                  Search
+                </Button>
+              </div>
+            </form>
+          </div>
+
+          {/* Stats bar */}
+          <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
+            {[
+              { label: "Organizations", value: "200+" },
+              { label: "Job Listings", value: "50+" },
+              { label: "Events", value: "30+" },
+              { label: "Members", value: "500+" },
+            ].map((s) => (
+              <div key={s.label}>
+                <p className="text-3xl md:text-4xl font-black text-[#bffa30]">{s.value}</p>
+                <p className="text-xs text-white/30 mt-1 uppercase tracking-wider">{s.label}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Quick Links */}
-      <section className="max-w-7xl mx-auto px-4 sm:px-6 -mt-8 relative z-10">
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {[
-            { label: "Browse Directory", page: "Directory", icon: Building2, color: "#12ccf7" },
-            { label: "Find Jobs", page: "Jobs", icon: Briefcase, color: "#bffa30" },
-            { label: "Upcoming Events", page: "Events", icon: Calendar, color: "#eb00b0" },
-            { label: "Latest Posts", page: "Posts", icon: FileText, color: "#48f1d0" },
-          ].map((item) => (
-            <Link
-              key={item.page}
-              to={createPageUrl(item.page)}
-              className="group bg-white border border-black/8 rounded-xl p-4 flex items-center gap-3 hover:border-black/20 hover:shadow-md transition-all"
-            >
-              <div
-                className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0"
-                style={{ backgroundColor: item.color + "15" }}
+      {/* ── QUICK NAV TILES ── */}
+      <section className="bg-black border-t border-white/5">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-2 md:grid-cols-4">
+            {[
+              { label: "Browse Directory", page: "Directory", icon: Building2, accent: "#12ccf7" },
+              { label: "Find Jobs", page: "Jobs", icon: Briefcase, accent: "#bffa30" },
+              { label: "Events", page: "Events", icon: Calendar, accent: "#eb00b0" },
+              { label: "Read Posts", page: "Posts", icon: FileText, accent: "#48f1d0" },
+            ].map((item, i) => (
+              <Link
+                key={item.page}
+                to={createPageUrl(item.page)}
+                className="group flex flex-col gap-3 p-6 md:p-8 border-r border-white/5 last:border-r-0 hover:bg-white/3 transition-colors"
+                style={{ borderRight: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}
               >
-                <item.icon className="w-5 h-5" style={{ color: item.color }} />
-              </div>
-              <span className="text-sm font-medium">{item.label}</span>
-              <ChevronRight className="w-4 h-4 ml-auto text-black/20 group-hover:text-black/40" />
-            </Link>
-          ))}
+                <item.icon className="w-6 h-6" style={{ color: item.accent }} />
+                <div>
+                  <p className="text-white font-bold text-sm uppercase tracking-wide">{item.label}</p>
+                  <div
+                    className="mt-2 h-0.5 w-0 group-hover:w-8 transition-all duration-300"
+                    style={{ backgroundColor: item.accent }}
+                  />
+                </div>
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* Featured Organizations */}
+      {/* ── FEATURED ORGS ── */}
       {orgs.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-20">
-          <SectionHeader
-            title="Featured Organizations"
-            subtitle="Leading organizations in the progressive ecosystem"
-            linkPage="Directory"
-            linkLabel="View Directory"
-          />
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
+          <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Featured</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Organizations</h2>
+            </div>
+            <Link
+              to={createPageUrl("Directory")}
+              className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+            >
+              View All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {orgs.map((org) => (
               <OrgCard key={org.id} org={org} />
@@ -145,49 +169,70 @@ export default function Home() {
         </section>
       )}
 
-      {/* Latest Jobs */}
-      {jobs.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-20">
-          <SectionHeader
-            title="Latest Jobs"
-            subtitle="Career opportunities in progressive politics"
-            linkPage="Jobs"
-            linkLabel="View All Jobs"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {jobs.map((job) => (
-              <JobCard key={job.id} job={job} />
-            ))}
+      {/* ── JOBS + EVENTS side by side ── */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20 grid md:grid-cols-2 gap-12">
+        {/* Jobs */}
+        {jobs.length > 0 && (
+          <div>
+            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Open Roles</p>
+                <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Jobs</h2>
+              </div>
+              <Link
+                to={createPageUrl("Jobs")}
+                className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+              >
+                All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+            <div className="space-y-3">
+              {jobs.map((job) => (
+                <JobCard key={job.id} job={job} />
+              ))}
+            </div>
           </div>
-        </section>
-      )}
+        )}
 
-      {/* Upcoming Events */}
-      {events.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-20">
-          <SectionHeader
-            title="Upcoming Events"
-            subtitle="Conferences, meetups, and training sessions"
-            linkPage="Events"
-            linkLabel="View All Events"
-          />
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            {events.map((ev) => (
-              <EventCard key={ev.id} event={ev} />
-            ))}
+        {/* Events */}
+        {events.length > 0 && (
+          <div>
+            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Coming Up</p>
+                <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Events</h2>
+              </div>
+              <Link
+                to={createPageUrl("Events")}
+                className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+              >
+                All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+            <div className="space-y-3">
+              {events.map((ev) => (
+                <EventCard key={ev.id} event={ev} />
+              ))}
+            </div>
           </div>
-        </section>
-      )}
+        )}
+      </section>
 
-      {/* Latest Posts */}
+      {/* ── POSTS ── */}
       {posts.length > 0 && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 mt-20">
-          <SectionHeader
-            title="Latest Posts"
-            subtitle="News and updates from the community"
-            linkPage="Posts"
-            linkLabel="View All Posts"
-          />
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
+          <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">From the Community</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Latest Posts</h2>
+            </div>
+            <Link
+              to={createPageUrl("Posts")}
+              className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+            >
+              View All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {posts.map((post) => (
               <PostCard key={post.id} post={post} />
@@ -196,28 +241,26 @@ export default function Home() {
         </section>
       )}
 
-      {/* CTA */}
-      <section className="max-w-5xl mx-auto px-4 sm:px-6 mt-24 mb-8">
-        <div className="bg-black rounded-3xl p-10 md:p-16 text-center text-white relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 rounded-full bg-[#12ccf7] blur-[120px] opacity-15" />
-          <div className="absolute bottom-0 left-0 w-64 h-64 rounded-full bg-[#eb00b0] blur-[120px] opacity-10" />
-          <div className="relative">
-            <h2 className="text-3xl md:text-4xl font-bold">Join the Movement</h2>
-            <p className="text-white/50 mt-3 max-w-md mx-auto">
-              Whether you're looking to hire, get hired, or grow your organization — GAINPower connects you.
-            </p>
-            <div className="flex flex-col sm:flex-row gap-3 justify-center mt-8">
-              <Link to={createPageUrl("Join")}>
-                <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-5 font-medium">
-                  Join GAINPower
-                </Button>
-              </Link>
-              <Link to={createPageUrl("Directory")}>
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-5 font-medium">
-                  Browse Directory
-                </Button>
-              </Link>
-            </div>
+      {/* ── CTA BANNER ── */}
+      <section className="mt-24 bg-[#bffa30]">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-black/40 mb-2">Ready?</p>
+            <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-black leading-tight">
+              Join the<br />Movement.
+            </h2>
+          </div>
+          <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+            <Link to={createPageUrl("Join")}>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+                Join GAINPower
+              </Button>
+            </Link>
+            <Link to={createPageUrl("Directory")}>
+              <Button variant="outline" className="border-black/30 text-black hover:bg-black/5 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+                Browse Directory
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

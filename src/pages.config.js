@@ -53,10 +53,13 @@ import Contact from './pages/Contact';
 import Directory from './pages/Directory';
 import EventDetail from './pages/EventDetail';
 import Events from './pages/Events';
+import Feed from './pages/Feed';
 import Home from './pages/Home';
 import JobDetail from './pages/JobDetail';
 import Jobs from './pages/Jobs';
 import Join from './pages/Join';
+import MemberProfileEdit from './pages/MemberProfileEdit';
+import MemberProfileView from './pages/MemberProfileView';
 import OrgDashboard from './pages/OrgDashboard';
 import OrgEdit from './pages/OrgEdit';
 import OrgEventEdit from './pages/OrgEventEdit';
@@ -64,6 +67,7 @@ import OrgJobEdit from './pages/OrgJobEdit';
 import OrgPostEdit from './pages/OrgPostEdit';
 import OrgProfile from './pages/OrgProfile';
 import OrgTeamEdit from './pages/OrgTeamEdit';
+import People from './pages/People';
 import PostDetail from './pages/PostDetail';
 import Posts from './pages/Posts';
 import ProgramCareerFairs from './pages/ProgramCareerFairs';
@@ -71,10 +75,6 @@ import ProgramIdea from './pages/ProgramIdea';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
-import MemberProfileEdit from './pages/MemberProfileEdit';
-import MemberProfileView from './pages/MemberProfileView';
-import People from './pages/People';
-import Feed from './pages/Feed';
 import __Layout from './Layout.jsx';
 
 
@@ -85,10 +85,13 @@ export const PAGES = {
     "Directory": Directory,
     "EventDetail": EventDetail,
     "Events": Events,
+    "Feed": Feed,
     "Home": Home,
     "JobDetail": JobDetail,
     "Jobs": Jobs,
     "Join": Join,
+    "MemberProfileEdit": MemberProfileEdit,
+    "MemberProfileView": MemberProfileView,
     "OrgDashboard": OrgDashboard,
     "OrgEdit": OrgEdit,
     "OrgEventEdit": OrgEventEdit,
@@ -96,6 +99,7 @@ export const PAGES = {
     "OrgPostEdit": OrgPostEdit,
     "OrgProfile": OrgProfile,
     "OrgTeamEdit": OrgTeamEdit,
+    "People": People,
     "PostDetail": PostDetail,
     "Posts": Posts,
     "ProgramCareerFairs": ProgramCareerFairs,
@@ -103,10 +107,6 @@ export const PAGES = {
     "ProgramRootsCamp": ProgramRootsCamp,
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
-    "MemberProfileEdit": MemberProfileEdit,
-    "MemberProfileView": MemberProfileView,
-    "People": People,
-    "Feed": Feed,
 }
 
 export const pagesConfig = {
