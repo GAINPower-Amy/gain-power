@@ -135,6 +135,9 @@ export default function Home() {
                 <item.icon className="w-6 h-6" style={{ color: item.accent }} />
                 <div>
                   <p className="text-white font-bold text-sm uppercase tracking-wide">{item.label}</p>
+                  {item.sublabel && (
+                    <p className="text-white/30 text-xs mt-0.5 leading-snug">{item.sublabel}</p>
+                  )}
                   <div
                     className="mt-2 h-0.5 w-0 group-hover:w-8 transition-all duration-300"
                     style={{ backgroundColor: item.accent }}
