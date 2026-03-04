@@ -59,7 +59,7 @@ export default function JobCard({ job }) {
           )}
         </div>
         {job.featured && (
-          <span className="text-[10px] font-semibold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase tracking-wider h-fit shrink-0">
+          <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider h-fit shrink-0">
             Featured
           </span>
         )}
