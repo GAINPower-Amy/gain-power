@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import PostCard from "../components/shared/PostCard";
-import MemberPostCard from "../components/feed/MemberPostCard";
+import MemberPostCard from "@/components/feed/MemberPostCard";
 
 export default function Feed() {
   const [user, setUser] = useState(null);
