@@ -102,7 +102,7 @@ export default function Home() {
           {/* Stats bar */}
           <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
-              { label: "Community Members", value: "100k+" },
+              { label: "Community Members", value: "105k+" },
               { label: "Organizations", value: "6,000+" },
               { label: "States Represented", value: "50" },
               { label: "Active Profiles", value: "22k+" },
