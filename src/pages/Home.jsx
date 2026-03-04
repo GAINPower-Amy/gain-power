@@ -70,12 +70,12 @@ export default function Home() {
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
             Find your<br />
             <span className="text-[#12ccf7]">People.</span><br />
-            <span className="text-white/20">Your Talent.</span>
+            <span className="text-white/20">Your Power.</span>
           </h1>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
-              The only values-aligned community for progressive politics — connecting campaigns, causes, and candidates with the staff, consultants, tech vendors, creatives, and freelancers they need to win.
+              The only values-aligned community and marketplace for progressive political professionals — find staff, consultants, strategists, technologists, creative freelancers, and content creators, all in one place.
             </p>
 
             {/* Search */}
@@ -103,7 +103,7 @@ export default function Home() {
           <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: "Community Members", value: "105k+" },
-              { label: "Organizations & Vendors", value: "6,000+" },
+              { label: "Organizations", value: "6,000+" },
               { label: "States Represented", value: "50" },
               { label: "Active Profiles", value: "22k+" },
             ].map((s) => (
@@ -121,7 +121,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { label: "Democracy Services", sublabel: "Firms, consultants & political tech", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
+              { label: "Democracy Services", sublabel: "Staff, consultants, tech & creators", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
               { label: "Find Jobs", sublabel: "Open roles across the ecosystem", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
               { label: "Events", sublabel: "Training, convenings & career fairs", page: "Events", icon: Calendar, accent: "#eb00b0" },
               { label: "Community", sublabel: "News, posts & perspectives", page: "Posts", icon: FileText, accent: "#ffaffc" },
