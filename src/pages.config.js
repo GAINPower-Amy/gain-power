@@ -73,6 +73,7 @@ import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import MemberProfileEdit from './pages/MemberProfileEdit';
 import MemberProfileView from './pages/MemberProfileView';
+import People from './pages/People';
 import __Layout from './Layout.jsx';
 
 
@@ -103,6 +104,7 @@ export const PAGES = {
     "UserDashboard": UserDashboard,
     "MemberProfileEdit": MemberProfileEdit,
     "MemberProfileView": MemberProfileView,
+    "People": People,
 }
 
 export const pagesConfig = {
