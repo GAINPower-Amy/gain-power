@@ -89,24 +89,42 @@ function GuideCard({ guide, featured }) {
   return (
     <Link
       to={createPageUrl("GuideDetail") + `?id=${guide.id}`}
-      className={`group flex flex-col p-6 rounded-xl border transition-all duration-200 hover:shadow-md ${
+      className={`group flex flex-col rounded-xl border overflow-hidden transition-all duration-200 hover:shadow-md ${
         featured ? "border-black/10 bg-white hover:border-[#12ccf7]/40" : "border-black/8 bg-white hover:border-black/20"
       }`}
     >
-      {guide.category && (
-        <span className={`self-start text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full mb-3 ${colorClass}`}>
-          {guide.category}
-        </span>
-      )}
-      <h3 className="font-bold text-base leading-snug group-hover:text-[#144fd9] transition-colors line-clamp-2">{guide.title}</h3>
-      <p className="text-sm text-black/50 mt-2 line-clamp-3 flex-1 leading-relaxed">{guide.summary}</p>
-      <div className="flex items-center justify-between mt-4 pt-3 border-t border-black/5">
-        <div className="flex items-center gap-1 text-[10px] text-black/30">
-          {guide.read_time_minutes && <><Clock className="w-3 h-3" />{guide.read_time_minutes} min read</>}
+      {/* Image */}
+      <div className="relative h-40 bg-black/5 overflow-hidden shrink-0">
+        {guide.featured_image ? (
+          <img
+            src={guide.featured_image}
+            alt={guide.title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-black/10 to-black/5 flex items-center justify-center">
+            <BookOpen className="w-8 h-8 text-black/20" />
+          </div>
+        )}
+        {guide.category && (
+          <span className={`absolute top-3 left-3 text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${colorClass}`}>
+            {guide.category}
+          </span>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5">
+        <h3 className="font-bold text-base leading-snug group-hover:text-[#144fd9] transition-colors line-clamp-2">{guide.title}</h3>
+        <p className="text-sm text-black/50 mt-2 line-clamp-2 flex-1 leading-relaxed">{guide.summary}</p>
+        <div className="flex items-center justify-between mt-4 pt-3 border-t border-black/5">
+          <div className="flex items-center gap-1 text-[10px] text-black/30">
+            {guide.read_time_minutes && <><Clock className="w-3 h-3" />{guide.read_time_minutes} min read</>}
+          </div>
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#144fd9] group-hover:gap-2 transition-all">
+            Read <ArrowRight className="w-3 h-3" />
+          </span>
         </div>
-        <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#144fd9] group-hover:gap-2 transition-all">
-          Read <ArrowRight className="w-3 h-3" />
-        </span>
       </div>
     </Link>
   );
