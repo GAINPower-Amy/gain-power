@@ -75,6 +75,7 @@ import ProgramIdea from './pages/ProgramIdea';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
+import Resources from './pages/Resources';
 import __Layout from './Layout.jsx';
 
 
@@ -107,6 +108,7 @@ export const PAGES = {
     "ProgramRootsCamp": ProgramRootsCamp,
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
+    "Resources": Resources,
 }
 
 export const pagesConfig = {
