@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
+import FeaturedStrip from "../components/home/FeaturedStrip";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";

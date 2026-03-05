@@ -54,6 +54,7 @@ import Directory from './pages/Directory';
 import EventDetail from './pages/EventDetail';
 import Events from './pages/Events';
 import Feed from './pages/Feed';
+import GuideDetail from './pages/GuideDetail';
 import Home from './pages/Home';
 import JobDetail from './pages/JobDetail';
 import Jobs from './pages/Jobs';
@@ -65,6 +66,7 @@ import OrgEdit from './pages/OrgEdit';
 import OrgEventEdit from './pages/OrgEventEdit';
 import OrgJobEdit from './pages/OrgJobEdit';
 import OrgPostEdit from './pages/OrgPostEdit';
+import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import OrgProfile from './pages/OrgProfile';
 import OrgTeamEdit from './pages/OrgTeamEdit';
 import People from './pages/People';
@@ -73,11 +75,9 @@ import Posts from './pages/Posts';
 import ProgramCareerFairs from './pages/ProgramCareerFairs';
 import ProgramIdea from './pages/ProgramIdea';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
+import Resources from './pages/Resources';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
-import Resources from './pages/Resources';
-import GuideDetail from './pages/GuideDetail';
-import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import __Layout from './Layout.jsx';
 
 
@@ -89,6 +89,7 @@ export const PAGES = {
     "EventDetail": EventDetail,
     "Events": Events,
     "Feed": Feed,
+    "GuideDetail": GuideDetail,
     "Home": Home,
     "JobDetail": JobDetail,
     "Jobs": Jobs,
@@ -100,6 +101,7 @@ export const PAGES = {
     "OrgEventEdit": OrgEventEdit,
     "OrgJobEdit": OrgJobEdit,
     "OrgPostEdit": OrgPostEdit,
+    "OrgPremiumEdit": OrgPremiumEdit,
     "OrgProfile": OrgProfile,
     "OrgTeamEdit": OrgTeamEdit,
     "People": People,
@@ -108,11 +110,9 @@ export const PAGES = {
     "ProgramCareerFairs": ProgramCareerFairs,
     "ProgramIdea": ProgramIdea,
     "ProgramRootsCamp": ProgramRootsCamp,
+    "Resources": Resources,
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
-    "Resources": Resources,
-    "GuideDetail": GuideDetail,
-    "OrgPremiumEdit": OrgPremiumEdit,
 }
 
 export const pagesConfig = {
