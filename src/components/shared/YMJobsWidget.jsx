@@ -1,26 +1,32 @@
-import React, { useEffect } from "react";
+import React from "react";
 
 export default function YMJobsWidget() {
-  useEffect(() => {
-    // Set the widget config
-    window.JTWidget = { code: "qjSMhySpRybvkITW1xnkvV0Ke85lTFEc" };
-
-    // Load the script
-    const script = document.createElement("script");
-    script.src = "//careercenter.gainpower.org/distrib/jobs/widget.js";
-    script.type = "text/javascript";
-    script.async = true;
-    document.body.appendChild(script);
-
-    return () => {
-      document.body.removeChild(script);
-    };
-  }, []);
+  const html = `
+    <!DOCTYPE html>
+    <html>
+    <head>
+      <meta charset="utf-8" />
+      <style>
+        body { margin: 0; padding: 0; font-family: sans-serif; }
+      </style>
+    </head>
+    <body>
+      <script>JTWidget = {code: 'qjSMhySpRybvkITW1xnkvV0Ke85lTFEc'};</script>
+      <script src='//careercenter.gainpower.org/distrib/jobs/widget.js' type='text/javascript'></script>
+      <div id="JTWidget"></div>
+    </body>
+    </html>
+  `;
 
   return (
     <div className="mt-10 border-t border-black/10 pt-8">
       <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-4">From the GAIN Career Center</p>
-      <div id="JTWidget" />
+      <iframe
+        srcDoc={html}
+        style={{ width: "100%", minHeight: "600px", border: "none" }}
+        title="GAIN Career Center Jobs"
+        sandbox="allow-scripts allow-same-origin allow-popups allow-forms allow-top-navigation"
+      />
     </div>
   );
 }
