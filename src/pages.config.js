@@ -77,6 +77,7 @@ import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import Resources from './pages/Resources';
 import GuideDetail from './pages/GuideDetail';
+import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import __Layout from './Layout.jsx';
 
 
@@ -111,6 +112,7 @@ export const PAGES = {
     "UserDashboard": UserDashboard,
     "Resources": Resources,
     "GuideDetail": GuideDetail,
+    "OrgPremiumEdit": OrgPremiumEdit,
 }
 
 export const pagesConfig = {

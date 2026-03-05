@@ -3,7 +3,8 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
-  Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase, Flag
+  Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
+  BookOpen, Quote, Phone, Star
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,6 +13,10 @@ import ReactMarkdown from "react-markdown";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
+import PremiumLock from "../components/shared/PremiumLock";
+import CaseStudiesTab from "../components/org/CaseStudiesTab";
+import TestimonialsTab from "../components/org/TestimonialsTab";
+import ContactTab from "../components/org/ContactTab";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -34,12 +39,16 @@ const VALUES_LABELS = {
   values_gender_equity: "Gender Equity",
 };
 
+// An org is "paid" if they have any membership plan other than "none"
+const isPaidOrg = (org) => org?.membership_plan && org.membership_plan !== "none";
+
 export default function OrgProfile() {
   const urlParams = new URLSearchParams(window.location.search);
   const orgId = urlParams.get("id");
   const [user, setUser] = useState(null);
   const [isFollowed, setIsFollowed] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
+  const [isOrgMember, setIsOrgMember] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -87,12 +96,34 @@ export default function OrgProfile() {
     enabled: !!orgId && !!user,
   });
 
+  const { data: memberships = [] } = useQuery({
+    queryKey: ["org-membership-check", orgId, user?.email],
+    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
+    enabled: !!orgId && !!user,
+  });
+
+  const { data: caseStudies = [] } = useQuery({
+    queryKey: ["case-studies", orgId],
+    queryFn: () => base44.entities.CaseStudy.filter({ org_id: orgId, status: "published" }, "sort_order", 20),
+    enabled: !!orgId,
+  });
+
+  const { data: testimonials = [] } = useQuery({
+    queryKey: ["testimonials", orgId],
+    queryFn: () => base44.entities.Testimonial.filter({ org_id: orgId, status: "published" }, "sort_order", 20),
+    enabled: !!orgId,
+  });
+
   useEffect(() => {
     if (follows.length) {
       setIsFollowed(follows.some((f) => f.type === "follow"));
       setIsBookmarked(follows.some((f) => f.type === "bookmark"));
     }
   }, [follows]);
+
+  useEffect(() => {
+    setIsOrgMember(memberships.length > 0);
+  }, [memberships]);
 
   const handleFollow = async () => {
     if (!user) return base44.auth.redirectToLogin();
@@ -139,14 +170,18 @@ export default function OrgProfile() {
     );
   }
 
+  const paid = isPaidOrg(org);
   const values = Object.entries(VALUES_LABELS).filter(([key]) => org[key]);
-  const socials = [
-    { url: org.social_linkedin, icon: Linkedin, label: "LinkedIn" },
-    { url: org.social_twitter, icon: Twitter, label: "X / Twitter" },
-    { url: org.social_instagram, icon: Instagram, label: "Instagram" },
-    { url: org.social_youtube, icon: Youtube, label: "YouTube" },
-    { url: org.social_other, icon: Link2, label: "Website" },
-  ].filter((s) => s.url);
+
+  // Placeholder blurred content for locked sections
+  const fakeCaseStudies = [
+    { id: "1", title: "Winning the State Senate Race", client_name: "Campaign X", challenge: "Needed to flip a red district.", solution: "Targeted digital ads and field program.", result: "+12pts swing, won by 4%", tags: ["digital", "field"] },
+    { id: "2", title: "Grassroots Fundraising Push", client_name: "PAC Y", challenge: "Needed to raise $500k in 60 days.", solution: "Small-dollar email program with matching.", result: "$620k raised from 4,200 donors", tags: ["fundraising"] },
+  ];
+  const fakeTestimonials = [
+    { id: "1", quote: "They transformed our digital strategy and helped us win a race everyone said was unwinnable.", author_name: "Campaign Manager", author_title: "Campaign Manager", author_org: "State Senate Campaign" },
+    { id: "2", quote: "Best vendor we've worked with. On-time, on-budget, and results-driven.", author_name: "Political Director", author_title: "Political Director", author_org: "State Party Committee" },
+  ];
 
   return (
     <div>
@@ -154,6 +189,11 @@ export default function OrgProfile() {
       <div className="h-48 md:h-64 bg-black/5 relative">
         {org.cover_image && (
           <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
+        )}
+        {paid && (
+          <div className="absolute top-4 right-4 bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
+            <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" /> Premium Member
+          </div>
         )}
       </div>
 
@@ -189,7 +229,7 @@ export default function OrgProfile() {
                   )}
                 </div>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 {org.website && (
                   <a href={org.website} target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" className="rounded-full">
@@ -211,9 +251,12 @@ export default function OrgProfile() {
 
         {/* Tabs */}
         <Tabs defaultValue="about" className="mt-8">
-          <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
+          <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 overflow-x-auto">
             {[
               { value: "about", label: "About", icon: Building2 },
+              { value: "case-studies", label: "Case Studies", icon: BookOpen, premium: true },
+              { value: "testimonials", label: "Testimonials", icon: Quote, premium: true },
+              { value: "contact", label: "Contact", icon: Phone, premium: true },
               { value: "team", label: "Team", icon: Users, count: teamMembers.length },
               { value: "posts", label: "Posts", icon: FileText, count: posts.length },
               { value: "events", label: "Events", icon: Calendar, count: events.length },
@@ -222,16 +265,18 @@ export default function OrgProfile() {
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
-                className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-black/40 data-[state=active]:text-black"
+                className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-black/40 data-[state=active]:text-black whitespace-nowrap flex items-center gap-1.5"
               >
                 {tab.label}
+                {tab.premium && !paid && <span className="text-[8px] bg-black/10 px-1.5 py-0.5 rounded-full font-bold uppercase tracking-wide">Pro</span>}
                 {tab.count > 0 && (
-                  <span className="ml-1.5 text-[10px] bg-black/5 px-1.5 py-0.5 rounded-full">{tab.count}</span>
+                  <span className="text-[10px] bg-black/5 px-1.5 py-0.5 rounded-full">{tab.count}</span>
                 )}
               </TabsTrigger>
             ))}
           </TabsList>
 
+          {/* About — always free */}
           <TabsContent value="about" className="py-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
               <div className="md:col-span-2 space-y-6">
@@ -245,26 +290,14 @@ export default function OrgProfile() {
                     <h3 className="text-sm font-semibold mb-3">Values Alignment</h3>
                     <div className="flex flex-wrap gap-2">
                       {values.map(([key, label]) => (
-                        <Badge key={key} className="bg-[#48f1d0]/10 text-[#00bf63] border-0 font-medium text-xs">
-                          {label}
-                        </Badge>
-                      ))}
-                    </div>
-                  </div>
-                )}
-                {org.categories?.length > 0 && (
-                  <div>
-                    <h3 className="text-sm font-semibold mb-3">Categories</h3>
-                    <div className="flex flex-wrap gap-2">
-                      {org.categories.map((c) => (
-                        <Badge key={c} variant="outline" className="border-black/10 text-xs">{c}</Badge>
+                        <Badge key={key} className="bg-[#48f1d0]/10 text-[#00bf63] border-0 font-medium text-xs">{label}</Badge>
                       ))}
                     </div>
                   </div>
                 )}
                 {org.tags?.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold mb-3">Services & Tags</h3>
+                    <h3 className="text-sm font-semibold mb-3">Services</h3>
                     <div className="flex flex-wrap gap-2">
                       {org.tags.map((t) => (
                         <span key={t} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{t}</span>
@@ -273,27 +306,7 @@ export default function OrgProfile() {
                   </div>
                 )}
               </div>
-              <div className="space-y-6">
-                {(org.contact_email && org.show_contact_email) && (
-                  <div>
-                    <h3 className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-2">Contact</h3>
-                    <a href={`mailto:${org.contact_email}`} className="flex items-center gap-2 text-sm hover:text-[#144fd9]">
-                      <Mail className="w-4 h-4" /> {org.contact_email}
-                    </a>
-                  </div>
-                )}
-                {socials.length > 0 && (
-                  <div>
-                    <h3 className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-3">Social</h3>
-                    <div className="space-y-2">
-                      {socials.map((s) => (
-                        <a key={s.label} href={s.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-black/60 hover:text-black">
-                          <s.icon className="w-4 h-4" /> {s.label}
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
+              <div className="space-y-5">
                 <div className="flex flex-wrap gap-2">
                   {org.women_owned && <Badge className="bg-[#ffaffc]/20 text-[#eb00b0] border-0 text-xs">Women-Owned</Badge>}
                   {org.bipoc_owned && <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-xs">BIPOC-Owned</Badge>}
@@ -302,6 +315,28 @@ export default function OrgProfile() {
             </div>
           </TabsContent>
 
+          {/* Case Studies — premium */}
+          <TabsContent value="case-studies" className="py-8">
+            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Case Studies are a Premium Feature">
+              <CaseStudiesTab caseStudies={paid ? caseStudies : fakeCaseStudies} />
+            </PremiumLock>
+          </TabsContent>
+
+          {/* Testimonials — premium */}
+          <TabsContent value="testimonials" className="py-8">
+            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Client Testimonials are a Premium Feature">
+              <TestimonialsTab testimonials={paid ? testimonials : fakeTestimonials} />
+            </PremiumLock>
+          </TabsContent>
+
+          {/* Contact — premium */}
+          <TabsContent value="contact" className="py-8">
+            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Direct Contact is a Premium Feature">
+              <ContactTab org={org} user={user} />
+            </PremiumLock>
+          </TabsContent>
+
+          {/* Team */}
           <TabsContent value="team" className="py-8">
             {teamMembers.length === 0 ? (
               <p className="text-center py-12 text-black/30">No team members listed yet.</p>
