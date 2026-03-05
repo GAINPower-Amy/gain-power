@@ -106,6 +106,11 @@ export default function OrgDashboard() {
                       </Button>
                     </Link>
                   ))}
+                  <Link to={createPageUrl("OrgPremiumEdit") + `?org_id=${org.id}`}>
+                    <Button variant="outline" size="sm" className="rounded-full text-xs border-black/10 gap-1">
+                      <Star className="w-3 h-3 text-yellow-500" /> Premium Content
+                    </Button>
+                  </Link>
                 </div>
               </div>
             );
