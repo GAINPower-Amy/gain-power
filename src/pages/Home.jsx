@@ -62,19 +62,19 @@ export default function Home() {
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
             <Zap className="w-3 h-3" />
-            The Campaign Products &amp; Services Marketplace
+            Progressive Politics & Power Building
           </div>
 
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
-            Everything<br />
-            <span className="text-[#12ccf7]">Campaigns</span><br />
-            Need to Win.
+            Build Power.<br />
+            <span className="text-[#12ccf7]">Win Elections.</span><br />
+            Change Everything.
           </h1>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-md">
-              The only values-aligned marketplace for progressive campaigns — find every product, service, vendor, consultant, and tool you need, all in one place.
+              GAIN Power is the progressive movement's hub — connecting campaigns, organizers, and vendors who share a commitment to democracy, equity, and winning.
             </p>
 
             {/* Search */}
