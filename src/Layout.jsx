@@ -20,6 +20,7 @@ const NAV_ITEMS = [
   { label: "Posts", page: "Posts", icon: FileText },
   { label: "People", page: "People", icon: Users },
   { label: "Feed", page: "Feed", icon: Monitor },
+  { label: "Resources", page: "Resources", icon: BookOpen },
   {
     label: "Programs", icon: Award, children: [
       { label: "Powerful IDEA Awards", page: "ProgramIdea" },
