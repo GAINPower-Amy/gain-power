@@ -100,6 +100,9 @@ export default function Jobs() {
           {filtered.map((job) => <JobCard key={job.id} job={job} />)}
         </div>
       )}
+
+      {/* YourMembership Career Center Widget */}
+      <YMJobsWidget />
     </div>
   );
 }
