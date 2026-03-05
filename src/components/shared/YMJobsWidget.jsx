@@ -3,7 +3,7 @@ import React, { useEffect } from "react";
 export default function YMJobsWidget() {
   useEffect(() => {
     // Set the widget config
-    window.JTWidget = { code: "NkryxG6ECOCo4Rs0Uc0gSeMjjUXb5KIy" };
+    window.JTWidget = { code: "qjSMhySpRybvkITW1xnkvV0Ke85lTFEc" };
 
     // Load the script
     const script = document.createElement("script");
