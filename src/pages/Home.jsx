@@ -150,6 +150,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── FEATURED STRIP ── */}
+      <FeaturedStrip />
+
       {/* ── FEATURED ORGS ── */}
       {orgs.length > 0 && (
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
