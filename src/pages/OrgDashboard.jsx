@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
