@@ -45,21 +45,19 @@ export default function Home() {
   return (
     <div className="bg-white">
       {/* ── HERO ── */}
-      <section className="bg-black text-white relative overflow-hidden">
-        {/* Grid texture overlay */}
-        <div
-          className="absolute inset-0 opacity-[0.04]"
-          style={{
-            backgroundImage: "linear-gradient(#fff 1px, transparent 1px), linear-gradient(90deg, #fff 1px, transparent 1px)",
-            backgroundSize: "60px 60px",
-          }}
+      <section className="relative min-h-[90vh] flex flex-col justify-end text-white overflow-hidden">
+        {/* Background photo */}
+        <img
+          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80&auto=format&fit=crop"
+          alt="Campaign rally crowd"
+          className="absolute inset-0 w-full h-full object-cover object-center"
         />
+        {/* Dark gradient overlay — heavier at bottom for legibility */}
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
+        {/* Cyan accent glow */}
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#12ccf7] blur-[220px] opacity-10 pointer-events-none" />
 
-        {/* Color blobs */}
-        <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#12ccf7] blur-[200px] opacity-15 pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-[400px] h-[400px] rounded-full bg-[#12ccf7] blur-[180px] opacity-10 pointer-events-none" />
-
-        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pt-20 pb-16 md:pt-28 md:pb-20">
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 pb-16 md:pb-20 pt-32 w-full">
 
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
@@ -71,11 +69,11 @@ export default function Home() {
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
             Everything<br />
             <span className="text-[#12ccf7]">Campaigns</span><br />
-            <span className="text-white/20">Need to Win.</span>
+            Need to Win.
           </h1>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
-            <p className="text-white/50 text-base md:text-lg leading-relaxed max-w-md">
+            <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-md">
               The only values-aligned marketplace for progressive campaigns — find every product, service, vendor, consultant, and tool you need, all in one place.
             </p>
 
@@ -88,12 +86,12 @@ export default function Home() {
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
                   placeholder="Search orgs, jobs, services..."
-                  className="w-full pl-12 pr-32 py-4 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#12ccf7]/50"
-                  />
-                  <Button
+                  className="w-full pl-12 pr-32 py-4 bg-white/10 backdrop-blur-sm border border-white/20 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#12ccf7]/60"
+                />
+                <Button
                   type="submit"
                   className="absolute right-1.5 top-1/2 -translate-y-1/2 bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-5 text-xs font-bold uppercase tracking-wider"
-                  >
+                >
                   Search
                 </Button>
               </div>
