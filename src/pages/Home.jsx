@@ -293,26 +293,43 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── MISSION STRIP ── */}
-      <section className="mt-20 border-y border-black/8 bg-black/[0.02]">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 grid md:grid-cols-3 gap-10">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">Our Mission</p>
-            <p className="text-sm leading-relaxed text-black/70">
-            We built the marketplace progressive campaigns deserve — every product, service, tool, and vendor you need to run, organize, and win, curated and values-aligned.
-            </p>
-            </div>
-            <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#48f1d0] mb-3">Who We Serve</p>
-            <p className="text-sm leading-relaxed text-black/70">
-            Campaigns, ballot measures, party committees, advocacy groups, PACs, and causes of all sizes — from local school board races to national campaigns — looking for trusted, progressive vendors.
-            </p>
-            </div>
-            <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-3">What Makes Us Unique</p>
-            <p className="text-sm leading-relaxed text-black/70">
-            One place to find everything — consultants, software, creative production, field tools, fundraising platforms, research firms, and more — all vetted, all values-aligned, all progressive.
-            </p>
+      {/* ── VALUES STRIP ── */}
+      <section className="mt-20 overflow-hidden">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid md:grid-cols-3 gap-0 border border-black/10 rounded-2xl overflow-hidden">
+            {[
+              {
+                color: "#12ccf7",
+                label: "Pro-Democracy",
+                image: "https://images.unsplash.com/photo-1494172961521-33799ddd43a5?w=600&q=80&auto=format&fit=crop",
+                text: "We believe in protecting the vote, expanding access, and building the democratic infrastructure movements need to thrive.",
+              },
+              {
+                color: "#bffa30",
+                label: "Values-Aligned",
+                image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&auto=format&fit=crop",
+                text: "Every org in our directory is screened for alignment with progressive values — racial justice, climate action, gender equity, and more.",
+              },
+              {
+                color: "#eb00b0",
+                label: "Built to Win",
+                image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80&auto=format&fit=crop",
+                text: "From first-time candidates to national campaigns, GAIN Power connects you to the people, tools, and knowledge you need to succeed.",
+              },
+            ].map((v) => (
+              <div key={v.label} className="relative group overflow-hidden" style={{ minHeight: 280 }}>
+                <img
+                  src={v.image}
+                  alt={v.label}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-700 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/50 to-black/20" />
+                <div className="relative p-8 flex flex-col justify-end h-full" style={{ minHeight: 280 }}>
+                  <span className="text-[10px] font-black uppercase tracking-[0.2em] mb-2" style={{ color: v.color }}>{v.label}</span>
+                  <p className="text-white/70 text-sm leading-relaxed">{v.text}</p>
+                </div>
+              </div>
+            ))}
           </div>
         </div>
       </section>
