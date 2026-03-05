@@ -5,6 +5,7 @@ import { Search, SlidersHorizontal, X, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import JobCard from "../components/shared/JobCard";
+import YMJobsWidget from "../components/shared/YMJobsWidget";
 
 export default function Jobs() {
   const [search, setSearch] = useState("");
