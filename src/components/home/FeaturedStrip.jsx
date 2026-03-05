@@ -38,10 +38,7 @@ function SpotlightCard({ item }) {
             {item.label}
           </span>
         )}
-        <h3 className="text-white font-bold text-base leading-snug mb-2 line-clamp-2">{item.title}</h3>
-        {item.description && (
-          <p className="text-white/60 text-xs leading-relaxed mb-4 line-clamp-2">{item.description}</p>
-        )}
+        <h3 className="text-white font-bold text-base leading-snug mb-4 line-clamp-2">{item.title}</h3>
         {item.cta_text && item.cta_url && (
           isExternal ? (
             <a
