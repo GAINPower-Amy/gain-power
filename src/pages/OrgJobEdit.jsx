@@ -42,7 +42,7 @@ export default function OrgJobEdit() {
     if (!form.title) { toast.error("Title required"); return; }
     const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
-    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags };
+    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined };
 
     if (form.status === "published" && !editing) {
       if (credits <= 0) { toast.error("No job post credits. Purchase a job post first."); return; }
