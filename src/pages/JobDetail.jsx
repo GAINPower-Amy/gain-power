@@ -42,14 +42,14 @@ export default function JobDetail() {
   const [user, setUser] = useState(null);
   const [bookmarked, setBookmarked] = useState(false);
 
-  useOgMeta(job);
-
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
       if (auth) setUser(await base44.auth.me());
     })();
   }, []);
+
+  useOgMeta(job);
 
   const { data: job, isLoading } = useQuery({
     queryKey: ["job", jobId],
