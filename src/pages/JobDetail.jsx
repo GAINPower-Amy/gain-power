@@ -63,9 +63,9 @@ export default function JobDetail() {
   });
 
   const { data: bookmarks = [] } = useQuery({
-    queryKey: ["job-bookmark", jobId, user?.email],
-    queryFn: () => base44.entities.JobBookmark.filter({ job_id: jobId, user_email: user.email }),
-    enabled: !!jobId && !!user,
+    queryKey: ["job-bookmark", job?.id, user?.email],
+    queryFn: () => base44.entities.JobBookmark.filter({ job_id: job.id, user_email: user.email }),
+    enabled: !!job?.id && !!user,
   });
 
   useEffect(() => { setBookmarked(bookmarks.length > 0); }, [bookmarks]);
