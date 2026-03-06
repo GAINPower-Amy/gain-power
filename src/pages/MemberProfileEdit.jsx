@@ -85,6 +85,8 @@ export default function MemberProfileEdit() {
           current_title: ep.current_title || "",
           current_employer: ep.current_employer || "",
           twitter_url: ep.twitter_url || "",
+          bluesky_url: ep.bluesky_url || "",
+          substack_url: ep.substack_url || "",
           website_url: ep.website_url || "",
           skills: ep.skills || [],
           values_pro_democracy: ep.values_pro_democracy || false,
