@@ -56,6 +56,7 @@ import Events from './pages/Events';
 import Feed from './pages/Feed';
 import GuideDetail from './pages/GuideDetail';
 import Home from './pages/Home';
+import HonoraryCouncil from './pages/HonoraryCouncil';
 import JobDetail from './pages/JobDetail';
 import Jobs from './pages/Jobs';
 import Join from './pages/Join';
@@ -78,7 +79,6 @@ import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import Resources from './pages/Resources';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
-import HonoraryCouncil from './pages/HonoraryCouncil';
 import __Layout from './Layout.jsx';
 
 
@@ -92,6 +92,7 @@ export const PAGES = {
     "Feed": Feed,
     "GuideDetail": GuideDetail,
     "Home": Home,
+    "HonoraryCouncil": HonoraryCouncil,
     "JobDetail": JobDetail,
     "Jobs": Jobs,
     "Join": Join,
@@ -114,7 +115,6 @@ export const PAGES = {
     "Resources": Resources,
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
-    "HonoraryCouncil": HonoraryCouncil,
 }
 
 export const pagesConfig = {

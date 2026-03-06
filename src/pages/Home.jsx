@@ -77,12 +77,18 @@ export default function Home() {
 
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
+            Fight.<br />
             <span className="text-[#12ccf7]">GAIN Power.</span><br />
             Change Everything.
           </h1>
-          <p className="mt-6 text-white/70 text-base md:text-lg font-semibold uppercase tracking-wide max-w-xl">
-            Professional Community &amp; Resources to Govern, Win Elections, Legislative &amp; Judicial Fights.
-          </p>
+          <div className="mt-6 max-w-xl space-y-1">
+            <p className="text-white/80 text-base md:text-lg font-semibold leading-snug">
+              Professional Community &amp; Resources to Win.
+            </p>
+            <p className="text-white/60 text-sm md:text-base leading-relaxed">
+              Impact Democracy, Elections, and Advocacy. Our Community Runs Electoral, Legislative &amp; Judicial Campaigns.
+            </p>
+          </div>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-md">
