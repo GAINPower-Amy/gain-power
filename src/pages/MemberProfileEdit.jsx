@@ -277,6 +277,8 @@ export default function MemberProfileEdit() {
             <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
             <Input value={screening.linkedin_url} onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })} placeholder="LinkedIn URL" className="rounded-lg" />
             <Input value={profile.twitter_url} onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value })} placeholder="X / Twitter URL" className="rounded-lg" />
+            <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL (e.g. https://bsky.app/profile/yourhandle)" className="rounded-lg" />
+            <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
             <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
           </div>
 
