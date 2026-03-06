@@ -7,7 +7,7 @@ import moment from "moment";
 export default function PostCard({ post }) {
   return (
     <Link
-      to={createPageUrl("PostDetail") + `?id=${post.id}`}
+      to={createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`)}
       className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300"
     >
       {post.featured_image && (

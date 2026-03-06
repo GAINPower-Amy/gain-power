@@ -22,7 +22,7 @@ const LOCATION_LABELS = {
 export default function JobCard({ job }) {
   return (
     <Link
-      to={createPageUrl("JobDetail") + `?id=${job.id}`}
+      to={createPageUrl("JobDetail") + (job.slug ? `?slug=${job.slug}` : `?id=${job.id}`)}
       className="group block bg-white border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-md transition-all duration-300"
     >
       <div className="flex gap-4">

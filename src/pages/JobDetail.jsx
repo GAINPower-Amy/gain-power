@@ -39,6 +39,7 @@ function useOgMeta(job) {
 export default function JobDetail() {
   const urlParams = new URLSearchParams(window.location.search);
   const jobId = urlParams.get("id");
+  const jobSlug = urlParams.get("slug");
   const [user, setUser] = useState(null);
   const [bookmarked, setBookmarked] = useState(false);
 
@@ -52,9 +53,13 @@ export default function JobDetail() {
   useOgMeta(job);
 
   const { data: job, isLoading } = useQuery({
-    queryKey: ["job", jobId],
-    queryFn: async () => { const r = await base44.entities.Job.filter({ id: jobId }); return r[0]; },
-    enabled: !!jobId,
+    queryKey: ["job", jobId || jobSlug],
+    queryFn: async () => {
+      const filter = jobSlug ? { slug: jobSlug } : { id: jobId };
+      const r = await base44.entities.Job.filter(filter);
+      return r[0];
+    },
+    enabled: !!(jobId || jobSlug),
   });
 
   const { data: bookmarks = [] } = useQuery({

@@ -10,11 +10,16 @@ import moment from "moment";
 export default function PostDetail() {
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get("id");
+  const postSlug = urlParams.get("slug");
 
   const { data: post, isLoading } = useQuery({
-    queryKey: ["post", postId],
-    queryFn: async () => { const r = await base44.entities.Post.filter({ id: postId }); return r[0]; },
-    enabled: !!postId,
+    queryKey: ["post", postId || postSlug],
+    queryFn: async () => {
+      const filter = postSlug ? { slug: postSlug } : { id: postId };
+      const r = await base44.entities.Post.filter(filter);
+      return r[0];
+    },
+    enabled: !!(postId || postSlug),
   });
 
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-64 bg-black/5 rounded" /></div></div>;
