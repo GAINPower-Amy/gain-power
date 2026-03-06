@@ -54,7 +54,7 @@ export default function Home() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover object-center"
         >
-          <source src="https://www.dropbox.com/scl/fi/pypar19vyc33agxm4taex/bright-Balloon-drop-24-for.mp4?rlkey=bfe5w7l84g3ewm6y8yjm2qubr&st=s7mkbdjj&raw=1" type="video/mp4" />
+          <source src="https://www.dropbox.com/scl/fi/am07wbqi0glwrh2riyxvf/No-Kings-Boston-clip.mov?rlkey=lag6ip7svymz9dsjk0puhpfkb&st=48au7dg0&raw=1" type="video/mp4" />
           {/* Fallback image */}
           <img
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
