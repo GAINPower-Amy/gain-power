@@ -62,6 +62,8 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
         </video>
+        {/* Dark overlay for text legibility */}
+        <div className="absolute inset-0 bg-black/50 pointer-events-none" />
         {/* Cyan accent glow */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#12ccf7] blur-[220px] opacity-10 pointer-events-none" />
 
