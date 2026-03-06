@@ -82,7 +82,7 @@ export default function Home() {
             <span className="text-[#12ccf7]">Win Elections.</span>
           </h1>
           <p className="mt-4 text-white/80 text-xl md:text-2xl font-semibold uppercase tracking-wide">
-            Find the Community &amp; Resources to Change Everything and GAIN Power.
+            Build Community. Talent &amp; Resources<br />to Change Everything and GAIN Power.
           </p>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
