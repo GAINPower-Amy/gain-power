@@ -3,15 +3,26 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Search, MapPin, UserPlus } from "lucide-react";
+import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
+
+const VALUES_FILTERS = [
+  { key: "values_pro_democracy", label: "Pro-Democracy" },
+  { key: "values_reproductive_freedom", label: "Reproductive Freedom" },
+  { key: "values_union_friendly", label: "Union-Friendly" },
+  { key: "values_climate_action", label: "Climate Action" },
+  { key: "values_racial_justice", label: "Racial Justice" },
+  { key: "values_gender_equity", label: "Gender Equity" },
+];
 
 export default function People() {
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
   const [search, setSearch] = useState("");
+  const [locationFilter, setLocationFilter] = useState("");
+  const [activeValues, setActiveValues] = useState([]);
+  const [showFilters, setShowFilters] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -30,17 +41,38 @@ export default function People() {
     enabled: !!user,
   });
 
+  const toggleValue = (key) => {
+    setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
+  };
+
   const filtered = useMemo(() => {
-    if (!search.trim()) return members;
-    const q = search.toLowerCase();
-    return members.filter((m) =>
-      m.full_name?.toLowerCase().includes(q) ||
-      m.current_title?.toLowerCase().includes(q) ||
-      m.current_employer?.toLowerCase().includes(q) ||
-      m.location?.toLowerCase().includes(q) ||
-      m.skills?.some((s) => s.toLowerCase().includes(q))
-    );
-  }, [members, search]);
+    let result = [...members];
+    if (search.trim()) {
+      const q = search.toLowerCase();
+      result = result.filter((m) =>
+        m.full_name?.toLowerCase().includes(q) ||
+        m.current_title?.toLowerCase().includes(q) ||
+        m.current_employer?.toLowerCase().includes(q) ||
+        m.location?.toLowerCase().includes(q) ||
+        m.skills?.some((s) => s.toLowerCase().includes(q))
+      );
+    }
+    if (locationFilter.trim()) {
+      const loc = locationFilter.toLowerCase();
+      result = result.filter((m) => m.location?.toLowerCase().includes(loc));
+    }
+    if (activeValues.length > 0) {
+      result = result.filter((m) => activeValues.every((v) => m[v]));
+    }
+    return result;
+  }, [members, search, locationFilter, activeValues]);
+
+  const activeFilterCount = [locationFilter.trim() !== "", activeValues.length > 0].filter(Boolean).length;
+
+  const resetFilters = () => {
+    setLocationFilter("");
+    setActiveValues([]);
+  };
 
   // Gate unapproved members
   if (user && myProfile === undefined) {
@@ -71,15 +103,75 @@ export default function People() {
         </Link>
       </div>
 
-      <div className="relative mb-8">
-        <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-        <Input
-          value={search}
-          onChange={(e) => setSearch(e.target.value)}
-          placeholder="Search by name, title, skills, or location..."
-          className="pl-11 rounded-full bg-black/[0.02] border-black/10 focus:border-black/30"
-        />
+      {/* Search + Filters */}
+      <div className="flex gap-3 mb-4">
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+          <Input
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search by name, title, skills, or location..."
+            className="pl-11 rounded-full bg-black/[0.02] border-black/10 focus:border-black/30"
+          />
+        </div>
+        <Button
+          variant="outline"
+          size="sm"
+          onClick={() => setShowFilters(!showFilters)}
+          className="rounded-full border-black/10 flex items-center gap-2 shrink-0"
+        >
+          <SlidersHorizontal className="w-4 h-4" />
+          Filters
+          {activeFilterCount > 0 && (
+            <span className="bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
+              {activeFilterCount}
+            </span>
+          )}
+        </Button>
       </div>
+
+      {showFilters && (
+        <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-4">
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Location</label>
+            <div className="relative w-full sm:w-64">
+              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-black/30" />
+              <input
+                type="text"
+                value={locationFilter}
+                onChange={(e) => setLocationFilter(e.target.value)}
+                placeholder="e.g. New York, Texas..."
+                className="w-full pl-8 pr-4 py-2 border border-black/10 rounded-lg text-sm focus:outline-none focus:border-black/30"
+              />
+            </div>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
+            <div className="flex flex-wrap gap-2">
+              {VALUES_FILTERS.map(({ key, label }) => (
+                <button
+                  key={key}
+                  onClick={() => toggleValue(key)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                    activeValues.includes(key)
+                      ? "bg-black text-white border-black"
+                      : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+          {activeFilterCount > 0 && (
+            <button onClick={resetFilters} className="text-sm text-red-500 hover:text-red-700">
+              Clear all filters
+            </button>
+          )}
+        </div>
+      )}
+
+      <p className="text-xs text-black/40 mb-4">{filtered.length} member{filtered.length !== 1 ? "s" : ""}</p>
 
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -123,6 +215,13 @@ export default function People() {
                       <span key={s} className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full">{s}</span>
                     ))}
                     {member.skills.length > 3 && <span className="text-[10px] text-black/30">+{member.skills.length - 3}</span>}
+                  </div>
+                )}
+                {activeValues.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-2">
+                    {VALUES_FILTERS.filter(({ key }) => member[key] && activeValues.includes(key)).map(({ key, label }) => (
+                      <span key={key} className="text-[10px] bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-0.5 rounded-full font-medium">{label}</span>
+                    ))}
                   </div>
                 )}
               </div>
