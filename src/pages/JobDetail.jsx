@@ -42,6 +42,8 @@ export default function JobDetail() {
   const [user, setUser] = useState(null);
   const [bookmarked, setBookmarked] = useState(false);
 
+  useOgMeta(job);
+
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
