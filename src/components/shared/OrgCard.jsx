@@ -86,6 +86,20 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 <span className="text-[10px] text-[#00bf63] font-medium">Remote</span>
               )}
             </div>
+
+            {org.tags?.length > 0 && (
+              <div className="flex flex-wrap gap-1.5 mt-3">
+                {org.tags.slice(0, 5).map((tag) => (
+                  <button
+                    key={tag}
+                    onClick={(e) => handleTagClick(e, tag)}
+                    className="text-[10px] px-2 py-0.5 rounded-full bg-black/5 text-black/50 hover:bg-black/10 hover:text-black transition-colors"
+                  >
+                    {tag}
+                  </button>
+                ))}
+              </div>
+            )}
           </div>
         </div>
       </Link>
