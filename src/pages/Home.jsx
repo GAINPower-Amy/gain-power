@@ -46,12 +46,22 @@ export default function Home() {
     <div className="bg-white">
       {/* ── HERO ── */}
       <section className="relative min-h-[90vh] flex flex-col justify-end text-white overflow-hidden">
-        {/* Background photo */}
-        <img
-          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
-          alt="RootsCamp community hands"
+        {/* Background video */}
+        <video
+          autoPlay
+          muted
+          loop
+          playsInline
           className="absolute inset-0 w-full h-full object-cover object-center"
-        />
+        >
+          <source src="https://drive.google.com/uc?export=download&id=18UQa9wfVZgESqYzcZWuR3psMVNtrLg2b" type="video/mp4" />
+          {/* Fallback image */}
+          <img
+            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
+            alt="RootsCamp community hands"
+            className="absolute inset-0 w-full h-full object-cover object-center"
+          />
+        </video>
         {/* Dark gradient overlay — heavier at bottom for legibility */}
         <div className="absolute inset-0 bg-gradient-to-t from-black via-black/60 to-black/20" />
         {/* Cyan accent glow */}
