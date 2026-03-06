@@ -54,7 +54,7 @@ export default function Home() {
           playsInline
           className="absolute inset-0 w-full h-full object-cover object-center"
         >
-          <source src="https://www.dropbox.com/scl/fi/gj6dfib0vm65gj33ga573/Shorter-Black-and-White-No-kings-boston-video-clip.mp4?rlkey=xddeyxrb3mx2x58y6sh90inoa&st=ivac68cx&raw=1" type="video/mp4" />
+          <source src="https://www.dropbox.com/scl/fi/nu6z0v25ukzcwe0jba041/Black-and-White-with-fade-screen-No-kings-boston-video-clip.mp4?rlkey=lbgy7gdci5k06rgrw8k12crkg&st=x81es1bc&raw=1" type="video/mp4" />
           {/* Fallback image */}
           <img
             src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
