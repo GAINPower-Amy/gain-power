@@ -43,6 +43,8 @@ export default function PostDetail() {
     enabled: !!(postId || postSlug),
   });
 
+  useOgMeta(post);
+
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!post) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><FileText className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Post not found.</p></div>;
 
