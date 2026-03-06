@@ -76,7 +76,7 @@ export default function JobDetail() {
       if (bookmarks[0]) await base44.entities.JobBookmark.delete(bookmarks[0].id);
       setBookmarked(false);
     } else {
-      await base44.entities.JobBookmark.create({ job_id: jobId, user_email: user.email });
+      await base44.entities.JobBookmark.create({ job_id: job.id, user_email: user.email });
       setBookmarked(true);
     }
   };
