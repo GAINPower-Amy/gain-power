@@ -48,8 +48,8 @@ export default function Home() {
       <section className="relative min-h-[90vh] flex flex-col justify-end text-white overflow-hidden">
         {/* Background photo */}
         <img
-          src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80&auto=format&fit=crop"
-          alt="Campaign rally crowd"
+          src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
+          alt="RootsCamp community hands"
           className="absolute inset-0 w-full h-full object-cover object-center"
         />
         {/* Dark gradient overlay — heavier at bottom for legibility */}
