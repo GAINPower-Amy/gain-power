@@ -68,8 +68,17 @@ export default function OrgJobEdit() {
 
   const handleEdit = (j) => {
     setEditing(j.id);
-    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
+    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
     setShowForm(true);
+  };
+
+  const handleImageUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploadingImage(true);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    setForm((f) => ({ ...f, share_image: file_url }));
+    setUploadingImage(false);
   };
 
   const handleDelete = async (id) => { await base44.entities.Job.delete(id); queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] }); toast.success("Deleted"); };
