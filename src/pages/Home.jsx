@@ -62,8 +62,6 @@ export default function Home() {
             className="absolute inset-0 w-full h-full object-cover object-center"
           />
         </video>
-        {/* Subtle bottom fade only for text legibility */}
-        <div className="absolute bottom-0 left-0 right-0 h-1/2 bg-gradient-to-t from-black/50 to-transparent" />
         {/* Cyan accent glow */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#12ccf7] blur-[220px] opacity-10 pointer-events-none" />
 
