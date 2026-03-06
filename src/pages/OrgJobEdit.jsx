@@ -113,6 +113,17 @@ export default function OrgJobEdit() {
             <div><Label>Compensation Range</Label><Input value={form.compensation_range} onChange={(e) => setForm({ ...form, compensation_range: e.target.value })} placeholder="e.g. $60k-$80k" className="mt-1 rounded-lg" /></div>
           </div>
           <div><Label>How to Apply (URL or email)</Label><Input value={form.how_to_apply} onChange={(e) => setForm({ ...form, how_to_apply: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div>
+            <Label>Social Share Image <span className="text-black/30 font-normal">(for LinkedIn, Twitter previews — recommended 1200×627px)</span></Label>
+            <div className="mt-1 flex items-center gap-3">
+              {form.share_image && <img src={form.share_image} alt="Share preview" className="w-32 h-16 object-cover rounded-lg border border-black/10" />}
+              <label className="cursor-pointer px-3 py-2 border border-black/10 rounded-lg text-sm hover:bg-black/5 transition-colors">
+                {uploadingImage ? "Uploading..." : form.share_image ? "Replace Image" : "Upload Image"}
+                <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploadingImage} />
+              </label>
+              {form.share_image && <button onClick={() => setForm((f) => ({ ...f, share_image: "" }))} className="text-xs text-red-500 hover:text-red-700">Remove</button>}
+            </div>
+          </div>
           <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="expired">Expired</SelectItem></SelectContent></Select></div>
           <div className="flex gap-2">
