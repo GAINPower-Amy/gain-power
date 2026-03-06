@@ -63,7 +63,7 @@ export default function Home() {
           />
         </video>
         {/* Dark gradient overlay — heavier at bottom for legibility */}
-        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
         {/* Cyan accent glow */}
         <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#12ccf7] blur-[220px] opacity-10 pointer-events-none" />
 
