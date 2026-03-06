@@ -3,12 +3,12 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal, X, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import OrgCard from "../components/shared/OrgCard";
 
-const ORG_TYPES = [
+// Vendor/services types (consultants, firms, freelancers)
+const VENDOR_TYPES = [
   { value: "political_consulting", label: "Political Consulting" },
   { value: "tech_data_vendor", label: "Tech / Data" },
   { value: "creative_media_vendor", label: "Creative / Media" },
@@ -16,28 +16,62 @@ const ORG_TYPES = [
   { value: "fundraising_vendor", label: "Fundraising" },
   { value: "field_organizing_vendor", label: "Field / Organizing" },
   { value: "training_coaching", label: "Training / Coaching" },
-  { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy" },
   { value: "other", label: "Other" },
+];
+
+// Organization/cause types (nonprofits, campaigns, committees)
+const ORG_CAUSE_TYPES = [
+  { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy" },
+  { value: "candidate_campaign", label: "Candidate Campaign" },
+  { value: "party_committee", label: "Party Committee" },
+  { value: "pac_super_pac", label: "PAC / Super PAC" },
+  { value: "voter_education_registration", label: "Voter Education & Registration" },
+];
+
+const VENDOR_TYPE_KEYS = new Set(VENDOR_TYPES.map((t) => t.value));
+const ORG_CAUSE_TYPE_KEYS = new Set(ORG_CAUSE_TYPES.map((t) => t.value));
+
+const VALUES_FILTERS = [
+  { key: "values_pro_democracy", label: "Pro-Democracy" },
+  { key: "values_reproductive_freedom", label: "Reproductive Freedom" },
+  { key: "values_union_friendly", label: "Union-Friendly" },
+  { key: "values_climate_action", label: "Climate Action" },
+  { key: "values_racial_justice", label: "Racial Justice" },
+  { key: "values_gender_equity", label: "Gender Equity" },
 ];
 
 export default function Directory() {
   const urlParams = new URLSearchParams(window.location.search);
+  const [tab, setTab] = useState("vendors"); // "vendors" | "orgs"
   const [search, setSearch] = useState(urlParams.get("q") || "");
   const [orgType, setOrgType] = useState("all");
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
   const [bipocOwned, setBipocOwned] = useState(false);
+  const [locationFilter, setLocationFilter] = useState("");
+  const [activeValues, setActiveValues] = useState([]); // array of value keys
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["directory-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 200),
+    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 300),
   });
 
+  // Split orgs into vendors vs org/causes
+  const vendorOrgs = useMemo(() => orgs.filter((o) => VENDOR_TYPE_KEYS.has(o.org_type) || (!VENDOR_TYPE_KEYS.has(o.org_type) && !ORG_CAUSE_TYPE_KEYS.has(o.org_type) && o.org_type !== undefined)), [orgs]);
+  const causeOrgs = useMemo(() => orgs.filter((o) => ORG_CAUSE_TYPE_KEYS.has(o.org_type)), [orgs]);
+
+  const sourceList = tab === "vendors" ? vendorOrgs : causeOrgs;
+  const typeOptions = tab === "vendors" ? VENDOR_TYPES : ORG_CAUSE_TYPES;
+
+  const toggleValue = (key) => {
+    setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
+  };
+
   const filtered = useMemo(() => {
-    let result = [...orgs];
+    let result = [...sourceList];
     if (search) {
       const q = search.toLowerCase();
       result = result.filter(
@@ -50,22 +84,39 @@ export default function Directory() {
       );
     }
     if (orgType !== "all") result = result.filter((o) => o.org_type === orgType);
+    if (locationFilter.trim()) {
+      const loc = locationFilter.toLowerCase();
+      result = result.filter((o) => o.primary_location?.toLowerCase().includes(loc));
+    }
     if (remoteOnly) result = result.filter((o) => o.remote_only);
     if (verifiedOnly) result = result.filter((o) => o.is_verified);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
+    if (activeValues.length > 0) {
+      result = result.filter((o) => activeValues.every((v) => o[v]));
+    }
 
     if (sortBy === "featured") {
       result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
     } else if (sortBy === "newest") {
       result.sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
     } else {
-      result.sort((a, b) => a.org_name.localeCompare(b.org_name));
+      result.sort((a, b) => a.org_name?.localeCompare(b.org_name));
     }
     return result;
-  }, [orgs, search, orgType, remoteOnly, verifiedOnly, womenOwned, bipocOwned, sortBy]);
+  }, [sourceList, search, orgType, locationFilter, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
 
-  const activeFilters = [orgType !== "all", remoteOnly, verifiedOnly, womenOwned, bipocOwned].filter(Boolean).length;
+  const activeFilters = [orgType !== "all", remoteOnly, verifiedOnly, womenOwned, bipocOwned, locationFilter.trim() !== "", activeValues.length > 0].filter(Boolean).length;
+
+  const resetFilters = () => {
+    setOrgType("all");
+    setRemoteOnly(false);
+    setVerifiedOnly(false);
+    setWomenOwned(false);
+    setBipocOwned(false);
+    setLocationFilter("");
+    setActiveValues([]);
+  };
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -73,6 +124,22 @@ export default function Directory() {
       <div className="mb-8">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Directory</h1>
         <p className="text-black/50 mt-2">Organizations serving Democratic and progressive campaigns and causes</p>
+      </div>
+
+      {/* Tab Toggle */}
+      <div className="flex gap-1 bg-black/[0.04] rounded-xl p-1 mb-6 w-fit">
+        <button
+          onClick={() => { setTab("vendors"); setOrgType("all"); }}
+          className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${tab === "vendors" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}
+        >
+          Vendors & Services
+        </button>
+        <button
+          onClick={() => { setTab("orgs"); setOrgType("all"); }}
+          className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${tab === "orgs" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}
+        >
+          Orgs & Causes
+        </button>
       </div>
 
       {/* Search + Filter Bar */}
@@ -119,40 +186,83 @@ export default function Directory() {
 
       {/* Filters Panel */}
       {showFilters && (
-        <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-4">
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Organization Type</label>
-            <Select value={orgType} onValueChange={setOrgType}>
-              <SelectTrigger className="mt-2 rounded-lg border-black/10">
-                <SelectValue placeholder="All Types" />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All Types</SelectItem>
-                {ORG_TYPES.map((t) => (
-                  <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+        <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-5">
+          <div className="grid sm:grid-cols-2 gap-5">
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">
+                {tab === "vendors" ? "Vendor Type" : "Organization Type"}
+              </label>
+              <Select value={orgType} onValueChange={setOrgType}>
+                <SelectTrigger className="mt-2 rounded-lg border-black/10">
+                  <SelectValue placeholder="All Types" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All Types</SelectItem>
+                  {typeOptions.map((t) => (
+                    <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Location</label>
+              <input
+                type="text"
+                value={locationFilter}
+                onChange={(e) => setLocationFilter(e.target.value)}
+                placeholder="e.g. New York, Texas, National..."
+                className="mt-2 w-full px-3 py-2 border border-black/10 rounded-lg text-sm focus:outline-none focus:border-black/30"
+              />
+            </div>
           </div>
-          <div className="flex flex-wrap gap-6">
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox checked={remoteOnly} onCheckedChange={setRemoteOnly} /> Remote Only
-            </label>
+
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
+            <div className="flex flex-wrap gap-2">
+              {VALUES_FILTERS.map(({ key, label }) => (
+                <button
+                  key={key}
+                  onClick={() => toggleValue(key)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                    activeValues.includes(key)
+                      ? "bg-black text-white border-black"
+                      : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                  }`}
+                >
+                  {label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap gap-6 border-t border-black/5 pt-4">
+            {tab === "vendors" && (
+              <>
+                <label className="flex items-center gap-2 text-sm">
+                  <Checkbox checked={remoteOnly} onCheckedChange={setRemoteOnly} /> Remote Only
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <Checkbox checked={womenOwned} onCheckedChange={setWomenOwned} /> Women-Owned
+                </label>
+                <label className="flex items-center gap-2 text-sm">
+                  <Checkbox checked={bipocOwned} onCheckedChange={setBipocOwned} /> BIPOC-Owned
+                </label>
+              </>
+            )}
             <label className="flex items-center gap-2 text-sm">
               <Checkbox checked={verifiedOnly} onCheckedChange={setVerifiedOnly} /> Verified
             </label>
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox checked={womenOwned} onCheckedChange={setWomenOwned} /> Women-Owned
-            </label>
-            <label className="flex items-center gap-2 text-sm">
-              <Checkbox checked={bipocOwned} onCheckedChange={setBipocOwned} /> BIPOC-Owned
-            </label>
+            {activeFilters > 0 && (
+              <button onClick={resetFilters} className="text-sm text-red-500 hover:text-red-700 ml-auto">
+                Clear all filters
+              </button>
+            )}
           </div>
         </div>
       )}
 
       {/* Results */}
-      <p className="text-xs text-black/40 mb-4">{filtered.length} organization{filtered.length !== 1 ? "s" : ""}</p>
+      <p className="text-xs text-black/40 mb-4">{filtered.length} {tab === "vendors" ? "vendor" : "organization"}{filtered.length !== 1 ? "s" : ""}</p>
 
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -163,12 +273,12 @@ export default function Directory() {
       ) : filtered.length === 0 ? (
         <div className="text-center py-20">
           <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-          <p className="mt-4 text-black/40">No organizations found matching your criteria.</p>
+          <p className="mt-4 text-black/40">No {tab === "vendors" ? "vendors" : "organizations"} found matching your criteria.</p>
         </div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((org) => (
-            <OrgCard key={org.id} org={org} />
+            <OrgCard key={org.id} org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} />
           ))}
         </div>
       )}
