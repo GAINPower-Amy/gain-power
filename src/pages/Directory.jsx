@@ -278,7 +278,7 @@ export default function Directory() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((org) => (
-            <OrgCard key={org.id} org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} />
+            <OrgCard key={org.id} org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
           ))}
         </div>
       )}
