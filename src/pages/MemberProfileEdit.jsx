@@ -44,6 +44,8 @@ export default function MemberProfileEdit() {
     current_title: "",
     current_employer: "",
     twitter_url: "",
+    bluesky_url: "",
+    substack_url: "",
     website_url: "",
     skills: [],
     values_pro_democracy: false,
