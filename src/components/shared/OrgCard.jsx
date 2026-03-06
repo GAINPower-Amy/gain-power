@@ -20,7 +20,19 @@ const ORG_TYPE_LABELS = {
   other: "Other",
 };
 
-export default function OrgCard({ org, showDonate = false }) {
+export default function OrgCard({ org, showDonate = false, onTagClick }) {
+  const navigate = useNavigate();
+
+  const handleTagClick = (e, tag) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (onTagClick) {
+      onTagClick(tag);
+    } else {
+      navigate(createPageUrl("Directory") + `?q=${encodeURIComponent(tag)}`);
+    }
+  };
+
   return (
     <div className="group block bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 hover:shadow-lg transition-all duration-300 flex flex-col">
       <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="block">
