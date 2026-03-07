@@ -15,26 +15,7 @@ import moment from "moment";
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
 
-function useOgMeta(job) {
-  useEffect(() => {
-    if (!job) return;
-    const setMeta = (property, content) => {
-      let el = document.querySelector(`meta[property="${property}"]`);
-      if (!el) { el = document.createElement("meta"); el.setAttribute("property", property); document.head.appendChild(el); }
-      el.setAttribute("content", content);
-    };
-    const title = `${job.title}${job.org_name ? ` — ${job.org_name}` : ""} | GAINPower Jobs`;
-    const desc = job.description ? job.description.replace(/[#*>\-`]/g, "").slice(0, 200) : "Apply now on GAINPower.";
-    const image = job.share_image || job.org_logo || "https://gainpower.org/og-default.jpg";
-    setMeta("og:title", title);
-    setMeta("og:description", desc);
-    setMeta("og:image", image);
-    setMeta("og:url", window.location.href);
-    setMeta("og:type", "website");
-    document.title = title;
-    return () => { document.title = "GAINPower"; };
-  }, [job]);
-}
+import PageMeta from "../components/shared/PageMeta";
 
 export default function JobDetail() {
   const urlParams = new URLSearchParams(window.location.search);

@@ -7,26 +7,7 @@ import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 
-function useOgMeta(post) {
-  React.useEffect(() => {
-    if (!post) return;
-    const setMeta = (property, content) => {
-      let el = document.querySelector(`meta[property="${property}"]`);
-      if (!el) { el = document.createElement("meta"); el.setAttribute("property", property); document.head.appendChild(el); }
-      el.setAttribute("content", content);
-    };
-    const title = `${post.title}${post.org_name ? ` — ${post.org_name}` : ""} | GAINPower`;
-    const desc = post.body ? post.body.replace(/[#*>\-`]/g, "").slice(0, 200) : "Read on GAINPower.";
-    const image = post.share_image || post.featured_image || "https://gainpower.org/og-default.jpg";
-    setMeta("og:title", title);
-    setMeta("og:description", desc);
-    setMeta("og:image", image);
-    setMeta("og:url", window.location.href);
-    setMeta("og:type", "article");
-    document.title = title;
-    return () => { document.title = "GAINPower"; };
-  }, [post]);
-}
+import PageMeta from "../components/shared/PageMeta";
 
 export default function PostDetail() {
   const urlParams = new URLSearchParams(window.location.search);
