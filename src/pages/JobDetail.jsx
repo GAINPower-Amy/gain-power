@@ -31,8 +31,6 @@ export default function JobDetail() {
     })();
   }, []);
 
-  useOgMeta(job);
-
   const { data: job, isLoading } = useQuery({
     queryKey: ["job", jobId || jobSlug],
     queryFn: async () => {
