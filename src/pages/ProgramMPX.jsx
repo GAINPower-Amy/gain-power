@@ -188,29 +188,14 @@ export default function ProgramMPX() {
         </div>
       </section>
 
-      {/* ── CTA ── */}
-      <section className="bg-black text-white">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Ready to build a stronger team?</p>
-            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-white leading-tight">
-              Schedule a<br /><span className="text-[#12ccf7]">Consultation.</span>
-            </h2>
-            <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
-              Connect with MPX to learn how payroll, benefits, and HR infrastructure can help your organization hire stronger and compete better.
-            </p>
-          </div>
-          <div className="flex flex-col gap-3 shrink-0">
-            <button onClick={openForm}>
-              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider w-full">
-                Get Started with MPX
-              </Button>
-            </button>
-            <a href="https://mpxprofessional.com/" target="_blank" rel="noopener noreferrer" className="text-center text-white/40 text-xs hover:text-white/70 transition-colors">
-              Visit mpxprofessional.com →
-            </a>
-          </div>
-        </div>
+      {/* ── INTEREST FORM ── */}
+      <section id="interest-form" className="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-20">
+        <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-3">Get Started</p>
+        <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-2">GAIN × MPX Interest Form</h2>
+        <p className="text-black/50 text-sm leading-relaxed max-w-2xl mb-10">
+          Fill out the form below and earn a <strong>10% discount on your first 6 months</strong> of MPX's suite of professional employment services.
+        </p>
+        <MPXForm />
       </section>
 
     </div>
