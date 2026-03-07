@@ -26,8 +26,7 @@ export default function MPXForm() {
   }
 
   return (
-    <div className="grid md:grid-cols-5 gap-10 items-start">
-      {/* Form */}
+    <div>
       <form
         action={FORM_ACTION}
         name="form"
@@ -36,7 +35,7 @@ export default function MPXForm() {
         acceptCharset="UTF-8"
         encType="multipart/form-data"
         onSubmit={() => setTimeout(() => setSubmitted(true), 500)}
-        className="md:col-span-3 space-y-5"
+        className="space-y-5"
       >
         <input type="hidden" name="zf_referrer_name" value="GAINPower" />
         <input type="hidden" name="zf_redirect_url" value="" />
