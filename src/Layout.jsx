@@ -307,6 +307,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("ProgramIdea")} className="block text-sm text-white/50 hover:text-white">IDEA Awards</Link>
                 <Link to={createPageUrl("ProgramRootsCamp")} className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to={createPageUrl("ProgramCareerFairs")} className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
+                <Link to={createPageUrl("ProgramMPX")} className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
               </div>
             </div>
             <div>
