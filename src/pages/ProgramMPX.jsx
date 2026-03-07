@@ -11,6 +11,10 @@ export default function ProgramMPX() {
 
       {/* ── HERO ── */}
       <section className="relative bg-black text-white overflow-hidden">
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80" alt="" className="w-full h-full object-cover opacity-20" />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        </div>
         <div className="absolute top-0 right-0 w-[600px] h-[400px] rounded-full bg-[#12ccf7] blur-[200px] opacity-10 pointer-events-none" />
         <div className="max-w-5xl mx-auto px-4 sm:px-6 py-20 md:py-28 relative">
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
