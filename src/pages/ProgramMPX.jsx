@@ -1,16 +1,7 @@
 import React from "react";
 import { ArrowRight, CheckCircle, Users, Shield, Heart, TrendingUp, Building2, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
-
-const FORM_URL = "https://forms.zohopublic.com/crmuser436/form/MPXReferralPage/formperma/clT8cng823O5bF4S4rAwbryg8OV9htnrKGpRE8vot0c";
-
-function openForm() {
-  const width = 700;
-  const height = 648;
-  const left = (screen.width - width) / 2;
-  const top = (screen.height - height) / 2;
-  window.open(FORM_URL, null, `width=${width},height=${height},left=${left},top=${top},toolbar=0,location=0,status=1,scrollbars=1,resizable=1`);
-}
+import MPXForm from "../components/mpx/MPXForm";
 
 export default function ProgramMPX() {
   return (
