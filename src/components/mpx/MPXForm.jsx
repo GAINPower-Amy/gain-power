@@ -116,24 +116,10 @@ export default function MPXForm() {
         </Button>
       </form>
 
-      {/* QR + Sidebar */}
-      <div className="md:col-span-2 space-y-6 sticky top-24">
-        <div className="border border-black/10 rounded-2xl p-6 text-center">
-          <p className="text-xs font-bold uppercase tracking-wider text-black/40 mb-3">Scan to fill out on mobile</p>
-          <img
-            src={QR_CODE}
-            alt="GAIN × MPX Interest Form QR Code"
-            className="w-40 h-40 mx-auto rounded-xl"
-          />
-          <p className="text-xs text-black/40 mt-3">GAIN × MPX Interest Form</p>
-        </div>
-        <div className="bg-black text-white rounded-2xl p-6">
-          <p className="text-[10px] font-bold uppercase tracking-widest text-[#12ccf7] mb-2">Exclusive offer</p>
-          <p className="text-2xl font-black uppercase leading-tight mb-2">10% off<br />first 6 months</p>
-          <p className="text-white/50 text-xs leading-relaxed">
-            Submit this form to unlock an exclusive GAIN Power member discount on MPX's professional employment services.
-          </p>
-        </div>
+      {/* QR code - compact, below form */}
+      <div className="pt-2 flex items-center gap-3 border-t border-black/10">
+        <img src={QR_CODE} alt="QR Code" className="w-12 h-12 rounded-lg shrink-0" />
+        <p className="text-xs text-black/40 leading-snug">Scan to fill out on mobile</p>
       </div>
     </div>
   );
