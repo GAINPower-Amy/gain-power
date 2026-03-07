@@ -1,4 +1,5 @@
 import React from "react";
+import PageMeta from "../components/shared/PageMeta";
 import { ArrowRight, CheckCircle, Users, Shield, Heart, TrendingUp, Building2, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import MPXForm from "../components/mpx/MPXForm";

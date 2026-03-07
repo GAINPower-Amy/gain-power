@@ -1,5 +1,6 @@
 import React from "react";
 import { Monitor, Calendar, ArrowRight } from "lucide-react";
+import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 
 export default function ProgramCareerFairs() {

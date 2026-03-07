@@ -65,6 +65,11 @@ export default function JobDetail() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <PageMeta
+        title={`${job.title}${job.org_name ? ` — ${job.org_name}` : ""}`}
+        description={job.description ? job.description.replace(/[#*>\-`]/g, "").slice(0, 200) : "Apply now on GAIN Power."}
+        image={job.share_image || job.org_logo}
+      />
       <Link to={createPageUrl("Jobs")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>

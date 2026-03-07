@@ -1,5 +1,6 @@
 import React from "react";
 import { Mic, Calendar, ArrowRight } from "lucide-react";
+import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 
 export default function ProgramRootsCamp() {

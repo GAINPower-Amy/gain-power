@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import PageMeta from "../components/shared/PageMeta";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -66,6 +67,11 @@ export default function EventDetail() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <PageMeta
+        title={event.title}
+        description={event.description ? event.description.replace(/[#*>\-`]/g, "").slice(0, 200) : `Join us for ${event.title}`}
+        image={event.share_image || event.featured_image}
+      />
       <Link to={createPageUrl("Events")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Events
       </Link>
