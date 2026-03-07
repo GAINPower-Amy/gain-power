@@ -23,11 +23,11 @@ export default function ProgramMPX() {
             GAIN Power has partnered with Management Personnel Xchange (MPX) to help campaigns and progressive organizations offer payroll, benefits, and HR support designed specifically for political work. When organizations can hire and retain stronger teams, they compete better — and our democracy is stronger for it.
           </p>
           <div className="flex flex-wrap gap-4">
-            <button onClick={openForm}>
+            <a href="#interest-form">
               <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
-                Schedule a Consultation
+                Get 10% Off — Fill Out the Form
               </Button>
-            </button>
+            </a>
             <a href="https://mpxprofessional.com/" target="_blank" rel="noopener noreferrer">
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
                 Visit MPX <ArrowRight className="w-4 h-4 ml-1" />
