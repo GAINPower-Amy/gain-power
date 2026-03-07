@@ -319,19 +319,19 @@ export default function Home() {
               {
                 color: "#12ccf7",
                 label: "Pro-Democracy",
-                image: "https://images.unsplash.com/photo-1494172961521-33799ddd43a5?w=600&q=80&auto=format&fit=crop",
+                image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=600&q=80&auto=format&fit=crop",
                 text: "We believe in protecting the vote, expanding access, and building the democratic infrastructure movements need to thrive.",
               },
               {
                 color: "#bffa30",
                 label: "Values-Aligned",
-                image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80&auto=format&fit=crop",
+                image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80&auto=format&fit=crop",
                 text: "Every org in our directory is screened for alignment with progressive values — racial justice, climate action, gender equity, and more.",
               },
               {
                 color: "#eb00b0",
                 label: "Built to Win",
-                image: "https://images.unsplash.com/photo-1551698618-1dfe5d97d256?w=600&q=80&auto=format&fit=crop",
+                image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80&auto=format&fit=crop",
                 text: "From first-time candidates to national campaigns, GAIN Power connects you to the people, tools, and knowledge you need to succeed.",
               },
             ].map((v) => (
