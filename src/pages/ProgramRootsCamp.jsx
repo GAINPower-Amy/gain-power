@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 export default function ProgramRootsCamp() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      <PageMeta title="RootsCamp" description="An unconference bringing together progressive organizers, technologists, and campaigners for peer-to-peer learning and collaboration." />
       <div className="border border-black/8 rounded-2xl p-8 md:p-12 mb-8 bg-gradient-to-br from-[#12ccf7]/5 to-transparent">
         <Mic className="w-12 h-12 text-[#12ccf7]" />
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight mt-4">RootsCamp</h1>

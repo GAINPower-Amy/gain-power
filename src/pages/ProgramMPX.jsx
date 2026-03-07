@@ -7,6 +7,7 @@ import MPXForm from "../components/mpx/MPXForm";
 export default function ProgramMPX() {
   return (
     <div className="bg-white">
+      <PageMeta title="Employer Services — GAIN × MPX" description="GAIN Power has partnered with MPX to help campaigns and progressive organizations offer payroll, benefits, and HR support. Get 10% off your first 6 months." />
 
       {/* ── HERO ── */}
       <section className="relative bg-black text-white overflow-hidden">
