@@ -26,6 +26,7 @@ const NAV_ITEMS = [
       { label: "Powerful IDEA Awards", page: "ProgramIdea" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
+      { label: "Employer Services (MPX)", page: "ProgramMPX" },
     ]
   },
   {
