@@ -180,6 +180,15 @@ export default function ProgramMPX() {
         </div>
       </section>
 
+      {/* ── VISUAL BREAK ── */}
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 pb-4">
+        <div className="grid grid-cols-3 gap-3 rounded-2xl overflow-hidden h-48">
+          <img src="https://images.unsplash.com/photo-1600880292203-757bb62b4baf?w=600&q=80" alt="Team meeting" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?w=600&q=80" alt="Professional at work" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?w=600&q=80" alt="Campaign team" className="w-full h-full object-cover" />
+        </div>
+      </div>
+
       {/* ── WHY THIS MATTERS ── */}
       <section className="max-w-5xl mx-auto px-4 sm:px-6 py-16 md:py-20 text-center">
         <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-3">Why This Matters</p>
