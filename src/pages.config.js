@@ -75,11 +75,11 @@ import PostDetail from './pages/PostDetail';
 import Posts from './pages/Posts';
 import ProgramCareerFairs from './pages/ProgramCareerFairs';
 import ProgramIdea from './pages/ProgramIdea';
+import ProgramMPX from './pages/ProgramMPX';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import Resources from './pages/Resources';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
-import ProgramMPX from './pages/ProgramMPX';
 import __Layout from './Layout.jsx';
 
 
@@ -112,11 +112,11 @@ export const PAGES = {
     "Posts": Posts,
     "ProgramCareerFairs": ProgramCareerFairs,
     "ProgramIdea": ProgramIdea,
+    "ProgramMPX": ProgramMPX,
     "ProgramRootsCamp": ProgramRootsCamp,
     "Resources": Resources,
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
-    "ProgramMPX": ProgramMPX,
 }
 
 export const pagesConfig = {

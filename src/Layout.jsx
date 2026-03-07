@@ -16,7 +16,14 @@ import {
 const NAV_ITEMS = [
   { label: "Directory", page: "Directory", icon: Building2 },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
-  { label: "Events", page: "Events", icon: Calendar },
+  {
+    label: "Events", icon: Calendar, children: [
+      { label: "All Events", page: "Events" },
+      { label: "Powerful IDEA Awards", page: "ProgramIdea" },
+      { label: "RootsCamp", page: "ProgramRootsCamp" },
+      { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
+    ]
+  },
   { label: "Posts", page: "Posts", icon: FileText },
   { label: "People", page: "People", icon: Users },
   { label: "Feed", page: "Feed", icon: Monitor },
