@@ -132,6 +132,7 @@ export default function Directory() {
   const [bipocOwned, setBipocOwned] = useState(false);
   const [locationFilter, setLocationFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]); // array of value keys
+  const [activeService, setActiveService] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
 
@@ -176,6 +177,14 @@ export default function Directory() {
     if (activeValues.length > 0) {
       result = result.filter((o) => activeValues.every((v) => o[v]));
     }
+    if (activeService) {
+      const svc = activeService.toLowerCase();
+      result = result.filter(
+        (o) =>
+          o.tags?.some((t) => t.toLowerCase().includes(svc)) ||
+          o.categories?.some((c) => c.toLowerCase().includes(svc))
+      );
+    }
 
     if (sortBy === "featured") {
       result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
@@ -187,7 +196,7 @@ export default function Directory() {
     return result;
   }, [sourceList, search, orgType, locationFilter, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
 
-  const activeFilters = [orgType !== "all", remoteOnly, verifiedOnly, womenOwned, bipocOwned, locationFilter.trim() !== "", activeValues.length > 0].filter(Boolean).length;
+  const activeFilters = [orgType !== "all", remoteOnly, verifiedOnly, womenOwned, bipocOwned, locationFilter.trim() !== "", activeValues.length > 0, activeService !== ""].filter(Boolean).length;
 
   const resetFilters = () => {
     setOrgType("all");
@@ -197,6 +206,7 @@ export default function Directory() {
     setBipocOwned(false);
     setLocationFilter("");
     setActiveValues([]);
+    setActiveService("");
   };
 
   return (
