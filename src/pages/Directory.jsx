@@ -308,6 +308,25 @@ export default function Directory() {
           </div>
 
           <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Services Offered</label>
+            <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto pr-1">
+              {SERVICES.map((svc) => (
+                <button
+                  key={svc}
+                  onClick={() => setActiveService(activeService === svc ? "" : svc)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                    activeService === svc
+                      ? "bg-black text-white border-black"
+                      : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                  }`}
+                >
+                  {svc}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div>
             <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
             <div className="flex flex-wrap gap-2">
               {VALUES_FILTERS.map(({ key, label }) => (
