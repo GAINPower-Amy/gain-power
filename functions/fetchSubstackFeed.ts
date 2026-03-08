@@ -1,0 +1,93 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
+
+const FEEDS = [
+  {
+    key: "jobs",
+    name: "Jobs That Are Left",
+    url: "https://www.jobsthatareleft.org/feed",
+    color: "#12ccf7",
+    homeUrl: "https://www.jobsthatareleft.org",
+  },
+  {
+    key: "rootscamp",
+    name: "RootsCamp",
+    url: "https://www.rootscamp.com/feed",
+    color: "#bffa30",
+    homeUrl: "https://www.rootscamp.com",
+  },
+  {
+    key: "consultantclass",
+    name: "Consultant Class",
+    url: "https://consultantclass.substack.com/feed",
+    color: "#eb00b0",
+    homeUrl: "https://consultantclass.substack.com",
+  },
+];
+
+async function parseFeed(feed, limit = 3) {
+  const res = await fetch(feed.url, {
+    headers: { "User-Agent": "Mozilla/5.0 (compatible; RSS reader)" },
+  });
+  const xml = await res.text();
+
+  // Parse items with regex
+  const items = [];
+  const itemRegex = /<item>([\s\S]*?)<\/item>/g;
+  let match;
+
+  while ((match = itemRegex.exec(xml)) !== null && items.length < limit) {
+    const block = match[1];
+
+    const title = (block.match(/<title><!\[CDATA\[(.*?)\]\]><\/title>/) ||
+      block.match(/<title>(.*?)<\/title>/))?.[1]?.trim() || "";
+
+    const link = (block.match(/<link>(.*?)<\/link>/) ||
+      block.match(/<link\s+href="(.*?)"/))?.[1]?.trim() || "";
+
+    const pubDate = block.match(/<pubDate>(.*?)<\/pubDate>/)?.[1]?.trim() || "";
+
+    const descRaw = (block.match(/<description><!\[CDATA\[([\s\S]*?)\]\]><\/description>/) ||
+      block.match(/<description>([\s\S]*?)<\/description>/))?.[1]?.trim() || "";
+
+    // Strip HTML tags for excerpt
+    const excerpt = descRaw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
+
+    // Try to find image
+    const image =
+      block.match(/<media:content[^>]+url="([^"]+)"/)?.[1] ||
+      block.match(/<media:thumbnail[^>]+url="([^"]+)"/)?.[1] ||
+      block.match(/<enclosure[^>]+url="([^"]+)"/)?.[1] ||
+      descRaw.match(/<img[^>]+src="([^"]+)"/)?.[1] ||
+      null;
+
+    if (title && link) {
+      items.push({ title, link, pubDate, excerpt, image });
+    }
+  }
+
+  return {
+    key: feed.key,
+    name: feed.name,
+    color: feed.color,
+    homeUrl: feed.homeUrl,
+    items,
+  };
+}
+
+Deno.serve(async (req) => {
+  try {
+    const body = await req.json().catch(() => ({}));
+    const limit = body.limit || 3;
+    const feedKey = body.feed || null; // optional: fetch just one feed
+
+    const feedsToFetch = feedKey
+      ? FEEDS.filter((f) => f.key === feedKey)
+      : FEEDS;
+
+    const results = await Promise.all(feedsToFetch.map((f) => parseFeed(f, limit)));
+
+    return Response.json({ feeds: results });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
