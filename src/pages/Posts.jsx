@@ -9,7 +9,8 @@ export default function Posts() {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);
 
-  const [search, setSearch] = useState("");
+  const urlParams = new URLSearchParams(window.location.search);
+  const [search, setSearch] = useState(urlParams.get("tag") || "");
 
   const { data: posts = [], isLoading } = useQuery({
     queryKey: ["all-posts"],

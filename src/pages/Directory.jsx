@@ -213,7 +213,7 @@ export default function Directory() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
       <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Directory</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Democracy Directory</h1>
         <p className="text-black/50 mt-2">Organizations serving Democratic and progressive campaigns and causes</p>
       </div>
 
@@ -223,7 +223,7 @@ export default function Directory() {
           onClick={() => { setTab("vendors"); setOrgType("all"); }}
           className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${tab === "vendors" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}
         >
-          Vendors & Services
+          Consultants & Vendors
         </button>
         <button
           onClick={() => { setTab("orgs"); setOrgType("all"); }}
@@ -326,24 +326,26 @@ export default function Directory() {
             </div>
           </div>}
 
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
-            <div className="flex flex-wrap gap-2">
-              {VALUES_FILTERS.map(({ key, label }) => (
-                <button
-                  key={key}
-                  onClick={() => toggleValue(key)}
-                  className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                    activeValues.includes(key)
-                      ? "bg-black text-white border-black"
-                      : "bg-white text-black/60 border-black/15 hover:border-black/30"
-                  }`}
-                >
-                  {label}
-                </button>
-              ))}
+          {tab === "orgs" && (
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
+              <div className="flex flex-wrap gap-2">
+                {VALUES_FILTERS.map(({ key, label }) => (
+                  <button
+                    key={key}
+                    onClick={() => toggleValue(key)}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      activeValues.includes(key)
+                        ? "bg-black text-white border-black"
+                        : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                    }`}
+                  >
+                    {label}
+                  </button>
+                ))}
+              </div>
             </div>
-          </div>
+          )}
 
           <div className="flex flex-wrap gap-6 border-t border-black/5 pt-4">
             {tab === "vendors" && (

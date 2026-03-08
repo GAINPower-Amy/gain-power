@@ -26,11 +26,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   const handleTagClick = (e, tag) => {
     e.preventDefault();
     e.stopPropagation();
-    if (onTagClick) {
-      onTagClick(tag);
-    } else {
-      navigate(createPageUrl("Directory") + `?q=${encodeURIComponent(tag)}`);
-    }
+    navigate(createPageUrl("Posts") + `?tag=${encodeURIComponent(tag)}`);
   };
 
   return (
