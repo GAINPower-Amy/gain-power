@@ -10,6 +10,7 @@ import FeaturedStrip from "../components/home/FeaturedStrip";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
+import NewsletterFeed from "../components/home/NewsletterFeed";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
