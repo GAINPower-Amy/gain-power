@@ -4,6 +4,7 @@ import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap, ShoppingBag } from "lucide-react";
+
 import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
 import FeaturedStrip from "../components/home/FeaturedStrip";
