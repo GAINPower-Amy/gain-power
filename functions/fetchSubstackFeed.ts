@@ -52,11 +52,13 @@ async function parseFeed(feed, limit = 3) {
     // Strip HTML tags for excerpt
     const excerpt = descRaw.replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim().slice(0, 160);
 
-    // Try to find image
+    // Try to find image — Substack puts it in description as an <img> inside an <a>
     const image =
       block.match(/<media:content[^>]+url="([^"]+)"/)?.[1] ||
       block.match(/<media:thumbnail[^>]+url="([^"]+)"/)?.[1] ||
       block.match(/<enclosure[^>]+url="([^"]+)"/)?.[1] ||
+      descRaw.match(/src="(https:\/\/substackcdn\.com[^"]+)"/)?.[1] ||
+      descRaw.match(/src="(https:\/\/substack-post-media[^"]+)"/)?.[1] ||
       descRaw.match(/<img[^>]+src="([^"]+)"/)?.[1] ||
       null;
 
