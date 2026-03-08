@@ -41,6 +41,10 @@ const VALUES_FILTERS = [
 ];
 
 export default function Directory() {
+  React.useEffect(() => {
+    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+  }, []);
+
   const urlParams = new URLSearchParams(window.location.search);
   const [tab, setTab] = useState("vendors"); // "vendors" | "orgs"
   const [search, setSearch] = useState(urlParams.get("q") || "");

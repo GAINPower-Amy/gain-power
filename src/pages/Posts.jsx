@@ -5,6 +5,10 @@ import { Search, X, FileText } from "lucide-react";
 import PostCard from "../components/shared/PostCard";
 
 export default function Posts() {
+  React.useEffect(() => {
+    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+  }, []);
+
   const [search, setSearch] = useState("");
 
   const { data: posts = [], isLoading } = useQuery({

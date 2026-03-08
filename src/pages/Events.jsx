@@ -7,6 +7,10 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import EventCard from "../components/shared/EventCard";
 
 export default function Events() {
+  React.useEffect(() => {
+    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+  }, []);
+
   const [search, setSearch] = useState("");
   const [locType, setLocType] = useState("all");
   const [showFilters, setShowFilters] = useState(false);

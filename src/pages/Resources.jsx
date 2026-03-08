@@ -24,7 +24,8 @@ export default function Resources() {
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
-      if (auth) setUser(await base44.auth.me());
+      if (!auth) return base44.auth.redirectToLogin();
+      setUser(await base44.auth.me());
     })();
   }, []);
 

@@ -8,6 +8,10 @@ import JobCard from "../components/shared/JobCard";
 import YMJobsWidget from "../components/shared/YMJobsWidget";
 
 export default function Jobs() {
+  React.useEffect(() => {
+    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+  }, []);
+
   const [search, setSearch] = useState("");
   const [empType, setEmpType] = useState("all");
   const [locType, setLocType] = useState("all");
