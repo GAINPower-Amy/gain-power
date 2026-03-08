@@ -265,6 +265,9 @@ export default function Home() {
         </section>
       )}
 
+      {/* ── NEWSLETTERS ── */}
+      <NewsletterFeed />
+
       {/* ── MARKETPLACE PROMO ── */}
       <section className="mt-20 bg-black text-white overflow-hidden relative">
         <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#12ccf7] blur-[160px] opacity-10 pointer-events-none" />
