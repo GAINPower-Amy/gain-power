@@ -356,6 +356,41 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── MPX STRIP ── */}
+      <section className="mt-20 bg-[#12ccf7] overflow-hidden relative">
+        <div className="absolute inset-0 opacity-10">
+          <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=1600&q=80" alt="" className="w-full h-full object-cover" />
+        </div>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-start gap-5">
+            <div className="shrink-0 bg-black/10 rounded-full p-3">
+              <Briefcase className="w-6 h-6 text-black" />
+            </div>
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-black/50 mb-1">GAIN Power × MPX Partnership</p>
+              <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight text-black leading-tight">
+                Stronger Employers. Stronger Campaigns.
+              </h3>
+              <p className="text-black/60 text-sm mt-1 max-w-xl leading-relaxed">
+                Payroll, benefits & HR designed for campaigns — <strong>get 10% off your first 6 months</strong> with the exclusive GAIN Power discount.
+              </p>
+            </div>
+          </div>
+          <div className="shrink-0 flex flex-col sm:flex-row gap-3">
+            <Link to={createPageUrl("ProgramMPX")}>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full px-7 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                Claim 10% Off
+              </Button>
+            </Link>
+            <a href="https://mpxprofessional.com/" target="_blank" rel="noopener noreferrer">
+              <Button variant="outline" className="border-black/20 text-black hover:bg-black/10 rounded-full px-7 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                Visit MPX <ArrowRight className="w-3 h-3 ml-1" />
+              </Button>
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* ── CTA BANNER ── */}
       <section className="mt-24 bg-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
