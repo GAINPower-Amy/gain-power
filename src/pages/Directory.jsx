@@ -41,7 +41,7 @@ const VALUES_FILTERS = [
 ];
 
 export default function Directory() {
-  React.useEffect(() => {
+  useEffect(() => {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);
 

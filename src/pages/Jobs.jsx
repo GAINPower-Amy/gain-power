@@ -8,7 +8,7 @@ import JobCard from "../components/shared/JobCard";
 import YMJobsWidget from "../components/shared/YMJobsWidget";
 
 export default function Jobs() {
-  React.useEffect(() => {
+  useEffect(() => {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);
 

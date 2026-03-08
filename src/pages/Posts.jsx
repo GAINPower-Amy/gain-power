@@ -5,7 +5,7 @@ import { Search, X, FileText } from "lucide-react";
 import PostCard from "../components/shared/PostCard";
 
 export default function Posts() {
-  React.useEffect(() => {
+  useEffect(() => {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);
 
