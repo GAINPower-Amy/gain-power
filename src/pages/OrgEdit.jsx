@@ -13,6 +13,35 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
+const VENDOR_ORG_TYPES = new Set([
+  "political_consulting", "tech_data_vendor", "creative_media_vendor",
+  "legal_compliance_accounting", "fundraising_vendor", "field_organizing_vendor",
+  "training_coaching", "other",
+]);
+
+const SERVICES_LIST = [
+  "Advertising Tools","AI","Art/Illustration","Canvassing","Coaching/Coach",
+  "Combatting Disinformation","Communications Strategy and Promotion","Compliance",
+  "Consulting & Strategy","Content Creator","Data Analytics/Targeting/Modeling",
+  "Democracy Building","Digital - Advertising & Targeting","Digital - Data",
+  "Digital - General Services","Digital Advertising","Digital App or Tool",
+  "Digital Buying","Digital Fundraising","Digital Organizing","Direct Mail Fundraising",
+  "Direct Mail Persuasion","Direct Mail","Diversity, Equity, and Inclusion",
+  "Email Acquisition","Event Management & Advance","Executive Search & Staffing",
+  "Field","Field/Canvassing/Signature Gathering","Fundraising","Fundraising - Major Donor",
+  "Fundraising - PAC","General Consulting","Government Relations/Lobbying","Grant Writer",
+  "Graphic Design","Influencer","Influencer Agencies","International Campaigns / Advocacy",
+  "IT-Security","Lawyers/Legal","Legal","Media Buying","Memes","Merchandise & Printing",
+  "Messaging & Paid Media","Miscellaneous","News/Newsletter/Media","Operations",
+  "Organizational Management","Other Job Board","Paid Phone","Photographers","Podcast",
+  "Political Management","Polling","Printing & Political Branding","Public Affairs & Advocacy",
+  "Public Relations","Relational Organizing","Research","Research & Polling",
+  "Signature Gathering","Social Media Listening","Social Media Management","Technology",
+  "Telephone & SMS","Texting","Training/Trainer","Union Printer",
+  "Video & Audio Creative Services","Videographer","Web Coder/Engineer",
+  "Writer (email/speech/copy/mail)",
+];
+
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting Firm" },
   { value: "tech_data_vendor", label: "Tech / Data Vendor" },
@@ -41,7 +70,7 @@ export default function OrgEdit() {
     women_owned: false, bipoc_owned: false,
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
-  const [tagsInput, setTagsInput] = useState("");
+  const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
 
   useEffect(() => {
@@ -61,7 +90,7 @@ export default function OrgEdit() {
   useEffect(() => {
     if (existingOrg) {
       setForm({ ...form, ...existingOrg });
-      setTagsInput(existingOrg.tags?.join(", ") || "");
+      setSelectedServices(existingOrg.tags || []);
       setCatsInput(existingOrg.categories?.join(", ") || "");
       setValuesAgreed(true);
     }
@@ -80,7 +109,7 @@ export default function OrgEdit() {
     setSaving(true);
 
     const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const tags = tagsInput.split(",").map((t) => t.trim()).filter(Boolean);
+    const tags = selectedServices;
     const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
     const data = { ...form, slug, tags, categories };
 
@@ -185,10 +214,32 @@ export default function OrgEdit() {
             <Label>Categories (comma-separated)</Label>
             <Input value={catsInput} onChange={(e) => setCatsInput(e.target.value)} placeholder="e.g. Digital, Polling, Direct Mail" className="mt-1 rounded-lg" />
           </div>
-          <div>
-            <Label>Services / Tags (comma-separated)</Label>
-            <Input value={tagsInput} onChange={(e) => setTagsInput(e.target.value)} placeholder="e.g. Media Buying, SMS, Fundraising" className="mt-1 rounded-lg" />
-          </div>
+          {VENDOR_ORG_TYPES.has(form.org_type) && (
+            <div>
+              <Label>Services Offered</Label>
+              <p className="text-xs text-black/40 mt-0.5 mb-2">Select all services that apply to your organization.</p>
+              <div className="flex flex-wrap gap-2 max-h-60 overflow-y-auto border border-black/10 rounded-xl p-3">
+                {SERVICES_LIST.map((svc) => {
+                  const active = selectedServices.includes(svc);
+                  return (
+                    <button
+                      key={svc}
+                      type="button"
+                      onClick={() => setSelectedServices(active ? selectedServices.filter((s) => s !== svc) : [...selectedServices, svc])}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                        active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                      }`}
+                    >
+                      {svc}
+                    </button>
+                  );
+                })}
+              </div>
+              {selectedServices.length > 0 && (
+                <p className="text-xs text-black/40 mt-1.5">{selectedServices.length} service{selectedServices.length !== 1 ? "s" : ""} selected</p>
+              )}
+            </div>
+          )}
         </div>
 
         {/* Identity */}
