@@ -307,7 +307,7 @@ export default function Directory() {
             </div>
           </div>
 
-          <div>
+          {tab === "vendors" && <div>
             <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Services Offered</label>
             <div className="flex flex-wrap gap-2 max-h-40 overflow-y-auto pr-1">
               {SERVICES.map((svc) => (
@@ -324,7 +324,7 @@ export default function Directory() {
                 </button>
               ))}
             </div>
-          </div>
+          </div>}
 
           <div>
             <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Values Alignment</label>
