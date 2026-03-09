@@ -17,6 +17,7 @@ import PremiumLock from "../components/shared/PremiumLock";
 import CaseStudiesTab from "../components/org/CaseStudiesTab";
 import TestimonialsTab from "../components/org/TestimonialsTab";
 import ContactTab from "../components/org/ContactTab";
+import PageMeta from "../components/shared/PageMeta";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -185,6 +186,11 @@ export default function OrgProfile() {
 
   return (
     <div>
+      <PageMeta
+        title={org.org_name}
+        description={org.tagline || org.about?.replace(/[#*>\-`]/g, "").slice(0, 200)}
+        image={org.share_image || org.cover_image || org.logo}
+      />
       {/* Cover */}
       <div className="h-48 md:h-64 bg-black/5 relative">
         {org.cover_image && (

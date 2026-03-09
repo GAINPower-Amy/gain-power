@@ -91,7 +91,7 @@ export default function OrgPostEdit() {
       </Link>
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">Manage Posts</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", body: "", tags: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full">
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", body: "", tags: "", slug: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full">
           <Plus className="w-4 h-4 mr-2" /> New Post
         </Button>
       </div>

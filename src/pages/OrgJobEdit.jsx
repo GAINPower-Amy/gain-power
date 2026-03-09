@@ -61,7 +61,7 @@ export default function OrgJobEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", tags: "", status: "draft" });
+    setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" });
     queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     queryClient.invalidateQueries({ queryKey: ["org-for-job", orgId] });
   };

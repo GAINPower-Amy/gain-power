@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Clock, Tag, BookOpen } from "lucide-react";
 import ReactMarkdown from "react-markdown";
+import PageMeta from "../components/shared/PageMeta";
 
 const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
@@ -57,6 +58,11 @@ export default function GuideDetail() {
 
   return (
     <div className="bg-white min-h-screen">
+      <PageMeta
+        title={guide.title}
+        description={guide.summary}
+        image={guide.share_image || guide.featured_image}
+      />
       {/* Back nav */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
         <Link
