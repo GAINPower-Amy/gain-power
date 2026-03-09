@@ -20,7 +20,8 @@ export default function OrgEventEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", status: "draft" });
+  const [form, setForm] = useState({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft" });
+  const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => { (async () => { const auth = await base44.auth.isAuthenticated(); if (!auth) return base44.auth.redirectToLogin(); setUser(await base44.auth.me()); })(); }, []);
 
@@ -38,7 +39,7 @@ export default function OrgEventEdit() {
 
   const handleSave = async () => {
     if (!form.title || !form.start_datetime) { toast.error("Title and start date required"); return; }
-    const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const data = { ...form, org_id: orgId, org_name: org?.org_name, slug };
     if (editing) {
       await base44.entities.Event.update(editing, data);
@@ -48,13 +49,22 @@ export default function OrgEventEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", status: "draft" });
+    setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft" });
     queryClient.invalidateQueries({ queryKey: ["org-events-edit", orgId] });
+  };
+
+  const handleImageUpload = async (e, field) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploadingImage(true);
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    setForm((f) => ({ ...f, [field]: file_url }));
+    setUploadingImage(false);
   };
 
   const handleEdit = (e) => {
     setEditing(e.id);
-    setForm({ title: e.title, description: e.description || "", start_datetime: e.start_datetime?.slice(0, 16) || "", end_datetime: e.end_datetime?.slice(0, 16) || "", location_type: e.location_type || "virtual", location_text: e.location_text || "", registration_link: e.registration_link || "", status: e.status || "draft" });
+    setForm({ title: e.title, description: e.description || "", start_datetime: e.start_datetime?.slice(0, 16) || "", end_datetime: e.end_datetime?.slice(0, 16) || "", location_type: e.location_type || "virtual", location_text: e.location_text || "", registration_link: e.registration_link || "", featured_image: e.featured_image || "", share_image: e.share_image || "", slug: e.slug || "", status: e.status || "draft" });
     setShowForm(true);
   };
 
@@ -65,7 +75,7 @@ export default function OrgEventEdit() {
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6"><ArrowLeft className="w-4 h-4" /> Back</Link>
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">Manage Events</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Event</Button>
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Event</Button>
       </div>
 
       {showForm && (
@@ -81,6 +91,29 @@ export default function OrgEventEdit() {
             <div><Label>Location</Label><Input value={form.location_text} onChange={(e) => setForm({ ...form, location_text: e.target.value })} placeholder="e.g. Zoom, 123 Main St" className="mt-1 rounded-lg" /></div>
           </div>
           <div><Label>Registration Link</Label><Input value={form.registration_link} onChange={(e) => setForm({ ...form, registration_link: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div>
+            <Label>Custom URL Slug</Label>
+            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />
+            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from title.</p>
+          </div>
+          <div className="grid grid-cols-2 gap-4">
+            <div>
+              <Label>Featured Image</Label>
+              {form.featured_image && <img src={form.featured_image} className="w-full h-20 rounded-lg object-cover mt-1 mb-1" />}
+              <label className="mt-1 cursor-pointer flex items-center gap-2 px-3 py-2 border border-black/10 rounded-lg text-sm hover:bg-black/5 transition-colors w-fit">
+                {uploadingImage ? "Uploading..." : "Upload"}
+                <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, "featured_image")} disabled={uploadingImage} />
+              </label>
+            </div>
+            <div>
+              <Label>Share Image <span className="text-black/30 font-normal">(1200×627px)</span></Label>
+              {form.share_image && <img src={form.share_image} className="w-full h-20 rounded-lg object-cover mt-1 mb-1" />}
+              <label className="mt-1 cursor-pointer flex items-center gap-2 px-3 py-2 border border-black/10 rounded-lg text-sm hover:bg-black/5 transition-colors w-fit">
+                {uploadingImage ? "Uploading..." : "Upload"}
+                <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, "share_image")} disabled={uploadingImage} />
+              </label>
+            </div>
+          </div>
           <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="canceled">Canceled</SelectItem></SelectContent></Select></div>
           <div className="flex gap-2">
             <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> {editing ? "Update" : "Create"}</Button>

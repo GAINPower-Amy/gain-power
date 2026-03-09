@@ -88,7 +88,7 @@ export default function OrgJobEdit() {
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6"><ArrowLeft className="w-4 h-4" /> Back</Link>
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-bold">Manage Jobs</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", tags: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Job</Button>
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Job</Button>
       </div>
 
       <div className="border border-black/8 rounded-xl p-4 mb-8 flex items-center justify-between">
