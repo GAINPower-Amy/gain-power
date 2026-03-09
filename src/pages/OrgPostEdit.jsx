@@ -20,7 +20,7 @@ export default function OrgPostEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", body: "", tags: "", status: "draft" });
+  const [form, setForm] = useState({ title: "", body: "", tags: "", slug: "", status: "draft" });
 
   useEffect(() => {
     (async () => {
@@ -51,7 +51,7 @@ export default function OrgPostEdit() {
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
-    const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const data = {
       ...form, org_id: orgId, org_name: org?.org_name, author_name: user?.full_name, slug, tags,
@@ -68,13 +68,13 @@ export default function OrgPostEdit() {
     }
     setShowForm(false);
     setEditing(null);
-    setForm({ title: "", body: "", tags: "", status: "draft" });
+    setForm({ title: "", body: "", tags: "", slug: "", status: "draft" });
     queryClient.invalidateQueries({ queryKey: ["org-posts-edit", orgId] });
   };
 
   const handleEdit = (p) => {
     setEditing(p.id);
-    setForm({ title: p.title, body: p.body || "", tags: p.tags?.join(", ") || "", status: p.status || "draft", featured_image: p.featured_image, share_image: p.share_image });
+    setForm({ title: p.title, body: p.body || "", tags: p.tags?.join(", ") || "", slug: p.slug || "", status: p.status || "draft", featured_image: p.featured_image, share_image: p.share_image });
     setShowForm(true);
   };
 
@@ -99,6 +99,11 @@ export default function OrgPostEdit() {
       {showForm && (
         <div className="border border-black/10 rounded-xl p-5 mb-8 space-y-4">
           <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div>
+            <Label>Custom URL Slug</Label>
+            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />
+            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from title.</p>
+          </div>
           <div><Label>Body (Markdown)</Label><Textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} rows={8} className="mt-1 rounded-lg" /></div>
           <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div className="grid grid-cols-2 gap-4">

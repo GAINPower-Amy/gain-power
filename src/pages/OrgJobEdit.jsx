@@ -19,7 +19,7 @@ export default function OrgJobEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", tags: "", status: "draft" });
+  const [form, setForm] = useState({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" });
   const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => { (async () => { const auth = await base44.auth.isAuthenticated(); if (!auth) return base44.auth.redirectToLogin(); setUser(await base44.auth.me()); })(); }, []);
@@ -40,7 +40,7 @@ export default function OrgJobEdit() {
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
-    const slug = form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined };
 
@@ -68,7 +68,7 @@ export default function OrgJobEdit() {
 
   const handleEdit = (j) => {
     setEditing(j.id);
-    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
+    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", slug: j.slug || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
     setShowForm(true);
   };
 
@@ -103,6 +103,11 @@ export default function OrgJobEdit() {
       {showForm && (
         <div className="border border-black/10 rounded-xl p-5 mb-8 space-y-4">
           <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div>
+            <Label>Custom URL Slug</Label>
+            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />
+            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from title.</p>
+          </div>
           <div><Label>Description (Markdown)</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={6} className="mt-1 rounded-lg" /></div>
           <div className="grid grid-cols-2 gap-4">
             <div><Label>Employment Type</Label><Select value={form.employment_type} onValueChange={(v) => setForm({ ...form, employment_type: v })}><SelectTrigger className="mt-1 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="full_time">Full-Time</SelectItem><SelectItem value="part_time">Part-Time</SelectItem><SelectItem value="contract">Contract</SelectItem><SelectItem value="fellowship">Fellowship</SelectItem><SelectItem value="intern">Internship</SelectItem></SelectContent></Select></div>

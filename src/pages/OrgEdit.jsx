@@ -61,10 +61,10 @@ export default function OrgEdit() {
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    org_name: "", org_type: "", tagline: "", about: "", website: "",
+    org_name: "", org_type: "", slug: "", tagline: "", about: "", website: "",
     primary_location: "", remote_only: false, contact_email: "", show_contact_email: false,
     social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
-    categories: [], tags: [],
+    categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
     women_owned: false, bipoc_owned: false,
@@ -156,6 +156,11 @@ export default function OrgEdit() {
             </Select>
           </div>
           <div>
+            <Label>Custom URL Slug</Label>
+            <Input value={form.slug} onChange={(e) => updateField("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} placeholder="auto-generated-from-name" className="mt-1 rounded-lg font-mono text-sm" />
+            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from name. Used in your profile URL.</p>
+          </div>
+          <div>
             <Label>Tagline (max 120 chars)</Label>
             <Input value={form.tagline} onChange={(e) => updateField("tagline", e.target.value.slice(0, 120))} className="mt-1 rounded-lg" />
           </div>
@@ -185,6 +190,14 @@ export default function OrgEdit() {
                 <strong>Recommended:</strong> 1500×500px, wide banner format (3:1 ratio). JPG or PNG. Max 5MB. Appears as a full-width banner at the top of your organization profile page. Avoid placing important content near the edges.
               </p>
             </div>
+          </div>
+          <div>
+            <Label>Social Share Image</Label>
+            {form.share_image && <img src={form.share_image} className="w-48 h-24 rounded-xl object-cover mt-2 mb-2" />}
+            <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" />
+            <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
+              <strong>Recommended:</strong> 1200×627px. Used when your profile is shared on LinkedIn, Twitter, Slack, etc. Falls back to your cover image if not set.
+            </p>
           </div>
         </div>
 
