@@ -21,6 +21,17 @@ const HOW_HEARD_OPTIONS = [
   "Other",
 ];
 
+const OPEN_TO_OPTIONS = [
+  { value: "job_opportunities", label: "Job Opportunities" },
+  { value: "hiring_talent", label: "Hiring Talent" },
+  { value: "new_clients", label: "New Clients" },
+  { value: "networking", label: "Networking" },
+  { value: "mentorship", label: "Mentorship" },
+  { value: "learning_training", label: "Learning & Training" },
+  { value: "local_organizing", label: "Local Organizing" },
+  { value: "issue_collaboration", label: "Issue Collaboration" },
+];
+
 export default function MemberProfileEdit() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -48,6 +59,7 @@ export default function MemberProfileEdit() {
     substack_url: "",
     website_url: "",
     skills: [],
+    open_to: [],
     values_pro_democracy: false,
     values_reproductive_freedom: false,
     values_union_friendly: false,
@@ -89,6 +101,7 @@ export default function MemberProfileEdit() {
           substack_url: ep.substack_url || "",
           website_url: ep.website_url || "",
           skills: ep.skills || [],
+          open_to: ep.open_to || [],
           values_pro_democracy: ep.values_pro_democracy || false,
           values_reproductive_freedom: ep.values_reproductive_freedom || false,
           values_union_friendly: ep.values_union_friendly || false,
@@ -280,6 +293,26 @@ export default function MemberProfileEdit() {
             <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL (e.g. https://bsky.app/profile/yourhandle)" className="rounded-lg" />
             <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
             <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
+          </div>
+
+          {/* Open To */}
+          <div className="space-y-3">
+            <h2 className="font-semibold border-b border-black/10 pb-2">I'm Here To...</h2>
+            <p className="text-xs text-black/50">Select what you're looking for in the GAIN community (select all that apply)</p>
+            {OPEN_TO_OPTIONS.map(({ value, label }) => (
+              <label key={value} className="flex items-center gap-2 text-sm">
+                <Checkbox
+                  checked={profile.open_to?.includes(value)}
+                  onCheckedChange={(checked) => {
+                    const updated = checked
+                      ? [...(profile.open_to || []), value]
+                      : profile.open_to?.filter((v) => v !== value) || [];
+                    setProfile({ ...profile, open_to: updated });
+                  }}
+                />
+                {label}
+              </label>
+            ))}
           </div>
 
           {/* Values */}

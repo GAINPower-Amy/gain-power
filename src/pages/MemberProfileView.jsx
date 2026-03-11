@@ -16,6 +16,17 @@ const VALUES_LABELS = {
   values_gender_equity: "Gender Equity",
 };
 
+const OPEN_TO_CONFIG = {
+  job_opportunities: { label: "Job Opportunities", color: "#12ccf7" },
+  hiring_talent: { label: "Hiring Talent", color: "#22b370" },
+  new_clients: { label: "New Clients", color: "#eb00b0" },
+  networking: { label: "Networking", color: "#bffa30" },
+  mentorship: { label: "Mentorship", color: "#48f1d0" },
+  learning_training: { label: "Learning & Training", color: "#144fd9" },
+  local_organizing: { label: "Local Organizing", color: "#ffaffc" },
+  issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
+};
+
 export default function MemberProfileView() {
   const urlParams = new URLSearchParams(window.location.search);
   const profileId = urlParams.get("id");
@@ -158,6 +169,30 @@ export default function MemberProfileView() {
       </div>
 
       <div className="mt-8 space-y-8">
+        {profile.open_to?.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">I'm Here To...</h2>
+            <div className="flex flex-wrap gap-2">
+              {profile.open_to.map((item) => {
+                const config = OPEN_TO_CONFIG[item] || { label: item, color: "#000" };
+                return (
+                  <span
+                    key={item}
+                    className="text-xs font-medium px-3 py-1.5 rounded-full border"
+                    style={{
+                      backgroundColor: config.color + "15",
+                      borderColor: config.color + "30",
+                      color: config.color,
+                    }}
+                  >
+                    {config.label}
+                  </span>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
         {profile.bio && (
           <div>
             <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">About</h2>
