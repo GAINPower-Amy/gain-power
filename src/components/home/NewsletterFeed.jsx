@@ -6,7 +6,7 @@ import { format } from "date-fns";
 
 const NEWSLETTER_META = {
   jobs: { accent: "#12ccf7", label: "Jobs That Are Left" },
-  rootscamp: { accent: "#bffa30", label: "RootsCamp" },
+  rootscamp: { accent: "#22b370", label: "RootsCamp" },
   consultantclass: { accent: "#eb00b0", label: "Consultant Class" },
 };
 
