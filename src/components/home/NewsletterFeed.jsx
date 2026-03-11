@@ -59,7 +59,7 @@ export default function NewsletterFeed() {
   const { data, isLoading } = useQuery({
     queryKey: ["substack-feeds"],
     queryFn: async () => {
-      const res = await base44.functions.invoke("fetchSubstackFeed", { limit: 3 });
+      const res = await base44.functions.invoke("fetchSubstackFeed", { limit: 4 });
       return res.data;
     },
     staleTime: 1000 * 60 * 15, // cache 15 min
@@ -117,7 +117,7 @@ export default function NewsletterFeed() {
                 </a>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
                 {feed.items.map((item, i) => (
                   <NewsletterPostCard
                     key={i}
