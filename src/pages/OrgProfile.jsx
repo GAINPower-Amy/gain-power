@@ -152,11 +152,37 @@ export default function OrgProfile() {
 
   if (isLoading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 py-20">
-        <div className="animate-pulse space-y-6">
-          <div className="h-48 bg-black/5 rounded-2xl" />
-          <div className="h-8 bg-black/5 rounded w-1/3" />
-          <div className="h-4 bg-black/5 rounded w-2/3" />
+      <div>
+        {/* Cover skeleton */}
+        <div className="h-48 md:h-64 bg-gradient-to-r from-black/5 via-black/10 to-black/5 animate-pulse" />
+        
+        <div className="max-w-5xl mx-auto px-4 sm:px-6">
+          {/* Header skeleton */}
+          <div className="flex flex-col md:flex-row gap-6 -mt-12 relative z-10">
+            <div className="w-24 h-24 rounded-2xl border-4 border-white bg-white shadow-md" />
+            <div className="flex-1 pt-2 md:pt-8 space-y-3">
+              <div className="h-8 bg-black/5 rounded-lg w-64 animate-pulse" />
+              <div className="h-4 bg-black/5 rounded w-96 animate-pulse" />
+              <div className="flex gap-2">
+                <div className="h-6 w-32 bg-black/5 rounded-full animate-pulse" />
+                <div className="h-6 w-24 bg-black/5 rounded-full animate-pulse" />
+              </div>
+            </div>
+          </div>
+
+          {/* Tabs skeleton */}
+          <div className="mt-8 border-b border-black/10 flex gap-4">
+            {Array(6).fill(0).map((_, i) => (
+              <div key={i} className="h-10 w-20 bg-black/5 rounded-t animate-pulse" />
+            ))}
+          </div>
+
+          {/* Content skeleton */}
+          <div className="py-8 space-y-4">
+            <div className="h-4 bg-black/5 rounded w-full animate-pulse" />
+            <div className="h-4 bg-black/5 rounded w-5/6 animate-pulse" />
+            <div className="h-4 bg-black/5 rounded w-4/6 animate-pulse" />
+          </div>
         </div>
       </div>
     );
@@ -284,39 +310,61 @@ export default function OrgProfile() {
 
           {/* About — always free */}
           <TabsContent value="about" className="py-8">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-              <div className="md:col-span-2 space-y-6">
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div className="md:col-span-2 space-y-8">
                 {org.about && (
-                  <div className="prose prose-sm max-w-none">
-                    <ReactMarkdown>{org.about}</ReactMarkdown>
+                  <div>
+                    <div className="prose prose-sm max-w-none text-black/70 leading-relaxed">
+                      <ReactMarkdown>{org.about}</ReactMarkdown>
+                    </div>
                   </div>
                 )}
+                
                 {values.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold mb-3">Values Alignment</h3>
+                    <h3 className="text-base font-semibold mb-3 text-black">Values Alignment</h3>
                     <div className="flex flex-wrap gap-2">
                       {values.map(([key, label]) => (
-                        <Badge key={key} className="bg-[#48f1d0]/10 text-[#00bf63] border-0 font-medium text-xs">{label}</Badge>
+                        <Badge key={key} className="bg-[#00bf63]/10 text-[#00bf63] border border-[#00bf63]/20 font-medium text-xs px-3 py-1.5">
+                          {label}
+                        </Badge>
                       ))}
                     </div>
                   </div>
                 )}
+                
                 {org.tags?.length > 0 && (
                   <div>
-                    <h3 className="text-sm font-semibold mb-3">Services</h3>
+                    <h3 className="text-base font-semibold mb-3 text-black">Services</h3>
                     <div className="flex flex-wrap gap-2">
                       {org.tags.map((t) => (
-                        <span key={t} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{t}</span>
+                        <span key={t} className="text-xs bg-black/[0.04] hover:bg-black/[0.08] px-3 py-1.5 rounded-full border border-black/5 transition-colors">
+                          {t}
+                        </span>
                       ))}
                     </div>
                   </div>
                 )}
               </div>
-              <div className="space-y-5">
-                <div className="flex flex-wrap gap-2">
-                  {org.women_owned && <Badge className="bg-[#ffaffc]/20 text-[#eb00b0] border-0 text-xs">Women-Owned</Badge>}
-                  {org.bipoc_owned && <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-xs">BIPOC-Owned</Badge>}
-                </div>
+              
+              <div className="space-y-6">
+                {(org.women_owned || org.bipoc_owned) && (
+                  <div>
+                    <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Identity</h3>
+                    <div className="flex flex-col gap-2">
+                      {org.women_owned && (
+                        <Badge className="bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-medium px-3 py-1.5 w-fit">
+                          Women-Owned
+                        </Badge>
+                      )}
+                      {org.bipoc_owned && (
+                        <Badge className="bg-[#144fd9]/10 text-[#144fd9] border border-[#144fd9]/20 text-xs font-medium px-3 py-1.5 w-fit">
+                          BIPOC-Owned
+                        </Badge>
+                      )}
+                    </div>
+                  </div>
+                )}
               </div>
             </div>
           </TabsContent>
