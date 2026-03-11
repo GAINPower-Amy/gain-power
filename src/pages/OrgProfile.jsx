@@ -231,15 +231,15 @@ export default function OrgProfile() {
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
-        <div className="flex flex-col md:flex-row gap-6 -mt-16 relative z-10 mb-6">
-          <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden shrink-0 flex items-center justify-center">
+        <div className="relative -mt-16 mb-6">
+          <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mb-4">
             {org.logo ? (
               <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
             ) : (
               <span className="text-3xl font-bold text-black/10">{org.org_name?.[0]}</span>
             )}
           </div>
-          <div className="flex-1 bg-white rounded-2xl shadow-lg p-6 md:mt-6">
+          <div className="bg-white rounded-2xl shadow-lg p-6">
             <div className="flex items-start justify-between flex-wrap gap-4">
               <div>
                 <div className="flex items-center gap-2">
