@@ -286,7 +286,7 @@ export default function OrgProfile() {
           <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 overflow-x-auto">
             {[
               { value: "about", label: "About", icon: Building2 },
-              { value: "case-studies", label: "Case Studies", icon: BookOpen, premium: true },
+              { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
               { value: "testimonials", label: "Testimonials", icon: Quote, premium: true },
               { value: "contact", label: "Contact", icon: Phone, premium: true },
               { value: "team", label: "Team", icon: Users, count: teamMembers.length },
@@ -369,9 +369,9 @@ export default function OrgProfile() {
             </div>
           </TabsContent>
 
-          {/* Case Studies — premium */}
+          {/* Portfolio — premium */}
           <TabsContent value="case-studies" className="py-8">
-            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Case Studies are a Premium Feature">
+            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Portfolio is a Premium Feature">
               <CaseStudiesTab caseStudies={paid ? caseStudies : fakeCaseStudies} />
             </PremiumLock>
           </TabsContent>
