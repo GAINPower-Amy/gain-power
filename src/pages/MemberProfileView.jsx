@@ -16,14 +16,14 @@ const VALUES_LABELS = {
   values_gender_equity: "Gender Equity",
 };
 
-const OPEN_TO_CONFIG = {
-  job_opportunities: { label: "Job Opportunities", color: "#12ccf7" },
-  hiring_talent: { label: "Hiring Talent", color: "#22b370" },
-  new_clients: { label: "New Clients", color: "#eb00b0" },
-  networking: { label: "Networking", color: "#bffa30" },
+const HERE_TO_CONFIG = {
+  job_opportunities: { label: "Find Jobs", color: "#12ccf7" },
+  hiring_talent: { label: "Hire Talent", color: "#22b370" },
+  new_clients: { label: "Find Clients", color: "#eb00b0" },
+  networking: { label: "Network", color: "#bffa30" },
   mentorship: { label: "Mentorship", color: "#48f1d0" },
-  learning_training: { label: "Learning & Training", color: "#144fd9" },
-  local_organizing: { label: "Local Organizing", color: "#ffaffc" },
+  learning_training: { label: "Learn & Grow", color: "#144fd9" },
+  local_organizing: { label: "Organize Locally", color: "#ffaffc" },
   issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
 };
 
@@ -169,12 +169,12 @@ export default function MemberProfileView() {
       </div>
 
       <div className="mt-8 space-y-8">
-        {profile.open_to?.length > 0 && (
+        {profile.here_to?.length > 0 && (
           <div>
             <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">I'm Here To...</h2>
             <div className="flex flex-wrap gap-2">
-              {profile.open_to.map((item) => {
-                const config = OPEN_TO_CONFIG[item] || { label: item, color: "#000" };
+              {profile.here_to.map((item) => {
+                const config = HERE_TO_CONFIG[item] || { label: item, color: "#000" };
                 return (
                   <span
                     key={item}
