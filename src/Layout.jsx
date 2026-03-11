@@ -289,7 +289,7 @@ export default function Layout({ children, currentPageName }) {
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div>
               <div className="flex items-center gap-2 mb-4">
                 <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/b1266a233_WhiteSquarebackgroundFisticonforbase55.png" alt="GAIN Power icon" className="w-9 h-9 rounded-lg object-cover" />
@@ -315,6 +315,16 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("ProgramRootsCamp")} className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to={createPageUrl("ProgramCareerFairs")} className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to={createPageUrl("ProgramMPX")} className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
+              </div>
+            </div>
+            <div>
+              <h4 className="font-semibold text-sm mb-3">Help & Resources</h4>
+              <div className="space-y-2">
+                <Link to={createPageUrl("GuideDetail") + "?slug=create-member-profile"} className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
+                <Link to={createPageUrl("GuideDetail") + "?slug=create-organization-profile"} className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
+                <Link to={createPageUrl("GuideDetail") + "?slug=post-job-opening"} className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
+                <Link to={createPageUrl("GuideDetail") + "?slug=find-vendors-directory"} className="block text-sm text-white/50 hover:text-white">Find Vendors</Link>
+                <Link to={createPageUrl("GuideDetail") + "?slug=networking-guide"} className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
               </div>
             </div>
             <div>
