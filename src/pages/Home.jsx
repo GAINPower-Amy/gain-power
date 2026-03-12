@@ -12,6 +12,7 @@ import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import NewsletterFeed from "../components/home/NewsletterFeed";
+import ThoughtLeadershipFeed from "../components/home/ThoughtLeadershipFeed";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -265,6 +266,9 @@ export default function Home() {
           </div>
         </section>
       )}
+
+      {/* ── THOUGHT LEADERSHIP ── */}
+      <ThoughtLeadershipFeed />
 
       {/* ── NEWSLETTERS ── */}
       <NewsletterFeed />
