@@ -18,6 +18,7 @@ const NAV_ITEMS = [
   {
     label: "Learning", icon: BookOpen, children: [
       { label: "Resources", page: "Resources" },
+      { label: "Thought Leadership", page: "ThoughtLeadership" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Events & Training", page: "Events" },
     ]
