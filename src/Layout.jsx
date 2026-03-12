@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, BookOpen
+  Globe, Award, Mic, Monitor, BookOpen, Gift
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -172,6 +172,11 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuItem asChild>
                       <Link to={createPageUrl("UserDashboard")} className="cursor-pointer">
                         <User className="w-4 h-4 mr-2" /> My Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl("MemberPerks")} className="cursor-pointer">
+                        <Gift className="w-4 h-4 mr-2" /> Member Perks
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
