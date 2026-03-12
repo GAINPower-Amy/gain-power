@@ -14,9 +14,50 @@ const INDIVIDUAL_FEATURES = [
 ];
 
 const ORG_PLANS = [
-  { name: "Small", price: "$99/mo", seats: "Up to 3 admins", features: ["Directory listing", "Public org profile", "Team page", "Publish posts & events"] },
-  { name: "Medium", price: "$249/mo", seats: "Up to 10 admins", features: ["Everything in Small", "Featured placement", "Priority support", "Analytics dashboard"], highlight: true },
-  { name: "Large", price: "$499/mo", seats: "Up to 25 admins", features: ["Everything in Medium", "Custom branding", "API access", "Dedicated account manager"] },
+  {
+    name: "Small",
+    price: "$99/mo",
+    seats: "Up to 3 admins",
+    features: [
+      "Directory listing & public profile",
+      "Team page (up to 5 members)",
+      "Publish posts & events",
+      "5 job posts/month",
+      "Basic analytics",
+      "Community access"
+    ]
+  },
+  {
+    name: "Medium",
+    price: "$249/mo",
+    seats: "Up to 10 admins",
+    features: [
+      "Everything in Small",
+      "Featured directory placement",
+      "Unlimited job posts",
+      "Advanced analytics dashboard",
+      "Priority email support",
+      "Team page (up to 20 members)",
+      "Custom org branding",
+      "Reporting tools"
+    ],
+    highlight: true
+  },
+  {
+    name: "Large",
+    price: "$499/mo",
+    seats: "Up to 25 admins",
+    features: [
+      "Everything in Medium",
+      "Premium featured placement",
+      "API access",
+      "Dedicated account manager",
+      "Priority phone support",
+      "Team page (unlimited members)",
+      "Custom analytics reports",
+      "White-label options"
+    ]
+  },
 ];
 
 export default function Join() {
