@@ -14,21 +14,14 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  { label: "Directory", page: "Directory", icon: Building2 },
-  { label: "Jobs", page: "Jobs", icon: Briefcase },
-  { label: "RFPs", page: "RFPPortal", icon: FileText },
+  { label: "People", page: "People", icon: Users },
   {
-    label: "Events", icon: Calendar, children: [
-      { label: "All Events", page: "Events" },
-      { label: "Powerful IDEA Awards", page: "ProgramIdea" },
+    label: "Learning", icon: BookOpen, children: [
+      { label: "Resources", page: "Resources" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
-      { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
+      { label: "Events & Training", page: "Events" },
     ]
   },
-  { label: "Posts", page: "Posts", icon: FileText },
-  { label: "People", page: "People", icon: Users },
-  { label: "Feed", page: "Feed", icon: Monitor },
-  { label: "Resources", page: "Resources", icon: BookOpen },
   {
     label: "Programs", icon: Award, children: [
       { label: "Powerful IDEA Awards", page: "ProgramIdea" },
@@ -37,6 +30,10 @@ const NAV_ITEMS = [
       { label: "Employer Services (MPX)", page: "ProgramMPX" },
     ]
   },
+  { label: "Feed", page: "Feed", icon: Monitor },
+  { label: "Directory", page: "Directory", icon: Building2 },
+  { label: "Jobs", page: "Jobs", icon: Briefcase },
+  { label: "Events", page: "Events", icon: Calendar },
   {
     label: "About", icon: Users, children: [
       { label: "About GAIN", page: "About" },
@@ -302,7 +299,7 @@ export default function Layout({ children, currentPageName }) {
                 <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png" alt="GAIN Power" className="h-7 w-auto" />
               </div>
               <p className="text-white/50 text-sm leading-relaxed">
-                Grassroots Advocacy, Initiatives and Network — powering progressive infrastructure.
+                A leadership network for pro-democracy professionals — connect, learn, and grow together.
               </p>
             </div>
             <div>
