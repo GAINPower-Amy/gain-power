@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift
+  Globe, Award, Mic, Monitor, Gift, BookOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
