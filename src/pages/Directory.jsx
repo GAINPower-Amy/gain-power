@@ -1,10 +1,13 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, SlidersHorizontal, X, Building2 } from "lucide-react";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Search, SlidersHorizontal, X, Building2, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { Badge } from "@/components/ui/badge";
 import OrgCard from "../components/shared/OrgCard";
 
 // Vendor/services types (consultants, firms, freelancers)
@@ -118,6 +121,8 @@ const VALUES_FILTERS = [
 ];
 
 export default function Directory() {
+  const navigate = useNavigate();
+
   useEffect(() => {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);
@@ -135,6 +140,7 @@ export default function Directory() {
   const [activeService, setActiveService] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
+  const [compareList, setCompareList] = useState([]);
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["directory-orgs"],
@@ -207,6 +213,16 @@ export default function Directory() {
     setLocationFilter("");
     setActiveValues([]);
     setActiveService("");
+  };
+
+  const toggleCompare = (orgId) => {
+    setCompareList((prev) =>
+      prev.includes(orgId) ? prev.filter((id) => id !== orgId) : [...prev, orgId]
+    );
+  };
+
+  const goToCompare = () => {
+    navigate(createPageUrl("ConsultantCompare") + `?ids=${compareList.join(",")}`);
   };
 
   return (
@@ -373,8 +389,40 @@ export default function Directory() {
         </div>
       )}
 
+      {/* Compare Bar */}
+      {tab === "vendors" && compareList.length > 0 && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+          <div className="bg-black text-white rounded-2xl shadow-2xl px-6 py-4 flex items-center gap-4">
+            <Scale className="w-5 h-5" />
+            <span className="font-semibold">
+              {compareList.length} consultant{compareList.length !== 1 ? "s" : ""} selected
+            </span>
+            <Button
+              onClick={goToCompare}
+              disabled={compareList.length < 2}
+              className="bg-white text-black hover:bg-white/90"
+            >
+              Compare Now
+            </Button>
+            <button
+              onClick={() => setCompareList([])}
+              className="p-1.5 hover:bg-white/10 rounded-full transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+
       {/* Results */}
-      <p className="text-xs text-black/40 mb-4">{filtered.length} {tab === "vendors" ? "vendor" : "organization"}{filtered.length !== 1 ? "s" : ""}</p>
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-xs text-black/40">{filtered.length} {tab === "vendors" ? "vendor" : "organization"}{filtered.length !== 1 ? "s" : ""}</p>
+        {tab === "vendors" && compareList.length > 0 && (
+          <p className="text-xs text-[#144fd9] font-medium">
+            {compareList.length} selected for comparison
+          </p>
+        )}
+      </div>
 
       {isLoading ? (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -390,7 +438,18 @@ export default function Directory() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((org) => (
-            <OrgCard key={org.id} org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
+            <div key={org.id} className="relative">
+              {tab === "vendors" && (
+                <div className="absolute top-3 left-3 z-10">
+                  <Checkbox
+                    checked={compareList.includes(org.id)}
+                    onCheckedChange={() => toggleCompare(org.id)}
+                    className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]"
+                  />
+                </div>
+              )}
+              <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
+            </div>
           ))}
         </div>
       )}

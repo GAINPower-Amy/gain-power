@@ -81,6 +81,7 @@ import Resources from './pages/Resources';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import MemberPerks from './pages/MemberPerks';
+import ConsultantCompare from './pages/ConsultantCompare';
 import __Layout from './Layout.jsx';
 
 
@@ -119,6 +120,7 @@ export const PAGES = {
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
     "MemberPerks": MemberPerks,
+    "ConsultantCompare": ConsultantCompare,
 }
 
 export const pagesConfig = {
