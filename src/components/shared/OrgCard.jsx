@@ -3,6 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { MapPin, CheckCircle2, Heart } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import RatingDisplay from "../reviews/RatingDisplay";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -75,6 +78,12 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
             {org.tagline && (
               <p className="text-xs text-black/50 mt-1 line-clamp-2 leading-relaxed">{org.tagline}</p>
+            )}
+
+            {reviews.length > 0 && (
+              <div className="mt-2">
+                <RatingDisplay rating={avgRating} count={reviews.length} size="xs" />
+              </div>
             )}
 
             <div className="flex items-center gap-3 mt-3 flex-wrap">
