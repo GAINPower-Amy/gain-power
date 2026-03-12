@@ -25,8 +25,13 @@ export default function Join() {
       <div className="text-center mb-16">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Join GAINPower</h1>
         <p className="text-black/50 mt-3 max-w-xl mx-auto">
-          Whether you're an individual looking to connect or an organization ready to be listed — there's a place for you.
+          Whether you're an individual working to strengthen democracy or an organization defending democratic values — there's a place for you here.
         </p>
+        <div className="mt-6 max-w-2xl mx-auto bg-blue-50 border border-blue-200 rounded-xl p-4">
+          <p className="text-sm text-blue-900 leading-relaxed">
+            <strong>Pro-Democracy Community:</strong> GAIN is for those working on elections, advocacy, and governing with shared democratic values. We explicitly exclude Trump/MAGA authoritarianism — this is about defending democracy, not left vs. right.
+          </p>
+        </div>
       </div>
 
       {/* Individual Membership */}
@@ -37,7 +42,7 @@ export default function Join() {
           </div>
           <div>
             <h2 className="text-xl font-bold">Individual Membership</h2>
-            <p className="text-sm text-black/50 mt-1">For professionals in the progressive ecosystem</p>
+            <p className="text-sm text-black/50 mt-1">For professionals working to strengthen democracy, defend elections, and advance civic participation</p>
           </div>
         </div>
         <div className="grid md:grid-cols-2 gap-8">
@@ -81,7 +86,7 @@ export default function Join() {
           </div>
           <div>
             <h2 className="text-xl font-bold">Organization Membership</h2>
-            <p className="text-sm text-black/50 mt-1">List your org in the directory and connect with the ecosystem</p>
+            <p className="text-sm text-black/50 mt-1">List your pro-democracy organization and connect with the community fighting for free and fair elections</p>
           </div>
         </div>
         <div className="grid md:grid-cols-3 gap-4">
@@ -113,7 +118,7 @@ export default function Join() {
         <Heart className="w-8 h-8 mx-auto text-[#eb00b0]" />
         <h2 className="text-xl font-bold mt-4">Support Our Mission</h2>
         <p className="text-white/50 text-sm mt-2 max-w-md mx-auto">
-          GAINPower is a nonprofit organization. Your donation helps us strengthen progressive infrastructure.
+          GAINPower is a nonprofit organization. Your donation helps us strengthen democratic infrastructure and connect the pro-democracy movement.
         </p>
         <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 mt-6">
           Donate

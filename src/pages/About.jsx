@@ -7,16 +7,16 @@ export default function About() {
       <div className="mb-12">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">About GAINPower</h1>
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
-          Grassroots Advocacy, Initiatives and Network (GAIN) is the premier directory and community platform for Democratic and progressive campaigns, causes, and the organizations that power them.
+          Grassroots Advocacy, Initiatives and Network (GAIN) is the premier directory and community platform connecting professionals and organizations dedicated to strengthening democracy, advancing free and fair elections, and defending against authoritarianism.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
         {[
-          { icon: Globe, title: "Our Mission", desc: "To strengthen progressive infrastructure by connecting organizations, talent, and resources across the Democratic ecosystem." },
-          { icon: Users, title: "Our Community", desc: "Hundreds of organizations — from political consulting firms to nonprofits — and thousands of professionals dedicated to progressive change." },
-          { icon: Award, title: "Our Programs", desc: "From the Powerful IDEA Awards to RootsCamp and Virtual Career Fairs, we create opportunities for learning, recognition, and connection." },
-          { icon: Shield, title: "Our Values", desc: "Pro-democracy, inclusive, transparent. We maintain a values-based platform that supports reproductive freedom, racial justice, climate action, and more." },
+          { icon: Globe, title: "Our Mission", desc: "To strengthen democracy by connecting the people and organizations working to defend free elections, expand civic participation, and resist authoritarianism — regardless of traditional partisan labels." },
+          { icon: Users, title: "Our Community", desc: "A values-aligned network of consultants, campaigns, nonprofits, and advocacy organizations united by commitment to democratic principles, not party orthodoxy." },
+          { icon: Award, title: "Our Programs", desc: "From the Powerful IDEA Awards to RootsCamp and Virtual Career Fairs, we create opportunities for learning, recognition, and connection across the pro-democracy movement." },
+          { icon: Shield, title: "Our Values", desc: "Democracy, inclusion, transparency. We welcome anyone working to defend democratic institutions, voting rights, and the rule of law — and explicitly exclude Trump/MAGA authoritarianism." },
         ].map((item) => (
           <div key={item.title} className="border border-black/8 rounded-xl p-6">
             <item.icon className="w-8 h-8 text-[#12ccf7]" />
@@ -27,10 +27,24 @@ export default function About() {
       </div>
 
       <div className="border-t border-black/10 pt-12">
+        <h2 className="text-2xl font-bold mb-4">Community Standards</h2>
+        <p className="text-sm text-black/50 leading-relaxed mb-4">
+          GAINPower is a pro-democracy community for people working to strengthen elections, advocacy, and governing. We reject traditional left/right framing in favor of shared democratic values:
+        </p>
+        <ul className="text-sm text-black/50 leading-relaxed space-y-2 mb-8 ml-6">
+          <li>• <strong>We stand for:</strong> Free and fair elections, voting rights, civic participation, transparent governance, and the rule of law</li>
+          <li>• <strong>We oppose:</strong> Authoritarianism, election denial, voter suppression, and anti-democratic movements including Trump/MAGA</li>
+          <li>• <strong>We welcome:</strong> Anyone committed to these principles — consultants, campaigns, nonprofits, advocates — regardless of where you fall on outdated political spectrums</li>
+        </ul>
+        <p className="text-sm text-black/50 leading-relaxed mb-8">
+          By using GAINPower, you affirm your commitment to democratic values and agree that this is not a space for right-wing authoritarian politics. Organizations or individuals promoting Trump/MAGA ideology are not permitted.
+        </p>
+        
         <h2 className="text-2xl font-bold mb-4">Terms of Service</h2>
         <p className="text-sm text-black/50 leading-relaxed mb-8">
-          By using GAINPower, you agree to our community guidelines and values alignment. This platform is values-based and pro-democracy; organizations or content promoting Trump/MAGA/right-wing partisan efforts are not permitted. Full terms available upon request.
+          Use of this platform constitutes acceptance of our community standards and values alignment. We reserve the right to remove content or accounts that violate these principles. Full terms available upon request.
         </p>
+        
         <h2 className="text-2xl font-bold mb-4">Privacy Policy</h2>
         <p className="text-sm text-black/50 leading-relaxed">
           We take your privacy seriously. Personal information is used only for platform functionality, communication, and improving our services. We never sell your data. For detailed information, contact us.
