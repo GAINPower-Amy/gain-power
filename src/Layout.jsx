@@ -5,7 +5,7 @@ import { base44 } from "@/api/base44Client";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, BookOpen, Gift
+  Globe, Award, Mic, Monitor, Gift
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -16,7 +16,7 @@ import {
 const NAV_ITEMS = [
   { label: "People", page: "People", icon: Users },
   {
-    label: "Learning", icon: BookOpen, children: [
+    label: "Learning", icon: Award, children: [
       { label: "Resources", page: "Resources" },
       { label: "Thought Leadership", page: "ThoughtLeadership" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
