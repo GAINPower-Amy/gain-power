@@ -7,16 +7,16 @@ export default function About() {
       <div className="mb-12">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">About GAINPower</h1>
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
-          Grassroots Advocacy, Initiatives and Network (GAIN) is the premier directory and community platform connecting professionals and organizations dedicated to strengthening democracy, advancing free and fair elections, and defending against authoritarianism.
+          Grassroots Advocacy, Initiatives and Network (GAIN) is a professional network and leadership development platform for people working to strengthen democracy. We connect pro-democracy leaders, provide training and resources, and build the relationships that power progressive movements.
         </p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
         {[
-          { icon: Globe, title: "Our Mission", desc: "To strengthen democracy by connecting the people and organizations working to defend free elections, expand civic participation, and resist authoritarianism — regardless of traditional partisan labels." },
-          { icon: Users, title: "Our Community", desc: "A values-aligned network of consultants, campaigns, nonprofits, and advocacy organizations united by commitment to democratic principles, not party orthodoxy." },
-          { icon: Award, title: "Our Programs", desc: "From the Powerful IDEA Awards to RootsCamp and Virtual Career Fairs, we create opportunities for learning, recognition, and connection across the pro-democracy movement." },
-          { icon: Shield, title: "Our Values", desc: "Democracy, inclusion, transparency. We welcome anyone working to defend democratic institutions, voting rights, and the rule of law — and explicitly exclude Trump/MAGA authoritarianism." },
+          { icon: Globe, title: "Our Mission", desc: "Build a thriving network where pro-democracy professionals connect, learn from each other, and develop as leaders committed to strengthening democratic institutions and progressive movements." },
+          { icon: Users, title: "Our Community", desc: "Campaign professionals, organizers, advocates, consultants, and leaders across the pro-democracy movement — united by shared values and a commitment to learning and growing together." },
+          { icon: Award, title: "Our Programs", desc: "Leadership development through IDEA Awards, skills training at RootsCamp, professional networking at Career Fairs, and year-round workshops, webinars, and learning resources." },
+          { icon: Shield, title: "Our Values", desc: "Democracy, equity, inclusion, and leadership excellence. We welcome anyone committed to these principles and explicitly exclude Trump/MAGA authoritarianism." },
         ].map((item) => (
           <div key={item.title} className="border border-black/8 rounded-xl p-6">
             <item.icon className="w-8 h-8 text-[#12ccf7]" />
