@@ -6,14 +6,12 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Star } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ReviewForm({ orgId, onSuccess }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
-  const [rating, setRating] = useState(0);
-  const [hoverRating, setHoverRating] = useState(0);
   const [formData, setFormData] = useState({
     title: "",
     review_text: "",
@@ -30,11 +28,8 @@ export default function ReviewForm({ orgId, onSuccess }) {
 
   const submitReview = useMutation({
     mutationFn: async () => {
-      if (!rating) {
-        throw new Error("Please select a rating");
-      }
       if (!formData.review_text) {
-        throw new Error("Please write a review");
+        throw new Error("Please write your endorsement");
       }
 
       await base44.entities.Review.create({
@@ -42,7 +37,6 @@ export default function ReviewForm({ orgId, onSuccess }) {
         reviewer_email: user.email,
         reviewer_name: user.full_name,
         reviewer_org: formData.reviewer_org,
-        rating,
         title: formData.title,
         review_text: formData.review_text,
         project_type: formData.project_type,
@@ -52,8 +46,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["reviews"] });
-      toast.success("Review submitted! It will be visible after approval.");
-      setRating(0);
+      toast.success("Endorsement submitted! It will be visible after approval.");
       setFormData({
         title: "",
         review_text: "",
@@ -71,46 +64,18 @@ export default function ReviewForm({ orgId, onSuccess }) {
   return (
     <Card>
       <CardHeader>
-        <CardTitle>Write a Review</CardTitle>
+        <CardTitle className="flex items-center gap-2">
+          <ThumbsUp className="w-5 h-5 text-[#00bf63]" />
+          Write an Endorsement
+        </CardTitle>
+        <p className="text-sm text-black/60">
+          Share your positive experience working with this organization
+        </p>
       </CardHeader>
       <CardContent className="space-y-4">
-        {/* Star Rating */}
+        {/* Endorsement Title */}
         <div>
-          <Label className="mb-2 block">Your Rating *</Label>
-          <div className="flex gap-1">
-            {[1, 2, 3, 4, 5].map((star) => (
-              <button
-                key={star}
-                type="button"
-                onMouseEnter={() => setHoverRating(star)}
-                onMouseLeave={() => setHoverRating(0)}
-                onClick={() => setRating(star)}
-                className="transition-transform hover:scale-110"
-              >
-                <Star
-                  className={`w-8 h-8 ${
-                    star <= (hoverRating || rating)
-                      ? "fill-yellow-400 text-yellow-400"
-                      : "text-gray-300"
-                  }`}
-                />
-              </button>
-            ))}
-          </div>
-          {rating > 0 && (
-            <p className="text-sm text-black/60 mt-1">
-              {rating === 5 && "Excellent!"}
-              {rating === 4 && "Very Good"}
-              {rating === 3 && "Good"}
-              {rating === 2 && "Fair"}
-              {rating === 1 && "Poor"}
-            </p>
-          )}
-        </div>
-
-        {/* Review Title */}
-        <div>
-          <Label>Review Title</Label>
+          <Label>Headline</Label>
           <Input
             value={formData.title}
             onChange={(e) => setFormData({ ...formData, title: e.target.value })}
@@ -118,13 +83,13 @@ export default function ReviewForm({ orgId, onSuccess }) {
           />
         </div>
 
-        {/* Review Text */}
+        {/* Endorsement Text */}
         <div>
-          <Label>Your Review *</Label>
+          <Label>Your Endorsement *</Label>
           <Textarea
             value={formData.review_text}
             onChange={(e) => setFormData({ ...formData, review_text: e.target.value })}
-            placeholder="Share your experience working with this vendor..."
+            placeholder="Share what made this vendor exceptional and why you'd recommend them..."
             rows={5}
           />
         </div>
@@ -160,7 +125,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
 
         <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
           <p className="text-sm text-blue-900 leading-relaxed">
-            Your review will be reviewed by our team before being published. Verified projects may receive a special badge.
+            <strong>Endorsements only:</strong> This platform is for positive recommendations. Your endorsement will be reviewed before being published, and verified projects may receive a special badge.
           </p>
         </div>
 
@@ -169,7 +134,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
           disabled={submitReview.isPending}
           className="w-full bg-black text-white hover:bg-black/80"
         >
-          Submit Review
+          Submit Endorsement
         </Button>
       </CardContent>
     </Card>

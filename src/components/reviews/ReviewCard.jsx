@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { Star, ThumbsUp, CheckCircle2, Reply, Calendar, Briefcase } from "lucide-react";
+import { ThumbsUp, CheckCircle2, Reply, Calendar, Briefcase } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ReviewCard({ review, canRespond = false }) {
@@ -45,18 +45,6 @@ export default function ReviewCard({ review, canRespond = false }) {
         <div className="flex items-start justify-between mb-3">
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-1">
-              <div className="flex">
-                {[1, 2, 3, 4, 5].map((star) => (
-                  <Star
-                    key={star}
-                    className={`w-4 h-4 ${
-                      star <= review.rating
-                        ? "fill-yellow-400 text-yellow-400"
-                        : "text-gray-300"
-                    }`}
-                  />
-                ))}
-              </div>
               {review.is_verified && (
                 <Badge className="bg-green-100 text-green-700 text-xs gap-1">
                   <CheckCircle2 className="w-3 h-3" />
@@ -101,12 +89,10 @@ export default function ReviewCard({ review, canRespond = false }) {
           </div>
         )}
 
-        {/* Review Text */}
-        {review.review_text && (
-          <p className="text-black/70 leading-relaxed mb-4 whitespace-pre-wrap">
-            {review.review_text}
-          </p>
-        )}
+        {/* Endorsement Text */}
+        <p className="text-black/70 leading-relaxed mb-4 whitespace-pre-wrap">
+          {review.review_text}
+        </p>
 
         {/* Organization Response */}
         {review.response_text && (

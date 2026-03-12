@@ -1,8 +1,7 @@
 import React from "react";
-import { Star } from "lucide-react";
+import { ThumbsUp } from "lucide-react";
 
 export default function RatingDisplay({ 
-  rating, 
   count, 
   size = "sm", 
   showCount = true 
@@ -21,29 +20,17 @@ export default function RatingDisplay({
     lg: "text-lg",
   };
 
-  const starSize = sizeClasses[size] || sizeClasses.sm;
+  const iconSize = sizeClasses[size] || sizeClasses.sm;
   const textSize = textSizes[size] || textSizes.sm;
+
+  if (count === 0) return null;
 
   return (
     <div className="flex items-center gap-2">
-      <div className="flex items-center gap-0.5">
-        {[1, 2, 3, 4, 5].map((star) => (
-          <Star
-            key={star}
-            className={`${starSize} ${
-              star <= Math.round(rating)
-                ? "fill-yellow-400 text-yellow-400"
-                : "text-gray-300"
-            }`}
-          />
-        ))}
-      </div>
-      <span className={`font-semibold ${textSize}`}>
-        {rating.toFixed(1)}
-      </span>
-      {showCount && count > 0 && (
-        <span className={`text-black/60 ${textSize}`}>
-          ({count} {count === 1 ? "review" : "reviews"})
+      <ThumbsUp className={`${iconSize} text-[#00bf63]`} />
+      {showCount && (
+        <span className={`font-medium ${textSize} text-black/70`}>
+          {count} {count === 1 ? "endorsement" : "endorsements"}
         </span>
       )}
     </div>
