@@ -73,28 +73,28 @@ export default function Home() {
 
           {/* Eyebrow */}
           <div className="inline-flex items-center gap-2 bg-[#12ccf7]/15 text-[#12ccf7] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-8">
-            <Zap className="w-3 h-3" />
-            Progressive Politics & Power Building
+            <Users className="w-3 h-3" />
+            Leadership Network for Democracy
           </div>
 
           {/* Big headline */}
           <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
-            Fight.<br />
-            <span className="text-[#12ccf7]">GAIN Power.</span><br />
-            Change Everything.
+            Connect.<br />
+            <span className="text-[#12ccf7]">Learn.</span><br />
+            Lead Together.
           </h1>
           <div className="mt-6 max-w-xl space-y-1">
             <p className="text-white/80 text-base md:text-lg font-semibold leading-snug">
-              Professional Community &amp; Resources to Win.
+              A Professional Network for Pro-Democracy Leaders
             </p>
             <p className="text-white/60 text-sm md:text-base leading-relaxed">
-              Impact Democracy, Elections, and Advocacy. Our Community Runs Electoral, Legislative &amp; Judicial Campaigns.
+              Build relationships, develop skills, and access the training and resources you need to lead effectively in progressive politics.
             </p>
           </div>
 
           <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
             <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-md">
-              GAIN Power is the progressive movement's hub — connecting campaigns, organizers, and vendors who share a commitment to democracy, equity, and winning.
+              GAIN Power is where pro-democracy professionals connect, learn from each other, and grow as leaders — through networking, training programs, and shared knowledge.
             </p>
 
             {/* Search */}
@@ -140,10 +140,10 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-2 md:grid-cols-4">
             {[
-              { label: "Vendor Directory", sublabel: "Values-aligned orgs & services", page: "Directory", icon: ShoppingBag, accent: "#12ccf7" },
-              { label: "Jobs", sublabel: "Careers in progressive politics", page: "Jobs", icon: Briefcase, accent: "#48f1d0" },
-              { label: "Events", sublabel: "Trainings, convenings & fairs", page: "Events", icon: Calendar, accent: "#eb00b0" },
-              { label: "Community", sublabel: "Voices from the movement", page: "Posts", icon: FileText, accent: "#ffaffc" },
+              { label: "Network", sublabel: "Connect with leaders & peers", page: "People", icon: Users, accent: "#12ccf7" },
+              { label: "Learning", sublabel: "Training, resources & events", page: "Resources", icon: BookOpen, accent: "#bffa30" },
+              { label: "Community", sublabel: "Share knowledge & insights", page: "Feed", icon: FileText, accent: "#eb00b0" },
+              { label: "Directory", sublabel: "Find trusted vendors", page: "Directory", icon: Building2, accent: "#48f1d0" },
             ].map((item, i) => (
               <Link
                 key={item.page}
@@ -176,8 +176,8 @@ export default function Home() {
         <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
           <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Campaign Marketplace</p>
-              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Vendors & Services</h2>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Trusted Partners</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Organizations</h2>
             </div>
             <Link
               to={createPageUrl("Directory")}
@@ -269,44 +269,44 @@ export default function Home() {
       {/* ── NEWSLETTERS ── */}
       <NewsletterFeed />
 
-      {/* ── MARKETPLACE PROMO ── */}
+      {/* ── LEARNING & DEVELOPMENT ── */}
       <section className="mt-20 bg-black text-white overflow-hidden relative">
-        <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#12ccf7] blur-[160px] opacity-10 pointer-events-none" />
+        <div className="absolute top-0 right-0 w-[500px] h-[300px] rounded-full bg-[#bffa30] blur-[160px] opacity-10 pointer-events-none" />
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-14 md:py-16 relative grid md:grid-cols-2 gap-10 items-center">
           <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-3">GAINPower Campaign Marketplace</p>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#bffa30] mb-3">Professional Development</p>
             <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-4">
-              Every product & service<br />your campaign needs —<br /><span className="text-[#12ccf7]">all in one place.</span>
+              Build your skills,<br />expand your impact,<br /><span className="text-[#bffa30]">lead with confidence.</span>
             </h2>
             <p className="text-white/50 text-sm leading-relaxed max-w-md">
-              Stop searching across dozens of sites. GAIN Power is the one-stop marketplace for progressive campaigns — find vendors, tools, software, consultants, creative services, and more, all values-aligned.
+              Access training programs, webinars, workshops, and resources designed for pro-democracy leaders at every career stage — from campaign basics to executive leadership development.
             </p>
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link to={createPageUrl("Directory")}>
-                <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
-                  Browse the Marketplace
+              <Link to={createPageUrl("Resources")}>
+                <Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+                  Explore Learning Resources
                 </Button>
               </Link>
-              <Link to={createPageUrl("Join")}>
+              <Link to={createPageUrl("Events")}>
                 <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
-                  List Your Organization
+                  Browse Training Events
                 </Button>
               </Link>
             </div>
           </div>
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: "Political Consulting", count: "Strategists, GCs & managers" },
-              { label: "Political Tech & Software", count: "CRMs, targeting & analytics" },
-              { label: "Creative & Design", count: "Ads, mail, digital & video" },
-              { label: "Field & Organizing", count: "Ground game & canvassing" },
-              { label: "Fundraising Tools", count: "Digital, direct mail & events" },
-              { label: "Research & Polling", count: "Surveys, focus groups & data" },
+              { label: "Campaign Training", count: "Strategy, field & digital" },
+              { label: "Leadership Development", count: "Management & coaching" },
+              { label: "Tech & Data Skills", count: "Tools, analytics & targeting" },
+              { label: "Fundraising", count: "Donor relations & finance" },
+              { label: "Communications", count: "Messaging & media training" },
+              { label: "Organizing", count: "Community & coalition building" },
             ].map((cat) => (
               <Link
                 key={cat.label}
-                to={createPageUrl("Directory")}
-                className="group p-4 border border-white/10 rounded-xl hover:border-[#12ccf7]/40 hover:bg-white/5 transition-all"
+                to={createPageUrl("Resources")}
+                className="group p-4 border border-white/10 rounded-xl hover:border-[#bffa30]/40 hover:bg-white/5 transition-all"
               >
                 <p className="text-white text-xs font-bold">{cat.label}</p>
                 <p className="text-white/30 text-[10px] mt-1">{cat.count}</p>
@@ -323,21 +323,21 @@ export default function Home() {
             {[
               {
                 color: "#12ccf7",
-                label: "Pro-Democracy",
-                image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?w=600&q=80&auto=format&fit=crop",
-                text: "We believe in protecting the vote, expanding access, and building the democratic infrastructure movements need to thrive.",
+                label: "Network & Connect",
+                image: "https://images.unsplash.com/photo-1515187029135-18ee286d815b?w=600&q=80&auto=format&fit=crop",
+                text: "Build meaningful relationships with peers, mentors, and leaders across the pro-democracy movement — collaborate, share knowledge, and grow together.",
               },
               {
                 color: "#bffa30",
-                label: "Values-Aligned",
-                image: "https://images.unsplash.com/photo-1582213782179-e0d53f98f2ca?w=600&q=80&auto=format&fit=crop",
-                text: "Every org in our directory is screened for alignment with progressive values — racial justice, climate action, gender equity, and more.",
+                label: "Learn & Develop",
+                image: "https://images.unsplash.com/photo-1524178232363-1fb2b075b655?w=600&q=80&auto=format&fit=crop",
+                text: "Access training, workshops, and resources to sharpen your skills — from campaign fundamentals to advanced leadership and management techniques.",
               },
               {
                 color: "#eb00b0",
-                label: "Built to Win",
+                label: "Lead with Impact",
                 image: "https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=600&q=80&auto=format&fit=crop",
-                text: "From first-time candidates to national campaigns, GAIN Power connects you to the people, tools, and knowledge you need to succeed.",
+                text: "Apply your knowledge, mentor others, and take on leadership roles that strengthen democracy and expand progressive power at every level.",
               },
             ].map((v) => (
               <div key={v.label} className="relative group overflow-hidden" style={{ minHeight: 280 }}>
@@ -396,24 +396,24 @@ export default function Home() {
       <section className="mt-24 bg-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Ready?</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Join the Network</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight">
-              Find What<br />
-              <span className="text-[#12ccf7]">You Need.</span>
+              Connect. Learn.<br />
+              <span className="text-[#12ccf7]">Lead Together.</span>
             </h2>
             <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
-              Whether you're running for office, managing a campaign, or powering an advocacy effort — GAIN Power is the one-stop marketplace for every product and service you need to win.
+              Join a professional community of pro-democracy leaders, access world-class training programs, and build the relationships that will power your career in progressive politics.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link to={createPageUrl("Join")}>
               <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
-                Join GAINPower
+                Join the Network
               </Button>
             </Link>
-            <Link to={createPageUrl("Directory")}>
+            <Link to={createPageUrl("People")}>
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
-                Browse Marketplace
+                Explore Members
               </Button>
             </Link>
           </div>
