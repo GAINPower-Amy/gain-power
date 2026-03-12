@@ -9,6 +9,7 @@ import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
+import LearningDashboard from './pages/LearningDashboard';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -68,6 +69,11 @@ const AuthenticatedApp = () => {
       <Route path="/ThoughtLeadershipDetail" element={
         <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
           <ThoughtLeadershipDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/LearningDashboard" element={
+        <LayoutWrapper currentPageName="LearningDashboard">
+          <LearningDashboard />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

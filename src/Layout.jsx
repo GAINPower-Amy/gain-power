@@ -193,6 +193,11 @@ export default function Layout({ children, currentPageName }) {
                         <Bookmark className="w-4 h-4 mr-2" /> Bookmarks
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl("LearningDashboard")} className="cursor-pointer">
+                        <BookOpen className="w-4 h-4 mr-2" /> Learning Dashboard
+                      </Link>
+                    </DropdownMenuItem>
                     {isAdmin && (
                       <>
                         <DropdownMenuSeparator />
