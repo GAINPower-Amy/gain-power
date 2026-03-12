@@ -18,6 +18,9 @@ import CaseStudiesTab from "../components/org/CaseStudiesTab";
 import TestimonialsTab from "../components/org/TestimonialsTab";
 import ContactTab from "../components/org/ContactTab";
 import PageMeta from "../components/shared/PageMeta";
+import RatingDisplay from "../components/reviews/RatingDisplay";
+import ReviewCard from "../components/reviews/ReviewCard";
+import ReviewForm from "../components/reviews/ReviewForm";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -114,6 +117,16 @@ export default function OrgProfile() {
     queryFn: () => base44.entities.Testimonial.filter({ org_id: orgId, status: "published" }, "sort_order", 20),
     enabled: !!orgId,
   });
+
+  const { data: reviews = [] } = useQuery({
+    queryKey: ["reviews", orgId],
+    queryFn: () => base44.entities.Review.filter({ org_id: orgId, status: "approved" }, "-created_date"),
+    enabled: !!orgId,
+  });
+
+  const avgRating = reviews.length > 0
+    ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+    : 0;
 
   useEffect(() => {
     if (follows.length) {
@@ -260,6 +273,11 @@ export default function OrgProfile() {
                     <span className="text-xs text-[#00bf63] font-medium">Remote</span>
                   )}
                 </div>
+                {reviews.length > 0 && (
+                  <div className="mt-3">
+                    <RatingDisplay rating={avgRating} count={reviews.length} size="sm" />
+                  </div>
+                )}
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 {org.website && (
@@ -286,6 +304,7 @@ export default function OrgProfile() {
           <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 overflow-x-auto">
             {[
               { value: "about", label: "About", icon: Building2 },
+              { value: "reviews", label: "Reviews", icon: Star, count: reviews.length },
               { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
               { value: "testimonials", label: "Testimonials", icon: Quote, premium: true },
               { value: "contact", label: "Contact", icon: Phone, premium: true },
@@ -307,6 +326,83 @@ export default function OrgProfile() {
               </TabsTrigger>
             ))}
           </TabsList>
+
+          {/* Reviews */}
+          <TabsContent value="reviews" className="py-8">
+            <div className="space-y-8">
+              {/* Rating Summary */}
+              {reviews.length > 0 && (
+                <div className="bg-gradient-to-br from-yellow-50 to-orange-50 rounded-2xl p-8 text-center">
+                  <div className="flex items-center justify-center gap-3 mb-2">
+                    <span className="text-5xl font-bold">{avgRating.toFixed(1)}</span>
+                    <div>
+                      <div className="flex">
+                        {[1, 2, 3, 4, 5].map((star) => (
+                          <Star
+                            key={star}
+                            className={`w-6 h-6 ${
+                              star <= Math.round(avgRating)
+                                ? "fill-yellow-400 text-yellow-400"
+                                : "text-gray-300"
+                            }`}
+                          />
+                        ))}
+                      </div>
+                      <p className="text-sm text-black/60 mt-1">
+                        {reviews.length} {reviews.length === 1 ? "review" : "reviews"}
+                      </p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap justify-center gap-2 mt-4">
+                    {[5, 4, 3, 2, 1].map((rating) => {
+                      const count = reviews.filter((r) => r.rating === rating).length;
+                      const percentage = reviews.length > 0 ? (count / reviews.length) * 100 : 0;
+                      return (
+                        <div key={rating} className="flex items-center gap-2 text-sm">
+                          <span className="w-3 text-black/60">{rating}</span>
+                          <Star className="w-3 h-3 fill-yellow-400 text-yellow-400" />
+                          <div className="w-20 h-2 bg-white rounded-full overflow-hidden">
+                            <div
+                              className="h-full bg-yellow-400"
+                              style={{ width: `${percentage}%` }}
+                            />
+                          </div>
+                          <span className="w-8 text-xs text-black/60">{count}</span>
+                        </div>
+                      );
+                    })}
+                  </div>
+                </div>
+              )}
+
+              {/* Write Review */}
+              {user && (
+                <ReviewForm orgId={orgId} />
+              )}
+
+              {/* Reviews List */}
+              <div>
+                <h3 className="text-lg font-semibold mb-4">
+                  {reviews.length > 0 ? "Client Reviews" : "No Reviews Yet"}
+                </h3>
+                {reviews.length === 0 ? (
+                  <p className="text-center py-12 text-black/40">
+                    Be the first to review this organization
+                  </p>
+                ) : (
+                  <div className="space-y-4">
+                    {reviews.map((review) => (
+                      <ReviewCard
+                        key={review.id}
+                        review={review}
+                        canRespond={isOrgMember}
+                      />
+                    ))}
+                  </div>
+                )}
+              </div>
+            </div>
+          </TabsContent>
 
           {/* About — always free */}
           <TabsContent value="about" className="py-8">

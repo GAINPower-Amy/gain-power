@@ -21,6 +21,15 @@ const ORG_TYPE_LABELS = {
 };
 
 export default function OrgCard({ org, showDonate = false, onTagClick }) {
+  const { data: reviews = [] } = useQuery({
+    queryKey: ["reviews", org.id],
+    queryFn: () => base44.entities.Review.filter({ org_id: org.id, status: "approved" }),
+    enabled: !!org.id,
+  });
+
+  const avgRating = reviews.length > 0
+    ? reviews.reduce((sum, r) => sum + r.rating, 0) / reviews.length
+    : 0;
   const navigate = useNavigate();
 
   const handleTagClick = (e, tag) => {
