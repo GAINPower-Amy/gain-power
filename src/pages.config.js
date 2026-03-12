@@ -82,6 +82,9 @@ import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import MemberPerks from './pages/MemberPerks';
 import ConsultantCompare from './pages/ConsultantCompare';
+import RFPPortal from './pages/RFPPortal';
+import RFPCreate from './pages/RFPCreate';
+import RFPDetail from './pages/RFPDetail';
 import __Layout from './Layout.jsx';
 
 
@@ -121,6 +124,9 @@ export const PAGES = {
     "UserDashboard": UserDashboard,
     "MemberPerks": MemberPerks,
     "ConsultantCompare": ConsultantCompare,
+    "RFPPortal": RFPPortal,
+    "RFPCreate": RFPCreate,
+    "RFPDetail": RFPDetail,
 }
 
 export const pagesConfig = {

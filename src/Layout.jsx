@@ -16,6 +16,7 @@ import {
 const NAV_ITEMS = [
   { label: "Directory", page: "Directory", icon: Building2 },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
+  { label: "RFPs", page: "RFPPortal", icon: FileText },
   {
     label: "Events", icon: Calendar, children: [
       { label: "All Events", page: "Events" },
