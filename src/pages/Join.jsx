@@ -1,9 +1,11 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
-import { User, Building2, Heart, ArrowRight, Check } from "lucide-react";
+import { User, Building2, Heart, ArrowRight, Check, Tag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { toast } from "sonner";
 
 const INDIVIDUAL_FEATURES = [
   "Member-only resources & content",
@@ -61,6 +63,73 @@ const ORG_PLANS = [
 ];
 
 export default function Join() {
+  const [promoCode, setPromoCode] = useState("");
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [checkingCode, setCheckingCode] = useState(false);
+
+  const applyPromoCode = async () => {
+    if (!promoCode.trim()) return;
+    
+    setCheckingCode(true);
+    try {
+      const coupons = await base44.entities.Coupon.filter({ 
+        code: promoCode.trim().toUpperCase(),
+        status: "active"
+      });
+      
+      if (coupons.length === 0) {
+        toast.error("Invalid promo code");
+        setCheckingCode(false);
+        return;
+      }
+
+      const coupon = coupons[0];
+      
+      // Check expiration
+      if (coupon.expires_at && new Date(coupon.expires_at) < new Date()) {
+        toast.error("This promo code has expired");
+        setCheckingCode(false);
+        return;
+      }
+
+      // Check usage limit
+      if (coupon.max_uses && coupon.current_uses >= coupon.max_uses) {
+        toast.error("This promo code has reached its usage limit");
+        setCheckingCode(false);
+        return;
+      }
+
+      setAppliedCoupon(coupon);
+      toast.success(`Promo code applied: ${coupon.description || coupon.code}`);
+    } catch (error) {
+      toast.error("Error validating promo code");
+    }
+    setCheckingCode(false);
+  };
+
+  const removePromoCode = () => {
+    setAppliedCoupon(null);
+    setPromoCode("");
+  };
+
+  const calculatePrice = (originalPrice, membershipType) => {
+    if (!appliedCoupon) return originalPrice;
+    
+    // Check if coupon applies to this membership type
+    if (appliedCoupon.applies_to !== "all" && appliedCoupon.applies_to !== membershipType) {
+      return originalPrice;
+    }
+
+    if (appliedCoupon.discount_type === "free") {
+      return 0;
+    } else if (appliedCoupon.discount_type === "percentage") {
+      return originalPrice * (1 - appliedCoupon.discount_value / 100);
+    } else if (appliedCoupon.discount_type === "fixed_amount") {
+      return Math.max(0, originalPrice - appliedCoupon.discount_value);
+    }
+    return originalPrice;
+  };
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="text-center mb-16">
@@ -73,6 +142,43 @@ export default function Join() {
             <strong>Pro-Democracy Community:</strong> GAIN is for those working on elections, advocacy, and governing with shared democratic values. We explicitly exclude Trump/MAGA authoritarianism — this is about defending democracy, not left vs. right.
           </p>
         </div>
+      </div>
+
+      {/* Promo Code */}
+      <div className="border border-black/8 rounded-2xl p-6 mb-8">
+        <div className="flex items-center gap-3">
+          <Tag className="w-5 h-5 text-black/40" />
+          <p className="font-semibold text-sm">Have a promo code?</p>
+        </div>
+        {appliedCoupon ? (
+          <div className="mt-4 flex items-center gap-3 bg-green-50 border border-green-200 rounded-xl px-4 py-3">
+            <Check className="w-5 h-5 text-green-600" />
+            <div className="flex-1">
+              <p className="font-semibold text-sm text-green-900">{appliedCoupon.code} applied</p>
+              <p className="text-xs text-green-700">{appliedCoupon.description}</p>
+            </div>
+            <button onClick={removePromoCode} className="p-1 hover:bg-green-100 rounded-full transition-colors">
+              <X className="w-4 h-4 text-green-600" />
+            </button>
+          </div>
+        ) : (
+          <div className="mt-4 flex gap-2">
+            <Input
+              value={promoCode}
+              onChange={(e) => setPromoCode(e.target.value.toUpperCase())}
+              onKeyDown={(e) => e.key === "Enter" && applyPromoCode()}
+              placeholder="Enter promo code"
+              className="flex-1 uppercase"
+            />
+            <Button
+              onClick={applyPromoCode}
+              disabled={checkingCode || !promoCode.trim()}
+              variant="outline"
+            >
+              {checkingCode ? "Checking..." : "Apply"}
+            </Button>
+          </div>
+        )}
       </div>
 
       {/* Individual Membership */}
@@ -100,7 +206,17 @@ export default function Join() {
             <div className="border border-black/8 rounded-xl p-5 flex justify-between items-center">
               <div>
                 <p className="font-semibold">Monthly</p>
-                <p className="text-2xl font-bold mt-1">$10<span className="text-sm font-normal text-black/40">/month</span></p>
+                {appliedCoupon && (appliedCoupon.applies_to === "all" || appliedCoupon.applies_to === "individual_monthly") ? (
+                  <div>
+                    <p className="text-lg font-bold text-black/40 line-through">$10</p>
+                    <p className="text-2xl font-bold text-[#00bf63]">
+                      ${calculatePrice(10, "individual_monthly").toFixed(2)}
+                      <span className="text-sm font-normal text-black/40">/month</span>
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-2xl font-bold mt-1">$10<span className="text-sm font-normal text-black/40">/month</span></p>
+                )}
               </div>
               <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
                 Join <ArrowRight className="w-4 h-4 ml-1" />
@@ -109,7 +225,17 @@ export default function Join() {
             <div className="border border-black/8 rounded-xl p-5 flex justify-between items-center">
               <div>
                 <p className="font-semibold">Annual <span className="text-xs text-[#00bf63] ml-1">Save 17%</span></p>
-                <p className="text-2xl font-bold mt-1">$99<span className="text-sm font-normal text-black/40">/year</span></p>
+                {appliedCoupon && (appliedCoupon.applies_to === "all" || appliedCoupon.applies_to === "individual_annual") ? (
+                  <div>
+                    <p className="text-lg font-bold text-black/40 line-through">$99</p>
+                    <p className="text-2xl font-bold text-[#00bf63]">
+                      ${calculatePrice(99, "individual_annual").toFixed(2)}
+                      <span className="text-sm font-normal text-black/40">/year</span>
+                    </p>
+                  </div>
+                ) : (
+                  <p className="text-2xl font-bold mt-1">$99<span className="text-sm font-normal text-black/40">/year</span></p>
+                )}
               </div>
               <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
                 Join <ArrowRight className="w-4 h-4 ml-1" />
