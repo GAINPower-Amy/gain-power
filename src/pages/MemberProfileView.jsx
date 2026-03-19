@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit } from "lucide-react";
+import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -168,10 +168,57 @@ export default function MemberProfileView() {
           </div>
 
           {/* Social links */}
-          <div className="flex gap-3 mt-3">
-            {profile.linkedin_url && <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Linkedin className="w-4 h-4" /></a>}
-            {profile.twitter_url && <a href={profile.twitter_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Twitter className="w-4 h-4" /></a>}
-            {profile.website_url && <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="text-black/40 hover:text-black"><Globe className="w-4 h-4" /></a>}
+          <div className="flex flex-wrap gap-2 mt-3">
+            {profile.linkedin_url && (
+              <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#0077b5]/10 hover:bg-[#0077b5] text-[#0077b5] hover:text-white flex items-center justify-center transition-all" title="LinkedIn">
+                <Linkedin className="w-4 h-4" />
+              </a>
+            )}
+            {profile.facebook_url && (
+              <a href={profile.facebook_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#1877f2]/10 hover:bg-[#1877f2] text-[#1877f2] hover:text-white flex items-center justify-center transition-all" title="Facebook">
+                <Facebook className="w-4 h-4" />
+              </a>
+            )}
+            {profile.twitter_url && (
+              <a href={profile.twitter_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-black/10 hover:bg-black text-black/70 hover:text-white flex items-center justify-center transition-all" title="X / Twitter">
+                <Twitter className="w-4 h-4" />
+              </a>
+            )}
+            {profile.instagram_url && (
+              <a href={profile.instagram_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-gradient-to-br from-[#f58529] via-[#dd2a7b] to-[#8134af] hover:opacity-80 text-white flex items-center justify-center transition-all" title="Instagram">
+                <Instagram className="w-4 h-4" />
+              </a>
+            )}
+            {profile.bluesky_url && (
+              <a href={profile.bluesky_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#1285fe]/10 hover:bg-[#1285fe] text-[#1285fe] hover:text-white flex items-center justify-center transition-all" title="Bluesky">
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12 10.8c-1.087-2.114-4.046-6.053-6.798-7.995C2.566.944 1.561 1.266.902 1.565.139 1.908 0 3.08 0 3.768c0 .69.378 5.65.624 6.479.815 2.736 3.713 3.66 6.383 3.364.136-.02.275-.038.415-.054-2.36.257-5.417 1.202-5.417 3.084 0 .992.335 1.359 1.649 1.359 3.498 0 5.086-1.943 6.346-4.829 1.26 2.886 2.848 4.829 6.346 4.829 1.314 0 1.649-.367 1.649-1.359 0-1.882-3.057-2.827-5.417-3.084.14.016.279.034.415.054 2.67.296 5.568-.628 6.383-3.364.246-.829.624-5.789.624-6.479 0-.688-.139-1.86-.902-2.203-.659-.299-1.664-.621-4.3 1.24C16.046 4.748 13.087 8.687 12 10.8z"/></svg>
+              </a>
+            )}
+            {profile.tiktok_url && (
+              <a href={profile.tiktok_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-black/10 hover:bg-black text-black/70 hover:text-white flex items-center justify-center transition-all" title="TikTok">
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>
+              </a>
+            )}
+            {profile.youtube_url && (
+              <a href={profile.youtube_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#ff0000]/10 hover:bg-[#ff0000] text-[#ff0000] hover:text-white flex items-center justify-center transition-all" title="YouTube">
+                <Youtube className="w-4 h-4" />
+              </a>
+            )}
+            {profile.medium_url && (
+              <a href={profile.medium_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-black/10 hover:bg-black text-black/70 hover:text-white flex items-center justify-center transition-all" title="Medium">
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M13.54 12a6.8 6.8 0 0 1-6.77 6.82A6.8 6.8 0 0 1 0 12a6.8 6.8 0 0 1 6.77-6.82A6.8 6.8 0 0 1 13.54 12zM20.96 12c0 3.54-1.51 6.42-3.38 6.42-1.87 0-3.39-2.88-3.39-6.42s1.52-6.42 3.39-6.42 3.38 2.88 3.38 6.42M24 12c0 3.17-.53 5.75-1.19 5.75-.66 0-1.19-2.58-1.19-5.75s.53-5.75 1.19-5.75C23.47 6.25 24 8.83 24 12z"/></svg>
+              </a>
+            )}
+            {profile.substack_url && (
+              <a href={profile.substack_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-[#ff6719]/10 hover:bg-[#ff6719] text-[#ff6719] hover:text-white flex items-center justify-center transition-all" title="Substack">
+                <svg className="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M22.539 8.242H1.46V5.406h21.08v2.836zM1.46 10.812V24L12 18.11 22.54 24V10.812H1.46zM22.54 0H1.46v2.836h21.08V0z"/></svg>
+              </a>
+            )}
+            {profile.website_url && (
+              <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-black/10 hover:bg-black text-black/70 hover:text-white flex items-center justify-center transition-all" title="Website">
+                <Globe className="w-4 h-4" />
+              </a>
+            )}
           </div>
         </div>
       </div>
