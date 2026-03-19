@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
+import RFPRequestDialog from "../components/directory/RFPRequestDialog";
 
 // Vendor/services types
 const VENDOR_TYPES = [
@@ -55,6 +56,7 @@ export default function Directory() {
   const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
   const [compareList, setCompareList] = useState([]);
+  const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["directory-orgs"],
@@ -178,6 +180,8 @@ export default function Directory() {
   const goToCompare = () => {
     navigate(createPageUrl("ConsultantCompare") + `?ids=${compareList.join(",")}`);
   };
+
+  const selectedVendors = sourceList.filter((org) => compareList.includes(org.id));
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -303,11 +307,17 @@ export default function Directory() {
               {compareList.length} consultant{compareList.length !== 1 ? "s" : ""} selected
             </span>
             <Button
+              onClick={() => setRfpDialogOpen(true)}
+              className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90"
+            >
+              Request Proposals
+            </Button>
+            <Button
               onClick={goToCompare}
               disabled={compareList.length < 2}
               className="bg-white text-black hover:bg-white/90"
             >
-              Compare Now
+              Compare
             </Button>
             <button
               onClick={() => setCompareList([])}
@@ -318,6 +328,13 @@ export default function Directory() {
           </div>
         </div>
       )}
+
+      {/* RFP Dialog */}
+      <RFPRequestDialog
+        isOpen={rfpDialogOpen}
+        onClose={() => setRfpDialogOpen(false)}
+        selectedVendors={selectedVendors}
+      />
     </div>
   );
 }
