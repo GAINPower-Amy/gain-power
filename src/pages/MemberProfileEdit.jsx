@@ -54,8 +54,13 @@ export default function MemberProfileEdit() {
     location: "",
     current_title: "",
     current_employer: "",
+    facebook_url: "",
     twitter_url: "",
+    instagram_url: "",
     bluesky_url: "",
+    tiktok_url: "",
+    youtube_url: "",
+    medium_url: "",
     substack_url: "",
     website_url: "",
     skills: [],
@@ -96,8 +101,13 @@ export default function MemberProfileEdit() {
           location: ep.location || "",
           current_title: ep.current_title || "",
           current_employer: ep.current_employer || "",
+          facebook_url: ep.facebook_url || "",
           twitter_url: ep.twitter_url || "",
+          instagram_url: ep.instagram_url || "",
           bluesky_url: ep.bluesky_url || "",
+          tiktok_url: ep.tiktok_url || "",
+          youtube_url: ep.youtube_url || "",
+          medium_url: ep.medium_url || "",
           substack_url: ep.substack_url || "",
           website_url: ep.website_url || "",
           skills: ep.skills || [],
@@ -289,8 +299,13 @@ export default function MemberProfileEdit() {
           <div className="space-y-4">
             <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
             <Input value={screening.linkedin_url} onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })} placeholder="LinkedIn URL" className="rounded-lg" />
+            <Input value={profile.facebook_url} onChange={(e) => setProfile({ ...profile, facebook_url: e.target.value })} placeholder="Facebook URL" className="rounded-lg" />
             <Input value={profile.twitter_url} onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value })} placeholder="X / Twitter URL" className="rounded-lg" />
-            <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL (e.g. https://bsky.app/profile/yourhandle)" className="rounded-lg" />
+            <Input value={profile.instagram_url} onChange={(e) => setProfile({ ...profile, instagram_url: e.target.value })} placeholder="Instagram URL" className="rounded-lg" />
+            <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL" className="rounded-lg" />
+            <Input value={profile.tiktok_url} onChange={(e) => setProfile({ ...profile, tiktok_url: e.target.value })} placeholder="TikTok URL" className="rounded-lg" />
+            <Input value={profile.youtube_url} onChange={(e) => setProfile({ ...profile, youtube_url: e.target.value })} placeholder="YouTube URL" className="rounded-lg" />
+            <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
             <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
             <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
           </div>
