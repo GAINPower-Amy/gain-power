@@ -74,6 +74,7 @@ export default function MemberProfileEdit() {
   });
 
   const [skillsInput, setSkillsInput] = useState("");
+  const [honeypot, setHoneypot] = useState(""); // Bot trap field
 
   useEffect(() => {
     (async () => {
@@ -145,6 +146,13 @@ export default function MemberProfileEdit() {
       toast.error("Name and current title are required");
       return;
     }
+
+    // Honeypot check - if filled, it's a bot
+    if (honeypot) {
+      toast.error("Submission failed. Please try again.");
+      return;
+    }
+
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
     const data = {
@@ -346,6 +354,18 @@ export default function MemberProfileEdit() {
               </label>
             ))}
           </div>
+
+          {/* Honeypot - hidden from users, visible to bots */}
+          <input
+            type="text"
+            name="website"
+            value={honeypot}
+            onChange={(e) => setHoneypot(e.target.value)}
+            style={{ position: "absolute", left: "-9999px", width: "1px", height: "1px" }}
+            tabIndex={-1}
+            autoComplete="off"
+            aria-hidden="true"
+          />
 
           <div className="flex gap-3">
             {!existingProfile && (

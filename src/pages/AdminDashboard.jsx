@@ -38,6 +38,12 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: allMembers = [] } = useQuery({
+    queryKey: ["admin-all-members"],
+    queryFn: () => base44.entities.MemberProfile.list("-created_date", 500),
+    enabled: !!user,
+  });
+
   const { data: pendingMemberPosts = [] } = useQuery({
     queryKey: ["admin-pending-member-posts"],
     queryFn: () => base44.entities.MemberPost.filter({ status: "pending_approval" }, "-created_date"),
@@ -107,10 +113,50 @@ export default function AdminDashboard() {
     toast.success("Member approved");
   };
 
-  const handleDenyMember = async (id) => {
-    await base44.entities.MemberProfile.update(id, { status: "denied" });
+  const handleDenyMember = async (id, notes = "") => {
+    await base44.entities.MemberProfile.update(id, { status: "denied", admin_notes: notes });
     queryClient.invalidateQueries({ queryKey: ["admin-pending-members"] });
     toast.success("Member denied");
+  };
+
+  // Spam detection helpers
+  const getSuspiciousIndicators = (member) => {
+    const indicators = [];
+    const email = member.user_email?.toLowerCase() || "";
+    
+    // Suspicious email domains
+    const suspiciousDomains = ["tempmail", "guerrillamail", "10minutemail", "throwaway", "mailinator", "yopmail", "trashmail"];
+    if (suspiciousDomains.some(domain => email.includes(domain))) {
+      indicators.push("⚠️ Temporary email service");
+    }
+
+    // Very short responses
+    if (member.screening_how_you_work && member.screening_how_you_work.length < 20) {
+      indicators.push("⚠️ Very brief screening answer");
+    }
+
+    // Missing LinkedIn
+    if (!member.linkedin_url) {
+      indicators.push("ℹ️ No LinkedIn provided");
+    }
+
+    // Generic/suspicious content patterns
+    const genericPhrases = ["test", "asdf", "qwerty", "lorem ipsum"];
+    const text = `${member.screening_how_you_work} ${member.screening_background}`.toLowerCase();
+    if (genericPhrases.some(phrase => text.includes(phrase))) {
+      indicators.push("⚠️ Generic/test content detected");
+    }
+
+    // Check for multiple sign-ups in short time
+    const recentSignups = allMembers.filter(m => 
+      m.user_email !== member.user_email &&
+      new Date(m.created_date) > new Date(Date.now() - 3600000) // Last hour
+    );
+    if (recentSignups.length > 3) {
+      indicators.push(`⚠️ ${recentSignups.length} sign-ups in last hour`);
+    }
+
+    return indicators;
   };
 
   const handleApproveMemberPost = async (id) => {
@@ -220,50 +266,72 @@ export default function AdminDashboard() {
             <p className="text-center py-12 text-black/30">No pending member approvals.</p>
           ) : (
             <div className="space-y-4">
-              {pendingMembers.map((member) => (
-                <div key={member.id} className="border border-black/8 rounded-xl p-5">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
-                      {member.headshot ? <img src={member.headshot} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{member.full_name?.[0]}</span>}
-                    </div>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-semibold">{member.full_name}</p>
-                      <p className="text-xs text-black/40">{member.current_title}{member.current_employer ? ` · ${member.current_employer}` : ""}</p>
-                      <p className="text-xs text-black/30">{member.user_email}</p>
-                    </div>
-                    <div className="flex gap-2">
-                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveMember(member.id)}>
-                        <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
-                      </Button>
-                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyMember(member.id)}>
-                        <XCircle className="w-4 h-4 mr-1" /> Deny
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="space-y-3 bg-black/[0.02] rounded-xl p-4 text-sm">
-                    {member.screening_how_you_work && (
-                      <div>
-                        <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">How they work in Democratic politics</p>
-                        <p className="text-black/70">{member.screening_how_you_work}</p>
+              {pendingMembers.map((member) => {
+                const suspiciousFlags = getSuspiciousIndicators(member);
+                const isHighRisk = suspiciousFlags.filter(f => f.includes("⚠️")).length >= 2;
+
+                return (
+                  <div key={member.id} className={`border rounded-xl p-5 ${isHighRisk ? "border-red-200 bg-red-50/30" : "border-black/8"}`}>
+                    {/* Risk Indicators */}
+                    {suspiciousFlags.length > 0 && (
+                      <div className="mb-3 p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
+                        <p className="text-xs font-semibold text-yellow-800 mb-1">
+                          {isHighRisk ? "🚨 High Risk - Likely Spam" : "⚠️ Review Carefully"}
+                        </p>
+                        <div className="space-y-1">
+                          {suspiciousFlags.map((flag, i) => (
+                            <p key={i} className="text-xs text-yellow-700">{flag}</p>
+                          ))}
+                        </div>
                       </div>
                     )}
-                    {member.screening_background && (
-                      <div>
-                        <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Professional Background</p>
-                        <p className="text-black/70">{member.screening_background}</p>
+
+                    <div className="flex items-center gap-4 mb-4">
+                      <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                        {member.headshot ? <img src={member.headshot} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{member.full_name?.[0]}</span>}
                       </div>
-                    )}
-                    {member.linkedin_url && (
-                      <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] hover:underline block">
-                        LinkedIn: {member.linkedin_url}
-                      </a>
-                    )}
-                    {member.screening_how_heard && (
-                      <p className="text-xs text-black/40">Heard about GAIN via: {member.screening_how_heard}</p>
-                    )}
+                      <div className="flex-1 min-w-0">
+                        <p className="font-semibold">{member.full_name}</p>
+                        <p className="text-xs text-black/40">{member.current_title}{member.current_employer ? ` · ${member.current_employer}` : ""}</p>
+                        <p className="text-xs text-black/30">{member.user_email}</p>
+                        <p className="text-[10px] text-black/20 mt-0.5">
+                          Submitted: {new Date(member.created_date).toLocaleString()}
+                        </p>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveMember(member.id)}>
+                          <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
+                        </Button>
+                        <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyMember(member.id, isHighRisk ? "Flagged as spam" : "")}>
+                          <XCircle className="w-4 h-4 mr-1" /> Deny
+                        </Button>
+                      </div>
+                    </div>
+                    <div className="space-y-3 bg-black/[0.02] rounded-xl p-4 text-sm">
+                      {member.screening_how_you_work && (
+                        <div>
+                          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">How they work in Democratic politics</p>
+                          <p className="text-black/70">{member.screening_how_you_work}</p>
+                        </div>
+                      )}
+                      {member.screening_background && (
+                        <div>
+                          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Professional Background</p>
+                          <p className="text-black/70">{member.screening_background}</p>
+                        </div>
+                      )}
+                      {member.linkedin_url && (
+                        <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] hover:underline block">
+                          LinkedIn: {member.linkedin_url}
+                        </a>
+                      )}
+                      {member.screening_how_heard && (
+                        <p className="text-xs text-black/40">Heard about GAIN via: {member.screening_how_heard}</p>
+                      )}
+                    </div>
                   </div>
-                </div>
-              ))}
+                );
+              })}
             </div>
           )}
         </TabsContent>
