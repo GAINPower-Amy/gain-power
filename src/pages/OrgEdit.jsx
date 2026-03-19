@@ -42,6 +42,12 @@ const SERVICES_LIST = [
   "Writer (email/speech/copy/mail)",
 ];
 
+const US_STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"];
+
+const CONSTITUENCIES_LIST = ["Youth", "Women", "LGBTQI+", "Black/African American", "Native American/Indigenous", "Latino/Hispanic", "Asian American/Pacific Islander", "Immigrants", "Labor/Union Members", "Veterans", "Seniors", "Disability Community", "Rural Communities", "Faith-Based Communities"];
+
+const TACTICS_LIST = ["Voter Registration", "Paid Field/Canvassing", "Volunteer Canvassing", "Postcard Writing", "Phone Banking", "Text Banking", "Relational Organizing", "Digital Organizing", "Community Organizing", "Issue Advocacy", "Direct Action", "Coalition Building", "Voter Education", "Get Out The Vote (GOTV)", "Ballot Access", "Signature Gathering"];
+
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting Firm" },
   { value: "tech_data_vendor", label: "Tech / Data Vendor" },
@@ -72,6 +78,11 @@ export default function OrgEdit() {
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
+  const [selectedStates, setSelectedStates] = useState([]);
+  const [selectedConstituencies, setSelectedConstituencies] = useState([]);
+  const [selectedTactics, setSelectedTactics] = useState([]);
+  const [customConstituency, setCustomConstituency] = useState("");
+  const [customTactic, setCustomTactic] = useState("");
 
   useEffect(() => {
     (async () => {
@@ -92,6 +103,9 @@ export default function OrgEdit() {
       setForm({ ...form, ...existingOrg });
       setSelectedServices(existingOrg.tags || []);
       setCatsInput(existingOrg.categories?.join(", ") || "");
+      setSelectedStates(existingOrg.states_served || []);
+      setSelectedConstituencies(existingOrg.constituencies_served || []);
+      setSelectedTactics(existingOrg.tactics_programs || []);
       setValuesAgreed(true);
     }
   }, [existingOrg]);
@@ -111,7 +125,15 @@ export default function OrgEdit() {
     const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = selectedServices;
     const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
-    const data = { ...form, slug, tags, categories };
+    const data = { 
+      ...form, 
+      slug, 
+      tags, 
+      categories,
+      states_served: selectedStates,
+      constituencies_served: selectedConstituencies,
+      tactics_programs: selectedTactics,
+    };
 
     if (orgId) {
       await base44.entities.Organization.update(orgId, data);
@@ -253,6 +275,157 @@ export default function OrgEdit() {
               )}
             </div>
           )}
+        </div>
+
+        {/* Geography & Communities */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Geography & Communities Served</h2>
+          
+          <div>
+            <Label>Geographic Scope</Label>
+            <Select value={form.geography_scope || ""} onValueChange={(v) => updateField("geography_scope", v)}>
+              <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select scope" /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="national">National</SelectItem>
+                <SelectItem value="regional">Regional</SelectItem>
+                <SelectItem value="state">State</SelectItem>
+                <SelectItem value="local">Local</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+
+          <div>
+            <Label>States Served (multi-select)</Label>
+            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all states where your organization operates.</p>
+            <div className="flex flex-wrap gap-2 max-h-60 overflow-y-auto border border-black/10 rounded-xl p-3">
+              {US_STATES.map((state) => {
+                const active = selectedStates.includes(state);
+                return (
+                  <button
+                    key={state}
+                    type="button"
+                    onClick={() => setSelectedStates(active ? selectedStates.filter((s) => s !== state) : [...selectedStates, state])}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                    }`}
+                  >
+                    {state}
+                  </button>
+                );
+              })}
+            </div>
+            {selectedStates.length > 0 && (
+              <p className="text-xs text-black/40 mt-1.5">{selectedStates.length} state{selectedStates.length !== 1 ? "s" : ""} selected</p>
+            )}
+          </div>
+
+          <div>
+            <Label>Communities / Constituencies Served</Label>
+            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all communities your organization serves.</p>
+            <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
+              {CONSTITUENCIES_LIST.map((con) => {
+                const active = selectedConstituencies.includes(con);
+                return (
+                  <button
+                    key={con}
+                    type="button"
+                    onClick={() => setSelectedConstituencies(active ? selectedConstituencies.filter((c) => c !== con) : [...selectedConstituencies, con])}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                    }`}
+                  >
+                    {con}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex gap-2 mt-2">
+              <Input 
+                value={customConstituency} 
+                onChange={(e) => setCustomConstituency(e.target.value)} 
+                placeholder="Add custom constituency..." 
+                className="rounded-lg text-sm flex-1"
+                onKeyPress={(e) => {
+                  if (e.key === "Enter" && customConstituency.trim()) {
+                    e.preventDefault();
+                    setSelectedConstituencies([...selectedConstituencies, customConstituency.trim()]);
+                    setCustomConstituency("");
+                  }
+                }}
+              />
+              <Button 
+                type="button"
+                onClick={() => {
+                  if (customConstituency.trim()) {
+                    setSelectedConstituencies([...selectedConstituencies, customConstituency.trim()]);
+                    setCustomConstituency("");
+                  }
+                }}
+                variant="outline"
+                size="sm"
+                className="rounded-lg"
+              >
+                Add
+              </Button>
+            </div>
+            {selectedConstituencies.length > 0 && (
+              <p className="text-xs text-black/40 mt-1.5">{selectedConstituencies.length} selected</p>
+            )}
+          </div>
+
+          <div>
+            <Label>Tactics & Programs</Label>
+            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all tactics and programs your organization uses.</p>
+            <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
+              {TACTICS_LIST.map((tac) => {
+                const active = selectedTactics.includes(tac);
+                return (
+                  <button
+                    key={tac}
+                    type="button"
+                    onClick={() => setSelectedTactics(active ? selectedTactics.filter((t) => t !== tac) : [...selectedTactics, tac])}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                    }`}
+                  >
+                    {tac}
+                  </button>
+                );
+              })}
+            </div>
+            <div className="flex gap-2 mt-2">
+              <Input 
+                value={customTactic} 
+                onChange={(e) => setCustomTactic(e.target.value)} 
+                placeholder="Add custom tactic/program..." 
+                className="rounded-lg text-sm flex-1"
+                onKeyPress={(e) => {
+                  if (e.key === "Enter" && customTactic.trim()) {
+                    e.preventDefault();
+                    setSelectedTactics([...selectedTactics, customTactic.trim()]);
+                    setCustomTactic("");
+                  }
+                }}
+              />
+              <Button 
+                type="button"
+                onClick={() => {
+                  if (customTactic.trim()) {
+                    setSelectedTactics([...selectedTactics, customTactic.trim()]);
+                    setCustomTactic("");
+                  }
+                }}
+                variant="outline"
+                size="sm"
+                className="rounded-lg"
+              >
+                Add
+              </Button>
+            </div>
+            {selectedTactics.length > 0 && (
+              <p className="text-xs text-black/40 mt-1.5">{selectedTactics.length} selected</p>
+            )}
+          </div>
         </div>
 
         {/* Identity */}
