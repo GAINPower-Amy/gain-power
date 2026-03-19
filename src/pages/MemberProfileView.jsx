@@ -235,7 +235,7 @@ export default function MemberProfileView() {
             <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Organizations</h2>
             <div className="flex flex-wrap gap-3">
               {memberOrgs.map((org) => (
-                <Link key={org.id} to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="flex items-center gap-2 border border-black/10 rounded-xl px-3 py-2 hover:border-black/30 transition-all">
+                <Link key={org.id} to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="flex items-center gap-2 border border-black/10 rounded-xl px-3 py-2 hover:border-black/30 transition-all">
                   <div className="w-6 h-6 rounded bg-black/5 flex items-center justify-center overflow-hidden">
                     {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="text-[10px] font-bold text-black/20">{org.org_name?.[0]}</span>}
                   </div>
