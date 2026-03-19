@@ -165,11 +165,18 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
           ) : (
             <div className="w-full h-full bg-gradient-to-br from-black/5 to-black/10" />
           )}
-          {org.featured && (
-            <span className="absolute top-3 right-3 text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
-              Featured
-            </span>
-          )}
+          <div className="absolute top-3 right-3 flex gap-2">
+            {org.membership_plan && org.membership_plan !== "none" && (
+              <span className="text-[10px] font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
+                {org.membership_plan === "large" ? "Premium+" : org.membership_plan === "medium" ? "Premium" : "Member"}
+              </span>
+            )}
+            {org.featured && (
+              <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                Featured
+              </span>
+            )}
+          </div>
         </div>
 
         <div className="p-5 pt-0 relative">
