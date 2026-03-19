@@ -195,6 +195,11 @@ export default function Layout({ children, currentPageName }) {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to={createPageUrl("VendorDashboard")} className="cursor-pointer">
+                        <Briefcase className="w-4 h-4 mr-2" /> Vendor Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to={createPageUrl("UserDashboard") + "?tab=bookmarks"} className="cursor-pointer">
                         <Bookmark className="w-4 h-4 mr-2" /> Bookmarks
                       </Link>

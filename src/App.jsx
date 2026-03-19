@@ -13,6 +13,7 @@ import LearningDashboard from './pages/LearningDashboard';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
 import DirectoryConsultants from './pages/DirectoryConsultants';
+import VendorDashboard from './pages/VendorDashboard';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -102,6 +103,11 @@ const AuthenticatedApp = () => {
       <Route path="/DirectoryConsultants" element={
         <LayoutWrapper currentPageName="DirectoryConsultants">
           <DirectoryConsultants />
+        </LayoutWrapper>
+      } />
+      <Route path="/VendorDashboard" element={
+        <LayoutWrapper currentPageName="VendorDashboard">
+          <VendorDashboard />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
