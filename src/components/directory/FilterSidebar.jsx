@@ -39,20 +39,34 @@ export default function FilterSidebar({
   locations = [],
   sizes = [],
   specialties = [],
+  geographyScopes = [],
+  states = [],
+  constituencies = [],
+  tactics = [],
   selectedLocations = [],
   selectedSizes = [],
   selectedSpecialties = [],
+  selectedGeographyScopes = [],
+  selectedStates = [],
+  selectedConstituencies = [],
+  selectedTactics = [],
   verifiedOnly = false,
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
+  onGeographyScopeChange,
+  onStateChange,
+  onConstituencyChange,
+  onTacticChange,
   onVerifiedChange,
   onReset,
   activeFiltersCount = 0,
 }) {
   const [showAllLocations, setShowAllLocations] = useState(false);
+  const [showAllStates, setShowAllStates] = useState(false);
 
   const displayedLocations = showAllLocations ? locations : locations.slice(0, 5);
+  const displayedStates = showAllStates ? states : states.slice(0, 8);
 
   return (
     <div className="w-full lg:w-64 space-y-4">
@@ -103,6 +117,56 @@ export default function FilterSidebar({
             items={specialties.slice(0, 8)}
             selected={selectedSpecialties}
             onToggle={onSpecialtyChange}
+          />
+        )}
+
+        {/* Geography Scope */}
+        {geographyScopes.length > 0 && (
+          <FilterSection
+            title="Geographic Scope"
+            items={geographyScopes}
+            selected={selectedGeographyScopes}
+            onToggle={onGeographyScopeChange}
+          />
+        )}
+
+        {/* States Served */}
+        {states.length > 0 && (
+          <>
+            <FilterSection
+              title="States Served"
+              items={displayedStates}
+              selected={selectedStates}
+              onToggle={onStateChange}
+            />
+            {states.length > 8 && !showAllStates && (
+              <button
+                onClick={() => setShowAllStates(true)}
+                className="text-xs font-medium text-black/60 hover:text-black transition-colors ml-4"
+              >
+                Show {states.length - 8} more states...
+              </button>
+            )}
+          </>
+        )}
+
+        {/* Constituencies Served */}
+        {constituencies.length > 0 && (
+          <FilterSection
+            title="Community/Constituency"
+            items={constituencies}
+            selected={selectedConstituencies}
+            onToggle={onConstituencyChange}
+          />
+        )}
+
+        {/* Tactics/Programs */}
+        {tactics.length > 0 && (
+          <FilterSection
+            title="Tactics & Programs"
+            items={tactics}
+            selected={selectedTactics}
+            onToggle={onTacticChange}
           />
         )}
 

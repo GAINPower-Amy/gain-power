@@ -21,6 +21,10 @@ export default function DirectoryCampaigns() {
   const [campaignType, setCampaignType] = useState("all");
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedSpecialties, setSelectedSpecialties] = useState([]);
+  const [selectedGeographyScopes, setSelectedGeographyScopes] = useState([]);
+  const [selectedStates, setSelectedStates] = useState([]);
+  const [selectedConstituencies, setSelectedConstituencies] = useState([]);
+  const [selectedTactics, setSelectedTactics] = useState([]);
   const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
 
@@ -46,12 +50,60 @@ export default function DirectoryCampaigns() {
     return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
   }, [orgs]);
 
+  const geographyScopes = [
+    { value: "national", label: "National" },
+    { value: "regional", label: "Regional" },
+    { value: "state", label: "State" },
+    { value: "local", label: "Local" },
+  ];
+
+  const US_STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"];
+  const statesServed = useMemo(() => {
+    const states = new Set();
+    orgs.forEach((o) => {
+      if (o.states_served) o.states_served.forEach((s) => states.add(s));
+    });
+    return US_STATES.filter((s) => states.has(s)).map((s) => ({ value: s, label: s }));
+  }, [orgs]);
+
+  const constituencies = useMemo(() => {
+    const cons = new Set();
+    orgs.forEach((o) => {
+      if (o.constituencies_served) o.constituencies_served.forEach((c) => cons.add(c));
+    });
+    return Array.from(cons).sort().map((c) => ({ value: c, label: c }));
+  }, [orgs]);
+
+  const tactics = useMemo(() => {
+    const tac = new Set();
+    orgs.forEach((o) => {
+      if (o.tactics_programs) o.tactics_programs.forEach((t) => tac.add(t));
+    });
+    return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
+  }, [orgs]);
+
   const toggleLocation = (loc) => {
     setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
   };
 
   const toggleSpecialty = (spec) => {
     setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]);
+  };
+
+  const toggleGeographyScope = (scope) => {
+    setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]);
+  };
+
+  const toggleState = (state) => {
+    setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]);
+  };
+
+  const toggleConstituency = (con) => {
+    setSelectedConstituencies((prev) => prev.includes(con) ? prev.filter((c) => c !== con) : [...prev, con]);
+  };
+
+  const toggleTactic = (tac) => {
+    setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]);
   };
 
   const toggleValue = (key) => {
@@ -80,6 +132,10 @@ export default function DirectoryCampaigns() {
         selectedSpecialties.some((spec) => o.tags?.includes(spec) || o.categories?.includes(spec))
       );
     }
+    if (selectedGeographyScopes.length > 0) result = result.filter((o) => selectedGeographyScopes.includes(o.geography_scope));
+    if (selectedStates.length > 0) result = result.filter((o) => o.states_served?.some((s) => selectedStates.includes(s)));
+    if (selectedConstituencies.length > 0) result = result.filter((o) => o.constituencies_served?.some((c) => selectedConstituencies.includes(c)));
+    if (selectedTactics.length > 0) result = result.filter((o) => o.tactics_programs?.some((t) => selectedTactics.includes(t)));
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
     if (sortBy === "featured") {
@@ -96,6 +152,10 @@ export default function DirectoryCampaigns() {
     campaignType !== "all",
     selectedLocations.length > 0,
     selectedSpecialties.length > 0,
+    selectedGeographyScopes.length > 0,
+    selectedStates.length > 0,
+    selectedConstituencies.length > 0,
+    selectedTactics.length > 0,
     activeValues.length > 0,
   ].filter(Boolean).length;
 
@@ -103,6 +163,10 @@ export default function DirectoryCampaigns() {
     setCampaignType("all");
     setSelectedLocations([]);
     setSelectedSpecialties([]);
+    setSelectedGeographyScopes([]);
+    setSelectedStates([]);
+    setSelectedConstituencies([]);
+    setSelectedTactics([]);
     setActiveValues([]);
   };
 
@@ -148,13 +212,25 @@ export default function DirectoryCampaigns() {
           locations={availableLocations}
           sizes={[]}
           specialties={availableSpecialties}
+          geographyScopes={geographyScopes}
+          states={statesServed}
+          constituencies={constituencies}
+          tactics={tactics}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
+          selectedGeographyScopes={selectedGeographyScopes}
+          selectedStates={selectedStates}
+          selectedConstituencies={selectedConstituencies}
+          selectedTactics={selectedTactics}
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onSpecialtyChange={toggleSpecialty}
+          onGeographyScopeChange={toggleGeographyScope}
+          onStateChange={toggleState}
+          onConstituencyChange={toggleConstituency}
+          onTacticChange={toggleTactic}
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
