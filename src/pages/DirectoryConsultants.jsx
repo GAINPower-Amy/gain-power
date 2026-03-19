@@ -1,0 +1,263 @@
+import React, { useState, useMemo, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery } from "@tanstack/react-query";
+import { useNavigate } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Search, X, Building2, Scale } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Checkbox } from "@/components/ui/checkbox";
+import OrgCard from "../components/shared/OrgCard";
+import FilterSidebar from "../components/directory/FilterSidebar";
+
+export default function DirectoryConsultants() {
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+  }, []);
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const [search, setSearch] = useState(urlParams.get("q") || "");
+  const [selectedLocations, setSelectedLocations] = useState([]);
+  const [selectedSpecialties, setSelectedSpecialties] = useState([]);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [remoteOnly, setRemoteOnly] = useState(false);
+  const [womenOwned, setWomenOwned] = useState(false);
+  const [bipocOwned, setBipocOwned] = useState(false);
+  const [activeValues, setActiveValues] = useState([]);
+  const [sortBy, setSortBy] = useState("featured");
+  const [compareList, setCompareList] = useState([]);
+
+  const { data: orgs = [], isLoading } = useQuery({
+    queryKey: ["consultants"],
+    queryFn: () => base44.entities.Organization.filter({ 
+      status: "approved",
+      org_type: { $in: [
+        "political_consulting",
+        "tech_data_vendor",
+        "creative_media_vendor",
+        "legal_compliance_accounting",
+        "fundraising_vendor",
+        "field_organizing_vendor",
+        "training_coaching",
+        "other"
+      ]}
+    }, "-created_date", 300),
+  });
+
+  const availableLocations = useMemo(() => {
+    const locs = new Set(orgs.filter((o) => o.primary_location).map((o) => o.primary_location));
+    return Array.from(locs).sort().map((loc) => ({ value: loc, label: loc }));
+  }, [orgs]);
+
+  const availableSpecialties = useMemo(() => {
+    const specs = new Set();
+    orgs.forEach((o) => {
+      if (o.tags) o.tags.forEach((t) => specs.add(t));
+      if (o.categories) o.categories.forEach((c) => specs.add(c));
+    });
+    return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
+  }, [orgs]);
+
+  const toggleLocation = (loc) => {
+    setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
+  };
+
+  const toggleSpecialty = (spec) => {
+    setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]);
+  };
+
+  const toggleValue = (key) => {
+    setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
+  };
+
+  const filtered = useMemo(() => {
+    let result = [...orgs];
+
+    if (search) {
+      const q = search.toLowerCase();
+      result = result.filter(
+        (o) =>
+          o.org_name?.toLowerCase().includes(q) ||
+          o.tagline?.toLowerCase().includes(q) ||
+          o.tags?.some((t) => t.toLowerCase().includes(q)) ||
+          o.categories?.some((c) => c.toLowerCase().includes(q)) ||
+          o.primary_location?.toLowerCase().includes(q)
+      );
+    }
+
+    if (selectedLocations.length > 0) result = result.filter((o) => selectedLocations.includes(o.primary_location));
+    if (selectedSpecialties.length > 0) {
+      result = result.filter((o) =>
+        selectedSpecialties.some((spec) => o.tags?.includes(spec) || o.categories?.includes(spec))
+      );
+    }
+    if (remoteOnly) result = result.filter((o) => o.remote_only);
+    if (verifiedOnly) result = result.filter((o) => o.is_verified);
+    if (womenOwned) result = result.filter((o) => o.women_owned);
+    if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
+    if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
+
+    if (sortBy === "featured") {
+      result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    } else if (sortBy === "newest") {
+      result.sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
+    } else {
+      result.sort((a, b) => a.org_name?.localeCompare(b.org_name));
+    }
+    return result;
+  }, [orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
+
+  const activeFilters = [
+    selectedLocations.length > 0,
+    selectedSpecialties.length > 0,
+    remoteOnly,
+    verifiedOnly,
+    womenOwned,
+    bipocOwned,
+    activeValues.length > 0,
+  ].filter(Boolean).length;
+
+  const resetFilters = () => {
+    setSelectedLocations([]);
+    setSelectedSpecialties([]);
+    setRemoteOnly(false);
+    setVerifiedOnly(false);
+    setWomenOwned(false);
+    setBipocOwned(false);
+    setActiveValues([]);
+  };
+
+  const toggleCompare = (orgId) => {
+    setCompareList((prev) =>
+      prev.includes(orgId) ? prev.filter((id) => id !== orgId) : [...prev, orgId]
+    );
+  };
+
+  const goToCompare = () => {
+    navigate(createPageUrl("ConsultantCompare") + `?ids=${compareList.join(",")}`);
+  };
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div className="mb-8">
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Consultants & Vendors</h1>
+        <p className="text-black/50 mt-2">Political consultants and vendors serving Democratic campaigns and causes</p>
+      </div>
+
+      {/* Search + Sort */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-8">
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search consultants and vendors..."
+            className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
+          />
+          {search && (
+            <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2">
+              <X className="w-4 h-4 text-black/30" />
+            </button>
+          )}
+        </div>
+        <Select value={sortBy} onValueChange={setSortBy}>
+          <SelectTrigger className="w-40 rounded-xl border-black/10">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="featured">Featured First</SelectItem>
+            <SelectItem value="newest">Newest</SelectItem>
+            <SelectItem value="name">Name A-Z</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
+
+      {/* Main Content with Sidebar */}
+      <div className="flex flex-col lg:flex-row gap-6">
+        <FilterSidebar
+          locations={availableLocations}
+          sizes={[]}
+          specialties={availableSpecialties}
+          selectedLocations={selectedLocations}
+          selectedSizes={[]}
+          selectedSpecialties={selectedSpecialties}
+          verifiedOnly={verifiedOnly}
+          onLocationChange={toggleLocation}
+          onSizeChange={() => {}}
+          onSpecialtyChange={toggleSpecialty}
+          onVerifiedChange={setVerifiedOnly}
+          onReset={resetFilters}
+          activeFiltersCount={activeFilters}
+        />
+
+        {/* Results */}
+        <div className="flex-1">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs text-black/40">{filtered.length} consultant{filtered.length !== 1 ? "s" : ""}/vendor{filtered.length !== 1 ? "s" : ""}</p>
+            {compareList.length > 0 && (
+              <p className="text-xs text-[#144fd9] font-medium">
+                {compareList.length} selected for comparison
+              </p>
+            )}
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {Array(6).fill(0).map((_, i) => (
+                <div key={i} className="border border-black/8 rounded-2xl h-52 animate-pulse bg-black/[0.02]" />
+              ))}
+            </div>
+          ) : filtered.length === 0 ? (
+            <div className="text-center py-20">
+              <Building2 className="w-12 h-12 text-black/10 mx-auto" />
+              <p className="mt-4 text-black/40">No consultants or vendors found matching your criteria.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {filtered.map((org) => (
+                <div key={org.id} className="relative">
+                  <div className="absolute top-3 left-3 z-10">
+                    <Checkbox
+                      checked={compareList.includes(org.id)}
+                      onCheckedChange={() => toggleCompare(org.id)}
+                      className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]"
+                    />
+                  </div>
+                  <OrgCard org={org} />
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Compare Bar */}
+      {compareList.length > 0 && (
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
+          <div className="bg-black text-white rounded-2xl shadow-2xl px-6 py-4 flex items-center gap-4">
+            <Scale className="w-5 h-5" />
+            <span className="font-semibold">
+              {compareList.length} consultant{compareList.length !== 1 ? "s" : ""} selected
+            </span>
+            <Button
+              onClick={goToCompare}
+              disabled={compareList.length < 2}
+              className="bg-white text-black hover:bg-white/90"
+            >
+              Compare Now
+            </Button>
+            <button
+              onClick={() => setCompareList([])}
+              className="p-1.5 hover:bg-white/10 rounded-full transition-colors"
+            >
+              <X className="w-4 h-4" />
+            </button>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -10,6 +10,9 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
 import LearningDashboard from './pages/LearningDashboard';
+import DirectoryCampaigns from './pages/DirectoryCampaigns';
+import DirectoryNonprofits from './pages/DirectoryNonprofits';
+import DirectoryConsultants from './pages/DirectoryConsultants';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -84,6 +87,21 @@ const AuthenticatedApp = () => {
       <Route path="/member/:slug" element={
         <LayoutWrapper currentPageName="MemberProfileView">
           {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
+      <Route path="/DirectoryCampaigns" element={
+        <LayoutWrapper currentPageName="DirectoryCampaigns">
+          <DirectoryCampaigns />
+        </LayoutWrapper>
+      } />
+      <Route path="/DirectoryNonprofits" element={
+        <LayoutWrapper currentPageName="DirectoryNonprofits">
+          <DirectoryNonprofits />
+        </LayoutWrapper>
+      } />
+      <Route path="/DirectoryConsultants" element={
+        <LayoutWrapper currentPageName="DirectoryConsultants">
+          <DirectoryConsultants />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

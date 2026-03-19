@@ -32,7 +32,13 @@ const NAV_ITEMS = [
     ]
   },
   { label: "Feed", page: "Feed", icon: Monitor },
-  { label: "Directory", page: "Directory", icon: Building2 },
+  {
+    label: "Directory", icon: Building2, children: [
+      { label: "Consultants & Vendors", page: "DirectoryConsultants" },
+      { label: "Campaigns", page: "DirectoryCampaigns" },
+      { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
+    ]
+  },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
   { label: "Events", page: "Events", icon: Calendar },
   {
