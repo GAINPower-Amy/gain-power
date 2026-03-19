@@ -39,7 +39,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
   return (
     <div className="group block bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 hover:shadow-lg transition-all duration-300 flex flex-col">
-      <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="block">
+      <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
           {org.cover_image ? (
