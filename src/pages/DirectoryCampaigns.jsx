@@ -138,13 +138,22 @@ export default function DirectoryCampaigns() {
     if (selectedTactics.length > 0) result = result.filter((o) => o.tactics_programs?.some((t) => selectedTactics.includes(t)));
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
-    if (sortBy === "featured") {
-      result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
-    } else if (sortBy === "newest") {
-      result.sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
-    } else {
-      result.sort((a, b) => a.org_name?.localeCompare(b.org_name));
-    }
+    // Premium sorting - always prioritize paid members first
+    const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
+    result.sort((a, b) => {
+      const aTier = membershipOrder[a.membership_plan] || 0;
+      const bTier = membershipOrder[b.membership_plan] || 0;
+      if (aTier !== bTier) return bTier - aTier;
+      
+      // Then apply user-selected sort
+      if (sortBy === "featured") {
+        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      } else if (sortBy === "newest") {
+        return new Date(b.created_date) - new Date(a.created_date);
+      } else {
+        return a.org_name?.localeCompare(b.org_name) || 0;
+      }
+    });
     return result;
   }, [orgs, search, campaignType, selectedLocations, selectedSpecialties, activeValues, sortBy]);
 
