@@ -8,11 +8,14 @@ import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock } from
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
+import RFPResponseDialog from "../components/vendor/RFPResponseDialog";
 
 export default function VendorDashboard() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [selectedOrg, setSelectedOrg] = useState(null);
+  const [responseDialogOpen, setResponseDialogOpen] = useState(false);
+  const [selectedRFP, setSelectedRFP] = useState(null);
 
   useEffect(() => {
     const init = async () => {
@@ -57,6 +60,13 @@ export default function VendorDashboard() {
     enabled: !!selectedOrg,
   });
 
+  // Get responses submitted by this vendor
+  const { data: rfpResponses = [] } = useQuery({
+    queryKey: ["rfp-responses", selectedOrg?.id],
+    queryFn: () => base44.entities.RFPResponse.filter({ vendor_id: selectedOrg.id }),
+    enabled: !!selectedOrg,
+  });
+
   useEffect(() => {
     if (organizations.length > 0 && !selectedOrg) {
       setSelectedOrg(organizations[0]);
@@ -95,6 +105,15 @@ export default function VendorDashboard() {
   const sortedRFPs = [...rfpRequests].sort((a, b) => 
     new Date(b.sent_at || b.created_date) - new Date(a.sent_at || a.created_date)
   );
+
+  const hasResponded = (rfpId) => {
+    return rfpResponses.some((r) => r.rfp_id === rfpId);
+  };
+
+  const handleRespondToRFP = (rfp) => {
+    setSelectedRFP(rfp);
+    setResponseDialogOpen(true);
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-white to-slate-50">
@@ -225,7 +244,12 @@ export default function VendorDashboard() {
                         <div key={rfp.id} className="p-4 border border-black/10 rounded-lg hover:border-black/20 transition-colors">
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">
-                              <h4 className="font-semibold mb-1">{rfp.project_title}</h4>
+                              <div className="flex items-center gap-2 mb-1">
+                                <h4 className="font-semibold">{rfp.project_title}</h4>
+                                {hasResponded(rfp.id) && (
+                                  <Badge variant="secondary" className="text-xs">Responded</Badge>
+                                )}
+                              </div>
                               <p className="text-sm text-black/50 line-clamp-2 mb-2">
                                 {rfp.project_description}
                               </p>
@@ -240,6 +264,15 @@ export default function VendorDashboard() {
                                 </span>
                               </div>
                             </div>
+                            {!hasResponded(rfp.id) && (
+                              <Button
+                                size="sm"
+                                onClick={() => handleRespondToRFP(rfp)}
+                                className="shrink-0"
+                              >
+                                Respond
+                              </Button>
+                            )}
                           </div>
                         </div>
                       ))}
@@ -278,7 +311,14 @@ export default function VendorDashboard() {
                         <div key={rfp.id} className="p-6 border border-black/10 rounded-lg bg-white">
                           <div className="flex items-start justify-between gap-4 mb-4">
                             <div className="flex-1">
-                              <h3 className="text-lg font-semibold mb-2">{rfp.project_title}</h3>
+                              <div className="flex items-center gap-2 mb-2">
+                                <h3 className="text-lg font-semibold">{rfp.project_title}</h3>
+                                {hasResponded(rfp.id) && (
+                                  <Badge className="bg-green-100 text-green-700 border-green-200">
+                                    Proposal Submitted
+                                  </Badge>
+                                )}
+                              </div>
                               <div className="flex items-center gap-4 text-sm text-black/50 mb-3">
                                 <span className="flex items-center gap-1">
                                   <Mail className="w-4 h-4" />
@@ -291,7 +331,17 @@ export default function VendorDashboard() {
                                 </span>
                               </div>
                             </div>
-                            <Badge variant="secondary">{rfp.status}</Badge>
+                            <div className="flex items-center gap-2">
+                              <Badge variant="secondary">{rfp.status}</Badge>
+                              {!hasResponded(rfp.id) && (
+                                <Button
+                                  onClick={() => handleRespondToRFP(rfp)}
+                                  className="bg-[#144fd9] hover:bg-[#144fd9]/90"
+                                >
+                                  Submit Proposal
+                                </Button>
+                              )}
+                            </div>
                           </div>
 
                           <div className="space-y-3">
@@ -410,6 +460,19 @@ export default function VendorDashboard() {
               </Card>
             </TabsContent>
           </Tabs>
+        )}
+
+        {/* RFP Response Dialog */}
+        {selectedRFP && (
+          <RFPResponseDialog
+            isOpen={responseDialogOpen}
+            onClose={() => {
+              setResponseDialogOpen(false);
+              setSelectedRFP(null);
+            }}
+            rfp={selectedRFP}
+            vendorOrg={selectedOrg}
+          />
         )}
       </div>
     </div>
