@@ -186,7 +186,7 @@ export default function People() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((member) => (
-            <Link key={member.id} to={createPageUrl("MemberProfileView") + `?id=${member.id}`}>
+            <Link key={member.id} to={`/member/${encodeURIComponent(member.user_email)}`}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
                   <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
