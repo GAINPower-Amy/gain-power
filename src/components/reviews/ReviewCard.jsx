@@ -15,23 +15,23 @@ export default function ReviewCard({ review, canRespond = false }) {
 
   const markHelpful = useMutation({
     mutationFn: () =>
-      base44.entities.Review.update(review.id, {
+      base44.entities.Endorsement.update(review.id, {
         helpful_count: (review.helpful_count || 0) + 1,
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reviews"] });
+      queryClient.invalidateQueries({ queryKey: ["endorsements"] });
       toast.success("Thanks for your feedback!");
     },
   });
 
   const submitResponse = useMutation({
     mutationFn: () =>
-      base44.entities.Review.update(review.id, {
+      base44.entities.Endorsement.update(review.id, {
         response_text: responseText,
         response_date: new Date().toISOString(),
       }),
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reviews"] });
+      queryClient.invalidateQueries({ queryKey: ["endorsements"] });
       setShowResponse(false);
       setResponseText("");
       toast.success("Response posted!");
@@ -91,7 +91,7 @@ export default function ReviewCard({ review, canRespond = false }) {
 
         {/* Endorsement Text */}
         <p className="text-black/70 leading-relaxed mb-4 whitespace-pre-wrap">
-          {review.review_text}
+          {review.endorsement_text || review.review_text}
         </p>
 
         {/* Organization Response */}

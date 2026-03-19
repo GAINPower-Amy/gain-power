@@ -14,8 +14,8 @@ export default function ReviewForm({ orgId, onSuccess }) {
   const [user, setUser] = useState(null);
   const [formData, setFormData] = useState({
     title: "",
-    review_text: "",
-    reviewer_org: "",
+    endorsement_text: "",
+    endorser_org: "",
     project_type: "",
     project_date: "",
   });
@@ -28,29 +28,29 @@ export default function ReviewForm({ orgId, onSuccess }) {
 
   const submitReview = useMutation({
     mutationFn: async () => {
-      if (!formData.review_text) {
+      if (!formData.endorsement_text) {
         throw new Error("Please write your endorsement");
       }
 
-      await base44.entities.Review.create({
+      await base44.entities.Endorsement.create({
         org_id: orgId,
-        reviewer_email: user.email,
-        reviewer_name: user.full_name,
-        reviewer_org: formData.reviewer_org,
+        endorser_email: user.email,
+        endorser_name: user.full_name,
+        endorser_org: formData.endorser_org,
         title: formData.title,
-        review_text: formData.review_text,
+        endorsement_text: formData.endorsement_text,
         project_type: formData.project_type,
         project_date: formData.project_date,
         status: "pending",
       });
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["reviews"] });
+      queryClient.invalidateQueries({ queryKey: ["endorsements"] });
       toast.success("Endorsement submitted! It will be visible after approval.");
       setFormData({
         title: "",
-        review_text: "",
-        reviewer_org: "",
+        endorsement_text: "",
+        endorser_org: "",
         project_type: "",
         project_date: "",
       });
@@ -87,8 +87,8 @@ export default function ReviewForm({ orgId, onSuccess }) {
         <div>
           <Label>Your Endorsement *</Label>
           <Textarea
-            value={formData.review_text}
-            onChange={(e) => setFormData({ ...formData, review_text: e.target.value })}
+            value={formData.endorsement_text}
+            onChange={(e) => setFormData({ ...formData, endorsement_text: e.target.value })}
             placeholder="Share what made this vendor exceptional and why you'd recommend them..."
             rows={5}
           />
@@ -99,8 +99,8 @@ export default function ReviewForm({ orgId, onSuccess }) {
           <div>
             <Label>Your Organization/Campaign</Label>
             <Input
-              value={formData.reviewer_org}
-              onChange={(e) => setFormData({ ...formData, reviewer_org: e.target.value })}
+              value={formData.endorser_org}
+              onChange={(e) => setFormData({ ...formData, endorser_org: e.target.value })}
               placeholder="e.g., Smith for Senate"
             />
           </div>

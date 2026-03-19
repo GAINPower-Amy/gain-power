@@ -42,8 +42,8 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   }, []);
 
   const { data: reviews = [] } = useQuery({
-    queryKey: ["reviews", org.id],
-    queryFn: () => base44.entities.Review.filter({ org_id: org.id, status: "approved" }),
+    queryKey: ["endorsements", org.id],
+    queryFn: () => base44.entities.Endorsement.filter({ org_id: org.id, status: "approved" }),
     enabled: !!org.id,
   });
 
