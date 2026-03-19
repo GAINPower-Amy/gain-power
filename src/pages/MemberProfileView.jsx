@@ -29,7 +29,8 @@ const HERE_TO_CONFIG = {
 
 export default function MemberProfileView() {
   const urlParams = new URLSearchParams(window.location.search);
-  const profileId = urlParams.get("id");
+  const slug = window.location.pathname.split("/").pop();
+  const profileId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
   const [isFollowing, setIsFollowing] = useState(false);
@@ -47,12 +48,19 @@ export default function MemberProfileView() {
   }, []);
 
   const { data: profile, isLoading } = useQuery({
-    queryKey: ["member-profile", profileId],
+    queryKey: ["member-profile", slug, profileId],
     queryFn: async () => {
-      const r = await base44.entities.MemberProfile.filter({ id: profileId, status: "approved" });
+      // Try slug first (user_email), fallback to id
+      let r = [];
+      if (slug && slug !== "MemberProfileView") {
+        r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
+      }
+      if (r.length === 0 && profileId) {
+        r = await base44.entities.MemberProfile.filter({ id: profileId, status: "approved" });
+      }
       return r[0];
     },
-    enabled: !!profileId,
+    enabled: !!slug || !!profileId,
   });
 
   const { data: follows = [] } = useQuery({

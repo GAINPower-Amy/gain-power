@@ -48,7 +48,8 @@ const isPaidOrg = (org) => org?.membership_plan && org.membership_plan !== "none
 
 export default function OrgProfile() {
   const urlParams = new URLSearchParams(window.location.search);
-  const orgId = urlParams.get("id");
+  const slug = window.location.pathname.split("/").pop();
+  const orgId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [isFollowed, setIsFollowed] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -62,12 +63,19 @@ export default function OrgProfile() {
   }, []);
 
   const { data: org, isLoading } = useQuery({
-    queryKey: ["org", orgId],
+    queryKey: ["org", slug, orgId],
     queryFn: async () => {
-      const orgs = await base44.entities.Organization.filter({ id: orgId });
+      // Try slug first, fallback to id
+      let orgs = [];
+      if (slug && slug !== "OrgProfile") {
+        orgs = await base44.entities.Organization.filter({ slug });
+      }
+      if (orgs.length === 0 && orgId) {
+        orgs = await base44.entities.Organization.filter({ id: orgId });
+      }
       return orgs[0];
     },
-    enabled: !!orgId,
+    enabled: !!slug || !!orgId,
   });
 
   const { data: teamMembers = [] } = useQuery({
