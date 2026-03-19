@@ -3,11 +3,12 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, User } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, User, FolderOpen } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
+import MyLists from "../components/dashboard/MyLists";
 
 export default function UserDashboard() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -85,6 +86,9 @@ export default function UserDashboard() {
 
       <Tabs defaultValue={defaultTab}>
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
+          <TabsTrigger value="lists" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <FolderOpen className="w-4 h-4 mr-1.5" /> My Lists
+          </TabsTrigger>
           <TabsTrigger value="follows" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Heart className="w-4 h-4 mr-1.5" /> Following ({followedOrgs.length})
           </TabsTrigger>
@@ -95,6 +99,10 @@ export default function UserDashboard() {
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
           </TabsTrigger>
         </TabsList>
+
+        <TabsContent value="lists" className="py-6">
+          <MyLists userEmail={user.email} />
+        </TabsContent>
 
         <TabsContent value="follows" className="py-6">
           {followedOrgs.length === 0 ? (

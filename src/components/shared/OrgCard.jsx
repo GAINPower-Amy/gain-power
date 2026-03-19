@@ -1,11 +1,20 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, CheckCircle2, Heart } from "lucide-react";
+import { MapPin, CheckCircle2, Heart, FolderPlus, Check } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import RatingDisplay from "../reviews/RatingDisplay";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { toast } from "sonner";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -24,12 +33,53 @@ const ORG_TYPE_LABELS = {
 };
 
 export default function OrgCard({ org, showDonate = false, onTagClick }) {
+  const navigate = useNavigate();
+  const queryClient = useQueryClient();
+  const [user, setUser] = useState(null);
+
+  React.useEffect(() => {
+    base44.auth.me().then(setUser).catch(() => {});
+  }, []);
+
   const { data: reviews = [] } = useQuery({
     queryKey: ["reviews", org.id],
     queryFn: () => base44.entities.Review.filter({ org_id: org.id, status: "approved" }),
     enabled: !!org.id,
   });
-  const navigate = useNavigate();
+
+  const { data: userLists = [] } = useQuery({
+    queryKey: ["user-lists", user?.email],
+    queryFn: () => base44.entities.SavedList.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  const addToListMutation = useMutation({
+    mutationFn: async ({ listId, orgId }) => {
+      const list = userLists.find((l) => l.id === listId);
+      const updatedOrgIds = [...(list.org_ids || []), orgId];
+      return base44.entities.SavedList.update(listId, { org_ids: updatedOrgIds });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["user-lists"] });
+      toast.success("Added to list");
+    },
+  });
+
+  const createAndAddMutation = useMutation({
+    mutationFn: async (orgId) => {
+      const newList = await base44.entities.SavedList.create({
+        user_email: user.email,
+        list_name: "Favorites",
+        org_ids: [orgId],
+        is_default: true,
+      });
+      return newList;
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["user-lists"] });
+      toast.success("Added to Favorites");
+    },
+  });
 
   const handleTagClick = (e, tag) => {
     e.preventDefault();
@@ -37,8 +87,76 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     navigate(createPageUrl("Posts") + `?tag=${encodeURIComponent(tag)}`);
   };
 
+  const isInAnyList = userLists.some((list) => list.org_ids?.includes(org.id));
+
+  const handleAddToList = (e, listId) => {
+    e.preventDefault();
+    e.stopPropagation();
+    addToListMutation.mutate({ listId, orgId: org.id });
+  };
+
+  const handleQuickAdd = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+    const defaultList = userLists.find((l) => l.is_default);
+    if (defaultList) {
+      if (!defaultList.org_ids?.includes(org.id)) {
+        addToListMutation.mutate({ listId: defaultList.id, orgId: org.id });
+      }
+    } else {
+      createAndAddMutation.mutate(org.id);
+    }
+  };
+
   return (
-    <div className="group block bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 hover:shadow-lg transition-all duration-300 flex flex-col">
+    <div className="group block bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 hover:shadow-lg transition-all duration-300 flex flex-col relative">
+      {user && (
+        <div className="absolute top-3 left-3 z-20">
+          <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+              <Button
+                size="sm"
+                variant="ghost"
+                className={`h-8 w-8 p-0 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white shadow-sm ${
+                  isInAnyList ? "text-[#144fd9]" : "text-black/40"
+                }`}
+                onClick={(e) => e.stopPropagation()}
+              >
+                {isInAnyList ? <Check className="w-4 h-4" /> : <FolderPlus className="w-4 h-4" />}
+              </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="start" className="w-48">
+              <DropdownMenuItem onClick={handleQuickAdd} className="cursor-pointer">
+                <FolderPlus className="w-4 h-4 mr-2" />
+                {userLists.find((l) => l.is_default) ? "Add to Favorites" : "Create Favorites List"}
+              </DropdownMenuItem>
+              {userLists.length > 0 && <DropdownMenuSeparator />}
+              {userLists
+                .filter((l) => !l.is_default)
+                .map((list) => (
+                  <DropdownMenuItem
+                    key={list.id}
+                    onClick={(e) => handleAddToList(e, list.id)}
+                    disabled={list.org_ids?.includes(org.id)}
+                    className="cursor-pointer"
+                  >
+                    {list.org_ids?.includes(org.id) ? (
+                      <Check className="w-4 h-4 mr-2 text-green-600" />
+                    ) : (
+                      <FolderPlus className="w-4 h-4 mr-2" />
+                    )}
+                    {list.list_name}
+                  </DropdownMenuItem>
+                ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
+        </div>
+      )}
+
       <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
