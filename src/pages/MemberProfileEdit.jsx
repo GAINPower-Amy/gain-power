@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Save, Upload } from "lucide-react";
+import AIWritingHelper from "../components/shared/AIWritingHelper";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -275,8 +276,16 @@ export default function MemberProfileEdit() {
               <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
             </div>
             <div>
-              <Label>Bio</Label>
-              <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="mt-1 rounded-lg" />
+              <div className="flex items-center justify-between mt-1 mb-1">
+                <Label>Bio</Label>
+                <AIWritingHelper
+                  label="Member Bio"
+                  context={{ name: profile.full_name, title: profile.current_title, employer: profile.current_employer, location: profile.location, skills: profile.skills?.join(", "), how_you_work: screening.screening_how_you_work, background: screening.screening_background }}
+                  promptHint="2-3 sentences in first person. Highlight their role, experience in progressive/democratic politics, and what they bring to the GAIN community."
+                  onInsert={(text) => setProfile((p) => ({ ...p, bio: text }))}
+                />
+              </div>
+              <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="rounded-lg" />
             </div>
             <div>
               <Label>Location</Label>

@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Upload, Save, Check } from "lucide-react";
+import AIWritingHelper from "../components/shared/AIWritingHelper";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -183,12 +184,28 @@ export default function OrgEdit() {
             <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from name. Used in your profile URL.</p>
           </div>
           <div>
-            <Label>Tagline (max 120 chars)</Label>
-            <Input value={form.tagline} onChange={(e) => updateField("tagline", e.target.value.slice(0, 120))} className="mt-1 rounded-lg" />
+            <div className="flex items-center justify-between mt-1 mb-1">
+              <Label>Tagline (max 120 chars)</Label>
+              <AIWritingHelper
+                label="Organization Tagline"
+                context={{ org_name: form.org_name, org_type: form.org_type, about: form.about }}
+                promptHint="A single punchy sentence, max 120 characters, summarizing what the org does and its impact."
+                onInsert={(text) => updateField("tagline", text.slice(0, 120))}
+              />
+            </div>
+            <Input value={form.tagline} onChange={(e) => updateField("tagline", e.target.value.slice(0, 120))} className="rounded-lg" />
           </div>
           <div>
-            <Label>About (Markdown supported)</Label>
-            <Textarea value={form.about} onChange={(e) => updateField("about", e.target.value)} rows={6} className="mt-1 rounded-lg" />
+            <div className="flex items-center justify-between mt-1 mb-1">
+              <Label>About (Markdown supported)</Label>
+              <AIWritingHelper
+                label="Organization Description"
+                context={{ org_name: form.org_name, org_type: form.org_type, tagline: form.tagline, primary_location: form.primary_location, services: form.tags?.join(", ") }}
+                promptHint="2-4 paragraphs in third person. Describe the mission, key services or programs, and impact. Use Markdown for headings/bullets if helpful."
+                onInsert={(text) => updateField("about", text)}
+              />
+            </div>
+            <Textarea value={form.about} onChange={(e) => updateField("about", e.target.value)} rows={6} className="rounded-lg" />
           </div>
         </div>
 
