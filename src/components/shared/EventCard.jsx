@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, Calendar, Clock, Video, Building2 } from "lucide-react";
+import { MapPin, Calendar, Clock, Video, Building2, CheckCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
+import { base44 } from "@/api/base44Client";
 
 const LOCATION_ICONS = {
   virtual: Video,
@@ -14,6 +15,30 @@ const LOCATION_ICONS = {
 export default function EventCard({ event }) {
   const LocationIcon = LOCATION_ICONS[event.location_type] || MapPin;
   const startDate = event.start_datetime ? moment(event.start_datetime) : null;
+  const [user, setUser] = useState(null);
+  const [rsvpStatus, setRsvpStatus] = useState(null);
+  const [existingRsvp, setExistingRsvp] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then(async (me) => {
+      setUser(me);
+      const r = await base44.entities.EventRSVP.filter({ event_id: event.id, user_email: me.email });
+      if (r[0]) { setRsvpStatus(r[0].rsvp_status); setExistingRsvp(r[0]); }
+    }).catch(() => {});
+  }, [event.id]);
+
+  const handleRsvp = async (e) => {
+    e.preventDefault();
+    if (!user) return base44.auth.redirectToLogin();
+    const newStatus = rsvpStatus === "going" ? null : "going";
+    if (existingRsvp) {
+      if (newStatus) { await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: newStatus }); setRsvpStatus(newStatus); }
+      else { await base44.entities.EventRSVP.delete(existingRsvp.id); setRsvpStatus(null); setExistingRsvp(null); }
+    } else if (newStatus) {
+      const created = await base44.entities.EventRSVP.create({ event_id: event.id, user_email: user.email, rsvp_status: newStatus });
+      setExistingRsvp(created); setRsvpStatus(newStatus);
+    }
+  };
 
   return (
     <Link
@@ -54,13 +79,24 @@ export default function EventCard({ event }) {
             )}
           </div>
         </div>
-        {event.featured && (
-          <div className="p-3">
+        <div className="flex flex-col items-end justify-between p-3 shrink-0 gap-2">
+          {event.featured && (
             <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
               Featured
             </span>
-          </div>
-        )}
+          )}
+          <button
+            onClick={handleRsvp}
+            className={`flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+              rsvpStatus === "going"
+                ? "bg-green-500 text-white border-green-500"
+                : "border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white"
+            }`}
+          >
+            <CheckCircle className="w-3 h-3" />
+            {rsvpStatus === "going" ? "Going" : "RSVP"}
+          </button>
+        </div>
       </div>
     </Link>
   );
