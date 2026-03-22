@@ -1,0 +1,52 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.21';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const payload = await req.json();
+
+    const { event, data } = payload;
+    if (event?.type !== 'create') return Response.json({ ok: true });
+
+    const comment = data;
+    if (!comment?.post_id || !comment?.post_type) return Response.json({ ok: true });
+
+    // Look up the original post to find the author
+    let postAuthorEmail = null;
+    let postTitle = null;
+
+    if (comment.post_type === 'member_post') {
+      const posts = await base44.asServiceRole.entities.MemberPost.filter({ id: comment.post_id });
+      if (posts[0]) {
+        postAuthorEmail = posts[0].author_email;
+        postTitle = posts[0].title || posts[0].body?.slice(0, 60) || 'your post';
+      }
+    } else if (comment.post_type === 'org_post') {
+      const posts = await base44.asServiceRole.entities.Post.filter({ id: comment.post_id });
+      if (posts[0]) {
+        postAuthorEmail = posts[0].author_email || posts[0].created_by;
+        postTitle = posts[0].title || 'your post';
+      }
+    }
+
+    // Don't notify if commenting on own post
+    if (!postAuthorEmail || postAuthorEmail === comment.author_email) {
+      return Response.json({ ok: true });
+    }
+
+    await base44.asServiceRole.entities.Notification.create({
+      user_email: postAuthorEmail,
+      type: 'comment',
+      title: `${comment.author_name || 'Someone'} commented on your post`,
+      message: comment.body?.slice(0, 120) || '',
+      link: `/PostDetail?id=${comment.post_id}`,
+      actor_name: comment.author_name || '',
+      actor_avatar: comment.author_headshot || '',
+      is_read: false,
+    });
+
+    return Response.json({ ok: true });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
