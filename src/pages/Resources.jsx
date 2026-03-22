@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Search, BookOpen, Lightbulb, Wrench, GraduationCap, MessageCircle, PlusCircle } from "lucide-react";
+import { Search, BookOpen, Lightbulb, Wrench, GraduationCap, MessageCircle, PlusCircle, Sparkles } from "lucide-react";
 import GuidesTab from "../components/resources/GuidesTab";
 import TipsTab from "../components/resources/TipsTab";
 import ToolsTab from "../components/resources/ToolsTab";
@@ -93,6 +93,11 @@ export default function Resources() {
             <Link to={createPageUrl("SubmitResource")}>
               <button className="flex items-center gap-2 bg-[#bffa30] text-black px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#bffa30]/90 transition-colors whitespace-nowrap">
                 <PlusCircle className="w-4 h-4" /> Submit a Resource
+              </button>
+            </Link>
+            <Link to={createPageUrl("RequestTraining")}>
+              <button className="flex items-center gap-2 bg-white/10 text-white border border-white/20 px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-white/20 transition-colors whitespace-nowrap">
+                <Sparkles className="w-4 h-4" /> Request a Training
               </button>
             </Link>
           </div>
