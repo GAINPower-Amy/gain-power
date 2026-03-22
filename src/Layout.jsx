@@ -155,6 +155,39 @@ export default function Layout({ children, currentPageName }) {
             {/* Right Side */}
             <div className="flex items-center gap-2">
               {isAuth && <MessageNotificationBell user={user} />}
+              {isAuth && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="flex items-center gap-2 px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors text-sm font-medium">
+                      <User className="w-4 h-4" />
+                      <ChevronDown className="w-3 h-3 opacity-50" />
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="min-w-[180px]">
+                    <DropdownMenuItem asChild>
+                      <Link to={createPageUrl("UserDashboard")} className="cursor-pointer flex items-center gap-2">
+                        <User className="w-4 h-4" /> My Dashboard
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/MembershipManagement" className="cursor-pointer flex items-center gap-2">
+                        <Crown className="w-4 h-4" /> Membership
+                      </Link>
+                    </DropdownMenuItem>
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer flex items-center gap-2">
+                          <Settings className="w-4 h-4" /> Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    <DropdownMenuSeparator />
+                    <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer flex items-center gap-2 text-red-500">
+                      <LogOut className="w-4 h-4" /> Sign Out
+                    </DropdownMenuItem>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="p-2 rounded-full hover:bg-black/5 transition-colors"
