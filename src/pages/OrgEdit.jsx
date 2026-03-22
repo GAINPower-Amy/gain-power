@@ -469,6 +469,32 @@ export default function OrgEdit() {
           ))}
         </div>
 
+        {/* Availability Status */}
+        {VENDOR_ORG_TYPES.has(form.org_type) && (
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Client Availability</h2>
+            <p className="text-xs text-black/40">Let potential clients know your current availability for new projects.</p>
+            <div className="flex flex-wrap gap-3">
+              {[
+                { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },
+                { value: "limited_availability", label: "◐ Limited Availability", cls: "border-amber-400 text-amber-700 bg-amber-50" },
+                { value: "at_capacity", label: "✕ At Capacity", cls: "border-red-400 text-red-600 bg-red-50" },
+              ].map((opt) => (
+                <button
+                  key={opt.value}
+                  type="button"
+                  onClick={() => updateField("availability_status", form.availability_status === opt.value ? "" : opt.value)}
+                  className={`px-4 py-2 rounded-full text-xs font-semibold border-2 transition-all ${
+                    form.availability_status === opt.value ? opt.cls : "border-black/10 text-black/40 hover:border-black/30"
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Agreement */}
         <div className="bg-black/[0.02] border border-black/10 rounded-xl p-5">
           <label className="flex items-start gap-3 text-sm">

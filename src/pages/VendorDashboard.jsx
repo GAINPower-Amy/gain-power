@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock } from "lucide-react";
+import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
@@ -64,6 +64,18 @@ export default function VendorDashboard() {
   const { data: rfpResponses = [] } = useQuery({
     queryKey: ["rfp-responses", selectedOrg?.id],
     queryFn: () => base44.entities.RFPResponse.filter({ vendor_id: selectedOrg.id }),
+    enabled: !!selectedOrg,
+  });
+
+  const { data: followers = [] } = useQuery({
+    queryKey: ["org-followers", selectedOrg?.id],
+    queryFn: () => base44.entities.OrgFollow.filter({ org_id: selectedOrg.id, type: "follow" }),
+    enabled: !!selectedOrg,
+  });
+
+  const { data: endorsements = [] } = useQuery({
+    queryKey: ["org-endorsements", selectedOrg?.id],
+    queryFn: () => base44.entities.Review.filter({ org_id: selectedOrg.id, status: "approved" }),
     enabled: !!selectedOrg,
   });
 
@@ -146,6 +158,7 @@ export default function VendorDashboard() {
           <Tabs defaultValue="overview" className="space-y-6">
             <TabsList className="bg-white border border-black/10">
               <TabsTrigger value="overview">Overview</TabsTrigger>
+              <TabsTrigger value="analytics">Analytics</TabsTrigger>
               <TabsTrigger value="rfps">
                 RFP Requests
                 {rfpRequests.length > 0 && (
@@ -392,8 +405,113 @@ export default function VendorDashboard() {
               </Card>
             </TabsContent>
 
+            {/* Analytics Tab */}
+            <TabsContent value="analytics" className="space-y-6">
+              <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Users className="w-3.5 h-3.5" /> Followers</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">{followers.length}</div>
+                    <p className="text-xs text-black/30 mt-1">People following your org</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> Endorsements</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">{endorsements.length}</div>
+                    <p className="text-xs text-black/30 mt-1">Approved client reviews</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Mail className="w-3.5 h-3.5" /> RFPs Received</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">{rfpRequests.length}</div>
+                    <p className="text-xs text-black/30 mt-1">Proposal requests from clients</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><CheckCircle2 className="w-3.5 h-3.5" /> Response Rate</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">
+                      {rfpRequests.length > 0 ? Math.round((rfpResponses.length / rfpRequests.length) * 100) : 0}%
+                    </div>
+                    <p className="text-xs text-black/30 mt-1">{rfpResponses.length} of {rfpRequests.length} responded</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              {/* Availability Status */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Availability Status</CardTitle>
+                  <CardDescription>Signal to potential clients whether you're taking new work</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  <div className="flex flex-wrap gap-3">
+                    {[
+                      { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },
+                      { value: "limited_availability", label: "◐ Limited Availability", cls: "border-amber-400 text-amber-700 bg-amber-50" },
+                      { value: "at_capacity", label: "✕ At Capacity", cls: "border-red-400 text-red-600 bg-red-50" },
+                    ].map((opt) => (
+                      <button
+                        key={opt.value}
+                        onClick={async () => {
+                          const newVal = selectedOrg.availability_status === opt.value ? null : opt.value;
+                          await base44.entities.Organization.update(selectedOrg.id, { availability_status: newVal });
+                          setSelectedOrg({ ...selectedOrg, availability_status: newVal });
+                        }}
+                        className={`px-4 py-2 rounded-full text-xs font-semibold border-2 transition-all ${
+                          selectedOrg.availability_status === opt.value ? opt.cls : "border-black/10 text-black/40 hover:border-black/30"
+                        }`}
+                      >
+                        {opt.label}
+                      </button>
+                    ))}
+                  </div>
+                  <p className="text-xs text-black/40 mt-3">This badge appears on your public profile and in directory listings.</p>
+                </CardContent>
+              </Card>
+
+              {/* Credential Badges */}
+              <Card>
+                <CardHeader>
+                  <CardTitle>Credential Badges</CardTitle>
+                  <CardDescription>Verified identity badges displayed prominently on your profile</CardDescription>
+                </CardHeader>
+                <CardContent className="flex flex-wrap gap-3">
+                  {selectedOrg.women_owned && (
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20">
+                      🏅 Women-Owned
+                    </span>
+                  )}
+                  {selectedOrg.bipoc_owned && (
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-[#144fd9]/10 text-[#144fd9] border border-[#144fd9]/20">
+                      🏅 BIPOC-Owned
+                    </span>
+                  )}
+                  {selectedOrg.is_verified && (
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-[#12ccf7]/10 text-[#12ccf7] border border-[#12ccf7]/20">
+                      <CheckCircle2 className="w-4 h-4" /> Verified Organization
+                    </span>
+                  )}
+                  {!selectedOrg.women_owned && !selectedOrg.bipoc_owned && !selectedOrg.is_verified && (
+                    <p className="text-sm text-black/40">No credential badges yet. Update your profile to add identity designations, or contact GAIN Power to request verification.</p>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
             {/* Profile Settings Tab */}
-            <TabsContent value="profile" className="space-y-6">
+            <TabsContent value="profile"
+                className="space-y-6">
               <Card>
                 <CardHeader>
                   <CardTitle>Profile Management</CardTitle>
