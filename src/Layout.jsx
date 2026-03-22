@@ -190,6 +190,13 @@ export default function Layout({ children, currentPageName }) {
                         </Link>
                       </DropdownMenuItem>
                     )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminPolls" className="cursor-pointer flex items-center gap-2">
+                          <BarChart2 className="w-4 h-4" /> Polls
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer flex items-center gap-2 text-red-500">
                       <LogOut className="w-4 h-4" /> Sign Out
