@@ -70,9 +70,11 @@ export default function Layout({ children, currentPageName }) {
       if (authenticated) {
         const me = await base44.auth.me();
         setUser(me);
+      } else if (currentPageName !== "Home") {
+        base44.auth.redirectToLogin(window.location.href);
       }
     })();
-  }, []);
+  }, [currentPageName]);
 
   useEffect(() => {
     if (searchOpen && searchRef.current) searchRef.current.focus();
