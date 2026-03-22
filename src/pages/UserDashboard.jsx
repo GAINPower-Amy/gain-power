@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, User, FolderOpen, Sparkles } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OrgCard from "../components/shared/OrgCard";
@@ -39,6 +39,12 @@ export default function UserDashboard() {
   const { data: jobBookmarks = [] } = useQuery({
     queryKey: ["user-job-bookmarks", user?.email],
     queryFn: () => base44.entities.JobBookmark.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  const { data: contentBookmarks = [] } = useQuery({
+    queryKey: ["user-content-bookmarks", user?.email],
+    queryFn: () => base44.entities.Bookmark.filter({ user_email: user.email }, "-created_date", 100),
     enabled: !!user,
   });
 
@@ -99,6 +105,9 @@ export default function UserDashboard() {
           <TabsTrigger value="bookmarks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Bookmark className="w-4 h-4 mr-1.5" /> Bookmarks ({bookmarkedOrgs.length + savedJobs.length})
           </TabsTrigger>
+          <TabsTrigger value="saved" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <FileText className="w-4 h-4 mr-1.5" /> Saved ({contentBookmarks.length})
+          </TabsTrigger>
           <TabsTrigger value="rsvps" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
           </TabsTrigger>
@@ -141,6 +150,39 @@ export default function UserDashboard() {
           )}
           {bookmarkedOrgs.length === 0 && savedJobs.length === 0 && (
             <p className="text-center py-12 text-black/30">No bookmarks yet.</p>
+          )}
+        </TabsContent>
+
+        <TabsContent value="saved" className="py-6">
+          {contentBookmarks.length === 0 ? (
+            <div className="text-center py-16 text-black/30">
+              <Bookmark className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p>No saved items yet. Hit the bookmark icon on any post or event.</p>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {contentBookmarks.map((b) => (
+                <a
+                  key={b.id}
+                  href={b.link || "#"}
+                  className="flex items-center gap-4 border border-black/8 rounded-xl p-4 hover:border-black/20 hover:shadow-sm transition-all group"
+                >
+                  {b.image ? (
+                    <img src={b.image} alt={b.title} className="w-14 h-14 rounded-lg object-cover shrink-0" />
+                  ) : (
+                    <div className="w-14 h-14 rounded-lg bg-black/5 shrink-0 flex items-center justify-center">
+                      {b.content_type === "event" ? <MapPin className="w-5 h-5 text-black/20" /> : <FileText className="w-5 h-5 text-black/20" />}
+                    </div>
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <p className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">{b.title || "Untitled"}</p>
+                    {b.meta && <p className="text-xs text-black/40 mt-0.5">{b.meta}</p>}
+                    <span className="inline-block mt-1 text-[10px] bg-black/5 text-black/40 px-2 py-0.5 rounded-full capitalize">{b.content_type?.replace("_", " ")}</span>
+                  </div>
+                  <Bookmark className="w-4 h-4 text-black/20 shrink-0" />
+                </a>
+              ))}
+            </div>
           )}
         </TabsContent>
 

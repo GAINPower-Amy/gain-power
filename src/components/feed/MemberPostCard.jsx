@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { formatDistanceToNow } from "date-fns";
 import { MessageCircle } from "lucide-react";
+import SaveButton from "../shared/SaveButton";
 import CommentsThread from "./CommentsThread";
 import { base44 } from "@/api/base44Client";
 
@@ -44,13 +45,22 @@ export default function MemberPostCard({ post, currentUser }) {
               {post.tags.map((t) => <span key={t} className="text-[10px] text-black/30">#{t}</span>)}
             </div>
           )}
+          <div className="flex items-center gap-3 mt-3">
           <button
             onClick={() => setShowComments(!showComments)}
-            className="flex items-center gap-1.5 text-[11px] text-black/40 hover:text-black mt-3 transition-colors"
+            className="flex items-center gap-1.5 text-[11px] text-black/40 hover:text-black transition-colors"
           >
             <MessageCircle className="w-3.5 h-3.5" />
             {showComments ? "Hide comments" : "Comment"}
           </button>
+          <SaveButton
+            contentType="member_post"
+            contentId={post.id}
+            title={post.body?.slice(0, 80)}
+            link={`/Feed`}
+            meta={post.author_name}
+          />
+          </div>
           {showComments && (
             <CommentsThread
               postId={post.id}

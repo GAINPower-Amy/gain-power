@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { MapPin, Calendar, Clock, Video, Building2, CheckCircle } from "lucide-react";
+import SaveButton from "./SaveButton";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
@@ -80,6 +81,14 @@ export default function EventCard({ event }) {
           </div>
         </div>
         <div className="flex flex-col items-end justify-between p-3 shrink-0 gap-2">
+          <SaveButton
+            contentType="event"
+            contentId={event.id}
+            title={event.title}
+            image={event.featured_image}
+            link={createPageUrl("EventDetail") + `?id=${event.id}`}
+            meta={event.org_name || (startDate ? startDate.format("MMM D, YYYY") : "")}
+          />
           {event.featured && (
             <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
               Featured
