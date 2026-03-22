@@ -296,7 +296,7 @@ export default function Home() {
                 </Button>
               </Link>
               <Link to={createPageUrl("Events")}>
-                <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+                <Button variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full px-6 text-xs font-bold uppercase tracking-wider">
                   Browse Training Events
                 </Button>
               </Link>
