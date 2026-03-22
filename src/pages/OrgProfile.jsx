@@ -46,6 +46,12 @@ const VALUES_LABELS = {
 // An org is "paid" if they have any membership plan other than "none"
 const isPaidOrg = (org) => org?.membership_plan && org.membership_plan !== "none";
 
+const AVAILABILITY_CONFIG = {
+  accepting_clients: { label: "✦ Accepting New Clients", color: "bg-[#00bf63] text-white" },
+  limited_availability: { label: "◐ Limited Availability", color: "bg-amber-400 text-black" },
+  at_capacity: { label: "✕ At Capacity", color: "bg-red-500 text-white" },
+};
+
 export default function OrgProfile() {
   const urlParams = new URLSearchParams(window.location.search);
   const slug = window.location.pathname.split("/").pop();
@@ -244,6 +250,11 @@ export default function OrgProfile() {
             <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" /> Premium Member
           </div>
         )}
+        {org.availability_status && AVAILABILITY_CONFIG[org.availability_status] && (
+          <div className={`absolute bottom-4 left-4 text-[11px] font-bold px-3 py-1.5 rounded-full ${AVAILABILITY_CONFIG[org.availability_status].color}`}>
+            {AVAILABILITY_CONFIG[org.availability_status].label}
+          </div>
+        )}
       </div>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
@@ -420,18 +431,23 @@ export default function OrgProfile() {
               </div>
               
               <div className="space-y-6">
-                {(org.women_owned || org.bipoc_owned) && (
+                {(org.women_owned || org.bipoc_owned || org.is_verified) && (
                   <div>
                     <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Identity</h3>
                     <div className="flex flex-col gap-2">
+                      {org.is_verified && (
+                        <Badge className="bg-[#12ccf7]/10 text-[#12ccf7] border border-[#12ccf7]/20 text-xs font-medium px-3 py-1.5 w-fit flex items-center gap-1">
+                          <CheckCircle2 className="w-3 h-3" /> Verified Organization
+                        </Badge>
+                      )}
                       {org.women_owned && (
                         <Badge className="bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-medium px-3 py-1.5 w-fit">
-                          Women-Owned
+                          🏅 Women-Owned
                         </Badge>
                       )}
                       {org.bipoc_owned && (
                         <Badge className="bg-[#144fd9]/10 text-[#144fd9] border border-[#144fd9]/20 text-xs font-medium px-3 py-1.5 w-fit">
-                          BIPOC-Owned
+                          🏅 BIPOC-Owned
                         </Badge>
                       )}
                     </div>
