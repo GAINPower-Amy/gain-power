@@ -3,11 +3,13 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { Clock, Building2 } from "lucide-react";
 import moment from "moment";
+import SaveButton from "./SaveButton";
 
 export default function PostCard({ post }) {
+  const postUrl = createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`);
   return (
     <Link
-      to={createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`)}
+      to={postUrl}
       className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300"
     >
       {post.featured_image && (
@@ -20,9 +22,19 @@ export default function PostCard({ post }) {
         </div>
       )}
       <div className="p-5">
-        <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-2">
-          {post.title}
-        </h3>
+        <div className="flex items-start justify-between gap-2">
+          <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-2">
+            {post.title}
+          </h3>
+          <SaveButton
+            contentType="post"
+            contentId={post.id}
+            title={post.title}
+            image={post.featured_image}
+            link={postUrl}
+            meta={post.org_name}
+          />
+        </div>
         <div className="flex items-center gap-3 mt-3">
           {post.org_name && (
             <span className="flex items-center gap-1 text-[10px] text-black/40">
