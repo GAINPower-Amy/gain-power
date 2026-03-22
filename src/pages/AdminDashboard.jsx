@@ -56,6 +56,12 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: pendingSpotlights = [] } = useQuery({
+    queryKey: ["admin-pending-spotlights"],
+    queryFn: () => base44.entities.MemberSpotlight.filter({ status: "pending" }, "-created_date"),
+    enabled: !!user,
+  });
+
   const { data: trainingRequests = [] } = useQuery({
     queryKey: ["admin-training-requests"],
     queryFn: () => base44.entities.TrainingRequest.filter({ status: "new" }, "-created_date"),
@@ -199,7 +205,13 @@ export default function AdminDashboard() {
 
   const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
-  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length;
+  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length;
+
+  const handleSpotlightAction = async (id, status) => {
+    await base44.entities.MemberSpotlight.update(id, { status });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-spotlights"] });
+    toast.success(status === "approved" ? "Spotlight approved" : "Spotlight denied");
+  };
 
   const handleTrainingRequestStatus = async (id, status) => {
     await base44.entities.TrainingRequest.update(id, { status });
@@ -258,6 +270,9 @@ export default function AdminDashboard() {
           </TabsTrigger>
           <TabsTrigger value="featured" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Featured
+          </TabsTrigger>
+          <TabsTrigger value="spotlights" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Spotlights ({pendingSpotlights.length})
           </TabsTrigger>
           <TabsTrigger value="training-requests" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Training Requests ({trainingRequests.length})
@@ -455,6 +470,47 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
+        </TabsContent>
+
+        <TabsContent value="spotlights" className="py-6">
+          {pendingSpotlights.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending spotlight submissions.</p>
+          ) : (
+            <div className="space-y-4">
+              {pendingSpotlights.map((s) => (
+                <div key={s.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-start gap-4">
+                    {s.submitter_headshot ? (
+                      <img src={s.submitter_headshot} alt={s.submitter_name} className="w-12 h-12 rounded-full object-cover shrink-0" />
+                    ) : (
+                      <div className="w-12 h-12 rounded-full bg-black/10 flex items-center justify-center font-bold shrink-0">{s.submitter_name?.[0]}</div>
+                    )}
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-3 flex-wrap">
+                        <div>
+                          <p className="font-bold">{s.headline}</p>
+                          <p className="text-xs text-black/40 mt-0.5">{s.submitter_name} · {s.submitter_email}</p>
+                          {s.submitter_title && <p className="text-xs text-black/30">{s.submitter_title}{s.related_org ? ` · ${s.related_org}` : ""}</p>}
+                          <span className="inline-block mt-1 text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{s.story_type?.replace(/_/g, " ")}</span>
+                        </div>
+                        <div className="flex gap-2 shrink-0">
+                          <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleSpotlightAction(s.id, "approved")}>
+                            <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
+                          </Button>
+                          <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleSpotlightAction(s.id, "denied")}>
+                            <XCircle className="w-4 h-4 mr-1" /> Deny
+                          </Button>
+                        </div>
+                      </div>
+                      {s.quote && <p className="mt-2 text-sm text-black/60 italic border-l-2 border-black/10 pl-3">"{s.quote}"</p>}
+                      <p className="mt-2 text-xs text-black/50 leading-relaxed line-clamp-3">{s.story}</p>
+                      {s.outcome && <p className="mt-1 text-xs font-semibold text-green-600">Outcome: {s.outcome}</p>}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="training-requests" className="py-6">
