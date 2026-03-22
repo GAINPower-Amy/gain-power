@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { BookOpen, Clock, ArrowRight } from "lucide-react";
+import PollWidget from "./PollWidget";
 
 const CATEGORIES = [
   { value: "all", label: "All Guides" },
@@ -125,6 +126,9 @@ function GuideCard({ guide, featured }) {
             Read <ArrowRight className="w-3 h-3" />
           </span>
         </div>
+      </div>
+      <div className="px-5 pb-5" onClick={(e) => e.preventDefault()}>
+        <PollWidget contentType="guide" contentId={guide.id} />
       </div>
     </Link>
   );

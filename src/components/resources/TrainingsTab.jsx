@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ExternalLink, GraduationCap, Clock, SlidersHorizontal } from "lucide-react";
 import TrainingFilterSidebar from "./TrainingFilterSidebar";
+import PollWidget from "./PollWidget";
 
 const FORMAT_COLORS = {
   video: "bg-red-50 text-red-700",
@@ -121,6 +122,7 @@ export default function TrainingsTab({ trainings, isLoading, search }) {
                         </a>
                       )}
                     </div>
+                    <PollWidget contentType="training" contentId={training.id} />
                   </div>
                 </div>
               ))}
