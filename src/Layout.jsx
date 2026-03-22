@@ -7,7 +7,7 @@ import NotificationBell from "@/components/shared/NotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
