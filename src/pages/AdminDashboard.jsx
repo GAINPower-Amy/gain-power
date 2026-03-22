@@ -56,6 +56,12 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: trainingRequests = [] } = useQuery({
+    queryKey: ["admin-training-requests"],
+    queryFn: () => base44.entities.TrainingRequest.filter({ status: "new" }, "-created_date"),
+    enabled: !!user,
+  });
+
   const { data: pendingResources = [] } = useQuery({
     queryKey: ["admin-pending-resources"],
     queryFn: () => base44.entities.Training.filter({ status: "pending_approval" }, "-created_date"),
@@ -193,7 +199,13 @@ export default function AdminDashboard() {
 
   const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
-  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length;
+  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length;
+
+  const handleTrainingRequestStatus = async (id, status) => {
+    await base44.entities.TrainingRequest.update(id, { status });
+    queryClient.invalidateQueries({ queryKey: ["admin-training-requests"] });
+    toast.success("Request updated");
+  };
 
   const handleApproveResource = async (id) => {
     await base44.entities.Training.update(id, { status: "published" });
@@ -246,6 +258,9 @@ export default function AdminDashboard() {
           </TabsTrigger>
           <TabsTrigger value="featured" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Featured
+          </TabsTrigger>
+          <TabsTrigger value="training-requests" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Training Requests ({trainingRequests.length})
           </TabsTrigger>
           <TabsTrigger value="resources" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Resources ({pendingResources.length})
@@ -440,6 +455,40 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
+        </TabsContent>
+
+        <TabsContent value="training-requests" className="py-6">
+          {trainingRequests.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No new training requests.</p>
+          ) : (
+            <div className="space-y-3">
+              {trainingRequests.map((r) => (
+                <div key={r.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm">{r.topic}</p>
+                      <p className="text-xs text-black/40 mt-0.5">{r.requester_name} · {r.requester_email}</p>
+                      <div className="flex gap-2 mt-1.5 flex-wrap">
+                        {r.program_type && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.program_type.replace(/_/g, " ")}</span>}
+                        {r.category && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.category}</span>}
+                        {r.format_preference && r.format_preference !== "any" && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.format_preference.replace(/_/g, " ")}</span>}
+                        {r.urgency && <span className="text-[10px] bg-[#bffa30]/30 text-black/60 px-2 py-0.5 rounded-full capitalize">{r.urgency.replace(/_/g, " ")}</span>}
+                      </div>
+                    </div>
+                    <div className="flex gap-2 shrink-0">
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleTrainingRequestStatus(r.id, "planned")}>
+                        <CheckCircle2 className="w-4 h-4 mr-1" /> Planning
+                      </Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleTrainingRequestStatus(r.id, "declined")}>
+                        <XCircle className="w-4 h-4 mr-1" /> Decline
+                      </Button>
+                    </div>
+                  </div>
+                  {r.description && <p className="text-xs text-black/50 mt-3 leading-relaxed">{r.description}</p>}
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="resources" className="py-6">

@@ -18,6 +18,7 @@ import Messages from './pages/Messages';
 import MembershipManagement from './pages/MembershipManagement';
 import MyConnections from './pages/MyConnections';
 import SubmitResource from './pages/SubmitResource';
+import RequestTraining from './pages/RequestTraining';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -132,6 +133,11 @@ const AuthenticatedApp = () => {
       <Route path="/SubmitResource" element={
         <LayoutWrapper currentPageName="SubmitResource">
           <SubmitResource />
+        </LayoutWrapper>
+      } />
+      <Route path="/RequestTraining" element={
+        <LayoutWrapper currentPageName="RequestTraining">
+          <RequestTraining />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
