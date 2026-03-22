@@ -268,6 +268,9 @@ export default function Home() {
         </section>
       )}
 
+      {/* ── MEMBER SPOTLIGHTS ── */}
+      <SpotlightsSection />
+
       {/* ── TRENDING ── */}
       <TrendingSection />
 
