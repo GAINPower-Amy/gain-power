@@ -4,6 +4,7 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube } from "lucide-react";
+import SkillEndorsements from "../components/members/SkillEndorsements";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -255,16 +256,12 @@ export default function MemberProfileView() {
           </div>
         )}
 
-        {profile.skills?.length > 0 && (
-          <div>
-            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Skills & Expertise</h2>
-            <div className="flex flex-wrap gap-2">
-              {profile.skills.map((s) => (
-                <span key={s} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{s}</span>
-              ))}
-            </div>
-          </div>
-        )}
+        <SkillEndorsements
+          profile={profile}
+          currentUser={user}
+          currentUserProfile={myProfile}
+          isOwnProfile={isOwnProfile}
+        />
 
         {values.length > 0 && (
           <div>
