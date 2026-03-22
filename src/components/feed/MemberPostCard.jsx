@@ -1,10 +1,22 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { formatDistanceToNow } from "date-fns";
+import { MessageCircle } from "lucide-react";
+import CommentsThread from "./CommentsThread";
+import { base44 } from "@/api/base44Client";
 
 export default function MemberPostCard({ post, currentUser }) {
   const isOwn = currentUser?.email === post.author_email;
+  const [showComments, setShowComments] = useState(false);
+  const [myProfile, setMyProfile] = useState(null);
+
+  useEffect(() => {
+    if (currentUser?.email) {
+      base44.entities.MemberProfile.filter({ user_email: currentUser.email })
+        .then((r) => setMyProfile(r[0] || null));
+    }
+  }, [currentUser?.email]);
 
   return (
     <div className="border border-black/8 rounded-2xl p-5 hover:border-black/15 transition-all">
@@ -31,6 +43,21 @@ export default function MemberPostCard({ post, currentUser }) {
             <div className="flex flex-wrap gap-1 mt-2">
               {post.tags.map((t) => <span key={t} className="text-[10px] text-black/30">#{t}</span>)}
             </div>
+          )}
+          <button
+            onClick={() => setShowComments(!showComments)}
+            className="flex items-center gap-1.5 text-[11px] text-black/40 hover:text-black mt-3 transition-colors"
+          >
+            <MessageCircle className="w-3.5 h-3.5" />
+            {showComments ? "Hide comments" : "Comment"}
+          </button>
+          {showComments && (
+            <CommentsThread
+              postId={post.id}
+              postType="member_post"
+              currentUser={currentUser}
+              currentUserProfile={myProfile}
+            />
           )}
         </div>
       </div>

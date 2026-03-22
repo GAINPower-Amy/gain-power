@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -8,11 +8,22 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 
 import PageMeta from "../components/shared/PageMeta";
+import CommentsThread from "../components/feed/CommentsThread";
 
 export default function PostDetail() {
   const urlParams = new URLSearchParams(window.location.search);
   const postId = urlParams.get("id");
   const postSlug = urlParams.get("slug");
+  const [currentUser, setCurrentUser] = useState(null);
+  const [myProfile, setMyProfile] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then(async (me) => {
+      setCurrentUser(me);
+      const mp = await base44.entities.MemberProfile.filter({ user_email: me.email });
+      setMyProfile(mp[0] || null);
+    }).catch(() => {});
+  }, []);
 
   const { data: post, isLoading } = useQuery({
     queryKey: ["post", postId || postSlug],
@@ -69,6 +80,16 @@ export default function PostDetail() {
           <ReactMarkdown>{post.body}</ReactMarkdown>
         </div>
       )}
+
+      <div className="mt-12 border-t border-black/10 pt-8">
+        <h2 className="text-sm font-semibold mb-4">Comments</h2>
+        <CommentsThread
+          postId={post.id}
+          postType="org_post"
+          currentUser={currentUser}
+          currentUserProfile={myProfile}
+        />
+      </div>
     </div>
   );
 }
