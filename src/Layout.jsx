@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "./utils";
 import { base44 } from "@/api/base44Client";
+import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
@@ -153,116 +154,13 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
+              {isAuth && <MessageNotificationBell user={user} />}
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="p-2 rounded-full hover:bg-black/5 transition-colors"
               >
                 <Search className="w-5 h-5" />
               </button>
-
-              {isAuth ? (
-                <DropdownMenu>
-                  <DropdownMenuTrigger asChild>
-                    <button className="flex items-center gap-2 p-1.5 rounded-full hover:bg-black/5 transition-colors">
-                      <div className="w-8 h-8 rounded-full bg-black/10 flex items-center justify-center text-sm font-medium">
-                        {user?.full_name?.[0]?.toUpperCase() || "U"}
-                      </div>
-                    </button>
-                  </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-56">
-                    <div className="px-3 py-2 border-b">
-                      <p className="font-medium text-sm">{user?.full_name}</p>
-                      <p className="text-xs text-black/50">{user?.email}</p>
-                    </div>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("UserDashboard")} className="cursor-pointer">
-                        <User className="w-4 h-4 mr-2" /> My Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("MemberPerks")} className="cursor-pointer">
-                        <Gift className="w-4 h-4 mr-2" /> Member Perks
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("MemberProfileEdit")} className="cursor-pointer">
-                        <Users className="w-4 h-4 mr-2" /> My Profile
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("OrgDashboard")} className="cursor-pointer">
-                        <Building2 className="w-4 h-4 mr-2" /> My Organizations
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("VendorDashboard")} className="cursor-pointer">
-                        <Briefcase className="w-4 h-4 mr-2" /> Vendor Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("UserDashboard") + "?tab=bookmarks"} className="cursor-pointer">
-                        <Bookmark className="w-4 h-4 mr-2" /> Bookmarks
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("LearningDashboard")} className="cursor-pointer">
-                        <BookOpen className="w-4 h-4 mr-2" /> Learning Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    {isAdmin && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuItem asChild>
-                          <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer">
-                            <Settings className="w-4 h-4 mr-2" /> Admin Panel
-                          </Link>
-                        </DropdownMenuItem>
-                      </>
-                    )}
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer text-red-600">
-                      <LogOut className="w-4 h-4 mr-2" /> Sign Out
-                    </DropdownMenuItem>
-                  </DropdownMenuContent>
-                </DropdownMenu>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <Button variant="ghost" size="sm" onClick={() => base44.auth.redirectToLogin()}>
-                    Sign In
-                  </Button>
-                  <Link to={createPageUrl("Join")}>
-                    <Button size="sm" className="bg-black text-white hover:bg-black/80 rounded-full px-4">
-                      Join
-                    </Button>
-                  </Link>
-                </div>
-              )}
-
-              {/* Mobile Menu */}
-              <button
-                onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 rounded-full hover:bg-black/5"
-              >
-                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-              </button>
-            </div>
-          </div>
-        </div>
-
-        {/* Search Overlay */}
-        {searchOpen && (
-          <div className="absolute inset-x-0 top-full bg-white border-b border-black/10 shadow-lg z-50">
-            <form onSubmit={handleSearch} className="max-w-3xl mx-auto px-4 py-4">
-              <div className="relative">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-black/30" />
-                <input
-                  ref={searchRef}
-                  type="text"
-                  value={searchQuery}
-                  onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search organizations, jobs, events..."
-                  className="w-full pl-12 pr-4 py-3 border border-black/10 rounded-full text-sm focus:outline-none focus:border-black/30"
-                />
               </div>
             </form>
           </div>
