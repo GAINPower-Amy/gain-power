@@ -161,8 +161,7 @@ export default function Layout({ children, currentPageName }) {
               >
                 <Search className="w-5 h-5" />
               </button>
-              </div>
-            </form>
+            </div>
           </div>
         )}
 
