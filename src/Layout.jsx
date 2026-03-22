@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "./utils";
 import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
+import NotificationBell from "@/components/shared/NotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
@@ -154,6 +155,7 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
+              {isAuth && <NotificationBell user={user} />}
               {isAuth && <MessageNotificationBell user={user} />}
               {isAuth && (
                 <DropdownMenu>
