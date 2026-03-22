@@ -6,7 +6,7 @@ import MessageNotificationBell from "@/components/messages/MessageNotificationBe
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
