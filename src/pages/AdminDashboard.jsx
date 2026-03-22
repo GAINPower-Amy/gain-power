@@ -56,6 +56,12 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: pendingResources = [] } = useQuery({
+    queryKey: ["admin-pending-resources"],
+    queryFn: () => base44.entities.Training.filter({ status: "pending_approval" }, "-created_date"),
+    enabled: !!user,
+  });
+
   const { data: reports = [] } = useQuery({
     queryKey: ["admin-reports"],
     queryFn: () => base44.entities.Report.filter({ status: "open" }, "-created_date"),
@@ -187,7 +193,19 @@ export default function AdminDashboard() {
 
   const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
-  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length;
+  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length;
+
+  const handleApproveResource = async (id) => {
+    await base44.entities.Training.update(id, { status: "published" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-resources"] });
+    toast.success("Resource approved and published");
+  };
+
+  const handleDenyResource = async (id) => {
+    await base44.entities.Training.update(id, { status: "denied" });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-resources"] });
+    toast.success("Resource denied");
+  };
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -228,6 +246,9 @@ export default function AdminDashboard() {
           </TabsTrigger>
           <TabsTrigger value="featured" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Featured
+          </TabsTrigger>
+          <TabsTrigger value="resources" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Resources ({pendingResources.length})
           </TabsTrigger>
           <TabsTrigger value="reports" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Reports ({reports.length})
@@ -419,6 +440,43 @@ export default function AdminDashboard() {
               </div>
             </div>
           </div>
+        </TabsContent>
+
+        <TabsContent value="resources" className="py-6">
+          {pendingResources.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending resource submissions.</p>
+          ) : (
+            <div className="space-y-3">
+              {pendingResources.map((r) => (
+                <div key={r.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-start justify-between gap-4 flex-wrap">
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-sm">{r.title}</p>
+                      {r.provider && <p className="text-xs text-black/40 mt-0.5">Provider: {r.provider}</p>}
+                      {r.submitter_name && (
+                        <p className="text-xs text-black/30 mt-0.5">Submitted by: {r.submitter_name} ({r.submitter_email})</p>
+                      )}
+                      <div className="flex gap-2 mt-1.5 flex-wrap">
+                        {r.format && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.format}</span>}
+                        {r.category && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.category}</span>}
+                        {r.cost_model && <span className="text-[10px] bg-black/5 text-black/50 px-2 py-0.5 rounded-full capitalize">{r.cost_model}</span>}
+                      </div>
+                    </div>
+                    <div className="flex gap-2 shrink-0">
+                      {r.url && <a href={r.url} target="_blank" rel="noopener noreferrer"><Button variant="ghost" size="sm"><Eye className="w-4 h-4" /></Button></a>}
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveResource(r.id)}>
+                        <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
+                      </Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyResource(r.id)}>
+                        <XCircle className="w-4 h-4 mr-1" /> Deny
+                      </Button>
+                    </div>
+                  </div>
+                  <p className="text-xs text-black/50 mt-3 leading-relaxed">{r.description}</p>
+                </div>
+              ))}
+            </div>
+          )}
         </TabsContent>
 
         <TabsContent value="reports" className="py-6">

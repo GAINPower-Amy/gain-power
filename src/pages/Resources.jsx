@@ -1,7 +1,9 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, BookOpen, Lightbulb, Wrench, GraduationCap, MessageCircle } from "lucide-react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { Search, BookOpen, Lightbulb, Wrench, GraduationCap, MessageCircle, PlusCircle } from "lucide-react";
 import GuidesTab from "../components/resources/GuidesTab";
 import TipsTab from "../components/resources/TipsTab";
 import ToolsTab from "../components/resources/ToolsTab";
@@ -77,15 +79,22 @@ export default function Resources() {
           <p className="mt-4 text-white/50 text-base max-w-lg leading-relaxed">
             Guides, tips, tools, trainings, and a community Q&A — everything you need to make smarter campaign decisions.
           </p>
-          <div className="mt-8 relative max-w-xl">
-            <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-            <input
-              type="text"
-              value={search}
-              onChange={(e) => setSearch(e.target.value)}
-              placeholder={`Search ${activeTab}...`}
-              className="w-full pl-12 pr-6 py-3.5 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#12ccf7]/50"
-            />
+          <div className="mt-8 flex flex-col sm:flex-row gap-4 items-start">
+            <div className="relative flex-1 max-w-xl">
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder={`Search ${activeTab}...`}
+                className="w-full pl-12 pr-6 py-3.5 bg-white/5 border border-white/10 rounded-full text-sm text-white placeholder:text-white/30 focus:outline-none focus:border-[#12ccf7]/50"
+              />
+            </div>
+            <Link to={createPageUrl("SubmitResource")}>
+              <button className="flex items-center gap-2 bg-[#bffa30] text-black px-5 py-3.5 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#bffa30]/90 transition-colors whitespace-nowrap">
+                <PlusCircle className="w-4 h-4" /> Submit a Resource
+              </button>
+            </Link>
           </div>
         </div>
 
