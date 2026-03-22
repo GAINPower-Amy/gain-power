@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
+import ConnectionButton from "../components/members/ConnectionButton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -161,9 +162,12 @@ export default function MemberProfileView() {
                   <Button variant="outline" size="sm" className="rounded-full"><Edit className="w-4 h-4 mr-1.5" /> Edit Profile</Button>
                 </Link>
               ) : (
-                <Button variant={isFollowing ? "outline" : "default"} size="sm" className={`rounded-full ${!isFollowing ? "bg-black text-white" : ""}`} onClick={handleFollow}>
-                  {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
-                </Button>
+                <>
+                  <Button variant={isFollowing ? "outline" : "default"} size="sm" className={`rounded-full ${!isFollowing ? "bg-black text-white" : ""}`} onClick={handleFollow}>
+                    {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
+                  </Button>
+                  <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} />
+                </>
               )}
             </div>
           </div>

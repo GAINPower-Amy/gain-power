@@ -16,6 +16,7 @@ import DirectoryConsultants from './pages/DirectoryConsultants';
 import VendorDashboard from './pages/VendorDashboard';
 import Messages from './pages/Messages';
 import MembershipManagement from './pages/MembershipManagement';
+import MyConnections from './pages/MyConnections';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -120,6 +121,11 @@ const AuthenticatedApp = () => {
       <Route path="/MembershipManagement" element={
         <LayoutWrapper currentPageName="MembershipManagement">
           <MembershipManagement />
+        </LayoutWrapper>
+      } />
+      <Route path="/MyConnections" element={
+        <LayoutWrapper currentPageName="MyConnections">
+          <MyConnections />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
