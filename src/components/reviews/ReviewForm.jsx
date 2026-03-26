@@ -19,6 +19,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     project_type: "",
     project_date: "",
     star_rating: 0,
+    relationship_type: "",
   });
 
   useEffect(() => {
@@ -29,6 +30,9 @@ export default function ReviewForm({ orgId, onSuccess }) {
 
   const submitReview = useMutation({
     mutationFn: async () => {
+      if (!formData.relationship_type) {
+        throw new Error("Please select your relationship to this organization");
+      }
       if (!formData.endorsement_text) {
         throw new Error("Please write your endorsement");
       }
@@ -41,6 +45,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
         title: formData.title,
         endorsement_text: formData.endorsement_text,
         star_rating: formData.star_rating || null,
+        relationship_type: formData.relationship_type,
         project_type: formData.project_type,
         project_date: formData.project_date,
         status: "pending",
@@ -56,6 +61,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
         project_type: "",
         project_date: "",
         star_rating: 0,
+        relationship_type: "",
       });
       if (onSuccess) onSuccess();
     },
@@ -76,6 +82,33 @@ export default function ReviewForm({ orgId, onSuccess }) {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Relationship Type */}
+        <div>
+          <Label>Your relationship to this organization *</Label>
+          <div className="flex gap-3 mt-2">
+            {[
+              { value: "paid_client", label: "Paid Client", desc: "You hired them for a project" },
+              { value: "collaborator", label: "Collaborator", desc: "You worked alongside them" },
+            ].map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                onClick={() => setFormData({ ...formData, relationship_type: opt.value })}
+                className={`flex-1 rounded-xl border-2 px-4 py-3 text-left transition-all ${
+                  formData.relationship_type === opt.value
+                    ? "border-black bg-black text-white"
+                    : "border-black/10 hover:border-black/30"
+                }`}
+              >
+                <p className="font-semibold text-sm">{opt.label}</p>
+                <p className={`text-xs mt-0.5 ${
+                  formData.relationship_type === opt.value ? "text-white/70" : "text-black/40"
+                }`}>{opt.desc}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Star Rating */}
         <div>
           <Label>Overall Rating *</Label>

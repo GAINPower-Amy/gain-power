@@ -18,6 +18,14 @@
       "type": "string",
       "description": "Endorser's organization/campaign"
     },
+    "relationship_type": {
+      "type": "string",
+      "enum": [
+        "paid_client",
+        "collaborator"
+      ],
+      "description": "Whether the endorser was a paid client or a collaborating organization"
+    },
     "title": {
       "type": "string",
       "description": "Endorsement headline"
@@ -70,6 +78,7 @@
   "required": [
     "org_id",
     "endorser_email",
-    "endorsement_text"
+    "endorsement_text",
+    "relationship_type"
   ]
 }
