@@ -1,0 +1,329 @@
+{
+  "name": "Organization",
+  "type": "object",
+  "properties": {
+    "org_name": {
+      "type": "string",
+      "description": "Organization name"
+    },
+    "org_type": {
+      "type": "string",
+      "enum": [
+        "political_consulting",
+        "tech_data_vendor",
+        "creative_media_vendor",
+        "legal_compliance_accounting",
+        "fundraising_vendor",
+        "field_organizing_vendor",
+        "training_coaching",
+        "nonprofit_advocacy",
+        "candidate_campaign",
+        "ballot_measure",
+        "party_committee",
+        "pac_super_pac",
+        "voter_education_registration",
+        "other"
+      ],
+      "description": "Organization type"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug"
+    },
+    "logo": {
+      "type": "string",
+      "description": "Logo image URL"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended)"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Short tagline (max 120 chars)"
+    },
+    "about": {
+      "type": "string",
+      "description": "Rich text about section"
+    },
+    "website": {
+      "type": "string",
+      "description": "Organization website URL"
+    },
+    "donate_url": {
+      "type": "string",
+      "description": "Donation page URL (for nonprofits, campaigns, PACs)"
+    },
+    "primary_location": {
+      "type": "string",
+      "description": "City/State/Country"
+    },
+    "remote_only": {
+      "type": "boolean",
+      "default": false
+    },
+    "geography_scope": {
+      "type": "string",
+      "enum": [
+        "national",
+        "regional",
+        "state",
+        "local"
+      ],
+      "description": "Geographic scope of work"
+    },
+    "states_served": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "US states where organization operates (multi-select)"
+    },
+    "constituencies_served": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Communities/constituencies served"
+    },
+    "tactics_programs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tactics and programs"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "show_contact_email": {
+      "type": "boolean",
+      "default": false
+    },
+    "social_linkedin": {
+      "type": "string"
+    },
+    "social_twitter": {
+      "type": "string"
+    },
+    "social_instagram": {
+      "type": "string"
+    },
+    "social_youtube": {
+      "type": "string"
+    },
+    "social_other": {
+      "type": "string"
+    },
+    "categories": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Multi-select categories"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services/tags"
+    },
+    "values_pro_democracy": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_reproductive_freedom": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_union_friendly": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_climate_action": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_racial_justice": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_gender_equity": {
+      "type": "boolean",
+      "default": false
+    },
+    "women_owned": {
+      "type": "boolean",
+      "default": false
+    },
+    "bipoc_owned": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "claim_status": {
+      "type": "string",
+      "enum": [
+        "unclaimed",
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "default": "unclaimed",
+      "description": "Status of the org claim request"
+    },
+    "claimed_by_email": {
+      "type": "string",
+      "description": "Email of the user who submitted the claim request"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "denied",
+        "suspended"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "extra_fields": {
+      "type": "object",
+      "description": "Type-specific fields"
+    },
+    "job_post_credits": {
+      "type": "number",
+      "default": 0
+    },
+    "membership_plan": {
+      "type": "string",
+      "enum": [
+        "none",
+        "small",
+        "medium",
+        "large"
+      ],
+      "default": "none"
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "accepting_clients",
+        "limited_availability",
+        "at_capacity"
+      ],
+      "description": "Current client availability status for vendors"
+    }
+  },
+  "required": [
+    "org_name",
+    "org_type"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    },
+                    {
+                      "data.org_role": "editor"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": "owner"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

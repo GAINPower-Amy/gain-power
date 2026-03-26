@@ -32,6 +32,12 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: pendingClaims = [] } = useQuery({
+    queryKey: ["admin-pending-claims"],
+    queryFn: () => base44.entities.Organization.filter({ claim_status: "pending" }, "-created_date"),
+    enabled: !!user,
+  });
+
   const { data: pendingMembers = [] } = useQuery({
     queryKey: ["admin-pending-members"],
     queryFn: () => base44.entities.MemberProfile.filter({ status: "pending_approval" }, "-created_date"),
@@ -205,7 +211,20 @@ export default function AdminDashboard() {
 
   const approvedOrgs = allOrgs.filter((o) => o.status === "approved").length;
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
-  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length;
+  const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length + pendingClaims.length;
+
+  const handleApproveClaim = async (orgId) => {
+    await base44.entities.Organization.update(orgId, { claim_status: "approved", is_verified: true });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
+    queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
+    toast.success("Claim approved — organization is now verified");
+  };
+
+  const handleDenyClaim = async (orgId) => {
+    await base44.entities.Organization.update(orgId, { claim_status: "denied", claimed_by_email: null });
+    queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
+    toast.success("Claim denied");
+  };
 
   const handleSpotlightAction = async (id, status) => {
     await base44.entities.MemberSpotlight.update(id, { status });
@@ -279,6 +298,9 @@ export default function AdminDashboard() {
           </TabsTrigger>
           <TabsTrigger value="resources" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Resources ({pendingResources.length})
+          </TabsTrigger>
+          <TabsTrigger value="claims" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Org Claims ({pendingClaims.length})
           </TabsTrigger>
           <TabsTrigger value="reports" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Reports ({reports.length})
@@ -578,6 +600,45 @@ export default function AdminDashboard() {
                     </div>
                   </div>
                   <p className="text-xs text-black/50 mt-3 leading-relaxed">{r.description}</p>
+                </div>
+              ))}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="claims" className="py-6">
+          {pendingClaims.length === 0 ? (
+            <p className="text-center py-12 text-black/30">No pending organization claims.</p>
+          ) : (
+            <div className="space-y-3">
+              {pendingClaims.map((org) => (
+                <div key={org.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-center gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
+                      {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{org.org_name?.[0]}</span>}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold">{org.org_name}</p>
+                      <p className="text-xs text-black/40">{org.org_type?.replace(/_/g, " ")} · {org.website || "No website"}</p>
+                      <p className="text-xs text-black/50 mt-1">
+                        Claimed by: <strong>{org.claimed_by_email}</strong>
+                      </p>
+                      {org.website && (
+                        <p className="text-xs text-black/30">
+                          Org domain: <strong>{org.website}</strong> — verify the claimant's email matches
+                        </p>
+                      )}
+                    </div>
+                    <div className="flex gap-2 shrink-0">
+                      <Link to={`/org/${org.slug || org.id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveClaim(org.id)}>
+                        <CheckCircle2 className="w-4 h-4 mr-1" /> Approve & Verify
+                      </Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyClaim(org.id)}>
+                        <XCircle className="w-4 h-4 mr-1" /> Deny
+                      </Button>
+                    </div>
+                  </div>
                 </div>
               ))}
             </div>

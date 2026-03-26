@@ -21,6 +21,7 @@ import PageMeta from "../components/shared/PageMeta";
 import RatingDisplay from "../components/reviews/RatingDisplay";
 import ReviewCard from "../components/reviews/ReviewCard";
 import ReviewForm from "../components/reviews/ReviewForm";
+import ClaimOrgButton from "../components/org/ClaimOrgButton";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -302,6 +303,7 @@ export default function OrgProfile() {
                     </Button>
                   </a>
                 )}
+                <ClaimOrgButton org={org} user={user} />
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleFollow}>
                   <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-[#eb00b0] text-[#eb00b0]" : ""}`} />
                   {isFollowed ? "Following" : "Follow"}
