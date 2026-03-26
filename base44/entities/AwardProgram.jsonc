@@ -1,0 +1,75 @@
+{
+  "name": "AwardProgram",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "e.g. 'May 2025 \u2014 Transformational Talent'"
+    },
+    "broader_category": {
+      "type": "string",
+      "enum": [
+        "creative_communications",
+        "inspirational_orgs",
+        "powerful_programs",
+        "transformational_talent",
+        "transformative_technology"
+      ]
+    },
+    "cycle_label": {
+      "type": "string",
+      "description": "e.g. 'May 2025'"
+    },
+    "month": {
+      "type": "number",
+      "description": "1-12"
+    },
+    "year": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "nominations_open",
+        "voting_open",
+        "announced"
+      ],
+      "default": "draft"
+    },
+    "nomination_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "nomination_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "voting_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "voting_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "allow_self_nominations": {
+      "type": "boolean",
+      "default": true
+    },
+    "members_only_vote": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "title",
+    "broader_category",
+    "cycle_label",
+    "month",
+    "year"
+  ]
+}

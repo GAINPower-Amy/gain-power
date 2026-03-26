@@ -1,0 +1,77 @@
+{
+  "name": "AwardNomination",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "nominee_type": {
+      "type": "string",
+      "enum": [
+        "member",
+        "organization"
+      ]
+    },
+    "nominee_id": {
+      "type": "string",
+      "description": "MemberProfile or Organization ID"
+    },
+    "nominee_name": {
+      "type": "string"
+    },
+    "nominee_email": {
+      "type": "string"
+    },
+    "nominee_org": {
+      "type": "string",
+      "description": "Org/employer of nominee if member"
+    },
+    "nominee_headshot": {
+      "type": "string"
+    },
+    "statement": {
+      "type": "string",
+      "description": "Why this person/org deserves the award"
+    },
+    "nominator_email": {
+      "type": "string"
+    },
+    "nominator_name": {
+      "type": "string"
+    },
+    "is_self_nomination": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "vote_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "program_id",
+    "category_id",
+    "nominee_type",
+    "nominee_name",
+    "statement",
+    "nominator_email"
+  ]
+}

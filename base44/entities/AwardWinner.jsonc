@@ -1,0 +1,88 @@
+{
+  "name": "AwardWinner",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "broader_category": {
+      "type": "string",
+      "enum": [
+        "creative_communications",
+        "inspirational_orgs",
+        "powerful_programs",
+        "transformational_talent",
+        "transformative_technology"
+      ]
+    },
+    "cycle_label": {
+      "type": "string",
+      "description": "e.g. 'May 2025'"
+    },
+    "month": {
+      "type": "number"
+    },
+    "year": {
+      "type": "number"
+    },
+    "nominee_type": {
+      "type": "string",
+      "enum": [
+        "member",
+        "organization"
+      ]
+    },
+    "nominee_id": {
+      "type": "string"
+    },
+    "nominee_name": {
+      "type": "string"
+    },
+    "nominee_email": {
+      "type": "string"
+    },
+    "nominee_headshot": {
+      "type": "string"
+    },
+    "nominee_org": {
+      "type": "string"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "winner",
+        "runner_up",
+        "honorable_mention"
+      ],
+      "default": "winner"
+    },
+    "winner_quote": {
+      "type": "string"
+    },
+    "announcement_blurb": {
+      "type": "string"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "program_id",
+    "category_id",
+    "category_name",
+    "broader_category",
+    "cycle_label",
+    "month",
+    "year",
+    "nominee_type",
+    "nominee_name",
+    "placement"
+  ]
+}

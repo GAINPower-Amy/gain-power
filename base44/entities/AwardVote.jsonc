@@ -1,0 +1,24 @@
+{
+  "name": "AwardVote",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "nomination_id": {
+      "type": "string"
+    },
+    "voter_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "program_id",
+    "category_id",
+    "nomination_id",
+    "voter_email"
+  ]
+}

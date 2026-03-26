@@ -51,6 +51,7 @@ const NAV_ITEMS = [
       { label: "Contact", page: "Contact" },
     ]
   },
+  { label: "Awards", page: "Awards", icon: Award },
   { label: "Join", page: "Join", icon: Heart },
 ];
 
@@ -194,6 +195,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminPolls" className="cursor-pointer flex items-center gap-2">
                           <BarChart2 className="w-4 h-4" /> Polls
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminAwards" className="cursor-pointer flex items-center gap-2">
+                          <Award className="w-4 h-4" /> Awards
                         </Link>
                       </DropdownMenuItem>
                     )}

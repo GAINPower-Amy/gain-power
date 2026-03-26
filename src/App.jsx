@@ -21,6 +21,11 @@ import SubmitResource from './pages/SubmitResource';
 import RequestTraining from './pages/RequestTraining';
 import SubmitSpotlight from './pages/SubmitSpotlight';
 import AdminPolls from './pages/AdminPolls';
+import Awards from './pages/Awards';
+import AwardNominate from './pages/AwardNominate';
+import AwardVote from './pages/AwardVote';
+import AwardWinners from './pages/AwardWinners';
+import AdminAwards from './pages/AdminAwards';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -150,6 +155,31 @@ const AuthenticatedApp = () => {
       <Route path="/AdminPolls" element={
         <LayoutWrapper currentPageName="AdminPolls">
           <AdminPolls />
+        </LayoutWrapper>
+      } />
+      <Route path="/Awards" element={
+        <LayoutWrapper currentPageName="Awards">
+          <Awards />
+        </LayoutWrapper>
+      } />
+      <Route path="/AwardNominate" element={
+        <LayoutWrapper currentPageName="AwardNominate">
+          <AwardNominate />
+        </LayoutWrapper>
+      } />
+      <Route path="/AwardVote" element={
+        <LayoutWrapper currentPageName="AwardVote">
+          <AwardVote />
+        </LayoutWrapper>
+      } />
+      <Route path="/AwardWinners" element={
+        <LayoutWrapper currentPageName="AwardWinners">
+          <AwardWinners />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminAwards" element={
+        <LayoutWrapper currentPageName="AdminAwards">
+          <AdminAwards />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

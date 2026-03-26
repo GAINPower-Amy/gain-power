@@ -1,0 +1,44 @@
+{
+  "name": "AwardCategory",
+  "type": "object",
+  "properties": {
+    "program_id": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "e.g. 'Best Organizer'"
+    },
+    "broader_category": {
+      "type": "string",
+      "enum": [
+        "creative_communications",
+        "inspirational_orgs",
+        "powerful_programs",
+        "transformational_talent",
+        "transformative_technology"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "nominee_type": {
+      "type": "string",
+      "enum": [
+        "member",
+        "organization",
+        "either"
+      ],
+      "default": "either"
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "program_id",
+    "name",
+    "broader_category"
+  ]
+}
