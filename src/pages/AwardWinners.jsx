@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Trophy, Mic, Building2, BookOpen, Users, Zap } from "lucide-react";
+import WinnerSocialShare from "@/components/awards/WinnerSocialShare";
 
 const BROADER_LABELS = {
   creative_communications: { label: "Creative Communications", icon: Mic, color: "#eb00b0" },
@@ -130,6 +131,7 @@ export default function AwardWinners() {
                                 {w.winner_quote && (
                                   <p className="text-xs text-black/50 mt-2 italic">"{w.winner_quote}"</p>
                                 )}
+                                <WinnerSocialShare winner={w} />
                               </div>
                             );
                           })}

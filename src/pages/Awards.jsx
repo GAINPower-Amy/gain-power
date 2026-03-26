@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
+import WinnerSocialShare from "@/components/awards/WinnerSocialShare";
 import { useQuery } from "@tanstack/react-query";
 import { Trophy, Star, ChevronRight, Award, Users, Building2, Zap, Mic, BookOpen } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -167,6 +168,7 @@ export default function Awards() {
                     {w.winner_quote && (
                       <p className="text-xs text-white/50 mt-2 italic">"{w.winner_quote}"</p>
                     )}
+                    <WinnerSocialShare winner={w} />
                   </div>
                 );
               })}
