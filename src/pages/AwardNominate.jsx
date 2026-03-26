@@ -61,16 +61,19 @@ export default function AwardNominate() {
 
   if (submitted) {
     return (
-      <div className="min-h-screen bg-white flex items-center justify-center px-4">
+      <div className="min-h-screen bg-black flex items-center justify-center px-4">
         <div className="text-center max-w-md">
-          <CheckCircle className="w-16 h-16 text-green-500 mx-auto mb-4" />
-          <h2 className="text-2xl font-black uppercase mb-2">Nomination Submitted!</h2>
-          <p className="text-black/50 text-sm">Your nomination is under review. If approved, it will move to the community vote.</p>
+          <div className="w-16 h-16 bg-[#BFFA30] flex items-center justify-center mx-auto mb-6">
+            <CheckCircle className="w-8 h-8 text-black" />
+          </div>
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#BFFA30] mb-3">Nomination Received</p>
+          <h2 className="text-3xl font-black uppercase text-white mb-3">Nomination Submitted!</h2>
+          <p className="text-white/50 text-sm">Your nomination is under review. If approved, it will move to the community vote.</p>
           <Button onClick={() => {
             setSubmitted(false);
             setForm({ nominee_type: "member", nominee_name: "", nominee_email: "", nominee_org: "", statement: "", is_self_nomination: false });
             setSelectedCategory(null);
-          }} className="mt-6 rounded-full bg-black text-white text-xs font-bold uppercase tracking-wider">
+          }} className="mt-8 bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none px-8 text-xs font-black uppercase tracking-wider">
             Nominate Someone Else
           </Button>
         </div>
@@ -79,25 +82,34 @@ export default function AwardNominate() {
   }
 
   return (
-    <div className="min-h-screen bg-white">
-      <div className="max-w-2xl mx-auto px-4 sm:px-6 py-16">
-        <div className="inline-flex items-center gap-2 bg-black/5 text-black text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-          <Trophy className="w-3 h-3" /> Submit a Nomination
-        </div>
-        <h1 className="text-4xl font-black uppercase mb-2">Nominate a Winner</h1>
-        <p className="text-black/50 text-sm mb-6">Recognize someone making a powerful impact in the pro-democracy movement.</p>
+    <div className="min-h-screen bg-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&display=swap');`}</style>
 
+      {/* Header */}
+      <div className="relative border-b border-white/10">
+        <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#BFFA30]" />
+        <div className="max-w-2xl mx-auto px-6 sm:px-10 py-16">
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#BFFA30] mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
+            Powerful IDEA Awards
+          </p>
+          <h1 className="text-5xl font-black uppercase leading-tight mb-2">Nominate a Winner</h1>
+          <p className="text-white/40 text-sm">Recognize someone making a powerful impact in the pro-democracy movement.</p>
+        </div>
+      </div>
+
+      <div className="max-w-2xl mx-auto px-6 sm:px-10 py-12">
         {/* Paid member gate */}
         {memberProfile && !isPaidMember && (
-          <div className="border-2 border-black/10 rounded-2xl p-6 mb-8 flex items-start gap-4 bg-black/2">
-            <Lock className="w-6 h-6 shrink-0 mt-0.5" />
+          <div className="border border-white/20 p-6 mb-8 flex items-start gap-4 relative">
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#F720BB]" />
+            <Lock className="w-5 h-5 shrink-0 mt-0.5 text-[#F720BB]" />
             <div>
-              <p className="font-black text-sm uppercase tracking-wide mb-1">Paid Membership Required</p>
-              <p className="text-black/50 text-sm leading-relaxed mb-3">
-                Nominating community members and organizations is a benefit of paid GAIN Power membership. Upgrade to join the recognition process.
+              <p className="font-black text-sm uppercase tracking-wide mb-1 text-[#F720BB]">Paid Membership Required</p>
+              <p className="text-white/40 text-sm leading-relaxed mb-4">
+                Nominating community members and organizations is a benefit of paid GAIN Power membership.
               </p>
               <Link to="/MembershipManagement">
-                <Button className="bg-black text-white rounded-full px-6 text-xs font-bold uppercase tracking-wider">
+                <Button className="bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none px-6 text-xs font-black uppercase tracking-wider">
                   Upgrade Membership →
                 </Button>
               </Link>
@@ -106,30 +118,30 @@ export default function AwardNominate() {
         )}
 
         {isPaidMember && (
-          <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 text-xs font-bold px-3 py-1.5 rounded-full mb-6">
+          <div className="inline-flex items-center gap-2 border border-[#BFFA30]/40 text-[#BFFA30] text-xs font-black px-4 py-2 mb-8 uppercase tracking-wider">
             ✓ Paid member — nominations unlocked
           </div>
         )}
 
         {isPaidMember && (
           programs.length === 0 ? (
-            <div className="text-center py-16 border border-black/10 rounded-2xl">
-              <Trophy className="w-10 h-10 mx-auto mb-3 text-black/20" />
-              <p className="font-bold text-black/40">No nominations are open right now.</p>
-              <p className="text-xs text-black/30 mt-1">Check back when the next cycle opens.</p>
+            <div className="text-center py-16 border border-white/10">
+              <Trophy className="w-10 h-10 mx-auto mb-3 text-white/20" />
+              <p className="font-black text-white/30 uppercase">No nominations open right now.</p>
+              <p className="text-xs text-white/20 mt-1">Check back when the next cycle opens.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-6">
+            <form onSubmit={handleSubmit} className="space-y-8">
               {/* Select Program */}
               <div>
-                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Award Cycle</label>
+                <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Cycle</label>
                 <div className="space-y-2">
                   {programs.map(p => (
                     <button type="button" key={p.id}
                       onClick={() => { setSelectedProgram(p); setSelectedCategory(null); }}
-                      className={`w-full text-left p-4 border-2 rounded-xl transition-colors ${selectedProgram?.id === p.id ? "border-black bg-black/5" : "border-black/10 hover:border-black/30"}`}>
-                      <p className="font-bold text-sm">{p.title}</p>
-                      {p.description && <p className="text-xs text-black/40 mt-0.5">{p.description}</p>}
+                      className={`w-full text-left p-4 border-2 transition-colors ${selectedProgram?.id === p.id ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
+                      <p className="font-black text-sm uppercase text-white">{p.title}</p>
+                      {p.description && <p className="text-xs text-white/40 mt-0.5">{p.description}</p>}
                     </button>
                   ))}
                 </div>
@@ -138,14 +150,14 @@ export default function AwardNominate() {
               {/* Select Category */}
               {selectedProgram && (
                 <div>
-                  <label className="block text-xs font-bold uppercase tracking-wider mb-2">Award Category</label>
+                  <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Category</label>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {categories.map(c => (
                       <button type="button" key={c.id}
                         onClick={() => setSelectedCategory(c)}
-                        className={`text-left p-3 border-2 rounded-xl transition-colors ${selectedCategory?.id === c.id ? "border-black bg-black/5" : "border-black/10 hover:border-black/20"}`}>
-                        <p className="font-bold text-xs">{c.name}</p>
-                        {c.description && <p className="text-[10px] text-black/40 mt-0.5">{c.description}</p>}
+                        className={`text-left p-3 border-2 transition-colors ${selectedCategory?.id === c.id ? "border-[#F720BB] bg-[#F720BB]/10" : "border-white/10 hover:border-white/30"}`}>
+                        <p className="font-black text-xs uppercase text-white">{c.name}</p>
+                        {c.description && <p className="text-[10px] text-white/40 mt-0.5">{c.description}</p>}
                       </button>
                     ))}
                   </div>
@@ -156,17 +168,17 @@ export default function AwardNominate() {
               {selectedCategory && (
                 <>
                   <div>
-                    <label className="block text-xs font-bold uppercase tracking-wider mb-2">Who are you nominating?</label>
+                    <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Who are you nominating?</label>
                     <div className="flex gap-2 mb-4">
                       {(selectedCategory.nominee_type === "member" || selectedCategory.nominee_type === "either") && (
                         <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "member" }))}
-                          className={`flex-1 py-2 text-xs font-bold uppercase rounded-full border-2 transition-colors ${form.nominee_type === "member" ? "border-black bg-black text-white" : "border-black/20 text-black/50"}`}>
+                          className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "member" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
                           A Person
                         </button>
                       )}
                       {(selectedCategory.nominee_type === "organization" || selectedCategory.nominee_type === "either") && (
                         <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "organization" }))}
-                          className={`flex-1 py-2 text-xs font-bold uppercase rounded-full border-2 transition-colors ${form.nominee_type === "organization" ? "border-black bg-black text-white" : "border-black/20 text-black/50"}`}>
+                          className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "organization" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
                           An Organization
                         </button>
                       )}
@@ -175,51 +187,47 @@ export default function AwardNominate() {
 
                   <div className="space-y-4">
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                        {form.nominee_type === "member" ? "Full Name *" : "Organization Name *"}
-                      </label>
+                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Full Name *" : "Organization Name *"}</label>
                       <input required value={form.nominee_name} onChange={e => setForm(f => ({ ...f, nominee_name: e.target.value }))}
                         placeholder={form.nominee_type === "member" ? "Jane Smith" : "Organizing for America"}
-                        className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" />
+                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
                     </div>
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">
-                        {form.nominee_type === "member" ? "Email (optional)" : "Contact Email (optional)"}
-                      </label>
+                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Email (optional)" : "Contact Email (optional)"}</label>
                       <input value={form.nominee_email} onChange={e => setForm(f => ({ ...f, nominee_email: e.target.value }))}
                         type="email" placeholder="nominee@example.com"
-                        className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" />
+                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
                     </div>
 
                     {form.nominee_type === "member" && (
                       <div>
-                        <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">Organization / Employer</label>
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Organization / Employer</label>
                         <input value={form.nominee_org} onChange={e => setForm(f => ({ ...f, nominee_org: e.target.value }))}
                           placeholder="Their current employer or campaign"
-                          className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black" />
+                          className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
                       </div>
                     )}
 
                     <div>
-                      <label className="block text-xs font-bold uppercase tracking-wider mb-1.5">Why do they deserve this award? *</label>
+                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Why do they deserve this award? *</label>
                       <textarea required value={form.statement} onChange={e => setForm(f => ({ ...f, statement: e.target.value }))}
                         rows={5} placeholder="Tell us about their impact, accomplishments, and why they stand out..."
-                        className="w-full border border-black/20 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black resize-none" />
-                      <p className="text-[10px] text-black/30 mt-1">Minimum 100 characters. Be specific about impact.</p>
+                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30] resize-none" />
+                      <p className="text-[10px] text-white/20 mt-1">Minimum 100 characters. Be specific about impact.</p>
                     </div>
 
                     <label className="flex items-center gap-3 cursor-pointer">
                       <input type="checkbox" checked={form.is_self_nomination}
                         onChange={e => setForm(f => ({ ...f, is_self_nomination: e.target.checked }))}
                         className="w-4 h-4" />
-                      <span className="text-xs text-black/60">This is a self-nomination</span>
+                      <span className="text-xs text-white/50">This is a self-nomination</span>
                     </label>
                   </div>
 
                   <Button type="submit" disabled={submitting || !form.nominee_name || !form.statement}
-                    className="w-full bg-black text-white rounded-full py-3 text-xs font-bold uppercase tracking-wider hover:bg-black/80 disabled:opacity-50">
-                    {submitting ? "Submitting..." : "Submit Nomination"}
+                    className="w-full bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
+                    {submitting ? "Submitting..." : "Submit Nomination →"}
                   </Button>
                 </>
               )}

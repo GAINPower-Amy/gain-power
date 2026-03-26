@@ -1,20 +1,25 @@
 import React from "react";
 
-const BROADER_COLORS = {
-  creative_communications: "#eb00b0",
-  inspirational_orgs: "#12ccf7",
-  powerful_programs: "#bffa30",
-  transformational_talent: "#48f1d0",
-  transformative_technology: "#144fd9",
+// Official IDEA Awards brand palette mapped to broader categories
+const CATEGORY_COLORS = {
+  creative_communications:   "#48F1D0",
+  inspirational_orgs:        "#FFAFFC",
+  powerful_programs:         "#BFFA30",
+  transformational_talent:   "#F720BB",
+  transformative_technology: "#144FD9",
 };
 
+// For text contrast on accent color
+const DARK_TEXT_COLORS = ["#BFFA30", "#48F1D0", "#FFAFFC"];
+
 /**
- * The visual card rendered off-screen and captured by html2canvas.
- * Fixed 1200x627 (OG image ratio). Must be attached to the DOM to capture.
+ * Off-screen 1200×627 card captured by html2canvas.
+ * Follows IDEA Awards brand: black bg, single accent color, left vertical bar,
+ * IBM Plex Sans Condensed headings, Poppins body, grayscale photo.
  */
 export default function WinnerShareCard({ winner, cardRef }) {
-  const accentColor = BROADER_COLORS[winner.broader_category] || "#bffa30";
-  const isDark = ["#144fd9", "#eb00b0"].includes(accentColor);
+  const accentColor = CATEGORY_COLORS[winner.broader_category] || "#BFFA30";
+  const textOnAccent = DARK_TEXT_COLORS.includes(accentColor) ? "#000000" : "#FFFFFF";
 
   return (
     <div
@@ -22,7 +27,7 @@ export default function WinnerShareCard({ winner, cardRef }) {
       style={{
         width: 1200,
         height: 627,
-        background: "#0a0a0a",
+        background: "#000000",
         display: "flex",
         flexDirection: "row",
         alignItems: "stretch",
@@ -33,84 +38,129 @@ export default function WinnerShareCard({ winner, cardRef }) {
         overflow: "hidden",
       }}
     >
-      {/* Accent left bar */}
-      <div style={{ width: 10, background: accentColor, flexShrink: 0 }} />
+      {/* Brand left accent bar */}
+      <div style={{ width: 12, background: accentColor, flexShrink: 0 }} />
 
       {/* Left: text content */}
       <div style={{
         flex: 1,
-        padding: "60px 56px",
+        padding: "56px 60px",
         display: "flex",
         flexDirection: "column",
         justifyContent: "space-between",
       }}>
-        {/* Top: Logo + label */}
+        {/* Top */}
         <div>
+          {/* Eyebrow — IBM Plex Sans Condensed style */}
           <div style={{
             display: "inline-flex",
             alignItems: "center",
-            gap: 8,
-            background: `${accentColor}22`,
-            borderRadius: 99,
-            padding: "8px 18px",
-            marginBottom: 32,
+            gap: 10,
+            marginBottom: 28,
           }}>
-            <span style={{ fontSize: 14, fontWeight: 700, color: accentColor, textTransform: "uppercase", letterSpacing: 2 }}>
-              🏆 GAIN Power IDEA Awards
+            <div style={{ width: 3, height: 24, background: accentColor }} />
+            <span style={{
+              fontSize: 13,
+              fontWeight: 700,
+              color: accentColor,
+              textTransform: "uppercase",
+              letterSpacing: 4,
+            }}>
+              POWERFUL IDEA AWARDS · {winner.cycle_label?.toUpperCase()}
             </span>
           </div>
 
-          <div style={{ fontSize: 13, color: "rgba(255,255,255,0.4)", textTransform: "uppercase", letterSpacing: 3, marginBottom: 10 }}>
-            {winner.cycle_label}
-          </div>
-
-          <div style={{ fontSize: 44, fontWeight: 900, color: "#ffffff", lineHeight: 1.1, textTransform: "uppercase", marginBottom: 16 }}>
+          {/* Nominee name — massive, all caps */}
+          <div style={{
+            fontSize: winner.nominee_name?.length > 20 ? 56 : 72,
+            fontWeight: 900,
+            color: "#FFFFFF",
+            lineHeight: 0.95,
+            textTransform: "uppercase",
+            letterSpacing: "-1px",
+            marginBottom: 20,
+          }}>
             {winner.nominee_name}
           </div>
 
+          {/* Org */}
           {winner.nominee_org && (
-            <div style={{ fontSize: 18, color: "rgba(255,255,255,0.5)", marginBottom: 24 }}>
+            <div style={{
+              fontSize: 18,
+              color: "rgba(255,255,255,0.45)",
+              textTransform: "uppercase",
+              letterSpacing: 2,
+              marginBottom: 28,
+            }}>
               {winner.nominee_org}
             </div>
           )}
 
+          {/* Placement + category badge */}
           <div style={{
-            background: accentColor,
-            color: isDark ? "#ffffff" : "#000000",
-            display: "inline-block",
-            padding: "10px 22px",
-            borderRadius: 99,
-            fontSize: 15,
-            fontWeight: 800,
-            textTransform: "uppercase",
-            letterSpacing: 1,
+            display: "inline-flex",
+            alignItems: "center",
+            gap: 0,
           }}>
-            {winner.placement === "winner" ? "🏆 Winner" : winner.placement === "runner_up" ? "🥈 Runner-Up" : "⭐ Honorable Mention"}
-            {" — "}
-            {winner.category_name}
+            <div style={{
+              background: accentColor,
+              color: textOnAccent,
+              padding: "10px 24px",
+              fontSize: 14,
+              fontWeight: 900,
+              textTransform: "uppercase",
+              letterSpacing: 2,
+            }}>
+              {winner.placement === "winner" ? "🏆 WINNER" : winner.placement === "runner_up" ? "🥈 RUNNER-UP" : "⭐ HONORABLE MENTION"}
+            </div>
+            <div style={{
+              background: "rgba(255,255,255,0.1)",
+              color: "rgba(255,255,255,0.7)",
+              padding: "10px 24px",
+              fontSize: 14,
+              fontWeight: 700,
+              textTransform: "uppercase",
+              letterSpacing: 1,
+            }}>
+              {winner.category_name}
+            </div>
           </div>
         </div>
 
-        {/* Bottom: gainpower.org */}
-        <div style={{ fontSize: 16, color: "rgba(255,255,255,0.25)", fontWeight: 600, letterSpacing: 1 }}>
-          gainpower.org/Awards
+        {/* Bottom: branding */}
+        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
+          <div style={{ width: 3, height: 18, background: accentColor }} />
+          <span style={{
+            fontSize: 15,
+            color: "rgba(255,255,255,0.25)",
+            fontWeight: 700,
+            textTransform: "uppercase",
+            letterSpacing: 3,
+          }}>
+            GAINPOWER.ORG/POWERFULIDEA
+          </span>
         </div>
       </div>
 
-      {/* Right: headshot */}
+      {/* Right: headshot (grayscale per brand guidelines) */}
       <div style={{
-        width: 320,
+        width: 340,
         flexShrink: 0,
         position: "relative",
         overflow: "hidden",
-        background: "#1a1a1a",
+        background: "#111111",
       }}>
         {winner.nominee_headshot ? (
           <img
             src={winner.nominee_headshot}
             alt={winner.nominee_name}
             crossOrigin="anonymous"
-            style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            style={{
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              filter: "grayscale(100%)",
+            }}
           />
         ) : (
           <div style={{
@@ -119,7 +169,7 @@ export default function WinnerShareCard({ winner, cardRef }) {
             display: "flex",
             alignItems: "center",
             justifyContent: "center",
-            fontSize: 100,
+            fontSize: 120,
             fontWeight: 900,
             color: accentColor,
             background: `${accentColor}15`,
@@ -127,19 +177,19 @@ export default function WinnerShareCard({ winner, cardRef }) {
             {winner.nominee_name?.[0]?.toUpperCase()}
           </div>
         )}
-        {/* Gradient overlay on photo */}
+        {/* Gradient fade to black on left edge */}
         <div style={{
           position: "absolute",
           inset: 0,
-          background: "linear-gradient(to right, #0a0a0a 0%, transparent 40%)",
+          background: "linear-gradient(to right, #000000 0%, transparent 35%)",
         }} />
-        {/* Accent bottom strip */}
+        {/* Bottom accent bar */}
         <div style={{
           position: "absolute",
           bottom: 0,
           left: 0,
           right: 0,
-          height: 6,
+          height: 8,
           background: accentColor,
         }} />
       </div>

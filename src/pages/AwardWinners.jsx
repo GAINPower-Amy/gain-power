@@ -1,24 +1,18 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, Mic, Building2, BookOpen, Users, Zap } from "lucide-react";
+import { Trophy, Users, Building2, Zap, Mic } from "lucide-react";
 import WinnerSocialShare from "@/components/awards/WinnerSocialShare";
 
 const BROADER_LABELS = {
-  creative_communications: { label: "Creative Communications", icon: Mic, color: "#eb00b0" },
-  inspirational_orgs: { label: "Inspirational Organizations", icon: Building2, color: "#12ccf7" },
-  powerful_programs: { label: "Powerful Programs", icon: BookOpen, color: "#bffa30" },
-  transformational_talent: { label: "Transformational Talent", icon: Users, color: "#48f1d0" },
-  transformative_technology: { label: "Transformative Technology", icon: Zap, color: "#144fd9" },
+  creative_communications:  { label: "Creative Communications",    icon: Mic,       color: "#48F1D0" },
+  inspirational_orgs:       { label: "Inspirational Organizations", icon: Building2, color: "#FFAFFC" },
+  powerful_programs:        { label: "Powerful Programs",           icon: Zap,       color: "#BFFA30" },
+  transformational_talent:  { label: "Transformational Talent",     icon: Users,     color: "#F720BB" },
+  transformative_technology:{ label: "Transformative Technology",   icon: Zap,       color: "#144FD9" },
 };
 
-const PLACEMENT_COLORS = {
-  winner: { bg: "bg-[#bffa30]", text: "text-black", label: "🏆 Winner" },
-  runner_up: { bg: "bg-black/5", text: "text-black", label: "🥈 Runner-Up" },
-  honorable_mention: { bg: "bg-black/5", text: "text-black/60", label: "⭐ Honorable Mention" },
-};
-
-const MONTHS = ["", "January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+const MONTHS = ["","January","February","March","April","May","June","July","August","September","October","November","December"];
 
 export default function AwardWinners() {
   const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
@@ -30,10 +24,8 @@ export default function AwardWinners() {
   });
 
   const years = [2025, 2026, 2027].filter(y => y <= new Date().getFullYear() + 1);
-
   const filtered = selectedBroader === "all" ? winners : winners.filter(w => w.broader_category === selectedBroader);
 
-  // Group by month, then category
   const byMonth = filtered.reduce((acc, w) => {
     const key = `${w.month}`;
     if (!acc[key]) acc[key] = { month: w.month, categories: {} };
@@ -45,35 +37,42 @@ export default function AwardWinners() {
   const sortedMonths = Object.values(byMonth).sort((a, b) => b.month - a.month);
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-black text-white" style={{ fontFamily: "'Poppins', sans-serif" }}>
+      <style>{`@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@400;700&display=swap');`}</style>
+
       {/* Header */}
-      <section className="bg-black text-white py-16">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6">
-          <div className="inline-flex items-center gap-2 bg-[#bffa30]/15 text-[#bffa30] text-xs font-bold uppercase tracking-widest px-4 py-1.5 rounded-full mb-6">
-            <Trophy className="w-3 h-3" /> Hall of Recognition
-          </div>
-          <h1 className="text-5xl font-black uppercase mb-2">Award Winners</h1>
-          <p className="text-white/50 text-sm">The full archive of GAIN Power recognition, by month and category.</p>
+      <section className="relative overflow-hidden bg-black text-white">
+        <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#F720BB]" />
+        <div className="absolute top-0 right-0 w-[400px] h-[400px] rounded-full bg-[#144FD9] blur-[240px] opacity-15 pointer-events-none" />
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 py-20 relative">
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#F720BB] mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
+            GAIN Power · Powerful IDEA Awards
+          </p>
+          <h1 className="text-5xl md:text-7xl font-black uppercase leading-tight mb-3">
+            AWARD<br /><span className="text-[#F720BB]">WINNERS</span>
+          </h1>
+          <p className="text-white/40 text-sm">The full archive of GAIN Power recognition, by month and category.</p>
         </div>
       </section>
 
       {/* Filters */}
-      <div className="border-b border-black/10 sticky top-16 bg-white z-10">
-        <div className="max-w-5xl mx-auto px-4 sm:px-6 py-4 flex items-center gap-3 flex-wrap">
+      <div className="border-b border-white/10 sticky top-16 bg-black z-10">
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 py-4 flex items-center gap-2 flex-wrap">
           {years.map(y => (
             <button key={y} onClick={() => setSelectedYear(y)}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase border-2 transition-colors ${selectedYear === y ? "border-black bg-black text-white" : "border-black/10 text-black/50 hover:border-black/30"}`}>
+              className={`px-4 py-1.5 text-xs font-black uppercase border-2 transition-colors ${selectedYear === y ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50 hover:border-white/40"}`}>
               {y}
             </button>
           ))}
-          <div className="w-px h-5 bg-black/10 mx-1" />
+          <div className="w-px h-5 bg-white/10 mx-1" />
           <button onClick={() => setSelectedBroader("all")}
-            className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase border-2 transition-colors ${selectedBroader === "all" ? "border-black bg-black text-white" : "border-black/10 text-black/50 hover:border-black/30"}`}>
-            All Categories
+            className={`px-4 py-1.5 text-xs font-black uppercase border-2 transition-colors ${selectedBroader === "all" ? "border-white bg-white text-black" : "border-white/20 text-white/50 hover:border-white/40"}`}>
+            All
           </button>
           {Object.entries(BROADER_LABELS).map(([key, val]) => (
             <button key={key} onClick={() => setSelectedBroader(key)}
-              className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase border-2 transition-colors ${selectedBroader === key ? "border-black bg-black text-white" : "border-black/10 text-black/50 hover:border-black/30"}`}>
+              style={selectedBroader === key ? { borderColor: val.color, background: val.color, color: "#000" } : {}}
+              className={`px-4 py-1.5 text-xs font-black uppercase border-2 transition-colors ${selectedBroader !== key ? "border-white/20 text-white/50 hover:border-white/40" : ""}`}>
               {val.label}
             </button>
           ))}
@@ -81,17 +80,18 @@ export default function AwardWinners() {
       </div>
 
       {/* Winners */}
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
+      <div className="max-w-5xl mx-auto px-6 sm:px-10 py-12">
         {sortedMonths.length === 0 ? (
-          <div className="text-center py-20 text-black/30">
-            <Trophy className="w-12 h-12 mx-auto mb-4 opacity-20" />
-            <p className="font-bold">No winners announced yet for {selectedYear}.</p>
+          <div className="text-center py-20 text-white/20">
+            <Trophy className="w-14 h-14 mx-auto mb-4 opacity-20" />
+            <p className="font-black uppercase">No winners announced yet for {selectedYear}.</p>
           </div>
         ) : (
           <div className="space-y-14">
             {sortedMonths.map(({ month, categories }) => (
               <div key={month}>
-                <h2 className="text-2xl font-black uppercase border-b-2 border-black pb-3 mb-6">
+                <h2 className="text-3xl font-black uppercase border-b-2 border-[#BFFA30] pb-3 mb-8 text-[#BFFA30]"
+                  style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
                   {MONTHS[month]} {selectedYear}
                 </h2>
                 <div className="space-y-8">
@@ -100,38 +100,42 @@ export default function AwardWinners() {
                     const broadInfo = BROADER_LABELS[broader];
                     return (
                       <div key={catName}>
-                        <div className="flex items-center gap-2 mb-3">
+                        <div className="flex items-center gap-3 mb-4 pb-2 border-b border-white/10">
                           {broadInfo && <broadInfo.icon className="w-4 h-4" style={{ color: broadInfo.color }} />}
-                          <h3 className="text-sm font-black uppercase tracking-wider">{catName}</h3>
+                          <h3 className="text-sm font-black uppercase tracking-widest text-white">{catName}</h3>
                         </div>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
                           {catWinners.sort((a, b) => {
                             const order = { winner: 0, runner_up: 1, honorable_mention: 2 };
                             return order[a.placement] - order[b.placement];
                           }).map(w => {
-                            const place = PLACEMENT_COLORS[w.placement];
+                            const accentColor = broadInfo?.color || "#BFFA30";
+                            const isWinner = w.placement === "winner";
                             return (
-                              <div key={w.id} className="border border-black/10 rounded-xl p-4">
-                                <span className={`inline-block text-[10px] font-bold px-2 py-0.5 rounded-full mb-3 ${place.bg} ${place.text}`}>
-                                  {place.label}
+                              <div key={w.id} className="border border-white/10 p-4 relative hover:border-white/20 transition-colors"
+                                style={isWinner ? { borderColor: `${accentColor}60` } : {}}>
+                                <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: accentColor }} />
+                                <span className="inline-block text-[10px] font-black px-2.5 py-1 mb-3 uppercase tracking-wide ml-3"
+                                  style={isWinner ? { background: accentColor, color: "#000" } : { background: "rgba(255,255,255,0.1)", color: "rgba(255,255,255,0.6)" }}>
+                                  {w.placement === "winner" ? "🏆 Winner" : w.placement === "runner_up" ? "🥈 Runner-Up" : "⭐ Honorable Mention"}
                                 </span>
-                                <div className="flex items-center gap-3">
+                                <div className="flex items-center gap-3 ml-3">
                                   {w.nominee_headshot ? (
-                                    <img src={w.nominee_headshot} alt={w.nominee_name} className="w-9 h-9 rounded-full object-cover" />
+                                    <img src={w.nominee_headshot} alt={w.nominee_name} className="w-9 h-9 object-cover grayscale" />
                                   ) : (
-                                    <div className="w-9 h-9 rounded-full bg-black/10 flex items-center justify-center text-sm font-bold">
+                                    <div className="w-9 h-9 bg-white/10 flex items-center justify-center text-sm font-black text-white">
                                       {w.nominee_name?.[0]}
                                     </div>
                                   )}
                                   <div>
-                                    <p className="font-bold text-sm">{w.nominee_name}</p>
-                                    {w.nominee_org && <p className="text-[10px] text-black/40">{w.nominee_org}</p>}
+                                    <p className="font-black text-sm text-white uppercase">{w.nominee_name}</p>
+                                    {w.nominee_org && <p className="text-[10px] text-white/40">{w.nominee_org}</p>}
                                   </div>
                                 </div>
                                 {w.winner_quote && (
-                                  <p className="text-xs text-black/50 mt-2 italic">"{w.winner_quote}"</p>
+                                  <p className="text-xs text-white/40 mt-2 italic ml-3">"{w.winner_quote}"</p>
                                 )}
-                                <WinnerSocialShare winner={w} />
+                                <div className="ml-3"><WinnerSocialShare winner={w} /></div>
                               </div>
                             );
                           })}
