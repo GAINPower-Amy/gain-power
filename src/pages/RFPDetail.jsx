@@ -12,8 +12,9 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   ArrowLeft, Calendar, DollarSign, Clock, Building2, Mail, User, Send,
-  FileText, CheckCircle2, Award
+  FileText, CheckCircle2, Award, MessageSquare
 } from "lucide-react";
+import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { toast } from "sonner";
 
 export default function RFPDetail() {
@@ -24,6 +25,8 @@ export default function RFPDetail() {
 
   const [user, setUser] = useState(null);
   const [showProposalForm, setShowProposalForm] = useState(false);
+  const [messagingVendorId, setMessagingVendorId] = useState(null);
+  const [messagingVendorName, setMessagingVendorName] = useState("");
   const [proposalData, setProposalData] = useState({
     vendor_org_id: "",
     cover_letter: "",
@@ -60,6 +63,15 @@ export default function RFPDetail() {
     queryFn: () => base44.entities.Proposal.filter({ rfp_id: rfpId }, "-created_date"),
     enabled: !!rfpId && !!user && rfp?.created_by === user?.email,
   });
+
+  // Normalize rfp into the shape RFPMessageThread expects
+  const rfpRequest = rfp ? {
+    id: rfp.id,
+    project_title: rfp.title,
+    requester_email: rfp.created_by || rfp.contact_email,
+    requester_name: rfp.contact_name,
+    requester_org: rfp.organization_name,
+  } : null;
 
   const { data: myOrgs = [] } = useQuery({
     queryKey: ["my-orgs", user?.email],
@@ -389,7 +401,7 @@ export default function RFPDetail() {
                             <h4 className="font-semibold">{proposal.vendor_org_name}</h4>
                             <p className="text-sm text-black/60">{proposal.vendor_contact_name}</p>
                           </div>
-                          <div className="flex gap-2">
+                          <div className="flex gap-2 items-center">
                             <Badge className={
                               proposal.status === "awarded" ? "bg-green-100 text-green-700" :
                               proposal.status === "shortlisted" ? "bg-blue-100 text-blue-700" :
@@ -398,6 +410,22 @@ export default function RFPDetail() {
                             }>
                               {proposal.status.replace("_", " ")}
                             </Badge>
+                            <Button
+                              size="sm"
+                              variant="outline"
+                              className="gap-1"
+                              onClick={() => {
+                                if (messagingVendorId === proposal.vendor_org_id) {
+                                  setMessagingVendorId(null);
+                                } else {
+                                  setMessagingVendorId(proposal.vendor_org_id);
+                                  setMessagingVendorName(proposal.vendor_org_name);
+                                }
+                              }}
+                            >
+                              <MessageSquare className="w-4 h-4" />
+                              {messagingVendorId === proposal.vendor_org_id ? "Hide Chat" : "Message"}
+                            </Button>
                           </div>
                         </div>
                       </CardHeader>
@@ -440,6 +468,19 @@ export default function RFPDetail() {
                             >
                               Decline
                             </Button>
+                          </div>
+                        )}
+
+                        {/* Inline messaging thread */}
+                        {messagingVendorId === proposal.vendor_org_id && rfpRequest && user && (
+                          <div className="mt-2">
+                            <RFPMessageThread
+                              rfpRequest={rfpRequest}
+                              vendorOrgId={proposal.vendor_org_id}
+                              vendorOrgName={proposal.vendor_org_name}
+                              currentUser={user}
+                              onClose={() => setMessagingVendorId(null)}
+                            />
                           </div>
                         )}
                       </CardContent>

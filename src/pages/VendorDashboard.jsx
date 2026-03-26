@@ -9,6 +9,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
 import RFPResponseDialog from "../components/vendor/RFPResponseDialog";
+import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import RatingDisplay from "../components/reviews/RatingDisplay";
@@ -20,6 +21,7 @@ export default function VendorDashboard() {
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [responseDialogOpen, setResponseDialogOpen] = useState(false);
   const [selectedRFP, setSelectedRFP] = useState(null);
+  const [messagingRFP, setMessagingRFP] = useState(null);
 
   useEffect(() => {
     const init = async () => {
@@ -369,6 +371,14 @@ export default function VendorDashboard() {
                             </div>
                             <div className="flex items-center gap-2">
                               <Badge variant="secondary">{rfp.status}</Badge>
+                              <Button
+                                variant="outline"
+                                size="sm"
+                                onClick={() => setMessagingRFP(messagingRFP?.id === rfp.id ? null : rfp)}
+                              >
+                                <Mail className="w-4 h-4 mr-1" />
+                                {messagingRFP?.id === rfp.id ? "Hide Chat" : "Message"}
+                              </Button>
                               {!hasResponded(rfp.id) && (
                                 <Button
                                   onClick={() => handleRespondToRFP(rfp)}
@@ -420,6 +430,19 @@ export default function VendorDashboard() {
                               </a>
                             </div>
                           </div>
+
+                          {/* Inline message thread */}
+                          {messagingRFP?.id === rfp.id && selectedOrg && user && (
+                            <div className="mt-4">
+                              <RFPMessageThread
+                                rfpRequest={rfp}
+                                vendorOrgId={selectedOrg.id}
+                                vendorOrgName={selectedOrg.org_name}
+                                currentUser={user}
+                                onClose={() => setMessagingRFP(null)}
+                              />
+                            </div>
+                          )}
                         </div>
                       ))}
                     </div>
