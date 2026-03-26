@@ -266,6 +266,16 @@ export default function Directory() {
             )}
           </div>
 
+          {/* Compare & RFP hint banner */}
+          {tab === "vendors" && compareList.length === 0 && (
+            <div className="mb-5 flex items-center gap-3 bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl px-4 py-3">
+              <Scale className="w-5 h-5 text-[#144fd9] shrink-0" />
+              <p className="text-sm text-[#144fd9]">
+                <strong>Tip:</strong> Select vendors using the checkboxes to <strong>compare side-by-side</strong> or <strong>request proposals</strong> from multiple vendors at once.
+              </p>
+            </div>
+          )}
+
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {Array(6).fill(0).map((_, i) => (

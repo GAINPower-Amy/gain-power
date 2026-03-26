@@ -203,7 +203,13 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
             {reviews.length > 0 && (
               <div className="mt-2">
-                <RatingDisplay count={reviews.length} size="xs" />
+                <RatingDisplay
+                  count={reviews.length}
+                  avgRating={reviews.filter(r => r.star_rating).length > 0
+                    ? reviews.filter(r => r.star_rating).reduce((s, r) => s + r.star_rating, 0) / reviews.filter(r => r.star_rating).length
+                    : null}
+                  size="xs"
+                />
               </div>
             )}
 

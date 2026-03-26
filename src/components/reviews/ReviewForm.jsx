@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { ThumbsUp } from "lucide-react";
+import { Star } from "lucide-react";
 import { toast } from "sonner";
 
 export default function ReviewForm({ orgId, onSuccess }) {
@@ -18,6 +18,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     endorser_org: "",
     project_type: "",
     project_date: "",
+    star_rating: 0,
   });
 
   useEffect(() => {
@@ -39,6 +40,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
         endorser_org: formData.endorser_org,
         title: formData.title,
         endorsement_text: formData.endorsement_text,
+        star_rating: formData.star_rating || null,
         project_type: formData.project_type,
         project_date: formData.project_date,
         status: "pending",
@@ -53,6 +55,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
         endorser_org: "",
         project_type: "",
         project_date: "",
+        star_rating: 0,
       });
       if (onSuccess) onSuccess();
     },
@@ -65,7 +68,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     <Card>
       <CardHeader>
         <CardTitle className="flex items-center gap-2">
-          <ThumbsUp className="w-5 h-5 text-[#00bf63]" />
+          <Star className="w-5 h-5 text-amber-400" />
           Write an Endorsement
         </CardTitle>
         <p className="text-sm text-black/60">
@@ -73,6 +76,34 @@ export default function ReviewForm({ orgId, onSuccess }) {
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
+        {/* Star Rating */}
+        <div>
+          <Label>Overall Rating *</Label>
+          <div className="flex items-center gap-1 mt-1">
+            {[1, 2, 3, 4, 5].map((star) => (
+              <button
+                key={star}
+                type="button"
+                onClick={() => setFormData({ ...formData, star_rating: star })}
+                className="p-0.5 transition-transform hover:scale-110"
+              >
+                <Star
+                  className={`w-7 h-7 ${
+                    star <= formData.star_rating
+                      ? "fill-amber-400 text-amber-400"
+                      : "text-black/20"
+                  }`}
+                />
+              </button>
+            ))}
+            {formData.star_rating > 0 && (
+              <span className="ml-2 text-sm text-black/50">
+                {["Terrible","Poor","Average","Good","Excellent"][formData.star_rating - 1]}
+              </span>
+            )}
+          </div>
+        </div>
+
         {/* Endorsement Title */}
         <div>
           <Label>Headline</Label>
