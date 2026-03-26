@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OrgCard from "../components/shared/OrgCard";
@@ -51,6 +51,12 @@ export default function UserDashboard() {
   const { data: rsvps = [] } = useQuery({
     queryKey: ["user-rsvps", user?.email],
     queryFn: () => base44.entities.EventRSVP.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  const { data: myNominations = [] } = useQuery({
+    queryKey: ["my-nominations", user?.email],
+    queryFn: () => base44.entities.AwardNomination.filter({ nominator_email: user.email }, "-created_date", 50),
     enabled: !!user,
   });
 
@@ -110,6 +116,9 @@ export default function UserDashboard() {
           </TabsTrigger>
           <TabsTrigger value="rsvps" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
+          </TabsTrigger>
+          <TabsTrigger value="nominations" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Trophy className="w-4 h-4 mr-1.5" /> Nominations ({myNominations.length})
           </TabsTrigger>
         </TabsList>
 
@@ -188,10 +197,61 @@ export default function UserDashboard() {
 
         <TabsContent value="rsvps" className="py-6">
           {rsvpEvents.length === 0 ? (
-            <p className="text-center py-12 text-black/30">No RSVPs yet.</p>
+            <div className="text-center py-16 text-black/30">
+              <Calendar className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p>No event registrations yet.</p>
+              <Link to={createPageUrl("Events")} className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black underline">Browse Events</Link>
+            </div>
           ) : (
             <div className="space-y-3">
               {rsvpEvents.map((ev) => <EventCard key={ev.id} event={ev} />)}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="nominations" className="py-6">
+          {myNominations.length === 0 ? (
+            <div className="text-center py-16 text-black/30">
+              <Trophy className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p>You haven't submitted any nominations yet.</p>
+              <Link to="/AwardNominate" className="mt-4 inline-block text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black underline">Nominate Someone</Link>
+            </div>
+          ) : (
+            <div className="space-y-3">
+              {myNominations.map((nom) => {
+                const statusConfig = {
+                  pending:  { icon: Clock,         color: "text-amber-600",  bg: "bg-amber-50",  label: "Under Review" },
+                  approved: { icon: CheckCircle,   color: "text-green-700",  bg: "bg-green-50",  label: "Approved" },
+                  rejected: { icon: XCircle,       color: "text-red-600",   bg: "bg-red-50",    label: "Not Selected" },
+                };
+                const s = statusConfig[nom.status] || statusConfig.pending;
+                const StatusIcon = s.icon;
+                return (
+                  <div key={nom.id} className="border border-black/10 rounded-xl p-4 flex items-start gap-4">
+                    <div className={`shrink-0 w-9 h-9 rounded-full ${s.bg} flex items-center justify-center`}>
+                      <StatusIcon className={`w-4 h-4 ${s.color}`} />
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-start justify-between gap-3 flex-wrap">
+                        <div>
+                          <p className="font-bold text-sm">{nom.nominee_name}</p>
+                          {nom.nominee_org && <p className="text-xs text-black/40">{nom.nominee_org}</p>}
+                          <p className="text-[10px] text-black/30 mt-0.5">{nom.category_name}</p>
+                        </div>
+                        <span className={`text-[10px] font-bold uppercase tracking-wide px-2.5 py-1 rounded-full ${s.bg} ${s.color}`}>
+                          {s.label}
+                        </span>
+                      </div>
+                      {nom.statement && (
+                        <p className="text-xs text-black/50 mt-2 line-clamp-2 leading-relaxed">{nom.statement}</p>
+                      )}
+                      {nom.status === "rejected" && nom.admin_notes && (
+                        <p className="text-xs text-red-500/70 mt-1 italic">Note: {nom.admin_notes}</p>
+                      )}
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           )}
         </TabsContent>
