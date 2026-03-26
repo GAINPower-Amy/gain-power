@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, Plus, Check, X, Crown } from "lucide-react";
+import { Trophy, Plus, Check, X, Crown, MessageSquare, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -28,6 +28,8 @@ export default function AdminAwards() {
   const [newProgram, setNewProgram] = useState({ title: "", broader_category: "", cycle_label: "", month: "", year: new Date().getFullYear(), description: "", status: "draft" });
   const [newCategory, setNewCategory] = useState({ name: "", broader_category: "", description: "", nominee_type: "either" });
   const [newWinner, setNewWinner] = useState({ category_id: "", nomination_id: "", placement: "winner", winner_quote: "", featured: false });
+  const [adminNotes, setAdminNotes] = useState({});
+  const [expandedNom, setExpandedNom] = useState(null);
   const [showWinnerForm, setShowWinnerForm] = useState(false);
 
   const { data: programs = [], refetch: refetchPrograms } = useQuery({
@@ -113,6 +115,14 @@ export default function AdminAwards() {
 
   const pendingNoms = nominations.filter(n => n.status === "pending");
   const approvedNoms = nominations.filter(n => n.status === "approved");
+  const rejectedNoms = nominations.filter(n => n.status === "rejected");
+
+  const updateNominationWithNotes = async (id, status) => {
+    const notes = adminNotes[id] || "";
+    await base44.entities.AwardNomination.update(id, { status, ...(notes && { admin_notes: notes }) });
+    refetchNominations();
+    toast.success(`Nomination ${status}`);
+  };
 
   return (
     <div className="min-h-screen bg-white">
@@ -126,8 +136,11 @@ export default function AdminAwards() {
         <div className="flex gap-2 mb-8 border-b border-black/10 pb-4">
           {["programs", "nominations", "winners"].map(t => (
             <button key={t} onClick={() => setTab(t)}
-              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors ${tab === t ? "bg-black text-white" : "text-black/40 hover:text-black"}`}>
+              className={`px-5 py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors flex items-center gap-2 ${tab === t ? "bg-black text-white" : "text-black/40 hover:text-black"}`}>
               {t}
+              {t === "nominations" && pendingNoms.length > 0 && (
+                <span className="bg-orange-500 text-white text-[9px] font-black px-1.5 py-0.5 rounded-full">{pendingNoms.length}</span>
+              )}
             </button>
           ))}
         </div>
@@ -246,53 +259,120 @@ export default function AdminAwards() {
             </div>
 
             {selectedProgramId && (
-              <>
-                {pendingNoms.length > 0 && (
-                  <div className="mb-8">
-                    <h3 className="font-black text-sm uppercase mb-3 text-orange-600">Pending Review ({pendingNoms.length})</h3>
-                    <div className="space-y-2">
+              <div className="space-y-10">
+
+                {/* Pending */}
+                <div>
+                  <h3 className="font-black text-sm uppercase mb-3 text-orange-600 flex items-center gap-2">
+                    ⏳ Pending Moderation
+                    <span className="bg-orange-100 text-orange-700 text-[10px] font-black px-2 py-0.5 rounded-full">{pendingNoms.length}</span>
+                  </h3>
+                  {pendingNoms.length === 0 ? (
+                    <p className="text-xs text-black/30 border border-black/8 rounded-xl px-4 py-3">No nominations pending review.</p>
+                  ) : (
+                    <div className="space-y-3">
                       {pendingNoms.map(n => (
-                        <div key={n.id} className="border border-orange-100 bg-orange-50/50 rounded-xl p-4 flex items-start gap-4">
+                        <div key={n.id} className="border border-orange-200 bg-orange-50/40 rounded-xl p-4">
+                          <div className="flex items-start gap-4">
+                            <div className="flex-1">
+                              <div className="flex items-center gap-2 flex-wrap mb-1">
+                                <p className="font-bold text-sm">{n.nominee_name}</p>
+                                <span className="text-[10px] text-black/40 border border-black/10 rounded-full px-2 py-0.5">{n.category_name}</span>
+                                {n.is_self_nomination && <span className="text-[10px] text-purple-600 border border-purple-200 bg-purple-50 rounded-full px-2 py-0.5">Self-nomination</span>}
+                              </div>
+                              {n.nominee_org && <p className="text-[10px] text-black/40 mb-1">{n.nominee_org}</p>}
+                              {n.nominee_email && <p className="text-[10px] text-black/40 mb-2">{n.nominee_email}</p>}
+                              <p className="text-xs text-black/60 leading-relaxed">{n.statement}</p>
+                              <p className="text-[10px] text-black/30 mt-2">Submitted by {n.nominator_name} ({n.nominator_email})</p>
+                            </div>
+                            <div className="flex flex-col gap-2 shrink-0">
+                              <button onClick={() => updateNominationWithNotes(n.id, "approved")}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-green-100 text-green-700 hover:bg-green-200 transition-colors text-xs font-bold">
+                                <Check className="w-3 h-3" /> Approve
+                              </button>
+                              <button onClick={() => updateNominationWithNotes(n.id, "rejected")}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition-colors text-xs font-bold">
+                                <X className="w-3 h-3" /> Reject
+                              </button>
+                              <button onClick={() => setExpandedNom(expandedNom === n.id ? null : n.id)}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black/5 text-black/50 hover:bg-black/10 transition-colors text-xs font-bold">
+                                <MessageSquare className="w-3 h-3" />
+                                {expandedNom === n.id ? <ChevronUp className="w-3 h-3" /> : <ChevronDown className="w-3 h-3" />}
+                              </button>
+                            </div>
+                          </div>
+                          {expandedNom === n.id && (
+                            <div className="mt-3 pt-3 border-t border-orange-200">
+                              <label className="block text-[10px] font-bold uppercase tracking-wider text-black/40 mb-1.5">Admin Notes (optional — saved when you approve/reject)</label>
+                              <textarea
+                                value={adminNotes[n.id] || ""}
+                                onChange={e => setAdminNotes(prev => ({ ...prev, [n.id]: e.target.value }))}
+                                placeholder="Reason for rejection, internal note, etc."
+                                rows={2}
+                                className="w-full border border-black/20 rounded-lg px-3 py-2 text-xs resize-none focus:outline-none focus:border-black/40"
+                              />
+                            </div>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Approved */}
+                <div>
+                  <h3 className="font-black text-sm uppercase mb-3 text-green-700 flex items-center gap-2">
+                    ✅ Approved — In Voting Pool
+                    <span className="bg-green-100 text-green-700 text-[10px] font-black px-2 py-0.5 rounded-full">{approvedNoms.length}</span>
+                  </h3>
+                  {approvedNoms.length === 0 ? (
+                    <p className="text-xs text-black/30 border border-black/8 rounded-xl px-4 py-3">No approved nominations yet.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {approvedNoms.map(n => (
+                        <div key={n.id} className="border border-green-100 bg-green-50/30 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
                           <div className="flex-1">
-                            <p className="font-bold text-sm">{n.nominee_name} <span className="text-[10px] text-black/40 font-normal">— {n.category_name}</span></p>
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <p className="font-bold text-sm">{n.nominee_name}</p>
+                              <span className="text-[10px] text-black/40">{n.category_name}</span>
+                            </div>
                             {n.nominee_org && <p className="text-[10px] text-black/40">{n.nominee_org}</p>}
-                            <p className="text-xs text-black/60 mt-1.5 leading-relaxed">{n.statement}</p>
-                            <p className="text-[10px] text-black/30 mt-1">Nominated by {n.nominator_name} {n.is_self_nomination ? "(self)" : ""}</p>
+                            {n.admin_notes && <p className="text-[10px] text-black/30 mt-0.5 italic">Note: {n.admin_notes}</p>}
                           </div>
-                          <div className="flex gap-2 shrink-0">
-                            <button onClick={() => updateNomination(n.id, "approved")}
-                              className="p-2 rounded-full bg-green-100 text-green-700 hover:bg-green-200 transition-colors">
-                              <Check className="w-4 h-4" />
-                            </button>
-                            <button onClick={() => updateNomination(n.id, "rejected")}
-                              className="p-2 rounded-full bg-red-100 text-red-600 hover:bg-red-200 transition-colors">
-                              <X className="w-4 h-4" />
-                            </button>
+                          <button onClick={() => updateNominationWithNotes(n.id, "rejected")}
+                            className="text-[10px] text-red-500 hover:text-red-700 font-bold shrink-0">Remove</button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+
+                {/* Rejected */}
+                {rejectedNoms.length > 0 && (
+                  <div>
+                    <h3 className="font-black text-sm uppercase mb-3 text-red-500 flex items-center gap-2">
+                      ❌ Rejected
+                      <span className="bg-red-100 text-red-600 text-[10px] font-black px-2 py-0.5 rounded-full">{rejectedNoms.length}</span>
+                    </h3>
+                    <div className="space-y-2">
+                      {rejectedNoms.map(n => (
+                        <div key={n.id} className="border border-red-100 bg-red-50/20 rounded-xl px-4 py-3 flex items-center justify-between gap-4">
+                          <div className="flex-1">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <p className="font-bold text-sm text-black/50">{n.nominee_name}</p>
+                              <span className="text-[10px] text-black/30">{n.category_name}</span>
+                            </div>
+                            {n.admin_notes && <p className="text-[10px] text-black/40 mt-0.5 italic">Note: {n.admin_notes}</p>}
                           </div>
+                          <button onClick={() => updateNominationWithNotes(n.id, "approved")}
+                            className="text-[10px] text-green-600 hover:text-green-800 font-bold shrink-0">Restore</button>
                         </div>
                       ))}
                     </div>
                   </div>
                 )}
 
-                {approvedNoms.length > 0 && (
-                  <div>
-                    <h3 className="font-black text-sm uppercase mb-3 text-green-700">Approved ({approvedNoms.length})</h3>
-                    <div className="space-y-2">
-                      {approvedNoms.map(n => (
-                        <div key={n.id} className="border border-green-100 bg-green-50/30 rounded-xl px-4 py-3 flex items-center justify-between">
-                          <div>
-                            <p className="font-bold text-sm">{n.nominee_name} <span className="text-[10px] text-black/40 font-normal">— {n.category_name}</span></p>
-                            {n.nominee_org && <p className="text-[10px] text-black/40">{n.nominee_org}</p>}
-                          </div>
-                          <button onClick={() => updateNomination(n.id, "rejected")}
-                            className="text-[10px] text-red-500 hover:underline">Remove</button>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </>
+              </div>
             )}
           </div>
         )}
