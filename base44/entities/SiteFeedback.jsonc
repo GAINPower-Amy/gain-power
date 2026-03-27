@@ -1,0 +1,71 @@
+{
+  "name": "SiteFeedback",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "user_name": {
+      "type": "string"
+    },
+    "overall_rating": {
+      "type": "number",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "liked": {
+      "type": "string",
+      "description": "What they liked about the site"
+    },
+    "improve": {
+      "type": "string",
+      "description": "What they'd like to add or change"
+    },
+    "feature_requests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specific features they want"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "general",
+        "directory",
+        "jobs",
+        "events",
+        "resources",
+        "profile",
+        "messaging",
+        "other"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewed",
+        "planned",
+        "implemented",
+        "declined"
+      ],
+      "default": "new"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "widget",
+        "bot",
+        "manual"
+      ],
+      "default": "widget"
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

@@ -4,11 +4,12 @@ import { createPageUrl } from "./utils";
 import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import AIChatWidget from "@/components/shared/AIChatWidget";
+import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import NotificationBell from "@/components/shared/NotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -204,6 +205,13 @@ export default function Layout({ children, currentPageName }) {
                         </Link>
                       </DropdownMenuItem>
                     )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminFeedback" className="cursor-pointer flex items-center gap-2">
+                          <MessageSquarePlus className="w-4 h-4" /> Feedback
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
 
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer flex items-center gap-2 text-red-500">
@@ -261,6 +269,7 @@ export default function Layout({ children, currentPageName }) {
       <main>{children}</main>
 
       <AIChatWidget />
+      <FeedbackWidget />
 
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">
