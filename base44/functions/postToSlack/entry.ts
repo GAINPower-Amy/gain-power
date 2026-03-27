@@ -6,10 +6,11 @@ Deno.serve(async (req) => {
     const { event, data } = await req.json();
 
     if (event.type === 'create' && event.entity_name === 'JobApplication') {
-      // Post new application to hiring channel
+      // Post new application to internal workspace hiring channel
       const app = data;
       const slackWorkspaces = await base44.asServiceRole.entities.SlackWorkspace.filter({
         org_id: app.org_id,
+        workspace_type: "internal",
         is_active: true,
       });
 
@@ -70,6 +71,7 @@ Deno.serve(async (req) => {
       for (const membership of memberships) {
         const slackWorkspaces = await base44.asServiceRole.entities.SlackWorkspace.filter({
           org_id: membership.org_id,
+          workspace_type: "community",
           is_active: true,
         });
 
