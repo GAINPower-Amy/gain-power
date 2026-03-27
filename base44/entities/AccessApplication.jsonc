@@ -1,0 +1,45 @@
+{
+  "name": "AccessApplication",
+  "type": "object",
+  "properties": {
+    "full_name": {
+      "type": "string"
+    },
+    "email": {
+      "type": "string"
+    },
+    "current_role": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "why_join": {
+      "type": "string",
+      "description": "Why do you want to join GAIN Power?"
+    },
+    "how_heard": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "default": "pending"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "bypass_code_used": {
+      "type": "string",
+      "description": "Access code used to bypass, if any"
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ]
+}

@@ -32,6 +32,9 @@ import AdminFeedback from './pages/AdminFeedback';
 import ActivityFeed from './pages/ActivityFeed';
 import SkillMarketplace from './pages/SkillMarketplace';
 import Recommendations from './pages/Recommendations';
+import Apply from './pages/Apply';
+import PendingApproval from './pages/PendingApproval';
+import AdminAccessCodes from './pages/AdminAccessCodes';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -216,6 +219,13 @@ const AuthenticatedApp = () => {
       <Route path="/Recommendations" element={
         <LayoutWrapper currentPageName="Recommendations">
           <Recommendations />
+        </LayoutWrapper>
+      } />
+      <Route path="/Apply" element={<Apply />} />
+      <Route path="/PendingApproval" element={<PendingApproval />} />
+      <Route path="/AdminAccessCodes" element={
+        <LayoutWrapper currentPageName="AdminAccessCodes">
+          <AdminAccessCodes />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

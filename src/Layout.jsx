@@ -72,7 +72,25 @@ export default function Layout({ children, currentPageName }) {
       if (authenticated) {
         const me = await base44.auth.me();
         setUser(me);
-      } else if (currentPageName !== "Home") {
+        // Gate: check if user has an approved MemberProfile
+        const PUBLIC_PAGES = ["Home", "Apply", "PendingApproval", "Join", "About", "Contact"];
+        if (!PUBLIC_PAGES.includes(currentPageName)) {
+          // Check for bypass code in localStorage
+          const bypassCode = localStorage.getItem("gainpower_bypass_code");
+          if (!bypassCode) {
+            const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
+            const profile = profiles[0];
+            if (!profile || profile.status === "pending_approval") {
+              window.location.href = "/PendingApproval";
+              return;
+            }
+            if (profile.status === "denied") {
+              base44.auth.logout("/Apply");
+              return;
+            }
+          }
+        }
+      } else if (currentPageName !== "Home" && currentPageName !== "Apply") {
         base44.auth.redirectToLogin(window.location.href);
       }
     })();
@@ -194,6 +212,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer flex items-center gap-2">
                           <Settings className="w-4 h-4" /> Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminAccessCodes" className="cursor-pointer flex items-center gap-2">
+                          <Key className="w-4 h-4" /> Access Control
                         </Link>
                       </DropdownMenuItem>
                     )}
