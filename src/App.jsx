@@ -38,6 +38,8 @@ import AdminAccessCodes from './pages/AdminAccessCodes';
 import Referral from './pages/Referral';
 import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
+import CheckoutPage from './pages/CheckoutPage';
+import CheckoutSuccess from './pages/CheckoutSuccess';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -246,6 +248,8 @@ const AuthenticatedApp = () => {
           <AdminJobProducts />
         </LayoutWrapper>
       } />
+      <Route path="/CheckoutPage" element={<CheckoutPage />} />
+      <Route path="/CheckoutSuccess" element={<CheckoutSuccess />} />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
