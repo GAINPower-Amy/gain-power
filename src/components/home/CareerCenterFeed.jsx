@@ -8,7 +8,7 @@ export default function CareerCenterFeed() {
 
   useEffect(() => {
     const script = document.createElement("script");
-    script.src = "https://careercenter.gainpower.org/distrib_pages/employers.cfm?max=10&d=b&all=0";
+    script.src = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=preferred";
     script.type = "text/javascript";
     script.async = true;
     if (containerRef.current) {

@@ -13,7 +13,7 @@ export default function Jobs() {
     const script = document.createElement("script");
     script.language = "javascript";
     script.type = "text/javascript";
-    script.src = "https://careercenter.gainpower.org/distrib_pages/employers.cfm?max=10&d=b&all=0";
+    script.src = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=recent";
     containerRef.current.appendChild(script);
     return () => {
       if (containerRef.current) containerRef.current.innerHTML = "";
