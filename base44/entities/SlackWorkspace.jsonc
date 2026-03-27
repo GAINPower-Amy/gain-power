@@ -1,0 +1,102 @@
+{
+  "name": "SlackWorkspace",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization ID"
+    },
+    "workspace_name": {
+      "type": "string",
+      "description": "Slack workspace name"
+    },
+    "workspace_id": {
+      "type": "string",
+      "description": "Slack workspace ID"
+    },
+    "bot_token": {
+      "type": "string",
+      "description": "Slack bot token (encrypted)"
+    },
+    "hiring_channel_id": {
+      "type": "string",
+      "description": "Channel ID for job applications and hiring updates"
+    },
+    "hiring_channel_name": {
+      "type": "string",
+      "description": "Channel name (denormalized)"
+    },
+    "feedback_channel_id": {
+      "type": "string",
+      "description": "Channel ID for feedback and feature requests"
+    },
+    "feedback_channel_name": {
+      "type": "string",
+      "description": "Channel name (denormalized)"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "org_id",
+    "workspace_id",
+    "bot_token"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_id": "data.org_id"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
