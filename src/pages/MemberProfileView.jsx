@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
+import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -266,6 +267,8 @@ export default function MemberProfileView() {
           currentUserProfile={myProfile}
           isOwnProfile={isOwnProfile}
         />
+
+        <TrainingsSection memberEmail={profile.user_email} />
 
         {values.length > 0 && (
           <div>

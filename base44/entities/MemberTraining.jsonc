@@ -1,0 +1,38 @@
+{
+  "name": "MemberTraining",
+  "type": "object",
+  "properties": {
+    "member_email": {
+      "type": "string"
+    },
+    "training_id": {
+      "type": "string",
+      "description": "ID from Training library if picked from library"
+    },
+    "training_title": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string",
+      "description": "Organization or provider name"
+    },
+    "completed_date": {
+      "type": "string",
+      "description": "Month/Year completed, e.g. March 2024"
+    },
+    "credential_url": {
+      "type": "string",
+      "description": "Link to certificate or credential"
+    },
+    "is_custom": {
+      "type": "boolean",
+      "default": false,
+      "description": "True if manually added rather than from library"
+    }
+  },
+  "required": [
+    "member_email",
+    "training_title",
+    "provider"
+  ]
+}

@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Save, Upload } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
+import TrainingEditor from "../components/members/TrainingEditor";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -445,6 +446,11 @@ export default function MemberProfileEdit() {
               </label>
             ))}
           </div>
+
+          {/* Trainings */}
+          {existingProfile && (
+            <TrainingEditor memberEmail={user?.email} />
+          )}
 
           {/* Honeypot - hidden from users, visible to bots */}
           <input
