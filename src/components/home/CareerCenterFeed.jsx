@@ -6,7 +6,6 @@ import { ArrowRight } from "lucide-react";
 const SCRIPT_URL = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=preferred";
 
 export default function CareerCenterFeed() {
-  const containerRef = useRef(null);
 
   const iframeSrc = `data:text/html;charset=utf-8,${encodeURIComponent(`<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;font-family:sans-serif;font-size:13px"><script language="javascript" type="text/javascript" src="${SCRIPT_URL}"><\/script></body></html>`)}`;
 
