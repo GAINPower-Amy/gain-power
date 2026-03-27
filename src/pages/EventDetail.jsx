@@ -4,7 +4,8 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users, Ticket, CheckCircle2 } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users, Ticket, CheckCircle2, Download } from "lucide-react";
+import AttendeeList from "../components/events/AttendeeList";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
@@ -14,13 +15,19 @@ export default function EventDetail() {
   const urlParams = new URLSearchParams(window.location.search);
   const eventId = urlParams.get("id");
   const [user, setUser] = useState(null);
+  const [myOrgs, setMyOrgs] = useState([]);
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
 
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
-      if (auth) setUser(await base44.auth.me());
+      if (auth) {
+        const me = await base44.auth.me();
+        setUser(me);
+        const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
+        setMyOrgs(memberships.map(m => m.org_id));
+      }
     })();
   }, []);
 
@@ -78,6 +85,33 @@ export default function EventDetail() {
       }
     }
     setRsvpStatus(status);
+  };
+
+  const isOrganizer = user && event && (
+    user.role === 'admin' ||
+    myOrgs.includes(event.org_id)
+  );
+
+  const downloadICS = () => {
+    if (!event) return;
+    const fmt = (d) => new Date(d).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const lines = [
+      'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//GAINPower//Events//EN',
+      'BEGIN:VEVENT',
+      `UID:${event.id}@gainpower.org`,
+      `SUMMARY:${event.title}`,
+      `DTSTART:${fmt(event.start_datetime)}`,
+      event.end_datetime ? `DTEND:${fmt(event.end_datetime)}` : '',
+      event.location_text ? `LOCATION:${event.location_text}` : '',
+      event.virtual_link ? `URL:${event.virtual_link}` : event.registration_link ? `URL:${event.registration_link}` : '',
+      event.description ? `DESCRIPTION:${event.description.replace(/\n/g, '\\n').replace(/[#*>`]/g, '').slice(0, 500)}` : '',
+      'END:VEVENT', 'END:VCALENDAR',
+    ].filter(Boolean).join('\r\n');
+    const blob = new Blob([lines], { type: 'text/calendar' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url; a.download = `${event.title.replace(/\s+/g, '-').toLowerCase()}.ics`; a.click();
+    URL.revokeObjectURL(url);
   };
 
   const goingCount = allRsvps.filter((r) => r.rsvp_status === "going").length;
@@ -181,6 +215,9 @@ export default function EventDetail() {
           You're {rsvpStatus === "going" ? "attending" : "interested in"} this event.
           {existingRsvp.ticket_type_name && <span className="text-black/50 ml-1">· {existingRsvp.ticket_type_name}</span>}
           {existingRsvp.confirmation_code && <span className="font-mono text-xs bg-black/5 px-2 py-0.5 rounded ml-1">{existingRsvp.confirmation_code}</span>}
+          <button onClick={downloadICS} className="ml-auto flex items-center gap-1 text-xs text-[#00bf63] hover:text-green-700 font-semibold">
+            <Download className="w-3.5 h-3.5" /> Add to Calendar
+          </button>
         </div>
       )}
 
@@ -214,6 +251,8 @@ export default function EventDetail() {
           <ReactMarkdown>{event.description}</ReactMarkdown>
         </div>
       )}
+
+      <AttendeeList eventId={eventId} user={user} isOrganizer={isOrganizer} />
     </div>
   );
 }
