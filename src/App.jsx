@@ -35,6 +35,7 @@ import Recommendations from './pages/Recommendations';
 import Apply from './pages/Apply';
 import PendingApproval from './pages/PendingApproval';
 import AdminAccessCodes from './pages/AdminAccessCodes';
+import Referral from './pages/Referral';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -226,6 +227,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminAccessCodes" element={
         <LayoutWrapper currentPageName="AdminAccessCodes">
           <AdminAccessCodes />
+        </LayoutWrapper>
+      } />
+      <Route path="/Referral" element={
+        <LayoutWrapper currentPageName="Referral">
+          <Referral />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

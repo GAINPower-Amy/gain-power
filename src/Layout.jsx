@@ -9,7 +9,7 @@ import NotificationBell from "@/components/shared/NotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -206,6 +206,11 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuItem asChild>
                       <Link to="/MyTickets" className="cursor-pointer flex items-center gap-2">
                         <Ticket className="w-4 h-4" /> My Tickets
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/Referral" className="cursor-pointer flex items-center gap-2">
+                        <Share2 className="w-4 h-4" /> Refer & Earn
                       </Link>
                     </DropdownMenuItem>
                     {isAdmin && (
