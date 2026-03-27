@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
-import { Slack, Link2, Unlink2 } from "lucide-react";
+import { Input } from "@/components/ui/input";
+import { Slack, Link2, Unlink2, Eye, EyeOff } from "lucide-react";
 
 export default function SlackIntegrationCard({ orgId, onUpdate }) {
   const [workspaces, setWorkspaces] = useState({});
@@ -23,18 +24,23 @@ export default function SlackIntegrationCard({ orgId, onUpdate }) {
 
   const handleConnect = async (type) => {
     setConnecting(prev => ({ ...prev, [type]: true }));
-    const workspaceId = prompt(`Enter your ${type} Slack workspace ID:`);
-    if (workspaceId) {
-      const newWorkspace = await base44.entities.SlackWorkspace.create({
-        org_id: orgId,
-        workspace_type: type,
-        workspace_id: workspaceId,
-        workspace_name: type === "internal" ? "Internal Team" : "Community",
-        bot_token: "xoxb-demo-token",
-        is_active: true,
-      });
-      setWorkspaces(prev => ({ ...prev, [type]: newWorkspace }));
-      onUpdate?.();
+    const botToken = prompt(`Enter your ${type === "internal" ? "Internal" : "Community"} Slack bot token (xoxb-...):\n\nGet this from: Slack App > OAuth & Permissions > Bot User OAuth Token`);
+    if (botToken && botToken.startsWith("xoxb-")) {
+      const workspaceId = prompt("Enter your Slack workspace ID (found in workspace URL):");
+      if (workspaceId) {
+        const newWorkspace = await base44.entities.SlackWorkspace.create({
+          org_id: orgId,
+          workspace_type: type,
+          workspace_id: workspaceId,
+          workspace_name: type === "internal" ? "Internal Team" : "Community",
+          bot_token: botToken,
+          is_active: true,
+        });
+        setWorkspaces(prev => ({ ...prev, [type]: newWorkspace }));
+        onUpdate?.();
+      }
+    } else {
+      alert("Bot token must start with 'xoxb-'");
     }
     setConnecting(prev => ({ ...prev, [type]: false }));
   };
@@ -50,17 +56,22 @@ export default function SlackIntegrationCard({ orgId, onUpdate }) {
   const handleUpdateChannels = async (type) => {
     const workspace = workspaces[type];
     if (!workspace) return;
-    const hiringChannel = prompt("Hiring channel name (e.g., #hiring):", workspace.hiring_channel_name || "");
-    const feedbackChannel = prompt("Feedback channel name (e.g., #feedback):", workspace.feedback_channel_name || "");
-
-    if (hiringChannel || feedbackChannel) {
+    setLoading(true);
+    const hiringChannel = prompt(`${type === "internal" ? "Internal" : "Community"} hiring channel (e.g., #hiring):`, workspace.hiring_channel_name || "");
+    if (hiringChannel) {
       await base44.entities.SlackWorkspace.update(workspace.id, {
         hiring_channel_name: hiringChannel,
+      });
+    }
+    const feedbackChannel = prompt(`${type === "internal" ? "Internal" : "Community"} feedback channel (e.g., #feedback):`, workspace.feedback_channel_name || "");
+    if (feedbackChannel) {
+      await base44.entities.SlackWorkspace.update(workspace.id, {
         feedback_channel_name: feedbackChannel,
       });
-      loadWorkspaces();
-      onUpdate?.();
     }
+    loadWorkspaces();
+    setLoading(false);
+    onUpdate?.();
   };
 
   if (loading) return <div className="text-sm text-black/50">Loading...</div>;

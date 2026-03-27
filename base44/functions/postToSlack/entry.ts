@@ -14,13 +14,13 @@ Deno.serve(async (req) => {
         is_active: true,
       });
 
-      if (!slackWorkspaces.length || !slackWorkspaces[0].hiring_channel_id) {
+      if (!slackWorkspaces.length || !slackWorkspaces[0].hiring_channel_name) {
         return Response.json({ success: true, skipped: true });
       }
 
       const slack = slackWorkspaces[0];
       const message = {
-        channel: slack.hiring_channel_id,
+        channel: slack.hiring_channel_name,
         text: `New application for ${app.job_title}`,
         blocks: [
           {
@@ -75,13 +75,13 @@ Deno.serve(async (req) => {
           is_active: true,
         });
 
-        if (!slackWorkspaces.length || !slackWorkspaces[0].feedback_channel_id) continue;
+        if (!slackWorkspaces.length || !slackWorkspaces[0].feedback_channel_name) continue;
 
         const slack = slackWorkspaces[0];
         const ratingStars = '⭐'.repeat(feedback.overall_rating || 0);
 
         const message = {
-          channel: slack.feedback_channel_id,
+          channel: slack.feedback_channel_name,
           text: `New feedback from ${feedback.user_name}`,
           blocks: [
             {
