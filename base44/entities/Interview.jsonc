@@ -1,0 +1,125 @@
+{
+  "name": "Interview",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "description": "ID of the Job"
+    },
+    "org_id": {
+      "type": "string",
+      "description": "Organization ID"
+    },
+    "job_application_id": {
+      "type": "string",
+      "description": "ID of the JobApplication"
+    },
+    "candidate_name": {
+      "type": "string"
+    },
+    "candidate_email": {
+      "type": "string"
+    },
+    "scheduled_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Date and time of the interview"
+    },
+    "meeting_link": {
+      "type": "string",
+      "description": "Generated meeting link (Google Meet, Zoom, etc.)"
+    },
+    "meeting_type": {
+      "type": "string",
+      "enum": [
+        "google_meet",
+        "zoom",
+        "phone",
+        "in_person"
+      ],
+      "default": "google_meet"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes about the interview"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "completed",
+        "cancelled"
+      ],
+      "default": "scheduled"
+    },
+    "email_sent": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "job_id",
+    "org_id",
+    "job_application_id",
+    "candidate_email",
+    "scheduled_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_id": "data.org_id"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    },
+                    {
+                      "data.org_role": "editor"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
