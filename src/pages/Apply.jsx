@@ -60,7 +60,7 @@ export default function Apply() {
       <div className="text-center max-w-md">
         <CheckCircle2 className="w-12 h-12 text-[#bffa30] mx-auto mb-4" />
         <h2 className="text-2xl font-black text-white mb-2">Code Accepted!</h2>
-        <p className="text-white/50 text-sm mb-6">You're in! Sign in or create your account to get started.</p>
+        <p className="text-white/50 text-sm mb-6">Your code checks out — you're jumping the queue. Sign in or create your account to get started.</p>
         <Button onClick={() => base44.auth.redirectToLogin()} className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8 font-bold">
           Continue to Sign In <ArrowRight className="w-4 h-4 ml-1" />
         </Button>
@@ -76,6 +76,7 @@ export default function Apply() {
           <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/b1266a233_WhiteSquarebackgroundFisticonforbase55.png" alt="GAIN Power" className="w-8 h-8 rounded-lg" />
           <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png" alt="GAIN Power" className="h-5 w-auto" />
         </div>
+        <p className="text-center text-[10px] font-black tracking-[0.35em] text-[#bffa30] mb-6">PRIVATE BETA · LIMITED ACCESS</p>
 
         {mode === "choose" && (
           <div>
@@ -96,7 +97,7 @@ export default function Apply() {
                   <FileText className="w-5 h-5 text-white/60" />
                   <span className="font-bold text-lg">Submit an application</span>
                 </div>
-                <p className="text-white/40 text-sm pl-8">Apply to join — our team reviews all applications within a few days.</p>
+                <p className="text-white/40 text-sm pl-8">Request early access — we're onboarding members in waves and will reach out by email.</p>
               </button>
             </div>
             <p className="text-center text-white/30 text-xs mt-8">
@@ -130,7 +131,7 @@ export default function Apply() {
           <div>
             <button onClick={() => setMode("choose")} className="text-white/40 text-sm mb-6 hover:text-white">← Back</button>
             <h2 className="text-2xl font-black mb-2">Apply to Join</h2>
-            <p className="text-white/50 text-sm mb-6">Tell us a bit about yourself. We review all applications and will reach out by email.</p>
+            <p className="text-white/50 text-sm mb-6">We're in private beta and onboarding in waves. Drop your info and we'll email you when your spot opens up.</p>
             <form onSubmit={handleAppSubmit} className="space-y-4">
               <div className="grid grid-cols-2 gap-3">
                 <div>
