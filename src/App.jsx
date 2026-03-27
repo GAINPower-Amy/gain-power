@@ -26,6 +26,7 @@ import AwardNominate from './pages/AwardNominate';
 import AwardVote from './pages/AwardVote';
 import AwardWinners from './pages/AwardWinners';
 import AdminAwards from './pages/AdminAwards';
+import Help from './pages/Help';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -180,6 +181,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminAwards" element={
         <LayoutWrapper currentPageName="AdminAwards">
           <AdminAwards />
+        </LayoutWrapper>
+      } />
+      <Route path="/Help" element={
+        <LayoutWrapper currentPageName="Help">
+          <Help />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

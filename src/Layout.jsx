@@ -46,6 +46,7 @@ const NAV_ITEMS = [
   {
     label: "About", icon: Users, children: [
       { label: "About GAIN", page: "About" },
+      { label: "Help Center", page: "Help" },
       { label: "Our Team", page: "TeamPage" },
       { label: "Honorary Council", page: "HonoraryCouncil" },
       { label: "Contact", page: "Contact" },
