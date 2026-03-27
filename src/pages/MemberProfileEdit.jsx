@@ -88,6 +88,8 @@ export default function MemberProfileEdit() {
     open_to_work: false,
     open_to_hiring: false,
     here_to: [],
+    gain_looking_for: "",
+    gain_offering: "",
     values_pro_democracy: false,
     values_reproductive_freedom: false,
     values_union_friendly: false,
@@ -140,6 +142,8 @@ export default function MemberProfileEdit() {
           open_to_work: ep.open_to_work || false,
           open_to_hiring: ep.open_to_hiring || false,
           here_to: ep.here_to || [],
+          gain_looking_for: ep.gain_looking_for || "",
+          gain_offering: ep.gain_offering || "",
           values_pro_democracy: ep.values_pro_democracy || false,
           values_reproductive_freedom: ep.values_reproductive_freedom || false,
           values_union_friendly: ep.values_union_friendly || false,
@@ -408,6 +412,32 @@ export default function MemberProfileEdit() {
             <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
             <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
             <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
+          </div>
+
+          {/* GAIN Exchange */}
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Your GAIN Exchange</h2>
+            <p className="text-xs text-black/50">Help others find collaboration, mentorship, and learning opportunities with you.</p>
+            <div>
+              <Label>What are you looking to <span className="font-bold text-[#144fd9]">GAIN</span>? <span className="text-black/30 font-normal">(learn, build, or grow)</span></Label>
+              <Textarea
+                value={profile.gain_looking_for}
+                onChange={(e) => setProfile({ ...profile, gain_looking_for: e.target.value })}
+                placeholder="e.g. I want to learn more about data analytics and build relationships with digital organizers in the Southeast..."
+                rows={3}
+                className="mt-1 rounded-lg"
+              />
+            </div>
+            <div>
+              <Label>What are you offering others to <span className="font-bold text-[#eb00b0]">GAIN</span>? <span className="text-black/30 font-normal">(teach, lead, or share)</span></Label>
+              <Textarea
+                value={profile.gain_offering}
+                onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
+                placeholder="e.g. I can offer mentorship in field organizing, help folks get comfortable with VAN, and connect people to campaigns in my region..."
+                rows={3}
+                className="mt-1 rounded-lg"
+              />
+            </div>
           </div>
 
           {/* Here To */}

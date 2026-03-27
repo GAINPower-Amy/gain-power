@@ -134,6 +134,14 @@
         ]
       }
     },
+    "gain_looking_for": {
+      "type": "string",
+      "description": "What this member is looking to learn, build, or gain from the community"
+    },
+    "gain_offering": {
+      "type": "string",
+      "description": "What this member is offering to teach, share, or lead for others to gain"
+    },
     "values_pro_democracy": {
       "type": "boolean",
       "default": false

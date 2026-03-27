@@ -261,6 +261,23 @@ export default function MemberProfileView() {
           </div>
         )}
 
+        {(profile.gain_looking_for || profile.gain_offering) && (
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {profile.gain_looking_for && (
+              <div className="border border-[#144fd9]/20 rounded-2xl p-4 bg-[#144fd9]/[0.03]">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#144fd9] mb-2">Looking to GAIN</p>
+                <p className="text-sm text-black/70 leading-relaxed">{profile.gain_looking_for}</p>
+              </div>
+            )}
+            {profile.gain_offering && (
+              <div className="border border-[#eb00b0]/20 rounded-2xl p-4 bg-[#eb00b0]/[0.03]">
+                <p className="text-[10px] font-black uppercase tracking-widest text-[#eb00b0] mb-2">Offering to GAIN</p>
+                <p className="text-sm text-black/70 leading-relaxed">{profile.gain_offering}</p>
+              </div>
+            )}
+          </div>
+        )}
+
         <SkillEndorsements
           profile={profile}
           currentUser={user}
