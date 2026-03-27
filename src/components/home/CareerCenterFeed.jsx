@@ -1,32 +1,21 @@
-import React, { useEffect, useRef } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { ArrowRight } from "lucide-react";
 
+const SCRIPT_URL = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=preferred";
+
 export default function CareerCenterFeed() {
   const containerRef = useRef(null);
 
-  useEffect(() => {
-    const script = document.createElement("script");
-    script.src = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=preferred";
-    script.type = "text/javascript";
-    script.async = true;
-    if (containerRef.current) {
-      containerRef.current.appendChild(script);
-    }
-    return () => {
-      if (containerRef.current && containerRef.current.contains(script)) {
-        containerRef.current.removeChild(script);
-      }
-    };
-  }, []);
+  const iframeSrc = `data:text/html;charset=utf-8,${encodeURIComponent(`<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;font-family:sans-serif;font-size:13px"><script language="javascript" type="text/javascript" src="${SCRIPT_URL}"><\/script></body></html>`)}`;
 
   return (
     <div>
       <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
         <div>
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Open Roles</p>
-          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Jobs</h2>
+          <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Preferred Jobs</h2>
         </div>
         <a
           href="https://careercenter.gainpower.org"
@@ -37,7 +26,7 @@ export default function CareerCenterFeed() {
           All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
         </a>
       </div>
-      <div ref={containerRef} className="career-center-feed text-sm" />
+      <iframe src={iframeSrc} style={{width:"100%", minHeight:"400px", border:"none"}} title="Preferred Jobs" />
     </div>
   );
 }
