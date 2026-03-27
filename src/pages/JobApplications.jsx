@@ -5,7 +5,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Search, FileText, Mail, Phone, Star, ChevronDown } from "lucide-react";
+import { Search, FileText, Mail, Phone, Star, ChevronDown, LayoutGrid, List } from "lucide-react";
+import KanbanBoard from "@/components/kanban/KanbanBoard";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -143,6 +144,7 @@ export default function JobApplications() {
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
+  const [viewMode, setViewMode] = useState("list");
 
   React.useEffect(() => {
     (async () => {
@@ -162,7 +164,7 @@ export default function JobApplications() {
     })();
   }, []);
 
-  const { data: applications = [], refetch } = useQuery({
+  const { data: applications = [], refetch, isLoading } = useQuery({
     queryKey: ["applications", selectedOrg],
     queryFn: () =>
       selectedOrg
@@ -170,6 +172,8 @@ export default function JobApplications() {
         : Promise.resolve([]),
     enabled: !!selectedOrg,
   });
+
+  const selectedJob = selectedOrg ? applications[0]?.job_id : null;
 
   const filtered = useMemo(() => {
     return applications.filter((app) => {
@@ -247,8 +251,8 @@ export default function JobApplications() {
         </div>
       )}
 
-      {/* Search and Filters */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+      {/* Search and View Toggle */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6 items-start sm:items-center">
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
           <Input
@@ -258,27 +262,54 @@ export default function JobApplications() {
             className="pl-9"
           />
         </div>
-      </div>
-
-      {/* Status Filter Tabs */}
-      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
-        {["all", ...Object.keys(STATUS_CONFIG)].map((status) => (
-          <button
-            key={status}
-            onClick={() => setStatusFilter(status)}
-            className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
-              statusFilter === status
-                ? "bg-black text-white"
-                : "bg-black/5 text-black/70 hover:bg-black/10"
-            }`}
+        <div className="flex gap-2 shrink-0">
+          <Button
+            size="sm"
+            variant={viewMode === "list" ? "default" : "outline"}
+            onClick={() => setViewMode("list")}
+            className="gap-1"
           >
-            {status === "all" ? "All" : STATUS_CONFIG[status].label} ({statusCounts[status]})
-          </button>
-        ))}
+            <List className="w-4 h-4" /> List
+          </Button>
+          <Button
+            size="sm"
+            variant={viewMode === "kanban" ? "default" : "outline"}
+            onClick={() => setViewMode("kanban")}
+            className="gap-1"
+          >
+            <LayoutGrid className="w-4 h-4" /> Kanban
+          </Button>
+        </div>
       </div>
 
-      {/* Applications List */}
-      {filtered.length > 0 ? (
+      {/* Kanban View */}
+      {viewMode === "kanban" && selectedJob && (
+        <div className="mb-6">
+          <KanbanBoard jobId={selectedJob} orgId={selectedOrg} />
+        </div>
+      )}
+
+      {/* Status Filter Tabs - only for list view */}
+      {viewMode === "list" && (
+        <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+          {["all", ...Object.keys(STATUS_CONFIG)].map((status) => (
+            <button
+              key={status}
+              onClick={() => setStatusFilter(status)}
+              className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+                statusFilter === status
+                  ? "bg-black text-white"
+                  : "bg-black/5 text-black/70 hover:bg-black/10"
+              }`}
+            >
+              {status === "all" ? "All" : STATUS_CONFIG[status].label} ({statusCounts[status]})
+            </button>
+          ))}
+        </div>
+      )}
+
+      {/* Applications List or Kanban */}
+      {viewMode === "list" && filtered.length > 0 ? (
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
           {filtered.map((app) => (
             <ApplicationCard
@@ -292,7 +323,9 @@ export default function JobApplications() {
         </div>
       ) : (
         <div className="text-center py-12">
-          <p className="text-black/50 text-sm">No applications found</p>
+          <p className="text-black/50 text-sm">
+            {viewMode === "list" ? "No applications found" : "Select a job to view applications"}
+          </p>
         </div>
       )}
     </div>
