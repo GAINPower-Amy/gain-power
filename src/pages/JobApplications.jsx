@@ -1,0 +1,300 @@
+import React, { useState, useMemo, useEffect } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Badge } from "@/components/ui/badge";
+import { Search, FileText, Mail, Phone, Star, ChevronDown } from "lucide-react";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+
+const STATUS_CONFIG = {
+  new: { label: "New", color: "bg-blue-50 text-blue-700 border-blue-200" },
+  reviewing: { label: "Reviewing", color: "bg-yellow-50 text-yellow-700 border-yellow-200" },
+  interviewing: { label: "Interviewing", color: "bg-purple-50 text-purple-700 border-purple-200" },
+  offered: { label: "Offered", color: "bg-green-50 text-green-700 border-green-200" },
+  rejected: { label: "Rejected", color: "bg-red-50 text-red-700 border-red-200" },
+  hired: { label: "Hired", color: "bg-emerald-50 text-emerald-700 border-emerald-200" },
+};
+
+function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating }) {
+  const [editing, setEditing] = useState(false);
+  const [notes, setNotes] = useState(app.notes || "");
+  const [rating, setRating] = useState(app.rating || 0);
+
+  const handleSaveNotes = async () => {
+    await onUpdateNotes(app.id, notes);
+    setEditing(false);
+  };
+
+  const handleSaveRating = async (newRating) => {
+    setRating(newRating);
+    await onUpdateRating(app.id, newRating);
+  };
+
+  return (
+    <div className="border border-black/10 rounded-xl p-4 hover:border-black/25 hover:shadow-sm transition-all">
+      <div className="flex items-start justify-between gap-4 mb-3">
+        <div className="flex-1 min-w-0">
+          <h3 className="font-semibold text-sm">{app.candidate_name}</h3>
+          <p className="text-xs text-black/50 mt-0.5">{app.job_title}</p>
+        </div>
+        <div className="flex items-center gap-1 shrink-0">
+          {[1, 2, 3, 4, 5].map((star) => (
+            <button
+              key={star}
+              onClick={() => handleSaveRating(star)}
+              className="p-1 hover:bg-black/5 rounded transition-colors"
+              title={`Rate ${star} stars`}
+            >
+              <Star
+                className={`w-4 h-4 ${
+                  star <= rating ? "fill-amber-400 text-amber-400" : "text-black/20"
+                }`}
+              />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div className="space-y-2 mb-4">
+        <div className="flex items-center gap-2 text-xs">
+          <Mail className="w-3.5 h-3.5 text-black/40" />
+          <a href={`mailto:${app.candidate_email}`} className="text-black/60 hover:text-black underline">
+            {app.candidate_email}
+          </a>
+        </div>
+        {app.candidate_phone && (
+          <div className="flex items-center gap-2 text-xs">
+            <Phone className="w-3.5 h-3.5 text-black/40" />
+            <span className="text-black/60">{app.candidate_phone}</span>
+          </div>
+        )}
+        {app.resume_url && (
+          <div className="flex items-center gap-2 text-xs">
+            <FileText className="w-3.5 h-3.5 text-black/40" />
+            <a href={app.resume_url} target="_blank" rel="noopener noreferrer" className="text-black/60 hover:text-black underline">
+              View Resume
+            </a>
+          </div>
+        )}
+      </div>
+
+      <div className="flex items-center gap-2 mb-4 flex-wrap">
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button size="sm" variant="outline" className="gap-1 text-xs">
+              <Badge className={STATUS_CONFIG[app.status].color}>{STATUS_CONFIG[app.status].label}</Badge>
+              <ChevronDown className="w-3 h-3" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            {Object.entries(STATUS_CONFIG).map(([key, config]) => (
+              <DropdownMenuItem
+                key={key}
+                onClick={() => onUpdateStatus(app.id, key)}
+                className={app.status === key ? "bg-black/5" : ""}
+              >
+                {config.label}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {editing ? (
+        <div className="space-y-2">
+          <Textarea
+            value={notes}
+            onChange={(e) => setNotes(e.target.value)}
+            placeholder="Add internal notes about this candidate..."
+            className="text-xs"
+            rows={3}
+          />
+          <div className="flex gap-2">
+            <Button size="sm" onClick={handleSaveNotes} className="text-xs">
+              Save
+            </Button>
+            <Button size="sm" variant="outline" onClick={() => setEditing(false)} className="text-xs">
+              Cancel
+            </Button>
+          </div>
+        </div>
+      ) : (
+        <div
+          onClick={() => setEditing(true)}
+          className="text-xs text-black/60 bg-black/2 p-2 rounded-lg min-h-[60px] cursor-pointer hover:bg-black/5 transition-colors"
+        >
+          {notes || <span className="text-black/30 italic">Click to add notes...</span>}
+        </div>
+      )}
+    </div>
+  );
+}
+
+export default function JobApplications() {
+  const [user, setUser] = useState(null);
+  const [orgs, setOrgs] = useState([]);
+  const [selectedOrg, setSelectedOrg] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+
+  React.useEffect(() => {
+    (async () => {
+      const me = await base44.auth.me();
+      setUser(me);
+
+      // Get user's organizations
+      const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
+      const orgIds = memberships.map((m) => m.org_id);
+      const orgsData = await base44.asServiceRole.entities.Organization.filter({
+        id: { $in: orgIds },
+      });
+      setOrgs(orgsData);
+      if (orgsData.length > 0) {
+        setSelectedOrg(orgsData[0].id);
+      }
+    })();
+  }, []);
+
+  const { data: applications = [], refetch } = useQuery({
+    queryKey: ["applications", selectedOrg],
+    queryFn: () =>
+      selectedOrg
+        ? base44.entities.JobApplication.filter({ org_id: selectedOrg }, "-created_date", 100)
+        : Promise.resolve([]),
+    enabled: !!selectedOrg,
+  });
+
+  const filtered = useMemo(() => {
+    return applications.filter((app) => {
+      if (statusFilter !== "all" && app.status !== statusFilter) return false;
+      if (searchQuery.trim()) {
+        const q = searchQuery.toLowerCase();
+        return (
+          app.candidate_name.toLowerCase().includes(q) ||
+          app.candidate_email.toLowerCase().includes(q) ||
+          app.job_title?.toLowerCase().includes(q)
+        );
+      }
+      return true;
+    });
+  }, [applications, searchQuery, statusFilter]);
+
+  const statusCounts = useMemo(() => {
+    const counts = { all: applications.length };
+    Object.keys(STATUS_CONFIG).forEach((status) => {
+      counts[status] = applications.filter((a) => a.status === status).length;
+    });
+    return counts;
+  }, [applications]);
+
+  const handleUpdateStatus = async (appId, newStatus) => {
+    await base44.entities.JobApplication.update(appId, { status: newStatus, last_status_update: new Date().toISOString() });
+    refetch();
+  };
+
+  const handleUpdateNotes = async (appId, notes) => {
+    await base44.entities.JobApplication.update(appId, { notes });
+    refetch();
+  };
+
+  const handleUpdateRating = async (appId, rating) => {
+    await base44.entities.JobApplication.update(appId, { rating });
+    refetch();
+  };
+
+  if (!user || orgs.length === 0) {
+    return (
+      <div className="max-w-4xl mx-auto px-4 py-10">
+        <div className="text-center text-black/50">
+          <p className="text-sm">You don't have access to any organizations. Create or join an organization to manage applications.</p>
+        </div>
+      </div>
+    );
+  }
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
+      {/* Header */}
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold mb-1">Job Applications</h1>
+        <p className="text-black/50 text-sm">Manage and track applications for your job postings</p>
+      </div>
+
+      {/* Organization Selector */}
+      {orgs.length > 1 && (
+        <div className="mb-6">
+          <label className="text-xs font-semibold text-black/60 uppercase tracking-wider block mb-2">
+            Organization
+          </label>
+          <select
+            value={selectedOrg || ""}
+            onChange={(e) => setSelectedOrg(e.target.value)}
+            className="w-full border border-input rounded-lg px-3 py-2 text-sm bg-white"
+          >
+            {orgs.map((org) => (
+              <option key={org.id} value={org.id}>
+                {org.org_name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* Search and Filters */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-6">
+        <div className="relative flex-1">
+          <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+          <Input
+            placeholder="Search by candidate name, email, or job title…"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
+            className="pl-9"
+          />
+        </div>
+      </div>
+
+      {/* Status Filter Tabs */}
+      <div className="flex gap-2 mb-6 overflow-x-auto pb-2">
+        {["all", ...Object.keys(STATUS_CONFIG)].map((status) => (
+          <button
+            key={status}
+            onClick={() => setStatusFilter(status)}
+            className={`whitespace-nowrap px-3 py-1.5 rounded-full text-xs font-medium transition-colors ${
+              statusFilter === status
+                ? "bg-black text-white"
+                : "bg-black/5 text-black/70 hover:bg-black/10"
+            }`}
+          >
+            {status === "all" ? "All" : STATUS_CONFIG[status].label} ({statusCounts[status]})
+          </button>
+        ))}
+      </div>
+
+      {/* Applications List */}
+      {filtered.length > 0 ? (
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+          {filtered.map((app) => (
+            <ApplicationCard
+              key={app.id}
+              app={app}
+              onUpdateStatus={handleUpdateStatus}
+              onUpdateNotes={handleUpdateNotes}
+              onUpdateRating={handleUpdateRating}
+            />
+          ))}
+        </div>
+      ) : (
+        <div className="text-center py-12">
+          <p className="text-black/50 text-sm">No applications found</p>
+        </div>
+      )}
+    </div>
+  );
+}

@@ -1,0 +1,129 @@
+{
+  "name": "JobApplication",
+  "type": "object",
+  "properties": {
+    "job_id": {
+      "type": "string",
+      "description": "ID of the Job posting"
+    },
+    "org_id": {
+      "type": "string",
+      "description": "ID of the Organization"
+    },
+    "job_title": {
+      "type": "string",
+      "description": "Job title (denormalized)"
+    },
+    "candidate_name": {
+      "type": "string"
+    },
+    "candidate_email": {
+      "type": "string"
+    },
+    "candidate_phone": {
+      "type": "string"
+    },
+    "resume_url": {
+      "type": "string",
+      "description": "URL to candidate's resume"
+    },
+    "cover_letter": {
+      "type": "string",
+      "description": "Cover letter text"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "reviewing",
+        "interviewing",
+        "offered",
+        "rejected",
+        "hired"
+      ],
+      "default": "new"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Internal notes about the candidate"
+    },
+    "rating": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 5,
+      "description": "Hiring team rating (0-5 stars)"
+    },
+    "rejected_reason": {
+      "type": "string",
+      "description": "Reason for rejection if status is rejected"
+    },
+    "last_status_update": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "job_id",
+    "org_id",
+    "candidate_name",
+    "candidate_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_id": "data.org_id"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    },
+                    {
+                      "data.org_role": "editor"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
