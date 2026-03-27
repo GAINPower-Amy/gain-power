@@ -1,4 +1,5 @@
 import React, { useState, useEffect, useMemo } from "react";
+import RecommendedForYou from "../components/feed/RecommendedForYou";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -373,6 +374,9 @@ export default function ActivityFeed() {
         </div>
       ) : (
         <div className="space-y-10">
+
+          {/* Personalized recommendations */}
+          <RecommendedForYou user={user} />
 
           {/* Hero feature */}
           {hero && <HeroCard item={hero} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />}
