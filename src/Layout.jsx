@@ -20,15 +20,10 @@ import {
 const NAV_ITEMS = [
   { label: "People", page: "People", icon: Users },
   {
-    label: "Learning", icon: Award, children: [
+    label: "Learn & Programs", icon: Award, children: [
       { label: "Resources", page: "Resources" },
       { label: "Thought Leadership", page: "ThoughtLeadership" },
-      { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Events & Training", page: "Events" },
-    ]
-  },
-  {
-    label: "Programs", icon: Award, children: [
       { label: "Powerful IDEA Awards", page: "ProgramIdea" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
