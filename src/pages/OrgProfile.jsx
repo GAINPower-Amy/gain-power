@@ -15,6 +15,7 @@ import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import PremiumLock from "../components/shared/PremiumLock";
 import CaseStudiesTab from "../components/org/CaseStudiesTab";
+import SocialFeedTab from "../components/org/SocialFeedTab";
 import TestimonialsTab from "../components/org/TestimonialsTab";
 import ContactTab from "../components/org/ContactTab";
 import PageMeta from "../components/shared/PageMeta";
@@ -329,6 +330,7 @@ export default function OrgProfile() {
               { value: "posts", label: "Posts", icon: FileText, count: posts.length },
               { value: "events", label: "Events", icon: Calendar, count: events.length },
               { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length },
+              ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
             ].map((tab) => (
               <TabsTrigger
                 key={tab.value}
@@ -545,6 +547,10 @@ export default function OrgProfile() {
                 {jobs.map((j) => <JobCard key={j.id} job={j} />)}
               </div>
             )}
+          </TabsContent>
+
+          <TabsContent value="social">
+            <SocialFeedTab org={org} />
           </TabsContent>
         </Tabs>
       </div>

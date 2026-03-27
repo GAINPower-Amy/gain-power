@@ -110,6 +110,10 @@
     "social_twitter": {
       "type": "string"
     },
+    "social_bluesky": {
+      "type": "string",
+      "description": "Bluesky profile URL"
+    },
     "social_instagram": {
       "type": "string"
     },

@@ -253,9 +253,11 @@ export default function OrgEdit() {
         {/* Social */}
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
+          <p className="text-xs text-black/40">Add your social profiles. X/Twitter, Bluesky, and Instagram feeds will appear on your public profile.</p>
           <Input placeholder="LinkedIn URL" value={form.social_linkedin} onChange={(e) => updateField("social_linkedin", e.target.value)} className="rounded-lg" />
-          <Input placeholder="X / Twitter URL" value={form.social_twitter} onChange={(e) => updateField("social_twitter", e.target.value)} className="rounded-lg" />
-          <Input placeholder="Instagram URL" value={form.social_instagram} onChange={(e) => updateField("social_instagram", e.target.value)} className="rounded-lg" />
+          <Input placeholder="X / Twitter URL (e.g. https://x.com/yourhandle)" value={form.social_twitter} onChange={(e) => updateField("social_twitter", e.target.value)} className="rounded-lg" />
+          <Input placeholder="Bluesky URL (e.g. https://bsky.app/profile/yourhandle.bsky.social)" value={form.social_bluesky || ""} onChange={(e) => updateField("social_bluesky", e.target.value)} className="rounded-lg" />
+          <Input placeholder="Instagram URL (e.g. https://instagram.com/yourhandle)" value={form.social_instagram} onChange={(e) => updateField("social_instagram", e.target.value)} className="rounded-lg" />
           <Input placeholder="YouTube URL" value={form.social_youtube} onChange={(e) => updateField("social_youtube", e.target.value)} className="rounded-lg" />
         </div>
 
