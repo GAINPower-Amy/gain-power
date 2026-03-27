@@ -3,8 +3,9 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2 } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
+import ReferralWidget from "../components/dashboard/ReferralWidget";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
@@ -15,12 +16,16 @@ export default function UserDashboard() {
   const urlParams = new URLSearchParams(window.location.search);
   const defaultTab = urlParams.get("tab") || "follows";
   const [user, setUser] = useState(null);
+  const [myProfile, setMyProfile] = useState(null);
 
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
       if (!auth) return base44.auth.redirectToLogin();
-      setUser(await base44.auth.me());
+      const me = await base44.auth.me();
+      setUser(me);
+      const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
+      setMyProfile(profiles[0] || null);
     })();
   }, []);
 
@@ -113,6 +118,9 @@ export default function UserDashboard() {
           <TabsTrigger value="rsvps" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
           </TabsTrigger>
+          <TabsTrigger value="referrals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Share2 className="w-4 h-4 mr-1.5" /> Refer & Earn
+          </TabsTrigger>
         </TabsList>
 
         <TabsContent value="matches" className="py-6">
@@ -200,6 +208,12 @@ export default function UserDashboard() {
               {rsvpEvents.map((ev) => <EventCard key={ev.id} event={ev} />)}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="referrals" className="py-6">
+          <ReferralWidget user={user} profile={myProfile} onProfileUpdate={() => {
+            base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
+          }} />
         </TabsContent>
 
       </Tabs>

@@ -14,11 +14,13 @@ const PERKS = [
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
 
 export default function Apply() {
+  const urlParams = new URLSearchParams(window.location.search);
+  const refCode = urlParams.get("ref") || "";
   const [mode, setMode] = useState("choose"); // choose | code | apply
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", current_role: "", organization: "", why_join: "", how_heard: "" });
+  const [form, setForm] = useState({ full_name: "", email: "", current_role: "", organization: "", why_join: "", how_heard: "", referred_by: refCode });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 

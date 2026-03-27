@@ -21,6 +21,10 @@
     "how_heard": {
       "type": "string"
     },
+    "referred_by": {
+      "type": "string",
+      "description": "Referral code of the member who referred this applicant"
+    },
     "status": {
       "type": "string",
       "enum": [

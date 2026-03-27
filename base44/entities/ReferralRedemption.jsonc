@@ -1,0 +1,37 @@
+{
+  "name": "ReferralRedemption",
+  "type": "object",
+  "properties": {
+    "referrer_email": {
+      "type": "string"
+    },
+    "points_spent": {
+      "type": "number"
+    },
+    "discount_code": {
+      "type": "string",
+      "description": "Unique code to use at checkout"
+    },
+    "discount_value": {
+      "type": "string",
+      "description": "e.g. 20% off one month"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "used",
+        "expired"
+      ],
+      "default": "active"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "referrer_email",
+    "points_spent",
+    "discount_code"
+  ]
+}

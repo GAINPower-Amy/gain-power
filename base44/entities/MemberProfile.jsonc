@@ -94,8 +94,7 @@
           "Debate Prep",
           "Canvassing"
         ]
-      },
-      "description": "Curated political skill tags"
+      }
     },
     "experience_level": {
       "type": "string",
@@ -105,18 +104,15 @@
         "senior",
         "director",
         "executive"
-      ],
-      "description": "Self-reported career experience level"
+      ]
     },
     "open_to_work": {
       "type": "boolean",
-      "default": false,
-      "description": "Actively seeking job opportunities"
+      "default": false
     },
     "open_to_hiring": {
       "type": "boolean",
-      "default": false,
-      "description": "Actively looking to hire talent"
+      "default": false
     },
     "here_to": {
       "type": "array",
@@ -135,12 +131,19 @@
       }
     },
     "gain_looking_for": {
-      "type": "string",
-      "description": "What this member is looking to learn, build, or gain from the community"
+      "type": "string"
     },
     "gain_offering": {
+      "type": "string"
+    },
+    "referral_code": {
       "type": "string",
-      "description": "What this member is offering to teach, share, or lead for others to gain"
+      "description": "Unique code for this member's referral link"
+    },
+    "referral_points": {
+      "type": "number",
+      "default": 0,
+      "description": "Points earned from successful referrals"
     },
     "values_pro_democracy": {
       "type": "boolean",
