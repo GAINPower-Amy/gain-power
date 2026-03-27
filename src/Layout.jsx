@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "./utils";
 import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
+import AIChatWidget from "@/components/shared/AIChatWidget";
 import NotificationBell from "@/components/shared/NotificationBell";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
@@ -253,6 +254,8 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Main Content */}
       <main>{children}</main>
+
+      <AIChatWidget />
 
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">
