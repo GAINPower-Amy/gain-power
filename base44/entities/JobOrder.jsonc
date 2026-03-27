@@ -1,0 +1,53 @@
+{
+  "name": "JobOrder",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization that purchased"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "product_id": {
+      "type": "string",
+      "description": "JobProduct ID"
+    },
+    "product_title": {
+      "type": "string"
+    },
+    "amount_cents": {
+      "type": "number",
+      "description": "Amount paid in cents"
+    },
+    "stripe_session_id": {
+      "type": "string"
+    },
+    "stripe_customer_id": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "job_id": {
+      "type": "string",
+      "description": "Associated Job record if created"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this job posting expires"
+    }
+  },
+  "required": [
+    "org_id",
+    "product_id",
+    "amount_cents"
+  ]
+}

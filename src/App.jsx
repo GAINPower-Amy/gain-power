@@ -36,6 +36,8 @@ import Apply from './pages/Apply';
 import PendingApproval from './pages/PendingApproval';
 import AdminAccessCodes from './pages/AdminAccessCodes';
 import Referral from './pages/Referral';
+import JobProducts from './pages/JobProducts';
+import AdminJobProducts from './pages/AdminJobProducts';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -232,6 +234,16 @@ const AuthenticatedApp = () => {
       <Route path="/Referral" element={
         <LayoutWrapper currentPageName="Referral">
           <Referral />
+        </LayoutWrapper>
+      } />
+      <Route path="/JobProducts" element={
+        <LayoutWrapper currentPageName="JobProducts">
+          <JobProducts />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminJobProducts" element={
+        <LayoutWrapper currentPageName="AdminJobProducts">
+          <AdminJobProducts />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

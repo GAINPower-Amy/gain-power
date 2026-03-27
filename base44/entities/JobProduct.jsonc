@@ -1,0 +1,46 @@
+{
+  "name": "JobProduct",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Product name (e.g. Featured Job, Job Flash)"
+    },
+    "description": {
+      "type": "string",
+      "description": "What employers get with this product"
+    },
+    "price": {
+      "type": "number",
+      "description": "Price in USD"
+    },
+    "duration_days": {
+      "type": "number",
+      "description": "How long the job posting lasts"
+    },
+    "stripe_price_id": {
+      "type": "string",
+      "description": "Stripe price ID for checkout"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of features/benefits"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "display_order": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "price",
+    "duration_days"
+  ]
+}
