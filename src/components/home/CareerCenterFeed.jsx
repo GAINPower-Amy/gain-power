@@ -7,7 +7,18 @@ const SCRIPT_URL = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?ma
 
 export default function CareerCenterFeed() {
 
-  const iframeSrc = `data:text/html;charset=utf-8,${encodeURIComponent(`<!DOCTYPE html><html><head><base target="_blank"></head><body style="margin:0;font-family:sans-serif;font-size:13px"><script language="javascript" type="text/javascript" src="${SCRIPT_URL}"><\/script></body></html>`)}`;
+  const css = `
+    body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #111; }
+    a { color: #111; font-weight: 600; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    table { width: 100%; border-collapse: collapse; }
+    tr { border-bottom: 1px solid #f0f0f0; }
+    tr:last-child { border-bottom: none; }
+    td { padding: 10px 4px; vertical-align: top; line-height: 1.4; }
+    font, .location, .employer { color: #666; font-size: 12px; }
+  `;
+  const html = `<!DOCTYPE html><html><head><base target="_blank"><style>${css}</style></head><body><script language="javascript" type="text/javascript" src="${SCRIPT_URL}"><\/script></body></html>`;
+  const iframeSrc = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
 
   return (
     <div>
