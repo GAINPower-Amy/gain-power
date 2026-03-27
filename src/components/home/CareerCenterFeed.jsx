@@ -12,9 +12,9 @@ export default function CareerCenterFeed() {
     a { color: #111; font-weight: 600; text-decoration: none; }
     a:hover { text-decoration: underline; }
     table { width: 100%; border-collapse: collapse; }
-    tr { border-bottom: 1px solid #f0f0f0; }
+    tr { border-bottom: 1px solid #ececec; }
     tr:last-child { border-bottom: none; }
-    td { padding: 10px 4px; vertical-align: top; line-height: 1.4; }
+    td { padding: 14px 4px; vertical-align: top; line-height: 1.6; }
     font, .location, .employer { color: #666; font-size: 12px; }
   `;
   const html = `<!DOCTYPE html><html><head><base target="_blank"><style>${css}</style></head><body><script language="javascript" type="text/javascript" src="${SCRIPT_URL}"><\/script></body></html>`;
