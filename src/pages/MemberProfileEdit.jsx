@@ -11,6 +11,14 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+const EXPERIENCE_LEVELS = [
+  { value: "entry", label: "Entry Level (0–2 years)" },
+  { value: "mid", label: "Mid Level (3–6 years)" },
+  { value: "senior", label: "Senior (7–12 years)" },
+  { value: "director", label: "Director / Manager" },
+  { value: "executive", label: "Executive / Leadership" },
+];
 import { toast } from "sonner";
 
 const HOW_HEARD_OPTIONS = [
@@ -75,7 +83,9 @@ export default function MemberProfileEdit() {
     website_url: "",
     skills: [],
     political_skills: [],
+    experience_level: "",
     open_to_work: false,
+    open_to_hiring: false,
     here_to: [],
     values_pro_democracy: false,
     values_reproductive_freedom: false,
@@ -125,7 +135,9 @@ export default function MemberProfileEdit() {
           website_url: ep.website_url || "",
           skills: ep.skills || [],
           political_skills: ep.political_skills || [],
+          experience_level: ep.experience_level || "",
           open_to_work: ep.open_to_work || false,
+          open_to_hiring: ep.open_to_hiring || false,
           here_to: ep.here_to || [],
           values_pro_democracy: ep.values_pro_democracy || false,
           values_reproductive_freedom: ep.values_reproductive_freedom || false,
@@ -349,6 +361,16 @@ export default function MemberProfileEdit() {
               <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Public Speaking, Project Management" className="mt-1 rounded-lg" />
             </div>
             <div>
+              <Label>Experience Level</Label>
+              <Select value={profile.experience_level} onValueChange={(v) => setProfile({ ...profile, experience_level: v })}>
+                <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your level" /></SelectTrigger>
+                <SelectContent>
+                  {EXPERIENCE_LEVELS.map(l => <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
+              <p className="text-xs font-black tracking-widest text-black/40">AVAILABILITY</p>
               <label className="flex items-center gap-3 cursor-pointer">
                 <Checkbox
                   checked={profile.open_to_work}
@@ -356,7 +378,17 @@ export default function MemberProfileEdit() {
                 />
                 <div>
                   <p className="text-sm font-medium">I'm open to work / new opportunities</p>
-                  <p className="text-xs text-black/40">Shows an "Open to Work" badge on your profile in the Skill Marketplace</p>
+                  <p className="text-xs text-black/40">Shows an "Open to Work" badge — enables job recommendations</p>
+                </div>
+              </label>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={profile.open_to_hiring}
+                  onCheckedChange={(v) => setProfile({ ...profile, open_to_hiring: v })}
+                />
+                <div>
+                  <p className="text-sm font-medium">I'm open to hiring / looking for talent</p>
+                  <p className="text-xs text-black/40">Shows a "Hiring" badge — surfaces your profile to job seekers</p>
                 </div>
               </label>
             </div>

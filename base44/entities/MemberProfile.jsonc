@@ -39,8 +39,7 @@
       "type": "string"
     },
     "bluesky_url": {
-      "type": "string",
-      "description": "Bluesky profile URL"
+      "type": "string"
     },
     "tiktok_url": {
       "type": "string"
@@ -52,8 +51,7 @@
       "type": "string"
     },
     "substack_url": {
-      "type": "string",
-      "description": "Substack publication URL"
+      "type": "string"
     },
     "website_url": {
       "type": "string"
@@ -97,12 +95,28 @@
           "Canvassing"
         ]
       },
-      "description": "Curated political skill tags for the Skill Marketplace"
+      "description": "Curated political skill tags"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "entry",
+        "mid",
+        "senior",
+        "director",
+        "executive"
+      ],
+      "description": "Self-reported career experience level"
     },
     "open_to_work": {
       "type": "boolean",
       "default": false,
-      "description": "Whether this member is actively open to job opportunities"
+      "description": "Actively seeking job opportunities"
+    },
+    "open_to_hiring": {
+      "type": "boolean",
+      "default": false,
+      "description": "Actively looking to hire talent"
     },
     "here_to": {
       "type": "array",
@@ -118,8 +132,7 @@
           "local_organizing",
           "issue_collaboration"
         ]
-      },
-      "description": "What this member is here to do in the GAIN community"
+      }
     },
     "values_pro_democracy": {
       "type": "boolean",
@@ -146,16 +159,13 @@
       "default": false
     },
     "screening_how_you_work": {
-      "type": "string",
-      "description": "How do you work in Democratic politics or democracy work?"
+      "type": "string"
     },
     "screening_background": {
-      "type": "string",
-      "description": "What is your professional background?"
+      "type": "string"
     },
     "screening_how_heard": {
-      "type": "string",
-      "description": "How did you hear about GAIN?"
+      "type": "string"
     },
     "status": {
       "type": "string",
@@ -176,13 +186,11 @@
         "individual_monthly",
         "individual_annual"
       ],
-      "default": "free",
-      "description": "Current membership plan"
+      "default": "free"
     },
     "membership_expires_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "When the current paid membership expires"
+      "format": "date-time"
     }
   },
   "required": [

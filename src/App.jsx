@@ -31,6 +31,7 @@ import MyTickets from './pages/MyTickets';
 import AdminFeedback from './pages/AdminFeedback';
 import ActivityFeed from './pages/ActivityFeed';
 import SkillMarketplace from './pages/SkillMarketplace';
+import Recommendations from './pages/Recommendations';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -210,6 +211,11 @@ const AuthenticatedApp = () => {
       <Route path="/SkillMarketplace" element={
         <LayoutWrapper currentPageName="SkillMarketplace">
           <SkillMarketplace />
+        </LayoutWrapper>
+      } />
+      <Route path="/Recommendations" element={
+        <LayoutWrapper currentPageName="Recommendations">
+          <Recommendations />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
