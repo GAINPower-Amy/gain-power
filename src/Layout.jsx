@@ -34,7 +34,7 @@ const NAV_ITEMS = [
       { label: "Employer Services (MPX)", page: "ProgramMPX" },
     ]
   },
-  { label: "Feed", page: "Feed", icon: Monitor },
+  { label: "Feed", page: "ActivityFeed", icon: Monitor },
   {
     label: "Directory", icon: Building2, children: [
       { label: "Consultants & Vendors", page: "DirectoryConsultants" },
