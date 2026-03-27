@@ -22,6 +22,15 @@ const HOW_HEARD_OPTIONS = [
   "Other",
 ];
 
+const POLITICAL_SKILLS = [
+  "Voter File / VAN", "Field Organizing", "Digital Advertising", "Fundraising",
+  "Data & Analytics", "Communications / Messaging", "Social Media", "Coalition Building",
+  "Policy Research", "GOTV", "Phone Banking", "Email Marketing", "Paid Media",
+  "Earned Media / PR", "Opposition Research", "Compliance & FEC", "Volunteer Management",
+  "Event Production", "Grant Writing", "Graphic Design", "Video Production",
+  "Web Development", "Polling / Research", "Constituency Organizing", "Debate Prep", "Canvassing",
+];
+
 const HERE_TO_OPTIONS = [
   { value: "job_opportunities", label: "Find Job Opportunities" },
   { value: "hiring_talent", label: "Hire Talent" },
@@ -65,6 +74,8 @@ export default function MemberProfileEdit() {
     substack_url: "",
     website_url: "",
     skills: [],
+    political_skills: [],
+    open_to_work: false,
     here_to: [],
     values_pro_democracy: false,
     values_reproductive_freedom: false,
@@ -113,6 +124,8 @@ export default function MemberProfileEdit() {
           substack_url: ep.substack_url || "",
           website_url: ep.website_url || "",
           skills: ep.skills || [],
+          political_skills: ep.political_skills || [],
+          open_to_work: ep.open_to_work || false,
           here_to: ep.here_to || [],
           values_pro_democracy: ep.values_pro_democracy || false,
           values_reproductive_freedom: ep.values_reproductive_freedom || false,
@@ -307,8 +320,45 @@ export default function MemberProfileEdit() {
               </div>
             </div>
             <div>
-              <Label>Skills & Expertise <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-              <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Digital Strategy, Voter Contact, Fundraising" className="mt-1 rounded-lg" />
+              <Label>Political Skills <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {POLITICAL_SKILLS.map(skill => {
+                  const active = profile.political_skills?.includes(skill);
+                  return (
+                    <button
+                      key={skill}
+                      type="button"
+                      onClick={() => {
+                        const updated = active
+                          ? profile.political_skills.filter(s => s !== skill)
+                          : [...(profile.political_skills || []), skill];
+                        setProfile({ ...profile, political_skills: updated });
+                      }}
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                        active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/20 hover:border-black/40"
+                      }`}
+                    >
+                      {skill}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+            <div>
+              <Label>Other Skills <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+              <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Public Speaking, Project Management" className="mt-1 rounded-lg" />
+            </div>
+            <div>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={profile.open_to_work}
+                  onCheckedChange={(v) => setProfile({ ...profile, open_to_work: v })}
+                />
+                <div>
+                  <p className="text-sm font-medium">I'm open to work / new opportunities</p>
+                  <p className="text-xs text-black/40">Shows an "Open to Work" badge on your profile in the Skill Marketplace</p>
+                </div>
+              </label>
             </div>
           </div>
 

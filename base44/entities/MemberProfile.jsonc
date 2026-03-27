@@ -1,0 +1,192 @@
+{
+  "name": "MemberProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "headshot": {
+      "type": "string"
+    },
+    "pronouns": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "location": {
+      "type": "string"
+    },
+    "current_title": {
+      "type": "string"
+    },
+    "current_employer": {
+      "type": "string"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "facebook_url": {
+      "type": "string"
+    },
+    "twitter_url": {
+      "type": "string"
+    },
+    "instagram_url": {
+      "type": "string"
+    },
+    "bluesky_url": {
+      "type": "string",
+      "description": "Bluesky profile URL"
+    },
+    "tiktok_url": {
+      "type": "string"
+    },
+    "youtube_url": {
+      "type": "string"
+    },
+    "medium_url": {
+      "type": "string"
+    },
+    "substack_url": {
+      "type": "string",
+      "description": "Substack publication URL"
+    },
+    "website_url": {
+      "type": "string"
+    },
+    "skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "political_skills": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "Voter File / VAN",
+          "Field Organizing",
+          "Digital Advertising",
+          "Fundraising",
+          "Data & Analytics",
+          "Communications / Messaging",
+          "Social Media",
+          "Coalition Building",
+          "Policy Research",
+          "GOTV",
+          "Phone Banking",
+          "Email Marketing",
+          "Paid Media",
+          "Earned Media / PR",
+          "Opposition Research",
+          "Compliance & FEC",
+          "Volunteer Management",
+          "Event Production",
+          "Grant Writing",
+          "Graphic Design",
+          "Video Production",
+          "Web Development",
+          "Polling / Research",
+          "Constituency Organizing",
+          "Debate Prep",
+          "Canvassing"
+        ]
+      },
+      "description": "Curated political skill tags for the Skill Marketplace"
+    },
+    "open_to_work": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this member is actively open to job opportunities"
+    },
+    "here_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "job_opportunities",
+          "hiring_talent",
+          "new_clients",
+          "networking",
+          "mentorship",
+          "learning_training",
+          "local_organizing",
+          "issue_collaboration"
+        ]
+      },
+      "description": "What this member is here to do in the GAIN community"
+    },
+    "values_pro_democracy": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_reproductive_freedom": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_union_friendly": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_climate_action": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_racial_justice": {
+      "type": "boolean",
+      "default": false
+    },
+    "values_gender_equity": {
+      "type": "boolean",
+      "default": false
+    },
+    "screening_how_you_work": {
+      "type": "string",
+      "description": "How do you work in Democratic politics or democracy work?"
+    },
+    "screening_background": {
+      "type": "string",
+      "description": "What is your professional background?"
+    },
+    "screening_how_heard": {
+      "type": "string",
+      "description": "How did you hear about GAIN?"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_approval",
+        "approved",
+        "denied"
+      ],
+      "default": "pending_approval"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "membership_plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "individual_monthly",
+        "individual_annual"
+      ],
+      "default": "free",
+      "description": "Current membership plan"
+    },
+    "membership_expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the current paid membership expires"
+    }
+  },
+  "required": [
+    "user_email",
+    "full_name"
+  ]
+}
