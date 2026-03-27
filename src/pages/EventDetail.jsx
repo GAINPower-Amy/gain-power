@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users, Ticket, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
@@ -42,16 +42,40 @@ export default function EventDetail() {
     enabled: !!eventId,
   });
 
+  const [selectedTicketTypeId, setSelectedTicketTypeId] = useState("");
+
+  const { data: ticketTypes = [] } = useQuery({
+    queryKey: ["ticket-types-public", eventId],
+    queryFn: () => base44.entities.EventTicketType.filter({ event_id: eventId, is_active: true }, "sort_order"),
+    enabled: !!eventId,
+  });
+
   useEffect(() => {
     if (rsvps.length) { setRsvpStatus(rsvps[0].rsvp_status); setExistingRsvp(rsvps[0]); }
   }, [rsvps]);
 
   const handleRsvp = async (status) => {
     if (!user) return base44.auth.redirectToLogin();
+    const selectedTicket = ticketTypes.find((t) => t.id === selectedTicketTypeId);
+    const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+    const rsvpData = {
+      event_id: eventId,
+      user_email: user.email,
+      rsvp_status: status,
+      ticket_type_id: selectedTicket?.id || null,
+      ticket_type_name: selectedTicket?.name || null,
+      ticket_price: selectedTicket?.price || 0,
+      attendee_name: user.full_name,
+      confirmation_code: confCode,
+    };
     if (existingRsvp) {
-      await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: status });
+      await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: status, ticket_type_id: rsvpData.ticket_type_id, ticket_type_name: rsvpData.ticket_type_name, ticket_price: rsvpData.ticket_price });
     } else {
-      await base44.entities.EventRSVP.create({ event_id: eventId, user_email: user.email, rsvp_status: status });
+      await base44.entities.EventRSVP.create(rsvpData);
+      // Increment tickets_sold on ticket type
+      if (selectedTicket) {
+        await base44.entities.EventTicketType.update(selectedTicket.id, { tickets_sold: (selectedTicket.tickets_sold || 0) + 1 });
+      }
     }
     setRsvpStatus(status);
   };
@@ -109,7 +133,58 @@ export default function EventDetail() {
         {event.location_text && <span className="text-sm text-black/40">{event.location_text}</span>}
       </div>
 
-      <div className="flex gap-3 mt-6 flex-wrap">
+      {/* Ticket type selector */}
+      {ticketTypes.length > 0 && !existingRsvp && (
+        <div className="mt-6 p-4 border border-black/10 rounded-2xl bg-black/[0.02]">
+          <p className="text-xs font-semibold text-black/50 uppercase tracking-wider mb-3 flex items-center gap-1.5">
+            <Ticket className="w-3.5 h-3.5" /> Select Ticket Type
+          </p>
+          <div className="space-y-2">
+            {ticketTypes.map((tt) => {
+              const sold = tt.tickets_sold || 0;
+              const isFull = tt.capacity && sold >= tt.capacity;
+              return (
+                <label key={tt.id} className={`flex items-center justify-between p-3 rounded-xl border cursor-pointer transition-all ${
+                  selectedTicketTypeId === tt.id
+                    ? "border-[#144fd9] bg-[#144fd9]/5"
+                    : isFull ? "border-black/8 opacity-50 cursor-not-allowed" : "border-black/10 hover:border-black/25"
+                }`}>
+                  <div className="flex items-center gap-3">
+                    <input
+                      type="radio"
+                      name="ticket_type"
+                      value={tt.id}
+                      disabled={isFull}
+                      checked={selectedTicketTypeId === tt.id}
+                      onChange={() => setSelectedTicketTypeId(tt.id)}
+                      className="accent-[#144fd9]"
+                    />
+                    <div>
+                      <p className="text-sm font-medium">{tt.name}</p>
+                      {tt.description && <p className="text-xs text-black/40">{tt.description}</p>}
+                      {tt.capacity && <p className="text-xs text-black/30">{isFull ? "Sold out" : `${tt.capacity - sold} spots left`}</p>}
+                    </div>
+                  </div>
+                  <span className={`text-sm font-semibold ${tt.price === 0 ? "text-[#00bf63]" : "text-[#144fd9]"}`}>
+                    {tt.price === 0 ? "Free" : `$${tt.price}`}
+                  </span>
+                </label>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {existingRsvp && (
+        <div className="mt-6 flex items-center gap-2 text-sm text-[#00bf63] bg-green-50 rounded-xl px-4 py-3 border border-green-100">
+          <CheckCircle2 className="w-4 h-4" />
+          You're {rsvpStatus === "going" ? "attending" : "interested in"} this event.
+          {existingRsvp.ticket_type_name && <span className="text-black/50 ml-1">· {existingRsvp.ticket_type_name}</span>}
+          {existingRsvp.confirmation_code && <span className="font-mono text-xs bg-black/5 px-2 py-0.5 rounded ml-1">{existingRsvp.confirmation_code}</span>}
+        </div>
+      )}
+
+      <div className="flex gap-3 mt-4 flex-wrap">
         {event.registration_link && (
           <a href={event.registration_link} target="_blank" rel="noopener noreferrer">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
@@ -117,12 +192,21 @@ export default function EventDetail() {
             </Button>
           </a>
         )}
-        <Button variant={rsvpStatus === "going" ? "default" : "outline"} className="rounded-full" onClick={() => handleRsvp("going")}>
-          Going {goingCount > 0 && `(${goingCount})`}
-        </Button>
-        <Button variant={rsvpStatus === "interested" ? "default" : "outline"} className="rounded-full" onClick={() => handleRsvp("interested")}>
-          Interested {interestedCount > 0 && `(${interestedCount})`}
-        </Button>
+        {!existingRsvp && (
+          <Button
+            variant="default"
+            className="rounded-full bg-[#144fd9] hover:bg-[#144fd9]/90"
+            onClick={() => handleRsvp("going")}
+            disabled={ticketTypes.length > 0 && !selectedTicketTypeId}
+          >
+            <Ticket className="w-4 h-4 mr-1" /> Register / RSVP {goingCount > 0 && `(${goingCount})`}
+          </Button>
+        )}
+        {!existingRsvp && (
+          <Button variant={rsvpStatus === "interested" ? "default" : "outline"} className="rounded-full" onClick={() => handleRsvp("interested")}>
+            Interested {interestedCount > 0 && `(${interestedCount})`}
+          </Button>
+        )}
       </div>
 
       {event.description && (
