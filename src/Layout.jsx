@@ -74,7 +74,7 @@ export default function Layout({ children, currentPageName }) {
         setUser(me);
         // Gate: check if user has an approved MemberProfile
         const PUBLIC_PAGES = ["Home", "Apply", "PendingApproval", "Join", "About", "Contact"];
-        if (!PUBLIC_PAGES.includes(currentPageName)) {
+        if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
           const bypassCode = localStorage.getItem("gainpower_bypass_code");
           if (!bypassCode) {
