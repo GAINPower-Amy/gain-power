@@ -80,11 +80,7 @@ export default function Layout({ children, currentPageName }) {
           if (!bypassCode) {
             const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
             const profile = profiles[0];
-            if (!profile || profile.status === "pending_approval") {
-              window.location.href = "/PendingApproval";
-              return;
-            }
-            if (profile.status === "denied") {
+            if (profile && profile.status === "pending_approval") {
               base44.auth.logout("/Apply");
               return;
             }
