@@ -4,7 +4,6 @@ import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Clock, Tag, BookOpen } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import PageMeta from "../components/shared/PageMeta";
 
 const CATEGORY_COLORS = {
@@ -108,28 +107,10 @@ export default function GuideDetail() {
             className="w-full rounded-2xl mb-10 object-cover max-h-96 shadow-sm border border-black/5"
           />
         )}
-        <div className="text-lg">
-          <ReactMarkdown
-            components={{
-              h1: ({node, ...props}) => <h1 className="text-3xl font-black uppercase tracking-tight mt-12 mb-6" {...props} />,
-              h2: ({node, ...props}) => <h2 className="text-2xl font-bold tracking-tight mt-10 mb-4 text-black" {...props} />,
-              h3: ({node, ...props}) => <h3 className="text-xl font-bold tracking-tight mt-8 mb-3 text-black" {...props} />,
-              p: ({node, ...props}) => <p className="mb-6 leading-relaxed text-black/80" {...props} />,
-              ul: ({node, ...props}) => <ul className="list-disc pl-6 mb-6 space-y-2 text-black/80 marker:text-black/30" {...props} />,
-              ol: ({node, ...props}) => <ol className="list-decimal pl-6 mb-6 space-y-2 text-black/80 marker:text-black/30 marker:font-medium" {...props} />,
-              li: ({node, ...props}) => <li className="pl-1" {...props} />,
-              a: ({node, ...props}) => <a className="text-[#144fd9] hover:underline font-medium decoration-2 underline-offset-4" {...props} />,
-              blockquote: ({node, ...props}) => <blockquote className="border-l-4 border-[#12ccf7] bg-[#12ccf7]/5 pl-6 pr-4 py-4 rounded-r-xl my-8 text-black/70 italic" {...props} />,
-              strong: ({node, ...props}) => <strong className="font-bold text-black" {...props} />,
-              code: ({node, inline, ...props}) => inline 
-                ? <code className="bg-black/5 text-black/80 px-1.5 py-0.5 rounded-md text-sm font-mono" {...props} />
-                : <pre className="bg-black/5 border border-black/5 text-black/80 p-5 rounded-xl overflow-x-auto text-sm font-mono my-6"><code {...props} /></pre>,
-              img: ({node, ...props}) => <img className="w-full rounded-xl my-8 object-cover border border-black/5 shadow-sm" {...props} />
-            }}
-          >
-            {guide.body || ""}
-          </ReactMarkdown>
-        </div>
+        <div 
+          className="prose prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-[#144fd9] prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-p:leading-relaxed prose-li:marker:text-black/30 prose-blockquote:border-l-4 prose-blockquote:border-[#12ccf7] prose-blockquote:bg-[#12ccf7]/5 prose-blockquote:py-2 prose-blockquote:pr-4 prose-blockquote:pl-6 prose-blockquote:rounded-r-xl prose-blockquote:font-normal prose-blockquote:not-italic"
+          dangerouslySetInnerHTML={{ __html: guide.body || "" }} 
+        />
       </div>
 
       {/* CTA */}
