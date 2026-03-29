@@ -176,6 +176,15 @@ export default function DirectoryConsultants() {
     return result;
   }, [orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
 
+  const valuesOptions = [
+    { value: "values_pro_democracy", label: "Pro-Democracy" },
+    { value: "values_reproductive_freedom", label: "Reproductive Freedom" },
+    { value: "values_union_friendly", label: "Union-Friendly" },
+    { value: "values_climate_action", label: "Climate Action" },
+    { value: "values_racial_justice", label: "Racial Justice" },
+    { value: "values_gender_equity", label: "Gender Equity" },
+  ];
+
   const activeFilters = [
     selectedLocations.length > 0,
     selectedSpecialties.length > 0,
@@ -262,6 +271,7 @@ export default function DirectoryConsultants() {
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
+          values={valuesOptions}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -269,6 +279,7 @@ export default function DirectoryConsultants() {
           selectedStates={selectedStates}
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
+          selectedValues={activeValues}
           verifiedOnly={verifiedOnly}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
@@ -277,6 +288,7 @@ export default function DirectoryConsultants() {
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
+          onValueChange={toggleValue}
           onVerifiedChange={setVerifiedOnly}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}

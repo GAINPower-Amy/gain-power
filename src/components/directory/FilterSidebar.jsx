@@ -43,6 +43,7 @@ export default function FilterSidebar({
   states = [],
   constituencies = [],
   tactics = [],
+  values = [],
   selectedLocations = [],
   selectedSizes = [],
   selectedSpecialties = [],
@@ -50,6 +51,7 @@ export default function FilterSidebar({
   selectedStates = [],
   selectedConstituencies = [],
   selectedTactics = [],
+  selectedValues = [],
   verifiedOnly = false,
   onLocationChange,
   onSizeChange,
@@ -58,6 +60,7 @@ export default function FilterSidebar({
   onStateChange,
   onConstituencyChange,
   onTacticChange,
+  onValueChange,
   onVerifiedChange,
   onReset,
   activeFiltersCount = 0,
@@ -167,6 +170,16 @@ export default function FilterSidebar({
             items={tactics}
             selected={selectedTactics}
             onToggle={onTacticChange}
+          />
+        )}
+
+        {/* Values Alignment */}
+        {values && values.length > 0 && (
+          <FilterSection
+            title="Values Alignment"
+            items={values}
+            selected={selectedValues}
+            onToggle={onValueChange}
           />
         )}
 

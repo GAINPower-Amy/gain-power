@@ -150,6 +150,15 @@ export default function DirectoryNonprofits() {
     return result;
   }, [orgs, search, selectedLocations, selectedSpecialties, activeValues, sortBy]);
 
+  const valuesOptions = [
+    { value: "values_pro_democracy", label: "Pro-Democracy" },
+    { value: "values_reproductive_freedom", label: "Reproductive Freedom" },
+    { value: "values_union_friendly", label: "Union-Friendly" },
+    { value: "values_climate_action", label: "Climate Action" },
+    { value: "values_racial_justice", label: "Racial Justice" },
+    { value: "values_gender_equity", label: "Gender Equity" },
+  ];
+
   const activeFilters = [
     selectedLocations.length > 0,
     selectedSpecialties.length > 0,
@@ -216,6 +225,7 @@ export default function DirectoryNonprofits() {
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
+          values={valuesOptions}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -223,6 +233,7 @@ export default function DirectoryNonprofits() {
           selectedStates={selectedStates}
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
+          selectedValues={activeValues}
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
@@ -231,6 +242,7 @@ export default function DirectoryNonprofits() {
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
+          onValueChange={toggleValue}
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}

@@ -157,6 +157,15 @@ export default function DirectoryCampaigns() {
     return result;
   }, [orgs, search, campaignType, selectedLocations, selectedSpecialties, activeValues, sortBy]);
 
+  const valuesOptions = [
+    { value: "values_pro_democracy", label: "Pro-Democracy" },
+    { value: "values_reproductive_freedom", label: "Reproductive Freedom" },
+    { value: "values_union_friendly", label: "Union-Friendly" },
+    { value: "values_climate_action", label: "Climate Action" },
+    { value: "values_racial_justice", label: "Racial Justice" },
+    { value: "values_gender_equity", label: "Gender Equity" },
+  ];
+
   const activeFilters = [
     campaignType !== "all",
     selectedLocations.length > 0,
@@ -225,6 +234,7 @@ export default function DirectoryCampaigns() {
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
+          values={valuesOptions}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -232,6 +242,7 @@ export default function DirectoryCampaigns() {
           selectedStates={selectedStates}
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
+          selectedValues={activeValues}
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
@@ -240,6 +251,7 @@ export default function DirectoryCampaigns() {
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
+          onValueChange={toggleValue}
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
