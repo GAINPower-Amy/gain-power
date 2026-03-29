@@ -6,8 +6,6 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
 
-const stripePromise = loadStripe(Deno.env.get('STRIPE_PUBLISHABLE_KEY'));
-
 function CheckoutForm({ product, org }) {
   const stripe = useStripe();
   const elements = useElements();
@@ -161,6 +159,7 @@ export default function CheckoutPage() {
   const [org, setOrg] = useState(null);
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
+  const [stripePromise, setStripePromise] = useState(null);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -193,6 +192,11 @@ export default function CheckoutPage() {
           return;
         }
 
+        const configRes = await base44.functions.invoke('getStripeConfig', {});
+        if (configRes.data?.publishable_key) {
+          setStripePromise(loadStripe(configRes.data.publishable_key));
+        }
+
         setProduct(products[0]);
         setOrg(orgs[0]);
       } catch (error) {
@@ -213,11 +217,17 @@ export default function CheckoutPage() {
     );
   }
 
-  if (!product || !org) {
+  if (!product || !org || !stripePromise) {
     return (
-      <div className="max-w-md mx-auto px-4 py-20 text-center">
-        <AlertCircle className="w-8 h-8 text-red-500 mx-auto mb-2" />
-        <p className="text-slate-600">Invalid checkout session. Please try again.</p>
+      <div className="max-w-md mx-auto px-4 py-20 flex flex-col items-center justify-center">
+        {!product || !org ? (
+          <>
+            <AlertCircle className="w-8 h-8 text-red-500 mb-2" />
+            <p className="text-slate-600">Invalid checkout session. Please try again.</p>
+          </>
+        ) : (
+          <Loader2 className="w-6 h-6 animate-spin text-slate-400" />
+        )}
       </div>
     );
   }
