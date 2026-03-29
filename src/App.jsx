@@ -46,6 +46,7 @@ import ConsultantCompare from './pages/ConsultantCompare';
 import RateSheet from './pages/RateSheet';
 import WhyListYourOrg from './pages/WhyListYourOrg';
 import JobApplications from './pages/JobApplications';
+import Posts from './pages/Posts';
 import InterviewScheduler from './pages/InterviewScheduler';
 import InterviewFeedback from './pages/InterviewFeedback';
 
@@ -282,6 +283,11 @@ const AuthenticatedApp = () => {
       <Route path="/JobApplications" element={<JobApplications />} />
       <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
       <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
+      <Route path="/Posts" element={
+        <LayoutWrapper currentPageName="Posts">
+          <Posts />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );
