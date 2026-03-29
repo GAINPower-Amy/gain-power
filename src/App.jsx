@@ -10,6 +10,7 @@ import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
 import LearningDashboard from './pages/LearningDashboard';
+import Directory from './pages/Directory';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
 import DirectoryConsultants from './pages/DirectoryConsultants';
@@ -123,6 +124,11 @@ const AuthenticatedApp = () => {
       <Route path="/member/:slug" element={
         <LayoutWrapper currentPageName="MemberProfileView">
           {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
+      <Route path="/Directory" element={
+        <LayoutWrapper currentPageName="Directory">
+          <Directory />
         </LayoutWrapper>
       } />
       <Route path="/DirectoryCampaigns" element={
