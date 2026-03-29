@@ -77,22 +77,47 @@ export default function Layout({ children, currentPageName }) {
         const me = await base44.auth.me();
         setUser(me);
         // Gate: check if user has an approved MemberProfile
-        const PUBLIC_PAGES = ["Home"];
+        const PUBLIC_PAGES = [
+          "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
+          "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
+          "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
+          "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
+          "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
+          "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
+          "ThoughtLeadership", "ThoughtLeadershipDetail"
+        ];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
           const bypassCode = localStorage.getItem("gainpower_bypass_code");
           if (!bypassCode) {
             const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
             const profile = profiles[0];
-            if (profile && profile.status === "pending_approval") {
-              base44.auth.logout("/Apply");
+            
+            if (!profile && currentPageName !== "Apply") {
+              navigate("/Apply");
+              setIsCheckingAuth(false);
+              return;
+            } else if (profile && profile.status === "pending_approval" && currentPageName !== "PendingApproval") {
+              navigate("/PendingApproval");
+              setIsCheckingAuth(false);
               return;
             }
           }
         }
-      } else if (currentPageName !== "Home") {
-        base44.auth.redirectToLogin(window.location.href);
-        return; // Stop checking/rendering
+      } else {
+        const PUBLIC_PAGES = [
+          "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
+          "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
+          "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
+          "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
+          "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
+          "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
+          "ThoughtLeadership", "ThoughtLeadershipDetail"
+        ];
+        if (!PUBLIC_PAGES.includes(currentPageName)) {
+          base44.auth.redirectToLogin(window.location.href);
+          return; // Stop checking/rendering
+        }
       }
       setIsCheckingAuth(false);
     })();
