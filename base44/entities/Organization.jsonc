@@ -70,9 +70,10 @@
       "type": "string",
       "enum": [
         "national",
-        "regional",
         "state",
-        "local"
+        "district",
+        "county",
+        "city"
       ],
       "description": "Geographic scope of work"
     },
