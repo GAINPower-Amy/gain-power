@@ -7,25 +7,39 @@ import { toast } from "sonner";
 
 const PRODUCTS = [
   {
-    title: "Regular Job Post",
-    price: 74,
+    title: "30-Day Job Posting",
+    price: 149,
     duration: "30 days",
     stripe_id: "prod_UE3Zp9fABFCoPX",
-    features: ["Standard job listing", "Career center + website", "Basic SEO"]
-  },
-  {
-    title: "Featured Job",
-    price: 449,
-    duration: "60 days",
-    stripe_id: "prod_UE3Z0iALdza4XM",
-    features: ["Featured placement", "Newsletter feature (31K+)", "Social promotion (50K+)", "Extended listing"]
+    features: ["Standard job listing", "Syndicate job to Google", "Find candidates of all backgrounds"]
   },
   {
     title: "Job Flash Package",
     price: 199,
     duration: "30 days",
     stripe_id: "prod_UE3ZHo6Jc76rj0",
-    features: ["Email to 20K professionals", "Standard listing", "High search ranking"]
+    features: ["Email to 22K+ professionals", "Standard listing", "High search ranking"]
+  },
+  {
+    title: "Premium Job Flash Package",
+    price: 349,
+    duration: "30 days",
+    stripe_id: "",
+    features: ["Includes Job Flash", "Sticks high in search results", "Highlighted job post"]
+  },
+  {
+    title: "Featured Job",
+    price: 449,
+    duration: "60 days",
+    stripe_id: "prod_UE3Z0iALdza4XM",
+    features: ["Featured placement", "Newsletter feature (31K+)", "Social promotion (50K+)", "Shared on Substack & Google Group"]
+  },
+  {
+    title: "Ultimate Recruitment Package",
+    price: 549,
+    duration: "60 days",
+    stripe_id: "",
+    features: ["Premium Job Flash included", "TalentBoost upgrade", "Distributed to 1,000+ job boards"]
   }
 ];
 

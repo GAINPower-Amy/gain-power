@@ -26,9 +26,9 @@ const PLANS = [
   },
   {
     id: "individual_monthly",
-    name: "Individual",
-    price: 10,
-    period: "month",
+    name: "Premium",
+    price: 89.99,
+    period: "year",
     description: "Full access for active professionals",
     features: [
       "Everything in Free",
@@ -38,23 +38,23 @@ const PLANS = [
       "Advanced search & filters",
       "Priority in directory",
     ],
-    cta: "Upgrade to Monthly",
+    cta: "Upgrade to Premium",
     color: "border-blue-500",
-    badge: "Most Flexible",
+    badge: "Most Popular",
   },
   {
     id: "individual_annual",
-    name: "Individual Annual",
-    price: 96,
+    name: "Professional",
+    price: 249.99,
     period: "year",
-    description: "Best value — save 20% vs monthly",
+    description: "Maximum visibility and features",
     features: [
-      "Everything in Individual",
-      "Save $24/year",
+      "Everything in Premium",
+      "Highest directory priority",
       "Early access to new features",
-      "Annual member badge",
+      "Professional member badge",
     ],
-    cta: "Upgrade to Annual",
+    cta: "Upgrade to Professional",
     color: "border-black",
     badge: "Best Value",
   },
@@ -62,8 +62,8 @@ const PLANS = [
 
 const PLAN_LABELS = {
   free: "Free",
-  individual_monthly: "Individual Monthly",
-  individual_annual: "Individual Annual",
+  individual_monthly: "Premium",
+  individual_annual: "Professional",
 };
 
 export default function MembershipManagement() {
@@ -94,7 +94,7 @@ export default function MembershipManagement() {
       const expiresAt = planId === "individual_annual"
         ? new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()).toISOString()
         : planId === "individual_monthly"
-        ? new Date(now.getFullYear(), now.getMonth() + 1, now.getDate()).toISOString()
+        ? new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()).toISOString()
         : null;
 
       const plan = PLANS.find(p => p.id === planId);
