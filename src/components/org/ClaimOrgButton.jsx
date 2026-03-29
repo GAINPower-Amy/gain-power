@@ -4,15 +4,6 @@ import { Button } from "@/components/ui/button";
 import { Shield, CheckCircle2, Clock } from "lucide-react";
 import { toast } from "sonner";
 
-function getDomain(url) {
-  try {
-    const u = new URL(url.startsWith("http") ? url : `https://${url}`);
-    return u.hostname.replace(/^www\./, "");
-  } catch {
-    return null;
-  }
-}
-
 export default function ClaimOrgButton({ org, user }) {
   const [loading, setLoading] = useState(false);
 
@@ -35,14 +26,6 @@ export default function ClaimOrgButton({ org, user }) {
   }
 
   if (org.claim_status === "approved") return null;
-
-  // Check if user's email domain matches org website
-  if (!org.website) return null;
-  const orgDomain = getDomain(org.website);
-  if (!orgDomain) return null;
-
-  const userDomain = user.email.split("@")[1];
-  if (!userDomain || userDomain !== orgDomain) return null;
 
   const handleClaim = async () => {
     setLoading(true);

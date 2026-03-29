@@ -213,11 +213,14 @@ export default function AdminDashboard() {
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
   const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length + pendingClaims.length;
 
-  const handleApproveClaim = async (orgId) => {
-    await base44.entities.Organization.update(orgId, { claim_status: "approved", is_verified: true });
+  const handleApproveClaim = async (org) => {
+    await base44.entities.Organization.update(org.id, { claim_status: "approved", is_verified: true });
+    if (org.claimed_by_email) {
+      await base44.entities.OrgMembership.create({ org_id: org.id, user_email: org.claimed_by_email, org_role: "owner" });
+    }
     queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
     queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
-    toast.success("Claim approved — organization is now verified");
+    toast.success("Claim approved — organization is now verified and user is owner");
   };
 
   const handleDenyClaim = async (orgId) => {
@@ -631,7 +634,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <Link to={`/org/${org.slug || org.id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
-                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveClaim(org.id)}>
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveClaim(org)}>
                         <CheckCircle2 className="w-4 h-4 mr-1" /> Approve & Verify
                       </Button>
                       <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyClaim(org.id)}>
