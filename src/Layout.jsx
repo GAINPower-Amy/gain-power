@@ -344,6 +344,7 @@ export default function Layout({ children, currentPageName }) {
               <h4 className="font-semibold text-sm mb-3">Organization</h4>
               <div className="space-y-2">
                 <Link to={createPageUrl("About")} className="block text-sm text-white/50 hover:text-white">About</Link>
+                <Link to={createPageUrl("WhyListYourOrg")} className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
                 <Link to={createPageUrl("Contact")} className="block text-sm text-white/50 hover:text-white">Contact</Link>
                 <Link to={createPageUrl("RateSheet")} className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
                 <Link to={createPageUrl("Join")} className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>

@@ -44,6 +44,7 @@ import OrgJobDashboard from './pages/OrgJobDashboard';
 import OrgMembershipUpgrade from './pages/OrgMembershipUpgrade';
 import ConsultantCompare from './pages/ConsultantCompare';
 import RateSheet from './pages/RateSheet';
+import WhyListYourOrg from './pages/WhyListYourOrg';
 import JobApplications from './pages/JobApplications';
 import InterviewScheduler from './pages/InterviewScheduler';
 import InterviewFeedback from './pages/InterviewFeedback';
@@ -146,6 +147,11 @@ const AuthenticatedApp = () => {
       <Route path="/RateSheet" element={
         <LayoutWrapper currentPageName="RateSheet">
           <RateSheet />
+        </LayoutWrapper>
+      } />
+      <Route path="/WhyListYourOrg" element={
+        <LayoutWrapper currentPageName="WhyListYourOrg">
+          <WhyListYourOrg />
         </LayoutWrapper>
       } />
       <Route path="/VendorDashboard" element={
