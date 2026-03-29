@@ -21,10 +21,10 @@ export default function WhyListYourOrg() {
             For Organizations & Vendors
           </div>
           <h1 className="text-4xl md:text-6xl font-bold tracking-tight mb-6">
-            Amplify Your Impact.<br />Grow Your Organization.
+            More Than Just Hiring.<br />An Interconnected Ecosystem.
           </h1>
-          <p className="text-lg md:text-xl text-white/70 mb-10 max-w-2xl mx-auto">
-            Join the premier directory for the pro-democracy ecosystem. Connect with donors, recruit top talent, find new clients, and engage volunteers.
+          <p className="text-lg md:text-xl text-white/70 mb-10 max-w-3xl mx-auto">
+            Many organizations initially join our database as employers, but GAIN Power is a fully interconnected ecosystem. A complete directory page unlocks powerful ways to engage donors, recruit top talent, win clients, and mobilize volunteers and activists—all in one centralized platform.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to={createPageUrl("Join")}>
