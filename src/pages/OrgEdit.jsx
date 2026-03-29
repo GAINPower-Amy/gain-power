@@ -68,7 +68,7 @@ export default function OrgEdit() {
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    org_name: "", org_type: "", slug: "", tagline: "", about: "", website: "",
+    org_name: "", org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
     primary_location: "", remote_only: false, contact_email: "", show_contact_email: false,
     social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
     categories: [], tags: [], share_image: "",
@@ -244,6 +244,7 @@ export default function OrgEdit() {
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Location & Contact</h2>
           <Input placeholder="Website URL" value={form.website} onChange={(e) => updateField("website", e.target.value)} className="rounded-lg" />
+          <Input placeholder="Donation Page URL (Premium only)" value={form.donate_url || ""} onChange={(e) => updateField("donate_url", e.target.value)} className="rounded-lg" />
           <Input placeholder="Primary Location (City, State)" value={form.primary_location} onChange={(e) => updateField("primary_location", e.target.value)} className="rounded-lg" />
           <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.remote_only} onCheckedChange={(v) => updateField("remote_only", v)} /> Remote Only</label>
           <Input placeholder="Contact Email" value={form.contact_email} onChange={(e) => updateField("contact_email", e.target.value)} className="rounded-lg" />

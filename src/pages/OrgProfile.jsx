@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
   Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Quote, Phone, Star, ThumbsUp
+  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -301,6 +301,13 @@ export default function OrgProfile() {
                   <a href={org.website} target="_blank" rel="noopener noreferrer">
                     <Button variant="outline" size="sm" className="rounded-full">
                       <Globe className="w-4 h-4 mr-1.5" /> Website
+                    </Button>
+                  </a>
+                )}
+                {paid && org.donate_url && (
+                  <a href={org.donate_url} target="_blank" rel="noopener noreferrer">
+                    <Button className="bg-black text-white hover:bg-black/80 rounded-full" size="sm">
+                      <DollarSign className="w-4 h-4 mr-1.5" /> Donate
                     </Button>
                   </a>
                 )}
