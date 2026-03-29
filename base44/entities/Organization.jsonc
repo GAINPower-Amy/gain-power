@@ -211,6 +211,10 @@
       "type": "boolean",
       "default": false
     },
+    "unionized_workforce": {
+      "type": "boolean",
+      "default": false
+    },
     "is_verified": {
       "type": "boolean",
       "default": false

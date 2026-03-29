@@ -74,7 +74,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, hidden_tabs: [],
+    women_owned: false, bipoc_owned: false, unionized_workforce: false, hidden_tabs: [],
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -160,6 +160,10 @@ export default function OrgEdit() {
       </Link>
 
       <h1 className="text-2xl font-bold mb-8">{orgId ? "Edit Organization" : "New Organization"}</h1>
+
+      <div className="bg-blue-50 text-blue-800 p-4 rounded-xl text-sm mb-6">
+        <strong>Note:</strong> All information provided in this form is based on public information (similar to what you might put on your website, LinkedIn, or Facebook page) and will be displayed publicly on your organization's profile.
+      </div>
 
       <div className="space-y-6">
         {/* Basic Info */}
@@ -485,6 +489,7 @@ export default function OrgEdit() {
           <h2 className="font-semibold border-b border-black/10 pb-2">Identity</h2>
           <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.women_owned} onCheckedChange={(v) => updateField("women_owned", v)} /> Women-Owned</label>
           <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.bipoc_owned} onCheckedChange={(v) => updateField("bipoc_owned", v)} /> BIPOC-Owned</label>
+          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce} onCheckedChange={(v) => updateField("unionized_workforce", v)} /> Unionized Workforce</label>
         </div>
 
         {/* Values */}
