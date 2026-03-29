@@ -74,7 +74,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, unionized_workforce: false, hidden_tabs: [],
+    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [],
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -512,8 +512,14 @@ export default function OrgEdit() {
         {/* Availability Status */}
         {VENDOR_ORG_TYPES.has(form.org_type) && (
           <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Client Availability</h2>
-            <p className="text-xs text-black/40">Let potential clients know your current availability for new projects.</p>
+            <h2 className="font-semibold border-b border-black/10 pb-2">Client Preferences & Availability</h2>
+            
+            <label className="flex items-center gap-2 text-sm bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+              <Checkbox checked={form.progressive_clients_only} onCheckedChange={(v) => updateField("progressive_clients_only", v)} /> 
+              <span className="font-medium text-blue-900">We work exclusively with Democratic and progressive clients</span>
+            </label>
+            
+            <p className="text-xs text-black/40 mt-4 mb-2">Let potential clients know your current availability for new projects.</p>
             <div className="flex flex-wrap gap-3">
               {[
                 { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },

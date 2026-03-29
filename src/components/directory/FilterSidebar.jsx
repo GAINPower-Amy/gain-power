@@ -53,6 +53,7 @@ export default function FilterSidebar({
   selectedTactics = [],
   selectedValues = [],
   verifiedOnly = false,
+  progressiveClientsOnly = false,
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
@@ -62,6 +63,7 @@ export default function FilterSidebar({
   onTacticChange,
   onValueChange,
   onVerifiedChange,
+  onProgressiveClientsChange,
   onReset,
   activeFiltersCount = 0,
 }) {
@@ -194,7 +196,11 @@ export default function FilterSidebar({
         )}
 
         {/* Verified Checkbox */}
-        <div className="border-t border-black/8 pt-4">
+        <div className="border-t border-black/8 pt-4 space-y-3">
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
+            <span className="text-black/70">Democratic/Progressive Clients Only</span>
+          </label>
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <Checkbox checked={verifiedOnly} onCheckedChange={onVerifiedChange} />
             <span className="text-black/70">Verified Only</span>

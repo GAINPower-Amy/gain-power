@@ -215,6 +215,11 @@
       "type": "boolean",
       "default": false
     },
+    "progressive_clients_only": {
+      "type": "boolean",
+      "default": false,
+      "description": "Works only with Democratic and progressive clients"
+    },
     "is_verified": {
       "type": "boolean",
       "default": false

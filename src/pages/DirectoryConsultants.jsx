@@ -27,6 +27,7 @@ export default function DirectoryConsultants() {
   const [selectedConstituencies, setSelectedConstituencies] = useState([]);
   const [selectedTactics, setSelectedTactics] = useState([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [progressiveClientsOnly, setProgressiveClientsOnly] = useState(false);
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
   const [bipocOwned, setBipocOwned] = useState(false);
@@ -154,6 +155,7 @@ export default function DirectoryConsultants() {
     if (selectedTactics.length > 0) result = result.filter((o) => o.tactics_programs?.some((t) => selectedTactics.includes(t)));
     if (remoteOnly) result = result.filter((o) => o.remote_only);
     if (verifiedOnly) result = result.filter((o) => o.is_verified);
+    if (progressiveClientsOnly) result = result.filter((o) => o.progressive_clients_only);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
@@ -175,7 +177,7 @@ export default function DirectoryConsultants() {
       }
     });
     return result;
-  }, [orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
+  }, [orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, activeValues, sortBy]);
 
   const valuesOptions = [
     { value: "values_pro_democracy", label: "Pro-Democracy" },
@@ -195,6 +197,7 @@ export default function DirectoryConsultants() {
     selectedTactics.length > 0,
     remoteOnly,
     verifiedOnly,
+    progressiveClientsOnly,
     womenOwned,
     bipocOwned,
     activeValues.length > 0,
@@ -209,6 +212,7 @@ export default function DirectoryConsultants() {
     setSelectedTactics([]);
     setRemoteOnly(false);
     setVerifiedOnly(false);
+    setProgressiveClientsOnly(false);
     setWomenOwned(false);
     setBipocOwned(false);
     setActiveValues([]);
@@ -282,6 +286,7 @@ export default function DirectoryConsultants() {
           selectedTactics={selectedTactics}
           selectedValues={activeValues}
           verifiedOnly={verifiedOnly}
+          progressiveClientsOnly={progressiveClientsOnly}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onSpecialtyChange={toggleSpecialty}
@@ -291,6 +296,7 @@ export default function DirectoryConsultants() {
           onTacticChange={toggleTactic}
           onValueChange={toggleValue}
           onVerifiedChange={setVerifiedOnly}
+          onProgressiveClientsChange={setProgressiveClientsOnly}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
         />

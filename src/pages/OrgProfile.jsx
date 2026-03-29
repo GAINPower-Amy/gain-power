@@ -519,6 +519,11 @@ export default function OrgProfile() {
                           🤝 Unionized Workforce
                         </Badge>
                       )}
+                      {org.progressive_clients_only && (
+                        <Badge className="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium px-3 py-1.5 w-fit">
+                          💙 Democratic & Progressive Clients Only
+                        </Badge>
+                      )}
                     </div>
                   </div>
                 )}
