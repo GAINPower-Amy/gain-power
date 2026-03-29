@@ -42,6 +42,31 @@
       ],
       "description": "Legal structure of the organization"
     },
+    "founding_year": {
+      "type": "string",
+      "description": "Year the organization was founded"
+    },
+    "team_size": {
+      "type": "string",
+      "enum": [
+        "1-10",
+        "11-50",
+        "51-200",
+        "201-500",
+        "500+"
+      ],
+      "description": "Approximate team size / employee count"
+    },
+    "budget_scale": {
+      "type": "string",
+      "enum": [
+        "under_1m",
+        "1m_to_5m",
+        "5m_to_20m",
+        "20m_plus"
+      ],
+      "description": "Approximate annual budget / revenue scale"
+    },
     "slug": {
       "type": "string",
       "description": "URL-friendly slug"

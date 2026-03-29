@@ -36,6 +36,13 @@ const ORG_TYPE_LABELS = {
   other: "Other",
 };
 
+const BUDGET_SCALE_LABELS = {
+  "under_1m": "Under $1M",
+  "1m_to_5m": "$1M - $5M",
+  "5m_to_20m": "$5M - $20M",
+  "20m_plus": "$20M+",
+};
+
 const LEGAL_STRUCTURE_LABELS = {
   "501c3": "501(c)(3)",
   "501c4": "501(c)(4)",
@@ -460,6 +467,34 @@ export default function OrgProfile() {
               </div>
               
               <div className="space-y-6">
+                
+                {/* Organizational Scale / Details */}
+                {(org.founding_year || org.team_size || org.budget_scale) && (
+                  <div>
+                    <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Organization Details</h3>
+                    <div className="flex flex-col gap-2">
+                      {org.founding_year && (
+                        <div className="flex justify-between items-center bg-black/[0.02] p-2 rounded-md border border-black/5 text-sm">
+                          <span className="text-black/60">Founded</span>
+                          <span className="font-medium">{org.founding_year}</span>
+                        </div>
+                      )}
+                      {org.team_size && (
+                        <div className="flex justify-between items-center bg-black/[0.02] p-2 rounded-md border border-black/5 text-sm">
+                          <span className="text-black/60">Team Size</span>
+                          <span className="font-medium">{org.team_size} employees</span>
+                        </div>
+                      )}
+                      {org.budget_scale && (
+                        <div className="flex justify-between items-center bg-black/[0.02] p-2 rounded-md border border-black/5 text-sm">
+                          <span className="text-black/60">Budget</span>
+                          <span className="font-medium">{BUDGET_SCALE_LABELS[org.budget_scale]}</span>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                )}
+
                 {(org.women_owned || org.bipoc_owned || org.is_verified) && (
                   <div>
                     <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Identity</h3>

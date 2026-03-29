@@ -178,6 +178,37 @@ export default function OrgEdit() {
               </SelectContent>
             </Select>
           </div>
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <Label>Founding Year <span className="text-black/40 font-normal">(optional)</span></Label>
+              <Input placeholder="e.g. 2015" value={form.founding_year || ""} onChange={(e) => updateField("founding_year", e.target.value)} className="mt-1 rounded-lg" />
+            </div>
+            <div>
+              <Label>Team Size <span className="text-black/40 font-normal">(optional)</span></Label>
+              <Select value={form.team_size || ""} onValueChange={(v) => updateField("team_size", v)}>
+                <SelectTrigger className="mt-1"><SelectValue placeholder="Select size" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="1-10">1-10 employees</SelectItem>
+                  <SelectItem value="11-50">11-50 employees</SelectItem>
+                  <SelectItem value="51-200">51-200 employees</SelectItem>
+                  <SelectItem value="201-500">201-500 employees</SelectItem>
+                  <SelectItem value="500+">500+ employees</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Budget / Revenue <span className="text-black/40 font-normal">(optional)</span></Label>
+              <Select value={form.budget_scale || ""} onValueChange={(v) => updateField("budget_scale", v)}>
+                <SelectTrigger className="mt-1"><SelectValue placeholder="Select scale" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="under_1m">Under $1M</SelectItem>
+                  <SelectItem value="1m_to_5m">$1M - $5M</SelectItem>
+                  <SelectItem value="5m_to_20m">$5M - $20M</SelectItem>
+                  <SelectItem value="20m_plus">$20M+</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
           <div>
             <Label>Custom URL Slug</Label>
             <Input value={form.slug} onChange={(e) => updateField("slug", e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-"))} placeholder="auto-generated-from-name" className="mt-1 rounded-lg font-mono text-sm" />
