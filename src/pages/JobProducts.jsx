@@ -33,13 +33,6 @@ const PRODUCTS = [
     duration: "60 days",
     stripe_id: "prod_UE3Z0iALdza4XM",
     features: ["Featured placement", "Newsletter feature (31K+)", "Social promotion (50K+)", "Shared on Substack & Google Group"]
-  },
-  {
-    title: "Ultimate Recruitment Package",
-    price: 549,
-    duration: "60 days",
-    stripe_id: "",
-    features: ["Premium Job Flash included", "TalentBoost upgrade", "Distributed to 1,000+ job boards"]
   }
 ];
 
