@@ -74,7 +74,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false,
+    women_owned: false, bipoc_owned: false, hidden_tabs: [],
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -497,6 +497,39 @@ export default function OrgEdit() {
             </div>
           </div>
         )}
+
+        {/* Profile Tabs Visibility */}
+        <div className="space-y-4">
+          <h2 className="font-semibold border-b border-black/10 pb-2">Profile Tabs Visibility</h2>
+          <p className="text-xs text-black/40">Select which tabs to display on your public profile. Unchecked tabs will be hidden.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            {[
+              { id: "reviews", label: "Endorsements" },
+              { id: "case-studies", label: "Portfolio" },
+              { id: "testimonials", label: "Clients" },
+              { id: "contact", label: "Contact" },
+              { id: "team", label: "Team" },
+              { id: "posts", label: "Posts" },
+              { id: "events", label: "Events" },
+              { id: "jobs", label: "Jobs" },
+              { id: "social", label: "Social" },
+            ].map((tab) => (
+              <label key={tab.id} className="flex items-center gap-2 text-sm">
+                <Checkbox 
+                  checked={!(form.hidden_tabs || []).includes(tab.id)} 
+                  onCheckedChange={(checked) => {
+                    const current = form.hidden_tabs || [];
+                    if (checked) {
+                      updateField("hidden_tabs", current.filter(id => id !== tab.id));
+                    } else {
+                      updateField("hidden_tabs", [...current, tab.id]);
+                    }
+                  }} 
+                /> {tab.label}
+              </label>
+            ))}
+          </div>
+        </div>
 
         {/* Agreement */}
         <div className="bg-black/[0.02] border border-black/10 rounded-xl p-5">

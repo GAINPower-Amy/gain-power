@@ -229,6 +229,13 @@
         "at_capacity"
       ],
       "description": "Current client availability status for vendors"
+    },
+    "hidden_tabs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tabs to hide on the organization profile"
     }
   },
   "required": [

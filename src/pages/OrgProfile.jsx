@@ -338,7 +338,7 @@ export default function OrgProfile() {
               { value: "events", label: "Events", icon: Calendar, count: events.length },
               { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length },
               ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
-            ].map((tab) => (
+            ].filter(tab => !(org.hidden_tabs || []).includes(tab.value)).map((tab) => (
               <TabsTrigger
                 key={tab.value}
                 value={tab.value}
