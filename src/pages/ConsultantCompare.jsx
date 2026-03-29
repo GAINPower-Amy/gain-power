@@ -4,11 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import {
-  CheckCircle2, X, MapPin, ExternalLink, Heart, DollarSign,
-  Users, Briefcase, Award, Globe, Mail, ArrowLeft
+  CheckCircle2, X, ArrowLeft, Building2, ExternalLink, Mail, Globe, Users
 } from "lucide-react";
 
 const ORG_TYPE_LABELS = {
@@ -20,6 +18,13 @@ const ORG_TYPE_LABELS = {
   field_organizing_vendor: "Field / Organizing",
   training_coaching: "Training / Coaching",
   other: "Other",
+};
+
+const BUDGET_SCALE_LABELS = {
+  "under_1m": "Under $1M",
+  "1m_to_5m": "$1M - $5M",
+  "5m_to_20m": "$5M - $20M",
+  "20m_plus": "$20M+",
 };
 
 export default function ConsultantCompare() {
@@ -59,12 +64,12 @@ export default function ConsultantCompare() {
     return (
       <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
         <div className="text-center max-w-md px-4">
-          <Briefcase className="w-16 h-16 mx-auto text-black/20 mb-4" />
+          <Building2 className="w-16 h-16 mx-auto text-black/20 mb-4" />
           <h2 className="text-2xl font-bold mb-2">No Consultants Selected</h2>
           <p className="text-black/60 mb-6">
             Select consultants from the directory to compare their services and specialties side-by-side.
           </p>
-          <Link to={createPageUrl("Directory")}>
+          <Link to={createPageUrl("DirectoryConsultants")}>
             <Button className="bg-black text-white hover:bg-black/80">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Go to Directory
@@ -77,10 +82,9 @@ export default function ConsultantCompare() {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        {/* Header */}
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
         <div className="mb-8">
-          <Link to={createPageUrl("Directory")} className="inline-flex items-center gap-2 text-sm text-black/60 hover:text-black mb-4">
+          <Link to={createPageUrl("DirectoryConsultants")} className="inline-flex items-center gap-2 text-sm text-black/60 hover:text-black mb-4">
             <ArrowLeft className="w-4 h-4" />
             Back to Directory
           </Link>
@@ -90,135 +94,166 @@ export default function ConsultantCompare() {
           </p>
         </div>
 
-        {/* Comparison Grid */}
-        <div className="overflow-x-auto">
-          <div className="inline-flex gap-6 pb-4">
-            {orgs.map((org) => (
-              <Card key={org.id} className="w-[340px] flex-shrink-0 relative">
-                <button
-                  onClick={() => removeOrg(org.id)}
-                  className="absolute top-4 right-4 z-10 w-8 h-8 rounded-full bg-black/5 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all"
-                >
-                  <X className="w-4 h-4" />
-                </button>
-
-                <CardContent className="p-0">
-                  {/* Header with Cover & Logo */}
-                  <div className="relative">
-                    <div className="h-32 bg-gradient-to-br from-black/5 to-black/10 relative overflow-hidden">
-                      {org.cover_image && (
-                        <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
-                      )}
-                      {org.featured && (
-                        <Badge className="absolute top-3 left-3 bg-[#12ccf7] text-black text-xs">
-                          Featured
-                        </Badge>
-                      )}
-                    </div>
-                    <div className="px-6 pb-4">
-                      <div className="w-16 h-16 rounded-xl border-4 border-white bg-white shadow-md -mt-8 relative overflow-hidden flex items-center justify-center">
+        <div className="bg-white border border-black/10 rounded-2xl shadow-sm overflow-x-auto">
+          <table className="w-full text-left border-collapse min-w-[800px]">
+            <thead>
+              <tr>
+                <th className="p-5 border-b border-r border-black/10 w-48 bg-slate-50 align-bottom sticky left-0 z-20">
+                  <span className="text-sm font-bold text-black/60 uppercase tracking-wider">Feature</span>
+                </th>
+                {orgs.map((org) => (
+                  <th key={org.id} className="p-5 border-b border-black/10 min-w-[300px] max-w-[350px] relative align-top">
+                    <button
+                      onClick={() => removeOrg(org.id)}
+                      className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                    <div className="flex items-start gap-4 pr-8">
+                      <div className="w-16 h-16 rounded-xl bg-black/5 flex items-center justify-center overflow-hidden shrink-0 border border-black/10">
                         {org.logo ? (
                           <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="text-2xl font-bold text-black/20">{org.org_name?.[0]}</span>
+                          <span className="font-bold text-2xl text-black/20">{org.org_name?.[0]}</span>
                         )}
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Organization Info */}
-                  <div className="px-6 pb-6 space-y-5">
-                    <div>
-                      <div className="flex items-center gap-2 mb-2">
-                        <h3 className="font-bold text-lg">{org.org_name}</h3>
-                        {org.is_verified && <CheckCircle2 className="w-5 h-5 text-[#12ccf7]" />}
-                      </div>
-                      {org.tagline && (
-                        <p className="text-sm text-black/60 leading-relaxed">{org.tagline}</p>
-                      )}
-                    </div>
-
-                    {/* Type & Location */}
-                    <div className="space-y-2">
-                      <div className="flex items-center gap-2 text-sm">
-                        <Briefcase className="w-4 h-4 text-black/40" />
-                        <span className="text-black/60">{ORG_TYPE_LABELS[org.org_type] || org.org_type}</span>
-                      </div>
-                      {org.primary_location && (
-                        <div className="flex items-center gap-2 text-sm">
-                          <MapPin className="w-4 h-4 text-black/40" />
-                          <span className="text-black/60">{org.primary_location}</span>
-                          {org.remote_only && (
-                            <Badge className="text-[10px] bg-green-100 text-green-700 ml-2">Remote OK</Badge>
-                          )}
-                        </div>
-                      )}
-                    </div>
-
-                    {/* Services/Tags */}
-                    {org.tags?.length > 0 && (
                       <div>
-                        <h4 className="text-xs font-semibold text-black/50 uppercase tracking-wider mb-2">
-                          Services & Specialties
-                        </h4>
-                        <div className="flex flex-wrap gap-1.5">
-                          {org.tags.slice(0, 8).map((tag) => (
-                            <Badge key={tag} variant="outline" className="text-xs">
-                              {tag}
-                            </Badge>
-                          ))}
-                          {org.tags.length > 8 && (
-                            <Badge variant="outline" className="text-xs text-black/40">
-                              +{org.tags.length - 8} more
-                            </Badge>
-                          )}
-                        </div>
-                      </div>
-                    )}
-
-                    {/* Values */}
-                    <div>
-                      <h4 className="text-xs font-semibold text-black/50 uppercase tracking-wider mb-2">
-                        Values & Credentials
-                      </h4>
-                      <div className="space-y-1.5">
-                        {org.values_pro_democracy && (
-                          <div className="flex items-center gap-2 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-green-600" />
-                            <span className="text-black/70">Pro-Democracy</span>
-                          </div>
-                        )}
-                        {org.values_union_friendly && (
-                          <div className="flex items-center gap-2 text-sm">
-                            <CheckCircle2 className="w-4 h-4 text-green-600" />
-                            <span className="text-black/70">Union-Friendly</span>
-                          </div>
-                        )}
-                        {org.women_owned && (
-                          <div className="flex items-center gap-2 text-sm">
-                            <Award className="w-4 h-4 text-purple-600" />
-                            <span className="text-black/70">Women-Owned</span>
-                          </div>
-                        )}
-                        {org.bipoc_owned && (
-                          <div className="flex items-center gap-2 text-sm">
-                            <Award className="w-4 h-4 text-purple-600" />
-                            <span className="text-black/70">BIPOC-Owned</span>
-                          </div>
-                        )}
+                        <h3 className="font-bold text-lg leading-tight flex items-center gap-1.5">
+                          {org.org_name}
+                          {org.is_verified && <CheckCircle2 className="w-4 h-4 text-[#12ccf7]" />}
+                        </h3>
+                        <p className="text-xs text-black/60 font-medium mt-1">
+                          {ORG_TYPE_LABELS[org.org_type] || org.org_type}
+                        </p>
+                        {org.tagline && <p className="text-xs text-black/50 mt-2 line-clamp-2">{org.tagline}</p>}
                       </div>
                     </div>
+                    <div className="mt-4">
+                      <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}>
+                        <Button className="w-full bg-black text-white hover:bg-black/80">View Profile</Button>
+                      </Link>
+                    </div>
+                  </th>
+                ))}
+              </tr>
+            </thead>
+            <tbody className="text-sm">
+              {/* Location */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Location</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10">
+                    <div className="flex items-center gap-2">
+                      <span>{org.primary_location || "—"}</span>
+                      {org.remote_only && <Badge className="text-[10px] bg-green-100 text-green-700 border-green-200">Remote OK</Badge>}
+                    </div>
+                  </td>
+                ))}
+              </tr>
 
-                    {/* Contact & Links */}
-                    <div className="pt-4 border-t border-black/5 space-y-2">
+              {/* Team Size */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Team Size</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10">{org.team_size ? `${org.team_size} employees` : "—"}</td>
+                ))}
+              </tr>
+
+              {/* Budget Scale */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Budget Scale</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10">{org.budget_scale ? BUDGET_SCALE_LABELS[org.budget_scale] : "—"}</td>
+                ))}
+              </tr>
+
+              {/* Specialties / Services */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Services & Specialties</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    {org.tags?.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {org.tags.map(tag => (
+                          <Badge key={tag} variant="outline" className="text-xs bg-white text-black/70 border-black/10">{tag}</Badge>
+                        ))}
+                      </div>
+                    ) : "—"}
+                  </td>
+                ))}
+              </tr>
+
+              {/* Geography Scope */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Geographic Scope</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10 capitalize">{org.geography_scope || "—"}</td>
+                ))}
+              </tr>
+
+              {/* Constituencies Served */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Constituencies Served</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    {org.constituencies_served?.length > 0 ? (
+                      <div className="flex flex-wrap gap-1.5">
+                        {org.constituencies_served.map(c => (
+                          <Badge key={c} variant="outline" className="text-xs bg-white text-black/70 border-black/10">{c}</Badge>
+                        ))}
+                      </div>
+                    ) : "—"}
+                  </td>
+                ))}
+              </tr>
+              
+              {/* Values & Identity */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Values & Identity</td>
+                {orgs.map(org => {
+                  const values = [];
+                  if (org.values_pro_democracy) values.push({ label: "Pro-Democracy", color: "text-green-600" });
+                  if (org.values_union_friendly) values.push({ label: "Union-Friendly", color: "text-green-600" });
+                  if (org.values_reproductive_freedom) values.push({ label: "Reproductive Freedom", color: "text-green-600" });
+                  if (org.values_climate_action) values.push({ label: "Climate Action", color: "text-green-600" });
+                  if (org.values_racial_justice) values.push({ label: "Racial Justice", color: "text-green-600" });
+                  if (org.values_gender_equity) values.push({ label: "Gender Equity", color: "text-green-600" });
+                  if (org.women_owned) values.push({ label: "Women-Owned", color: "text-[#eb00b0]" });
+                  if (org.bipoc_owned) values.push({ label: "BIPOC-Owned", color: "text-[#144fd9]" });
+                  if (org.unionized_workforce) values.push({ label: "Unionized Workforce", color: "text-purple-600" });
+                  if (org.progressive_clients_only) values.push({ label: "Democratic & Progressive Clients Only", color: "text-blue-600" });
+
+                  return (
+                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                      {values.length > 0 ? (
+                        <div className="space-y-2">
+                          {values.map(v => (
+                            <div key={v.label} className="flex items-center gap-2 text-xs font-medium">
+                              <CheckCircle2 className={`w-3.5 h-3.5 ${v.color}`} />
+                              <span className="text-black/70">{v.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              {/* Links */}
+              <tr>
+                <td className="p-5 border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Links & Contact</td>
+                {orgs.map(org => (
+                  <td key={org.id} className="p-5">
+                    <div className="space-y-2">
                       {org.website && (
                         <a
                           href={org.website.startsWith("http") ? org.website : `https://${org.website}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-sm text-[#144fd9] hover:underline"
+                          className="flex items-center gap-2 text-xs text-[#144fd9] hover:underline"
                         >
-                          <Globe className="w-4 h-4" />
+                          <Globe className="w-3.5 h-3.5" />
                           Visit Website
                           <ExternalLink className="w-3 h-3" />
                         </a>
@@ -226,35 +261,28 @@ export default function ConsultantCompare() {
                       {org.show_contact_email && org.contact_email && (
                         <a
                           href={`mailto:${org.contact_email}`}
-                          className="flex items-center gap-2 text-sm text-[#144fd9] hover:underline"
+                          className="flex items-center gap-2 text-xs text-[#144fd9] hover:underline"
                         >
-                          <Mail className="w-4 h-4" />
-                          Contact Email
+                          <Mail className="w-3.5 h-3.5" />
+                          Email Contact
                         </a>
                       )}
+                      {!org.website && !(org.show_contact_email && org.contact_email) && (
+                        <span className="text-xs text-black/40">—</span>
+                      )}
                     </div>
-
-                    {/* Actions */}
-                    <div className="space-y-2">
-                      <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="block">
-                        <Button className="w-full bg-black text-white hover:bg-black/80">
-                          View Full Profile
-                        </Button>
-                      </Link>
-                    </div>
-                  </div>
-                </CardContent>
-              </Card>
-            ))}
-          </div>
+                  </td>
+                ))}
+              </tr>
+            </tbody>
+          </table>
         </div>
 
-        {/* Add More */}
         <div className="mt-8 text-center">
-          <Link to={createPageUrl("Directory")}>
+          <Link to={createPageUrl("DirectoryConsultants")}>
             <Button variant="outline" size="lg" className="gap-2">
               <Users className="w-4 h-4" />
-              Add More Consultants to Compare
+              Add More Consultants
             </Button>
           </Link>
         </div>
