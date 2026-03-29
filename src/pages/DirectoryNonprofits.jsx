@@ -19,6 +19,7 @@ export default function DirectoryNonprofits() {
   const [selectedStates, setSelectedStates] = useState([]);
   const [selectedConstituencies, setSelectedConstituencies] = useState([]);
   const [selectedTactics, setSelectedTactics] = useState([]);
+  const [selectedLegalStructures, setSelectedLegalStructures] = useState([]);
   const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
 
@@ -105,6 +106,10 @@ export default function DirectoryNonprofits() {
     setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
   };
 
+  const toggleLegalStructure = (struct) => {
+    setSelectedLegalStructures((prev) => prev.includes(struct) ? prev.filter((s) => s !== struct) : [...prev, struct]);
+  };
+
   const filtered = useMemo(() => {
     let result = [...orgs];
 
@@ -130,6 +135,7 @@ export default function DirectoryNonprofits() {
     if (selectedStates.length > 0) result = result.filter((o) => o.states_served?.some((s) => selectedStates.includes(s)));
     if (selectedConstituencies.length > 0) result = result.filter((o) => o.constituencies_served?.some((c) => selectedConstituencies.includes(c)));
     if (selectedTactics.length > 0) result = result.filter((o) => o.tactics_programs?.some((t) => selectedTactics.includes(t)));
+    if (selectedLegalStructures.length > 0) result = result.filter((o) => selectedLegalStructures.includes(o.legal_structure));
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
     // Premium sorting - always prioritize paid members first
@@ -160,6 +166,17 @@ export default function DirectoryNonprofits() {
     { value: "values_gender_equity", label: "Gender Equity" },
   ];
 
+  const legalStructureOptions = [
+    { value: "501c3", label: "501(c)(3) Nonprofit" },
+    { value: "501c4", label: "501(c)(4) Social Welfare" },
+    { value: "501c5", label: "501(c)(5) Labor Organization" },
+    { value: "501c6", label: "501(c)(6) Business League" },
+    { value: "federal_superpac", label: "Federal Super PAC" },
+    { value: "federal_pac", label: "Federal PAC" },
+    { value: "state_pac", label: "State PAC" },
+    { value: "other_nonprofit", label: "Other Nonprofit" }
+  ];
+
   const activeFilters = [
     selectedLocations.length > 0,
     selectedSpecialties.length > 0,
@@ -167,6 +184,7 @@ export default function DirectoryNonprofits() {
     selectedStates.length > 0,
     selectedConstituencies.length > 0,
     selectedTactics.length > 0,
+    selectedLegalStructures.length > 0,
     activeValues.length > 0,
   ].filter(Boolean).length;
 
@@ -177,6 +195,7 @@ export default function DirectoryNonprofits() {
     setSelectedStates([]);
     setSelectedConstituencies([]);
     setSelectedTactics([]);
+    setSelectedLegalStructures([]);
     setActiveValues([]);
   };
 
@@ -227,6 +246,7 @@ export default function DirectoryNonprofits() {
           constituencies={constituencies}
           tactics={tactics}
           values={valuesOptions}
+          legalStructures={legalStructureOptions}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -235,6 +255,7 @@ export default function DirectoryNonprofits() {
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
           selectedValues={activeValues}
+          selectedLegalStructures={selectedLegalStructures}
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
@@ -244,6 +265,7 @@ export default function DirectoryNonprofits() {
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
           onValueChange={toggleValue}
+          onLegalStructureChange={toggleLegalStructure}
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}

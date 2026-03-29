@@ -36,6 +36,19 @@ const ORG_TYPE_LABELS = {
   other: "Other",
 };
 
+const LEGAL_STRUCTURE_LABELS = {
+  "501c3": "501(c)(3)",
+  "501c4": "501(c)(4)",
+  "501c5": "501(c)(5)",
+  "501c6": "501(c)(6)",
+  "federal_superpac": "Super PAC",
+  "federal_pac": "Federal PAC",
+  "state_pac": "State PAC",
+  "other_nonprofit": "Nonprofit",
+  "for_profit": "For-Profit",
+  "other": "Other",
+};
+
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
   values_reproductive_freedom: "Reproductive Freedom",
@@ -281,6 +294,11 @@ export default function OrgProfile() {
                   <Badge variant="outline" className="border-black/10 text-black/60">
                     {ORG_TYPE_LABELS[org.org_type]}
                   </Badge>
+                  {org.legal_structure && (
+                    <Badge variant="outline" className="border-black/10 text-black/60">
+                      {LEGAL_STRUCTURE_LABELS[org.legal_structure]}
+                    </Badge>
+                  )}
                   {org.primary_location && (
                     <span className="flex items-center gap-1 text-xs text-black/40">
                       <MapPin className="w-3 h-3" /> {org.primary_location}

@@ -133,6 +133,16 @@ export default function FilterSidebar({
           />
         )}
 
+        {/* Legal Structure */}
+        {legalStructures && legalStructures.length > 0 && (
+          <FilterSection
+            title="Legal Structure"
+            items={legalStructures}
+            selected={selectedLegalStructures}
+            onToggle={onLegalStructureChange}
+          />
+        )}
+
         {/* States Served */}
         {states.length > 0 && (
           <>
