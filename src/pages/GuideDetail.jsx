@@ -108,7 +108,7 @@ export default function GuideDetail() {
           />
         )}
         <div 
-          className="prose prose-lg max-w-none prose-headings:font-black prose-headings:tracking-tight prose-a:text-[#144fd9] prose-a:font-medium prose-a:no-underline hover:prose-a:underline prose-p:leading-relaxed prose-li:marker:text-black/30 prose-blockquote:border-l-4 prose-blockquote:border-[#12ccf7] prose-blockquote:bg-[#12ccf7]/5 prose-blockquote:py-2 prose-blockquote:pr-4 prose-blockquote:pl-6 prose-blockquote:rounded-r-xl prose-blockquote:font-normal prose-blockquote:not-italic"
+          className="rich-text-content"
           dangerouslySetInnerHTML={{ __html: guide.body || "" }} 
         />
       </div>

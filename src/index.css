@@ -86,3 +86,51 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .rich-text-content {
+    @apply text-black/80 text-lg leading-relaxed;
+  }
+  .rich-text-content h1 {
+    @apply text-3xl font-black uppercase tracking-tight mt-12 mb-6 text-black;
+  }
+  .rich-text-content h2 {
+    @apply text-2xl font-bold tracking-tight mt-10 mb-4 text-black;
+  }
+  .rich-text-content h3 {
+    @apply text-xl font-bold tracking-tight mt-8 mb-3 text-black;
+  }
+  .rich-text-content p {
+    @apply mb-6;
+  }
+  .rich-text-content ul {
+    @apply list-disc pl-6 mb-6 space-y-2;
+  }
+  .rich-text-content ol {
+    @apply list-decimal pl-6 mb-6 space-y-2;
+  }
+  .rich-text-content li {
+    @apply pl-1;
+  }
+  .rich-text-content a {
+    @apply text-[#144fd9] font-medium hover:underline underline-offset-4 decoration-2;
+  }
+  .rich-text-content blockquote {
+    @apply border-l-4 border-[#12ccf7] bg-[#12ccf7]/5 pl-6 pr-4 py-4 rounded-r-xl my-8 text-black/70 italic;
+  }
+  .rich-text-content strong {
+    @apply font-bold text-black;
+  }
+  .rich-text-content img {
+    @apply w-full rounded-xl my-8 object-cover border border-black/5 shadow-sm;
+  }
+  .rich-text-content pre {
+    @apply bg-black/5 border border-black/5 text-black/80 p-5 rounded-xl overflow-x-auto text-sm font-mono my-6;
+  }
+  .rich-text-content code {
+    @apply bg-black/5 text-black/80 px-1.5 py-0.5 rounded-md text-sm font-mono;
+  }
+  .rich-text-content pre code {
+    @apply bg-transparent p-0 text-inherit;
+  }
+}
