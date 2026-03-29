@@ -50,6 +50,7 @@ import JobApplications from './pages/JobApplications';
 import Posts from './pages/Posts';
 import InterviewScheduler from './pages/InterviewScheduler';
 import InterviewFeedback from './pages/InterviewFeedback';
+import AdminGuides from './pages/AdminGuides';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -289,6 +290,11 @@ const AuthenticatedApp = () => {
       <Route path="/JobApplications" element={<JobApplications />} />
       <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
       <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
+      <Route path="/AdminGuides" element={
+        <LayoutWrapper currentPageName="AdminGuides">
+          <AdminGuides />
+        </LayoutWrapper>
+      } />
       <Route path="/Posts" element={
         <LayoutWrapper currentPageName="Posts">
           <Posts />

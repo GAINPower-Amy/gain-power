@@ -305,6 +305,9 @@ export default function AdminDashboard() {
           <TabsTrigger value="claims" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Org Claims ({pendingClaims.length})
           </TabsTrigger>
+          <TabsTrigger value="guides" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm" asChild>
+            <Link to="/AdminGuides" className="flex items-center gap-1.5"><FileText className="w-4 h-4" /> Manage Guides</Link>
+          </TabsTrigger>
           <TabsTrigger value="reports" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Reports ({reports.length})
           </TabsTrigger>
