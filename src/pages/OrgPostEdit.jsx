@@ -104,7 +104,7 @@ export default function OrgPostEdit() {
             <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />
             <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from title.</p>
           </div>
-          <div><Label>Body (Markdown)</Label><Textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} rows={8} className="mt-1 rounded-lg" /></div>
+          <div><Label>Body (Markdown)</Label><Textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} rows={24} className="mt-1 rounded-lg min-h-[500px]" /></div>
           <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div className="grid grid-cols-2 gap-4">
             <div><Label>Featured Image</Label><Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "featured_image")} className="mt-1" /></div>
