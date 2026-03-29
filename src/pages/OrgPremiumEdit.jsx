@@ -140,7 +140,7 @@ export default function OrgPremiumEdit() {
             <p className="font-bold flex items-center gap-2"><Star className="w-4 h-4 text-yellow-400 fill-yellow-400" /> Upgrade to show this content publicly</p>
             <p className="text-white/50 text-sm mt-0.5">You can add portfolio items and testimonials now, but visitors won't see them until you upgrade your membership plan.</p>
           </div>
-          <Link to={createPageUrl("Join")}>
+          <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${orgId}`}>
             <Button className="bg-white text-black hover:bg-white/90 rounded-full text-xs font-bold uppercase tracking-wider shrink-0">
               Upgrade Plan
             </Button>

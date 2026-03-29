@@ -111,6 +111,11 @@ export default function OrgDashboard() {
                       <Star className="w-3 h-3 text-yellow-500" /> Premium Content
                     </Button>
                   </Link>
+                  <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${org.id}`}>
+                    <Button variant="outline" size="sm" className="rounded-full text-xs border-black/10">
+                      Upgrade Plan
+                    </Button>
+                  </Link>
                 </div>
               </div>
             );

@@ -41,6 +41,7 @@ import AdminJobProducts from './pages/AdminJobProducts';
 import CheckoutPage from './pages/CheckoutPage';
 import CheckoutSuccess from './pages/CheckoutSuccess';
 import OrgJobDashboard from './pages/OrgJobDashboard';
+import OrgMembershipUpgrade from './pages/OrgMembershipUpgrade';
 import JobApplications from './pages/JobApplications';
 import InterviewScheduler from './pages/InterviewScheduler';
 import InterviewFeedback from './pages/InterviewFeedback';
@@ -255,6 +256,11 @@ const AuthenticatedApp = () => {
       <Route path="/CheckoutPage" element={<CheckoutPage />} />
       <Route path="/CheckoutSuccess" element={<CheckoutSuccess />} />
       <Route path="/OrgJobDashboard" element={<OrgJobDashboard />} />
+      <Route path="/OrgMembershipUpgrade" element={
+        <LayoutWrapper currentPageName="OrgMembershipUpgrade">
+          <OrgMembershipUpgrade />
+        </LayoutWrapper>
+      } />
       <Route path="/JobApplications" element={<JobApplications />} />
       <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
       <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
