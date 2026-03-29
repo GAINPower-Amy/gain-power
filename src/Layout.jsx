@@ -60,6 +60,7 @@ const NAV_ITEMS = [
 export default function Layout({ children, currentPageName }) {
   const [user, setUser] = useState(null);
   const [isAuth, setIsAuth] = useState(false);
+  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
@@ -68,13 +69,14 @@ export default function Layout({ children, currentPageName }) {
 
   useEffect(() => {
     (async () => {
+      setIsCheckingAuth(true);
       const authenticated = await base44.auth.isAuthenticated();
       setIsAuth(authenticated);
       if (authenticated) {
         const me = await base44.auth.me();
         setUser(me);
         // Gate: check if user has an approved MemberProfile
-        const PUBLIC_PAGES = ["Home", "Apply", "PendingApproval", "Join", "About", "Contact"];
+        const PUBLIC_PAGES = ["Home"];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
           const bypassCode = localStorage.getItem("gainpower_bypass_code");
@@ -87,9 +89,11 @@ export default function Layout({ children, currentPageName }) {
             }
           }
         }
-      } else if (currentPageName !== "Home" && currentPageName !== "Apply") {
+      } else if (currentPageName !== "Home") {
         base44.auth.redirectToLogin(window.location.href);
+        return; // Stop checking/rendering
       }
+      setIsCheckingAuth(false);
     })();
   }, [currentPageName]);
 
@@ -292,7 +296,15 @@ export default function Layout({ children, currentPageName }) {
       </header>
 
       {/* Main Content */}
-      <main>{children}</main>
+      <main>
+        {isCheckingAuth && currentPageName !== "Home" ? (
+          <div className="flex items-center justify-center min-h-[50vh]">
+            <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
+          </div>
+        ) : (
+          children
+        )}
+      </main>
 
       <AIChatWidget />
       <FeedbackWidget />
