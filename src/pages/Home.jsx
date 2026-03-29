@@ -23,7 +23,11 @@ export default function Home() {
 
   const { data: orgs = [] } = useQuery({
     queryKey: ["featured-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved", featured: true }, "-created_date", 6),
+    queryFn: () => base44.entities.Organization.filter({ 
+      status: "approved", 
+      featured: true,
+      membership_plan: { $in: ["small", "medium", "large"] }
+    }, "-created_date", 6),
   });
 
   const { data: jobs = [] } = useQuery({
