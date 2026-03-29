@@ -14,20 +14,6 @@ const PRODUCTS = [
     features: ["Standard job listing", "Syndicate job to Google", "Find candidates of all backgrounds"]
   },
   {
-    title: "Job Flash Package",
-    price: 199,
-    duration: "30 days",
-    stripe_id: "prod_UE3ZHo6Jc76rj0",
-    features: ["Email to 22K+ professionals", "Standard listing", "High search ranking"]
-  },
-  {
-    title: "Premium Job Flash Package",
-    price: 349,
-    duration: "30 days",
-    stripe_id: "",
-    features: ["Includes Job Flash", "Sticks high in search results", "Highlighted job post"]
-  },
-  {
     title: "Featured Job",
     price: 449,
     duration: "60 days",
