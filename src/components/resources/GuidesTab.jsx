@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { BookOpen, Clock, ArrowRight } from "lucide-react";
 import PollWidget from "./PollWidget";
+import SaveButton from "../shared/SaveButton";
 
 const CATEGORIES = [
   { value: "all", label: "All Guides" },
@@ -112,6 +113,17 @@ function GuideCard({ guide, featured }) {
             {guide.category}
           </span>
         )}
+        <div className="absolute top-3 right-3 z-10" onClick={(e) => { e.preventDefault(); e.stopPropagation(); }}>
+          <SaveButton
+            contentType="guide"
+            contentId={guide.id}
+            title={guide.title}
+            image={guide.featured_image}
+            link={createPageUrl("GuideDetail") + `?id=${guide.id}`}
+            meta={guide.read_time_minutes ? `${guide.read_time_minutes} min read` : "Guide"}
+            className="bg-white/80 backdrop-blur-md shadow-sm"
+          />
+        </div>
       </div>
 
       {/* Content */}

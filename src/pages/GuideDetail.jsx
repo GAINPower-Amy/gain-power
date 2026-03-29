@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Clock, Tag, BookOpen } from "lucide-react";
 import PageMeta from "../components/shared/PageMeta";
+import SaveButton from "../components/shared/SaveButton";
 
 const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
@@ -90,6 +91,14 @@ export default function GuideDetail() {
               {guide.read_time_minutes} min read
             </span>
           )}
+          <SaveButton
+            contentType="guide"
+            contentId={guide.id}
+            title={guide.title}
+            image={guide.share_image || guide.featured_image}
+            link={createPageUrl("GuideDetail") + `?id=${guide.id}`}
+            meta={guide.read_time_minutes ? `${guide.read_time_minutes} min read` : "Guide"}
+          />
           {guide.tags?.map((tag) => (
             <span key={tag} className="flex items-center gap-1 text-[10px] font-medium text-black/30 bg-black/5 px-2 py-0.5 rounded-full">
               <Tag className="w-2.5 h-2.5" />{tag}

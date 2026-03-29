@@ -1,0 +1,46 @@
+{
+  "name": "Bookmark",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user who saved this"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "post",
+        "event",
+        "member_post",
+        "article",
+        "guide"
+      ],
+      "description": "Type of saved content"
+    },
+    "content_id": {
+      "type": "string",
+      "description": "ID of the saved content"
+    },
+    "title": {
+      "type": "string",
+      "description": "Title/name of the saved content (for display)"
+    },
+    "image": {
+      "type": "string",
+      "description": "Thumbnail image URL"
+    },
+    "link": {
+      "type": "string",
+      "description": "URL to navigate to this content"
+    },
+    "meta": {
+      "type": "string",
+      "description": "Extra info (org name, date, etc.)"
+    }
+  },
+  "required": [
+    "user_email",
+    "content_type",
+    "content_id"
+  ]
+}
