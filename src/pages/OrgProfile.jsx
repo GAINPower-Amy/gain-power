@@ -16,7 +16,7 @@ import PostCard from "../components/shared/PostCard";
 import PremiumLock from "../components/shared/PremiumLock";
 import CaseStudiesTab from "../components/org/CaseStudiesTab";
 import SocialFeedTab from "../components/org/SocialFeedTab";
-import TestimonialsTab from "../components/org/TestimonialsTab";
+import ClientsTab from "../components/org/ClientsTab";
 import ContactTab from "../components/org/ContactTab";
 import PageMeta from "../components/shared/PageMeta";
 import RatingDisplay from "../components/reviews/RatingDisplay";
@@ -331,7 +331,7 @@ export default function OrgProfile() {
               { value: "about", label: "About", icon: Building2 },
               { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length },
               { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
-              { value: "testimonials", label: "Testimonials", icon: Quote, premium: true },
+              { value: "testimonials", label: "Clients", icon: Building2, premium: true },
               { value: "contact", label: "Contact", icon: Phone, premium: true },
               { value: "team", label: "Team", icon: Users, count: teamMembers.length },
               { value: "posts", label: "Posts", icon: FileText, count: posts.length },
@@ -475,10 +475,10 @@ export default function OrgProfile() {
             </PremiumLock>
           </TabsContent>
 
-          {/* Testimonials — premium */}
+          {/* Clients — premium */}
           <TabsContent value="testimonials" className="py-8">
-            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Client Testimonials are a Premium Feature">
-              <TestimonialsTab testimonials={paid ? testimonials : fakeTestimonials} />
+            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Client List is a Premium Feature">
+              <ClientsTab clients={paid ? testimonials : fakeTestimonials} />
             </PremiumLock>
           </TabsContent>
 

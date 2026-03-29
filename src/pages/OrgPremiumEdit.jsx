@@ -152,7 +152,7 @@ export default function OrgPremiumEdit() {
       <div className="flex gap-2 mb-8 border-b border-black/10 pb-0">
         {[
           { id: "case_studies", label: "Portfolio", icon: BookOpen },
-          { id: "testimonials", label: "Testimonials", icon: Quote },
+          { id: "testimonials", label: "Clients", icon: Quote },
         ].map((s) => (
           <button
             key={s.id}
@@ -268,23 +268,21 @@ export default function OrgPremiumEdit() {
         </div>
       )}
 
-      {/* Testimonials */}
+      {/* Clients */}
       {activeSection === "testimonials" && (
         <div className="space-y-6">
           <div className="border border-black/10 rounded-2xl p-6">
             <h3 className="font-bold mb-4 text-sm uppercase tracking-wider">
-              {editingT ? "Edit Testimonial" : "Add Testimonial"}
+              {editingT ? "Edit Client" : "Add Client"}
             </h3>
             <div className="space-y-3">
-              <textarea value={tForm.quote} onChange={e => setTForm({ ...tForm, quote: e.target.value })} placeholder="The testimonial quote *" rows={4} className="w-full border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30 resize-none" />
-              <div className="grid md:grid-cols-3 gap-3">
-                <input value={tForm.author_name} onChange={e => setTForm({ ...tForm, author_name: e.target.value })} placeholder="Author name *" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
-                <input value={tForm.author_title} onChange={e => setTForm({ ...tForm, author_title: e.target.value })} placeholder="Title / Role" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
-                <input value={tForm.author_org} onChange={e => setTForm({ ...tForm, author_org: e.target.value })} placeholder="Campaign / Organization" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
+              <div className="grid md:grid-cols-2 gap-3">
+                <input value={tForm.author_org} onChange={e => setTForm({ ...tForm, author_org: e.target.value })} placeholder="Client Organization / Campaign Name *" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
+                <input value={tForm.quote} onChange={e => setTForm({ ...tForm, quote: e.target.value })} placeholder="Link to website or campaign (optional)" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
               </div>
               <div className="flex gap-2">
-                <Button onClick={() => saveT.mutate(tForm)} disabled={!tForm.quote || !tForm.author_name || saveT.isPending} className="bg-black text-white hover:bg-black/80 rounded-full text-xs font-bold uppercase tracking-wider gap-2">
-                  <Save className="w-3.5 h-3.5" /> {editingT ? "Save Changes" : "Add Testimonial"}
+                <Button onClick={() => saveT.mutate({ ...tForm, author_name: tForm.author_org })} disabled={!tForm.author_org || saveT.isPending} className="bg-black text-white hover:bg-black/80 rounded-full text-xs font-bold uppercase tracking-wider gap-2">
+                  <Save className="w-3.5 h-3.5" /> {editingT ? "Save Changes" : "Add Client"}
                 </Button>
                 {editingT && (
                   <Button variant="ghost" onClick={() => { setEditingT(null); setTForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published" }); }} className="text-xs text-black/40">Cancel</Button>
@@ -294,18 +292,17 @@ export default function OrgPremiumEdit() {
           </div>
 
           {testimonials.length === 0 ? (
-            <p className="text-center py-8 text-black/30 text-sm">No testimonials yet. Add your first one above.</p>
+            <p className="text-center py-8 text-black/30 text-sm">No clients listed yet. Add your first one above.</p>
           ) : (
             <div className="space-y-3">
               {testimonials.map((t) => (
                 <div key={t.id} className="border border-black/8 rounded-xl p-4 flex items-start justify-between gap-4">
                   <div>
-                    <p className="text-sm text-black/70 italic line-clamp-2">"{t.quote}"</p>
-                    <p className="text-xs text-black/40 mt-1">— {t.author_name}{t.author_org ? `, ${t.author_org}` : ""}</p>
-                    <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full mt-1 inline-block ${t.status === "published" ? "bg-green-50 text-green-700" : "bg-black/5 text-black/40"}`}>{t.status}</span>
+                    <p className="font-semibold text-sm">{t.author_org || t.author_name}</p>
+                    {t.quote && <p className="text-xs text-[#144fd9] truncate">{t.quote}</p>}
                   </div>
                   <div className="flex gap-2 shrink-0">
-                    <Button variant="outline" size="sm" className="rounded-full text-xs" onClick={() => { setEditingT(t); setTForm({ quote: t.quote, author_name: t.author_name, author_title: t.author_title || "", author_org: t.author_org || "", status: t.status }); }}>Edit</Button>
+                    <Button variant="outline" size="sm" className="rounded-full text-xs" onClick={() => { setEditingT(t); setTForm({ quote: t.quote || "", author_name: t.author_name, author_title: t.author_title || "", author_org: t.author_org || "", status: t.status }); }}>Edit</Button>
                     <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700" onClick={() => deleteT.mutate(t.id)}><Trash2 className="w-4 h-4" /></Button>
                   </div>
                 </div>
