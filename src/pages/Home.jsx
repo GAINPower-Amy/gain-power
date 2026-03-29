@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap, ShoppingBag, BookOpen } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
+import PageMeta from "../components/shared/PageMeta";
 import OrgCard from "../components/shared/OrgCard";
 import FeaturedStrip from "../components/home/FeaturedStrip";
 import JobCard from "../components/shared/JobCard";
@@ -54,6 +55,11 @@ export default function Home() {
 
   return (
     <div className="bg-white">
+      <PageMeta 
+        title="Home" 
+        description="A Professional Network for Pro-Democracy Leaders. Organize. Mobilize. Win. GAIN Power." 
+        image="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/6a45ccea3_RootsCampHands-Advisorycommitteepost.jpg"
+      />
       {/* ── HERO ── */}
       <section className="relative min-h-[90vh] flex flex-col justify-end text-white overflow-hidden">
         {/* Background video */}

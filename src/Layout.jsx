@@ -6,6 +6,7 @@ import MessageNotificationBell from "@/components/messages/MessageNotificationBe
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import NotificationBell from "@/components/shared/NotificationBell";
+import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
@@ -114,6 +115,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="min-h-screen bg-white text-black font-sans">
+      <PageMeta title={currentPageName} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
         :root {

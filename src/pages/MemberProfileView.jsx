@@ -7,6 +7,7 @@ import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, 
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
+import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -134,6 +135,11 @@ export default function MemberProfileView() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+      <PageMeta
+        title={profile.full_name}
+        description={profile.bio ? profile.bio.replace(/[#*>\-`]/g, "").slice(0, 200) : `View ${profile.full_name}'s profile on GAIN Power.`}
+        image={profile.headshot}
+      />
       {/* Header */}
       <div className="flex flex-col sm:flex-row gap-6 items-start">
         <div className="w-24 h-24 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
