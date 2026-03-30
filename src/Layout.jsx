@@ -48,11 +48,20 @@ const NAV_ITEMS = [
   {
     label: "About", icon: Users, children: [
       { label: "About GAIN", page: "About" },
-      { label: "Help Center", page: "Help" },
       { label: "Our Team", page: "TeamPage" },
       { label: "Honorary Council", page: "HonoraryCouncil" },
       { label: "Rate Sheet", page: "RateSheet" },
       { label: "Contact", page: "Contact" },
+    ]
+  },
+  {
+    label: "Help", icon: Users, children: [
+      { label: "Help Center", page: "Help" },
+      { label: "Create Your Profile", path: "/GuideDetail?slug=create-member-profile" },
+      { label: "Create an Organization", path: "/GuideDetail?slug=create-organization-profile" },
+      { label: "Post a Job", path: "/GuideDetail?slug=post-job-opening" },
+      { label: "Find Vendors", path: "/GuideDetail?slug=find-vendors-directory" },
+      { label: "Networking Guide", path: "/GuideDetail?slug=networking-guide" },
     ]
   },
   { label: "Join", page: "Join", icon: Heart },
@@ -179,8 +188,8 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuTrigger>
                     <DropdownMenuContent align="start" className="min-w-[180px]">
                       {item.children.map((child) => (
-                        <DropdownMenuItem key={child.page} asChild>
-                          <Link to={createPageUrl(child.page)} className="cursor-pointer">
+                        <DropdownMenuItem key={child.label} asChild>
+                          <Link to={child.path || createPageUrl(child.page)} className="cursor-pointer">
                             {child.label}
                           </Link>
                         </DropdownMenuItem>
@@ -297,8 +306,8 @@ export default function Layout({ children, currentPageName }) {
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">{item.label}</p>
                     {item.children.map((child) => (
                       <Link
-                        key={child.page}
-                        to={createPageUrl(child.page)}
+                        key={child.label}
+                        to={child.path || createPageUrl(child.page)}
                         onClick={() => setMobileOpen(false)}
                         className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6"
                       >
