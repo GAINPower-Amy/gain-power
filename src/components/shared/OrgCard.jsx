@@ -228,7 +228,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
               )}
             </div>
 
-            {org.tags?.length > 0 && (
+            {Array.isArray(org.tags) && org.tags.length > 0 && (
               <div className="flex flex-wrap gap-1.5 mt-3">
                 {org.tags.slice(0, 5).map((tag) => (
                   <button

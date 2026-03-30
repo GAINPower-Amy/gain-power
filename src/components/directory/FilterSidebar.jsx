@@ -44,6 +44,7 @@ export default function FilterSidebar({
   constituencies = [],
   tactics = [],
   values = [],
+  legalStructures = [],
   selectedLocations = [],
   selectedSizes = [],
   selectedSpecialties = [],
@@ -52,6 +53,7 @@ export default function FilterSidebar({
   selectedConstituencies = [],
   selectedTactics = [],
   selectedValues = [],
+  selectedLegalStructures = [],
   verifiedOnly = false,
   progressiveClientsOnly = false,
   onLocationChange,
@@ -64,6 +66,7 @@ export default function FilterSidebar({
   onValueChange,
   onVerifiedChange,
   onProgressiveClientsChange,
+  onLegalStructureChange,
   onReset,
   activeFiltersCount = 0,
 }) {
