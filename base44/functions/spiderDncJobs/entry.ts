@@ -60,7 +60,7 @@ Deno.serve(async (req) => {
                 location_text: location,
                 location_type: location.toLowerCase().includes("remote") ? "remote" : "on_site",
                 employment_type: "full_time",
-                external_url: linkHref,
+                external_url: linkHref.startsWith("http") ? linkHref : `https://ats.rippling.com${linkHref}`,
                 source: "career_center",
                 external_id: jobId,
                 status: "published",
