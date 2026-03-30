@@ -17,16 +17,27 @@ const INDIVIDUAL_FEATURES = [
 
 const ORG_PLANS = [
   {
+    name: "Free",
+    price: "$0/mo",
+    seats: "1 admin",
+    features: [
+      "Basic directory listing",
+      "Public profile (limited fields)",
+      "Publish posts & events",
+      "Community access"
+    ]
+  },
+  {
     name: "Small",
     price: "$99/mo",
     seats: "Up to 3 admins",
     features: [
-      "Directory listing & public profile",
+      "Everything in Free",
+      "Full public profile",
       "Team page (up to 5 members)",
-      "Publish posts & events",
       "5 job posts/month",
-      "Basic analytics",
-      "Community access"
+      "Receive RFP requests (Vendors)",
+      "Donation button (Causes)"
     ]
   },
   {
@@ -37,11 +48,9 @@ const ORG_PLANS = [
       "Everything in Small",
       "Featured directory placement",
       "Unlimited job posts",
-      "Advanced analytics dashboard",
-      "Priority email support",
-      "Team page (up to 20 members)",
-      "Custom org branding",
-      "Reporting tools"
+      "Direct lead messaging",
+      "Case studies & portfolio",
+      "Client testimonials"
     ],
     highlight: true
   },
@@ -52,12 +61,9 @@ const ORG_PLANS = [
     features: [
       "Everything in Medium",
       "Premium featured placement",
-      "API access",
-      "Dedicated account manager",
-      "Priority phone support",
       "Team page (unlimited members)",
-      "Custom analytics reports",
-      "White-label options"
+      "Dedicated account manager",
+      "Priority phone support"
     ]
   },
 ];
@@ -256,7 +262,7 @@ export default function Join() {
             <p className="text-sm text-black/50 mt-1">List your pro-democracy organization and connect with the community fighting for free and fair elections</p>
           </div>
         </div>
-        <div className="grid md:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
           {ORG_PLANS.map((plan) => (
             <div key={plan.name} className={`border rounded-2xl p-6 ${plan.highlight ? "border-black shadow-lg" : "border-black/8"}`}>
               {plan.highlight && (

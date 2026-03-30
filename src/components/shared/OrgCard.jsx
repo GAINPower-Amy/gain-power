@@ -246,7 +246,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
       </Link>
 
       {/* Donate button for eligible org types */}
-      {showDonate && org.donate_url && (
+      {showDonate && org.donate_url && org.membership_plan && org.membership_plan !== "none" && (
         <div className="px-5 pb-4 mt-auto">
           <a
             href={org.donate_url}

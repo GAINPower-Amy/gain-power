@@ -8,9 +8,38 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const TIERS = [
-  { id: "small", name: "Premium Tier 1", price: 1000, description: "Small organization premium membership." },
-  { id: "medium", name: "Premium Tier 2", price: 2500, description: "Medium organization premium membership." },
-  { id: "large", name: "Premium Tier 3", price: 5000, description: "Large organization premium membership." },
+  { 
+    id: "small", name: "Small", priceLabel: "$99/mo", price: 990, seats: "Up to 3 admins",
+    features: [
+      "Everything in Free",
+      "Full public profile",
+      "Team page (up to 5 members)",
+      "5 job posts/month",
+      "Receive RFP requests (Vendors)",
+      "Donation button (Causes)"
+    ] 
+  },
+  { 
+    id: "medium", name: "Medium", priceLabel: "$249/mo", price: 2490, seats: "Up to 10 admins",
+    features: [
+      "Everything in Small",
+      "Featured directory placement",
+      "Unlimited job posts",
+      "Direct lead messaging",
+      "Case studies & portfolio",
+      "Client testimonials"
+    ] 
+  },
+  { 
+    id: "large", name: "Large", priceLabel: "$499/mo", price: 4990, seats: "Up to 25 admins",
+    features: [
+      "Everything in Medium",
+      "Premium featured placement",
+      "Team page (unlimited members)",
+      "Dedicated account manager",
+      "Priority phone support"
+    ] 
+  },
 ];
 
 export default function OrgMembershipUpgrade() {
@@ -100,23 +129,26 @@ export default function OrgMembershipUpgrade() {
 
       <div className="grid md:grid-cols-3 gap-6">
         {TIERS.map(tier => (
-          <div key={tier.id} className="border border-black/10 rounded-2xl p-6 flex flex-col hover:border-black/30 transition-colors bg-white">
+          <div key={tier.id} className={`border rounded-2xl p-6 flex flex-col transition-colors bg-white ${tier.id === 'medium' ? 'border-black shadow-lg' : 'border-black/10 hover:border-black/30'}`}>
+            {tier.id === 'medium' && (
+              <div className="mb-2"><span className="text-[10px] font-semibold bg-[#bffa30] px-2 py-0.5 rounded-full uppercase tracking-wider">Most Popular</span></div>
+            )}
             <h3 className="text-lg font-bold">{tier.name}</h3>
-            <p className="text-xs text-black/50 mt-1 min-h-[32px]">{tier.description}</p>
+            <p className="text-xs text-black/50 mt-1">{tier.seats}</p>
             <div className="my-6">
-              <span className="text-3xl font-black">${tier.price.toLocaleString()}</span>
-              <span className="text-sm text-black/40 font-medium"> / year</span>
+              <span className="text-3xl font-black">{tier.priceLabel}</span>
             </div>
             <ul className="space-y-3 mb-8 flex-1">
-              <li className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> Premium Directory Placement</li>
-              <li className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> Case Studies & Portfolio</li>
-              <li className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> Client Testimonials</li>
-              <li className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> Direct Lead Messaging</li>
+              {tier.features.map((f, i) => (
+                <li key={i} className="flex items-start gap-2 text-sm">
+                  <Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" /> {f}
+                </li>
+              ))}
             </ul>
             <Button 
               onClick={() => handleCheckout(tier.id)} 
               disabled={loading || org.membership_plan === tier.id}
-              className={`w-full rounded-full ${org.membership_plan === tier.id ? 'bg-black/10 text-black/40' : 'bg-black text-white hover:bg-black/80'}`}
+              className={`w-full rounded-full ${org.membership_plan === tier.id ? 'bg-black/10 text-black/40' : tier.id === 'medium' ? 'bg-black text-white hover:bg-black/80' : 'bg-white text-black border border-black/20 hover:bg-black/5'}`}
             >
               {org.membership_plan === tier.id ? "Current Plan" : "Select Plan"}
             </Button>

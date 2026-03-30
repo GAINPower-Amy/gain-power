@@ -296,7 +296,7 @@ export default function Directory() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {filtered.map((org) => (
                 <div key={org.id} className="relative">
-                  {tab === "vendors" && (
+                  {tab === "vendors" && org.membership_plan && org.membership_plan !== "none" && (
                     <div className="absolute top-3 left-3 z-10">
                       <Checkbox
                         checked={compareList.includes(org.id)}
