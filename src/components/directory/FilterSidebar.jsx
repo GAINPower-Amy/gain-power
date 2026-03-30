@@ -143,7 +143,7 @@ export default function FilterSidebar({
           <FilterSection
             title="Legal Structure"
             items={legalStructures}
-            selected={selectedLegalStructures}
+            selected={selectedLegalStructures || []}
             onToggle={onLegalStructureChange}
           />
         )}
