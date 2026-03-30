@@ -18,7 +18,7 @@ const VALUES_FILTERS = [
 
 export default function People() {
   const [user, setUser] = useState(null);
-  const [myProfile, setMyProfile] = useState(null);
+  const [myProfile, setMyProfile] = useState(undefined);
   const [search, setSearch] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]);
