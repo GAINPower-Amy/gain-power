@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ReactMarkdown from "react-markdown";
+import { Link } from "react-router-dom";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
@@ -110,6 +111,23 @@ export default function OrgProfile() {
     queryKey: ["team", orgId],
     queryFn: () => base44.entities.TeamMember.filter({ org_id: orgId, is_public: true }, "sort_order"),
     enabled: !!orgId,
+  });
+
+  const { data: publicMemberships = [] } = useQuery({
+    queryKey: ["public-org-memberships", orgId],
+    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, is_public_team_member: true }),
+    enabled: !!orgId,
+  });
+
+  const memberEmails = publicMemberships.map(m => m.user_email);
+
+  const { data: employeeProfiles = [] } = useQuery({
+    queryKey: ["employee-profiles", memberEmails.join(",")],
+    queryFn: () => {
+      if (memberEmails.length === 0) return [];
+      return base44.entities.MemberProfile.filter({ user_email: { $in: memberEmails }, status: "approved" });
+    },
+    enabled: memberEmails.length > 0,
   });
 
   const { data: posts = [] } = useQuery({
@@ -358,7 +376,7 @@ export default function OrgProfile() {
               { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
               { value: "testimonials", label: "Clients", icon: Building2, premium: true },
               { value: "contact", label: "Contact", icon: Phone, premium: true },
-              { value: "team", label: "Team", icon: Users, count: teamMembers.length },
+              { value: "team", label: "Team", icon: Users, count: teamMembers.length + employeeProfiles.length },
               { value: "posts", label: "Posts", icon: FileText, count: posts.length },
               { value: "events", label: "Events", icon: Calendar, count: events.length },
               { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length },
@@ -554,10 +572,31 @@ export default function OrgProfile() {
 
           {/* Team */}
           <TabsContent value="team" className="py-8">
-            {teamMembers.length === 0 ? (
+            {teamMembers.length === 0 && employeeProfiles.length === 0 ? (
               <p className="text-center py-12 text-black/30">No team members listed yet.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {/* Linked Member Profiles */}
+                {employeeProfiles.map((mp) => (
+                  <Link key={mp.id} to={`/member/${mp.user_email}`} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all">
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                        {mp.headshot ? (
+                          <img src={mp.headshot} alt={mp.full_name} className="w-full h-full object-cover" />
+                        ) : (
+                          <span className="text-lg font-bold text-black/15">{mp.full_name?.[0]}</span>
+                        )}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm hover:text-[#144fd9] transition-colors">{mp.full_name}</p>
+                        {mp.current_title && <p className="text-xs text-black/50">{mp.current_title}</p>}
+                        {mp.pronouns && <p className="text-[10px] text-black/30">{mp.pronouns}</p>}
+                      </div>
+                    </div>
+                    {mp.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed line-clamp-3">{mp.bio}</p>}
+                  </Link>
+                ))}
+                {/* Manual Team Members */}
                 {teamMembers.map((tm) => (
                   <div key={tm.id} className="border border-black/8 rounded-xl p-5">
                     <div className="flex items-center gap-4">
@@ -574,7 +613,7 @@ export default function OrgProfile() {
                         {tm.pronouns && <p className="text-[10px] text-black/30">{tm.pronouns}</p>}
                       </div>
                     </div>
-                    {tm.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed">{tm.bio}</p>}
+                    {tm.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed line-clamp-3">{tm.bio}</p>}
                     {tm.linkedin_url && (
                       <a href={tm.linkedin_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-[#144fd9] mt-2 hover:underline">
                         <Linkedin className="w-3 h-3" /> LinkedIn
