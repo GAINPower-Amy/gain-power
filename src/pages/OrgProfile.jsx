@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
   Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign
+  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -15,6 +15,7 @@ import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
+import MemberPostCard from "../components/feed/MemberPostCard";
 import PremiumLock from "../components/shared/PremiumLock";
 import CaseStudiesTab from "../components/org/CaseStudiesTab";
 import SocialFeedTab from "../components/org/SocialFeedTab";
@@ -129,6 +130,52 @@ export default function OrgProfile() {
       return base44.entities.MemberProfile.filter({ user_email: { $in: memberEmails }, status: "approved" });
     },
     enabled: memberEmails.length > 0,
+  });
+
+  const { data: mentionedMembers = [] } = useQuery({
+    queryKey: ["org-mentioned-members", org?.slug, org?.org_name],
+    queryFn: async () => {
+      if (!org) return [];
+      const slugMention = org.slug || '___nonexistent___';
+      const nameMention = org.org_name ? org.org_name.replace(/\s+/g, '') : '___nonexistent___';
+      return base44.entities.MemberProfile.filter({
+        status: "approved",
+        $or: [
+          { bio: { $regex: `@${slugMention}`, $options: "i" } },
+          { bio: { $regex: `@${nameMention}`, $options: "i" } }
+        ]
+      });
+    },
+    enabled: !!org,
+  });
+
+  const allTeamProfilesMap = new Map();
+  employeeProfiles.forEach(p => allTeamProfilesMap.set(p.id, p));
+  mentionedMembers.forEach(p => allTeamProfilesMap.set(p.id, p));
+  const allTeamProfiles = Array.from(allTeamProfilesMap.values());
+
+  const { data: mentions = [] } = useQuery({
+    queryKey: ["org-mentions", org?.slug, org?.org_name],
+    queryFn: async () => {
+      if (!org) return [];
+      const slugMention = org.slug || '___nonexistent___';
+      const nameMention = org.org_name ? org.org_name.replace(/\s+/g, '') : '___nonexistent___';
+      const filter = {
+        $or: [
+          { body: { $regex: `@${slugMention}`, $options: "i" } },
+          { body: { $regex: `@${nameMention}`, $options: "i" } }
+        ]
+      };
+      const [orgPosts, memberPosts] = await Promise.all([
+        base44.entities.Post.filter({ ...filter, status: "published" }),
+        base44.entities.MemberPost.filter(filter)
+      ]);
+      return [
+        ...orgPosts.map(p => ({ ...p, _type: 'post' })),
+        ...memberPosts.map(p => ({ ...p, _type: 'member_post' }))
+      ].sort((a, b) => new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date));
+    },
+    enabled: !!org,
   });
 
   const { data: posts = [] } = useQuery({
@@ -377,8 +424,9 @@ export default function OrgProfile() {
               { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
               { value: "testimonials", label: "Clients", icon: Building2, premium: true },
               { value: "contact", label: "Contact", icon: Phone, premium: true },
-              { value: "team", label: "Team", icon: Users, count: teamMembers.length + employeeProfiles.length },
+              { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length },
               { value: "posts", label: "Posts", icon: FileText, count: posts.length },
+              { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length },
               { value: "events", label: "Events", icon: Calendar, count: events.length },
               { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length },
               ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
@@ -571,13 +619,18 @@ export default function OrgProfile() {
 
           {/* Team */}
           <TabsContent value="team" className="py-8">
-            {teamMembers.length === 0 && employeeProfiles.length === 0 ? (
+            {teamMembers.length === 0 && allTeamProfiles.length === 0 ? (
               <p className="text-center py-12 text-black/30">No team members listed yet.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Linked Member Profiles */}
-                {employeeProfiles.map((mp) => (
-                  <Link key={mp.id} to={`/member/${mp.user_email}`} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all">
+                {allTeamProfiles.map((mp) => (
+                  <Link key={mp.id} to={`/member/${mp.user_email}`} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
+                    {mentionedMembers.some(m => m.id === mp.id) && !employeeProfiles.some(m => m.id === mp.id) && (
+                      <div className="absolute top-3 right-3">
+                        <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Mentioned Org</Badge>
+                      </div>
+                    )}
                     <div className="flex items-center gap-4">
                       <div className="w-14 h-14 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                         {mp.headshot ? (
@@ -633,6 +686,22 @@ export default function OrgProfile() {
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 {posts.map((p) => <PostCard key={p.id} post={p} />)}
+              </div>
+            )}
+          </TabsContent>
+
+          <TabsContent value="mentions" className="py-8">
+            {mentions.length === 0 ? (
+              <p className="text-center py-12 text-black/30">No mentions yet.</p>
+            ) : (
+              <div className="space-y-4 max-w-2xl mx-auto">
+                {mentions.map((p) => (
+                  p._type === 'post' ? (
+                    <PostCard key={p.id} post={p} />
+                  ) : (
+                    <MemberPostCard key={p.id} post={p} currentUser={user} />
+                  )
+                ))}
               </div>
             )}
           </TabsContent>
