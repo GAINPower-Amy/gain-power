@@ -90,7 +90,7 @@ export default function Jobs() {
 
   const { data: internalJobs = [], isLoading } = useQuery({
     queryKey: ["internal-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published", source: "internal" }, "-published_at", 100),
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 100),
   });
 
   const filtered = useMemo(() => {
