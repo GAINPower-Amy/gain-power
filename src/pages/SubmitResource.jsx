@@ -27,8 +27,8 @@ const FORMATS = [
 
 const COSTS = [
   { value: "free", label: "Free" },
-  { value: "paid", label: "Paid" },
-  { value: "scholarship_available", label: "Scholarship Available" },
+  { value: "paid", label: "Costs Money" },
+  { value: "scholarship_available", label: "Costs Money (Scholarships Available)" },
 ];
 
 export default function SubmitResource() {
@@ -141,7 +141,7 @@ export default function SubmitResource() {
             </select>
           </div>
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider text-black/40 mb-1.5">Access</label>
+            <label className="block text-xs font-semibold uppercase tracking-wider text-black/40 mb-1.5">Cost for Attendees</label>
             <select value={form.cost_model} onChange={(e) => set("cost_model", e.target.value)}
               className="w-full border border-black/10 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-black/30 bg-white">
               <option value="">Select…</option>
