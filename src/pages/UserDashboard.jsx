@@ -7,6 +7,7 @@ import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, Fold
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
@@ -59,7 +60,11 @@ export default function UserDashboard() {
     enabled: !!user,
   });
 
-
+  const { data: myMemberships = [] } = useQuery({
+    queryKey: ["user-memberships", user?.email],
+    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
 
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["all-orgs-for-dash"],
@@ -81,6 +86,7 @@ export default function UserDashboard() {
 
   const followedOrgs = allOrgs.filter((o) => follows.some((f) => f.org_id === o.id));
   const bookmarkedOrgs = allOrgs.filter((o) => orgBookmarks.some((b) => b.org_id === o.id));
+  const myOrgs = allOrgs.filter((o) => myMemberships.some((m) => m.org_id === o.id));
   const savedJobs = allJobs.filter((j) => jobBookmarks.some((b) => b.job_id === j.id));
   const rsvpEvents = allEvents.filter((e) => rsvps.some((r) => r.event_id === e.id));
 
@@ -120,6 +126,9 @@ export default function UserDashboard() {
           </TabsTrigger>
           <TabsTrigger value="referrals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Share2 className="w-4 h-4 mr-1.5" /> Refer & Earn
+          </TabsTrigger>
+          <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Building2 className="w-4 h-4 mr-1.5" /> My Directory Pages
           </TabsTrigger>
         </TabsList>
 
@@ -214,6 +223,24 @@ export default function UserDashboard() {
           <ReferralWidget user={user} profile={myProfile} onProfileUpdate={() => {
             base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
           }} />
+        </TabsContent>
+
+        <TabsContent value="my-pages" className="py-6">
+          <div className="flex justify-end mb-4">
+            <Link to={createPageUrl("WhyListYourOrg")}>
+              <Button size="sm" className="bg-black text-white hover:bg-black/80">Add Your Page</Button>
+            </Link>
+          </div>
+          {myOrgs.length === 0 ? (
+            <div className="text-center py-12 text-black/30">
+              <Building2 className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p>You don't have any directory pages yet.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {myOrgs.map((org) => <OrgCard key={org.id} org={org} />)}
+            </div>
+          )}
         </TabsContent>
 
       </Tabs>

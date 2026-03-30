@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Search, X, Building2, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -232,9 +232,14 @@ export default function DirectoryConsultants() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Consultants & Vendors</h1>
-        <p className="text-black/50 mt-2">Political consultants and vendors serving Democratic campaigns and causes</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Consultants & Vendors</h1>
+          <p className="text-black/50 mt-2">Political consultants and vendors serving Democratic campaigns and causes</p>
+        </div>
+        <Link to={createPageUrl("WhyListYourOrg")}>
+          <Button className="bg-black text-white shrink-0 hover:bg-black/80">Add Your Page</Button>
+        </Link>
       </div>
 
       {/* Search + Sort */}

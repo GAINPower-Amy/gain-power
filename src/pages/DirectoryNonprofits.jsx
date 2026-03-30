@@ -2,6 +2,9 @@ import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X, Building2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "@/utils";
+import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
@@ -201,9 +204,14 @@ export default function DirectoryNonprofits() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div className="mb-8">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Nonprofits & Advocacy</h1>
-        <p className="text-black/50 mt-2">Nonprofits, PACs, party committees, and advocacy organizations defending democracy</p>
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+        <div>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Nonprofits & Advocacy</h1>
+          <p className="text-black/50 mt-2">Nonprofits, PACs, party committees, and advocacy organizations defending democracy</p>
+        </div>
+        <Link to={createPageUrl("WhyListYourOrg")}>
+          <Button className="bg-black text-white shrink-0 hover:bg-black/80">Add Your Page</Button>
+        </Link>
       </div>
 
       {/* Search + Sort */}

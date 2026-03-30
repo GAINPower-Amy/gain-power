@@ -306,7 +306,9 @@ export default function MemberProfileView() {
 
         {memberOrgs.length > 0 && (
           <div>
-            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Organizations</h2>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">
+              {isOwnProfile ? "My Directory Pages" : "Directory Pages"}
+            </h2>
             <div className="flex flex-wrap gap-3">
               {memberOrgs.map((org) => (
                 <Link key={org.id} to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="flex items-center gap-2 border border-black/10 rounded-xl px-3 py-2 hover:border-black/30 transition-all">
