@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import { Send, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import TextWithMentions from "../shared/TextWithMentions";
 
 export default function CommentsThread({ postId, postType, currentUser, currentUserProfile }) {
   const [body, setBody] = useState("");
@@ -48,7 +49,7 @@ export default function CommentsThread({ postId, postType, currentUser, currentU
           <div className="flex-1 min-w-0">
             <div className="bg-black/[0.03] rounded-xl px-3 py-2">
               <span className="text-xs font-semibold mr-1.5">{c.author_name}</span>
-              <span className="text-xs text-black/70 leading-relaxed">{c.body}</span>
+              <span className="text-xs text-black/70 leading-relaxed whitespace-pre-wrap"><TextWithMentions text={c.body} /></span>
             </div>
             <div className="flex items-center gap-2 mt-0.5 px-1">
               <span className="text-[10px] text-black/30">

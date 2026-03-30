@@ -6,6 +6,7 @@ import { MessageCircle } from "lucide-react";
 import SaveButton from "../shared/SaveButton";
 import CommentsThread from "./CommentsThread";
 import { base44 } from "@/api/base44Client";
+import TextWithMentions from "../shared/TextWithMentions";
 
 export default function MemberPostCard({ post, currentUser }) {
   const isOwn = currentUser?.email === post.author_email;
@@ -36,7 +37,7 @@ export default function MemberPostCard({ post, currentUser }) {
               {post.published_at ? formatDistanceToNow(new Date(post.published_at), { addSuffix: true }) : ""}
             </span>
           </div>
-          <p className="text-sm text-black/70 mt-1 leading-relaxed whitespace-pre-line">{post.body}</p>
+          <p className="text-sm text-black/70 mt-1 leading-relaxed whitespace-pre-line"><TextWithMentions text={post.body} /></p>
           {post.featured_image && (
             <img src={post.featured_image} alt="" className="mt-3 rounded-xl w-full object-cover max-h-80" />
           )}

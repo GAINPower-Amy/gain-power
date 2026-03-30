@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
+import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -107,9 +108,7 @@ export default function JobDetail() {
       </div>
 
       {job.description && (
-        <div className="prose prose-sm max-w-none">
-          <ReactMarkdown>{job.description}</ReactMarkdown>
-        </div>
+        <MarkdownWithMentions text={job.description} className="prose prose-sm max-w-none" />
       )}
 
       {job.tags?.length > 0 && (

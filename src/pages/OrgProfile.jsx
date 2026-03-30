@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ReactMarkdown from "react-markdown";
 import { Link } from "react-router-dom";
+import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
@@ -451,9 +452,7 @@ export default function OrgProfile() {
               <div className="md:col-span-2 space-y-8">
                 {org.about && (
                   <div>
-                    <div className="prose prose-sm max-w-none text-black/70 leading-relaxed">
-                      <ReactMarkdown>{org.about}</ReactMarkdown>
-                    </div>
+                    <MarkdownWithMentions text={org.about} className="prose prose-sm max-w-none text-black/70 leading-relaxed" />
                   </div>
                 )}
                 

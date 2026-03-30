@@ -10,6 +10,7 @@ import ConnectionButton from "../components/members/ConnectionButton";
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import TextWithMentions from "../components/shared/TextWithMentions";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -263,7 +264,7 @@ export default function MemberProfileView() {
         {profile.bio && (
           <div>
             <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">About</h2>
-            <p className="text-sm leading-relaxed text-black/70">{profile.bio}</p>
+            <p className="text-sm leading-relaxed text-black/70 whitespace-pre-wrap"><TextWithMentions text={profile.bio} /></p>
           </div>
         )}
 

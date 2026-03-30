@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
+import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 
 import PageMeta from "../components/shared/PageMeta";
 import CommentsThread from "../components/feed/CommentsThread";
@@ -76,9 +77,7 @@ export default function PostDetail() {
       )}
 
       {post.body && (
-        <div className="prose prose-sm max-w-none mt-8">
-          <ReactMarkdown>{post.body}</ReactMarkdown>
-        </div>
+        <MarkdownWithMentions text={post.body} className="prose prose-sm max-w-none mt-8" />
       )}
 
       <div className="mt-12 border-t border-black/10 pt-8">
