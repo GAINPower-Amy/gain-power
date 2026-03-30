@@ -78,8 +78,8 @@ export default function Directory() {
   const availableSpecialties = useMemo(() => {
     const specs = new Set();
     sourceList.forEach((o) => {
-      if (o.tags) o.tags.forEach((t) => specs.add(t));
-      if (o.categories) o.categories.forEach((c) => specs.add(c));
+      if (Array.isArray(o.tags)) o.tags.forEach((t) => specs.add(t));
+      if (Array.isArray(o.categories)) o.categories.forEach((c) => specs.add(c));
     });
     return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
   }, [sourceList]);
@@ -109,8 +109,8 @@ export default function Directory() {
         (o) =>
           o.org_name?.toLowerCase().includes(q) ||
           o.tagline?.toLowerCase().includes(q) ||
-          o.tags?.some((t) => t.toLowerCase().includes(q)) ||
-          o.categories?.some((c) => c.toLowerCase().includes(q)) ||
+          (Array.isArray(o.tags) && o.tags.some((t) => t.toLowerCase().includes(q))) ||
+          (Array.isArray(o.categories) && o.categories.some((c) => c.toLowerCase().includes(q))) ||
           o.primary_location?.toLowerCase().includes(q)
       );
     }
@@ -119,7 +119,7 @@ export default function Directory() {
     if (selectedLocations.length > 0) result = result.filter((o) => selectedLocations.includes(o.primary_location));
     if (selectedSpecialties.length > 0) {
       result = result.filter((o) =>
-        selectedSpecialties.some((spec) => o.tags?.includes(spec) || o.categories?.includes(spec))
+        selectedSpecialties.some((spec) => (Array.isArray(o.tags) && o.tags.includes(spec)) || (Array.isArray(o.categories) && o.categories.includes(spec)))
       );
     }
     if (remoteOnly) result = result.filter((o) => o.remote_only);

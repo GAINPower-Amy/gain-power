@@ -44,8 +44,8 @@ export default function DirectoryCampaigns() {
   const availableSpecialties = useMemo(() => {
     const specs = new Set();
     orgs.forEach((o) => {
-      if (o.tags) o.tags.forEach((t) => specs.add(t));
-      if (o.categories) o.categories.forEach((c) => specs.add(c));
+      if (Array.isArray(o.tags)) o.tags.forEach((t) => specs.add(t));
+      if (Array.isArray(o.categories)) o.categories.forEach((c) => specs.add(c));
     });
     return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
   }, [orgs]);
@@ -62,7 +62,7 @@ export default function DirectoryCampaigns() {
   const statesServed = useMemo(() => {
     const states = new Set();
     orgs.forEach((o) => {
-      if (o.states_served) o.states_served.forEach((s) => states.add(s));
+      if (Array.isArray(o.states_served)) o.states_served.forEach((s) => states.add(s));
     });
     return US_STATES.filter((s) => states.has(s)).map((s) => ({ value: s, label: s }));
   }, [orgs]);
@@ -70,7 +70,7 @@ export default function DirectoryCampaigns() {
   const constituencies = useMemo(() => {
     const cons = new Set();
     orgs.forEach((o) => {
-      if (o.constituencies_served) o.constituencies_served.forEach((c) => cons.add(c));
+      if (Array.isArray(o.constituencies_served)) o.constituencies_served.forEach((c) => cons.add(c));
     });
     return Array.from(cons).sort().map((c) => ({ value: c, label: c }));
   }, [orgs]);
@@ -78,7 +78,7 @@ export default function DirectoryCampaigns() {
   const tactics = useMemo(() => {
     const tac = new Set();
     orgs.forEach((o) => {
-      if (o.tactics_programs) o.tactics_programs.forEach((t) => tac.add(t));
+      if (Array.isArray(o.tactics_programs)) o.tactics_programs.forEach((t) => tac.add(t));
     });
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
@@ -120,8 +120,8 @@ export default function DirectoryCampaigns() {
         (o) =>
           o.org_name?.toLowerCase().includes(q) ||
           o.tagline?.toLowerCase().includes(q) ||
-          o.tags?.some((t) => t.toLowerCase().includes(q)) ||
-          o.categories?.some((c) => c.toLowerCase().includes(q)) ||
+          (Array.isArray(o.tags) && o.tags.some((t) => t.toLowerCase().includes(q))) ||
+          (Array.isArray(o.categories) && o.categories.some((c) => c.toLowerCase().includes(q))) ||
           o.primary_location?.toLowerCase().includes(q)
       );
     }
@@ -130,13 +130,13 @@ export default function DirectoryCampaigns() {
     if (selectedLocations.length > 0) result = result.filter((o) => selectedLocations.includes(o.primary_location));
     if (selectedSpecialties.length > 0) {
       result = result.filter((o) =>
-        selectedSpecialties.some((spec) => o.tags?.includes(spec) || o.categories?.includes(spec))
+        selectedSpecialties.some((spec) => (Array.isArray(o.tags) && o.tags.includes(spec)) || (Array.isArray(o.categories) && o.categories.includes(spec)))
       );
     }
     if (selectedGeographyScopes.length > 0) result = result.filter((o) => selectedGeographyScopes.includes(o.geography_scope));
-    if (selectedStates.length > 0) result = result.filter((o) => o.states_served?.some((s) => selectedStates.includes(s)));
-    if (selectedConstituencies.length > 0) result = result.filter((o) => o.constituencies_served?.some((c) => selectedConstituencies.includes(c)));
-    if (selectedTactics.length > 0) result = result.filter((o) => o.tactics_programs?.some((t) => selectedTactics.includes(t)));
+    if (selectedStates.length > 0) result = result.filter((o) => Array.isArray(o.states_served) && o.states_served.some((s) => selectedStates.includes(s)));
+    if (selectedConstituencies.length > 0) result = result.filter((o) => Array.isArray(o.constituencies_served) && o.constituencies_served.some((c) => selectedConstituencies.includes(c)));
+    if (selectedTactics.length > 0) result = result.filter((o) => Array.isArray(o.tactics_programs) && o.tactics_programs.some((t) => selectedTactics.includes(t)));
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
     // Premium sorting - always prioritize paid members first
