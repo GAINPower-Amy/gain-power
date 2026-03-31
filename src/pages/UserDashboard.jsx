@@ -12,6 +12,7 @@ import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import MyLists from "../components/dashboard/MyLists";
+import NextStepsWidget from "../components/dashboard/NextStepsWidget";
 
 export default function UserDashboard() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -84,11 +85,41 @@ export default function UserDashboard() {
     enabled: !!user,
   });
 
+  const { data: allMembers = [] } = useQuery({
+    queryKey: ["all-members-dash"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 200),
+    enabled: !!user,
+  });
+
   const followedOrgs = allOrgs.filter((o) => follows.some((f) => f.org_id === o.id));
   const bookmarkedOrgs = allOrgs.filter((o) => orgBookmarks.some((b) => b.org_id === o.id));
   const myOrgs = allOrgs.filter((o) => myMemberships.some((m) => m.org_id === o.id));
   const savedJobs = allJobs.filter((j) => jobBookmarks.some((b) => b.job_id === j.id));
   const rsvpEvents = allEvents.filter((e) => rsvps.some((r) => r.event_id === e.id));
+
+  // Determine smart recommendations
+  const userSkills = myProfile?.skills || [];
+  const recommendedJobs = allJobs.filter(j => 
+    !jobBookmarks.some(b => b.job_id === j.id) &&
+    (j.title.toLowerCase().includes(myProfile?.current_title?.toLowerCase() || 'xyz123') ||
+     userSkills.some(skill => j.description?.toLowerCase().includes(skill.toLowerCase())))
+  ).slice(0, 5);
+
+  // Fallback to recent jobs if no semantic matches
+  const displayJobs = recommendedJobs.length > 0 ? recommendedJobs : allJobs.slice(0, 5);
+
+  const recommendedConnections = allMembers.filter(m => 
+    m.user_email !== user?.email &&
+    (m.location === myProfile?.location || 
+     m.current_title === myProfile?.current_title ||
+     (m.skills || []).some(s => userSkills.includes(s)))
+  ).slice(0, 5);
+
+  const displayConnections = recommendedConnections.length > 0 ? recommendedConnections : allMembers.filter(m => m.user_email !== user?.email).slice(0, 5);
+
+  // Orgs hiring now
+  const hiringOrgIds = [...new Set(allJobs.map(j => j.org_id))];
+  const hiringOrgs = allOrgs.filter(o => hiringOrgIds.includes(o.id)).slice(0, 4);
 
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
@@ -103,6 +134,15 @@ export default function UserDashboard() {
           <p className="text-sm text-black/50">{user.email}</p>
         </div>
       </div>
+
+      {myProfile && (
+        <NextStepsWidget 
+          myProfile={myProfile} 
+          recommendedJobs={displayJobs}
+          recommendedConnections={displayConnections}
+          hiringOrgs={hiringOrgs}
+        />
+      )}
 
       <Tabs defaultValue={defaultTab}>
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
