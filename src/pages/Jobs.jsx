@@ -88,15 +88,29 @@ function JobCard({ job }) {
 export default function Jobs() {
   const [search, setSearch] = useState("");
   const [locationFilter, setLocationFilter] = useState("all");
+  const [employmentFilter, setEmploymentFilter] = useState("all");
+  const [tagFilter, setTagFilter] = useState("all");
 
   const { data: internalJobs = [], isLoading } = useQuery({
     queryKey: ["internal-jobs"],
     queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 100),
   });
 
+  const allTags = useMemo(() => {
+    const tags = new Set();
+    internalJobs.forEach(job => {
+      if (job.tags && Array.isArray(job.tags)) {
+        job.tags.forEach(t => tags.add(t));
+      }
+    });
+    return Array.from(tags).sort();
+  }, [internalJobs]);
+
   const filtered = useMemo(() => {
     return internalJobs.filter(j => {
       if (locationFilter !== "all" && j.location_type !== locationFilter) return false;
+      if (employmentFilter !== "all" && j.employment_type !== employmentFilter) return false;
+      if (tagFilter !== "all" && (!j.tags || !j.tags.includes(tagFilter))) return false;
       if (search.trim()) {
         const q = search.toLowerCase();
         return (
@@ -107,7 +121,7 @@ export default function Jobs() {
       }
       return true;
     });
-  }, [internalJobs, search, locationFilter]);
+  }, [internalJobs, search, locationFilter, employmentFilter, tagFilter]);
 
   const internalBoardJobs = filtered.filter(j => j.source !== "career_center");
   const dncJobs = filtered.filter(j => j.source === "career_center");
@@ -130,8 +144,8 @@ export default function Jobs() {
       {/* Internal Jobs Section */}
       {(isLoading || internalJobs.length > 0) && (
         <div className="mb-12">
-          <div className="flex flex-col sm:flex-row gap-3 mb-5">
-            <div className="relative flex-1">
+          <div className="flex flex-col sm:flex-row gap-3 mb-5 flex-wrap">
+            <div className="relative flex-1 min-w-[200px]">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
               <Input
                 placeholder="Search jobs, organizations, locations…"
@@ -143,13 +157,37 @@ export default function Jobs() {
             <select
               value={locationFilter}
               onChange={e => setLocationFilter(e.target.value)}
-              className="border border-input rounded-md px-3 py-2 text-sm bg-background"
+              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
             >
               <option value="all">All Locations</option>
               <option value="remote">Remote</option>
               <option value="hybrid">Hybrid</option>
               <option value="on_site">On-Site</option>
             </select>
+            <select
+              value={employmentFilter}
+              onChange={e => setEmploymentFilter(e.target.value)}
+              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
+            >
+              <option value="all">All Job Types</option>
+              <option value="full_time">Full-Time</option>
+              <option value="part_time">Part-Time</option>
+              <option value="contract">Contract</option>
+              <option value="fellowship">Fellowship</option>
+              <option value="intern">Internship</option>
+            </select>
+            {allTags.length > 0 && (
+              <select
+                value={tagFilter}
+                onChange={e => setTagFilter(e.target.value)}
+                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20 max-w-[200px]"
+              >
+                <option value="all">All Tags</option>
+                {allTags.map(tag => (
+                  <option key={tag} value={tag}>{tag}</option>
+                ))}
+              </select>
+            )}
           </div>
 
           {isLoading ? (
