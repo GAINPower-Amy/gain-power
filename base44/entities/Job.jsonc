@@ -17,6 +17,9 @@
     "description": {
       "type": "string"
     },
+    "job_requirements": {
+      "type": "string"
+    },
     "employment_type": {
       "type": "string",
       "enum": [
@@ -38,7 +41,22 @@
     "location_text": {
       "type": "string"
     },
+    "locations": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
+    },
     "compensation_range": {
+      "type": "string"
+    },
+    "salary_range_from": {
+      "type": "string"
+    },
+    "salary_range_to": {
+      "type": "string"
+    },
+    "pay_type": {
       "type": "string"
     },
     "how_to_apply": {
@@ -98,6 +116,89 @@
     },
     "slug": {
       "type": "string"
+    },
+    "product_selection": {
+      "type": "string"
+    },
+    "internal_job_name": {
+      "type": "string"
+    },
+    "save_as_template": {
+      "type": "boolean",
+      "default": false
+    },
+    "anonymous_posting": {
+      "type": "boolean",
+      "default": false
+    },
+    "include_company_profile": {
+      "type": "boolean",
+      "default": true
+    },
+    "enable_ai_summary": {
+      "type": "boolean",
+      "default": false
+    },
+    "use_different_company_name": {
+      "type": "boolean",
+      "default": false
+    },
+    "custom_company_name": {
+      "type": "string"
+    },
+    "include_logo": {
+      "type": "boolean",
+      "default": true
+    },
+    "custom_logo": {
+      "type": "string"
+    },
+    "organization_type": {
+      "type": "string"
+    },
+    "job_function": {
+      "type": "string"
+    },
+    "job_duration": {
+      "type": "string"
+    },
+    "required_travel": {
+      "type": "string"
+    },
+    "minimum_education": {
+      "type": "string"
+    },
+    "minimum_experience": {
+      "type": "string"
+    },
+    "entry_level": {
+      "type": "boolean",
+      "default": false
+    },
+    "contact_person": {
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_phone": {
+      "type": "string"
+    },
+    "contact_extension": {
+      "type": "string"
+    },
+    "contact_fax": {
+      "type": "string"
+    },
+    "allow_online_applications": {
+      "type": "boolean",
+      "default": true
+    },
+    "application_recipients": {
+      "type": "array",
+      "items": {
+        "type": "object"
+      }
     }
   },
   "required": [

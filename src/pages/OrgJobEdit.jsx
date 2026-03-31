@@ -3,14 +3,28 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Plus, Edit, Trash2, Eye, Save, Lock } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Eye, Save, Lock, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
+import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
+import ReactQuill from "react-quill";
+import "react-quill/dist/quill.snow.css";
+
+const DEFAULT_FORM = {
+  title: "", description: "", job_requirements: "", employment_type: "full_time", location_type: "remote", location_text: "",
+  compensation_range: "", salary_range_from: "", salary_range_to: "", pay_type: "salary", how_to_apply: "",
+  share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft",
+  product_selection: "regular", internal_job_name: "", save_as_template: false, anonymous_posting: false, include_company_profile: true, enable_ai_summary: false,
+  use_different_company_name: false, custom_company_name: "", include_logo: true, custom_logo: "", organization_type: "", job_function: "",
+  job_duration: "", required_travel: "", minimum_education: "", minimum_experience: "", entry_level: false,
+  contact_person: "", contact_email: "", contact_phone: "", contact_extension: "", contact_fax: "",
+  allow_online_applications: true, locations: [], application_recipients: []
+};
 
 export default function OrgJobEdit() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -19,7 +33,7 @@ export default function OrgJobEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft" });
+  const [form, setForm] = useState(DEFAULT_FORM);
   const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => { (async () => { const auth = await base44.auth.isAuthenticated(); if (!auth) return base44.auth.redirectToLogin(); setUser(await base44.auth.me()); })(); }, []);
@@ -42,7 +56,7 @@ export default function OrgJobEdit() {
     if (!form.title) { toast.error("Title required"); return; }
     const defaultSlugBase = org?.org_name ? `${org.org_name} ${form.title}` : form.title;
     const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
+    const tags = form.tags && typeof form.tags === 'string' ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : (Array.isArray(form.tags) ? form.tags : []);
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined };
 
     if (form.status === "published") {
@@ -66,34 +80,50 @@ export default function OrgJobEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft" });
+    setForm(DEFAULT_FORM);
     queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     queryClient.invalidateQueries({ queryKey: ["org-for-job", orgId] });
   };
 
   const handleEdit = (j) => {
     setEditing(j.id);
-    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", share_image_alt: j.share_image_alt || "", slug: j.slug || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
+    setForm({ ...DEFAULT_FORM, ...j, tags: j.tags?.join(", ") || "" });
     setShowForm(true);
   };
 
-  const handleImageUpload = async (e) => {
+  const handleImageUpload = async (e, field) => {
     const file = e.target.files[0];
     if (!file) return;
     setUploadingImage(true);
     const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setForm((f) => ({ ...f, share_image: file_url }));
+    setForm((f) => ({ ...f, [field]: file_url }));
     setUploadingImage(false);
   };
 
   const handleDelete = async (id) => { await base44.entities.Job.delete(id); queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] }); toast.success("Deleted"); };
 
+  const addLocation = () => setForm({ ...form, locations: [...(form.locations||[]), { country: "", city: "", state: "", zip: "" }] });
+  const updateLocation = (idx, field, val) => {
+    const locs = [...(form.locations||[])];
+    locs[idx][field] = val;
+    setForm({ ...form, locations: locs });
+  };
+  const removeLocation = (idx) => setForm({ ...form, locations: form.locations.filter((_, i) => i !== idx) });
+
+  const addRecipient = () => setForm({ ...form, application_recipients: [...(form.application_recipients||[]), { first_name: "", last_name: "", email: "" }] });
+  const updateRecipient = (idx, field, val) => {
+    const recs = [...(form.application_recipients||[])];
+    recs[idx][field] = val;
+    setForm({ ...form, application_recipients: recs });
+  };
+  const removeRecipient = (idx) => setForm({ ...form, application_recipients: form.application_recipients.filter((_, i) => i !== idx) });
+
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6"><ArrowLeft className="w-4 h-4" /> Back</Link>
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-bold">Manage Jobs</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Job</Button>
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm(DEFAULT_FORM); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Job</Button>
       </div>
 
       <div className="border border-black/8 rounded-xl p-4 mb-8 flex items-center justify-between">
@@ -106,45 +136,158 @@ export default function OrgJobEdit() {
       </div>
 
       {showForm && (
-        <div className="border border-black/10 rounded-xl p-5 mb-8 space-y-4">
-          <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 rounded-lg" /></div>
-          <div>
-            <Label>Custom URL Slug</Label>
-            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder={form.title ? (org?.org_name ? `${org.org_name} ${form.title}` : form.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "auto-generated-from-title"} className="mt-1 rounded-lg font-mono text-sm" />
-            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from company name and title.</p>
+        <div className="border border-black/10 rounded-xl p-6 mb-8 space-y-8 bg-white">
+          <h2 className="text-xl font-bold border-b pb-2">1. Job Posting Type</h2>
+          <div className="space-y-4">
+            <Label>Job Posting Product Selection</Label>
+            <Select value={form.product_selection} onValueChange={(v) => setForm({ ...form, product_selection: v })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="featured">Featured Job</SelectItem>
+                <SelectItem value="regular">Regular Job Post (30 days)</SelectItem>
+                <SelectItem value="job_flash">Job Flash™ Package</SelectItem>
+                <SelectItem value="premium_job_flash">Premium Job Flash™ Package</SelectItem>
+                <SelectItem value="ultimate_recruitment">Ultimate Recruitment Package</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
-          <div><Label>Description (Markdown)</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={6} className="mt-1 rounded-lg" /></div>
-          <div className="grid grid-cols-2 gap-4">
-            <div><Label>Employment Type</Label><Select value={form.employment_type} onValueChange={(v) => setForm({ ...form, employment_type: v })}><SelectTrigger className="mt-1 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="full_time">Full-Time</SelectItem><SelectItem value="part_time">Part-Time</SelectItem><SelectItem value="contract">Contract</SelectItem><SelectItem value="fellowship">Fellowship</SelectItem><SelectItem value="intern">Internship</SelectItem></SelectContent></Select></div>
-            <div><Label>Location Type</Label><Select value={form.location_type} onValueChange={(v) => setForm({ ...form, location_type: v })}><SelectTrigger className="mt-1 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="remote">Remote</SelectItem><SelectItem value="hybrid">Hybrid</SelectItem><SelectItem value="on_site">On-Site</SelectItem></SelectContent></Select></div>
+
+          <h2 className="text-xl font-bold border-b pb-2">2. Template</h2>
+          <div><Button variant="outline">Use Template</Button></div>
+
+          <h2 className="text-xl font-bold border-b pb-2">3. Settings (Internal Only)</h2>
+          <div className="space-y-4">
+            <div><Label>Job Name *</Label><Input value={form.internal_job_name} onChange={e => setForm({...form, internal_job_name: e.target.value})} /></div>
+            <div className="flex items-center gap-2"><Checkbox id="save_template" checked={form.save_as_template} onCheckedChange={v => setForm({...form, save_as_template: !!v})} /><Label htmlFor="save_template">Save as Template</Label></div>
+            <div className="flex items-center gap-2"><Checkbox id="anon_post" checked={form.anonymous_posting} onCheckedChange={v => setForm({...form, anonymous_posting: !!v})} /><Label htmlFor="anon_post">Anonymous Posting</Label></div>
+            <div className="flex items-center gap-2"><Checkbox id="incl_profile" checked={form.include_company_profile} onCheckedChange={v => setForm({...form, include_company_profile: !!v})} /><Label htmlFor="incl_profile">Include Company Profile</Label></div>
+            <div className="flex items-center gap-2"><Checkbox id="ai_summary" checked={form.enable_ai_summary} onCheckedChange={v => setForm({...form, enable_ai_summary: !!v})} /><Label htmlFor="ai_summary">Enable AI Job Description Summary & Insights</Label></div>
           </div>
-          <div className="grid grid-cols-2 gap-4">
-            <div><Label>Location</Label><Input value={form.location_text} onChange={(e) => setForm({ ...form, location_text: e.target.value })} className="mt-1 rounded-lg" /></div>
-            <div><Label>Compensation Range</Label><Input value={form.compensation_range} onChange={(e) => setForm({ ...form, compensation_range: e.target.value })} placeholder="e.g. $60k-$80k" className="mt-1 rounded-lg" /></div>
-          </div>
-          <div><Label>How to Apply (URL or email)</Label><Input value={form.how_to_apply} onChange={(e) => setForm({ ...form, how_to_apply: e.target.value })} className="mt-1 rounded-lg" /></div>
-          <div>
-            <Label>Social Share Image <span className="text-black/30 font-normal">(for LinkedIn, Twitter previews — recommended 1200×627px)</span></Label>
-            <div className="mt-1 flex items-center gap-3">
-              {form.share_image && <img src={form.share_image} alt="Share preview" className="w-32 h-16 object-cover rounded-lg border border-black/10" />}
-              <label className="cursor-pointer px-3 py-2 border border-black/10 rounded-lg text-sm hover:bg-black/5 transition-colors">
-                {uploadingImage ? "Uploading..." : form.share_image ? "Replace Image" : "Upload Image"}
-                <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploadingImage} />
-              </label>
-              {form.share_image && <button onClick={() => setForm((f) => ({ ...f, share_image: "", share_image_alt: "" }))} className="text-xs text-red-500 hover:text-red-700">Remove</button>}
+
+          <h2 className="text-xl font-bold border-b pb-2">4. Job Basics</h2>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2"><Checkbox id="diff_co" checked={form.use_different_company_name} onCheckedChange={v => setForm({...form, use_different_company_name: !!v})} /><Label htmlFor="diff_co">Use a different company name only for this job?</Label></div>
+            {form.use_different_company_name && <div><Label>Custom Company Name</Label><Input value={form.custom_company_name} onChange={e => setForm({...form, custom_company_name: e.target.value})} /></div>}
+            
+            <div className="flex items-center gap-2"><Checkbox id="incl_logo" checked={form.include_logo} onCheckedChange={v => setForm({...form, include_logo: !!v})} /><Label htmlFor="incl_logo">Include logo</Label></div>
+            {form.include_logo && (
+              <div>
+                <Label>Custom Logo (optional)</Label>
+                <div className="mt-1 flex items-center gap-3">
+                  {form.custom_logo && <img src={form.custom_logo} alt="Logo preview" className="w-16 h-16 object-contain rounded border" />}
+                  <label className="cursor-pointer px-3 py-2 border rounded-lg text-sm hover:bg-black/5">
+                    Upload Logo
+                    <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, "custom_logo")} disabled={uploadingImage} />
+                  </label>
+                </div>
+              </div>
+            )}
+
+            <div><Label>Position Title *</Label><Input value={form.title} onChange={e => setForm({...form, title: e.target.value})} /></div>
+            <div className="grid grid-cols-2 gap-4">
+              <div><Label>Organization Type</Label><Input value={form.organization_type} onChange={e => setForm({...form, organization_type: e.target.value})} /></div>
+              <div><Label>Job Function *</Label><Input value={form.job_function} onChange={e => setForm({...form, job_function: e.target.value})} /></div>
             </div>
-          </div>
-          {form.share_image && (
             <div>
-              <Label>Social Share Image Alt Text</Label>
-              <Input value={form.share_image_alt || ""} onChange={(e) => setForm({ ...form, share_image_alt: e.target.value })} placeholder="Describe the image for screen readers" className="mt-1 rounded-lg" />
+              <Label>Job Type</Label>
+              <Select value={form.employment_type} onValueChange={(v) => setForm({ ...form, employment_type: v })}>
+                <SelectTrigger><SelectValue /></SelectTrigger>
+                <SelectContent><SelectItem value="full_time">Full-Time</SelectItem><SelectItem value="part_time">Part-Time</SelectItem><SelectItem value="contract">Contract</SelectItem><SelectItem value="fellowship">Fellowship</SelectItem><SelectItem value="intern">Internship</SelectItem></SelectContent>
+              </Select>
             </div>
-          )}
-          <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
-          <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="expired">Expired</SelectItem></SelectContent></Select></div>
-          <div className="flex gap-2">
-            <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> {editing ? "Update" : "Create"}</Button>
-            <Button variant="outline" className="rounded-full" onClick={() => { setShowForm(false); setEditing(null); }}>Cancel</Button>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">5. Job Content</h2>
+          <div className="space-y-4">
+            <div>
+              <Label>Job Description *</Label>
+              <div className="mt-1 bg-white"><ReactQuill value={form.description} onChange={v => setForm({...form, description: v})} theme="snow" /></div>
+            </div>
+            <div>
+              <Label>Job Requirements</Label>
+              <div className="mt-1 bg-white"><ReactQuill value={form.job_requirements} onChange={v => setForm({...form, job_requirements: v})} theme="snow" /></div>
+            </div>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">6. Job Details</h2>
+          <div className="space-y-4">
+            <div className="grid grid-cols-2 gap-4">
+              <div><Label>Job Duration</Label><Input value={form.job_duration} onChange={e => setForm({...form, job_duration: e.target.value})} /></div>
+              <div><Label>Required Travel</Label><Input value={form.required_travel} onChange={e => setForm({...form, required_travel: e.target.value})} /></div>
+              <div><Label>Minimum Education</Label><Input value={form.minimum_education} onChange={e => setForm({...form, minimum_education: e.target.value})} /></div>
+              <div><Label>Minimum Experience</Label><Input value={form.minimum_experience} onChange={e => setForm({...form, minimum_experience: e.target.value})} /></div>
+            </div>
+            <div className="grid grid-cols-3 gap-4">
+              <div><Label>Salary Range From *</Label><Input value={form.salary_range_from} onChange={e => setForm({...form, salary_range_from: e.target.value})} type="number" /></div>
+              <div><Label>Salary Range To *</Label><Input value={form.salary_range_to} onChange={e => setForm({...form, salary_range_to: e.target.value})} type="number" /></div>
+              <div>
+                <Label>Pay Type</Label>
+                <Select value={form.pay_type} onValueChange={(v) => setForm({ ...form, pay_type: v })}>
+                  <SelectTrigger><SelectValue /></SelectTrigger>
+                  <SelectContent><SelectItem value="hourly">Hourly</SelectItem><SelectItem value="salary">Salary</SelectItem></SelectContent>
+                </Select>
+              </div>
+            </div>
+            <div className="flex items-center gap-2"><Checkbox id="entry_level" checked={form.entry_level} onCheckedChange={v => setForm({...form, entry_level: !!v})} /><Label htmlFor="entry_level">Entry Level</Label></div>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">7. Workplace Type</h2>
+          <div className="space-y-4">
+            <Label>Workplace Type *</Label>
+            <Select value={form.location_type} onValueChange={(v) => setForm({ ...form, location_type: v })}>
+              <SelectTrigger><SelectValue /></SelectTrigger>
+              <SelectContent><SelectItem value="remote">Remote</SelectItem><SelectItem value="hybrid">Hybrid</SelectItem><SelectItem value="on_site">On-Site</SelectItem></SelectContent>
+            </Select>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">8. Location</h2>
+          <div className="space-y-4">
+            {(form.locations || []).map((loc, idx) => (
+              <div key={idx} className="border p-4 rounded-lg relative">
+                <Button variant="ghost" size="icon" className="absolute top-2 right-2 text-red-500" onClick={() => removeLocation(idx)}><X className="w-4 h-4" /></Button>
+                <div className="grid grid-cols-2 gap-4">
+                  <div><Label>Country *</Label><Input value={loc.country} onChange={e => updateLocation(idx, "country", e.target.value)} /></div>
+                  <div><Label>State *</Label><Input value={loc.state} onChange={e => updateLocation(idx, "state", e.target.value)} /></div>
+                  <div><Label>City</Label><Input value={loc.city} onChange={e => updateLocation(idx, "city", e.target.value)} /></div>
+                  <div><Label>Zip/Postal Code</Label><Input value={loc.zip} onChange={e => updateLocation(idx, "zip", e.target.value)} /></div>
+                </div>
+              </div>
+            ))}
+            <Button variant="outline" onClick={addLocation}><Plus className="w-4 h-4 mr-2" /> Add Location</Button>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">9. Contact Information</h2>
+          <div className="grid grid-cols-2 gap-4">
+            <div><Label>Contact Person</Label><Input value={form.contact_person} onChange={e => setForm({...form, contact_person: e.target.value})} /></div>
+            <div><Label>Email Address</Label><Input value={form.contact_email} onChange={e => setForm({...form, contact_email: e.target.value})} /></div>
+            <div><Label>Phone</Label><Input value={form.contact_phone} onChange={e => setForm({...form, contact_phone: e.target.value})} /></div>
+            <div><Label>Extension</Label><Input value={form.contact_extension} onChange={e => setForm({...form, contact_extension: e.target.value})} /></div>
+            <div><Label>Fax</Label><Input value={form.contact_fax} onChange={e => setForm({...form, contact_fax: e.target.value})} /></div>
+            <div><Label>Apply URL</Label><Input value={form.how_to_apply} onChange={e => setForm({...form, how_to_apply: e.target.value})} placeholder="https://..." /></div>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">10. Applications</h2>
+          <div className="space-y-4">
+            <div className="flex items-center gap-2"><Checkbox id="online_apps" checked={form.allow_online_applications} onCheckedChange={v => setForm({...form, allow_online_applications: !!v})} /><Label htmlFor="online_apps">Allow Online Applications</Label></div>
+            <Label>Application Recipients</Label>
+            {(form.application_recipients || []).map((rec, idx) => (
+              <div key={idx} className="flex gap-2 items-end">
+                <div className="flex-1"><Label>First Name</Label><Input value={rec.first_name} onChange={e => updateRecipient(idx, "first_name", e.target.value)} /></div>
+                <div className="flex-1"><Label>Last Name</Label><Input value={rec.last_name} onChange={e => updateRecipient(idx, "last_name", e.target.value)} /></div>
+                <div className="flex-1"><Label>Email</Label><Input value={rec.email} onChange={e => updateRecipient(idx, "email", e.target.value)} /></div>
+                <Button variant="ghost" size="icon" className="text-red-500 mb-0.5" onClick={() => removeRecipient(idx)}><X className="w-4 h-4" /></Button>
+              </div>
+            ))}
+            <Button variant="outline" onClick={addRecipient}><Plus className="w-4 h-4 mr-2" /> Add Recipient</Button>
+          </div>
+
+          <h2 className="text-xl font-bold border-b pb-2">11. Actions</h2>
+          <div className="space-y-4">
+            <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="expired">Expired</SelectItem></SelectContent></Select></div>
+            <div className="flex gap-2">
+              <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> Continue / {editing ? "Update" : "Create"}</Button>
+              <Button variant="outline" className="rounded-full" onClick={() => { setShowForm(false); setEditing(null); }}>Cancel</Button>
+            </div>
           </div>
         </div>
       )}
