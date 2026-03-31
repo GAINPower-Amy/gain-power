@@ -133,6 +133,7 @@ export default function JobDetail() {
         title={`${job.title}${job.org_name ? ` — ${job.org_name}` : ""}`}
         description={job.description ? job.description.replace(/[#*>\-`]/g, "").slice(0, 200) : "Apply now on GAIN Power."}
         image={job.share_image || job.org_logo}
+        imageAlt={job.share_image_alt || job.title}
       />
       <Link to={createPageUrl("Jobs")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Jobs

@@ -14,11 +14,12 @@ function setMeta(property, content, isName = false) {
   el.setAttribute("content", content);
 }
 
-export default function PageMeta({ title, description, image }) {
+export default function PageMeta({ title, description, image, imageAlt }) {
   useEffect(() => {
     const fullTitle = title ? `${title} — ${SITE_NAME}` : SITE_NAME;
     const img = image || DEFAULT_IMAGE;
     const desc = description || "Grassroots Advocacy, Initiatives and Network — powering progressive infrastructure.";
+    const altText = imageAlt || fullTitle;
 
     document.title = fullTitle;
 
@@ -26,6 +27,7 @@ export default function PageMeta({ title, description, image }) {
     setMeta("og:title", fullTitle);
     setMeta("og:description", desc);
     setMeta("og:image", img);
+    setMeta("og:image:alt", altText);
     setMeta("og:site_name", SITE_NAME);
     setMeta("og:type", "website");
 
@@ -34,7 +36,9 @@ export default function PageMeta({ title, description, image }) {
     setMeta("twitter:title", fullTitle, true);
     setMeta("twitter:description", desc, true);
     setMeta("twitter:image", img, true);
-  }, [title, description, image]);
+    setMeta("twitter:image:alt", altText, true);
+    setMeta("twitter:domain", window.location.hostname, true);
+  }, [title, description, image, imageAlt]);
 
   return null;
 }

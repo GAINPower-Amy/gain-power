@@ -19,7 +19,7 @@ export default function OrgJobEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" });
+  const [form, setForm] = useState({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft" });
   const [uploadingImage, setUploadingImage] = useState(false);
 
   useEffect(() => { (async () => { const auth = await base44.auth.isAuthenticated(); if (!auth) return base44.auth.redirectToLogin(); setUser(await base44.auth.me()); })(); }, []);
@@ -43,7 +43,7 @@ export default function OrgJobEdit() {
     const defaultSlugBase = org?.org_name ? `${org.org_name} ${form.title}` : form.title;
     const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
-    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined };
+    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined };
 
     if (form.status === "published" && !editing) {
       if (credits <= 0) { toast.error("No job post credits. Purchase a job post first."); return; }
@@ -62,14 +62,14 @@ export default function OrgJobEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", slug: "", tags: "", status: "draft" });
+    setForm({ title: "", description: "", employment_type: "full_time", location_type: "remote", location_text: "", compensation_range: "", how_to_apply: "", share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft" });
     queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     queryClient.invalidateQueries({ queryKey: ["org-for-job", orgId] });
   };
 
   const handleEdit = (j) => {
     setEditing(j.id);
-    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", slug: j.slug || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
+    setForm({ title: j.title, description: j.description || "", employment_type: j.employment_type || "full_time", location_type: j.location_type || "remote", location_text: j.location_text || "", compensation_range: j.compensation_range || "", how_to_apply: j.how_to_apply || "", share_image: j.share_image || "", share_image_alt: j.share_image_alt || "", slug: j.slug || "", tags: j.tags?.join(", ") || "", status: j.status || "draft" });
     setShowForm(true);
   };
 
@@ -127,9 +127,15 @@ export default function OrgJobEdit() {
                 {uploadingImage ? "Uploading..." : form.share_image ? "Replace Image" : "Upload Image"}
                 <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploadingImage} />
               </label>
-              {form.share_image && <button onClick={() => setForm((f) => ({ ...f, share_image: "" }))} className="text-xs text-red-500 hover:text-red-700">Remove</button>}
+              {form.share_image && <button onClick={() => setForm((f) => ({ ...f, share_image: "", share_image_alt: "" }))} className="text-xs text-red-500 hover:text-red-700">Remove</button>}
             </div>
           </div>
+          {form.share_image && (
+            <div>
+              <Label>Social Share Image Alt Text</Label>
+              <Input value={form.share_image_alt || ""} onChange={(e) => setForm({ ...form, share_image_alt: e.target.value })} placeholder="Describe the image for screen readers" className="mt-1 rounded-lg" />
+            </div>
+          )}
           <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="expired">Expired</SelectItem></SelectContent></Select></div>
           <div className="flex gap-2">

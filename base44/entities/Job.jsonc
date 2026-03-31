@@ -1,0 +1,106 @@
+{
+  "name": "Job",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "org_logo": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "employment_type": {
+      "type": "string",
+      "enum": [
+        "full_time",
+        "part_time",
+        "contract",
+        "fellowship",
+        "intern"
+      ]
+    },
+    "location_type": {
+      "type": "string",
+      "enum": [
+        "remote",
+        "hybrid",
+        "on_site"
+      ]
+    },
+    "location_text": {
+      "type": "string"
+    },
+    "compensation_range": {
+      "type": "string"
+    },
+    "how_to_apply": {
+      "type": "string"
+    },
+    "external_url": {
+      "type": "string",
+      "description": "Link to apply on external site (e.g. career center)"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "internal",
+        "career_center"
+      ],
+      "default": "internal",
+      "description": "Whether job was posted internally or synced from career center"
+    },
+    "external_id": {
+      "type": "string",
+      "description": "ID from external source for deduplication"
+    },
+    "share_image": {
+      "type": "string",
+      "description": "Featured image for social sharing (LinkedIn, Twitter, etc.)"
+    },
+    "share_image_alt": {
+      "type": "string",
+      "description": "Alt text and image description for the share image"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "expired"
+      ],
+      "default": "draft"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "slug": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

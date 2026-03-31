@@ -46,6 +46,7 @@ export default function PostDetail() {
         title={`${post.title}${post.org_name ? ` — ${post.org_name}` : ""}`}
         description={post.body ? post.body.replace(/[#*>\-`]/g, "").slice(0, 200) : "Read on GAIN Power."}
         image={post.share_image || post.featured_image}
+        imageAlt={post.share_image_alt || post.title}
       />
       <Link to={createPageUrl("Posts")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Posts

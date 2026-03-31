@@ -20,7 +20,7 @@ export default function OrgPostEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", body: "", tags: "", slug: "", status: "draft" });
+  const [form, setForm] = useState({ title: "", body: "", tags: "", slug: "", status: "draft", share_image_alt: "" });
 
   useEffect(() => {
     (async () => {
@@ -55,6 +55,7 @@ export default function OrgPostEdit() {
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const data = {
       ...form, org_id: orgId, org_name: org?.org_name, author_name: user?.full_name, slug, tags,
+      share_image_alt: form.share_image_alt || undefined,
       published_at: form.status === "published" ? new Date().toISOString() : undefined,
     };
     delete data.tags_input;
@@ -68,13 +69,13 @@ export default function OrgPostEdit() {
     }
     setShowForm(false);
     setEditing(null);
-    setForm({ title: "", body: "", tags: "", slug: "", status: "draft" });
+    setForm({ title: "", body: "", tags: "", slug: "", status: "draft", share_image_alt: "" });
     queryClient.invalidateQueries({ queryKey: ["org-posts-edit", orgId] });
   };
 
   const handleEdit = (p) => {
     setEditing(p.id);
-    setForm({ title: p.title, body: p.body || "", tags: p.tags?.join(", ") || "", slug: p.slug || "", status: p.status || "draft", featured_image: p.featured_image, share_image: p.share_image });
+    setForm({ title: p.title, body: p.body || "", tags: p.tags?.join(", ") || "", slug: p.slug || "", status: p.status || "draft", featured_image: p.featured_image, share_image: p.share_image, share_image_alt: p.share_image_alt || "" });
     setShowForm(true);
   };
 
@@ -107,9 +108,23 @@ export default function OrgPostEdit() {
           <div><Label>Body (Markdown)</Label><Textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} rows={24} className="mt-1 rounded-lg min-h-[500px]" /></div>
           <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div className="grid grid-cols-2 gap-4">
-            <div><Label>Featured Image</Label><Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "featured_image")} className="mt-1" /></div>
-            <div><Label>Share Image</Label><Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" /></div>
+            <div>
+              <Label>Featured Image</Label>
+              {form.featured_image && <div className="mt-1 mb-2"><img src={form.featured_image} className="h-16 object-cover rounded-lg" /></div>}
+              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "featured_image")} className="mt-1" />
+            </div>
+            <div>
+              <Label>Share Image</Label>
+              {form.share_image && <div className="mt-1 mb-2"><img src={form.share_image} className="h-16 object-cover rounded-lg" /></div>}
+              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" />
+            </div>
           </div>
+          {form.share_image && (
+            <div>
+              <Label>Share Image Alt Text</Label>
+              <Input value={form.share_image_alt || ""} onChange={(e) => setForm({ ...form, share_image_alt: e.target.value })} placeholder="Describe the image for screen readers" className="mt-1 rounded-lg" />
+            </div>
+          )}
           <div>
             <Label>Status</Label>
             <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
