@@ -1,14 +1,18 @@
 import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import {
   MapPin, Clock, Briefcase, Building2, ExternalLink, Bookmark,
-  ArrowLeft, DollarSign, Calendar
+  ArrowLeft, DollarSign, Calendar, X, Upload
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
+import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
@@ -19,11 +23,31 @@ const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
 import PageMeta from "../components/shared/PageMeta";
 
 export default function JobDetail() {
+  const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
   const jobId = urlParams.get("id");
-  const jobSlug = urlParams.get("slug");
+  const jobSlug = routeSlug || urlParams.get("slug");
   const [user, setUser] = useState(null);
   const [bookmarked, setBookmarked] = useState(false);
+  const [showApplyModal, setShowApplyModal] = useState(false);
+  const [uploadingResume, setUploadingResume] = useState(false);
+  const [applyForm, setApplyForm] = useState({
+    candidate_name: "",
+    candidate_email: "",
+    candidate_phone: "",
+    cover_letter: "",
+    resume_url: "",
+  });
+
+  useEffect(() => {
+    if (user) {
+      setApplyForm(prev => ({
+        ...prev,
+        candidate_name: prev.candidate_name || user.full_name || "",
+        candidate_email: prev.candidate_email || user.email || ""
+      }));
+    }
+  }, [user]);
 
   useEffect(() => {
     (async () => {
@@ -58,6 +82,42 @@ export default function JobDetail() {
     } else {
       await base44.entities.JobBookmark.create({ job_id: job.id, user_email: user.email });
       setBookmarked(true);
+    }
+  };
+
+  const handleResumeUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    setUploadingResume(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setApplyForm(prev => ({ ...prev, resume_url: file_url }));
+    } catch (err) {
+      toast.error("Failed to upload resume.");
+    } finally {
+      setUploadingResume(false);
+    }
+  };
+
+  const submitApplication = async (e) => {
+    e.preventDefault();
+    if (!user) return base44.auth.redirectToLogin();
+    if (!applyForm.candidate_name || !applyForm.candidate_email) {
+      toast.error("Name and email are required");
+      return;
+    }
+    
+    try {
+      await base44.entities.JobApplication.create({
+        job_id: job.id,
+        org_id: job.org_id,
+        job_title: job.title,
+        ...applyForm
+      });
+      toast.success("Application submitted successfully!");
+      setShowApplyModal(false);
+    } catch (err) {
+      toast.error("Failed to submit application");
     }
   };
 
@@ -96,12 +156,22 @@ export default function JobDetail() {
       </div>
 
       <div className="flex gap-3 mb-8">
-        {applyUrl && (
+        {applyUrl ? (
           <a href={applyUrl.includes("@") ? `mailto:${applyUrl}` : applyUrl} target="_blank" rel="noopener noreferrer">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
               <ExternalLink className="w-4 h-4 mr-2" /> Apply Now
             </Button>
           </a>
+        ) : (
+          <Button 
+            className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-6"
+            onClick={() => {
+              if (!user) return base44.auth.redirectToLogin();
+              setShowApplyModal(true);
+            }}
+          >
+            Apply Internally
+          </Button>
         )}
         <Button variant="outline" className="rounded-full" onClick={handleBookmark}>
           <Bookmark className={`w-4 h-4 mr-1.5 ${bookmarked ? "fill-black" : ""}`} />
@@ -124,6 +194,87 @@ export default function JobDetail() {
 
       {job.published_at && (
         <p className="text-xs text-black/30 mt-8">Posted {moment(job.published_at).fromNow()}</p>
+      )}
+
+      {showApplyModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
+            <div className="p-6 border-b border-black/10 flex items-center justify-between">
+              <h2 className="text-xl font-bold">Apply for {job.title}</h2>
+              <button onClick={() => setShowApplyModal(false)} className="text-black/50 hover:text-black">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            
+            <div className="p-6 overflow-y-auto">
+              <form onSubmit={submitApplication} className="space-y-4">
+                <div>
+                  <Label>Full Name *</Label>
+                  <Input 
+                    value={applyForm.candidate_name} 
+                    onChange={e => setApplyForm({...applyForm, candidate_name: e.target.value})} 
+                    className="mt-1" 
+                    required 
+                  />
+                </div>
+                
+                <div>
+                  <Label>Email *</Label>
+                  <Input 
+                    type="email"
+                    value={applyForm.candidate_email} 
+                    onChange={e => setApplyForm({...applyForm, candidate_email: e.target.value})} 
+                    className="mt-1" 
+                    required 
+                  />
+                </div>
+
+                <div>
+                  <Label>Phone Number</Label>
+                  <Input 
+                    type="tel"
+                    value={applyForm.candidate_phone} 
+                    onChange={e => setApplyForm({...applyForm, candidate_phone: e.target.value})} 
+                    className="mt-1" 
+                  />
+                </div>
+                
+                <div>
+                  <Label>Resume / CV</Label>
+                  <div className="mt-1 flex items-center gap-3">
+                    <label className="cursor-pointer px-4 py-2 border border-black/10 rounded-lg text-sm font-medium hover:bg-black/5 flex items-center gap-2">
+                      <Upload className="w-4 h-4" />
+                      {uploadingResume ? "Uploading..." : applyForm.resume_url ? "Replace File" : "Upload File"}
+                      <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeUpload} disabled={uploadingResume} />
+                    </label>
+                    {applyForm.resume_url && (
+                      <a href={applyForm.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#144fd9] hover:underline flex items-center gap-1">
+                        View Uploaded <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                  </div>
+                  <p className="text-xs text-black/40 mt-1">PDF or Word document (Max 5MB)</p>
+                </div>
+
+                <div>
+                  <Label>Cover Letter / Note</Label>
+                  <Textarea 
+                    value={applyForm.cover_letter} 
+                    onChange={e => setApplyForm({...applyForm, cover_letter: e.target.value})} 
+                    className="mt-1" 
+                    rows={5}
+                    placeholder="Tell the employer why you're a great fit..."
+                  />
+                </div>
+
+                <div className="pt-4 flex justify-end gap-3">
+                  <Button type="button" variant="outline" onClick={() => setShowApplyModal(false)}>Cancel</Button>
+                  <Button type="submit" className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white">Submit Application</Button>
+                </div>
+              </form>
+            </div>
+          </div>
+        </div>
       )}
     </div>
   );

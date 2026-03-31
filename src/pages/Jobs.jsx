@@ -18,10 +18,11 @@ const LOCATION_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site"
 function JobCard({ job }) {
   const navigate = useNavigate();
   const applyUrl = job.external_url || job.how_to_apply;
+  const jobLink = job.slug ? `/job/${job.slug}` : `/JobDetail?id=${job.id}`;
   
   const handleClick = (e) => {
     if (e.target.closest('a') || e.target.closest('button')) return;
-    navigate(createPageUrl("JobDetail") + "?id=" + job.id);
+    navigate(jobLink);
   };
 
   return (
@@ -37,7 +38,7 @@ function JobCard({ job }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-semibold text-sm leading-snug line-clamp-2">
-              <Link to={createPageUrl("JobDetail") + "?id=" + job.id} className="hover:underline">{job.title}</Link>
+              <Link to={jobLink} className="hover:underline">{job.title}</Link>
             </h3>
             {job.featured && (
               <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full shrink-0">Featured</span>
@@ -68,10 +69,14 @@ function JobCard({ job }) {
 
       <div className="flex items-center justify-between mt-auto pt-1">
         <span className="text-[10px] text-black/30">Posted on GAIN Power</span>
-        {applyUrl && (
+        {applyUrl ? (
           <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-semibold text-black hover:underline">
             Apply <ExternalLink className="w-3 h-3" />
           </a>
+        ) : (
+          <Link to={jobLink} className="flex items-center gap-1 text-xs font-semibold text-[#144fd9] hover:underline">
+            Apply Internally <ExternalLink className="w-3 h-3" />
+          </Link>
         )}
       </div>
     </div>
