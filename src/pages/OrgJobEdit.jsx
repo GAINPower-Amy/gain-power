@@ -54,6 +54,7 @@ export default function OrgJobEdit() {
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
+    if (!form.salary_range_from || !form.salary_range_to) { toast.error("Salary range (From and To) is required."); return; }
     const defaultSlugBase = org?.org_name ? `${org.org_name} ${form.title}` : form.title;
     const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags && typeof form.tags === 'string' ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : (Array.isArray(form.tags) ? form.tags : []);
