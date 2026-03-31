@@ -27,8 +27,8 @@ export default function JobCard({ job }) {
     >
       <div className="flex gap-4">
         <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
-          {job.org_logo ? (
-            <img src={job.org_logo} alt="" className="w-full h-full object-cover" />
+          {(job.share_image || job.org_logo) ? (
+            <img src={job.share_image || job.org_logo} alt="" className="w-full h-full object-cover" />
           ) : (
             <Building2 className="w-5 h-5 text-black/20" />
           )}
