@@ -1,13 +1,16 @@
 import React, { useState, useMemo } from 'react';
-import { useNavigate, useSearchParams } from 'react-router-dom';
+import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { Briefcase, Edit2, Trash2, Plus, Calendar, AlertCircle, CheckCircle, Clock } from 'lucide-react';
-import { toast } from 'sonner';
+import { Badge } from '@/components/ui/badge';
+import {
+  Briefcase, Edit2, Plus, Calendar, AlertCircle, CheckCircle,
+  Clock, Users, CreditCard, Eye, ChevronRight, TrendingUp, Star
+} from 'lucide-react';
 
 const STATUS_CONFIG = {
-  draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-700 border-gray-200' },
+  draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-600 border-gray-200' },
   published: { label: 'Active', icon: CheckCircle, color: 'bg-green-50 text-green-700 border-green-200' },
   expired: { label: 'Expired', icon: AlertCircle, color: 'bg-red-50 text-red-700 border-red-200' },
 };
@@ -15,216 +18,264 @@ const STATUS_CONFIG = {
 export default function OrgJobDashboard() {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const [filterStatus, setFilterStatus] = useState('all');
-  const [user, setUser] = useState(null);
   const [orgId, setOrgId] = useState(null);
+  const [filterStatus, setFilterStatus] = useState('all');
 
-  // Get current user and their org
   const { data: userOrgs, isLoading: userLoading } = useQuery({
-    queryKey: ['userOrgs'],
+    queryKey: ['userOrgs-jobdash'],
     queryFn: async () => {
       const me = await base44.auth.me();
-      if (!me) return null;
-      setUser(me);
+      if (!me) { navigate('/'); return null; }
 
-      const memberships = await base44.entities.OrgMembership.filter({
-        user_email: me.email,
-      });
-
-      if (memberships.length === 0) {
-        navigate('/');
-        return null;
-      }
-
-      const selectedOrgId = searchParams.get('org_id') || memberships[0].org_id;
-      setOrgId(selectedOrgId);
+      const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
+      if (memberships.length === 0) { navigate('/'); return null; }
 
       const orgs = await Promise.all(
         memberships.map(m => base44.entities.Organization.filter({ id: m.org_id }))
       );
-      return memberships.map((m, i) => ({ ...m, org: orgs[i][0] }));
+      const result = memberships.map((m, i) => ({ ...m, org: orgs[i][0] })).filter(m => m.org);
+
+      const selectedOrgId = searchParams.get('org_id') || result[0]?.org_id;
+      setOrgId(selectedOrgId);
+      return result;
     },
   });
 
-  // Fetch jobs for selected org
-  const { data: jobs = [], isLoading: jobsLoading, refetch } = useQuery({
-    queryKey: ['orgJobs', orgId],
-    queryFn: () => orgId ? base44.entities.Job.filter({ org_id: orgId }) : [],
+  const { data: jobs = [], isLoading: jobsLoading, refetch: refetchJobs } = useQuery({
+    queryKey: ['orgJobs-dash', orgId],
+    queryFn: () => base44.entities.Job.filter({ org_id: orgId }, '-published_at', 50),
     enabled: !!orgId,
   });
 
-  // Filter jobs by status
-  const filtered = useMemo(() => {
+  const { data: applications = [] } = useQuery({
+    queryKey: ['orgApplications-dash', orgId],
+    queryFn: () => base44.entities.JobApplication.filter({ org_id: orgId }),
+    enabled: !!orgId,
+  });
+
+  const selectedOrg = userOrgs?.find(m => m.org_id === orgId)?.org;
+  const credits = selectedOrg?.job_post_credits || 0;
+
+  // Group applications by job_id
+  const appCountByJob = useMemo(() => {
+    const counts = {};
+    applications.forEach(a => {
+      counts[a.job_id] = (counts[a.job_id] || 0) + 1;
+    });
+    return counts;
+  }, [applications]);
+
+  const filteredJobs = useMemo(() => {
     if (filterStatus === 'all') return jobs;
     return jobs.filter(j => j.status === filterStatus);
   }, [jobs, filterStatus]);
 
-  const handleDelete = async (jobId) => {
-    if (!confirm('Are you sure you want to delete this job posting?')) return;
-
-    try {
-      await base44.entities.Job.delete(jobId);
-      toast.success('Job posting deleted');
-      refetch();
-    } catch (error) {
-      toast.error('Failed to delete job posting');
-    }
-  };
-
-  const handleEdit = (jobId) => {
-    navigate(`/OrgJobEdit?job_id=${jobId}&org_id=${orgId}`);
-  };
+  const publishedJobs = jobs.filter(j => j.status === 'published');
+  const totalApps = applications.length;
+  const newApps = applications.filter(a => a.status === 'new').length;
 
   if (userLoading || jobsLoading) {
     return (
-      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-        <div className="h-96 bg-slate-100 rounded-lg animate-pulse" />
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-4">
+        {[1,2,3].map(i => <div key={i} className="h-24 bg-black/5 rounded-xl animate-pulse" />)}
       </div>
     );
   }
 
-  if (!user || !userOrgs || userOrgs.length === 0) {
+  if (!userOrgs || userOrgs.length === 0) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center">
-        <AlertCircle className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-        <p className="text-slate-600">You don't belong to any organizations.</p>
+        <AlertCircle className="w-12 h-12 text-black/20 mx-auto mb-4" />
+        <p className="text-black/50">You don't belong to any organizations.</p>
       </div>
     );
   }
-
-  const selectedOrg = userOrgs.find(m => m.org_id === orgId)?.org;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl font-bold">{selectedOrg?.org_name || 'Job Postings'}</h1>
-          <p className="text-slate-600 mt-1">Manage your job listings</p>
+          <h1 className="text-3xl font-bold tracking-tight">Job Dashboard</h1>
+          <p className="text-black/50 mt-1">{selectedOrg?.org_name || 'Your organization'}</p>
         </div>
-        <Button onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} className="gap-2">
-          <Plus className="w-4 h-4" /> New Posting
-        </Button>
+        <div className="flex gap-2">
+          <Button variant="outline" size="sm" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} className="gap-1.5">
+            <Plus className="w-4 h-4" /> New Job
+          </Button>
+          <Button size="sm" onClick={() => navigate(`/JobApplications?org_id=${orgId}`)} className="gap-1.5 bg-black text-white hover:bg-black/80">
+            <Users className="w-4 h-4" /> All Applications
+          </Button>
+        </div>
       </div>
 
-      {/* Org Selector (if multiple orgs) */}
+      {/* Org Switcher */}
       {userOrgs.length > 1 && (
-        <div className="mb-6 flex flex-wrap gap-2">
+        <div className="flex flex-wrap gap-2 mb-6">
           {userOrgs.map(m => (
             <button
               key={m.org_id}
-              onClick={() => {
-                setOrgId(m.org_id);
-                setFilterStatus('all');
-              }}
+              onClick={() => { setOrgId(m.org_id); setFilterStatus('all'); }}
               className={`px-3 py-1.5 text-sm font-medium rounded-full border transition-colors ${
-                orgId === m.org_id
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-black border-slate-200 hover:border-black'
+                orgId === m.org_id ? 'bg-black text-white border-black' : 'bg-white text-black border-black/20 hover:border-black'
               }`}
             >
-              {m.org.org_name}
+              {m.org?.org_name}
             </button>
           ))}
         </div>
       )}
 
-      {/* Status Filter Tabs */}
-      <div className="flex gap-2 mb-6 border-b border-slate-200">
-        {['all', 'draft', 'published', 'expired'].map(status => (
+      {/* Stats Row */}
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+        <div className="bg-white border border-black/10 rounded-2xl p-5">
+          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Active Jobs</p>
+          <p className="text-3xl font-bold">{publishedJobs.length}</p>
+        </div>
+        <div className="bg-white border border-black/10 rounded-2xl p-5">
+          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Total Applications</p>
+          <p className="text-3xl font-bold">{totalApps}</p>
+        </div>
+        <div className="bg-white border border-black/10 rounded-2xl p-5">
+          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">New / Unread</p>
+          <p className="text-3xl font-bold text-[#144fd9]">{newApps}</p>
+        </div>
+        <div className={`rounded-2xl p-5 border ${credits === 0 ? 'bg-red-50 border-red-200' : 'bg-[#bffa30]/20 border-[#bffa30]/50'}`}>
+          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Post Credits</p>
+          <div className="flex items-end gap-2">
+            <p className="text-3xl font-bold">{credits}</p>
+            {credits === 0 && (
+              <button
+                onClick={() => navigate(`/JobProducts?org_id=${orgId}`)}
+                className="text-xs text-red-600 font-semibold hover:underline mb-1"
+              >
+                Buy more →
+              </button>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Credits / Billing Notice */}
+      {credits === 0 && (
+        <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 mb-6">
+          <CreditCard className="w-5 h-5 text-amber-600 shrink-0" />
+          <div className="flex-1">
+            <p className="text-sm font-semibold text-amber-800">You're out of job post credits</p>
+            <p className="text-xs text-amber-700 mt-0.5">Purchase credits to publish new job listings on GAIN Power.</p>
+          </div>
+          <Button size="sm" onClick={() => navigate(`/JobProducts?org_id=${orgId}`)} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
+            Buy Credits
+          </Button>
+        </div>
+      )}
+
+      {/* Plan info */}
+      {selectedOrg?.membership_plan && selectedOrg.membership_plan !== 'none' && (
+        <div className="flex items-center gap-3 bg-black/[0.03] border border-black/8 rounded-xl px-5 py-4 mb-6">
+          <Star className="w-4 h-4 text-black/40 shrink-0" />
+          <p className="text-sm text-black/60">
+            Active plan: <span className="font-semibold text-black capitalize">{selectedOrg.membership_plan}</span>
+          </p>
+          <button onClick={() => navigate(`/OrgMembershipUpgrade?org_id=${orgId}`)} className="ml-auto text-xs text-[#144fd9] hover:underline font-medium">
+            Manage plan →
+          </button>
+        </div>
+      )}
+
+      {/* Filter Tabs */}
+      <div className="flex gap-1 mb-5 border-b border-black/10">
+        {['all', 'published', 'draft', 'expired'].map(s => (
           <button
-            key={status}
-            onClick={() => setFilterStatus(status)}
+            key={s}
+            onClick={() => setFilterStatus(s)}
             className={`px-4 py-2 text-sm font-medium border-b-2 transition-colors capitalize ${
-              filterStatus === status
-                ? 'border-black text-black'
-                : 'border-transparent text-slate-600 hover:text-black'
+              filterStatus === s ? 'border-black text-black' : 'border-transparent text-black/50 hover:text-black'
             }`}
           >
-            {status === 'all' ? 'All' : status}
-            {status !== 'all' && (
-              <span className="ml-2 text-xs bg-slate-100 px-2 py-0.5 rounded-full">
-                {jobs.filter(j => j.status === status).length}
-              </span>
-            )}
+            {s === 'all' ? 'All Jobs' : s}
+            <span className="ml-1.5 text-[11px] text-black/30">
+              ({s === 'all' ? jobs.length : jobs.filter(j => j.status === s).length})
+            </span>
           </button>
         ))}
       </div>
 
-      {/* Job Listings */}
-      {filtered.length === 0 ? (
-        <div className="text-center py-12 bg-slate-50 rounded-lg border border-slate-200">
-          <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-          <p className="text-slate-600 mb-4">No job postings {filterStatus !== 'all' ? `in ${filterStatus}` : ''}</p>
-          <Button onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} variant="outline" className="gap-2">
-            <Plus className="w-4 h-4" /> Create First Posting
+      {/* Job List */}
+      {filteredJobs.length === 0 ? (
+        <div className="text-center py-16 border border-dashed border-black/15 rounded-2xl">
+          <Briefcase className="w-10 h-10 text-black/15 mx-auto mb-3" />
+          <p className="text-black/40 mb-4">No {filterStatus !== 'all' ? filterStatus : ''} job postings yet</p>
+          <Button variant="outline" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} className="gap-1.5 rounded-full">
+            <Plus className="w-4 h-4" /> Create Job Posting
           </Button>
         </div>
       ) : (
         <div className="space-y-3">
-          {filtered.map(job => {
-            const status = STATUS_CONFIG[job.status];
-            const StatusIcon = status.icon;
+          {filteredJobs.map(job => {
+            const cfg = STATUS_CONFIG[job.status] || STATUS_CONFIG.draft;
+            const StatusIcon = cfg.icon;
+            const appCount = appCountByJob[job.id] || 0;
+            const newCount = applications.filter(a => a.job_id === job.id && a.status === 'new').length;
+
             return (
-              <div
-                key={job.id}
-                className="bg-white border border-slate-200 rounded-lg p-5 hover:border-slate-300 transition-colors"
-              >
-                <div className="flex items-start justify-between gap-4 mb-3">
+              <div key={job.id} className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/20 transition-colors">
+                <div className="flex items-start gap-4">
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-2 mb-1">
-                      <h3 className="font-semibold text-lg truncate">{job.title}</h3>
-                      <span
-                        className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-1 rounded-full border ${status.color}`}
-                      >
+                    <div className="flex items-center gap-2 flex-wrap mb-1">
+                      <h3 className="font-semibold text-base">{job.title}</h3>
+                      <span className={`inline-flex items-center gap-1 text-xs font-medium px-2 py-0.5 rounded-full border ${cfg.color}`}>
                         <StatusIcon className="w-3 h-3" />
-                        {status.label}
+                        {cfg.label}
                       </span>
+                      {job.featured && (
+                        <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">Featured</span>
+                      )}
                     </div>
-                    {job.location_text && (
-                      <p className="text-sm text-slate-600">{job.location_text}</p>
-                    )}
+                    <div className="flex flex-wrap gap-3 text-xs text-black/40 mt-1">
+                      {job.employment_type && <span className="capitalize">{job.employment_type.replace('_', ' ')}</span>}
+                      {job.location_type && <span className="capitalize">{job.location_type.replace('_', ' ')}</span>}
+                      {job.location_text && <span>{job.location_text}</span>}
+                      {job.published_at && (
+                        <span className="flex items-center gap-1">
+                          <Calendar className="w-3 h-3" />
+                          Posted {new Date(job.published_at).toLocaleDateString()}
+                        </span>
+                      )}
+                      {job.expires_at && (
+                        <span className={new Date(job.expires_at) < new Date() ? 'text-red-500' : ''}>
+                          Expires {new Date(job.expires_at).toLocaleDateString()}
+                        </span>
+                      )}
+                    </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex gap-2 shrink-0">
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleEdit(job.id)}
-                      className="gap-1"
+                  {/* Application count */}
+                  <div className="flex items-center gap-3 shrink-0">
+                    <Link
+                      to={`/JobApplications?org_id=${orgId}&job_id=${job.id}`}
+                      className="flex flex-col items-center bg-black/[0.03] hover:bg-black/[0.07] rounded-xl px-4 py-2.5 transition-colors group"
                     >
-                      <Edit2 className="w-4 h-4" />
-                      Edit
-                    </Button>
-                    <Button
-                      size="sm"
-                      variant="outline"
-                      onClick={() => handleDelete(job.id)}
-                      className="gap-1 text-red-600 hover:text-red-700 hover:bg-red-50 border-red-200"
-                    >
-                      <Trash2 className="w-4 h-4" />
-                      Delete
-                    </Button>
-                  </div>
-                </div>
+                      <span className="flex items-center gap-1 text-xl font-bold">
+                        {appCount}
+                        {newCount > 0 && (
+                          <span className="text-xs font-bold text-white bg-[#144fd9] rounded-full px-1.5 py-0.5 ml-1">{newCount} new</span>
+                        )}
+                      </span>
+                      <span className="text-[10px] text-black/40 group-hover:text-black/60">Applications</span>
+                    </Link>
 
-                {/* Meta Info */}
-                <div className="flex flex-wrap gap-4 text-xs text-slate-600">
-                  {job.employment_type && (
-                    <span className="capitalize">{job.employment_type.replace('_', ' ')}</span>
-                  )}
-                  {job.published_at && (
-                    <span className="flex items-center gap-1">
-                      <Calendar className="w-3 h-3" />
-                      Published {new Date(job.published_at).toLocaleDateString()}
-                    </span>
-                  )}
-                  {job.expires_at && (
-                    <span>
-                      Expires {new Date(job.expires_at).toLocaleDateString()}
-                    </span>
-                  )}
+                    <div className="flex flex-col gap-1.5">
+                      <Button size="sm" variant="outline" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}&job_id=${job.id}`)} className="gap-1 text-xs h-8">
+                        <Edit2 className="w-3 h-3" /> Edit
+                      </Button>
+                      <Link to={job.slug ? `/job/${job.slug}` : `/JobDetail?id=${job.id}`} target="_blank">
+                        <Button size="sm" variant="ghost" className="gap-1 text-xs h-8 w-full">
+                          <Eye className="w-3 h-3" /> View
+                        </Button>
+                      </Link>
+                    </div>
+                  </div>
                 </div>
               </div>
             );
