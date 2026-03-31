@@ -21,6 +21,8 @@ export default function People() {
   const [myProfile, setMyProfile] = useState(undefined);
   const [search, setSearch] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
+  const [skillFilter, setSkillFilter] = useState("");
+  const [employerFilter, setEmployerFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -54,23 +56,42 @@ export default function People() {
         m.current_title?.toLowerCase().includes(q) ||
         m.current_employer?.toLowerCase().includes(q) ||
         m.location?.toLowerCase().includes(q) ||
-        m.skills?.some((s) => s.toLowerCase().includes(q))
+        m.skills?.some((s) => s.toLowerCase().includes(q)) ||
+      m.political_skills?.some((s) => s.toLowerCase().includes(q))
       );
     }
     if (locationFilter.trim()) {
       const loc = locationFilter.toLowerCase();
       result = result.filter((m) => m.location?.toLowerCase().includes(loc));
     }
+    if (skillFilter.trim()) {
+      const q = skillFilter.toLowerCase();
+      result = result.filter((m) => 
+        m.skills?.some((s) => s.toLowerCase().includes(q)) || 
+        m.political_skills?.some((s) => s.toLowerCase().includes(q))
+      );
+    }
+    if (employerFilter.trim()) {
+      const q = employerFilter.toLowerCase();
+      result = result.filter((m) => m.current_employer?.toLowerCase().includes(q));
+    }
     if (activeValues.length > 0) {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, activeValues]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, activeValues]);
 
-  const activeFilterCount = [locationFilter.trim() !== "", activeValues.length > 0].filter(Boolean).length;
+  const activeFilterCount = [
+    locationFilter.trim() !== "", 
+    skillFilter.trim() !== "", 
+    employerFilter.trim() !== "", 
+    activeValues.length > 0
+  ].filter(Boolean).length;
 
   const resetFilters = () => {
     setLocationFilter("");
+    setSkillFilter("");
+    setEmployerFilter("");
     setActiveValues([]);
   };
 
@@ -132,16 +153,32 @@ export default function People() {
 
       {showFilters && (
         <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-4">
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Location</label>
-            <div className="relative w-full sm:w-64">
-              <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-black/30" />
-              <input
-                type="text"
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Location</label>
+              <Input
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 placeholder="e.g. New York, Texas..."
-                className="w-full pl-8 pr-4 py-2 border border-black/10 rounded-lg text-sm focus:outline-none focus:border-black/30"
+                className="bg-white"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Skill</label>
+              <Input
+                value={skillFilter}
+                onChange={(e) => setSkillFilter(e.target.value)}
+                placeholder="e.g. Data, Field Organizing..."
+                className="bg-white"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Employer / Organization</label>
+              <Input
+                value={employerFilter}
+                onChange={(e) => setEmployerFilter(e.target.value)}
+                placeholder="e.g. DNC, ACLU..."
+                className="bg-white"
               />
             </div>
           </div>
