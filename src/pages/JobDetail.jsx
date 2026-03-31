@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
+import ShareButton from "../components/shared/ShareButton";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -177,6 +178,7 @@ export default function JobDetail() {
           <Bookmark className={`w-4 h-4 mr-1.5 ${bookmarked ? "fill-black" : ""}`} />
           {bookmarked ? "Saved" : "Save"}
         </Button>
+        <ShareButton className="rounded-full" title={job.title} />
       </div>
 
       {job.description && (

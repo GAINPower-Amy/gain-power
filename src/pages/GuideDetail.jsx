@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Clock, Tag, BookOpen } from "lucide-react";
 import PageMeta from "../components/shared/PageMeta";
 import SaveButton from "../components/shared/SaveButton";
+import ShareButton from "../components/shared/ShareButton";
 
 const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
@@ -99,6 +100,7 @@ export default function GuideDetail() {
             link={createPageUrl("GuideDetail") + `?id=${guide.id}`}
             meta={guide.read_time_minutes ? `${guide.read_time_minutes} min read` : "Guide"}
           />
+          <ShareButton className="rounded-full" title={guide.title} />
           {guide.tags?.map((tag) => (
             <span key={tag} className="flex items-center gap-1 text-[10px] font-medium text-black/30 bg-black/5 px-2 py-0.5 rounded-full">
               <Tag className="w-2.5 h-2.5" />{tag}

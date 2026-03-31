@@ -6,6 +6,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, BookmarkIcon, Share2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
+import ShareButton from "../components/shared/ShareButton";
 import ReactMarkdown from "react-markdown";
 
 const CATEGORIES = [
@@ -151,6 +152,7 @@ export default function ThoughtLeadershipDetail() {
                 >
                   <BookmarkIcon className="w-5 h-5" fill={isBookmarked ? "currentColor" : "none"} />
                 </button>
+                <ShareButton title={article.title} />
               </div>
             </div>
           </div>

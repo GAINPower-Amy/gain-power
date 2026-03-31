@@ -26,6 +26,7 @@ import RatingDisplay from "../components/reviews/RatingDisplay";
 import ReviewCard from "../components/reviews/ReviewCard";
 import ReviewForm from "../components/reviews/ReviewForm";
 import ClaimOrgButton from "../components/org/ClaimOrgButton";
+import ShareButton from "../components/shared/ShareButton";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -410,6 +411,7 @@ export default function OrgProfile() {
                 <Button variant="outline" size="icon" className="rounded-full w-9 h-9" onClick={handleBookmark}>
                   <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-black" : ""}`} />
                 </Button>
+                <ShareButton className="rounded-full" title={org.org_name} />
               </div>
             </div>
           </div>

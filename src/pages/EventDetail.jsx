@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
+import ShareButton from "../components/shared/ShareButton";
 
 export default function EventDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -244,6 +245,7 @@ export default function EventDetail() {
             Interested {interestedCount > 0 && `(${interestedCount})`}
           </Button>
         )}
+        <ShareButton className="rounded-full" title={event.title} />
       </div>
 
       {event.description && (

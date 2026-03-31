@@ -11,6 +11,7 @@ import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import TextWithMentions from "../components/shared/TextWithMentions";
+import ShareButton from "../components/shared/ShareButton";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -208,6 +209,7 @@ export default function MemberProfileView() {
                   </Link>
                 </>
               )}
+              <ShareButton className="rounded-full" title={profile.full_name} />
             </div>
           </div>
 

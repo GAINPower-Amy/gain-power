@@ -10,6 +10,7 @@ import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 
 import PageMeta from "../components/shared/PageMeta";
 import CommentsThread from "../components/feed/CommentsThread";
+import ShareButton from "../components/shared/ShareButton";
 
 export default function PostDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -58,16 +59,19 @@ export default function PostDetail() {
 
       <h1 className="text-2xl md:text-3xl font-bold leading-tight">{post.title}</h1>
 
-      <div className="flex items-center gap-4 mt-4 flex-wrap text-sm text-black/40">
-        {post.author_name && <span>By {post.author_name}</span>}
-        {post.org_name && (
-          <Link to={createPageUrl("OrgProfile") + `?id=${post.org_id}`} className="flex items-center gap-1 hover:text-[#144fd9]">
-            <Building2 className="w-3 h-3" /> {post.org_name}
-          </Link>
-        )}
-        {post.published_at && (
-          <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {moment(post.published_at).format("MMMM D, YYYY")}</span>
-        )}
+      <div className="flex items-center justify-between gap-4 mt-4 flex-wrap text-sm text-black/40">
+        <div className="flex items-center gap-4 flex-wrap">
+          {post.author_name && <span>By {post.author_name}</span>}
+          {post.org_name && (
+            <Link to={createPageUrl("OrgProfile") + `?id=${post.org_id}`} className="flex items-center gap-1 hover:text-[#144fd9]">
+              <Building2 className="w-3 h-3" /> {post.org_name}
+            </Link>
+          )}
+          {post.published_at && (
+            <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {moment(post.published_at).format("MMMM D, YYYY")}</span>
+          )}
+        </div>
+        <ShareButton className="rounded-full" title={post.title} />
       </div>
 
       {post.tags?.length > 0 && (
