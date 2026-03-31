@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Sparkles, RefreshCw, Building2, Briefcase, CheckCircle2, MapPin, ArrowRight } from "lucide-react";
+import { Sparkles, RefreshCw, Building2, Briefcase, CheckCircle2, MapPin, ArrowRight, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -43,6 +43,12 @@ export default function AIMatchmaker({ user }) {
     enabled: !!user,
   });
 
+  const { data: members = [] } = useQuery({
+    queryKey: ["matchmaker-members"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 200),
+    enabled: !!user,
+  });
+
   const runMatchmaking = async () => {
     setLoading(true);
     setError(null);
@@ -77,6 +83,34 @@ export default function AIMatchmaker({ user }) {
       tags: (j.tags || []).slice(0, 5).join(", "),
     }));
 
+    const mySkills = new Set([...(profile?.skills || []), ...(profile?.political_skills || [])].filter(Boolean).map(s => s.toLowerCase()));
+    
+    const memberScores = members
+      .filter(m => m.user_email !== user.email)
+      .map(m => {
+        const theirSkills = [...(m.skills || []), ...(m.political_skills || [])].filter(Boolean);
+        const matchCount = theirSkills.filter(s => mySkills.has(s.toLowerCase())).length;
+        const matchScore = mySkills.size > 0 ? Math.round((matchCount / mySkills.size) * 100) : 0;
+        return {
+          ...m,
+          matchScore,
+          matchCount,
+          sharedSkills: theirSkills.filter(s => mySkills.has(s.toLowerCase()))
+        };
+      })
+      .filter(m => m.matchCount > 0)
+      .sort((a, b) => b.matchScore - a.matchScore);
+
+    const memberList = memberScores.slice(0, 30).map((m) => ({
+      id: m.id,
+      name: m.full_name,
+      title: m.current_title || "",
+      employer: m.current_employer || "",
+      skills: [...(m.skills || []), ...(m.political_skills || [])].filter(Boolean).join(", "),
+      shared_skills_count: m.matchCount,
+      match_score_percent: m.matchScore
+    }));
+
     const prompt = `You are a career and vendor matchmaking engine for GAIN Power, a network of progressive political professionals.
 
 USER PROFILE:
@@ -94,6 +128,9 @@ ${JSON.stringify(orgList, null, 1)}
 AVAILABLE JOB LISTINGS:
 ${JSON.stringify(jobList, null, 1)}
 
+AVAILABLE MEMBERS (potential collaborators):
+${JSON.stringify(memberList, null, 1)}
+
 Your task: Analyze the user's skills, goals, and background and return the BEST matches.
 Return EXACTLY this JSON structure:
 {
@@ -103,11 +140,14 @@ Return EXACTLY this JSON structure:
   "top_jobs": [
     { "id": "<job id>", "reason": "<1-2 sentence explanation>" }
   ],
+  "top_connections": [
+    { "id": "<member id>", "reason": "<1-2 sentence explanation>" }
+  ],
   "summary": "<2-3 sentence personalized summary of the user's profile strengths and what kinds of opportunities they should pursue>"
 }
 
 Rules:
-- Return 4-6 top orgs and 4-6 top jobs
+- Return 4-6 top orgs, 4-6 top jobs, and 3-5 top connections
 - Reasons must be specific to this user's skills and goals
 - Only return IDs from the lists provided above
 - No markdown, only valid JSON`;
@@ -119,6 +159,7 @@ Rules:
         properties: {
           top_orgs: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
           top_jobs: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
+          top_connections: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
           summary: { type: "string" },
         },
       },
@@ -133,7 +174,14 @@ Rules:
       .map((m) => ({ ...m, job: jobs.find((j) => j.id === m.id) }))
       .filter((m) => m.job);
 
-    setMatches({ orgs: matchedOrgs, jobs: matchedJobs, summary: result.summary });
+    const matchedConnections = (result.top_connections || [])
+      .map((m) => {
+         const member = memberScores.find((x) => x.id === m.id);
+         return { ...m, member, matchScore: member?.matchScore, sharedSkills: member?.sharedSkills };
+      })
+      .filter((m) => m.member);
+
+    setMatches({ orgs: matchedOrgs, jobs: matchedJobs, connections: matchedConnections, summary: result.summary });
     setLoading(false);
   };
 
@@ -233,6 +281,58 @@ Rules:
                       <p className="text-xs text-[#144fd9] font-medium leading-relaxed">✦ {reason}</p>
                     </div>
                     <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#144fd9] shrink-0 mt-1 transition-colors" />
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
+
+          {/* Matched Connections */}
+          {matches.connections?.length > 0 && (
+            <div>
+              <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
+                <Users className="w-5 h-5 text-[#00bf63]" />
+                Potential Collaborators
+              </h3>
+              <div className="space-y-3">
+                {matches.connections.map(({ member, reason, matchScore, sharedSkills }) => (
+                  <Link
+                    key={member.id}
+                    to={`/member/${member.user_email}`}
+                    className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#00bf63]/30 hover:shadow-md transition-all bg-white"
+                  >
+                    <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                      {member.headshot ? (
+                        <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
+                      ) : (
+                        <Users className="w-5 h-5 text-black/20" />
+                      )}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center justify-between mb-1">
+                        <h4 className="font-semibold text-sm group-hover:text-[#00bf63] transition-colors">{member.full_name}</h4>
+                        {matchScore > 0 && (
+                          <Badge className="bg-[#00bf63]/10 text-[#00bf63] hover:bg-[#00bf63]/20 border-0 text-[10px]">
+                            {matchScore}% Match
+                          </Badge>
+                        )}
+                      </div>
+                      <div className="flex flex-col gap-1 mb-2">
+                        {member.current_title && <span className="text-xs text-black/60">{member.current_title} {member.current_employer && `at ${member.current_employer}`}</span>}
+                        {sharedSkills?.length > 0 && (
+                          <div className="flex flex-wrap gap-1 mt-1">
+                            {sharedSkills.slice(0, 4).map((skill, idx) => (
+                              <span key={idx} className="text-[10px] bg-black/5 text-black/60 px-1.5 py-0.5 rounded capitalize">
+                                {skill}
+                              </span>
+                            ))}
+                            {sharedSkills.length > 4 && <span className="text-[10px] text-black/40">+{sharedSkills.length - 4} more</span>}
+                          </div>
+                        )}
+                      </div>
+                      <p className="text-xs text-[#00bf63] font-medium leading-relaxed">✦ {reason}</p>
+                    </div>
+                    <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#00bf63] shrink-0 mt-1 transition-colors" />
                   </Link>
                 ))}
               </div>
