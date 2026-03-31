@@ -90,6 +90,9 @@ export default function Jobs() {
   const [locationFilter, setLocationFilter] = useState("all");
   const [employmentFilter, setEmploymentFilter] = useState("all");
   const [tagFilter, setTagFilter] = useState("all");
+  const [jobFunctionFilter, setJobFunctionFilter] = useState("all");
+  const [orgTypeFilter, setOrgTypeFilter] = useState("all");
+  const [salaryFilter, setSalaryFilter] = useState("all");
 
   const { data: internalJobs = [], isLoading } = useQuery({
     queryKey: ["internal-jobs"],
@@ -106,11 +109,34 @@ export default function Jobs() {
     return Array.from(tags).sort();
   }, [internalJobs]);
 
+  const allJobFunctions = useMemo(() => {
+    const fns = new Set();
+    internalJobs.forEach(j => j.job_function && fns.add(j.job_function));
+    return Array.from(fns).sort();
+  }, [internalJobs]);
+
+  const allOrgTypes = useMemo(() => {
+    const orgs = new Set();
+    internalJobs.forEach(j => j.organization_type && orgs.add(j.organization_type));
+    return Array.from(orgs).sort();
+  }, [internalJobs]);
+
   const filtered = useMemo(() => {
     return internalJobs.filter(j => {
       if (locationFilter !== "all" && j.location_type !== locationFilter) return false;
       if (employmentFilter !== "all" && j.employment_type !== employmentFilter) return false;
       if (tagFilter !== "all" && (!j.tags || !j.tags.includes(tagFilter))) return false;
+      if (jobFunctionFilter !== "all" && j.job_function !== jobFunctionFilter) return false;
+      if (orgTypeFilter !== "all" && j.organization_type !== orgTypeFilter) return false;
+      
+      if (salaryFilter !== "all") {
+        const from = parseFloat(j.salary_range_from) || 0;
+        if (salaryFilter === "under_50k" && (from === 0 || from >= 50000)) return false;
+        if (salaryFilter === "50k_100k" && (from < 50000 || from > 100000)) return false;
+        if (salaryFilter === "100k_150k" && (from < 100000 || from > 150000)) return false;
+        if (salaryFilter === "over_150k" && from <= 150000) return false;
+      }
+
       if (search.trim()) {
         const q = search.toLowerCase();
         return (
@@ -188,6 +214,40 @@ export default function Jobs() {
                 ))}
               </select>
             )}
+            
+            {allJobFunctions.length > 0 && (
+              <select
+                value={jobFunctionFilter}
+                onChange={e => setJobFunctionFilter(e.target.value)}
+                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
+              >
+                <option value="all">All Job Functions</option>
+                {allJobFunctions.map(f => <option key={f} value={f}>{f}</option>)}
+              </select>
+            )}
+
+            {allOrgTypes.length > 0 && (
+              <select
+                value={orgTypeFilter}
+                onChange={e => setOrgTypeFilter(e.target.value)}
+                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
+              >
+                <option value="all">All Org Types</option>
+                {allOrgTypes.map(o => <option key={o} value={o}>{o}</option>)}
+              </select>
+            )}
+
+            <select
+              value={salaryFilter}
+              onChange={e => setSalaryFilter(e.target.value)}
+              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
+            >
+              <option value="all">All Salaries</option>
+              <option value="under_50k">Under $50k</option>
+              <option value="50k_100k">$50k - $100k</option>
+              <option value="100k_150k">$100k - $150k</option>
+              <option value="over_150k">Over $150k</option>
+            </select>
           </div>
 
           {isLoading ? (

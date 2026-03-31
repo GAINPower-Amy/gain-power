@@ -158,7 +158,22 @@ export default function JobDetail() {
             {job.employment_type && <Badge variant="outline" className="border-black/10 text-xs">{EMP_LABELS[job.employment_type]}</Badge>}
             {job.location_type && <span className="flex items-center gap-1 text-xs text-black/40"><MapPin className="w-3 h-3" />{LOC_LABELS[job.location_type]}</span>}
             {job.location_text && <span className="text-xs text-black/40">{job.location_text}</span>}
-            {job.compensation_range && <span className="flex items-center gap-1 text-xs text-black/40"><DollarSign className="w-3 h-3" />{job.compensation_range}</span>}
+            {job.locations?.length > 0 && job.locations.map((loc, i) => (
+              <span key={i} className="text-xs text-black/40 flex items-center gap-1">
+                <MapPin className="w-3 h-3" />
+                {[loc.city, loc.state, loc.country].filter(Boolean).join(', ')}
+              </span>
+            ))}
+            {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
+              <span className="flex items-center gap-1 text-xs text-black/40">
+                <DollarSign className="w-3 h-3" />
+                {job.salary_range_from && job.salary_range_to 
+                  ? `${job.salary_range_from} - ${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}` 
+                  : job.compensation_range}
+              </span>
+            )}
+            {job.job_function && <Badge variant="outline" className="border-black/10 text-xs">{job.job_function}</Badge>}
+            {job.organization_type && <Badge variant="outline" className="border-black/10 text-xs">{job.organization_type}</Badge>}
           </div>
         </div>
       </div>
@@ -189,7 +204,17 @@ export default function JobDetail() {
       </div>
 
       {job.description && (
-        <MarkdownWithMentions text={job.description} className="prose prose-sm max-w-none" />
+        <div className="mt-8">
+          <h2 className="text-xl font-bold mb-4">Job Description</h2>
+          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: job.description }} />
+        </div>
+      )}
+
+      {job.job_requirements && (
+        <div className="mt-8">
+          <h2 className="text-xl font-bold mb-4">Job Requirements</h2>
+          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: job.job_requirements }} />
+        </div>
       )}
 
       {job.tags?.length > 0 && (

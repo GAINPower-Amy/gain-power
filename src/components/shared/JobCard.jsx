@@ -54,8 +54,12 @@ export default function JobCard({ job }) {
               <span className="text-[10px] text-black/40">{job.location_text}</span>
             )}
           </div>
-          {job.compensation_range && (
-            <p className="text-xs text-black/40 mt-1.5">{job.compensation_range}</p>
+          {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
+            <p className="text-xs text-black/40 mt-1.5">
+              {job.salary_range_from && job.salary_range_to 
+                ? `$${job.salary_range_from} - $${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}` 
+                : job.compensation_range}
+            </p>
           )}
         </div>
         {job.featured && (

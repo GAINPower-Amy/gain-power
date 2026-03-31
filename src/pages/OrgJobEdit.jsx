@@ -50,6 +50,12 @@ export default function OrgJobEdit() {
     enabled: !!orgId,
   });
 
+  const { data: templates = [] } = useQuery({
+    queryKey: ["org-job-templates", orgId],
+    queryFn: () => base44.entities.Job.filter({ org_id: orgId, save_as_template: true }),
+    enabled: !!orgId,
+  });
+
   const credits = org?.job_post_credits || 0;
 
   const handleSave = async () => {
@@ -154,7 +160,24 @@ export default function OrgJobEdit() {
           </div>
 
           <h2 className="text-xl font-bold border-b pb-2">2. Template</h2>
-          <div><Button variant="outline">Use Template</Button></div>
+          <div className="space-y-4">
+            <Label>Select a template to use</Label>
+            <div className="flex items-center gap-3">
+              <Select onValueChange={(v) => {
+                const tpl = templates.find(t => t.id === v);
+                if (tpl) {
+                  const { id, status, created_date, updated_date, ...rest } = tpl;
+                  setForm(prev => ({ ...prev, ...rest, status: "draft" }));
+                  toast.success("Template loaded");
+                }
+              }}>
+                <SelectTrigger className="w-[300px]"><SelectValue placeholder="Choose a template..." /></SelectTrigger>
+                <SelectContent>
+                  {templates.map(t => <SelectItem key={t.id} value={t.id}>{t.internal_job_name || t.title || "Untitled Template"}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
 
           <h2 className="text-xl font-bold border-b pb-2">3. Settings (Internal Only)</h2>
           <div className="space-y-4">
