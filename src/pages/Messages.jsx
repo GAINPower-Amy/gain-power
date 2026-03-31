@@ -27,6 +27,13 @@ export default function Messages() {
       const auth = await base44.auth.isAuthenticated();
       if (!auth) return base44.auth.redirectToLogin();
       setUser(await base44.auth.me());
+
+      const params = new URLSearchParams(window.location.search);
+      const toEmail = params.get("to");
+      if (toEmail) {
+        setNewEmail(decodeURIComponent(toEmail));
+        setShowNewModal(true);
+      }
     })();
   }, []);
 

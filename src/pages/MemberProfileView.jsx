@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail } from "lucide-react";
+import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
@@ -201,6 +201,11 @@ export default function MemberProfileView() {
                     {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
                   </Button>
                   <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} />
+                  <Link to={`/Messages?to=${encodeURIComponent(profile.user_email)}`}>
+                    <Button variant="outline" size="sm" className="rounded-full">
+                      <MessageSquare className="w-4 h-4 mr-1.5" /> Message
+                    </Button>
+                  </Link>
                 </>
               )}
             </div>
