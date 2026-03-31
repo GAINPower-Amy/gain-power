@@ -100,7 +100,7 @@ export default function GuideDetail() {
             link={createPageUrl("GuideDetail") + `?id=${guide.id}`}
             meta={guide.read_time_minutes ? `${guide.read_time_minutes} min read` : "Guide"}
           />
-          <ShareButton className="rounded-full" title={guide.title} />
+          <ShareButton className="rounded-full" title={guide.title} url={`${window.location.origin}/functions/socialShare?type=guide&id=${guide.id}`} />
           {guide.tags?.map((tag) => (
             <span key={tag} className="flex items-center gap-1 text-[10px] font-medium text-black/30 bg-black/5 px-2 py-0.5 rounded-full">
               <Tag className="w-2.5 h-2.5" />{tag}

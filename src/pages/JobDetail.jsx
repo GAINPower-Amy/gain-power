@@ -185,7 +185,7 @@ export default function JobDetail() {
           <Bookmark className={`w-4 h-4 mr-1.5 ${bookmarked ? "fill-black" : ""}`} />
           {bookmarked ? "Saved" : "Save"}
         </Button>
-        <ShareButton className="rounded-full" title={job.title} />
+        <ShareButton className="rounded-full" title={job.title} url={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}`} />
       </div>
 
       {job.description && (

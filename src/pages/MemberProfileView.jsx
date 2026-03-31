@@ -209,7 +209,7 @@ export default function MemberProfileView() {
                   </Link>
                 </>
               )}
-              <ShareButton className="rounded-full" title={profile.full_name} />
+              <ShareButton className="rounded-full" title={profile.full_name} url={`${window.location.origin}/functions/socialShare?type=member&id=${profile.id}`} />
             </div>
           </div>
 

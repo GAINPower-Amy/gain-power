@@ -1,0 +1,141 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+
+const DEFAULT_IMAGE = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/feb690fdd_generated_image.png";
+const SITE_NAME = "GAIN Power";
+
+Deno.serve(async (req) => {
+  try {
+    const url = new URL(req.url);
+    const type = url.searchParams.get("type");
+    const id = url.searchParams.get("id");
+    
+    const redirectOrigin = url.origin;
+    
+    let title = SITE_NAME;
+    let description = "Grassroots Advocacy, Initiatives and Network - powering progressive infrastructure.";
+    let image = DEFAULT_IMAGE;
+    let imageAlt = title;
+    let redirectUrl = redirectOrigin;
+
+    if (type && id) {
+      const base44 = createClientFromRequest(req);
+      
+      if (type === 'job') {
+        const results = await base44.asServiceRole.entities.Job.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = `${item.title}${item.org_name ? ` - ${item.org_name}` : ""}`;
+          description = item.description ? item.description.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : "Apply now on GAIN Power.";
+          image = item.share_image || item.org_logo || DEFAULT_IMAGE;
+          imageAlt = item.share_image_alt || item.title;
+          redirectUrl = `${redirectOrigin}/job/${item.slug || item.id}`;
+        }
+      } else if (type === 'post') {
+        const results = await base44.asServiceRole.entities.Post.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = `${item.title}${item.org_name ? ` - ${item.org_name}` : ""}`;
+          description = item.body ? item.body.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : "Read on GAIN Power.";
+          image = item.share_image || item.featured_image || DEFAULT_IMAGE;
+          imageAlt = item.share_image_alt || item.title;
+          redirectUrl = item.slug ? `${redirectOrigin}/PostDetail?slug=${item.slug}` : `${redirectOrigin}/PostDetail?id=${item.id}`;
+        }
+      } else if (type === 'org') {
+        const results = await base44.asServiceRole.entities.Organization.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = item.org_name;
+          description = item.about ? item.about.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : item.tagline || "";
+          image = item.share_image || item.cover_image || item.logo || DEFAULT_IMAGE;
+          imageAlt = item.org_name;
+          redirectUrl = `${redirectOrigin}/org/${item.slug || item.id}`;
+        }
+      } else if (type === 'event') {
+        const results = await base44.asServiceRole.entities.Event.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = item.title;
+          description = item.description ? item.description.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Join us for ${item.title}`;
+          image = item.share_image || item.featured_image || DEFAULT_IMAGE;
+          imageAlt = item.title;
+          redirectUrl = `${redirectOrigin}/EventDetail?id=${item.id}`;
+        }
+      } else if (type === 'guide') {
+        const results = await base44.asServiceRole.entities.Guide.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = item.title;
+          description = item.summary ? item.summary.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Read ${item.title}`;
+          image = item.share_image || item.featured_image || DEFAULT_IMAGE;
+          imageAlt = item.title;
+          redirectUrl = `${redirectOrigin}/GuideDetail?id=${item.id}`;
+        }
+      } else if (type === 'article') {
+        const results = await base44.asServiceRole.entities.ThoughtLeadership.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = item.title;
+          description = item.excerpt ? item.excerpt.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Read ${item.title}`;
+          image = item.featured_image || DEFAULT_IMAGE;
+          imageAlt = item.title;
+          redirectUrl = `${redirectOrigin}/ThoughtLeadershipDetail?id=${item.id}`;
+        }
+      } else if (type === 'member') {
+        const results = await base44.asServiceRole.entities.MemberProfile.filter({ id });
+        if (results.length > 0) {
+          const item = results[0];
+          title = item.full_name;
+          description = item.bio ? item.bio.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `View ${item.full_name}'s profile on GAIN Power.`;
+          image = item.headshot || DEFAULT_IMAGE;
+          imageAlt = item.full_name;
+          redirectUrl = `${redirectOrigin}/member/${item.user_email}`;
+        }
+      }
+    }
+
+    const html = `<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${title}</title>
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="${redirectUrl}" />
+    <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
+    <meta property="og:description" content="${description.replace(/"/g, '&quot;')}" />
+    <meta property="og:image" content="${image}" />
+    <meta property="og:image:alt" content="${imageAlt.replace(/"/g, '&quot;')}" />
+    <meta property="og:site_name" content="${SITE_NAME}" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:domain" content="${url.hostname}" />
+    <meta name="twitter:url" content="${redirectUrl}" />
+    <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
+    <meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}" />
+    <meta name="twitter:image" content="${image}" />
+    <meta name="twitter:image:alt" content="${imageAlt.replace(/"/g, '&quot;')}" />
+    
+    <!-- Redirect -->
+    <meta http-equiv="refresh" content="0;url=${redirectUrl}">
+    <script>
+      window.location.replace("${redirectUrl}");
+    </script>
+</head>
+<body>
+    <p>Redirecting you to <a href="${redirectUrl}">${title}</a>...</p>
+</body>
+</html>`;
+
+    return new Response(html, {
+      headers: {
+        "content-type": "text/html; charset=utf-8",
+      },
+    });
+
+  } catch (error) {
+    return new Response(`Error generating preview: ${error.message}`, { status: 500 });
+  }
+});

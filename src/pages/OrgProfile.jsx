@@ -411,7 +411,7 @@ export default function OrgProfile() {
                 <Button variant="outline" size="icon" className="rounded-full w-9 h-9" onClick={handleBookmark}>
                   <Bookmark className={`w-4 h-4 ${isBookmarked ? "fill-black" : ""}`} />
                 </Button>
-                <ShareButton className="rounded-full" title={org.org_name} />
+                <ShareButton className="rounded-full" title={org.org_name} url={`${window.location.origin}/functions/socialShare?type=org&id=${org.id}`} />
               </div>
             </div>
           </div>

@@ -245,7 +245,7 @@ export default function EventDetail() {
             Interested {interestedCount > 0 && `(${interestedCount})`}
           </Button>
         )}
-        <ShareButton className="rounded-full" title={event.title} />
+        <ShareButton className="rounded-full" title={event.title} url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`} />
       </div>
 
       {event.description && (

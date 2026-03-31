@@ -152,7 +152,7 @@ export default function ThoughtLeadershipDetail() {
                 >
                   <BookmarkIcon className="w-5 h-5" fill={isBookmarked ? "currentColor" : "none"} />
                 </button>
-                <ShareButton title={article.title} />
+                <ShareButton title={article.title} url={`${window.location.origin}/functions/socialShare?type=article&id=${article.id}`} />
               </div>
             </div>
           </div>

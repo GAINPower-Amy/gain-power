@@ -72,7 +72,7 @@ export default function PostDetail() {
             <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {moment(post.published_at).format("MMMM D, YYYY")}</span>
           )}
         </div>
-        <ShareButton className="rounded-full" title={post.title} />
+        <ShareButton className="rounded-full" title={post.title} url={`${window.location.origin}/functions/socialShare?type=post&id=${post.id}`} />
       </div>
 
       {post.tags?.length > 0 && (
