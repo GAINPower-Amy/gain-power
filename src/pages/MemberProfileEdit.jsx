@@ -103,6 +103,7 @@ export default function MemberProfileEdit() {
   });
 
   const [skillsInput, setSkillsInput] = useState("");
+  const [customPoliticalSkill, setCustomPoliticalSkill] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
 
   useEffect(() => {
@@ -389,7 +390,7 @@ export default function MemberProfileEdit() {
             <div>
               <Label>Political Skills <span className="text-black/30 font-normal">(select all that apply)</span></Label>
               <div className="flex flex-wrap gap-1.5 mt-2">
-                {POLITICAL_SKILLS.map(skill => {
+                {[...new Set([...POLITICAL_SKILLS, ...(profile.political_skills || [])])].map(skill => {
                   const active = profile.political_skills?.includes(skill);
                   return (
                     <button
@@ -409,6 +410,36 @@ export default function MemberProfileEdit() {
                     </button>
                   );
                 })}
+              </div>
+              <div className="flex gap-2 mt-3">
+                <Input 
+                  value={customPoliticalSkill} 
+                  onChange={(e) => setCustomPoliticalSkill(e.target.value)} 
+                  placeholder="Add a custom skill..." 
+                  className="rounded-lg text-sm max-w-xs" 
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (customPoliticalSkill.trim() && !profile.political_skills?.includes(customPoliticalSkill.trim())) {
+                        setProfile({ ...profile, political_skills: [...(profile.political_skills || []), customPoliticalSkill.trim()] });
+                        setCustomPoliticalSkill("");
+                      }
+                    }
+                  }}
+                />
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    if (customPoliticalSkill.trim() && !profile.political_skills?.includes(customPoliticalSkill.trim())) {
+                      setProfile({ ...profile, political_skills: [...(profile.political_skills || []), customPoliticalSkill.trim()] });
+                      setCustomPoliticalSkill("");
+                    }
+                  }}
+                >
+                  Add
+                </Button>
               </div>
             </div>
             <div>

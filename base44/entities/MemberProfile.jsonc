@@ -82,35 +82,7 @@
     "political_skills": {
       "type": "array",
       "items": {
-        "type": "string",
-        "enum": [
-          "Voter File / VAN",
-          "Field Organizing",
-          "Digital Advertising",
-          "Fundraising",
-          "Data & Analytics",
-          "Communications / Messaging",
-          "Social Media",
-          "Coalition Building",
-          "Policy Research",
-          "GOTV",
-          "Phone Banking",
-          "Email Marketing",
-          "Paid Media",
-          "Earned Media / PR",
-          "Opposition Research",
-          "Compliance & FEC",
-          "Volunteer Management",
-          "Event Production",
-          "Grant Writing",
-          "Graphic Design",
-          "Video Production",
-          "Web Development",
-          "Polling / Research",
-          "Constituency Organizing",
-          "Debate Prep",
-          "Canvassing"
-        ]
+        "type": "string"
       }
     },
     "experience_level": {
