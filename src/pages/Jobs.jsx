@@ -6,8 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-
-const CAREER_CENTER_SCRIPT = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=20&type=recent";
+import CareerCenterFeed from "../components/home/CareerCenterFeed";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -79,21 +78,7 @@ function JobCard({ job }) {
   );
 }
 
-function CareerCenterEmbed() {
-  const css = `
-    body { margin: 0; padding: 0; font-family: 'Helvetica Neue', Arial, sans-serif; font-size: 13px; color: #111; }
-    a { color: #111; font-weight: 600; text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    table { width: 100%; border-collapse: collapse; }
-    tr { border-bottom: 1px solid #ececec; }
-    tr:last-child { border-bottom: none; }
-    td { padding: 14px 4px; vertical-align: top; line-height: 1.6; }
-    font, .location, .employer { color: #666; font-size: 12px; }
-  `;
-  const html = `<!DOCTYPE html><html><head><base target="_blank"><style>${css}</style></head><body><script language="javascript" type="text/javascript" src="${CAREER_CENTER_SCRIPT}"><\/script></body></html>`;
-  const src = `data:text/html;charset=utf-8,${encodeURIComponent(html)}`;
-  return <iframe src={src} style={{ width: "100%", minHeight: "500px", border: "none" }} title="GAIN Career Center Jobs" />;
-}
+
 
 export default function Jobs() {
   const [search, setSearch] = useState("");
@@ -118,6 +103,9 @@ export default function Jobs() {
       return true;
     });
   }, [internalJobs, search, locationFilter]);
+
+  const internalBoardJobs = filtered.filter(j => j.source !== "career_center");
+  const dncJobs = filtered.filter(j => j.source === "career_center");
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -163,30 +151,34 @@ export default function Jobs() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
             </div>
-          ) : filtered.length > 0 ? (
+          ) : internalBoardJobs.length > 0 ? (
             <>
               <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">
-                Posted on GAIN Power ({filtered.length})
+                Posted on GAIN Power ({internalBoardJobs.length})
               </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filtered.map(job => <JobCard key={job.id} job={job} />)}
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+                {internalBoardJobs.map(job => <JobCard key={job.id} job={job} />)}
               </div>
             </>
           ) : null}
+
+          {/* DNC Jobs Section */}
+          {!isLoading && dncJobs.length > 0 && (
+            <>
+              <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">
+                Democratic National Committee Jobs ({dncJobs.length})
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
+                {dncJobs.map(job => <JobCard key={job.id} job={job} />)}
+              </div>
+            </>
+          )}
         </div>
       )}
 
       {/* Career Center Section */}
-      <div>
-        <div className="flex items-center justify-between mb-4">
-          <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider">From the GAIN Career Center</h2>
-          <a href="https://careercenter.gainpower.org/jobseeker/search/results/" target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black underline">
-            View all →
-          </a>
-        </div>
-        <div className="border border-black/10 rounded-2xl p-4 bg-white">
-          <CareerCenterEmbed />
-        </div>
+      <div className="mt-8 border border-black/10 rounded-2xl p-6 md:p-8 bg-white">
+        <CareerCenterFeed />
       </div>
     </div>
   );
