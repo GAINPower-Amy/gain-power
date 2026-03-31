@@ -45,6 +45,10 @@ export default function OrgJobEdit() {
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined };
 
+    if (form.status === "published") {
+      if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
+    }
+
     if (form.status === "published" && !editing) {
       if (credits <= 0) { toast.error("No job post credits. Purchase a job post first."); return; }
       data.published_at = new Date().toISOString();

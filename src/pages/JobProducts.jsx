@@ -36,7 +36,7 @@ export default function JobProducts() {
       const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
       const orgIds = memberships.map(m => m.org_id);
       if (orgIds.length === 0) { setLoading(false); return []; }
-      const orgs = await base44.entities.Organization.filter({ id: { $in: orgIds } });
+      const orgs = await base44.entities.Organization.filter({ id: { $in: orgIds }, status: "approved" });
       if (orgs.length > 0) setOrgId(orgs[0].id);
       setLoading(false);
       return orgs;
@@ -65,7 +65,7 @@ export default function JobProducts() {
 
   if (loading) return <div className="max-w-5xl mx-auto px-4 py-16 text-center">Loading...</div>;
   if (!user) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/50">Sign in to post jobs</div>;
-  if (orgs.length === 0) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/50">No organizations found</div>;
+  if (orgs.length === 0) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/50">No approved organizations found. Please submit your organization profile to the directory first.</div>;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
