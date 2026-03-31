@@ -97,6 +97,7 @@ export default function MemberProfileEdit() {
     values_racial_justice: false,
     values_gender_equity: false,
     phone_number: "",
+    sms_opt_in: false,
     show_phone_to_connections: false,
     show_email_to_connections: false,
   });
@@ -154,6 +155,7 @@ export default function MemberProfileEdit() {
           values_racial_justice: ep.values_racial_justice || false,
           values_gender_equity: ep.values_gender_equity || false,
           phone_number: ep.phone_number || "",
+          sms_opt_in: ep.sms_opt_in || false,
           show_phone_to_connections: ep.show_phone_to_connections || false,
           show_email_to_connections: ep.show_email_to_connections || false,
         });
@@ -353,6 +355,20 @@ export default function MemberProfileEdit() {
                   onCheckedChange={(v) => setProfile({ ...profile, show_phone_to_connections: v })}
                 />
                 <span className="text-sm font-medium">Show my phone number to my accepted connections</span>
+              </label>
+            </div>
+            
+            <div className="mt-4 border-t border-black/10 pt-4">
+               <h3 className="font-medium text-sm mb-2">Platform Notifications</h3>
+               <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={profile.sms_opt_in}
+                  onCheckedChange={(v) => setProfile({ ...profile, sms_opt_in: v })}
+                />
+                <div>
+                  <p className="text-sm font-medium">I agree to receive SMS text messages</p>
+                  <p className="text-xs text-black/40">You may receive SMS texts from GAIN Power regarding platform updates, events, or important notifications.</p>
+                </div>
               </label>
             </div>
           </div>

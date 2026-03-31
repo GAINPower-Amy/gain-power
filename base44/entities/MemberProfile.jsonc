@@ -18,6 +18,11 @@
       "type": "string",
       "description": "Phone number, required for verification"
     },
+    "sms_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "description": "User agreed to receive SMS texts"
+    },
     "show_phone_to_connections": {
       "type": "boolean",
       "default": false
