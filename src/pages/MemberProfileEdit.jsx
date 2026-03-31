@@ -96,6 +96,9 @@ export default function MemberProfileEdit() {
     values_climate_action: false,
     values_racial_justice: false,
     values_gender_equity: false,
+    phone_number: "",
+    show_phone_to_connections: false,
+    show_email_to_connections: false,
   });
 
   const [skillsInput, setSkillsInput] = useState("");
@@ -150,6 +153,9 @@ export default function MemberProfileEdit() {
           values_climate_action: ep.values_climate_action || false,
           values_racial_justice: ep.values_racial_justice || false,
           values_gender_equity: ep.values_gender_equity || false,
+          phone_number: ep.phone_number || "",
+          show_phone_to_connections: ep.show_phone_to_connections || false,
+          show_email_to_connections: ep.show_email_to_connections || false,
         });
         setSkillsInput((ep.skills || []).join(", "));
         setStep(2); // go straight to profile edit if already submitted screening
@@ -173,8 +179,8 @@ export default function MemberProfileEdit() {
   };
 
   const handleSave = async () => {
-    if (!profile.full_name || !profile.current_title) {
-      toast.error("Name and current title are required");
+    if (!profile.full_name || !profile.current_title || !profile.phone_number) {
+      toast.error("Name, title, and phone number are required");
       return;
     }
 
@@ -317,9 +323,37 @@ export default function MemberProfileEdit() {
               </div>
               <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="rounded-lg" />
             </div>
-            <div>
-              <Label>Location</Label>
-              <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <Label>Location</Label>
+                <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
+              </div>
+              <div>
+                <Label>Phone Number <span className="text-red-500">*</span></Label>
+                <Input value={profile.phone_number} onChange={(e) => setProfile({ ...profile, phone_number: e.target.value })} placeholder="e.g. (555) 123-4567" className="mt-1 rounded-lg" />
+              </div>
+            </div>
+          </div>
+
+          {/* Privacy */}
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Privacy & Contact Info</h2>
+            <p className="text-xs text-black/50">Your contact info is never public. You can choose to share it with members you have accepted as connections.</p>
+            <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={profile.show_email_to_connections}
+                  onCheckedChange={(v) => setProfile({ ...profile, show_email_to_connections: v })}
+                />
+                <span className="text-sm font-medium">Show my email address to my accepted connections</span>
+              </label>
+              <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={profile.show_phone_to_connections}
+                  onCheckedChange={(v) => setProfile({ ...profile, show_phone_to_connections: v })}
+                />
+                <span className="text-sm font-medium">Show my phone number to my accepted connections</span>
+              </label>
             </div>
           </div>
 

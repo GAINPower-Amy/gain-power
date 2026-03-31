@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube } from "lucide-react";
+import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
@@ -67,6 +67,20 @@ export default function MemberProfileView() {
     },
     enabled: !!slug || !!profileId,
   });
+
+  const { data: connections = [] } = useQuery({
+    queryKey: ["connection-accepted", user?.email, profile?.user_email],
+    queryFn: () => base44.entities.Connection.filter({
+      status: "accepted",
+      $or: [
+        { requester_email: user.email, recipient_email: profile.user_email },
+        { requester_email: profile.user_email, recipient_email: user.email },
+      ]
+    }),
+    enabled: !!user && !!profile,
+  });
+
+  const isConnection = connections.length > 0;
 
   const { data: follows = [] } = useQuery({
     queryKey: ["member-follow", profileId, user?.email],
@@ -161,6 +175,18 @@ export default function MemberProfileView() {
               {profile.location && (
                 <p className="flex items-center gap-1 text-xs text-black/40 mt-1">
                   <MapPin className="w-3 h-3" /> {profile.location}
+                </p>
+              )}
+              {(isOwnProfile || (isConnection && profile.show_email_to_connections)) && (
+                <p className="flex items-center gap-1 text-xs text-black/60 mt-2">
+                  <Mail className="w-3 h-3" />
+                  <a href={`mailto:${profile.user_email}`} className="hover:underline">{profile.user_email}</a>
+                </p>
+              )}
+              {profile.phone_number && (isOwnProfile || (isConnection && profile.show_phone_to_connections)) && (
+                <p className="flex items-center gap-1 text-xs text-black/60 mt-1">
+                  <Phone className="w-3 h-3" />
+                  <a href={`tel:${profile.phone_number}`} className="hover:underline">{profile.phone_number}</a>
                 </p>
               )}
             </div>

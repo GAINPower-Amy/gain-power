@@ -14,6 +14,18 @@
     "pronouns": {
       "type": "string"
     },
+    "phone_number": {
+      "type": "string",
+      "description": "Phone number, required for verification"
+    },
+    "show_phone_to_connections": {
+      "type": "boolean",
+      "default": false
+    },
+    "show_email_to_connections": {
+      "type": "boolean",
+      "default": false
+    },
     "bio": {
       "type": "string"
     },
