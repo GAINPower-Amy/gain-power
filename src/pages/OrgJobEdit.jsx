@@ -40,7 +40,8 @@ export default function OrgJobEdit() {
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
-    const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+    const defaultSlugBase = org?.org_name ? `${org.org_name} ${form.title}` : form.title;
+    const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined };
 
@@ -105,8 +106,8 @@ export default function OrgJobEdit() {
           <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div>
             <Label>Custom URL Slug</Label>
-            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />
-            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from title.</p>
+            <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder={form.title ? (org?.org_name ? `${org.org_name} ${form.title}` : form.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") : "auto-generated-from-title"} className="mt-1 rounded-lg font-mono text-sm" />
+            <p className="text-xs text-black/40 mt-1">Leave blank to auto-generate from company name and title.</p>
           </div>
           <div><Label>Description (Markdown)</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={6} className="mt-1 rounded-lg" /></div>
           <div className="grid grid-cols-2 gap-4">
