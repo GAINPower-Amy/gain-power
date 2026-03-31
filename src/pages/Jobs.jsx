@@ -4,6 +4,8 @@ import { base44 } from "@/api/base44Client";
 import { Briefcase, MapPin, Building2, ExternalLink, Search } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { useNavigate, Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
 
 const CAREER_CENTER_SCRIPT = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=20&type=recent";
 
@@ -15,9 +17,16 @@ const LOCATION_COLORS = {
 const LOCATION_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
 
 function JobCard({ job }) {
+  const navigate = useNavigate();
   const applyUrl = job.external_url || job.how_to_apply;
+  
+  const handleClick = (e) => {
+    if (e.target.closest('a') || e.target.closest('button')) return;
+    navigate(createPageUrl("JobDetail") + "?id=" + job.id);
+  };
+
   return (
-    <div className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/25 hover:shadow-sm transition-all flex flex-col gap-3">
+    <div onClick={handleClick} className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/25 hover:shadow-sm transition-all flex flex-col gap-3 cursor-pointer">
       <div className="flex items-start gap-3">
         {job.org_logo ? (
           <img src={job.org_logo} alt={job.org_name} className="w-10 h-10 rounded-lg object-contain border border-black/10 shrink-0 bg-white" />
@@ -28,7 +37,9 @@ function JobCard({ job }) {
         )}
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
-            <h3 className="font-semibold text-sm leading-snug line-clamp-2">{job.title}</h3>
+            <h3 className="font-semibold text-sm leading-snug line-clamp-2">
+              <Link to={createPageUrl("JobDetail") + "?id=" + job.id} className="hover:underline">{job.title}</Link>
+            </h3>
             {job.featured && (
               <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full shrink-0">Featured</span>
             )}

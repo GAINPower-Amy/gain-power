@@ -64,6 +64,8 @@ export default function JobDetail() {
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-4 bg-black/5 rounded w-1/3" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!job) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><Briefcase className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Job not found.</p></div>;
 
+  const applyUrl = job.external_url || job.how_to_apply;
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <PageMeta
@@ -94,8 +96,8 @@ export default function JobDetail() {
       </div>
 
       <div className="flex gap-3 mb-8">
-        {job.how_to_apply && (
-          <a href={job.how_to_apply.includes("@") ? `mailto:${job.how_to_apply}` : job.how_to_apply} target="_blank" rel="noopener noreferrer">
+        {applyUrl && (
+          <a href={applyUrl.includes("@") ? `mailto:${applyUrl}` : applyUrl} target="_blank" rel="noopener noreferrer">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
               <ExternalLink className="w-4 h-4 mr-2" /> Apply Now
             </Button>
