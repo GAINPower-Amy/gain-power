@@ -138,6 +138,12 @@ export default function JobDetail() {
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>
 
+      {job.share_image && (
+        <div className="rounded-2xl overflow-hidden mb-8 max-h-80 bg-black/5">
+          <img src={job.share_image} alt={job.title} className="w-full h-full object-cover" />
+        </div>
+      )}
+
       <div className="flex items-start gap-5 mb-8">
         <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
           {job.org_logo ? <img src={job.org_logo} className="w-full h-full object-cover" /> : <Building2 className="w-6 h-6 text-black/20" />}
