@@ -8,17 +8,22 @@ export default function ShareButton({ title, text, url, className, variant = "ou
   const [copied, setCopied] = useState(false);
   
   const getShareUrl = () => {
-    if (url) return url;
-    let currentUrl = window.location.href;
-    if (currentUrl.includes('base44') || currentUrl.includes('b44')) {
+    let targetUrl = url || window.location.href;
+    
+    // Make relative URLs absolute
+    if (url && !url.startsWith('http')) {
+      targetUrl = window.location.origin + (url.startsWith('/') ? url : '/' + url);
+    }
+    
+    if (targetUrl.includes('base44') || targetUrl.includes('b44')) {
       try {
-        const urlObj = new URL(currentUrl);
+        const urlObj = new URL(targetUrl);
         urlObj.hostname = 'gainpower.org';
         urlObj.port = '';
         return urlObj.toString();
       } catch (e) {}
     }
-    return currentUrl;
+    return targetUrl;
   };
   
   const shareUrl = getShareUrl();
