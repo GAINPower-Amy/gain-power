@@ -6,7 +6,22 @@ import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigge
 
 export default function ShareButton({ title, text, url, className, variant = "outline", size = "sm" }) {
   const [copied, setCopied] = useState(false);
-  const shareUrl = url || window.location.href;
+  
+  const getShareUrl = () => {
+    if (url) return url;
+    let currentUrl = window.location.href;
+    if (currentUrl.includes('base44') || currentUrl.includes('b44')) {
+      try {
+        const urlObj = new URL(currentUrl);
+        urlObj.hostname = 'gainpower.org';
+        urlObj.port = '';
+        return urlObj.toString();
+      } catch (e) {}
+    }
+    return currentUrl;
+  };
+  
+  const shareUrl = getShareUrl();
   const shareTitle = title || document.title;
   const shareText = text || shareTitle;
 
