@@ -56,6 +56,9 @@ export default function FilterSidebar({
   selectedLegalStructures = [],
   verifiedOnly = false,
   progressiveClientsOnly = false,
+  womenOwned = false,
+  bipocOwned = false,
+  unionizedWorkforce = false,
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
@@ -67,6 +70,9 @@ export default function FilterSidebar({
   onVerifiedChange,
   onProgressiveClientsChange,
   onLegalStructureChange,
+  onWomenOwnedChange,
+  onBipocOwnedChange,
+  onUnionizedWorkforceChange,
   onReset,
   activeFiltersCount = 0,
 }) {
@@ -207,6 +213,18 @@ export default function FilterSidebar({
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <Checkbox checked={verifiedOnly} onCheckedChange={onVerifiedChange} />
             <span className="text-black/70">Verified Only</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={womenOwned} onCheckedChange={onWomenOwnedChange} />
+            <span className="text-black/70">Women-Owned</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={bipocOwned} onCheckedChange={onBipocOwnedChange} />
+            <span className="text-black/70">BIPOC-Owned</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={unionizedWorkforce} onCheckedChange={onUnionizedWorkforceChange} />
+            <span className="text-black/70">Union-Friendly</span>
           </label>
         </div>
       </div>

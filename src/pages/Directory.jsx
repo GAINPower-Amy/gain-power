@@ -53,6 +53,7 @@ export default function Directory() {
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
   const [bipocOwned, setBipocOwned] = useState(false);
+  const [unionizedWorkforce, setUnionizedWorkforce] = useState(false);
   const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
   const [compareList, setCompareList] = useState([]);
@@ -126,6 +127,7 @@ export default function Directory() {
     if (verifiedOnly) result = result.filter((o) => o.is_verified);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
+    if (unionizedWorkforce) result = result.filter((o) => o.unionized_workforce);
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
     // Premium sorting - always prioritize paid members first
@@ -145,7 +147,7 @@ export default function Directory() {
       }
     });
     return result;
-  }, [sourceList, search, orgType, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, activeValues, sortBy]);
+  }, [sourceList, search, orgType, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, unionizedWorkforce, activeValues, sortBy]);
 
   const activeFilters = [
     orgType !== "all",
@@ -156,6 +158,7 @@ export default function Directory() {
     verifiedOnly,
     womenOwned,
     bipocOwned,
+    unionizedWorkforce,
     activeValues.length > 0,
   ].filter(Boolean).length;
 
@@ -168,6 +171,7 @@ export default function Directory() {
     setVerifiedOnly(false);
     setWomenOwned(false);
     setBipocOwned(false);
+    setUnionizedWorkforce(false);
     setActiveValues([]);
   };
 
@@ -252,10 +256,16 @@ export default function Directory() {
           selectedSizes={selectedSizes}
           selectedSpecialties={selectedSpecialties}
           verifiedOnly={verifiedOnly}
+          womenOwned={womenOwned}
+          bipocOwned={bipocOwned}
+          unionizedWorkforce={unionizedWorkforce}
           onLocationChange={toggleLocation}
           onSizeChange={toggleSize}
           onSpecialtyChange={toggleSpecialty}
           onVerifiedChange={setVerifiedOnly}
+          onWomenOwnedChange={setWomenOwned}
+          onBipocOwnedChange={setBipocOwned}
+          onUnionizedWorkforceChange={setUnionizedWorkforce}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
         />
