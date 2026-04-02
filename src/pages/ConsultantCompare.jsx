@@ -207,20 +207,43 @@ export default function ConsultantCompare() {
                 ))}
               </tr>
               
-              {/* Values & Identity */}
+              {/* Union & Diversity Status */}
               <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Values & Identity</td>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Union & Diversity</td>
+                {orgs.map(org => {
+                  const items = [];
+                  if (org.women_owned) items.push({ label: "Women-Owned", color: "text-[#eb00b0]" });
+                  if (org.bipoc_owned) items.push({ label: "BIPOC-Owned", color: "text-[#144fd9]" });
+                  if (org.values_union_friendly) items.push({ label: "Union-Friendly", color: "text-purple-600" });
+                  if (org.unionized_workforce) items.push({ label: "Unionized Workforce", color: "text-purple-600" });
+
+                  return (
+                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                      {items.length > 0 ? (
+                        <div className="space-y-2">
+                          {items.map(v => (
+                            <div key={v.label} className="flex items-center gap-2 text-xs font-medium">
+                              <CheckCircle2 className={`w-3.5 h-3.5 ${v.color}`} />
+                              <span className="text-black/70">{v.label}</span>
+                            </div>
+                          ))}
+                        </div>
+                      ) : "—"}
+                    </td>
+                  );
+                })}
+              </tr>
+
+              {/* Political Values */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Political Values</td>
                 {orgs.map(org => {
                   const values = [];
                   if (org.values_pro_democracy) values.push({ label: "Pro-Democracy", color: "text-green-600" });
-                  if (org.values_union_friendly) values.push({ label: "Union-Friendly", color: "text-green-600" });
                   if (org.values_reproductive_freedom) values.push({ label: "Reproductive Freedom", color: "text-green-600" });
                   if (org.values_climate_action) values.push({ label: "Climate Action", color: "text-green-600" });
                   if (org.values_racial_justice) values.push({ label: "Racial Justice", color: "text-green-600" });
                   if (org.values_gender_equity) values.push({ label: "Gender Equity", color: "text-green-600" });
-                  if (org.women_owned) values.push({ label: "Women-Owned", color: "text-[#eb00b0]" });
-                  if (org.bipoc_owned) values.push({ label: "BIPOC-Owned", color: "text-[#144fd9]" });
-                  if (org.unionized_workforce) values.push({ label: "Unionized Workforce", color: "text-purple-600" });
                   if (org.progressive_clients_only) values.push({ label: "Democratic & Progressive Clients Only", color: "text-blue-600" });
 
                   return (
