@@ -21,6 +21,20 @@ Deno.serve(async (req) => {
           membership_plan: tier
         });
         console.log(`Org ${org_id} upgraded to ${tier}`);
+      } else if (session.metadata?.type === 'digital_resource') {
+        const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
+        const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);
+        await base44.asServiceRole.entities.DigitalResourcePurchase.create({
+          resource_id,
+          resource_title: resource.title,
+          buyer_email,
+          buyer_name,
+          creator_email,
+          amount_paid: session.amount_total / 100,
+          status: 'completed',
+          stripe_session_id: session.id
+        });
+        console.log(`Digital resource ${resource_id} purchased by ${buyer_email}`);
       } else {
         const { org_id, product_id } = session.metadata;
 

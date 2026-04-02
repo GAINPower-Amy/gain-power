@@ -1,0 +1,49 @@
+{
+  "name": "DigitalResource",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number",
+      "default": 0,
+      "description": "Price in dollars"
+    },
+    "file_url": {
+      "type": "string",
+      "description": "The digital file for the resource"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image for the resource"
+    },
+    "creator_email": {
+      "type": "string"
+    },
+    "creator_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "category": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "description",
+    "file_url",
+    "creator_email"
+  ]
+}

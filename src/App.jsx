@@ -53,6 +53,11 @@ import InterviewFeedback from './pages/InterviewFeedback';
 import AdminGuides from './pages/AdminGuides';
 import AdminPosts from './pages/AdminPosts';
 import AdminJobs from './pages/AdminJobs';
+import DigitalMarketplace from './pages/DigitalMarketplace';
+import DigitalResourceDetail from './pages/DigitalResourceDetail';
+import SubmitDigitalResource from './pages/SubmitDigitalResource';
+import MyDigitalProducts from './pages/MyDigitalProducts';
+import AdminDigitalResources from './pages/AdminDigitalResources';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -315,6 +320,31 @@ const AuthenticatedApp = () => {
       <Route path="/Posts" element={
         <LayoutWrapper currentPageName="Posts">
           <Posts />
+        </LayoutWrapper>
+      } />
+      <Route path="/DigitalMarketplace" element={
+        <LayoutWrapper currentPageName="DigitalMarketplace">
+          <DigitalMarketplace />
+        </LayoutWrapper>
+      } />
+      <Route path="/DigitalResourceDetail" element={
+        <LayoutWrapper currentPageName="DigitalResourceDetail">
+          <DigitalResourceDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/SubmitDigitalResource" element={
+        <LayoutWrapper currentPageName="SubmitDigitalResource">
+          <SubmitDigitalResource />
+        </LayoutWrapper>
+      } />
+      <Route path="/MyDigitalProducts" element={
+        <LayoutWrapper currentPageName="MyDigitalProducts">
+          <MyDigitalProducts />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminDigitalResources" element={
+        <LayoutWrapper currentPageName="AdminDigitalResources">
+          <AdminDigitalResources />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

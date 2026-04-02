@@ -24,6 +24,7 @@ const NAV_ITEMS = [
     label: "Resources", icon: BookOpen, children: [
       { label: "Resource Library", page: "Resources" },
       { label: "Thought Leadership", page: "ThoughtLeadership" },
+      { label: "Digital Marketplace", path: "/DigitalMarketplace" },
       { label: "Events & Training", page: "Events" },
     ]
   },
@@ -93,7 +94,8 @@ export default function Layout({ children, currentPageName }) {
           "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
           "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
-          "ThoughtLeadership", "ThoughtLeadershipDetail"
+          "ThoughtLeadership", "ThoughtLeadershipDetail",
+          "DigitalMarketplace", "DigitalResourceDetail"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
@@ -121,7 +123,8 @@ export default function Layout({ children, currentPageName }) {
           "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
           "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
-          "ThoughtLeadership", "ThoughtLeadershipDetail"
+          "ThoughtLeadership", "ThoughtLeadershipDetail",
+          "DigitalMarketplace", "DigitalResourceDetail"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName)) {
           base44.auth.redirectToLogin(window.location.href);
@@ -241,6 +244,11 @@ export default function Layout({ children, currentPageName }) {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to="/MyDigitalProducts" className="cursor-pointer flex items-center gap-2">
+                        <BookOpen className="w-4 h-4" /> My Digital Products
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to="/MyTickets" className="cursor-pointer flex items-center gap-2">
                         <Ticket className="w-4 h-4" /> My Tickets
                       </Link>
@@ -275,6 +283,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminFeedback" className="cursor-pointer flex items-center gap-2">
                           <MessageSquarePlus className="w-4 h-4" /> Feedback
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminDigitalResources" className="cursor-pointer flex items-center gap-2">
+                          <BookOpen className="w-4 h-4" /> Admin Marketplace
                         </Link>
                       </DropdownMenuItem>
                     )}
