@@ -544,7 +544,7 @@ export default function OrgEdit() {
         {/* Profile Tabs Visibility */}
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Profile Tabs Visibility</h2>
-          <p className="text-xs text-black/40">Select which tabs to display on your public profile. Unchecked tabs will be hidden.</p>
+          <p className="text-xs text-black/40">Select which tabs to display on your public profile. Unchecked tabs will be hidden. <strong>Note: Tabs without any content are hidden automatically.</strong></p>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {[
               { id: "reviews", label: "Endorsements" },

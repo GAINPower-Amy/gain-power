@@ -418,23 +418,29 @@ export default function OrgProfile() {
         </div>
 
         {/* Tabs */}
-        <Tabs defaultValue="about" className="mt-8">
-          <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 overflow-x-auto">
-            {[
-              { value: "about", label: "About", icon: Building2 },
-              { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length },
-              { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true },
-              { value: "testimonials", label: "Clients", icon: Building2, premium: true },
-              { value: "contact", label: "Contact", icon: Phone, premium: true },
-              { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length },
-              { value: "posts", label: "Posts", icon: FileText, count: posts.length },
-              { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length },
-              { value: "events", label: "Events", icon: Calendar, count: events.length },
-              { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length },
-              ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
-            ].filter(tab => !(org.hidden_tabs || []).includes(tab.value)).map((tab) => (
-              <TabsTrigger
-                key={tab.value}
+        {(() => {
+          const availableTabs = [
+            { value: "about", label: "About", icon: Building2 },
+            { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length, isEmpty: reviews.length === 0 },
+            { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
+            { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
+            { value: "contact", label: "Contact", icon: Phone, premium: true },
+            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length === 0 },
+            { value: "posts", label: "Posts", icon: FileText, count: posts.length, isEmpty: posts.length === 0 },
+            { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
+            { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
+            { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
+            ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
+          ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
+
+          const defaultTab = availableTabs[0]?.value || "about";
+
+          return (
+            <Tabs defaultValue={defaultTab} className="mt-8">
+              <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 overflow-x-auto">
+                {availableTabs.map((tab) => (
+                  <TabsTrigger
+                    key={tab.value}
                 value={tab.value}
                 className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent data-[state=active]:shadow-none px-4 py-3 text-sm font-medium text-black/40 data-[state=active]:text-black whitespace-nowrap flex items-center gap-1.5"
               >
@@ -732,6 +738,8 @@ export default function OrgProfile() {
             <SocialFeedTab org={org} />
           </TabsContent>
         </Tabs>
+          );
+        })()}
       </div>
     </div>
   );
