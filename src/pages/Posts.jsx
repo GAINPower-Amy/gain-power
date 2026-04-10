@@ -12,16 +12,17 @@ export default function Posts() {
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("tag") || "");
 
-  const { data: posts = [], isLoading } = useQuery({
+  const { data: allPosts = [], isLoading } = useQuery({
     queryKey: ["all-posts"],
     queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 200),
   });
 
   const filtered = useMemo(() => {
-    if (!search) return posts;
+    const pagePosts = allPosts.filter(p => p.tags?.some(t => t.toLowerCase() === "posts"));
+    if (!search) return pagePosts;
     const q = search.toLowerCase();
-    return posts.filter((p) => p.title?.toLowerCase().includes(q) || p.org_name?.toLowerCase().includes(q) || p.tags?.some((t) => t.toLowerCase().includes(q)));
-  }, [posts, search]);
+    return pagePosts.filter((p) => p.title?.toLowerCase().includes(q) || p.org_name?.toLowerCase().includes(q) || p.tags?.some((t) => t.toLowerCase().includes(q)));
+  }, [allPosts, search]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">

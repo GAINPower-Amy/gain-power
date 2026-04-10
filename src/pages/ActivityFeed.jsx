@@ -206,11 +206,15 @@ export default function ActivityFeed() {
     enabled: !!user,
   });
 
-  const { data: orgPosts = [] } = useQuery({
+  const { data: allOrgPosts = [] } = useQuery({
     queryKey: ["activity-orgposts"],
-    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 20),
+    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 100),
     enabled: !!user,
   });
+
+  const orgPosts = useMemo(() => {
+    return allOrgPosts.filter(p => p.tags?.some(t => t.toLowerCase() === "feed")).slice(0, 20);
+  }, [allOrgPosts]);
 
   const { data: newMembers = [] } = useQuery({
     queryKey: ["activity-members"],

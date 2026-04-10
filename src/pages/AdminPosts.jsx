@@ -119,7 +119,11 @@ export default function AdminPosts() {
           
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div><Label>Author Name</Label><Input value={form.author_name} onChange={(e) => setForm({ ...form, author_name: e.target.value })} className="mt-1 bg-white rounded-lg" /></div>
-            <div><Label>Tags (comma-separated)</Label><Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} className="mt-1 bg-white rounded-lg" /></div>
+            <div>
+              <Label>Tags (comma-separated)</Label>
+              <Input value={form.tags} onChange={(e) => setForm({ ...form, tags: e.target.value })} placeholder="e.g. home, posts, feed" className="mt-1 bg-white rounded-lg" />
+              <p className="text-xs text-black/40 mt-1">Controls where post appears. Use 'home' for Home page, 'posts' for Posts page, 'feed' for Activity Feed.</p>
+            </div>
           </div>
           
           <div><Label>Body (Rich Text HTML or Markdown)</Label><Textarea value={form.body} onChange={(e) => setForm({ ...form, body: e.target.value })} rows={24} className="mt-1 bg-white rounded-lg min-h-[500px]" /></div>

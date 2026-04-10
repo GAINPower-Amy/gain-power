@@ -41,10 +41,12 @@ export default function Home() {
     queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_datetime", 4),
   });
 
-  const { data: posts = [] } = useQuery({
+  const { data: allPosts = [] } = useQuery({
     queryKey: ["latest-posts"],
-    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 4),
+    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 50),
   });
+
+  const posts = allPosts.filter(p => p.tags?.some(t => t.toLowerCase() === "home")).slice(0, 4);
 
   const handleSearch = (e) => {
     e.preventDefault();
