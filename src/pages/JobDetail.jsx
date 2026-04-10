@@ -40,15 +40,25 @@ export default function JobDetail() {
     resume_url: "",
   });
 
+  const { data: memberProfile } = useQuery({
+    queryKey: ["memberProfile", user?.email],
+    queryFn: async () => {
+      const r = await base44.entities.MemberProfile.filter({ user_email: user.email });
+      return r[0];
+    },
+    enabled: !!user,
+  });
+
   useEffect(() => {
     if (user) {
       setApplyForm(prev => ({
         ...prev,
-        candidate_name: prev.candidate_name || user.full_name || "",
-        candidate_email: prev.candidate_email || user.email || ""
+        candidate_name: prev.candidate_name || user.full_name || memberProfile?.full_name || "",
+        candidate_email: prev.candidate_email || user.email || "",
+        candidate_phone: prev.candidate_phone || memberProfile?.phone_number || ""
       }));
     }
-  }, [user]);
+  }, [user, memberProfile]);
 
   useEffect(() => {
     (async () => {
@@ -241,6 +251,11 @@ export default function JobDetail() {
             </div>
             
             <div className="p-6 overflow-y-auto">
+              <div className="mb-6 bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4">
+                <p className="text-sm text-[#144fd9]">
+                  <strong>Reminder:</strong> Employers can view your platform profile. Make sure your <Link to={createPageUrl("UserDashboard")} className="underline font-semibold">full profile</Link> is filled out and up to date before applying!
+                </p>
+              </div>
               <form onSubmit={submitApplication} className="space-y-4">
                 <div>
                   <Label>Full Name *</Label>
