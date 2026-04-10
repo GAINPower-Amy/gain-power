@@ -1,0 +1,71 @@
+{
+  "name": "Guide",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "summary": {
+      "type": "string",
+      "description": "Short description (1-2 sentences)"
+    },
+    "body": {
+      "type": "string",
+      "description": "Rich text content"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hiring",
+        "consulting",
+        "tech",
+        "creative",
+        "fundraising",
+        "field",
+        "research",
+        "strategy",
+        "help"
+      ],
+      "description": "Guide category"
+    },
+    "featured_image": {
+      "type": "string"
+    },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended)"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "read_time_minutes": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "summary"
+  ]
+}

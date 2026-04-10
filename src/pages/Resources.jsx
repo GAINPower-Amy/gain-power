@@ -33,7 +33,7 @@ export default function Resources() {
 
   const { data: guides = [], isLoading: guidesLoading } = useQuery({
     queryKey: ["guides"],
-    queryFn: () => base44.entities.Guide.filter({ status: "published" }, "-published_at", 50),
+    queryFn: () => base44.entities.Guide.filter({ status: "published", category: { $ne: "help" } }, "-published_at", 50),
     enabled: activeTab === "guides",
   });
 

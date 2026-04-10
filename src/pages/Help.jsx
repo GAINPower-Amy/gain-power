@@ -1,5 +1,9 @@
 import React, { useState } from "react";
-import { Search, ChevronDown, ChevronRight, User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, Globe } from "lucide-react";
+import { Search, ChevronDown, ChevronRight, User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, Globe, BookOpen, Clock, ArrowRight } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
 
 const FAQ_SECTIONS = [
   {
@@ -257,9 +261,59 @@ function FAQItem({ question, answer }) {
   );
 }
 
+function HelpGuideCard({ guide }) {
+  return (
+    <Link
+      to={createPageUrl("GuideDetail") + `?id=${guide.id}`}
+      className="group flex flex-col rounded-xl border border-black/8 bg-white hover:border-black/20 overflow-hidden transition-all duration-200 hover:shadow-md"
+    >
+      {/* Image */}
+      <div className="relative h-40 bg-black/5 overflow-hidden shrink-0">
+        {guide.featured_image ? (
+          <img
+            src={guide.featured_image}
+            alt={guide.title}
+            className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+          />
+        ) : (
+          <div className="w-full h-full bg-gradient-to-br from-black/10 to-black/5 flex items-center justify-center">
+            <BookOpen className="w-8 h-8 text-black/20" />
+          </div>
+        )}
+      </div>
+
+      {/* Content */}
+      <div className="flex flex-col flex-1 p-5">
+        <h3 className="font-bold text-base leading-snug group-hover:text-[#144fd9] transition-colors line-clamp-2">{guide.title}</h3>
+        <p className="text-sm text-black/50 mt-2 line-clamp-2 flex-1 leading-relaxed">{guide.summary}</p>
+        <div className="flex items-center justify-between mt-4 pt-3 border-t border-black/5">
+          <div className="flex items-center gap-1 text-[10px] text-black/30">
+            {guide.read_time_minutes && <><Clock className="w-3 h-3" />{guide.read_time_minutes} min read</>}
+          </div>
+          <span className="flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-[#144fd9] group-hover:gap-2 transition-all">
+            Read <ArrowRight className="w-3 h-3" />
+          </span>
+        </div>
+      </div>
+    </Link>
+  );
+}
+
 export default function Help() {
   const [search, setSearch] = useState("");
   const [activeSection, setActiveSection] = useState(null);
+
+  const { data: helpGuides = [], isLoading: guidesLoading } = useQuery({
+    queryKey: ["help-guides"],
+    queryFn: () => base44.entities.Guide.filter({ status: "published", category: "help" }, "-published_at", 20),
+  });
+
+  const filteredGuides = helpGuides.filter(
+    (g) =>
+      !search ||
+      g.title?.toLowerCase().includes(search.toLowerCase()) ||
+      g.summary?.toLowerCase().includes(search.toLowerCase())
+  );
 
   const filteredSections = FAQ_SECTIONS.map((section) => ({
     ...section,
@@ -323,8 +377,18 @@ export default function Help() {
 
         {search && (
           <p className="text-sm text-black/50 mb-6">
-            {filteredSections.reduce((acc, s) => acc + s.questions.length, 0)} result{filteredSections.reduce((acc, s) => acc + s.questions.length, 0) !== 1 ? "s" : ""} for "<span className="font-medium text-black">{search}</span>"
+            {filteredSections.reduce((acc, s) => acc + s.questions.length, 0) + filteredGuides.length} result{filteredSections.reduce((acc, s) => acc + s.questions.length, 0) + filteredGuides.length !== 1 ? "s" : ""} for "<span className="font-medium text-black">{search}</span>"
           </p>
+        )}
+
+        {/* Help Guides Section */}
+        {filteredGuides.length > 0 && (
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold mb-6">Help Guides & Tutorials</h2>
+            <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {filteredGuides.map(g => <HelpGuideCard key={g.id} guide={g} />)}
+            </div>
+          </div>
         )}
 
         {/* FAQ Sections */}
@@ -356,7 +420,7 @@ export default function Help() {
           })}
         </div>
 
-        {displaySections.length === 0 && (
+        {displaySections.length === 0 && filteredGuides.length === 0 && (
           <div className="text-center py-20">
             <Search className="w-10 h-10 text-black/10 mx-auto mb-3" />
             <p className="text-black/40">No results found for "{search}"</p>
