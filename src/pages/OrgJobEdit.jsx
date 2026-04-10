@@ -231,6 +231,40 @@ export default function OrgJobEdit() {
               <Label>Job Requirements</Label>
               <div className="mt-1 bg-white"><ReactQuill value={form.job_requirements} onChange={v => setForm({...form, job_requirements: v})} theme="snow" /></div>
             </div>
+            <div>
+              <div className="flex items-center justify-between mb-1">
+                <Label>Skills & Tags (comma separated)</Label>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm" 
+                  className="h-7 text-xs border-purple-200 text-purple-700 hover:bg-purple-50"
+                  onClick={async () => {
+                    if (!form.title && !form.description) {
+                      toast.error("Please enter a title and description first");
+                      return;
+                    }
+                    toast.info("Generating suggestions...");
+                    try {
+                      const res = await base44.integrations.Core.InvokeLLM({
+                        prompt: `Based on this job title: "${form.title}" and description: "${form.description.replace(/<[^>]*>?/gm, '')}", suggest a comma-separated list of 5-8 relevant professional skills or tags. Only output the comma-separated list, nothing else.`
+                      });
+                      setForm(prev => ({...prev, tags: res}));
+                      toast.success("Tags generated!");
+                    } catch (e) {
+                      toast.error("Failed to generate tags");
+                    }
+                  }}
+                >
+                  ✨ Auto-suggest Tags
+                </Button>
+              </div>
+              <Input 
+                value={form.tags || ""} 
+                onChange={e => setForm({...form, tags: e.target.value})} 
+                placeholder="e.g. React, Node.js, Leadership" 
+              />
+            </div>
           </div>
 
           <h2 className="text-xl font-bold border-b pb-2">6. Job Details</h2>

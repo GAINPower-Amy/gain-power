@@ -7,6 +7,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
 import { Search, FileText, Mail, Phone, Star, ChevronDown, LayoutGrid, List } from "lucide-react";
 import KanbanBoard from "@/components/kanban/KanbanBoard";
+import { toast } from "sonner";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -27,6 +28,27 @@ function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating })
   const [editing, setEditing] = useState(false);
   const [notes, setNotes] = useState(app.notes || "");
   const [rating, setRating] = useState(app.rating || 0);
+  const [aiAnalysis, setAiAnalysis] = useState("");
+  const [analyzing, setAnalyzing] = useState(false);
+
+  const handleAnalyze = async () => {
+    setAnalyzing(true);
+    try {
+      const res = await base44.integrations.Core.InvokeLLM({
+        prompt: `Analyze this candidate for the role of ${app.job_title}. 
+Candidate Name: ${app.candidate_name}
+Cover Letter: ${app.cover_letter || 'None provided'}
+Internal Notes: ${app.notes || 'None'}
+
+Give a short 2-sentence summary of their potential fit based on the provided info.`
+      });
+      setAiAnalysis(res);
+    } catch (e) {
+      toast.error("Failed to analyze candidate");
+    } finally {
+      setAnalyzing(false);
+    }
+  };
 
   const handleSaveNotes = async () => {
     await onUpdateNotes(app.id, notes);
@@ -85,6 +107,17 @@ function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating })
           </div>
         )}
       </div>
+
+      {aiAnalysis ? (
+        <div className="text-xs bg-purple-50 text-purple-900 p-3 rounded-lg mb-4 border border-purple-100">
+          <div className="font-semibold mb-1 flex items-center gap-1">✨ AI Insight</div>
+          {aiAnalysis}
+        </div>
+      ) : (
+        <Button size="sm" variant="ghost" onClick={handleAnalyze} disabled={analyzing} className="w-full text-xs text-purple-600 hover:text-purple-700 hover:bg-purple-50 mb-4 h-7">
+          {analyzing ? "Analyzing..." : "✨ AI Candidate Analysis"}
+        </Button>
+      )}
 
       <div className="flex items-center gap-2 mb-4 flex-wrap">
         <DropdownMenu>

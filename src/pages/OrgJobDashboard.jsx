@@ -20,6 +20,8 @@ export default function OrgJobDashboard() {
   const [searchParams] = useSearchParams();
   const [orgId, setOrgId] = useState(null);
   const [filterStatus, setFilterStatus] = useState('all');
+  const [aiInsights, setAiInsights] = useState("");
+  const [loadingInsights, setLoadingInsights] = useState(false);
 
   const { data: userOrgs, isLoading: userLoading } = useQuery({
     queryKey: ['userOrgs-jobdash'],
@@ -74,6 +76,23 @@ export default function OrgJobDashboard() {
   const totalApps = applications.length;
   const newApps = applications.filter(a => a.status === 'new').length;
 
+  const getInsights = async () => {
+    setLoadingInsights(true);
+    try {
+      const jobsSummary = jobs.map(j => `${j.title} (${j.status}) - ${appCountByJob[j.id] || 0} apps`).join("\n");
+      const res = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are an expert recruiter. Given this data about an organization's current job postings and application counts:
+${jobsSummary || "No jobs posted yet."}
+
+Provide a short, 3-bullet insight on optimal posting times, candidate engagement strategies, or how to write better job descriptions.`
+      });
+      setAiInsights(res);
+    } catch(e) {
+      console.error(e);
+    }
+    setLoadingInsights(false);
+  };
+
   if (userLoading || jobsLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-4">
@@ -106,6 +125,27 @@ export default function OrgJobDashboard() {
           <Button size="sm" onClick={() => navigate(`/JobApplications?org_id=${orgId}`)} className="gap-1.5 bg-black text-white hover:bg-black/80">
             <Users className="w-4 h-4" /> All Applications
           </Button>
+        </div>
+      </div>
+
+      {/* AI Insights */}
+      <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 rounded-2xl p-5 mb-8">
+        <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
+          <div className="flex-1">
+            <h3 className="font-bold text-purple-900 flex items-center gap-2 mb-2">
+              ✨ AI Posting Insights
+            </h3>
+            {aiInsights ? (
+              <div className="text-sm text-purple-800 whitespace-pre-wrap">{aiInsights}</div>
+            ) : (
+              <p className="text-sm text-purple-700/70">Get AI-driven insights on optimal posting times, candidate matching, and engagement.</p>
+            )}
+          </div>
+          {!aiInsights && (
+            <Button size="sm" onClick={getInsights} disabled={loadingInsights} className="bg-purple-600 hover:bg-purple-700 text-white shrink-0">
+              {loadingInsights ? "Analyzing..." : "Generate Insights"}
+            </Button>
+          )}
         </div>
       </div>
 

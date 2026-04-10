@@ -39,6 +39,34 @@ export default function JobDetail() {
     cover_letter: "",
     resume_url: "",
   });
+  const [aiFeedback, setAiFeedback] = useState("");
+  const [generatingFeedback, setGeneratingFeedback] = useState(false);
+
+  const handleGetAiFeedback = async () => {
+    if (!user) return base44.auth.redirectToLogin();
+    if (!memberProfile) {
+      toast.error("Please create a member profile first to get feedback");
+      return;
+    }
+    setGeneratingFeedback(true);
+    try {
+      const profileText = `Title: ${memberProfile.current_title}, Bio: ${memberProfile.bio}, Skills: ${memberProfile.skills?.join(", ")}, Experience: ${memberProfile.experience_level}`;
+      const jobText = `Title: ${job.title}, Requirements: ${job.job_requirements?.replace(/<[^>]*>?/gm, '')}`;
+      
+      const res = await base44.integrations.Core.InvokeLLM({
+        prompt: `You are an expert career coach. Compare the candidate's profile to the job requirements.
+Candidate Profile: ${profileText}
+Job Requirements: ${jobText}
+
+Provide 3 brief, actionable suggestions on how the candidate can improve their profile or what to highlight in their application to better match this job. Keep it concise, friendly, and output as a markdown list.`
+      });
+      setAiFeedback(res);
+    } catch (e) {
+      toast.error("Failed to generate feedback");
+    } finally {
+      setGeneratingFeedback(false);
+    }
+  };
 
   const { data: memberProfile } = useQuery({
     queryKey: ["memberProfile", user?.email],
@@ -224,6 +252,30 @@ export default function JobDetail() {
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">Job Requirements</h2>
           <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: job.job_requirements }} />
+        </div>
+      )}
+
+      {user && (
+        <div className="mt-8 bg-purple-50 border border-purple-100 p-5 rounded-2xl">
+          <div className="flex items-center justify-between mb-2">
+            <h3 className="font-bold flex items-center gap-2 text-purple-900">✨ AI Profile Match & Suggestions</h3>
+            <Button 
+              size="sm" 
+              variant="outline" 
+              onClick={handleGetAiFeedback} 
+              disabled={generatingFeedback}
+              className="bg-white text-purple-700 border-purple-200 hover:bg-purple-100"
+            >
+              {generatingFeedback ? "Analyzing..." : (aiFeedback ? "Refresh Analysis" : "Analyze My Profile")}
+            </Button>
+          </div>
+          {aiFeedback ? (
+            <div className="prose prose-sm max-w-none mt-4 text-purple-900">
+              <ReactMarkdown>{aiFeedback}</ReactMarkdown>
+            </div>
+          ) : (
+            <p className="text-sm text-purple-800/70">See how your profile matches this job and get actionable tips to stand out.</p>
+          )}
         </div>
       )}
 
