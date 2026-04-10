@@ -36,12 +36,20 @@ export default function PostCard({ post }) {
           />
         </div>
         <div className="flex items-center gap-3 mt-3">
-          {post.org_name && (
+          {post.tags?.includes("ai_generated") ? (
+            <span className="flex items-center gap-1 text-[10px] bg-[#12ccf7]/15 text-[#12ccf7] px-2 py-0.5 rounded-full font-bold">
+              ✨ AI Generated
+            </span>
+          ) : post.org_name ? (
             <span className="flex items-center gap-1 text-[10px] text-black/40">
               <Building2 className="w-3 h-3" />
               {post.org_name}
             </span>
-          )}
+          ) : post.author_name ? (
+            <span className="flex items-center gap-1 text-[10px] text-black/40">
+              {post.author_name}
+            </span>
+          ) : null}
           {post.published_at && (
             <span className="flex items-center gap-1 text-[10px] text-black/40">
               <Clock className="w-3 h-3" />

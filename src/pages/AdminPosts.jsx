@@ -172,7 +172,12 @@ export default function AdminPosts() {
             
             <div className="flex-1 min-w-0">
               <p className="font-semibold text-sm line-clamp-1">{p.title}</p>
-              <p className="text-xs text-black/50 line-clamp-1 mt-0.5">{p.org_name ? `By ${p.org_name}` : "Editorial Post"} {p.author_name ? `(${p.author_name})` : ""}</p>
+              <p className="text-xs text-black/50 line-clamp-1 mt-0.5">
+                {p.tags?.includes("ai_generated") && (
+                  <span className="text-[#12ccf7] font-semibold bg-[#12ccf7]/10 px-1.5 py-0.5 rounded mr-1">✨ AI Generated</span>
+                )}
+                {p.org_name ? `By ${p.org_name}` : "Editorial Post"} {p.author_name ? `(${p.author_name})` : ""}
+              </p>
               <div className="flex items-center gap-2 mt-1.5">
                 <Badge className={`text-[10px] ${p.status === "published" ? "bg-green-50 text-green-700" : "bg-black/5 text-black/50"}`}>{p.status}</Badge>
                 {p.published_at && <span className="text-[10px] text-black/30">{moment(p.published_at).fromNow()}</span>}
