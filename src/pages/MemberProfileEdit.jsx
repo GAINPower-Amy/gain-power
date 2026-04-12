@@ -105,6 +105,63 @@ export default function MemberProfileEdit() {
   const [skillsInput, setSkillsInput] = useState("");
   const [customPoliticalSkill, setCustomPoliticalSkill] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
+  const [importingLinkedIn, setImportingLinkedIn] = useState(false);
+
+  const handleLinkedInImport = async () => {
+    let url = screening.linkedin_url;
+    if (!url) {
+      url = window.prompt("Please enter your public LinkedIn Profile URL:");
+      if (!url) return;
+      setScreening((s) => ({ ...s, linkedin_url: url }));
+    }
+    
+    setImportingLinkedIn(true);
+    const toastId = toast.loading("Importing profile from LinkedIn (this uses more AI credits)...");
+    
+    try {
+      const res = await base44.integrations.Core.InvokeLLM({
+        prompt: `Extract information from this LinkedIn profile URL: ${url}. Return the data to populate a user profile.`,
+        add_context_from_internet: true,
+        model: "gemini_3_1_pro",
+        response_json_schema: {
+          type: "object",
+          properties: {
+            full_name: { type: "string" },
+            current_title: { type: "string" },
+            current_employer: { type: "string" },
+            location: { type: "string" },
+            bio: { type: "string", description: "A professional summary or bio" },
+            skillsInput: { type: "string", description: "Comma separated list of skills" },
+            experience_level: { type: "string", enum: ["entry", "mid", "senior", "director", "executive"] }
+          }
+        }
+      });
+      
+      const data = typeof res === "string" ? JSON.parse(res) : res;
+      
+      if (data) {
+        setProfile(p => ({
+          ...p,
+          full_name: data.full_name || p.full_name,
+          current_title: data.current_title || p.current_title,
+          current_employer: data.current_employer || p.current_employer,
+          location: data.location || p.location,
+          bio: data.bio || p.bio,
+          experience_level: data.experience_level || p.experience_level,
+        }));
+        
+        if (data.skillsInput) {
+          setSkillsInput(prev => prev ? `${prev}, ${data.skillsInput}` : data.skillsInput);
+        }
+        
+        toast.success("Profile imported successfully!", { id: toastId });
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error("Failed to import from LinkedIn. Ensure the URL is correct and public.", { id: toastId });
+    }
+    setImportingLinkedIn(false);
+  };
 
   useEffect(() => {
     (async () => {
@@ -295,6 +352,21 @@ export default function MemberProfileEdit() {
 
       {step === 2 && (
         <div className="space-y-6">
+          <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
+              <p className="text-sm text-black/60">Save time by automatically pulling your details from your public LinkedIn profile.</p>
+            </div>
+            <Button 
+              variant="outline" 
+              onClick={handleLinkedInImport} 
+              disabled={importingLinkedIn}
+              className="shrink-0 border-[#144fd9] text-[#144fd9] hover:bg-[#144fd9] hover:text-white"
+            >
+              {importingLinkedIn ? "Importing..." : "Auto-fill Profile"}
+            </Button>
+          </div>
+
           {/* Basic Info */}
           <div className="space-y-4">
             <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
