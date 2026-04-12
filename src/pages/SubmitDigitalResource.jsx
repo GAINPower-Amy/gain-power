@@ -96,6 +96,9 @@ export default function SubmitDigitalResource() {
             <select value={form.category} onChange={e => setForm({...form, category: e.target.value})} className="w-full border rounded-xl px-4 py-2 bg-white">
               <option value="general">General</option>
               <option value="template">Template</option>
+              <option value="software_template">Software Template</option>
+              <option value="van_script">VAN Script</option>
+              <option value="training_deck">Training Deck</option>
               <option value="guide">Guide / eBook</option>
               <option value="data">Data / List</option>
               <option value="toolkit">Toolkit</option>

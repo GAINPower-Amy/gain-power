@@ -105,7 +105,7 @@ export default function DigitalResourceDetail() {
         
         <div>
           <div className="inline-block bg-black/5 text-black/60 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-4">
-            {resource.category}
+            {resource.category.replace(/_/g, " ")}
           </div>
           <h1 className="text-3xl font-black mb-4">{resource.title}</h1>
           <p className="text-black/60 mb-6 whitespace-pre-wrap">{resource.description}</p>

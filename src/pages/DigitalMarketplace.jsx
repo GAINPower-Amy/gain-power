@@ -6,13 +6,18 @@ import { PlusCircle, Download, FileText, Search } from "lucide-react";
 
 export default function DigitalMarketplace() {
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("all");
 
   const { data: resources = [], isLoading } = useQuery({
     queryKey: ["digital_resources"],
     queryFn: () => base44.entities.DigitalResource.filter({ status: "approved" }, "-created_date", 100),
   });
 
-  const filteredResources = resources.filter(r => r.title.toLowerCase().includes(search.toLowerCase()) || r.description.toLowerCase().includes(search.toLowerCase()));
+  const filteredResources = resources.filter(r => {
+    const matchSearch = r.title.toLowerCase().includes(search.toLowerCase()) || r.description.toLowerCase().includes(search.toLowerCase());
+    const matchCat = category === "all" || r.category === category;
+    return matchSearch && matchCat;
+  });
 
   return (
     <div className="bg-slate-50 min-h-screen pb-24">
@@ -22,8 +27,8 @@ export default function DigitalMarketplace() {
           <p className="text-white/60 mb-8 max-w-xl">
             Buy and sell templates, guides, data lists, and tools created by the progressive community.
           </p>
-          <div className="flex gap-4">
-            <div className="relative flex-1 max-w-md">
+          <div className="flex gap-4 flex-wrap">
+            <div className="relative flex-1 min-w-[200px] max-w-md">
               <Search className="w-5 h-5 absolute left-4 top-1/2 -translate-y-1/2 text-black/40" />
               <input 
                 placeholder="Search resources..." 
@@ -32,8 +37,19 @@ export default function DigitalMarketplace() {
                 className="w-full pl-12 pr-4 py-3 rounded-full text-black focus:outline-none" 
               />
             </div>
-            <Link to="/SubmitDigitalResource" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-[#bffa30]/90">
-              <PlusCircle className="w-5 h-5" /> Sell a Resource
+            <select value={category} onChange={e => setCategory(e.target.value)} className="px-4 py-3 rounded-full text-black focus:outline-none bg-white">
+              <option value="all">All Categories</option>
+              <option value="template">Templates</option>
+              <option value="software_template">Software Templates</option>
+              <option value="van_script">VAN Scripts</option>
+              <option value="training_deck">Training Decks</option>
+              <option value="guide">Guides / eBooks</option>
+              <option value="data">Data / Lists</option>
+              <option value="toolkit">Toolkits</option>
+              <option value="general">General</option>
+            </select>
+            <Link to="/SubmitDigitalResource" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider flex items-center gap-2 hover:bg-[#bffa30]/90 whitespace-nowrap">
+              <PlusCircle className="w-5 h-5" /> Share a Resource
             </Link>
           </div>
         </div>
