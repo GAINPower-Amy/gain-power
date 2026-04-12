@@ -12,6 +12,8 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import TextWithMentions from "../components/shared/TextWithMentions";
 import ShareButton from "../components/shared/ShareButton";
+import { toast } from "sonner";
+import { X, Send } from "lucide-react";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -40,6 +42,10 @@ export default function MemberProfileView() {
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
   const [isFollowing, setIsFollowing] = useState(false);
+  const [showMessageModal, setShowMessageModal] = useState(false);
+  const [messageSubject, setMessageSubject] = useState("");
+  const [messageContent, setMessageContent] = useState("");
+  const [sendingMessage, setSendingMessage] = useState(false);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -115,6 +121,51 @@ export default function MemberProfileView() {
       setIsFollowing(true);
     }
     queryClient.invalidateQueries({ queryKey: ["member-follow", profileId, user?.email] });
+  };
+
+  const handleSendMessage = async () => {
+    if (!messageContent.trim() || sendingMessage) return;
+    setSendingMessage(true);
+    
+    try {
+      const myConversations = await base44.entities.Conversation.filter({});
+      let convo = myConversations.find(c => 
+        c.participant_emails?.includes(user.email) && 
+        c.participant_emails?.includes(profile.user_email) && 
+        c.participant_emails?.length === 2
+      );
+      
+      if (!convo) {
+        convo = await base44.entities.Conversation.create({
+          participant_emails: [user.email, profile.user_email],
+          subject: messageSubject.trim() || "",
+          archived_by: [],
+        });
+      }
+      
+      await base44.entities.Message.create({
+        conversation_id: convo.id,
+        sender_email: user.email,
+        sender_name: user.full_name,
+        content: messageContent.trim(),
+        read_by: [user.email],
+      });
+      
+      await base44.entities.Conversation.update(convo.id, {
+        last_message: messageContent.trim().slice(0, 80),
+        last_message_at: new Date().toISOString(),
+        last_sender_email: user.email,
+      });
+      
+      toast.success("Message sent successfully!");
+      setShowMessageModal(false);
+      setMessageContent("");
+      setMessageSubject("");
+    } catch (error) {
+      toast.error("Failed to send message. Please try again.");
+    } finally {
+      setSendingMessage(false);
+    }
   };
 
   const isOwnProfile = user?.email === profile?.user_email;
@@ -202,11 +253,9 @@ export default function MemberProfileView() {
                     {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
                   </Button>
                   <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} />
-                  <Link to={`/Messages?to=${encodeURIComponent(profile.user_email)}`}>
-                    <Button variant="outline" size="sm" className="rounded-full">
-                      <MessageSquare className="w-4 h-4 mr-1.5" /> Message
-                    </Button>
-                  </Link>
+                  <Button variant="outline" size="sm" className="rounded-full" onClick={() => setShowMessageModal(true)}>
+                    <MessageSquare className="w-4 h-4 mr-1.5" /> Message
+                  </Button>
                 </>
               )}
               <ShareButton className="rounded-full" title={profile.full_name} url={`${window.location.origin}/functions/socialShare?type=member&id=${profile.id}`} />
@@ -356,6 +405,59 @@ export default function MemberProfileView() {
           </div>
         )}
       </div>
+
+      {/* Send Message Modal */}
+      {showMessageModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm px-4">
+          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md p-6">
+            <div className="flex items-center justify-between mb-5">
+              <h2 className="font-bold text-lg">Send Message to {profile.full_name}</h2>
+              <button onClick={() => setShowMessageModal(false)} className="p-1.5 rounded-lg hover:bg-black/5">
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+            <div className="space-y-4">
+              <div>
+                <label className="text-xs font-semibold text-black/50 uppercase tracking-wide mb-1.5 block">
+                  Subject (optional)
+                </label>
+                <input
+                  type="text"
+                  value={messageSubject}
+                  onChange={(e) => setMessageSubject(e.target.value)}
+                  placeholder="e.g. Collaboration on field program"
+                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm focus:outline-none focus:border-black/40"
+                />
+              </div>
+              <div>
+                <label className="text-xs font-semibold text-black/50 uppercase tracking-wide mb-1.5 block">
+                  Message *
+                </label>
+                <textarea
+                  value={messageContent}
+                  onChange={(e) => setMessageContent(e.target.value)}
+                  placeholder="Type your message here..."
+                  rows={4}
+                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm focus:outline-none focus:border-black/40 resize-none"
+                  autoFocus
+                />
+              </div>
+              <div className="flex gap-3 justify-end pt-2">
+                <Button variant="outline" onClick={() => setShowMessageModal(false)} className="rounded-full">
+                  Cancel
+                </Button>
+                <Button
+                  onClick={handleSendMessage}
+                  disabled={!messageContent.trim() || sendingMessage}
+                  className="rounded-full gap-2 bg-black text-white hover:bg-black/80"
+                >
+                  <Send className="w-4 h-4" /> {sendingMessage ? "Sending..." : "Send Message"}
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
