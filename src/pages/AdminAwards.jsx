@@ -25,7 +25,10 @@ export default function AdminAwards() {
   const [showNewProgram, setShowNewProgram] = useState(false);
   const [showNewCategory, setShowNewCategory] = useState(false);
   const [selectedProgramId, setSelectedProgramId] = useState(null);
-  const [newProgram, setNewProgram] = useState({ title: "", broader_category: "", cycle_label: "", month: "", year: new Date().getFullYear(), description: "", status: "draft" });
+  const [newProgram, setNewProgram] = useState({ title: "", broader_category: "", cycle_label: "", month: "", year: new Date().getFullYear(), description: "", status: "draft", nomination_start: "", nomination_end: "", voting_start: "", voting_end: "", featured_image: "", rules_document_url: "" });
+  const [filterCategoryId, setFilterCategoryId] = useState("");
+  const [editingProgramId, setEditingProgramId] = useState(null);
+  const [editProgram, setEditProgram] = useState(null);
   const [newCategory, setNewCategory] = useState({ name: "", broader_category: "", description: "", nominee_type: "either" });
   const [newWinner, setNewWinner] = useState({ category_id: "", nomination_id: "", placement: "winner", winner_quote: "", featured: false });
   const [adminNotes, setAdminNotes] = useState({});
@@ -60,9 +63,27 @@ export default function AdminAwards() {
   const createProgram = async () => {
     await base44.entities.AwardProgram.create({ ...newProgram, month: parseInt(newProgram.month), year: parseInt(newProgram.year) });
     setShowNewProgram(false);
-    setNewProgram({ title: "", broader_category: "", cycle_label: "", month: "", year: new Date().getFullYear(), description: "", status: "draft" });
+    setNewProgram({ title: "", broader_category: "", cycle_label: "", month: "", year: new Date().getFullYear(), description: "", status: "draft", nomination_start: "", nomination_end: "", voting_start: "", voting_end: "", featured_image: "", rules_document_url: "" });
     refetchPrograms();
     toast.success("Program created");
+  };
+
+  const handleEditProgram = (p) => {
+    if (editingProgramId === p.id) {
+      setEditingProgramId(null);
+      setEditProgram(null);
+    } else {
+      setEditingProgramId(p.id);
+      setEditProgram({ ...p });
+    }
+  };
+
+  const saveEditProgram = async () => {
+    await base44.entities.AwardProgram.update(editingProgramId, { ...editProgram, month: parseInt(editProgram.month), year: parseInt(editProgram.year) });
+    setEditingProgramId(null);
+    setEditProgram(null);
+    refetchPrograms();
+    toast.success("Program updated");
   };
 
   const createCategory = async () => {
@@ -113,9 +134,9 @@ export default function AdminAwards() {
     toast.success("Winner recorded!");
   };
 
-  const pendingNoms = nominations.filter(n => n.status === "pending");
-  const approvedNoms = nominations.filter(n => n.status === "approved");
-  const rejectedNoms = nominations.filter(n => n.status === "rejected");
+  const pendingNoms = nominations.filter(n => n.status === "pending" && (!filterCategoryId || n.category_id === filterCategoryId));
+  const approvedNoms = nominations.filter(n => n.status === "approved" && (!filterCategoryId || n.category_id === filterCategoryId));
+  const rejectedNoms = nominations.filter(n => n.status === "rejected" && (!filterCategoryId || n.category_id === filterCategoryId));
 
   const updateNominationWithNotes = async (id, status) => {
     const notes = adminNotes[id] || "";
@@ -175,29 +196,77 @@ export default function AdminAwards() {
                 </select>
                 <textarea placeholder="Description" value={newProgram.description} onChange={e => setNewProgram(p => ({ ...p, description: e.target.value }))}
                   rows={2} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm resize-none" />
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Nomination Start</label>
+                    <input type="datetime-local" value={newProgram.nomination_start || ""} onChange={e => setNewProgram(p => ({ ...p, nomination_start: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Nomination End</label>
+                    <input type="datetime-local" value={newProgram.nomination_end || ""} onChange={e => setNewProgram(p => ({ ...p, nomination_end: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Voting Start</label>
+                    <input type="datetime-local" value={newProgram.voting_start || ""} onChange={e => setNewProgram(p => ({ ...p, voting_start: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                  <div>
+                    <label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Voting End</label>
+                    <input type="datetime-local" value={newProgram.voting_end || ""} onChange={e => setNewProgram(p => ({ ...p, voting_end: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                  </div>
+                </div>
+                <input placeholder="Featured Image URL" value={newProgram.featured_image || ""} onChange={e => setNewProgram(p => ({ ...p, featured_image: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                <input placeholder="Rules Document URL" value={newProgram.rules_document_url || ""} onChange={e => setNewProgram(p => ({ ...p, rules_document_url: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
                 <Button onClick={createProgram} className="bg-black text-white rounded-full px-6 text-xs font-bold uppercase">Create Program</Button>
               </div>
             )}
 
             <div className="space-y-3">
               {programs.map(p => (
-                <div key={p.id} className={`border rounded-xl p-4 flex items-center justify-between gap-4 flex-wrap cursor-pointer hover:border-black/30 transition-colors ${selectedProgramId === p.id ? "border-black bg-black/2" : "border-black/10"}`}
-                  onClick={() => setSelectedProgramId(p.id === selectedProgramId ? null : p.id)}>
-                  <div>
-                    <p className="font-bold text-sm">{p.title}</p>
-                    <p className="text-xs text-black/40">{p.cycle_label}</p>
+                <div key={p.id} className="border border-black/10 rounded-xl overflow-hidden mb-3">
+                  <div className={`p-4 flex items-center justify-between gap-4 flex-wrap cursor-pointer hover:bg-black/5 transition-colors ${selectedProgramId === p.id ? "bg-black/5" : ""}`}
+                    onClick={() => setSelectedProgramId(p.id === selectedProgramId ? null : p.id)}>
+                    <div>
+                      <p className="font-bold text-sm">{p.title}</p>
+                      <p className="text-xs text-black/40">{p.cycle_label}</p>
+                    </div>
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${STATUS_COLORS[p.status] || "bg-black/5"}`}>{p.status.replace(/_/g, " ")}</span>
+                      <select value={p.status} onClick={e => e.stopPropagation()}
+                        onChange={e => updateProgramStatus(p.id, e.target.value)}
+                        className="text-xs border border-black/20 rounded-lg px-2 py-1">
+                        <option value="draft">Draft</option>
+                        <option value="nominations_open">Nominations Open</option>
+                        <option value="voting_open">Voting Open</option>
+                        <option value="announced">Announced</option>
+                      </select>
+                      <Button variant="outline" size="sm" className="h-7 text-xs" onClick={(e) => { e.stopPropagation(); handleEditProgram(p); }}>
+                        Edit
+                      </Button>
+                    </div>
                   </div>
-                  <div className="flex items-center gap-2 flex-wrap">
-                    <span className={`text-[10px] font-bold uppercase px-2.5 py-1 rounded-full ${STATUS_COLORS[p.status]}`}>{p.status.replace(/_/g, " ")}</span>
-                    <select value={p.status} onClick={e => e.stopPropagation()}
-                      onChange={e => updateProgramStatus(p.id, e.target.value)}
-                      className="text-xs border border-black/20 rounded-lg px-2 py-1">
-                      <option value="draft">Draft</option>
-                      <option value="nominations_open">Nominations Open</option>
-                      <option value="voting_open">Voting Open</option>
-                      <option value="announced">Announced</option>
-                    </select>
-                  </div>
+                  {editingProgramId === p.id && editProgram && (
+                    <div className="p-4 border-t border-black/10 bg-black/2 space-y-3">
+                      <h4 className="text-xs font-bold uppercase">Edit Program</h4>
+                      <input placeholder="Title" value={editProgram.title} onChange={e => setEditProgram(ep => ({ ...ep, title: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                      <input placeholder="Cycle Label" value={editProgram.cycle_label} onChange={e => setEditProgram(ep => ({ ...ep, cycle_label: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                      <div className="grid grid-cols-2 gap-3">
+                        <input placeholder="Month" type="number" value={editProgram.month} onChange={e => setEditProgram(ep => ({ ...ep, month: e.target.value }))} className="border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                        <input placeholder="Year" type="number" value={editProgram.year} onChange={e => setEditProgram(ep => ({ ...ep, year: e.target.value }))} className="border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                      </div>
+                      <div className="grid grid-cols-2 gap-3">
+                        <div><label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Nomination Start</label><input type="datetime-local" value={editProgram.nomination_start || ""} onChange={e => setEditProgram(ep => ({ ...ep, nomination_start: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" /></div>
+                        <div><label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Nomination End</label><input type="datetime-local" value={editProgram.nomination_end || ""} onChange={e => setEditProgram(ep => ({ ...ep, nomination_end: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" /></div>
+                        <div><label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Voting Start</label><input type="datetime-local" value={editProgram.voting_start || ""} onChange={e => setEditProgram(ep => ({ ...ep, voting_start: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" /></div>
+                        <div><label className="block text-[10px] uppercase font-bold text-black/50 mb-1">Voting End</label><input type="datetime-local" value={editProgram.voting_end || ""} onChange={e => setEditProgram(ep => ({ ...ep, voting_end: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" /></div>
+                      </div>
+                      <input placeholder="Featured Image URL" value={editProgram.featured_image || ""} onChange={e => setEditProgram(ep => ({ ...ep, featured_image: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                      <input placeholder="Rules Document URL" value={editProgram.rules_document_url || ""} onChange={e => setEditProgram(ep => ({ ...ep, rules_document_url: e.target.value }))} className="w-full border border-black/20 rounded-xl px-4 py-2.5 text-sm" />
+                      <div className="flex gap-2 justify-end">
+                        <Button variant="outline" size="sm" onClick={() => setEditingProgramId(null)}>Cancel</Button>
+                        <Button size="sm" onClick={saveEditProgram}>Save Changes</Button>
+                      </div>
+                    </div>
+                  )}
                 </div>
               ))}
             </div>
@@ -249,13 +318,25 @@ export default function AdminAwards() {
         {/* Nominations Tab */}
         {tab === "nominations" && (
           <div>
-            <div className="mb-6">
-              <label className="block text-xs font-bold uppercase tracking-wider mb-2">Select Program</label>
-              <select value={selectedProgramId || ""} onChange={e => setSelectedProgramId(e.target.value)}
-                className="border border-black/20 rounded-xl px-4 py-2.5 text-sm min-w-[280px]">
-                <option value="">Choose a program...</option>
-                {programs.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
-              </select>
+            <div className="mb-6 flex items-end gap-4 flex-wrap">
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider mb-2">Select Program</label>
+                <select value={selectedProgramId || ""} onChange={e => setSelectedProgramId(e.target.value)}
+                  className="border border-black/20 rounded-xl px-4 py-2.5 text-sm min-w-[280px]">
+                  <option value="">Choose a program...</option>
+                  {programs.map(p => <option key={p.id} value={p.id}>{p.title}</option>)}
+                </select>
+              </div>
+              {selectedProgramId && (
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider mb-2">Filter Category</label>
+                  <select value={filterCategoryId} onChange={e => setFilterCategoryId(e.target.value)}
+                    className="border border-black/20 rounded-xl px-4 py-2.5 text-sm min-w-[280px]">
+                    <option value="">All Categories</option>
+                    {categories.map(c => <option key={c.id} value={c.id}>{c.name}</option>)}
+                  </select>
+                </div>
+              )}
             </div>
 
             {selectedProgramId && (

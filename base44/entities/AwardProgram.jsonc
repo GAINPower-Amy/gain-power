@@ -63,6 +63,12 @@
     "members_only_vote": {
       "type": "boolean",
       "default": true
+    },
+    "featured_image": {
+      "type": "string"
+    },
+    "rules_document_url": {
+      "type": "string"
     }
   },
   "required": [
