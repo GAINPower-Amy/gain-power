@@ -1,24 +1,16 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, CheckCircle, Vote } from "lucide-react";
+import { Trophy, CheckCircle, Vote, Lock } from "lucide-react";
+import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 
 export default function AwardVote() {
   const [user, setUser] = useState(null);
+  const [memberProfile, setMemberProfile] = useState(null);
   const [myVotes, setMyVotes] = useState({});
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
-
-  useEffect(() => {
-    base44.auth.me().then(async (u) => {
-      setUser(u);
-      const votes = await base44.entities.AwardVote.filter({ voter_email: u.email });
-      const voteMap = {};
-      votes.forEach(v => { voteMap[v.category_id] = v.nomination_id; });
-      setMyVotes(voteMap);
-    }).catch(() => base44.auth.redirectToLogin(window.location.href));
-  }, []);
 
   const { data: programs = [] } = useQuery({
     queryKey: ["voting-open-programs"],
@@ -26,6 +18,26 @@ export default function AwardVote() {
   });
 
   const activeProgram = programs[0];
+
+  useEffect(() => {
+    base44.auth.me().then(async (u) => {
+      setUser(u);
+      const profiles = await base44.entities.MemberProfile.filter({ user_email: u.email });
+      setMemberProfile(profiles[0] || null);
+    }).catch(() => base44.auth.redirectToLogin(window.location.href));
+  }, []);
+
+  useEffect(() => {
+    if (user && activeProgram) {
+      base44.entities.AwardVote.filter({ voter_email: user.email, program_id: activeProgram.id }).then(votes => {
+        const voteMap = {};
+        votes.forEach(v => { voteMap[v.category_id] = v.nomination_id; });
+        setMyVotes(voteMap);
+      });
+    }
+  }, [user, activeProgram]);
+
+  const isPaidMember = memberProfile?.membership_plan === "individual_monthly" || memberProfile?.membership_plan === "individual_annual";
 
   const { data: categories = [] } = useQuery({
     queryKey: ["vote-categories", activeProgram?.id],
@@ -123,51 +135,79 @@ export default function AwardVote() {
       </div>
 
       <div className="max-w-2xl mx-auto px-6 sm:px-10 py-12">
-        <div className="space-y-10">
-          {categories.map(cat => {
-            const noms = nominationsByCategory[cat.id] || [];
-            if (noms.length === 0) return null;
-            return (
-              <div key={cat.id}>
-                <h3 className="text-sm font-black uppercase tracking-widest mb-4 pb-3 border-b-2 border-[#BFFA30] text-[#BFFA30]"
-                  style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
-                  {cat.name}
-                </h3>
-                {cat.description && <p className="text-xs text-white/30 mb-4">{cat.description}</p>}
-                <div className="space-y-2">
-                  {noms.map(nom => {
-                    const isSelected = myVotes[cat.id] === nom.id;
-                    return (
-                      <button type="button" key={nom.id}
-                        onClick={() => handleVote(cat.id, nom.id)}
-                        className={`w-full text-left p-4 border-2 transition-all relative ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
-                        {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#BFFA30]" />}
-                        <div className="flex items-center justify-between gap-3">
-                          <div className={isSelected ? "pl-3" : ""}>
-                            <p className="font-black text-sm uppercase text-white">{nom.nominee_name}</p>
-                            {nom.nominee_org && <p className={`text-[10px] mt-0.5 ${isSelected ? "text-[#BFFA30]/70" : "text-white/40"}`}>{nom.nominee_org}</p>}
-                            <p className={`text-xs mt-2 leading-relaxed ${isSelected ? "text-white/70" : "text-white/40"}`}>{nom.statement}</p>
-                          </div>
-                          <div className={`w-5 h-5 border-2 shrink-0 flex items-center justify-center ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]" : "border-white/20"}`}>
-                            {isSelected && <div className="w-2 h-2 bg-black" />}
-                          </div>
-                        </div>
-                      </button>
-                    );
-                  })}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {votesCast > 0 && (
-          <div className="mt-12 pt-6 border-t border-white/10">
-            <Button onClick={handleSubmit} disabled={submitting}
-              className="w-full bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
-              {submitting ? "Submitting..." : `Submit ${votesCast} Vote${votesCast !== 1 ? "s" : ""} →`}
-            </Button>
+        {memberProfile && !isPaidMember && (
+          <div className="border border-white/20 p-6 mb-8 flex items-start gap-4 relative">
+            <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#F720BB]" />
+            <Lock className="w-5 h-5 shrink-0 mt-0.5 text-[#F720BB]" />
+            <div>
+              <p className="font-black text-sm uppercase tracking-wide mb-1 text-[#F720BB]">Paid Membership Required</p>
+              <p className="text-white/40 text-sm leading-relaxed mb-4">
+                Voting for community members and organizations is a benefit of paid GAIN Power membership.
+              </p>
+              <Link to="/MembershipManagement">
+                <Button className="bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none px-6 text-xs font-black uppercase tracking-wider">
+                  Upgrade Membership →
+                </Button>
+              </Link>
+            </div>
           </div>
+        )}
+
+        {isPaidMember && (
+          <div className="inline-flex items-center gap-2 border border-[#BFFA30]/40 text-[#BFFA30] text-xs font-black px-4 py-2 mb-8 uppercase tracking-wider">
+            ✓ Paid member — voting unlocked
+          </div>
+        )}
+
+        {isPaidMember && (
+          <>
+            <div className="space-y-10">
+              {categories.map(cat => {
+                const noms = nominationsByCategory[cat.id] || [];
+                if (noms.length === 0) return null;
+                return (
+                  <div key={cat.id}>
+                    <h3 className="text-sm font-black uppercase tracking-widest mb-4 pb-3 border-b-2 border-[#BFFA30] text-[#BFFA30]"
+                      style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
+                      {cat.name}
+                    </h3>
+                    {cat.description && <p className="text-xs text-white/30 mb-4">{cat.description}</p>}
+                    <div className="space-y-2">
+                      {noms.map(nom => {
+                        const isSelected = myVotes[cat.id] === nom.id;
+                        return (
+                          <button type="button" key={nom.id}
+                            onClick={() => handleVote(cat.id, nom.id)}
+                            className={`w-full text-left p-4 border-2 transition-all relative ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
+                            {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#BFFA30]" />}
+                            <div className="flex items-center justify-between gap-3">
+                              <div className={isSelected ? "pl-3" : ""}>
+                                <p className="font-black text-sm uppercase text-white">{nom.nominee_name}</p>
+                                {nom.nominee_org && <p className={`text-[10px] mt-0.5 ${isSelected ? "text-[#BFFA30]/70" : "text-white/40"}`}>{nom.nominee_org}</p>}
+                                <p className={`text-xs mt-2 leading-relaxed ${isSelected ? "text-white/70" : "text-white/40"}`}>{nom.statement}</p>
+                              </div>
+                              <div className={`w-5 h-5 border-2 shrink-0 flex items-center justify-center ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]" : "border-white/20"}`}>
+                                {isSelected && <div className="w-2 h-2 bg-black" />}
+                              </div>
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+
+            {votesCast > 0 && (
+              <div className="mt-12 pt-6 border-t border-white/10">
+                <Button onClick={handleSubmit} disabled={submitting}
+                  className="w-full bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
+                  {submitting ? "Submitting..." : `Submit ${votesCast} Vote${votesCast !== 1 ? "s" : ""} →`}
+                </Button>
+              </div>
+            )}
+          </>
         )}
       </div>
     </div>
