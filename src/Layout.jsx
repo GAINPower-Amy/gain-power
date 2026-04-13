@@ -419,6 +419,7 @@ export default function Layout({ children, currentPageName }) {
             <div className="flex gap-6">
               <Link to={createPageUrl("About")} className="text-xs text-white/30 hover:text-white/60">Terms</Link>
               <Link to={createPageUrl("About")} className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
+              <Link to="/CookiePolicy" className="text-xs text-white/30 hover:text-white/60">Cookie Policy</Link>
             </div>
           </div>
         </div>

@@ -60,6 +60,7 @@ import MyDigitalProducts from './pages/MyDigitalProducts';
 import AdminDigitalResources from './pages/AdminDigitalResources';
 import AdminTestimonials from './pages/AdminTestimonials';
 import SubmitTestimonial from './pages/SubmitTestimonial';
+import CookiePolicy from './pages/CookiePolicy';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -357,6 +358,11 @@ const AuthenticatedApp = () => {
       <Route path="/SubmitTestimonial" element={
         <LayoutWrapper currentPageName="SubmitTestimonial">
           <SubmitTestimonial />
+        </LayoutWrapper>
+      } />
+      <Route path="/CookiePolicy" element={
+        <LayoutWrapper currentPageName="CookiePolicy">
+          <CookiePolicy />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
