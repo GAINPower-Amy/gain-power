@@ -1,5 +1,6 @@
 import React from "react";
 import { Globe, Users, Award, Shield } from "lucide-react";
+import ContactForm from "../components/about/ContactForm";
 
 export default function About() {
   return (
@@ -46,9 +47,13 @@ export default function About() {
         </p>
         
         <h2 className="text-2xl font-bold mb-4">Privacy Policy</h2>
-        <p className="text-sm text-black/50 leading-relaxed">
+        <p className="text-sm text-black/50 leading-relaxed mb-12">
           We take your privacy seriously. Personal information is used only for platform functionality, communication, and improving our services. We never sell your data. For detailed information, contact us.
         </p>
+
+        <div id="contact" className="mt-12 pt-12 border-t border-black/10">
+          <ContactForm />
+        </div>
       </div>
     </div>
   );
