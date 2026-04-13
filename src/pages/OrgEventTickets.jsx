@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Html5QrcodeScanner } from 'html5-qrcode';
 import moment from "moment";
 
 export default function OrgEventTickets() {
@@ -17,6 +19,50 @@ export default function OrgEventTickets() {
   const [user, setUser] = useState(null);
   const [search, setSearch] = useState("");
   const [selectedEventId, setSelectedEventId] = useState("all");
+  const [scanning, setScanning] = useState(false);
+
+  useEffect(() => {
+    if (!scanning) return;
+    
+    const scanner = new Html5QrcodeScanner("reader", { 
+      qrbox: { width: 250, height: 250 }, 
+      fps: 10,
+    }, false);
+    
+    scanner.render(
+      (decodedText) => {
+        scanner.clear();
+        setScanning(false);
+        handleScan(decodedText);
+      },
+      (error) => {
+        // ignore errors
+      }
+    );
+    
+    return () => {
+      scanner.clear().catch(console.error);
+    };
+  }, [scanning]);
+
+  const handleScan = async (code) => {
+    const rsvp = rsvps.find(r => r.confirmation_code === code);
+    if (rsvp) {
+      if (rsvp.checked_in) {
+        toast.info(`${rsvp.attendee_name} is already checked in!`);
+      } else {
+        try {
+          await base44.entities.EventRSVP.update(rsvp.id, { checked_in: true });
+          queryClient.invalidateQueries({ queryKey: ["org-tickets", orgId, selectedEventId] });
+          toast.success(`${rsvp.attendee_name} successfully checked in!`);
+        } catch(e) {
+          toast.error("Failed to check in");
+        }
+      }
+    } else {
+      toast.error("Invalid QR code or ticket not found for this event.");
+    }
+  };
 
   useEffect(() => { 
     base44.auth.me().then(setUser).catch(() => base44.auth.redirectToLogin()); 
@@ -91,6 +137,9 @@ export default function OrgEventTickets() {
               className="pl-9"
             />
           </div>
+          <Button onClick={() => setScanning(true)} className="bg-black text-white w-full sm:w-auto">
+            <QrCode className="w-4 h-4 mr-2" /> Scan QR
+          </Button>
           <Select value={selectedEventId} onValueChange={setSelectedEventId}>
             <SelectTrigger className="w-full sm:w-64">
               <SelectValue placeholder="All Events" />
@@ -177,6 +226,18 @@ export default function OrgEventTickets() {
           </div>
         )}
       </div>
+
+      <Dialog open={scanning} onOpenChange={setScanning}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Scan Ticket QR Code</DialogTitle>
+          </DialogHeader>
+          <div id="reader" className="w-full overflow-hidden rounded-xl border border-black/10"></div>
+          <Button variant="outline" onClick={() => setScanning(false)} className="w-full mt-4">
+            Cancel
+          </Button>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

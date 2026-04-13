@@ -6,6 +6,7 @@ import { createPageUrl } from "@/utils";
 import { Ticket, Calendar, MapPin, Clock, Video, ArrowRight, QrCode } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
+import QRCode from "react-qr-code";
 
 function TicketCard({ rsvp, event }) {
   const [showCode, setShowCode] = useState(false);
@@ -78,8 +79,13 @@ function TicketCard({ rsvp, event }) {
                 {showCode ? "Hide" : "Show"} Confirmation Code
               </button>
               {showCode && (
-                <div className="mt-2 bg-black/[0.03] rounded-lg px-3 py-2 font-mono text-sm font-bold tracking-widest text-center text-black/70">
-                  {rsvp.confirmation_code}
+                <div className="mt-4 flex flex-col items-center justify-center">
+                  <div className="bg-white p-3 rounded-xl shadow-sm border border-black/10 inline-block mb-3">
+                    <QRCode value={rsvp.confirmation_code} size={150} />
+                  </div>
+                  <div className="bg-black/[0.03] rounded-lg px-3 py-2 font-mono text-sm font-bold tracking-widest text-center text-black/70">
+                    {rsvp.confirmation_code}
+                  </div>
                 </div>
               )}
             </div>
