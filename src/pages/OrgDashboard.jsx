@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -107,6 +107,7 @@ export default function OrgDashboard() {
                 </div>
                 <div className="flex gap-2 mt-4 flex-wrap">
                   {[
+                    { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },

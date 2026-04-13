@@ -238,6 +238,16 @@ export default function OrgProfile() {
     setIsOrgMember(memberships.length > 0);
   }, [memberships]);
 
+  useEffect(() => {
+    if (org && org.id) {
+      base44.entities.OrgAnalyticsEvent.create({
+        org_id: org.id,
+        event_type: "view",
+        user_email: user?.email || "anonymous"
+      }).catch(() => {});
+    }
+  }, [org?.id, user?.email]);
+
   const handleFollow = async () => {
     if (!user) return base44.auth.redirectToLogin();
     if (isFollowed) {
@@ -390,14 +400,26 @@ export default function OrgProfile() {
               </div>
               <div className="flex items-center gap-2 flex-wrap">
                 {org.website && (
-                  <a href={org.website} target="_blank" rel="noopener noreferrer">
+                  <a href={org.website} target="_blank" rel="noopener noreferrer" onClick={() => {
+                    base44.entities.OrgAnalyticsEvent.create({
+                      org_id: org.id,
+                      event_type: "website_click",
+                      user_email: user?.email || "anonymous"
+                    }).catch(() => {});
+                  }}>
                     <Button variant="outline" size="sm" className="rounded-full">
                       <Globe className="w-4 h-4 mr-1.5" /> Website
                     </Button>
                   </a>
                 )}
                 {paid && org.donate_url && (
-                  <a href={org.donate_url} target="_blank" rel="noopener noreferrer">
+                  <a href={org.donate_url} target="_blank" rel="noopener noreferrer" onClick={() => {
+                    base44.entities.OrgAnalyticsEvent.create({
+                      org_id: org.id,
+                      event_type: "donate_click",
+                      user_email: user?.email || "anonymous"
+                    }).catch(() => {});
+                  }}>
                     <Button className="bg-black text-white hover:bg-black/80 rounded-full" size="sm">
                       <DollarSign className="w-4 h-4 mr-1.5" /> Donate
                     </Button>

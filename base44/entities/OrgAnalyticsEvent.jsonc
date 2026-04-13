@@ -1,0 +1,25 @@
+{
+  "name": "OrgAnalyticsEvent",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "view",
+        "website_click",
+        "donate_click",
+        "apply_click"
+      ]
+    },
+    "user_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "org_id",
+    "event_type"
+  ]
+}

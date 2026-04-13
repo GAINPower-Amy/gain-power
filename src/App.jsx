@@ -66,6 +66,7 @@ import CookiePolicy from './pages/CookiePolicy';
 import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
+import OrgAnalytics from './pages/OrgAnalytics';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -389,6 +390,11 @@ const AuthenticatedApp = () => {
       <Route path="/OrgEventTickets" element={
         <LayoutWrapper currentPageName="OrgEventTickets">
           <OrgEventTickets />
+        </LayoutWrapper>
+      } />
+      <Route path="/OrgAnalytics" element={
+        <LayoutWrapper currentPageName="OrgAnalytics">
+          <OrgAnalytics />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
