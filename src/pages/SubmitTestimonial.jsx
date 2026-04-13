@@ -173,7 +173,8 @@ export default function SubmitTestimonial() {
           </div>
 
           <div>
-            <label className="block text-sm font-semibold text-black/80 mb-3">Profile Photo (Headshot)</label>
+            <label className="block text-sm font-semibold text-black/80 mb-1">Profile Photo (Headshot)</label>
+            <p className="text-xs text-black/50 mb-3">Recommended size: 400x400px. Your photo will be cropped into a circle.</p>
             <div className="flex items-center gap-5">
               {(headshotPreview) ? (
                 <img src={headshotPreview} alt="Preview" className="w-16 h-16 rounded-full object-cover border border-black/10" />
@@ -195,10 +196,11 @@ export default function SubmitTestimonial() {
             
             <div className="space-y-8">
               <div>
-                <label className="block text-sm font-semibold text-black/80 mb-3">1. Add a Large Photo Embed</label>
+                <label className="block text-sm font-semibold text-black/80 mb-1">1. Add a Large Photo Embed</label>
+                <p className="text-xs text-black/50 mb-3">Recommended size: 1280x720px (16:9 ratio). This image will be displayed prominently next to your quote.</p>
                 <div className="flex flex-col gap-3">
                   {(featuredImagePreview) && (
-                    <img src={featuredImagePreview} alt="Featured Preview" className="w-full md:w-2/3 h-48 object-cover rounded-xl border border-black/10" />
+                    <img src={featuredImagePreview} alt="Featured Preview" className="w-full md:w-2/3 aspect-video object-cover rounded-xl border border-black/10" />
                   )}
                   <label className="cursor-pointer self-start px-5 py-2.5 border border-black/10 rounded-xl text-sm font-medium hover:bg-black/5 transition-colors">
                     Upload Large Photo
