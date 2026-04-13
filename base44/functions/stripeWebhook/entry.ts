@@ -35,6 +35,31 @@ Deno.serve(async (req) => {
           stripe_session_id: session.id
         });
         console.log(`Digital resource ${resource_id} purchased by ${buyer_email}`);
+      } else if (session.metadata?.type === 'event_ticket') {
+        const { event_id, ticket_type_id, ticket_type_name, ticket_price, buyer_email, buyer_name } = session.metadata;
+        const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
+        
+        await base44.asServiceRole.entities.EventRSVP.create({
+          event_id,
+          user_email: buyer_email,
+          rsvp_status: 'going',
+          ticket_type_id,
+          ticket_type_name,
+          ticket_price: parseFloat(ticket_price) || 0,
+          attendee_name: buyer_name,
+          confirmation_code: confCode,
+          payment_status: 'paid',
+          stripe_session_id: session.id
+        });
+
+        // Increment ticket sold count
+        const ticketType = await base44.asServiceRole.entities.EventTicketType.get(ticket_type_id);
+        if (ticketType) {
+          await base44.asServiceRole.entities.EventTicketType.update(ticket_type_id, {
+            tickets_sold: (ticketType.tickets_sold || 0) + 1
+          });
+        }
+        console.log(`Ticket for event ${event_id} purchased by ${buyer_email}`);
       } else {
         const { org_id, product_id } = session.metadata;
 

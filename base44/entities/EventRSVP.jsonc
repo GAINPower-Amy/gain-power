@@ -42,6 +42,18 @@
     "checked_in": {
       "type": "boolean",
       "default": false
+    },
+    "payment_status": {
+      "type": "string",
+      "enum": [
+        "free",
+        "pending",
+        "paid"
+      ],
+      "default": "free"
+    },
+    "stripe_session_id": {
+      "type": "string"
     }
   },
   "required": [

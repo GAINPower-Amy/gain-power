@@ -65,6 +65,25 @@ export default function EventDetail() {
   const handleRsvp = async (status) => {
     if (!user) return base44.auth.redirectToLogin();
     const selectedTicket = ticketTypes.find((t) => t.id === selectedTicketTypeId);
+
+    if (status === "going" && selectedTicket && selectedTicket.price > 0) {
+      // Initiate paid checkout
+      try {
+        const res = await base44.functions.invoke("checkoutEventTicket", {
+          event_id: eventId,
+          ticket_type_id: selectedTicket.id,
+          success_url: `${window.location.origin}/EventCheckoutSuccess?event_id=${eventId}&session_id={CHECKOUT_SESSION_ID}`
+        });
+        if (res.data?.url) {
+          window.location.href = res.data.url;
+          return;
+        }
+      } catch (err) {
+        console.error(err);
+        return;
+      }
+    }
+
     const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
     const rsvpData = {
       event_id: eventId,
@@ -75,12 +94,12 @@ export default function EventDetail() {
       ticket_price: selectedTicket?.price || 0,
       attendee_name: user.full_name,
       confirmation_code: confCode,
+      payment_status: 'free'
     };
     if (existingRsvp) {
       await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: status, ticket_type_id: rsvpData.ticket_type_id, ticket_type_name: rsvpData.ticket_type_name, ticket_price: rsvpData.ticket_price });
     } else {
       await base44.entities.EventRSVP.create(rsvpData);
-      // Increment tickets_sold on ticket type
       if (selectedTicket) {
         await base44.entities.EventTicketType.update(selectedTicket.id, { tickets_sold: (selectedTicket.tickets_sold || 0) + 1 });
       }

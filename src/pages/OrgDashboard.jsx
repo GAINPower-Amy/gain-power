@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
@@ -110,6 +110,7 @@ export default function OrgDashboard() {
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },
+                    { label: "Check-In", page: "OrgEventTickets", icon: Ticket },
                     { label: "Jobs", page: "OrgJobEdit", icon: Briefcase },
                   ].map((item) => (
                     <Link key={item.label} to={createPageUrl(item.page) + `?org_id=${org.id}`}>
