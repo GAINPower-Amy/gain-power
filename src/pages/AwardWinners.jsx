@@ -79,6 +79,39 @@ export default function AwardWinners() {
         </div>
       </div>
 
+      {/* Featured Winners */}
+      {selectedBroader === "all" && winners.some(w => w.featured) && (
+        <div className="max-w-5xl mx-auto px-6 sm:px-10 py-12 border-b border-white/10">
+          <h2 className="text-3xl font-black uppercase text-[#F720BB] mb-8" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Featured Winners</h2>
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {winners.filter(w => w.featured).map(w => (
+              <div key={`featured-${w.id}`} className="border-2 border-[#F720BB] p-6 relative bg-[#F720BB]/5">
+                <span className="inline-block text-[10px] font-black px-2.5 py-1 mb-4 uppercase tracking-wide bg-[#F720BB] text-black">
+                  ⭐ Featured {w.placement.replace(/_/g, " ")}
+                </span>
+                <div className="flex items-center gap-4 mb-4">
+                  {w.nominee_headshot ? (
+                    <img src={w.nominee_headshot} alt={w.nominee_name} className="w-16 h-16 object-cover rounded-full border-2 border-[#F720BB]" />
+                  ) : (
+                    <div className="w-16 h-16 rounded-full bg-white/10 flex items-center justify-center text-xl font-black text-white border-2 border-[#F720BB]">
+                      {w.nominee_name?.[0]}
+                    </div>
+                  )}
+                  <div>
+                    <p className="font-black text-xl text-white uppercase">{w.nominee_name}</p>
+                    <p className="text-sm text-[#F720BB]">{w.category_name}</p>
+                    {w.nominee_org && <p className="text-xs text-white/60">{w.nominee_org}</p>}
+                  </div>
+                </div>
+                {w.winner_quote && (
+                  <p className="text-sm text-white/80 italic border-l-2 border-[#F720BB] pl-4 py-1">"{w.winner_quote}"</p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       {/* Winners */}
       <div className="max-w-5xl mx-auto px-6 sm:px-10 py-12">
         {sortedMonths.length === 0 ? (
