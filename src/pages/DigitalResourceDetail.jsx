@@ -5,13 +5,13 @@ import { Link } from "react-router-dom";
 import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
+import SecureDownloadButton from "../components/shared/SecureDownloadButton";
 
 export default function DigitalResourceDetail() {
   const params = new URLSearchParams(window.location.search);
   const resourceId = params.get("id");
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [downloading, setDownloading] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -35,20 +35,6 @@ export default function DigitalResourceDetail() {
 
   const hasPurchased = purchases.length > 0 || (user && resource && resource.creator_email === user.email);
 
-  const handleDownload = async () => {
-    if (!resource.file_url) return;
-    setDownloading(true);
-    try {
-      const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({ file_uri: resource.file_url });
-      window.open(signed_url, '_blank');
-    } catch (e) {
-      console.error(e);
-      // Fallback if not private file or error
-      window.open(resource.file_url, '_blank');
-    }
-    setDownloading(false);
-  };
-
   const handlePurchase = async () => {
     if (!user) {
       base44.auth.redirectToLogin(window.location.href);
@@ -69,7 +55,6 @@ export default function DigitalResourceDetail() {
       });
       await refetchPurchases();
       setLoading(false);
-      handleDownload();
       return;
     }
 
@@ -125,9 +110,7 @@ export default function DigitalResourceDetail() {
                 <div className="flex items-center justify-center gap-2 text-green-600 font-bold bg-green-50 py-2 rounded-lg">
                   <CheckCircle2 className="w-5 h-5" /> You have access
                 </div>
-                <Button onClick={handleDownload} disabled={downloading} className="w-full py-6 text-lg rounded-xl gap-2">
-                  <Download className="w-5 h-5" /> {downloading ? "Preparing..." : "Download Resource"}
-                </Button>
+                <SecureDownloadButton resourceId={resource.id} className="w-full py-6 text-lg rounded-xl" />
               </div>
             ) : (
               <Button onClick={handlePurchase} disabled={loading} className="w-full py-6 text-lg rounded-xl gap-2 bg-[#144fd9] hover:bg-[#144fd9]/90 text-white">
