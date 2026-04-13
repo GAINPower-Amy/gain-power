@@ -3,9 +3,10 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2 } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
+import JobAlertsTab from "../components/dashboard/JobAlertsTab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download } from "lucide-react";
 import NominationSocialShare from "@/components/awards/NominationSocialShare";
@@ -171,6 +172,9 @@ export default function UserDashboard() {
           <TabsTrigger value="saved" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <FileText className="w-4 h-4 mr-1.5" /> Saved ({contentBookmarks.length})
           </TabsTrigger>
+          <TabsTrigger value="alerts" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Bell className="w-4 h-4 mr-1.5" /> Job Alerts
+          </TabsTrigger>
           <TabsTrigger value="rsvps" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
           </TabsTrigger>
@@ -256,6 +260,10 @@ export default function UserDashboard() {
               ))}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="alerts" className="py-6">
+          <JobAlertsTab user={user} />
         </TabsContent>
 
         <TabsContent value="rsvps" className="py-6">
