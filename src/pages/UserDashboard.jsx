@@ -8,6 +8,7 @@ import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download } from "lucide-react";
+import NominationSocialShare from "@/components/awards/NominationSocialShare";
 import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
@@ -336,6 +337,7 @@ export default function UserDashboard() {
                     >
                       <Download className="w-4 h-4" /> Export Certificate
                     </Button>
+                    <NominationSocialShare nomination={nom} variant="button" />
                   </div>
                 </div>
               ))}

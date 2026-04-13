@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Trophy, Star, Medal, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import WinnerSocialShare from "@/components/awards/WinnerSocialShare";
 
 export default function WinnersGallery() {
   const [selectedYear, setSelectedYear] = useState("all");
@@ -119,6 +120,9 @@ export default function WinnersGallery() {
                               "{winner.winner_quote}"
                             </blockquote>
                           )}
+                          <div className="mt-4 pt-4 border-t border-white/10 w-full flex justify-center text-white">
+                            <WinnerSocialShare winner={winner} />
+                          </div>
                         </div>
                       </div>
                     ))}

@@ -10,7 +10,11 @@ export default function WinnerSocialShare({ winner }) {
   const [generating, setGenerating] = useState(false);
   const cardRef = useRef(null);
 
-  const generateImage = async () => {
+  const generateImage = async (e) => {
+    if (e) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
     setGenerating(true);
     setOpen(true);
     // Give the DOM time to render the off-screen card
@@ -47,7 +51,7 @@ export default function WinnerSocialShare({ winner }) {
       {/* Share trigger button */}
       <button
         onClick={generateImage}
-        className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider text-black/40 hover:text-black transition-colors mt-2"
+        className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-wider opacity-60 hover:opacity-100 transition-opacity mt-2"
       >
         <Share2 className="w-3 h-3" />
         Share
@@ -56,7 +60,7 @@ export default function WinnerSocialShare({ winner }) {
       {/* Modal */}
       {open && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={() => setOpen(false)}>
-          <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-6" onClick={e => e.stopPropagation()}>
+          <div className="bg-white rounded-2xl shadow-2xl max-w-xl w-full p-6 text-black" onClick={e => e.stopPropagation()}>
             <div className="flex items-center justify-between mb-5">
               <h3 className="font-black text-sm uppercase tracking-wide">🏆 Share the Win</h3>
               <button onClick={() => setOpen(false)} className="p-1 hover:bg-black/5 rounded-full transition-colors">

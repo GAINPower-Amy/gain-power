@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Trophy, CheckCircle, Vote, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import NominationSocialShare from "@/components/awards/NominationSocialShare";
 
 export default function AwardVote() {
   const [user, setUser] = useState(null);
@@ -176,21 +177,24 @@ export default function AwardVote() {
                       {noms.map(nom => {
                         const isSelected = myVotes[cat.id] === nom.id;
                         return (
-                          <button type="button" key={nom.id}
-                            onClick={() => handleVote(cat.id, nom.id)}
-                            className={`w-full text-left p-4 border-2 transition-all relative ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
+                          <div key={nom.id}
+                            className={`w-full text-left p-4 border-2 transition-all relative cursor-pointer ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}
+                            onClick={() => handleVote(cat.id, nom.id)}>
                             {isSelected && <div className="absolute left-0 top-0 bottom-0 w-1 bg-[#BFFA30]" />}
                             <div className="flex items-center justify-between gap-3">
                               <div className={isSelected ? "pl-3" : ""}>
                                 <p className="font-black text-sm uppercase text-white">{nom.nominee_name}</p>
                                 {nom.nominee_org && <p className={`text-[10px] mt-0.5 ${isSelected ? "text-[#BFFA30]/70" : "text-white/40"}`}>{nom.nominee_org}</p>}
                                 <p className={`text-xs mt-2 leading-relaxed ${isSelected ? "text-white/70" : "text-white/40"}`}>{nom.statement}</p>
+                                <div className="mt-2 text-white">
+                                  <NominationSocialShare nomination={nom} program={activeProgram} />
+                                </div>
                               </div>
                               <div className={`w-5 h-5 border-2 shrink-0 flex items-center justify-center ${isSelected ? "border-[#BFFA30] bg-[#BFFA30]" : "border-white/20"}`}>
                                 {isSelected && <div className="w-2 h-2 bg-black" />}
                               </div>
                             </div>
-                          </button>
+                          </div>
                         );
                       })}
                     </div>
