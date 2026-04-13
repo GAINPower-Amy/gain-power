@@ -3,6 +3,8 @@ import { Globe, Users, Award, Shield } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 
 export default function About() {
+  const webhookUrl = typeof window !== 'undefined' ? `${window.location.origin}/functions/stripeWebhook` : '/functions/stripeWebhook';
+
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-12">
@@ -10,6 +12,25 @@ export default function About() {
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
           Grassroots Advocacy, Initiatives and Network (GAIN) is a professional network and leadership development platform for people working to strengthen democracy. We connect pro-democracy leaders, provide training and resources, and build the relationships that power progressive movements.
         </p>
+
+        <div className="mt-8 bg-blue-50 border border-blue-200 p-6 rounded-xl">
+          <h2 className="text-lg font-bold text-blue-900 mb-2">Stripe Webhook URL</h2>
+          <p className="text-sm text-blue-800 mb-4">
+            Here is the complete URL based on your current browser window:
+          </p>
+          <div className="bg-white px-4 py-3 rounded border border-blue-100 font-mono text-sm break-all select-all flex items-center justify-between">
+            <span>{webhookUrl}</span>
+            <button 
+              onClick={() => {
+                navigator.clipboard.writeText(webhookUrl);
+                alert('URL copied to clipboard!');
+              }}
+              className="ml-4 bg-blue-600 text-white px-3 py-1 rounded text-xs hover:bg-blue-700"
+            >
+              Copy
+            </button>
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
