@@ -39,18 +39,36 @@ Deno.serve(async (req) => {
         const { event_id, ticket_type_id, ticket_type_name, ticket_price, buyer_email, buyer_name } = session.metadata;
         const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
         
-        await base44.asServiceRole.entities.EventRSVP.create({
+        const existingRsvpList = await base44.asServiceRole.entities.EventRSVP.filter({
           event_id,
-          user_email: buyer_email,
-          rsvp_status: 'going',
-          ticket_type_id,
-          ticket_type_name,
-          ticket_price: parseFloat(ticket_price) || 0,
-          attendee_name: buyer_name,
-          confirmation_code: confCode,
-          payment_status: 'paid',
-          stripe_session_id: session.id
+          user_email: buyer_email
         });
+
+        if (existingRsvpList.length > 0) {
+          await base44.asServiceRole.entities.EventRSVP.update(existingRsvpList[0].id, {
+            rsvp_status: 'going',
+            ticket_type_id,
+            ticket_type_name,
+            ticket_price: parseFloat(ticket_price) || 0,
+            attendee_name: buyer_name,
+            confirmation_code: confCode,
+            payment_status: 'paid',
+            stripe_session_id: session.id
+          });
+        } else {
+          await base44.asServiceRole.entities.EventRSVP.create({
+            event_id,
+            user_email: buyer_email,
+            rsvp_status: 'going',
+            ticket_type_id,
+            ticket_type_name,
+            ticket_price: parseFloat(ticket_price) || 0,
+            attendee_name: buyer_name,
+            confirmation_code: confCode,
+            payment_status: 'paid',
+            stripe_session_id: session.id
+          });
+        }
 
         // Increment ticket sold count
         const ticketType = await base44.asServiceRole.entities.EventTicketType.get(ticket_type_id);

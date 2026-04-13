@@ -12,8 +12,8 @@ Deno.serve(async (req) => {
     const body = await req.json();
     const { event_id, ticket_type_id, success_url } = body;
 
-    const event = await base44.entities.Event.get(event_id);
-    const ticketType = await base44.entities.EventTicketType.get(ticket_type_id);
+    const event = await base44.asServiceRole.entities.Event.get(event_id);
+    const ticketType = await base44.asServiceRole.entities.EventTicketType.get(ticket_type_id);
 
     if (!event || !ticketType) {
         return Response.json({ error: 'Event or Ticket Type not found' }, { status: 404 });
