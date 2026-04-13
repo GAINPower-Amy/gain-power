@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
 import JobAlertsTab from "../components/dashboard/JobAlertsTab";
@@ -75,6 +75,24 @@ export default function UserDashboard() {
     queryFn: () => base44.entities.AwardNomination.filter({ 
       $or: [{ nominator_email: user.email }, { nominee_email: user.email }] 
     }),
+    enabled: !!user,
+  });
+
+  const { data: digitalPurchases = [] } = useQuery({
+    queryKey: ["user-digital-purchases", user?.email],
+    queryFn: () => base44.entities.DigitalResourcePurchase.filter({ buyer_email: user.email }),
+    enabled: !!user,
+  });
+
+  const { data: jobOrders = [] } = useQuery({
+    queryKey: ["user-job-orders", user?.email],
+    queryFn: async () => {
+      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
+      if (memberships.length === 0) return [];
+      const ordersPromises = memberships.map(m => base44.entities.JobOrder.filter({ org_id: m.org_id }));
+      const ordersArrays = await Promise.all(ordersPromises);
+      return ordersArrays.flat();
+    },
     enabled: !!user,
   });
 
@@ -183,6 +201,9 @@ export default function UserDashboard() {
           </TabsTrigger>
           <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Building2 className="w-4 h-4 mr-1.5" /> My Directory Pages
+          </TabsTrigger>
+          <TabsTrigger value="purchases" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <CreditCard className="w-4 h-4 mr-1.5" /> Purchases
           </TabsTrigger>
           <TabsTrigger value="nominations" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Trophy className="w-4 h-4 mr-1.5" /> My Nominations ({myNominations.length})
@@ -302,6 +323,86 @@ export default function UserDashboard() {
               {myOrgs.map((org) => <OrgCard key={org.id} org={org} />)}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="purchases" className="py-6">
+          <div className="space-y-6">
+            <div>
+              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2"><CreditCard className="w-5 h-5 text-black/50" /> Digital Resources</h3>
+              {digitalPurchases.length === 0 ? (
+                <p className="text-sm text-black/40">No digital resource purchases yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {digitalPurchases.map(purchase => (
+                    <div key={purchase.id} className="border border-black/10 rounded-xl p-4 flex flex-col justify-between bg-white">
+                      <div>
+                        <h4 className="font-bold mb-1">{purchase.resource_title}</h4>
+                        <p className="text-sm text-black/50 mb-2">Purchased from {purchase.creator_email}</p>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-semibold bg-green-100 text-green-700 px-2 py-0.5 rounded-full capitalize">{purchase.status}</span>
+                          <span className="text-xs font-semibold bg-black/5 text-black/60 px-2 py-0.5 rounded-full">${purchase.amount_paid?.toFixed(2) || '0.00'}</span>
+                        </div>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-black/5">
+                        <Link to={`/DigitalResourceDetail?id=${purchase.resource_id}`} className="text-sm font-bold text-[#144fd9] hover:underline">View Resource</Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2"><Calendar className="w-5 h-5 text-black/50" /> Paid Event Tickets</h3>
+              {rsvps.filter(r => r.payment_status === 'paid').length === 0 ? (
+                <p className="text-sm text-black/40">No paid event tickets yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {rsvps.filter(r => r.payment_status === 'paid').map(rsvp => (
+                    <div key={rsvp.id} className="border border-black/10 rounded-xl p-4 flex flex-col justify-between bg-white">
+                      <div>
+                        <h4 className="font-bold mb-1">Ticket: {rsvp.ticket_type_name}</h4>
+                        <p className="text-sm text-black/50 mb-2">Attendee: {rsvp.attendee_name}</p>
+                        <div className="flex items-center gap-2">
+                          <span className="text-xs font-semibold bg-green-100 text-green-700 px-2 py-0.5 rounded-full capitalize">Paid</span>
+                          <span className="text-xs font-semibold bg-black/5 text-black/60 px-2 py-0.5 rounded-full">${rsvp.ticket_price?.toFixed(2) || '0.00'}</span>
+                          <span className="text-xs font-mono bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">{rsvp.confirmation_code}</span>
+                        </div>
+                      </div>
+                      <div className="mt-4 pt-3 border-t border-black/5">
+                        <Link to="/MyTickets" className="text-sm font-bold text-[#144fd9] hover:underline">View All Tickets</Link>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-lg mb-3 flex items-center gap-2"><Briefcase className="w-5 h-5 text-black/50" /> Job Product Orders (Org Admins)</h3>
+              {jobOrders.length === 0 ? (
+                <p className="text-sm text-black/40">No job product orders yet.</p>
+              ) : (
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  {jobOrders.map(order => {
+                    const org = myOrgs.find(o => o.id === order.org_id);
+                    return (
+                      <div key={order.id} className="border border-black/10 rounded-xl p-4 flex flex-col justify-between bg-white">
+                        <div>
+                          <h4 className="font-bold mb-1">{order.product_title || 'Job Posting'}</h4>
+                          <p className="text-sm text-black/50 mb-2">For {org?.org_name || order.org_id}</p>
+                          <div className="flex items-center gap-2">
+                            <span className={`text-xs font-semibold px-2 py-0.5 rounded-full capitalize ${order.status === 'completed' ? 'bg-green-100 text-green-700' : 'bg-orange-100 text-orange-700'}`}>{order.status}</span>
+                            <span className="text-xs font-semibold bg-black/5 text-black/60 px-2 py-0.5 rounded-full">${((order.amount_cents || 0) / 100).toFixed(2)}</span>
+                          </div>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="nominations" className="py-6">
