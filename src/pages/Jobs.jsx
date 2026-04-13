@@ -7,6 +7,8 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import CareerCenterFeed from "../components/home/CareerCenterFeed";
+import JobAlertModal from "../components/jobs/JobAlertModal";
+import { Bell } from "lucide-react";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -93,6 +95,12 @@ export default function Jobs() {
   const [jobFunctionFilter, setJobFunctionFilter] = useState("all");
   const [orgTypeFilter, setOrgTypeFilter] = useState("all");
   const [salaryFilter, setSalaryFilter] = useState("all");
+  const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
+  const [user, setUser] = useState(null);
+
+  React.useEffect(() => {
+    base44.auth.me().then(setUser).catch(() => {});
+  }, []);
 
   const { data: internalJobs = [], isLoading } = useQuery({
     queryKey: ["internal-jobs"],
@@ -160,11 +168,21 @@ export default function Jobs() {
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Jobs</h1>
           <p className="text-black/50 mt-1">Career opportunities across the progressive ecosystem</p>
         </div>
-        <a href="https://careercenter.gainpower.org/employer/pricing/" target="_blank" rel="noopener noreferrer">
-          <Button size="sm" className="gap-2">
-            <Briefcase className="w-4 h-4" /> Post a Job
+        <div className="flex items-center gap-3">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => setIsAlertModalOpen(true)}
+            className="gap-2 text-[#144fd9] border-[#144fd9]/20 hover:bg-[#144fd9]/5"
+          >
+            <Bell className="w-4 h-4" /> Create Job Alert
           </Button>
-        </a>
+          <a href="https://careercenter.gainpower.org/employer/pricing/" target="_blank" rel="noopener noreferrer">
+            <Button size="sm" className="gap-2">
+              <Briefcase className="w-4 h-4" /> Post a Job
+            </Button>
+          </a>
+        </div>
       </div>
 
       {/* Internal Jobs Section */}
@@ -283,6 +301,21 @@ export default function Jobs() {
       <div className="mt-8 border border-black/10 rounded-2xl p-6 md:p-8 bg-white">
         <CareerCenterFeed />
       </div>
+
+      <JobAlertModal 
+        isOpen={isAlertModalOpen}
+        onClose={() => setIsAlertModalOpen(false)}
+        user={user}
+        initialFilters={{
+          search,
+          locationFilter,
+          employmentFilter,
+          tagFilter,
+          jobFunctionFilter,
+          orgTypeFilter,
+          salaryFilter
+        }}
+      />
     </div>
   );
 }
