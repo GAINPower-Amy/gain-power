@@ -26,12 +26,14 @@ export default function AdminTestimonials() {
     enabled: !!user,
   });
 
-  const [form, setForm] = useState({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "" });
+  const [form, setForm] = useState({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "", featured_image: "" });
   const [editingId, setEditingId] = useState(null);
   const [videoFile, setVideoFile] = useState(null);
   const [recordedBlob, setRecordedBlob] = useState(null);
   const [headshotFile, setHeadshotFile] = useState(null);
   const [headshotPreview, setHeadshotPreview] = useState("");
+  const [featuredImageFile, setFeaturedImageFile] = useState(null);
+  const [featuredImagePreview, setFeaturedImagePreview] = useState("");
 
   const blobToBase64 = (blob) => new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -56,8 +58,15 @@ export default function AdminTestimonials() {
         const uploadRes = await base44.integrations.Core.UploadFile({ file: base64File });
         author_headshot = uploadRes.file_url;
       }
+      
+      let featured_image = form.featured_image || "";
+      if (featuredImageFile) {
+        const base64File = await blobToBase64(featuredImageFile);
+        const uploadRes = await base44.integrations.Core.UploadFile({ file: base64File });
+        featured_image = uploadRes.file_url;
+      }
 
-      const payload = { ...form, video_file_url, author_headshot };
+      const payload = { ...form, video_file_url, author_headshot, featured_image };
       if (editingId) {
         return base44.entities.SiteTestimonial.update(editingId, payload);
       } else {
@@ -77,11 +86,13 @@ export default function AdminTestimonials() {
 
   const resetForm = () => {
     setEditingId(null);
-    setForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "" });
+    setForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "", featured_image: "" });
     setVideoFile(null);
     setRecordedBlob(null);
     setHeadshotFile(null);
     setHeadshotPreview("");
+    setFeaturedImageFile(null);
+    setFeaturedImagePreview("");
   };
 
   const handleHeadshotChange = (e) => {
@@ -89,6 +100,14 @@ export default function AdminTestimonials() {
     if (file) {
       setHeadshotFile(file);
       setHeadshotPreview(URL.createObjectURL(file));
+    }
+  };
+
+  const handleFeaturedImageChange = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setFeaturedImageFile(file);
+      setFeaturedImagePreview(URL.createObjectURL(file));
     }
   };
 
@@ -153,7 +172,18 @@ export default function AdminTestimonials() {
             </div>
 
             <div className="pt-4 border-t border-black/10">
-              <label className="block text-xs font-semibold text-black/50 uppercase tracking-wide mb-2">Video (Optional)</label>
+              <label className="block text-xs font-semibold text-black/50 uppercase tracking-wide mb-2">Large Photo Embed (Optional)</label>
+              <div className="flex flex-col gap-3 mb-4">
+                {(featuredImagePreview || form.featured_image) && (
+                  <img src={featuredImagePreview || form.featured_image} alt="Preview" className="w-full h-32 object-cover rounded-xl" />
+                )}
+                <label className="cursor-pointer self-start px-4 py-2 border border-black/10 rounded-lg text-sm hover:bg-black/5 transition-colors">
+                  Upload Large Photo
+                  <input type="file" accept="image/*" className="hidden" onChange={handleFeaturedImageChange} />
+                </label>
+              </div>
+
+              <label className="block text-xs font-semibold text-black/50 uppercase tracking-wide mb-2 mt-6">Video (Optional, overrides photo)</label>
               <VideoInput 
                 videoLink={form.video_link} 
                 onVideoLinkChange={(val) => setForm({ ...form, video_link: val })}
@@ -210,6 +240,9 @@ export default function AdminTestimonials() {
                       {(t.video_link || t.video_file_url) && (
                         <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-700">Has Video</span>
                       )}
+                      {!t.video_link && !t.video_file_url && t.featured_image && (
+                        <span className="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-purple-50 text-purple-700">Has Photo Embed</span>
+                      )}
                     </div>
                   </div>
                   <div className="flex gap-1 shrink-0">
@@ -222,11 +255,14 @@ export default function AdminTestimonials() {
                         author_org: t.author_org || "",
                         status: t.status || "published",
                         video_link: t.video_link || "",
-                        author_headshot: t.author_headshot || ""
+                        author_headshot: t.author_headshot || "",
+                        featured_image: t.featured_image || ""
                       });
                       setVideoFile(null);
                       setRecordedBlob(null);
                       setHeadshotPreview("");
+                      setFeaturedImageFile(null);
+                      setFeaturedImagePreview("");
                     }}>
                       <Edit className="w-4 h-4" />
                     </Button>

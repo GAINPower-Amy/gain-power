@@ -19,6 +19,10 @@
     "author_headshot": {
       "type": "string"
     },
+    "featured_image": {
+      "type": "string",
+      "description": "Large photo embed"
+    },
     "video_link": {
       "type": "string"
     },

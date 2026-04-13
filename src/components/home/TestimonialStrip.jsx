@@ -43,13 +43,14 @@ export default function TestimonialStrip() {
             const ytEmbed = getYouTubeEmbedUrl(t.video_link);
             const vimeoEmbed = getVimeoEmbedUrl(t.video_link);
             const hasVideo = t.video_file_url || ytEmbed || vimeoEmbed || t.video_link;
+            const hasLargeMedia = hasVideo || t.featured_image;
 
             return (
               <div 
                 key={t.id} 
                 className="snap-center shrink-0 w-[85vw] sm:w-[400px] border border-black/10 rounded-2xl bg-white flex flex-col overflow-hidden shadow-sm hover:shadow-md transition-shadow"
               >
-                {hasVideo && (
+                {hasLargeMedia && (
                   <div className="w-full bg-black aspect-video flex-shrink-0">
                     {t.video_file_url ? (
                       <video src={t.video_file_url} controls className="w-full h-full object-cover" />
@@ -59,14 +60,16 @@ export default function TestimonialStrip() {
                       <iframe src={vimeoEmbed} className="w-full h-full" frameBorder="0" allowFullScreen></iframe>
                     ) : t.video_link?.includes('loom.com') ? (
                       <iframe src={t.video_link.replace('/share/', '/embed/')} className="w-full h-full" frameBorder="0" allowFullScreen></iframe>
-                    ) : (
+                    ) : t.video_link ? (
                       <a href={t.video_link} target="_blank" rel="noreferrer" className="w-full h-full flex items-center justify-center text-white underline bg-slate-900">Watch Video</a>
-                    )}
+                    ) : t.featured_image ? (
+                      <img src={t.featured_image} alt="" className="w-full h-full object-cover" />
+                    ) : null}
                   </div>
                 )}
                 
                 <div className="p-6 md:p-8 flex flex-col flex-1">
-                  {!hasVideo && <Quote className="w-8 h-8 text-[#12ccf7] opacity-60 shrink-0 mb-4" />}
+                  {!hasLargeMedia && <Quote className="w-8 h-8 text-[#12ccf7] opacity-60 shrink-0 mb-4" />}
                   <p className="text-sm md:text-base text-black/80 leading-relaxed italic flex-1 mb-6">"{t.quote}"</p>
                   
                   <div className="flex items-center gap-3 pt-4 border-t border-black/5 mt-auto">
