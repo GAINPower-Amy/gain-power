@@ -1,6 +1,7 @@
 import React from "react";
 import { Globe, Users, Award, Shield } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
+import { appParams } from "@/lib/app-params";
 
 export default function About() {
   return (
@@ -10,6 +11,16 @@ export default function About() {
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
           Grassroots Advocacy, Initiatives and Network (GAIN) is a professional network and leadership development platform for people working to strengthen democracy. We connect pro-democracy leaders, provide training and resources, and build the relationships that power progressive movements.
         </p>
+        
+        <div className="mt-8 bg-blue-50 border border-blue-200 p-6 rounded-xl">
+          <h2 className="text-lg font-bold text-blue-900 mb-2">Stripe Webhook URL</h2>
+          <p className="text-sm text-blue-800 mb-4">
+            Copy the URL below and paste it into your Stripe Dashboard under Developers &gt; Webhooks &gt; Add an endpoint.
+          </p>
+          <div className="bg-white px-4 py-3 rounded border border-blue-100 font-mono text-sm break-all select-all">
+            {appParams.appBaseUrl}/functions/stripeWebhook
+          </div>
+        </div>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-16">
