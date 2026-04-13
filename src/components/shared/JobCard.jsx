@@ -5,6 +5,7 @@ import { MapPin, Clock, Briefcase, Building2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import ContentSocialShare from "./ContentSocialShare";
+import ReportModal from "./ReportModal";
 
 const EMPLOYMENT_LABELS = {
   full_time: "Full-Time",
@@ -69,7 +70,7 @@ export default function JobCard({ job }) {
               Featured
             </span>
           )}
-          <div onClick={(e) => e.preventDefault()}>
+          <div onClick={(e) => e.preventDefault()} className="flex items-center gap-1">
             <ContentSocialShare 
               title={job.title} 
               subtitle={job.org_name} 
@@ -83,6 +84,7 @@ export default function JobCard({ job }) {
               showText={false}
               className="h-8 w-8 text-black/40 hover:text-black hover:bg-black/5 rounded-full"
             />
+            <ReportModal contentType="job" contentId={job.id} contentName={job.title} />
           </div>
         </div>
       </div>

@@ -72,6 +72,18 @@ export default function OrgDashboard() {
             const membership = memberships.find((m) => m.org_id === org.id);
             return (
               <div key={org.id} className="border border-black/8 rounded-xl p-5 hover:border-black/20 transition-all">
+                <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-4 pb-4 border-b border-black/5">
+                  <div className="flex gap-6 text-sm">
+                    <div className="flex items-center gap-1.5 text-black/60">
+                      <Eye className="w-4 h-4" /> 
+                      <span className="font-semibold text-black">{org.view_count || 0}</span> Views
+                    </div>
+                    <div className="flex items-center gap-1.5 text-black/60">
+                      <ChevronRight className="w-4 h-4" /> 
+                      <span className="font-semibold text-black">{org.click_count || 0}</span> Interactions
+                    </div>
+                  </div>
+                </div>
                 <div className="flex items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                     {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="text-xl font-bold text-black/15">{org.org_name?.[0]}</span>}

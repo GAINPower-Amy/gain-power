@@ -1,0 +1,230 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Link } from "react-router-dom";
+import { createPageUrl } from "../utils";
+import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2 } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+export default function AdminOrgs() {
+  const [user, setUser] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [crmStatusFilter, setCrmStatusFilter] = useState("all");
+  const [sortOrder, setSortOrder] = useState("-created_date");
+  
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    base44.auth.me().then(u => {
+      if (u?.role === 'admin') setUser(u);
+    });
+  }, []);
+
+  const { data: orgs = [], isLoading } = useQuery({
+    queryKey: ["admin-orgs-crm"],
+    queryFn: () => base44.entities.Organization.list("-created_date", 1000),
+    enabled: !!user,
+  });
+
+  const updateMutation = useMutation({
+    mutationFn: ({ id, data }) => base44.entities.Organization.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-orgs-crm"]);
+      toast.success("Organization updated");
+    },
+    onError: () => toast.error("Update failed")
+  });
+
+  const handleCRMUpdate = (id, field, value) => {
+    updateMutation.mutate({ id, data: { [field]: value } });
+  };
+
+  const exportCSV = () => {
+    if (!filteredOrgs.length) return;
+    const headers = ["org_name", "org_type", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
+    const csv = [
+      headers.join(","),
+      ...filteredOrgs.map(o => headers.map(h => `"${String(o[h] || '').replace(/"/g, '""')}"`).join(","))
+    ].join("\n");
+    const blob = new Blob([csv], { type: "text/csv" });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `org-crm-export-${new Date().toISOString().split('T')[0]}.csv`;
+    a.click();
+  };
+
+  const filteredOrgs = orgs.filter(o => {
+    if (statusFilter !== "all" && o.status !== statusFilter) return false;
+    if (crmStatusFilter !== "all" && o.crm_status !== crmStatusFilter) return false;
+    if (searchQuery) {
+      const q = searchQuery.toLowerCase();
+      return o.org_name?.toLowerCase().includes(q) || o.crm_account_owner?.toLowerCase().includes(q);
+    }
+    return true;
+  }).sort((a, b) => {
+    if (sortOrder === "-created_date") return new Date(b.created_date) - new Date(a.created_date);
+    if (sortOrder === "-engagement_score") return (b.engagement_score || 0) - (a.engagement_score || 0);
+    if (sortOrder === "-lifetime_value") return (b.lifetime_value || 0) - (a.lifetime_value || 0);
+    return 0;
+  });
+
+  if (!user) return <div className="p-10 text-center">Loading Admin CRM...</div>;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+      <div className="flex items-center gap-3 mb-8">
+        <Building2 className="w-6 h-6 text-[#144fd9]" />
+        <div>
+          <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Organization CRM</h1>
+          <p className="text-black/50 text-sm">Manage organizations, track engagement, and monitor lifetime value.</p>
+        </div>
+      </div>
+
+      <div className="grid grid-cols-1 sm:grid-cols-4 gap-4 mb-8">
+        <div className="bg-white border border-black/8 rounded-xl p-5">
+          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Total Orgs</p>
+          <p className="text-2xl font-bold">{orgs.length}</p>
+        </div>
+        <div className="bg-white border border-black/8 rounded-xl p-5">
+          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Active Accounts</p>
+          <p className="text-2xl font-bold text-green-600">{orgs.filter(o => o.crm_status === 'active').length}</p>
+        </div>
+        <div className="bg-white border border-black/8 rounded-xl p-5">
+          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">At Risk</p>
+          <p className="text-2xl font-bold text-orange-500">{orgs.filter(o => o.crm_status === 'at_risk').length}</p>
+        </div>
+        <div className="bg-white border border-black/8 rounded-xl p-5">
+          <p className="text-xs font-semibold text-black/40 uppercase tracking-wider mb-1">Avg Engagement</p>
+          <p className="text-2xl font-bold text-blue-600">
+            {Math.round(orgs.reduce((sum, o) => sum + (o.engagement_score || 0), 0) / (orgs.length || 1))}
+          </p>
+        </div>
+      </div>
+
+      <div className="bg-white border border-black/8 rounded-xl p-5 mb-8">
+        <div className="flex flex-col md:flex-row gap-4 mb-6">
+          <div className="relative flex-1">
+            <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+            <Input 
+              placeholder="Search organizations or account owners..." 
+              value={searchQuery}
+              onChange={e => setSearchQuery(e.target.value)}
+              className="pl-9"
+            />
+          </div>
+          <div className="flex gap-2 flex-wrap">
+            <select value={crmStatusFilter} onChange={e => setCrmStatusFilter(e.target.value)} className="border border-input rounded-md px-3 text-sm">
+              <option value="all">All CRM Statuses</option>
+              <option value="prospect">Prospect</option>
+              <option value="active">Active</option>
+              <option value="at_risk">At Risk</option>
+              <option value="churned">Churned</option>
+            </select>
+            <select value={sortOrder} onChange={e => setSortOrder(e.target.value)} className="border border-input rounded-md px-3 text-sm">
+              <option value="-created_date">Newest First</option>
+              <option value="-engagement_score">Highest Engagement</option>
+              <option value="-lifetime_value">Highest LTV</option>
+            </select>
+            <Button variant="outline" onClick={exportCSV} className="gap-2">
+              <Download className="w-4 h-4" /> Export
+            </Button>
+          </div>
+        </div>
+
+        <div className="overflow-x-auto">
+          <table className="w-full text-sm text-left">
+            <thead className="bg-black/5 text-xs uppercase font-semibold text-black/50">
+              <tr>
+                <th className="px-4 py-3 rounded-tl-lg">Organization</th>
+                <th className="px-4 py-3">CRM Status</th>
+                <th className="px-4 py-3">Account Owner</th>
+                <th className="px-4 py-3">Engagement</th>
+                <th className="px-4 py-3">LTV ($)</th>
+                <th className="px-4 py-3 rounded-tr-lg">Actions</th>
+              </tr>
+            </thead>
+            <tbody className="divide-y divide-black/5">
+              {filteredOrgs.map(org => (
+                <tr key={org.id} className="hover:bg-black/[0.02] transition-colors">
+                  <td className="px-4 py-3">
+                    <Link to={`/org/${org.slug || org.id}`} className="font-semibold text-[#144fd9] hover:underline">
+                      {org.org_name}
+                    </Link>
+                    <div className="text-[10px] text-black/40 mt-0.5">{org.org_type?.replace(/_/g, ' ')}</div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <select 
+                      value={org.crm_status || 'prospect'} 
+                      onChange={(e) => handleCRMUpdate(org.id, 'crm_status', e.target.value)}
+                      className={`text-xs border rounded px-2 py-1 ${
+                        org.crm_status === 'active' ? 'bg-green-50 border-green-200 text-green-700' :
+                        org.crm_status === 'at_risk' ? 'bg-orange-50 border-orange-200 text-orange-700' :
+                        org.crm_status === 'churned' ? 'bg-red-50 border-red-200 text-red-700' :
+                        'bg-gray-50 border-gray-200 text-gray-700'
+                      }`}
+                    >
+                      <option value="prospect">Prospect</option>
+                      <option value="active">Active</option>
+                      <option value="at_risk">At Risk</option>
+                      <option value="churned">Churned</option>
+                    </select>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Input 
+                      className="h-8 text-xs w-32" 
+                      defaultValue={org.crm_account_owner || ''} 
+                      onBlur={(e) => {
+                        if (e.target.value !== org.crm_account_owner) {
+                          handleCRMUpdate(org.id, 'crm_account_owner', e.target.value);
+                        }
+                      }}
+                      placeholder="Unassigned"
+                    />
+                  </td>
+                  <td className="px-4 py-3">
+                    <div className="flex items-center gap-2">
+                      <div className="w-16 h-2 bg-black/5 rounded-full overflow-hidden">
+                        <div 
+                          className="h-full bg-blue-500" 
+                          style={{ width: `${Math.min(100, (org.engagement_score || 0))}%` }} 
+                        />
+                      </div>
+                      <span className="text-xs font-bold">{org.engagement_score || 0}</span>
+                    </div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <Input 
+                      type="number"
+                      className="h-8 text-xs w-24" 
+                      defaultValue={org.lifetime_value || 0} 
+                      onBlur={(e) => {
+                        const val = parseInt(e.target.value) || 0;
+                        if (val !== org.lifetime_value) handleCRMUpdate(org.id, 'lifetime_value', val);
+                      }}
+                    />
+                  </td>
+                  <td className="px-4 py-3">
+                    <Link to={`/org/${org.slug || org.id}`}>
+                      <Button variant="ghost" size="sm" className="text-xs">View</Button>
+                    </Link>
+                  </td>
+                </tr>
+              ))}
+              {filteredOrgs.length === 0 && (
+                <tr>
+                  <td colSpan="6" className="px-4 py-10 text-center text-black/40">No organizations found.</td>
+                </tr>
+              )}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}

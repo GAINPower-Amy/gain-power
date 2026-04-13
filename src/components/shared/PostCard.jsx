@@ -4,6 +4,7 @@ import { createPageUrl } from "../../utils";
 import { Clock, Building2 } from "lucide-react";
 import moment from "moment";
 import SaveButton from "./SaveButton";
+import ReportModal from "./ReportModal";
 
 export default function PostCard({ post }) {
   const postUrl = createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`);
@@ -57,15 +58,20 @@ export default function PostCard({ post }) {
             </span>
           )}
         </div>
-        {post.tags?.length > 0 && (
-          <div className="flex gap-1.5 mt-3 flex-wrap">
-            {post.tags.slice(0, 3).map((tag) => (
-              <span key={tag} className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full text-black/50">
-                {tag}
-              </span>
-            ))}
+        <div className="flex items-center justify-between mt-3">
+          {post.tags?.length > 0 ? (
+            <div className="flex gap-1.5 flex-wrap">
+              {post.tags.slice(0, 3).map((tag) => (
+                <span key={tag} className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full text-black/50">
+                  {tag}
+                </span>
+              ))}
+            </div>
+          ) : <div />}
+          <div onClick={(e) => e.preventDefault()}>
+            <ReportModal contentType="post" contentId={post.id} contentName={post.title} />
           </div>
-        )}
+        </div>
       </div>
     </Link>
   );
