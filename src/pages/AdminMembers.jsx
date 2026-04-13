@@ -1,0 +1,287 @@
+import React, { useState } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
+import { Badge } from "@/components/ui/badge";
+import { toast } from "sonner";
+
+export default function AdminMembers() {
+  const queryClient = useQueryClient();
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [selectedMember, setSelectedMember] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({});
+
+  const { data: members = [], isLoading } = useQuery({
+    queryKey: ["admin-members"],
+    queryFn: () => base44.entities.MemberProfile.list(),
+  });
+
+  const updateMemberMutation = useMutation({
+    mutationFn: ({ id, data }) => base44.entities.MemberProfile.update(id, data),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-members"]);
+      toast.success("Member profile updated");
+      setIsEditing(false);
+      setSelectedMember(null);
+    },
+  });
+
+  // Analytics calcs
+  const totalMembers = members.length;
+  const activeMembers = members.filter(m => m.crm_status === "active" || !m.crm_status).length;
+  const atRiskMembers = members.filter(m => m.crm_status === "at_risk").length;
+  const totalLTV = members.reduce((sum, m) => sum + (m.lifetime_value || 0), 0);
+  const avgEngagement = members.length > 0 ? Math.round(members.reduce((sum, m) => sum + (m.engagement_score || 0), 0) / members.length) : 0;
+
+  const filteredMembers = members.filter(m => {
+    if (statusFilter !== "all" && m.crm_status !== statusFilter && (!m.crm_status && statusFilter !== 'active')) return false;
+    if (search && !m.full_name?.toLowerCase().includes(search.toLowerCase()) && !m.user_email?.toLowerCase().includes(search.toLowerCase())) return false;
+    return true;
+  });
+
+  const handleEdit = (member) => {
+    setSelectedMember(member);
+    setEditForm({
+      crm_status: member.crm_status || "active",
+      crm_account_owner: member.crm_account_owner || "",
+      engagement_score: member.engagement_score || 0,
+      lifetime_value: member.lifetime_value || 0,
+      admin_notes: member.admin_notes || "",
+    });
+    setIsEditing(true);
+  };
+
+  const handleSave = () => {
+    updateMemberMutation.mutate({ id: selectedMember.id, data: editForm });
+  };
+
+  if (isLoading) return <div className="p-10 flex justify-center items-center"><div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div></div>;
+
+  return (
+    <div className="max-w-7xl mx-auto px-4 py-8">
+      <div className="flex items-center justify-between mb-8">
+        <div>
+          <h1 className="text-3xl font-bold flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-blue-600"/> Member CRM & Analytics</h1>
+          <p className="text-black/60 mt-1">Manage engagement, track financials, and update internal CRM fields.</p>
+        </div>
+      </div>
+
+      {/* Analytics Dashboard */}
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
+        <div className="bg-white border rounded-xl p-6 shadow-sm">
+          <div className="flex items-center gap-3 text-black/60 mb-2"><Users className="w-5 h-5" /> Total Members</div>
+          <div className="text-3xl font-black">{totalMembers}</div>
+        </div>
+        <div className="bg-white border rounded-xl p-6 shadow-sm">
+          <div className="flex items-center gap-3 text-green-600 mb-2"><Activity className="w-5 h-5" /> Active vs Risk</div>
+          <div className="text-3xl font-black">{activeMembers} <span className="text-lg text-black/40 font-normal">/ {atRiskMembers} risk</span></div>
+        </div>
+        <div className="bg-white border rounded-xl p-6 shadow-sm">
+          <div className="flex items-center gap-3 text-purple-600 mb-2"><TrendingUp className="w-5 h-5" /> Avg Engagement</div>
+          <div className="text-3xl font-black">{avgEngagement}/100</div>
+        </div>
+        <div className="bg-white border rounded-xl p-6 shadow-sm">
+          <div className="flex items-center gap-3 text-blue-600 mb-2"><DollarSign className="w-5 h-5" /> Total LTV</div>
+          <div className="text-3xl font-black">${totalLTV.toLocaleString()}</div>
+        </div>
+      </div>
+
+      {/* Expanded Table */}
+      <div className="bg-white border rounded-xl shadow-sm overflow-hidden">
+        <div className="p-4 border-b bg-black/5 flex flex-wrap items-center justify-between gap-4">
+          <div className="relative flex-1 max-w-sm">
+            <Search className="w-4 h-4 absolute left-3 top-1/2 -translate-y-1/2 text-black/40" />
+            <Input 
+              className="pl-9 bg-white" 
+              placeholder="Search members by name or email..." 
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+            />
+          </div>
+          <div className="flex items-center gap-2">
+            <Filter className="w-4 h-4 text-black/40" />
+            <select 
+              className="border rounded-md px-3 py-2 text-sm bg-white"
+              value={statusFilter}
+              onChange={(e) => setStatusFilter(e.target.value)}
+            >
+              <option value="all">All CRM Statuses</option>
+              <option value="prospect">Prospect</option>
+              <option value="active">Active</option>
+              <option value="at_risk">At Risk</option>
+              <option value="churned">Churned</option>
+            </select>
+          </div>
+        </div>
+        
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>Member</TableHead>
+              <TableHead>CRM Status</TableHead>
+              <TableHead>Engagement</TableHead>
+              <TableHead>LTV</TableHead>
+              <TableHead>Plan</TableHead>
+              <TableHead className="text-right">Actions</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {filteredMembers.map(member => (
+              <TableRow key={member.id} className="hover:bg-black/5">
+                <TableCell>
+                  <div className="flex items-center gap-3">
+                    {member.headshot ? (
+                      <img src={member.headshot} className="w-10 h-10 rounded-full object-cover border" />
+                    ) : (
+                      <div className="w-10 h-10 rounded-full bg-black/10 flex items-center justify-center font-bold text-black/40">
+                        {member.full_name?.charAt(0)}
+                      </div>
+                    )}
+                    <div>
+                      <div className="font-bold text-sm">{member.full_name}</div>
+                      <div className="text-xs text-black/50">{member.user_email}</div>
+                    </div>
+                  </div>
+                </TableCell>
+                <TableCell>
+                  <Badge variant="outline" className={`
+                    ${(member.crm_status || 'active') === 'active' ? 'bg-green-50 text-green-700 border-green-200' : ''}
+                    ${member.crm_status === 'at_risk' ? 'bg-orange-50 text-orange-700 border-orange-200' : ''}
+                    ${member.crm_status === 'churned' ? 'bg-red-50 text-red-700 border-red-200' : ''}
+                    ${member.crm_status === 'prospect' ? 'bg-blue-50 text-blue-700 border-blue-200' : ''}
+                  `}>
+                    {(member.crm_status || "active").replace('_', ' ').toUpperCase()}
+                  </Badge>
+                </TableCell>
+                <TableCell>
+                  <div className="flex items-center gap-2">
+                    <div className="w-16 h-2 bg-black/10 rounded-full overflow-hidden">
+                      <div 
+                        className={`h-full ${member.engagement_score > 70 ? 'bg-green-500' : member.engagement_score > 30 ? 'bg-yellow-500' : 'bg-red-500'}`} 
+                        style={{ width: `${member.engagement_score || 0}%` }}
+                      />
+                    </div>
+                    <span className="text-xs font-bold">{member.engagement_score || 0}</span>
+                  </div>
+                </TableCell>
+                <TableCell className="font-medium">
+                  ${(member.lifetime_value || 0).toLocaleString()}
+                </TableCell>
+                <TableCell>
+                  <span className="text-xs capitalize px-2 py-1 bg-black/5 rounded-md">
+                    {(member.membership_plan || 'free').replace('_', ' ')}
+                  </span>
+                </TableCell>
+                <TableCell className="text-right">
+                  <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}>
+                    <Edit className="w-4 h-4 mr-2"/> CRM View
+                  </Button>
+                </TableCell>
+              </TableRow>
+            ))}
+          </TableBody>
+        </Table>
+        {filteredMembers.length === 0 && (
+          <div className="p-8 text-center text-black/40">No members found matching your search.</div>
+        )}
+      </div>
+
+      {/* Individual CRM View Modal */}
+      {isEditing && selectedMember && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsEditing(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b flex justify-between items-center bg-black/5">
+              <div>
+                <h2 className="text-xl font-bold flex items-center gap-3">
+                  {selectedMember.headshot ? (
+                    <img src={selectedMember.headshot} className="w-8 h-8 rounded-full object-cover" />
+                  ) : <Users className="w-6 h-6"/>}
+                  {selectedMember.full_name} — CRM View
+                </h2>
+                <div className="text-sm text-black/60 mt-1">{selectedMember.user_email}</div>
+              </div>
+              <button onClick={() => setIsEditing(false)} className="p-2 hover:bg-black/10 rounded-full">
+                <X className="w-5 h-5"/>
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-6 flex-1">
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">CRM Status</label>
+                  <select 
+                    className="w-full border rounded-lg px-3 py-2 text-sm"
+                    value={editForm.crm_status}
+                    onChange={(e) => setEditForm({...editForm, crm_status: e.target.value})}
+                  >
+                    <option value="prospect">Prospect</option>
+                    <option value="active">Active</option>
+                    <option value="at_risk">At Risk</option>
+                    <option value="churned">Churned</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Account Owner (Admin Email)</label>
+                  <Input 
+                    placeholder="admin@gainpower.org"
+                    value={editForm.crm_account_owner}
+                    onChange={(e) => setEditForm({...editForm, crm_account_owner: e.target.value})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Engagement Score (0-100)</label>
+                  <Input 
+                    type="number"
+                    min="0" max="100"
+                    value={editForm.engagement_score}
+                    onChange={(e) => setEditForm({...editForm, engagement_score: Number(e.target.value)})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Lifetime Value ($)</label>
+                  <Input 
+                    type="number"
+                    value={editForm.lifetime_value}
+                    onChange={(e) => setEditForm({...editForm, lifetime_value: Number(e.target.value)})}
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Internal CRM Notes</label>
+                <textarea 
+                  className="w-full border rounded-lg px-3 py-2 text-sm min-h-[100px] resize-y focus:outline-none focus:ring-2 focus:ring-black/10"
+                  placeholder="Add notes about outreach, health, financial status..."
+                  value={editForm.admin_notes}
+                  onChange={(e) => setEditForm({...editForm, admin_notes: e.target.value})}
+                />
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                <h4 className="font-bold text-blue-900 text-sm mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4"/> System Data (Read-only)</h4>
+                <div className="grid grid-cols-2 gap-4 text-sm text-blue-800/80">
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Plan</strong> {(selectedMember.membership_plan || 'free').replace('_', ' ')}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Expires</strong> {selectedMember.membership_expires_at ? new Date(selectedMember.membership_expires_at).toLocaleDateString() : 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Current Title</strong> {selectedMember.current_title || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Employer</strong> {selectedMember.current_employer || 'N/A'}</div>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 border-t bg-black/5 flex justify-end gap-3 rounded-b-2xl">
+              <Button variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+              <Button onClick={handleSave} className="gap-2" disabled={updateMemberMutation.isPending}>
+                {updateMemberMutation.isPending ? "Saving..." : <><Save className="w-4 h-4"/> Save CRM Data</>}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

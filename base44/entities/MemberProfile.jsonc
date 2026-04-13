@@ -191,6 +191,41 @@
     "membership_expires_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "crm_status": {
+      "type": "string",
+      "enum": [
+        "prospect",
+        "active",
+        "at_risk",
+        "churned"
+      ],
+      "default": "active"
+    },
+    "crm_account_owner": {
+      "type": "string"
+    },
+    "crm_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engagement_score": {
+      "type": "number",
+      "default": 0
+    },
+    "last_active_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "lifetime_value": {
+      "type": "number",
+      "default": 0
+    },
+    "total_spend": {
+      "type": "number",
+      "default": 0
     }
   },
   "required": [

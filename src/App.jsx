@@ -36,6 +36,7 @@ import Recommendations from './pages/Recommendations';
 import Apply from './pages/Apply';
 import PendingApproval from './pages/PendingApproval';
 import AdminAccessCodes from './pages/AdminAccessCodes';
+import AdminMembers from './pages/AdminMembers';
 import Referral from './pages/Referral';
 import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
@@ -278,6 +279,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminAccessCodes" element={
         <LayoutWrapper currentPageName="AdminAccessCodes">
           <AdminAccessCodes />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminMembers" element={
+        <LayoutWrapper currentPageName="AdminMembers">
+          <AdminMembers />
         </LayoutWrapper>
       } />
       <Route path="/Referral" element={
