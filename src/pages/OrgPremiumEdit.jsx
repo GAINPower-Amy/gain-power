@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Plus, Trash2, Save, ChevronLeft, Star, Lock, BookOpen, Quote } from "lucide-react";
+import VideoInput from "@/components/shared/VideoInput";
 import { Button } from "@/components/ui/button";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -98,12 +99,38 @@ export default function OrgPremiumEdit() {
   });
 
   // Testimonial state
-  const [tForm, setTForm] = useState({ quote: "", author_name: "", author_title: "", author_org: "", status: "published" });
+  const [tForm, setTForm] = useState({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "" });
   const [editingT, setEditingT] = useState(null);
+  const [tVideoFile, setTVideoFile] = useState(null);
+  const [tRecordedBlob, setTRecordedBlob] = useState(null);
+
+  const blobToBase64 = (blob) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
 
   const saveT = useMutation({
-    mutationFn: (data) => editingT ? base44.entities.Testimonial.update(editingT.id, data) : base44.entities.Testimonial.create({ ...data, org_id: orgId }),
-    onSuccess: () => { refetchT(); setEditingT(null); setTForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published" }); },
+    mutationFn: async (data) => {
+      let video_file_url = data.video_file_url || "";
+      const videoToUpload = tRecordedBlob || tVideoFile;
+      if (videoToUpload) {
+        const base64File = await blobToBase64(videoToUpload);
+        const uploadRes = await base44.integrations.Core.UploadFile({ file: base64File });
+        video_file_url = uploadRes.file_url;
+      }
+      
+      const payload = { ...data, video_file_url };
+      return editingT ? base44.entities.Testimonial.update(editingT.id, payload) : base44.entities.Testimonial.create({ ...payload, org_id: orgId });
+    },
+    onSuccess: () => { 
+      refetchT(); 
+      setEditingT(null); 
+      setTForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "" }); 
+      setTVideoFile(null);
+      setTRecordedBlob(null);
+    },
   });
 
   const deleteT = useMutation({
@@ -278,14 +305,30 @@ export default function OrgPremiumEdit() {
             <div className="space-y-3">
               <div className="grid md:grid-cols-2 gap-3">
                 <input value={tForm.author_org} onChange={e => setTForm({ ...tForm, author_org: e.target.value })} placeholder="Client Organization / Campaign Name *" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
-                <input value={tForm.quote} onChange={e => setTForm({ ...tForm, quote: e.target.value })} placeholder="Link to website or campaign (optional)" className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30" />
+                <textarea value={tForm.quote} onChange={e => setTForm({ ...tForm, quote: e.target.value })} placeholder="Testimonial Quote" rows={3} className="border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30 resize-none" />
               </div>
-              <div className="flex gap-2">
+              <div className="mt-4">
+                <label className="block text-xs font-semibold text-black/50 uppercase tracking-wide mb-2">Video Testimonial (Optional)</label>
+                <VideoInput 
+                  videoLink={tForm.video_link} 
+                  onVideoLinkChange={(val) => setTForm({ ...tForm, video_link: val })}
+                  videoFile={tVideoFile}
+                  onVideoFileChange={setTVideoFile}
+                  recordedBlob={tRecordedBlob}
+                  onRecordedBlobChange={setTRecordedBlob}
+                />
+              </div>
+              <div className="flex gap-2 mt-4">
                 <Button onClick={() => saveT.mutate({ ...tForm, author_name: tForm.author_org })} disabled={!tForm.author_org || saveT.isPending} className="bg-black text-white hover:bg-black/80 rounded-full text-xs font-bold uppercase tracking-wider gap-2">
-                  <Save className="w-3.5 h-3.5" /> {editingT ? "Save Changes" : "Add Client"}
+                  <Save className="w-3.5 h-3.5" /> {saveT.isPending ? "Saving..." : (editingT ? "Save Changes" : "Add Client")}
                 </Button>
                 {editingT && (
-                  <Button variant="ghost" onClick={() => { setEditingT(null); setTForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published" }); }} className="text-xs text-black/40">Cancel</Button>
+                  <Button variant="ghost" onClick={() => { 
+                    setEditingT(null); 
+                    setTForm({ quote: "", author_name: "", author_title: "", author_org: "", status: "published", video_link: "" }); 
+                    setTVideoFile(null);
+                    setTRecordedBlob(null);
+                  }} className="text-xs text-black/40">Cancel</Button>
                 )}
               </div>
             </div>
@@ -302,7 +345,18 @@ export default function OrgPremiumEdit() {
                     {t.quote && <p className="text-xs text-[#144fd9] truncate">{t.quote}</p>}
                   </div>
                   <div className="flex gap-2 shrink-0">
-                    <Button variant="outline" size="sm" className="rounded-full text-xs" onClick={() => { setEditingT(t); setTForm({ quote: t.quote || "", author_name: t.author_name, author_title: t.author_title || "", author_org: t.author_org || "", status: t.status }); }}>Edit</Button>
+                    <Button variant="outline" size="sm" className="rounded-full text-xs" onClick={() => { 
+                      setEditingT(t); 
+                      setTForm({ 
+                        quote: t.quote || "", 
+                        author_name: t.author_name, 
+                        author_title: t.author_title || "", 
+                        author_org: t.author_org || "", 
+                        status: t.status,
+                        video_link: t.video_link || "",
+                        video_file_url: t.video_file_url || ""
+                      }); 
+                    }}>Edit</Button>
                     <Button variant="ghost" size="sm" className="text-red-500 hover:text-red-700" onClick={() => deleteT.mutate(t.id)}><Trash2 className="w-4 h-4" /></Button>
                   </div>
                 </div>
