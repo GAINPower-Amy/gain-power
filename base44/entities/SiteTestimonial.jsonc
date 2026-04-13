@@ -37,13 +37,58 @@
       "type": "string",
       "enum": [
         "draft",
+        "pending",
         "published"
       ],
-      "default": "published"
+      "default": "pending"
     }
   },
   "required": [
     "quote",
     "author_name"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {}
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
 }

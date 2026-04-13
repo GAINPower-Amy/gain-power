@@ -5,6 +5,7 @@ import { Link } from "react-router-dom";
 import { ChevronLeft, Plus, Trash2, Edit, Save, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import VideoInput from "@/components/shared/VideoInput";
+import { toast } from "sonner";
 
 export default function AdminTestimonials() {
   const [user, setUser] = useState(null);
@@ -124,6 +125,19 @@ export default function AdminTestimonials() {
           <p className="text-black/50 text-sm mt-1">Manage testimonials shown on the home page</p>
         </div>
       </div>
+      
+      <div className="mb-8 p-4 bg-blue-50 border border-blue-100 rounded-xl flex items-center justify-between flex-wrap gap-4">
+        <div>
+          <p className="font-semibold text-blue-900 text-sm">Want to collect more testimonials?</p>
+          <p className="text-blue-700 text-xs mt-1">Share the submission form link with your community.</p>
+        </div>
+        <Button variant="outline" size="sm" className="bg-white" onClick={() => {
+          navigator.clipboard.writeText(window.location.origin + "/SubmitTestimonial");
+          toast.success("Link copied to clipboard!");
+        }}>
+          Copy Form Link
+        </Button>
+      </div>
 
       <div className="grid md:grid-cols-3 gap-8">
         <div className="md:col-span-1 space-y-4">
@@ -167,6 +181,7 @@ export default function AdminTestimonials() {
               <label className="block text-xs font-semibold text-black/50 uppercase tracking-wide mb-2">Status</label>
               <select value={form.status} onChange={e => setForm({ ...form, status: e.target.value })} className="w-full border border-black/10 rounded-xl px-4 py-3 text-sm focus:outline-none focus:border-black/30">
                 <option value="published">Published</option>
+                <option value="pending">Pending</option>
                 <option value="draft">Draft</option>
               </select>
             </div>
@@ -234,7 +249,7 @@ export default function AdminTestimonials() {
                       <p className="text-xs text-black/40">{[t.author_title, t.author_org].filter(Boolean).join(", ")}</p>
                     )}
                     <div className="flex items-center gap-2 mt-2">
-                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.status === 'published' ? 'bg-green-50 text-green-700' : 'bg-yellow-50 text-yellow-700'}`}>
+                      <span className={`text-[10px] font-bold uppercase px-2 py-0.5 rounded-full ${t.status === 'published' ? 'bg-green-50 text-green-700' : t.status === 'pending' ? 'bg-yellow-50 text-yellow-700' : 'bg-black/5 text-black/50'}`}>
                         {t.status}
                       </span>
                       {(t.video_link || t.video_file_url) && (
