@@ -64,6 +64,12 @@
     "vote_count": {
       "type": "number",
       "default": 0
+    },
+    "supporting_evidence_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
     }
   },
   "required": [

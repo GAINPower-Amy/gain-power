@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, CheckCircle, Lock } from "lucide-react";
+import { Trophy, CheckCircle, Lock, Upload, ChevronRight, ChevronLeft, Loader2, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 export default function AwardNominate() {
@@ -10,6 +10,8 @@ export default function AwardNominate() {
   const [memberProfile, setMemberProfile] = useState(null);
   const [selectedProgram, setSelectedProgram] = useState(null);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const [step, setStep] = useState(1);
+  const [files, setFiles] = useState([]);
   const [form, setForm] = useState({
     nominee_type: "member",
     nominee_name: "",
@@ -42,21 +44,52 @@ export default function AwardNominate() {
     enabled: !!selectedProgram,
   });
 
+  const blobToBase64 = (blob) => new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onloadend = () => resolve(reader.result);
+    reader.onerror = reject;
+    reader.readAsDataURL(blob);
+  });
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!selectedProgram || !selectedCategory) return;
     setSubmitting(true);
-    await base44.entities.AwardNomination.create({
-      ...form,
-      program_id: selectedProgram.id,
-      category_id: selectedCategory.id,
-      category_name: selectedCategory.name,
-      nominator_email: user.email,
-      nominator_name: user.full_name,
-      status: "pending",
-    });
-    setSubmitted(true);
-    setSubmitting(false);
+    
+    const supporting_evidence_urls = [];
+    try {
+      for (const file of files) {
+        const base64File = await blobToBase64(file);
+        const uploadRes = await base44.integrations.Core.UploadFile({ file: base64File });
+        supporting_evidence_urls.push(uploadRes.file_url);
+      }
+
+      await base44.entities.AwardNomination.create({
+        ...form,
+        program_id: selectedProgram.id,
+        category_id: selectedCategory.id,
+        category_name: selectedCategory.name,
+        nominator_email: user.email,
+        nominator_name: user.full_name,
+        status: "pending",
+        supporting_evidence_urls,
+      });
+      setSubmitted(true);
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const handleFileChange = (e) => {
+    if (e.target.files) {
+      setFiles((prev) => [...prev, ...Array.from(e.target.files)]);
+    }
+  };
+
+  const removeFile = (index) => {
+    setFiles((prev) => prev.filter((_, i) => i !== index));
   };
 
   if (submitted) {
@@ -73,6 +106,8 @@ export default function AwardNominate() {
             setSubmitted(false);
             setForm({ nominee_type: "member", nominee_name: "", nominee_email: "", nominee_org: "", statement: "", is_self_nomination: false });
             setSelectedCategory(null);
+            setStep(1);
+            setFiles([]);
           }} className="mt-8 bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none px-8 text-xs font-black uppercase tracking-wider">
             Nominate Someone Else
           </Button>
@@ -131,107 +166,153 @@ export default function AwardNominate() {
               <p className="text-xs text-white/20 mt-1">Check back when the next cycle opens.</p>
             </div>
           ) : (
-            <form onSubmit={handleSubmit} className="space-y-8">
-              {/* Select Program */}
-              <div>
-                <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Cycle</label>
-                <div className="space-y-2">
-                  {programs.map(p => (
-                    <button type="button" key={p.id}
-                      onClick={() => { setSelectedProgram(p); setSelectedCategory(null); }}
-                      className={`w-full text-left p-4 border-2 transition-colors ${selectedProgram?.id === p.id ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
-                      <p className="font-black text-sm uppercase text-white">{p.title}</p>
-                      {p.description && <p className="text-xs text-white/40 mt-0.5">{p.description}</p>}
-                    </button>
-                  ))}
-                </div>
+            <div className="space-y-8">
+              {/* Progress Bar */}
+              <div className="flex items-center gap-4 mb-8">
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full font-black text-xs ${step >= 1 ? "bg-[#BFFA30] text-black" : "bg-white/10 text-white/40"}`}>1</div>
+                <div className={`h-1 flex-1 ${step >= 2 ? "bg-[#BFFA30]" : "bg-white/10"}`} />
+                <div className={`flex items-center justify-center w-8 h-8 rounded-full font-black text-xs ${step >= 2 ? "bg-[#BFFA30] text-black" : "bg-white/10 text-white/40"}`}>2</div>
               </div>
 
-              {/* Select Category */}
-              {selectedProgram && (
-                <div>
-                  <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Category</label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {categories.map(c => (
-                      <button type="button" key={c.id}
-                        onClick={() => setSelectedCategory(c)}
-                        className={`text-left p-3 border-2 transition-colors ${selectedCategory?.id === c.id ? "border-[#F720BB] bg-[#F720BB]/10" : "border-white/10 hover:border-white/30"}`}>
-                        <p className="font-black text-xs uppercase text-white">{c.name}</p>
-                        {c.description && <p className="text-[10px] text-white/40 mt-0.5">{c.description}</p>}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-              )}
-
-              {/* Nominee Details */}
-              {selectedCategory && (
-                <>
-                  <div>
-                    <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Who are you nominating?</label>
-                    <div className="flex gap-2 mb-4">
-                      {(selectedCategory.nominee_type === "member" || selectedCategory.nominee_type === "either") && (
-                        <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "member" }))}
-                          className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "member" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
-                          A Person
-                        </button>
-                      )}
-                      {(selectedCategory.nominee_type === "organization" || selectedCategory.nominee_type === "either") && (
-                        <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "organization" }))}
-                          className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "organization" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
-                          An Organization
-                        </button>
-                      )}
-                    </div>
-                  </div>
-
-                  <div className="space-y-4">
+              <form onSubmit={handleSubmit} className="space-y-8">
+                {step === 1 && (
+                  <div className="space-y-8">
+                    {/* Select Program */}
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Full Name *" : "Organization Name *"}</label>
-                      <input required value={form.nominee_name} onChange={e => setForm(f => ({ ...f, nominee_name: e.target.value }))}
-                        placeholder={form.nominee_type === "member" ? "Jane Smith" : "Organizing for America"}
-                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
+                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Cycle</label>
+                      <div className="space-y-2">
+                        {programs.map(p => (
+                          <button type="button" key={p.id}
+                            onClick={() => { setSelectedProgram(p); setSelectedCategory(null); }}
+                            className={`w-full text-left p-4 border-2 transition-colors ${selectedProgram?.id === p.id ? "border-[#BFFA30] bg-[#BFFA30]/10" : "border-white/10 hover:border-white/30"}`}>
+                            <p className="font-black text-sm uppercase text-white">{p.title}</p>
+                            {p.description && <p className="text-xs text-white/40 mt-0.5">{p.description}</p>}
+                          </button>
+                        ))}
+                      </div>
                     </div>
 
-                    <div>
-                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Email (optional)" : "Contact Email (optional)"}</label>
-                      <input value={form.nominee_email} onChange={e => setForm(f => ({ ...f, nominee_email: e.target.value }))}
-                        type="email" placeholder="nominee@example.com"
-                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
-                    </div>
-
-                    {form.nominee_type === "member" && (
+                    {/* Select Category */}
+                    {selectedProgram && (
                       <div>
-                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Organization / Employer</label>
-                        <input value={form.nominee_org} onChange={e => setForm(f => ({ ...f, nominee_org: e.target.value }))}
-                          placeholder="Their current employer or campaign"
-                          className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Award Category</label>
+                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                          {categories.map(c => (
+                            <button type="button" key={c.id}
+                              onClick={() => setSelectedCategory(c)}
+                              className={`text-left p-3 border-2 transition-colors ${selectedCategory?.id === c.id ? "border-[#F720BB] bg-[#F720BB]/10" : "border-white/10 hover:border-white/30"}`}>
+                              <p className="font-black text-xs uppercase text-white">{c.name}</p>
+                              {c.description && <p className="text-[10px] text-white/40 mt-0.5">{c.description}</p>}
+                            </button>
+                          ))}
+                        </div>
                       </div>
                     )}
 
+                    <Button type="button" onClick={() => setStep(2)} disabled={!selectedProgram || !selectedCategory}
+                      className="w-full bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
+                      Next Step <ChevronRight className="w-4 h-4 ml-2" />
+                    </Button>
+                  </div>
+                )}
+
+                {step === 2 && selectedCategory && (
+                  <div className="space-y-8">
                     <div>
-                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Why do they deserve this award? *</label>
-                      <textarea required value={form.statement} onChange={e => setForm(f => ({ ...f, statement: e.target.value }))}
-                        rows={5} placeholder="Tell us about their impact, accomplishments, and why they stand out..."
-                        className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30] resize-none" />
-                      <p className="text-[10px] text-white/20 mt-1">Minimum 100 characters. Be specific about impact.</p>
+                      <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>Who are you nominating?</label>
+                      <div className="flex gap-2 mb-4">
+                        {(selectedCategory.nominee_type === "member" || selectedCategory.nominee_type === "either") && (
+                          <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "member" }))}
+                            className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "member" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
+                            A Person
+                          </button>
+                        )}
+                        {(selectedCategory.nominee_type === "organization" || selectedCategory.nominee_type === "either") && (
+                          <button type="button" onClick={() => setForm(f => ({ ...f, nominee_type: "organization" }))}
+                            className={`flex-1 py-2 text-xs font-black uppercase border-2 transition-colors ${form.nominee_type === "organization" ? "border-[#BFFA30] bg-[#BFFA30] text-black" : "border-white/20 text-white/50"}`}>
+                            An Organization
+                          </button>
+                        )}
+                      </div>
                     </div>
 
-                    <label className="flex items-center gap-3 cursor-pointer">
-                      <input type="checkbox" checked={form.is_self_nomination}
-                        onChange={e => setForm(f => ({ ...f, is_self_nomination: e.target.checked }))}
-                        className="w-4 h-4" />
-                      <span className="text-xs text-white/50">This is a self-nomination</span>
-                    </label>
-                  </div>
+                    <div className="space-y-4">
+                      <div>
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Full Name *" : "Organization Name *"}</label>
+                        <input required value={form.nominee_name} onChange={e => setForm(f => ({ ...f, nominee_name: e.target.value }))}
+                          placeholder={form.nominee_type === "member" ? "Jane Smith" : "Organizing for America"}
+                          className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
+                      </div>
 
-                  <Button type="submit" disabled={submitting || !form.nominee_name || !form.statement}
-                    className="w-full bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
-                    {submitting ? "Submitting..." : "Submit Nomination →"}
-                  </Button>
-                </>
-              )}
-            </form>
+                      <div>
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">{form.nominee_type === "member" ? "Email (optional)" : "Contact Email (optional)"}</label>
+                        <input value={form.nominee_email} onChange={e => setForm(f => ({ ...f, nominee_email: e.target.value }))}
+                          type="email" placeholder="nominee@example.com"
+                          className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
+                      </div>
+
+                      {form.nominee_type === "member" && (
+                        <div>
+                          <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Organization / Employer</label>
+                          <input value={form.nominee_org} onChange={e => setForm(f => ({ ...f, nominee_org: e.target.value }))}
+                            placeholder="Their current employer or campaign"
+                            className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30]" />
+                        </div>
+                      )}
+
+                      <div>
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Why do they deserve this award? *</label>
+                        <textarea required value={form.statement} onChange={e => setForm(f => ({ ...f, statement: e.target.value }))}
+                          rows={5} placeholder="Tell us about their impact, accomplishments, and why they stand out..."
+                          className="w-full border border-white/20 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/20 focus:outline-none focus:border-[#BFFA30] resize-none" />
+                        <p className="text-[10px] text-white/20 mt-1">Minimum 100 characters. Be specific about impact.</p>
+                      </div>
+
+                      <div>
+                        <label className="block text-[10px] font-black uppercase tracking-[0.3em] text-white/40 mb-2">Supporting Evidence (Files)</label>
+                        <label className="flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-white/20 hover:border-[#BFFA30] bg-white/5 cursor-pointer transition-colors">
+                          <div className="flex flex-col items-center justify-center pt-5 pb-6">
+                            <Upload className="w-6 h-6 text-white/40 mb-2" />
+                            <p className="text-sm text-white/50">Click to upload files</p>
+                          </div>
+                          <input type="file" multiple className="hidden" onChange={handleFileChange} />
+                        </label>
+                        {files.length > 0 && (
+                          <div className="mt-3 space-y-2">
+                            {files.map((file, index) => (
+                              <div key={index} className="flex items-center justify-between bg-white/10 p-2 text-sm rounded">
+                                <span className="truncate flex-1">{file.name}</span>
+                                <button type="button" onClick={() => removeFile(index)} className="text-red-400 hover:text-red-300 ml-3">
+                                  <X className="w-4 h-4" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
+                      <label className="flex items-center gap-3 cursor-pointer">
+                        <input type="checkbox" checked={form.is_self_nomination}
+                          onChange={e => setForm(f => ({ ...f, is_self_nomination: e.target.checked }))}
+                          className="w-4 h-4" />
+                        <span className="text-xs text-white/50">This is a self-nomination</span>
+                      </label>
+                    </div>
+
+                    <div className="flex gap-4">
+                      <Button type="button" variant="outline" onClick={() => setStep(1)}
+                        className="flex-1 bg-transparent border-white/20 text-white hover:bg-white/10 rounded-none py-4 text-xs font-black uppercase tracking-wider">
+                        <ChevronLeft className="w-4 h-4 mr-2" /> Back
+                      </Button>
+                      <Button type="submit" disabled={submitting || !form.nominee_name || !form.statement}
+                        className="flex-[2] bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none py-4 text-xs font-black uppercase tracking-wider disabled:opacity-50">
+                        {submitting ? <Loader2 className="w-4 h-4 animate-spin mx-auto" /> : "Submit Nomination"}
+                      </Button>
+                    </div>
+                  </div>
+                )}
+              </form>
+            </div>
           )
         )}
       </div>
