@@ -4,6 +4,7 @@ import { createPageUrl } from "../../utils";
 import { MapPin, Clock, Briefcase, Building2 } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
+import ContentSocialShare from "./ContentSocialShare";
 
 const EMPLOYMENT_LABELS = {
   full_time: "Full-Time",
@@ -62,11 +63,28 @@ export default function JobCard({ job }) {
             </p>
           )}
         </div>
-        {job.featured && (
-          <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider h-fit shrink-0">
-            Featured
-          </span>
-        )}
+        <div className="flex flex-col items-end gap-2 shrink-0">
+          {job.featured && (
+            <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+              Featured
+            </span>
+          )}
+          <div onClick={(e) => e.preventDefault()}>
+            <ContentSocialShare 
+              title={job.title} 
+              subtitle={job.org_name} 
+              image={job.share_image || job.org_logo} 
+              badgeText="HIRING NOW" 
+              accentColor="#144fd9" 
+              shareText={`Check out this job opportunity: ${job.title} at ${job.org_name} on GAIN Power.`} 
+              shareUrl={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}`}
+              variant="ghost"
+              size="icon"
+              showText={false}
+              className="h-8 w-8 text-black/40 hover:text-black hover:bg-black/5 rounded-full"
+            />
+          </div>
+        </div>
       </div>
     </Link>
   );

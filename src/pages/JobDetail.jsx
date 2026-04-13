@@ -16,7 +16,7 @@ import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
-import ShareButton from "../components/shared/ShareButton";
+import ContentSocialShare from "../components/shared/ContentSocialShare";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -238,7 +238,16 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
           <Bookmark className={`w-4 h-4 mr-1.5 ${bookmarked ? "fill-black" : ""}`} />
           {bookmarked ? "Saved" : "Save"}
         </Button>
-        <ShareButton className="rounded-full" title={job.title} url={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}`} />
+        <ContentSocialShare 
+          title={job.title} 
+          subtitle={job.org_name} 
+          image={job.share_image || job.org_logo} 
+          badgeText="HIRING NOW" 
+          accentColor="#144fd9" 
+          shareText={`Check out this job opportunity: ${job.title} at ${job.org_name} on GAIN Power.`} 
+          shareUrl={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}`} 
+          className="rounded-full" 
+        />
       </div>
 
       {job.description && (

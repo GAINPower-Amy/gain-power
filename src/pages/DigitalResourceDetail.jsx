@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import ContentSocialShare from "../components/shared/ContentSocialShare";
 
 export default function DigitalResourceDetail() {
   const params = new URLSearchParams(window.location.search);
@@ -137,6 +138,18 @@ export default function DigitalResourceDetail() {
             <p className="text-center text-xs text-black/40 mt-4 flex items-center justify-center gap-1">
               <Lock className="w-3 h-3" /> Secure payment processing
             </p>
+            <div className="mt-4">
+              <ContentSocialShare 
+                title={resource.title} 
+                subtitle={resource.creator_name ? `By ${resource.creator_name}` : ""} 
+                image={resource.cover_image} 
+                badgeText={resource.category?.replace(/_/g, " ") || "RESOURCE"} 
+                accentColor="#bffa30" 
+                shareText={`Check out this digital resource: ${resource.title} on GAIN Power.`} 
+                shareUrl={window.location.href} 
+                className="w-full bg-white text-black border-black/10 hover:bg-black/5" 
+              />
+            </div>
           </div>
         </div>
       </div>
