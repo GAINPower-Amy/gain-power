@@ -58,6 +58,7 @@ import DigitalResourceDetail from './pages/DigitalResourceDetail';
 import SubmitDigitalResource from './pages/SubmitDigitalResource';
 import MyDigitalProducts from './pages/MyDigitalProducts';
 import AdminDigitalResources from './pages/AdminDigitalResources';
+import AdminTestimonials from './pages/AdminTestimonials';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -345,6 +346,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminDigitalResources" element={
         <LayoutWrapper currentPageName="AdminDigitalResources">
           <AdminDigitalResources />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminTestimonials" element={
+        <LayoutWrapper currentPageName="AdminTestimonials">
+          <AdminTestimonials />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

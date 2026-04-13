@@ -16,6 +16,7 @@ import NewsletterFeed from "../components/home/NewsletterFeed";
 import CareerCenterFeed from "../components/home/CareerCenterFeed";
 import SpotlightsSection from "../components/home/SpotlightsSection";
 import TrendingSection from "../components/home/TrendingSection";
+import TestimonialStrip from "../components/home/TestimonialStrip";
 import ThoughtLeadershipFeed from "../components/home/ThoughtLeadershipFeed";
 
 export default function Home() {
@@ -320,6 +321,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* ── TESTIMONIALS STRIP ── */}
+      <TestimonialStrip />
 
       {/* ── VALUES STRIP ── */}
       <section className="mt-20 overflow-hidden">
