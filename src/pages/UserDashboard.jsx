@@ -7,6 +7,7 @@ import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, Fold
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Download } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import OrgCard from "../components/shared/OrgCard";
 import JobCard from "../components/shared/JobCard";
@@ -64,6 +65,14 @@ export default function UserDashboard() {
   const { data: myMemberships = [] } = useQuery({
     queryKey: ["user-memberships", user?.email],
     queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  const { data: myNominations = [] } = useQuery({
+    queryKey: ["user-nominations", user?.email],
+    queryFn: () => base44.entities.AwardNomination.filter({ 
+      $or: [{ nominator_email: user.email }, { nominee_email: user.email }] 
+    }),
     enabled: !!user,
   });
 
@@ -169,6 +178,9 @@ export default function UserDashboard() {
           </TabsTrigger>
           <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Building2 className="w-4 h-4 mr-1.5" /> My Directory Pages
+          </TabsTrigger>
+          <TabsTrigger value="nominations" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Trophy className="w-4 h-4 mr-1.5" /> My Nominations ({myNominations.length})
           </TabsTrigger>
         </TabsList>
 
@@ -279,6 +291,54 @@ export default function UserDashboard() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {myOrgs.map((org) => <OrgCard key={org.id} org={org} />)}
+            </div>
+          )}
+        </TabsContent>
+
+        <TabsContent value="nominations" className="py-6">
+          {myNominations.length === 0 ? (
+            <div className="text-center py-12 text-black/30">
+              <Trophy className="w-10 h-10 mx-auto mb-3 opacity-20" />
+              <p>You don't have any award nominations yet.</p>
+            </div>
+          ) : (
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {myNominations.map((nom) => (
+                <div key={nom.id} className="border border-black/10 p-5 rounded-2xl flex flex-col justify-between h-full bg-white">
+                  <div>
+                    <div className="flex justify-between items-start mb-3">
+                      <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-1 rounded-full ${nom.status === "approved" ? "bg-green-100 text-green-700" : nom.status === "rejected" ? "bg-red-100 text-red-600" : "bg-orange-100 text-orange-700"}`}>
+                        {nom.status}
+                      </span>
+                    </div>
+                    <h3 className="font-bold text-lg mb-1">{nom.nominee_name}</h3>
+                    <p className="text-sm font-medium text-[#144fd9] mb-3">{nom.category_name}</p>
+                    <p className="text-xs text-black/60 mb-2 line-clamp-3">{nom.statement}</p>
+                  </div>
+                  <div className="mt-4 pt-4 border-t border-black/10 flex gap-2">
+                    <Button 
+                      variant="outline" 
+                      className="w-full gap-2 text-xs font-bold uppercase"
+                      onClick={async () => {
+                        try {
+                          const res = await base44.functions.invoke("exportAwardCertificate", { nomination_id: nom.id }, { responseType: 'blob' });
+                          const url = window.URL.createObjectURL(new Blob([res.data]));
+                          const a = document.createElement('a');
+                          a.href = url;
+                          a.download = `Certificate_${nom.nominee_name.replace(/\s+/g, '_')}.pdf`;
+                          document.body.appendChild(a);
+                          a.click();
+                          a.remove();
+                        } catch (err) {
+                          console.error("Export error:", err);
+                        }
+                      }}
+                    >
+                      <Download className="w-4 h-4" /> Export Certificate
+                    </Button>
+                  </div>
+                </div>
+              ))}
             </div>
           )}
         </TabsContent>
