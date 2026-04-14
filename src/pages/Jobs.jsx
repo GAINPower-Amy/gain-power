@@ -1,4 +1,4 @@
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Briefcase, MapPin, Building2, ExternalLink, Search } from "lucide-react";
@@ -6,7 +6,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import CareerCenterFeed from "../components/home/CareerCenterFeed";
+
 import JobAlertModal from "../components/jobs/JobAlertModal";
 import { Bell } from "lucide-react";
 
@@ -98,7 +98,7 @@ export default function Jobs() {
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
   const [user, setUser] = useState(null);
 
-  React.useEffect(() => {
+  useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
@@ -156,9 +156,6 @@ export default function Jobs() {
       return true;
     });
   }, [internalJobs, search, locationFilter, employmentFilter, tagFilter]);
-
-  const internalBoardJobs = filtered.filter(j => j.source !== "career_center");
-  const dncJobs = filtered.filter(j => j.source === "career_center");
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -272,35 +269,24 @@ export default function Jobs() {
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
             </div>
-          ) : internalBoardJobs.length > 0 ? (
+          ) : filtered.length > 0 ? (
             <>
               <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">
-                Posted on GAIN Power ({internalBoardJobs.length})
+                All Jobs ({filtered.length})
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-                {internalBoardJobs.map(job => <JobCard key={job.id} job={job} />)}
+                {filtered.map(job => <JobCard key={job.id} job={job} />)}
               </div>
             </>
-          ) : null}
-
-          {/* DNC Jobs Section */}
-          {!isLoading && dncJobs.length > 0 && (
-            <>
-              <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">
-                Democratic National Committee Jobs ({dncJobs.length})
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-                {dncJobs.map(job => <JobCard key={job.id} job={job} />)}
-              </div>
-            </>
+          ) : (
+            <div className="text-center py-12">
+              <p className="text-black/50">No jobs found matching your filters.</p>
+            </div>
           )}
         </div>
       )}
 
-      {/* Career Center Section */}
-      <div className="mt-8 border border-black/10 rounded-2xl p-6 md:p-8 bg-white">
-        <CareerCenterFeed />
-      </div>
+
 
       <JobAlertModal 
         isOpen={isAlertModalOpen}
