@@ -94,17 +94,29 @@ export default function EventCard({ event }) {
               Featured
             </span>
           )}
-          <button
-            onClick={handleRsvp}
-            className={`flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
-              rsvpStatus === "going"
-                ? "bg-green-500 text-white border-green-500"
-                : "border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white"
-            }`}
-          >
-            <CheckCircle className="w-3 h-3" />
-            {rsvpStatus === "going" ? "Going" : "RSVP"}
-          </button>
+          {event.registration_link ? (
+            <a
+              href={event.registration_link}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={(e) => e.stopPropagation()}
+              className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white transition-all"
+            >
+              Register
+            </a>
+          ) : (
+            <button
+              onClick={handleRsvp}
+              className={`flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                rsvpStatus === "going"
+                  ? "bg-green-500 text-white border-green-500"
+                  : "border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white"
+              }`}
+            >
+              <CheckCircle className="w-3 h-3" />
+              {rsvpStatus === "going" ? "Going" : "RSVP"}
+            </button>
+          )}
         </div>
       </div>
     </Link>
