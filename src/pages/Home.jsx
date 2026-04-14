@@ -13,7 +13,6 @@ import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import NewsletterFeed from "../components/home/NewsletterFeed";
-import CareerCenterFeed from "../components/home/CareerCenterFeed";
 import SpotlightsSection from "../components/home/SpotlightsSection";
 import TrendingSection from "../components/home/TrendingSection";
 import TestimonialStrip from "../components/home/TestimonialStrip";
@@ -213,8 +212,26 @@ export default function Home() {
 
       {/* ── JOBS + EVENTS side by side ── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20 grid md:grid-cols-2 gap-12">
-        {/* Jobs — YM Career Center feed */}
-        <CareerCenterFeed />
+        {/* Jobs */}
+        <div>
+          <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Open Roles</p>
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Latest Jobs</h2>
+            </div>
+            <Link
+              to={createPageUrl("Jobs")}
+              className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+            >
+              All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+          <div className="space-y-3">
+            {jobs.map((job) => (
+              <JobCard key={job.id} job={job} />
+            ))}
+          </div>
+        </div>
 
         {/* Events */}
         {events.length > 0 && (
