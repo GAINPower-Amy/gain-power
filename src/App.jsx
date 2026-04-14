@@ -67,6 +67,7 @@ import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
 import OrgAnalytics from './pages/OrgAnalytics';
+import PersonalizedFeed from './pages/PersonalizedFeed';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -395,6 +396,11 @@ const AuthenticatedApp = () => {
       <Route path="/OrgAnalytics" element={
         <LayoutWrapper currentPageName="OrgAnalytics">
           <OrgAnalytics />
+        </LayoutWrapper>
+      } />
+      <Route path="/PersonalizedFeed" element={
+        <LayoutWrapper currentPageName="PersonalizedFeed">
+          <PersonalizedFeed />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
