@@ -8,7 +8,8 @@ import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 
 import JobAlertModal from "../components/jobs/JobAlertModal";
-import { Bell } from "lucide-react";
+import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
+import { Bell, X } from "lucide-react";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -87,14 +88,32 @@ function JobCard({ job }) {
 
 export default function Jobs() {
   const [search, setSearch] = useState("");
-  const [locationFilter, setLocationFilter] = useState("all");
-  const [employmentFilter, setEmploymentFilter] = useState("all");
-  const [tagFilter, setTagFilter] = useState("all");
-  const [jobFunctionFilter, setJobFunctionFilter] = useState("all");
-  const [orgTypeFilter, setOrgTypeFilter] = useState("all");
-  const [salaryFilter, setSalaryFilter] = useState("all");
+  const [selectedLocations, setSelectedLocations] = useState([]);
+  const [selectedEmploymentTypes, setSelectedEmploymentTypes] = useState([]);
+  const [selectedTags, setSelectedTags] = useState([]);
+  const [selectedJobFunctions, setSelectedJobFunctions] = useState([]);
+  const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
+  const [selectedSalaries, setSelectedSalaries] = useState([]);
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
   const [user, setUser] = useState(null);
+
+  const toggleLocation = (val) => setSelectedLocations((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+  const toggleEmploymentType = (val) => setSelectedEmploymentTypes((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+  const toggleTag = (val) => setSelectedTags((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+  const toggleJobFunction = (val) => setSelectedJobFunctions((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+  const toggleOrgType = (val) => setSelectedOrgTypes((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+  const toggleSalary = (val) => setSelectedSalaries((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
+
+  const resetFilters = () => {
+    setSelectedLocations([]);
+    setSelectedEmploymentTypes([]);
+    setSelectedTags([]);
+    setSelectedJobFunctions([]);
+    setSelectedOrgTypes([]);
+    setSelectedSalaries([]);
+  };
+
+  const activeFiltersCount = selectedLocations.length + selectedEmploymentTypes.length + selectedTags.length + selectedJobFunctions.length + selectedOrgTypes.length + selectedSalaries.length;
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -112,35 +131,60 @@ export default function Jobs() {
         job.tags.forEach(t => tags.add(t));
       }
     });
-    return Array.from(tags).sort();
+    return Array.from(tags).sort().map(t => ({ value: t, label: t }));
   }, [internalJobs]);
 
   const allJobFunctions = useMemo(() => {
     const fns = new Set();
     internalJobs.forEach(j => j.job_function && fns.add(j.job_function));
-    return Array.from(fns).sort();
+    return Array.from(fns).sort().map(f => ({ value: f, label: f }));
   }, [internalJobs]);
 
   const allOrgTypes = useMemo(() => {
     const orgs = new Set();
     internalJobs.forEach(j => j.organization_type && orgs.add(j.organization_type));
-    return Array.from(orgs).sort();
+    return Array.from(orgs).sort().map(o => ({ value: o, label: o }));
   }, [internalJobs]);
+
+  const locationOptions = [
+    { value: "remote", label: "Remote" },
+    { value: "hybrid", label: "Hybrid" },
+    { value: "on_site", label: "On-Site" }
+  ];
+
+  const employmentTypeOptions = [
+    { value: "full_time", label: "Full-Time" },
+    { value: "part_time", label: "Part-Time" },
+    { value: "contract", label: "Contract" },
+    { value: "fellowship", label: "Fellowship" },
+    { value: "intern", label: "Internship" }
+  ];
+
+  const salaryOptions = [
+    { value: "under_50k", label: "Under $50k" },
+    { value: "50k_100k", label: "$50k - $100k" },
+    { value: "100k_150k", label: "$100k - $150k" },
+    { value: "over_150k", label: "Over $150k" }
+  ];
 
   const filtered = useMemo(() => {
     return internalJobs.filter(j => {
-      if (locationFilter !== "all" && j.location_type !== locationFilter) return false;
-      if (employmentFilter !== "all" && j.employment_type !== employmentFilter) return false;
-      if (tagFilter !== "all" && (!j.tags || !j.tags.includes(tagFilter))) return false;
-      if (jobFunctionFilter !== "all" && j.job_function !== jobFunctionFilter) return false;
-      if (orgTypeFilter !== "all" && j.organization_type !== orgTypeFilter) return false;
+      if (selectedLocations.length > 0 && !selectedLocations.includes(j.location_type)) return false;
+      if (selectedEmploymentTypes.length > 0 && !selectedEmploymentTypes.includes(j.employment_type)) return false;
+      if (selectedTags.length > 0 && (!j.tags || !selectedTags.some(t => j.tags.includes(t)))) return false;
+      if (selectedJobFunctions.length > 0 && !selectedJobFunctions.includes(j.job_function)) return false;
+      if (selectedOrgTypes.length > 0 && !selectedOrgTypes.includes(j.organization_type)) return false;
       
-      if (salaryFilter !== "all") {
+      if (selectedSalaries.length > 0) {
         const from = parseFloat(j.salary_range_from) || 0;
-        if (salaryFilter === "under_50k" && (from === 0 || from >= 50000)) return false;
-        if (salaryFilter === "50k_100k" && (from < 50000 || from > 100000)) return false;
-        if (salaryFilter === "100k_150k" && (from < 100000 || from > 150000)) return false;
-        if (salaryFilter === "over_150k" && from <= 150000) return false;
+        const matchesSalary = selectedSalaries.some(s => {
+          if (s === "under_50k" && from > 0 && from < 50000) return true;
+          if (s === "50k_100k" && from >= 50000 && from <= 100000) return true;
+          if (s === "100k_150k" && from >= 100000 && from <= 150000) return true;
+          if (s === "over_150k" && from > 150000) return true;
+          return false;
+        });
+        if (!matchesSalary) return false;
       }
 
       if (search.trim()) {
@@ -153,7 +197,7 @@ export default function Jobs() {
       }
       return true;
     });
-  }, [internalJobs, search, locationFilter, employmentFilter, tagFilter]);
+  }, [internalJobs, search, selectedLocations, selectedEmploymentTypes, selectedTags, selectedJobFunctions, selectedOrgTypes, selectedSalaries]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -180,111 +224,73 @@ export default function Jobs() {
         </div>
       </div>
 
-      {/* Internal Jobs Section */}
-      {(isLoading || internalJobs.length > 0) && (
-        <div className="mb-12">
-          <div className="flex flex-col sm:flex-row gap-3 mb-5 flex-wrap">
-            <div className="relative flex-1 min-w-[200px]">
-              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-              <Input
-                placeholder="Search jobs, organizations, locations…"
-                value={search}
-                onChange={e => setSearch(e.target.value)}
-                className="pl-9"
-              />
-            </div>
-            <select
-              value={locationFilter}
-              onChange={e => setLocationFilter(e.target.value)}
-              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
-            >
-              <option value="all">All Locations</option>
-              <option value="remote">Remote</option>
-              <option value="hybrid">Hybrid</option>
-              <option value="on_site">On-Site</option>
-            </select>
-            <select
-              value={employmentFilter}
-              onChange={e => setEmploymentFilter(e.target.value)}
-              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
-            >
-              <option value="all">All Job Types</option>
-              <option value="full_time">Full-Time</option>
-              <option value="part_time">Part-Time</option>
-              <option value="contract">Contract</option>
-              <option value="fellowship">Fellowship</option>
-              <option value="intern">Internship</option>
-            </select>
-            {allTags.length > 0 && (
-              <select
-                value={tagFilter}
-                onChange={e => setTagFilter(e.target.value)}
-                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20 max-w-[200px]"
-              >
-                <option value="all">All Tags</option>
-                {allTags.map(tag => (
-                  <option key={tag} value={tag}>{tag}</option>
-                ))}
-              </select>
-            )}
-            
-            {allJobFunctions.length > 0 && (
-              <select
-                value={jobFunctionFilter}
-                onChange={e => setJobFunctionFilter(e.target.value)}
-                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
-              >
-                <option value="all">All Job Functions</option>
-                {allJobFunctions.map(f => <option key={f} value={f}>{f}</option>)}
-              </select>
-            )}
-
-            {allOrgTypes.length > 0 && (
-              <select
-                value={orgTypeFilter}
-                onChange={e => setOrgTypeFilter(e.target.value)}
-                className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
-              >
-                <option value="all">All Org Types</option>
-                {allOrgTypes.map(o => <option key={o} value={o}>{o}</option>)}
-              </select>
-            )}
-
-            <select
-              value={salaryFilter}
-              onChange={e => setSalaryFilter(e.target.value)}
-              className="border border-input rounded-md px-3 py-2 text-sm bg-background focus:outline-none focus:ring-2 focus:ring-black/20"
-            >
-              <option value="all">All Salaries</option>
-              <option value="under_50k">Under $50k</option>
-              <option value="50k_100k">$50k - $100k</option>
-              <option value="100k_150k">$100k - $150k</option>
-              <option value="over_150k">Over $150k</option>
-            </select>
-          </div>
-
-          {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {Array.from({ length: 3 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
-            </div>
-          ) : filtered.length > 0 ? (
-            <>
-              <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">
-                All Jobs ({filtered.length})
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-12">
-                {filtered.map(job => <JobCard key={job.id} job={job} />)}
-              </div>
-            </>
-          ) : (
-            <div className="text-center py-12">
-              <p className="text-black/50">No jobs found matching your filters.</p>
-            </div>
+      {/* Search Bar */}
+      <div className="flex flex-col sm:flex-row gap-3 mb-8">
+        <div className="relative flex-1">
+          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+          <input
+            type="text"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+            placeholder="Search jobs, organizations, locations…"
+            className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
+          />
+          {search && (
+            <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2">
+              <X className="w-4 h-4 text-black/30" />
+            </button>
           )}
         </div>
+      </div>
+
+      {/* Main Content with Sidebar */}
+      {(isLoading || internalJobs.length > 0) && (
+        <div className="flex flex-col lg:flex-row gap-6 mb-12">
+          <JobFilterSidebar 
+            locations={locationOptions}
+            employmentTypes={employmentTypeOptions}
+            tags={allTags}
+            jobFunctions={allJobFunctions}
+            orgTypes={allOrgTypes}
+            salaries={salaryOptions}
+            selectedLocations={selectedLocations}
+            selectedEmploymentTypes={selectedEmploymentTypes}
+            selectedTags={selectedTags}
+            selectedJobFunctions={selectedJobFunctions}
+            selectedOrgTypes={selectedOrgTypes}
+            selectedSalaries={selectedSalaries}
+            onLocationChange={toggleLocation}
+            onEmploymentTypeChange={toggleEmploymentType}
+            onTagChange={toggleTag}
+            onJobFunctionChange={toggleJobFunction}
+            onOrgTypeChange={toggleOrgType}
+            onSalaryChange={toggleSalary}
+            onReset={resetFilters}
+            activeFiltersCount={activeFiltersCount}
+          />
+          
+          <div className="flex-1">
+            <div className="flex items-center justify-between mb-4">
+              <p className="text-xs text-black/40">{filtered.length} job{filtered.length !== 1 ? "s" : ""}</p>
+            </div>
+
+            {isLoading ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
+              </div>
+            ) : filtered.length > 0 ? (
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {filtered.map(job => <JobCard key={job.id} job={job} />)}
+              </div>
+            ) : (
+              <div className="text-center py-20 border border-black/10 rounded-2xl">
+                <Briefcase className="w-12 h-12 text-black/10 mx-auto" />
+                <p className="mt-4 text-black/40">No jobs found matching your filters.</p>
+              </div>
+            )}
+          </div>
+        </div>
       )}
-
-
 
       <JobAlertModal 
         isOpen={isAlertModalOpen}
@@ -292,12 +298,12 @@ export default function Jobs() {
         user={user}
         initialFilters={{
           search,
-          locationFilter,
-          employmentFilter,
-          tagFilter,
-          jobFunctionFilter,
-          orgTypeFilter,
-          salaryFilter
+          locationFilter: selectedLocations[0] || "all",
+          employmentFilter: selectedEmploymentTypes[0] || "all",
+          tagFilter: selectedTags[0] || "all",
+          jobFunctionFilter: selectedJobFunctions[0] || "all",
+          orgTypeFilter: selectedOrgTypes[0] || "all",
+          salaryFilter: selectedSalaries[0] || "all"
         }}
       />
     </div>
