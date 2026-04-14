@@ -309,7 +309,7 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
                       <Button size="sm" variant="outline" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}&job_id=${job.id}`)} className="gap-1 text-xs h-8">
                         <Edit2 className="w-3 h-3" /> Edit
                       </Button>
-                      <Link to={job.slug ? `/job/${job.slug}` : `/JobDetail?id=${job.id}`} target="_blank">
+                      <Link to={job.slug ? `/${job.org_name ? job.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company'}/${job.published_at ? job.published_at.split('T')[0] : (job.created_date ? job.created_date.split('T')[0] : 'date')}/${job.slug}` : `/JobDetail?id=${job.id}`} target="_blank">
                         <Button size="sm" variant="ghost" className="gap-1 text-xs h-8 w-full">
                           <Eye className="w-3 h-3" /> View
                         </Button>

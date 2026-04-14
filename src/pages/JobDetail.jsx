@@ -245,7 +245,7 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
           badgeText="HIRING NOW" 
           accentColor="#144fd9" 
           shareText={`Check out this job opportunity: ${job.title} at ${job.org_name} on GAIN Power.`} 
-          shareUrl={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}`} 
+          shareUrl={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}&origin=${encodeURIComponent(window.location.origin)}`} 
           className="rounded-full" 
         />
       </div>
