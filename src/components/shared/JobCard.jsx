@@ -28,12 +28,12 @@ export default function JobCard({ job }) {
       className="group block bg-white border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-md transition-all duration-300"
     >
       <div className="flex gap-4">
-        <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
-          {(job.share_image || job.org_logo) ? (
-            <img src={job.share_image || job.org_logo} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <Building2 className="w-5 h-5 text-black/20" />
-          )}
+        <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden border border-black/5">
+          <img 
+            src={job.share_image || job.org_logo || "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=200&q=80&auto=format&fit=crop"} 
+            alt={job.org_name || "Company Logo"} 
+            className="w-full h-full object-cover" 
+          />
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">

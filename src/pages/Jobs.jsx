@@ -30,13 +30,11 @@ function JobCard({ job }) {
   return (
     <div onClick={handleClick} className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/25 hover:shadow-sm transition-all flex flex-col gap-3 cursor-pointer">
       <div className="flex items-start gap-3">
-        {job.org_logo ? (
-          <img src={job.org_logo} alt={job.org_name} className="w-10 h-10 rounded-lg object-contain border border-black/10 shrink-0 bg-white" />
-        ) : (
-          <div className="w-10 h-10 rounded-lg bg-black/5 flex items-center justify-center shrink-0">
-            <Building2 className="w-5 h-5 text-black/30" />
-          </div>
-        )}
+        <img 
+          src={job.org_logo || job.share_image || "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=200&q=80&auto=format&fit=crop"} 
+          alt={job.org_name || "Company Logo"} 
+          className="w-10 h-10 rounded-lg object-cover border border-black/10 shrink-0 bg-white" 
+        />
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-semibold text-sm leading-snug line-clamp-2">
