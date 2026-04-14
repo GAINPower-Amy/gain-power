@@ -149,6 +149,11 @@ const AuthenticatedApp = () => {
           {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
         </LayoutWrapper>
       } />
+      <Route path="/:orgSlug/:dateStr/:slug" element={
+        <LayoutWrapper currentPageName="JobDetail">
+          {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
       <Route path="/Directory" element={
         <LayoutWrapper currentPageName="Directory">
           <Directory />

@@ -8,8 +8,9 @@ Deno.serve(async (req) => {
     const url = new URL(req.url);
     const type = url.searchParams.get("type");
     const id = url.searchParams.get("id");
+    const originParam = url.searchParams.get("origin");
     
-    const redirectOrigin = url.origin;
+    const redirectOrigin = originParam || (req.headers.get("x-forwarded-host") ? `https://${req.headers.get("x-forwarded-host")}` : url.origin);
     
     let title = SITE_NAME;
     let description = "Grassroots Advocacy, Initiatives and Network - powering progressive infrastructure.";
@@ -28,7 +29,10 @@ Deno.serve(async (req) => {
           description = item.description ? item.description.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : "Apply now on GAIN Power.";
           image = item.share_image || item.org_logo || DEFAULT_IMAGE;
           imageAlt = item.share_image_alt || item.title;
-          redirectUrl = `${redirectOrigin}/job/${item.slug || item.id}`;
+          
+          const orgSlug = item.org_name ? item.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company';
+          const dateStr = item.published_at ? item.published_at.split('T')[0] : (item.created_date ? item.created_date.split('T')[0] : 'date');
+          redirectUrl = item.slug ? `${redirectOrigin}/${orgSlug}/${dateStr}/${item.slug}` : `${redirectOrigin}/JobDetail?id=${item.id}`;
         }
       } else if (type === 'post') {
         const results = await base44.asServiceRole.entities.Post.filter({ id });
