@@ -6,12 +6,13 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { X, Send, Building2 } from "lucide-react";
+import { X, Send, Building2, Download } from "lucide-react";
 import { toast } from "sonner";
 
 export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = [] }) {
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
+  const [isGenerating, setIsGenerating] = useState(false);
   const [formData, setFormData] = useState({
     requester_org: "",
     project_title: "",
@@ -91,6 +92,31 @@ This RFP was sent via GAINPower Directory
       timeline: "",
       deadline: "",
     });
+  };
+
+  const handleGeneratePDF = async (e) => {
+    e.preventDefault();
+    if (!formData.project_title || !formData.project_description) {
+      toast.error("Please fill in the required fields (Project Title and Description)");
+      return;
+    }
+    setIsGenerating(true);
+    try {
+      const response = await base44.functions.invoke("generateRFP", { formData, selectedVendors });
+      if (response.data?.pdfDataUri) {
+        const downloadLink = document.createElement("a");
+        downloadLink.href = response.data.pdfDataUri;
+        downloadLink.download = `RFP_${formData.project_title.replace(/\\s+/g, '_')}.pdf`;
+        downloadLink.click();
+        toast.success("RFP PDF generated successfully");
+      } else {
+        toast.error("Failed to generate PDF: " + (response.data?.error || "Unknown error"));
+      }
+    } catch (error) {
+      toast.error("Failed to generate PDF: " + error.message);
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   const handleSubmit = (e) => {
@@ -202,6 +228,15 @@ This RFP was sent via GAINPower Directory
           <div className="flex gap-3 pt-4 border-t">
             <Button type="button" variant="outline" onClick={onClose} className="flex-1">
               Cancel
+            </Button>
+            <Button
+              type="button"
+              variant="secondary"
+              disabled={isGenerating}
+              onClick={handleGeneratePDF}
+              className="flex-1"
+            >
+              {isGenerating ? "Generating..." : <><Download className="w-4 h-4 mr-2" /> Download PDF</>}
             </Button>
             <Button
               type="submit"
