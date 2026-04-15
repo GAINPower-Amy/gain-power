@@ -46,11 +46,8 @@ export default function EventCard({ event }) {
   };
 
   return (
-    <Link
-      to={eventLink}
-      className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300"
-    >
-      <div className="flex flex-col sm:flex-row">
+    <div className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300">
+      <Link to={eventLink} className="flex flex-col sm:flex-row">
         <div className="w-full sm:w-48 h-32 sm:h-auto shrink-0 bg-black/5">
           <img 
             src={event.featured_image || event.share_image || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80&auto=format&fit=crop"} 
@@ -107,18 +104,15 @@ export default function EventCard({ event }) {
             </span>
           )}
           {event.registration_link ? (
-            <a
-              href={event.registration_link}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={(e) => e.stopPropagation()}
+            <button
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(event.registration_link, "_blank", "noopener,noreferrer"); }}
               className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white transition-all"
             >
               Register
-            </a>
+            </button>
           ) : (
             <button
-              onClick={handleRsvp}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); handleRsvp(e); }}
               className={`flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
                 rsvpStatus === "going"
                   ? "bg-green-500 text-white border-green-500"
@@ -131,7 +125,7 @@ export default function EventCard({ event }) {
           )}
         </div>
         </div>
-      </div>
-    </Link>
+      </Link>
+    </div>
   );
 }
