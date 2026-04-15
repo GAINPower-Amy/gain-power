@@ -17,6 +17,7 @@ import SpotlightsSection from "../components/home/SpotlightsSection";
 import TrendingSection from "../components/home/TrendingSection";
 import TestimonialStrip from "../components/home/TestimonialStrip";
 import ThoughtLeadershipFeed from "../components/home/ThoughtLeadershipFeed";
+import ForYouSection from "../components/home/ForYouSection";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
@@ -186,6 +187,9 @@ export default function Home() {
 
       {/* ── FEATURED STRIP ── */}
       <FeaturedStrip />
+
+      {/* ── FOR YOU SECTION ── */}
+      <ForYouSection />
 
       {/* ── FEATURED ORGS ── */}
       {orgs.length > 0 && (
