@@ -136,7 +136,7 @@ export default function Home() {
             </form>
           </div>
 
-          {/* Stats bar */}
+          {/* Stats bar 
           <div className="mt-12 pt-8 border-t border-white/10 grid grid-cols-2 md:grid-cols-4 gap-6">
             {[
               { label: "Community Members", value: "105k+" },
@@ -150,6 +150,7 @@ export default function Home() {
               </div>
             ))}
           </div>
+          */}
         </div>
       </section>
 
