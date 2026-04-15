@@ -78,6 +78,14 @@ Deno.serve(async (req) => {
           });
         }
         console.log(`Ticket for event ${event_id} purchased by ${buyer_email}`);
+      } else if (session.metadata?.type === 'feature_job') {
+        const { job_id } = session.metadata;
+        if (job_id) {
+          await base44.asServiceRole.entities.Job.update(job_id, {
+            featured: true
+          });
+          console.log(`Job ${job_id} featured`);
+        }
       } else {
         const { org_id, product_id } = session.metadata;
 

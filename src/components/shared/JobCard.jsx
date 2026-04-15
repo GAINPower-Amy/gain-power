@@ -29,7 +29,7 @@ export default function JobCard({ job }) {
   return (
     <Link
       to={jobLink}
-      className="group block bg-white border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-md transition-all duration-300"
+      className={`group block bg-white border ${job.featured ? 'border-amber-400 bg-amber-50/30 shadow-sm' : 'border-black/8 hover:border-black/20 hover:shadow-md'} rounded-xl p-5 transition-all duration-300`}
     >
       <div className="flex gap-4">
         <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden border border-black/5">

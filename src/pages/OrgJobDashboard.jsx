@@ -93,6 +93,18 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
     setLoadingInsights(false);
   };
 
+  const handleFeatureJob = async (jobId) => {
+    try {
+      const res = await base44.functions.invoke("checkoutFeatureJob", { jobId, orgId });
+      if (res.data?.url) {
+        window.location.href = res.data.url;
+      }
+    } catch (e) {
+      console.error(e);
+      alert("Failed to initiate checkout. Ensure Stripe keys are set.");
+    }
+  };
+
   if (userLoading || jobsLoading) {
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10 space-y-4">
@@ -306,6 +318,11 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
                     </Link>
 
                     <div className="flex flex-col gap-1.5">
+                      {!job.featured && (
+                        <Button size="sm" variant="outline" onClick={() => handleFeatureJob(job.id)} className="gap-1 text-xs h-8 border-amber-200 text-amber-700 hover:bg-amber-50">
+                          <Star className="w-3 h-3" /> Feature
+                        </Button>
+                      )}
                       <Button size="sm" variant="outline" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}&job_id=${job.id}`)} className="gap-1 text-xs h-8">
                         <Edit2 className="w-3 h-3" /> Edit
                       </Button>

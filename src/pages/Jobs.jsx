@@ -31,7 +31,7 @@ function JobCard({ job }) {
   };
 
   return (
-    <div onClick={handleClick} className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/25 hover:shadow-sm transition-all flex flex-col gap-3 cursor-pointer">
+    <div onClick={handleClick} className={`bg-white border ${job.featured ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-black/10 hover:border-black/25 hover:shadow-sm'} rounded-2xl p-5 transition-all flex flex-col gap-3 cursor-pointer`}>
       <div className="flex items-start gap-4">
         <img 
           src={job.org_logo || job.share_image || "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=200&q=80&auto=format&fit=crop"} 
@@ -198,7 +198,7 @@ export default function Jobs() {
         );
       }
       return true;
-    });
+    }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
   }, [internalJobs, search, selectedLocations, selectedEmploymentTypes, selectedTags, selectedJobFunctions, selectedOrgTypes, selectedSalaries]);
 
   return (
