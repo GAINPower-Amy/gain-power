@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import RecommendedForYou from "../components/feed/RecommendedForYou";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import {
@@ -172,6 +172,27 @@ export default function ActivityFeed() {
   const [user, setUser] = useState(null);
   const [filter, setFilter] = useState("all");
   const [rsvpedIds, setRsvpedIds] = useState(new Set());
+  const queryClient = useQueryClient();
+
+  useEffect(() => {
+    const unsubJobs = base44.entities.Job.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-jobs"] }));
+    const unsubEvents = base44.entities.Event.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-events"] }));
+    const unsubMPosts = base44.entities.MemberPost.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-mposts"] }));
+    const unsubPosts = base44.entities.Post.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-orgposts"] }));
+    const unsubMembers = base44.entities.MemberProfile.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-members"] }));
+    const unsubNoms = base44.entities.AwardNomination.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-nominations"] }));
+    const unsubRsvps = base44.entities.EventRSVP.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-rsvps", user?.email] }));
+    
+    return () => {
+      unsubJobs();
+      unsubEvents();
+      unsubMPosts();
+      unsubPosts();
+      unsubMembers();
+      unsubNoms();
+      unsubRsvps();
+    };
+  }, [queryClient, user?.email]);
 
   useEffect(() => {
     (async () => {

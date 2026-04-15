@@ -89,6 +89,13 @@ export default function OrgEventTickets() {
     enabled: events.length > 0,
   });
 
+  useEffect(() => {
+    const unsub = base44.entities.EventRSVP.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ["org-tickets", orgId, selectedEventId] });
+    });
+    return () => unsub();
+  }, [queryClient, orgId, selectedEventId]);
+
   const toggleCheckIn = async (rsvp) => {
     try {
       await base44.entities.EventRSVP.update(rsvp.id, { checked_in: !rsvp.checked_in });

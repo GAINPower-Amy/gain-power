@@ -206,6 +206,11 @@ export default function JobApplications() {
     enabled: !!selectedOrg,
   });
 
+  useEffect(() => {
+    const unsub = base44.entities.JobApplication.subscribe(() => refetch());
+    return () => unsub();
+  }, [refetch]);
+
   const selectedJob = selectedOrg ? applications[0]?.job_id : null;
 
   const filtered = useMemo(() => {
