@@ -74,6 +74,7 @@ import InterviewSimulator from './pages/InterviewSimulator';
 import SalaryBenchmarking from './pages/SalaryBenchmarking';
 import Analytics from './pages/Analytics';
 import AdminAds from './pages/AdminAds';
+import SubmitFeedback from './pages/SubmitFeedback';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -447,6 +448,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminAds" element={
         <LayoutWrapper currentPageName="AdminAds">
           <AdminAds />
+        </LayoutWrapper>
+      } />
+      <Route path="/SubmitFeedback" element={
+        <LayoutWrapper currentPageName="SubmitFeedback">
+          <SubmitFeedback />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

@@ -13,6 +13,22 @@
       "minimum": 1,
       "maximum": 5
     },
+    "feedback_type": {
+      "type": "string",
+      "enum": [
+        "bug",
+        "suggestion",
+        "general",
+        "other"
+      ],
+      "default": "general"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
     "liked": {
       "type": "string",
       "description": "What they liked about the site"
@@ -41,6 +57,10 @@
         "other"
       ]
     },
+    "page_url": {
+      "type": "string",
+      "description": "URL where the feedback or bug was reported"
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -60,7 +80,8 @@
       "enum": [
         "widget",
         "bot",
-        "manual"
+        "manual",
+        "form"
       ],
       "default": "widget"
     }

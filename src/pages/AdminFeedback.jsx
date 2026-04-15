@@ -115,6 +115,11 @@ export default function AdminFeedback() {
                     <p className="text-sm font-semibold">{item.user_name || item.user_email}</p>
                     <p className="text-xs text-black/40">{item.user_email} · {new Date(item.created_date).toLocaleDateString()}</p>
                     {item.overall_rating && <div className="mt-1"><StarDisplay rating={item.overall_rating} /></div>}
+                    {item.feedback_type && (
+                      <Badge className={`mt-2 ${item.feedback_type === 'bug' ? 'bg-red-50 text-red-700' : item.feedback_type === 'suggestion' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`} variant="outline">
+                        {item.feedback_type.toUpperCase()}
+                      </Badge>
+                    )}
                   </div>
                   <Select value={item.status || "new"} onValueChange={(v) => handleStatusChange(item.id, v)}>
                     <SelectTrigger className="w-36 h-8 text-xs rounded-full border-black/15">
@@ -127,6 +132,24 @@ export default function AdminFeedback() {
                     </SelectContent>
                   </Select>
                 </div>
+                {item.title && (
+                  <div className="mb-3">
+                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Title</p>
+                    <p className="text-sm font-semibold text-black">{item.title}</p>
+                  </div>
+                )}
+                {item.description && (
+                  <div className="mb-3">
+                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Details</p>
+                    <p className="text-sm text-black/70 whitespace-pre-line">{item.description}</p>
+                  </div>
+                )}
+                {item.page_url && (
+                  <div className="mb-3">
+                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Page URL</p>
+                    <a href={item.page_url} target="_blank" className="text-sm text-[#144fd9] hover:underline break-all">{item.page_url}</a>
+                  </div>
+                )}
                 {item.liked && (
                   <div className="mb-2">
                     <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">👍 Liked</p>

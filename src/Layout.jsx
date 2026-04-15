@@ -182,6 +182,7 @@ export default function Layout({ children, currentPageName }) {
       <header className="sticky top-0 z-50 bg-white border-b border-black/10">
         <div className="bg-yellow-400 text-black px-4 py-2 text-center text-xs font-semibold tracking-wide">
           ⚠️ BETA VERSION: This site is currently in beta. It contains bugs, test data, and AI-generated content that should not be treated as real.
+          <Link to="/SubmitFeedback" className="ml-2 underline hover:text-black/70">Report a bug or share feedback.</Link>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
@@ -435,6 +436,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("GuideDetail") + "?slug=post-job-opening"} className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
                 <Link to={createPageUrl("GuideDetail") + "?slug=find-vendors-directory"} className="block text-sm text-white/50 hover:text-white">Find Vendors</Link>
                 <Link to={createPageUrl("GuideDetail") + "?slug=networking-guide"} className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
+                <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
             </div>
             <div>
