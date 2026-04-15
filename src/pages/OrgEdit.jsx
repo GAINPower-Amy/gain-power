@@ -74,7 +74,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [],
+    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "",
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -120,6 +120,7 @@ export default function OrgEdit() {
 
   const handleSave = async () => {
     if (!form.org_name || !form.org_type) { toast.error("Name and type are required"); return; }
+    if ((form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && !form.election_date) { toast.error("Election Date is required for campaigns"); return; }
     if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
     setSaving(true);
 
@@ -182,6 +183,13 @@ export default function OrgEdit() {
               </SelectContent>
             </Select>
           </div>
+          {(form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && (
+            <div>
+              <Label>Election Date *</Label>
+              <Input type="date" value={form.election_date || ""} onChange={(e) => updateField("election_date", e.target.value)} className="mt-1 rounded-lg" />
+              <p className="text-xs text-black/40 mt-1">Used to automatically archive the campaign after the election year.</p>
+            </div>
+          )}
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
               <Label>Founding Year <span className="text-black/40 font-normal">(optional)</span></Label>

@@ -246,7 +246,8 @@
         "pending_approval",
         "approved",
         "denied",
-        "suspended"
+        "suspended",
+        "archived"
       ],
       "default": "draft"
     },
@@ -326,6 +327,11 @@
     "click_count": {
       "type": "number",
       "default": 0
+    },
+    "election_date": {
+      "type": "string",
+      "format": "date",
+      "description": "Date of the election for campaigns and ballot measures"
     }
   },
   "required": [
@@ -340,6 +346,9 @@
       "$or": [
         {
           "data.status": "approved"
+        },
+        {
+          "data.status": "archived"
         },
         {
           "created_by": "{{user.email}}"
