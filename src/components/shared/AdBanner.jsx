@@ -11,8 +11,19 @@ export default function AdBanner({ placement, className = "" }) {
 
   if (ads.length === 0) return null;
 
-  // Pick a random ad from the active ones for this placement
-  const ad = ads[Math.floor(Math.random() * ads.length)];
+  // Pick a random ad from the active ones based on their weight
+  let ad = ads[0];
+  if (ads.length > 1) {
+    const totalWeight = ads.reduce((sum, item) => sum + (item.weight || 1), 0);
+    let random = Math.random() * totalWeight;
+    for (const item of ads) {
+      random -= (item.weight || 1);
+      if (random <= 0) {
+        ad = item;
+        break;
+      }
+    }
+  }
 
   const handleClick = () => {
     // In a real scenario we might track clicks in the DB here via a quick API call

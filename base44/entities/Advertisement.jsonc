@@ -24,6 +24,11 @@
       ],
       "default": "activity_feed"
     },
+    "weight": {
+      "type": "number",
+      "default": 1,
+      "description": "Priority weight for rotation. Higher weight = more frequent display."
+    },
     "is_active": {
       "type": "boolean",
       "default": true

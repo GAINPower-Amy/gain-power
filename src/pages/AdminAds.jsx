@@ -60,7 +60,7 @@ export default function AdminAds() {
           <h1 className="text-3xl font-bold">Advertisement Management</h1>
           <p className="text-black/50 text-sm mt-1">Manage banner ads and sponsorships</p>
         </div>
-        <Button onClick={() => setEditingAd({ title: "", image_url: "", link_url: "", placement: "activity_feed", is_active: true })}>
+        <Button onClick={() => setEditingAd({ title: "", image_url: "", link_url: "", placement: "activity_feed", is_active: true, weight: 1 })}>
           <Plus className="w-4 h-4 mr-2" /> New Ad
         </Button>
       </div>
@@ -106,6 +106,19 @@ export default function AdminAds() {
                 onChange={e => setEditingAd({...editingAd, link_url: e.target.value})} 
                 placeholder="https://..."
               />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/60 mb-1 block">Priority Weight</label>
+              <Input 
+                type="number"
+                min="1"
+                value={editingAd.weight || 1} 
+                onChange={e => setEditingAd({...editingAd, weight: parseInt(e.target.value) || 1})} 
+                placeholder="1"
+              />
+            </div>
+            <div className="flex items-end pb-2">
+               <p className="text-[10px] text-black/50 leading-tight">Higher numbers make the ad appear more frequently.</p>
             </div>
             <div className="md:col-span-2 flex items-center gap-2 mt-2">
               <Checkbox 
