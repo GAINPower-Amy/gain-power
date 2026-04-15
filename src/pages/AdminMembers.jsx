@@ -149,14 +149,21 @@ export default function AdminMembers() {
                   </div>
                 </TableCell>
                 <TableCell>
-                  <Badge variant="outline" className={`
-                    ${(member.crm_status || 'active') === 'active' ? 'bg-green-50 text-green-700 border-green-200' : ''}
-                    ${member.crm_status === 'at_risk' ? 'bg-orange-50 text-orange-700 border-orange-200' : ''}
-                    ${member.crm_status === 'churned' ? 'bg-red-50 text-red-700 border-red-200' : ''}
-                    ${member.crm_status === 'prospect' ? 'bg-blue-50 text-blue-700 border-blue-200' : ''}
-                  `}>
-                    {(member.crm_status || "active").replace('_', ' ').toUpperCase()}
-                  </Badge>
+                  <div className="flex flex-col gap-1 items-start">
+                    <Badge variant="outline" className={`
+                      ${(member.crm_status || 'active') === 'active' ? 'bg-green-50 text-green-700 border-green-200' : ''}
+                      ${member.crm_status === 'at_risk' ? 'bg-orange-50 text-orange-700 border-orange-200' : ''}
+                      ${member.crm_status === 'churned' ? 'bg-red-50 text-red-700 border-red-200' : ''}
+                      ${member.crm_status === 'prospect' ? 'bg-blue-50 text-blue-700 border-blue-200' : ''}
+                    `}>
+                      {(member.crm_status || "active").replace('_', ' ').toUpperCase()}
+                    </Badge>
+                    {member.is_beta && (
+                      <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 text-[10px]">
+                        BETA TESTER
+                      </Badge>
+                    )}
+                  </div>
                 </TableCell>
                 <TableCell>
                   <div className="flex items-center gap-2">
