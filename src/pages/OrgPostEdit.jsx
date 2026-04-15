@@ -130,7 +130,19 @@ export default function OrgPostEdit() {
         </Button>
       </div>
 
-      {/* Quick Community Update */}
+      {/* Quick Community Update — premium only */}
+      {org && org.membership_plan === 'none' && (
+        <div className="bg-black/5 border border-black/10 rounded-2xl p-5 mb-8 flex items-center gap-4">
+          <div className="flex-1">
+            <p className="font-semibold text-sm">Community Feed Posts — Premium Feature</p>
+            <p className="text-xs text-black/50 mt-1">Upgrade to a paid membership plan to post updates directly to the community feed.</p>
+          </div>
+          <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${orgId}`}>
+            <Button size="sm" className="bg-black text-white rounded-full shrink-0">Upgrade Plan</Button>
+          </Link>
+        </div>
+      )}
+      {org && org.membership_plan !== 'none' && (
       <div className="bg-[#48f1d0]/10 border border-[#48f1d0]/40 rounded-2xl p-5 mb-8">
         <div className="flex items-center gap-2 mb-3">
           <span className="text-[10px] font-black tracking-widest text-[#0a9983]">COMMUNITY FEED</span>
@@ -147,17 +159,18 @@ export default function OrgPostEdit() {
           <img src={quickUpdate.featured_image} className="mt-2 h-28 object-cover rounded-xl w-full" />
         )}
         <div className="flex items-center gap-2 mt-3">
-          <label className="cursor-pointer">
-            <input type="file" accept="image/*" className="hidden" onChange={handleQuickImage} />
-            <span className="flex items-center gap-1 text-xs text-black/40 hover:text-black border border-black/10 rounded-full px-3 py-1.5 bg-white">
-              <Image className="w-3.5 h-3.5" /> Add Image
-            </span>
-          </label>
-          <Button onClick={handleQuickUpdate} disabled={postingUpdate || !quickUpdate.body.trim()} className="ml-auto bg-[#0a9983] hover:bg-[#0a9983]/80 text-white rounded-full gap-1.5 text-sm">
-            <Send className="w-3.5 h-3.5" /> {postingUpdate ? "Posting…" : "Post to Feed"}
-          </Button>
+        <label className="cursor-pointer">
+          <input type="file" accept="image/*" className="hidden" onChange={handleQuickImage} />
+          <span className="flex items-center gap-1 text-xs text-black/40 hover:text-black border border-black/10 rounded-full px-3 py-1.5 bg-white">
+            <Image className="w-3.5 h-3.5" /> Add Image
+          </span>
+        </label>
+        <Button onClick={handleQuickUpdate} disabled={postingUpdate || !quickUpdate.body.trim()} className="ml-auto bg-[#0a9983] hover:bg-[#0a9983]/80 text-white rounded-full gap-1.5 text-sm">
+          <Send className="w-3.5 h-3.5" /> {postingUpdate ? "Posting…" : "Post to Feed"}
+        </Button>
         </div>
-      </div>
+        </div>
+        )}
 
       {showForm && (
         <div className="border border-black/10 rounded-xl p-5 mb-8 space-y-4">
@@ -199,16 +212,18 @@ export default function OrgPostEdit() {
                 </SelectContent>
               </Select>
             </div>
-            <label className="flex items-center gap-2 cursor-pointer mt-6">
-              <input
-                type="checkbox"
-                checked={form.share_to_feed}
-                onChange={(e) => setForm({ ...form, share_to_feed: e.target.checked })}
-                className="w-4 h-4 rounded accent-[#48f1d0]"
-              />
-              <span className="text-sm font-medium">Share to Community Feed</span>
-              <span className="text-xs text-black/40">(shows as a "Dispatch" in the activity feed)</span>
-            </label>
+            {org && org.membership_plan !== 'none' && (
+              <label className="flex items-center gap-2 cursor-pointer mt-6">
+                <input
+                  type="checkbox"
+                  checked={form.share_to_feed}
+                  onChange={(e) => setForm({ ...form, share_to_feed: e.target.checked })}
+                  className="w-4 h-4 rounded accent-[#48f1d0]"
+                />
+                <span className="text-sm font-medium">Share to Community Feed</span>
+                <span className="text-xs text-black/40">(shows as a "Dispatch" in the activity feed)</span>
+              </label>
+            )}
           </div>
           <div className="flex gap-2">
             <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> {editing ? "Update" : "Create"}</Button>
