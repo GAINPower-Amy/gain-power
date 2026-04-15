@@ -76,7 +76,7 @@ export default function NewsletterFeed() {
           </div>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {[...Array(9)].map((_, i) => (
+          {Array(9).fill(0).map((_, i) => (
             <div key={i} className="h-64 bg-black/5 rounded-xl animate-pulse" />
           ))}
         </div>
