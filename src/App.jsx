@@ -69,6 +69,7 @@ import OrgEventTickets from './pages/OrgEventTickets';
 import OrgAnalytics from './pages/OrgAnalytics';
 import PersonalizedFeed from './pages/PersonalizedFeed';
 import CareerAgent from './pages/CareerAgent';
+import CareerPath from './pages/CareerPath';
 import Analytics from './pages/Analytics';
 import AdminAds from './pages/AdminAds';
 
@@ -419,6 +420,11 @@ const AuthenticatedApp = () => {
       <Route path="/CareerAgent" element={
         <LayoutWrapper currentPageName="CareerAgent">
           <CareerAgent />
+        </LayoutWrapper>
+      } />
+      <Route path="/CareerPath" element={
+        <LayoutWrapper currentPageName="CareerPath">
+          <CareerPath />
         </LayoutWrapper>
       } />
       <Route path="/Analytics" element={

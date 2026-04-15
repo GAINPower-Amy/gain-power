@@ -26,6 +26,7 @@ const NAV_ITEMS = [
       { label: "Thought Leadership", page: "ThoughtLeadership" },
       { label: "Digital Marketplace", path: "/DigitalMarketplace" },
       { label: "Events & Training", page: "Events" },
+      { label: "Career Path", path: "/CareerPath" },
       { label: "AI Career Coach", path: "/CareerAgent" },
     ]
   },
