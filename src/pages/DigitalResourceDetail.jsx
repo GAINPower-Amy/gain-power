@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock } from "lucide-react";
+import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import SecureDownloadButton from "../components/shared/SecureDownloadButton";
@@ -33,7 +33,43 @@ export default function DigitalResourceDetail() {
     enabled: !!resourceId && !!user
   });
 
+  const { data: progressRecords = [], refetch: refetchProgress } = useQuery({
+    queryKey: ["learning-progress", resourceId, user?.email],
+    queryFn: () => base44.entities.LearningProgress.filter({ 
+      content_id: resourceId, 
+      user_email: user?.email,
+      content_type: "digital_resource"
+    }),
+    enabled: !!resourceId && !!user
+  });
+
   const hasPurchased = purchases.length > 0 || (user && resource && resource.creator_email === user.email);
+  const isCompleted = progressRecords.length > 0;
+
+  const toggleProgress = async () => {
+    if (!user) {
+      base44.auth.redirectToLogin(window.location.href);
+      return;
+    }
+    setLoading(true);
+    try {
+      if (isCompleted) {
+        await base44.entities.LearningProgress.delete(progressRecords[0].id);
+      } else {
+        await base44.entities.LearningProgress.create({
+          user_email: user.email,
+          content_type: "digital_resource",
+          content_id: resource.id,
+          content_title: resource.title,
+          completed_at: new Date().toISOString()
+        });
+      }
+      await refetchProgress();
+    } catch (e) {
+      console.error(e);
+    }
+    setLoading(false);
+  };
 
   const handlePurchase = async () => {
     if (!user) {
@@ -94,6 +130,12 @@ export default function DigitalResourceDetail() {
             {resource.category.replace(/_/g, " ")}
           </div>
           <h1 className="text-3xl font-black mb-4">{resource.title}</h1>
+          <div className="mb-6">
+            <Button onClick={toggleProgress} variant="outline" size="sm" className="gap-2" disabled={loading}>
+              {isCompleted ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <Circle className="w-4 h-4 text-black/40" />}
+              {isCompleted ? "Completed" : "Mark as Completed"}
+            </Button>
+          </div>
           <p className="text-black/60 mb-6 whitespace-pre-wrap">{resource.description}</p>
           <div className="text-sm text-black/50 mb-8 border-b pb-8">
             Created by <span className="font-bold text-black">{resource.creator_name}</span>

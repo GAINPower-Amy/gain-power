@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Award, BookOpen, Target, Clock, ArrowRight, Zap } from "lucide-react";
+import { Award, BookOpen, Target, Clock, ArrowRight, Zap, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
 import ProgressCard from "../components/learning/ProgressCard";
@@ -55,6 +55,13 @@ export default function LearningDashboard() {
     queryFn: () => base44.entities.Training.filter({ status: "published", featured: true }, "-created_date", 12),
   });
 
+  const { data: learningProgress = [] } = useQuery({
+    queryKey: ["learning-progress", user?.email],
+    queryFn: () =>
+      user ? base44.entities.LearningProgress.filter({ user_email: user.email }, "-completed_at") : Promise.resolve([]),
+    enabled: !!user,
+  });
+
   if (!user || !memberProfile) {
     return (
       <div className="min-h-screen bg-white flex items-center justify-center">
@@ -80,6 +87,8 @@ export default function LearningDashboard() {
 
   const completedPrograms = enrollments.filter((e) => e.status === "completed").length;
   const totalBadges = badges.length;
+  const totalNeededForCert = 10;
+  const certProgressPercent = Math.min(100, Math.round((learningProgress.length / totalNeededForCert) * 100));
 
   return (
     <>
@@ -128,6 +137,52 @@ export default function LearningDashboard() {
               <p className="text-3xl font-black text-black">{userSkills.length}</p>
             </div>
           </div>
+
+          {/* ── CERTIFICATION PROGRESS ── */}
+          <section className="mb-16">
+            <h2 className="text-2xl font-bold text-black mb-6 flex items-center gap-2">
+              <Award className="w-6 h-6 text-[#12ccf7]" />
+              Certification Goal
+            </h2>
+            <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
+              <h3 className="font-bold text-lg mb-2">GAIN Power Leadership Certification</h3>
+              <p className="text-sm text-black/60 mb-4">Complete {totalNeededForCert} resources or thought leadership articles to earn your certification.</p>
+              <div className="w-full bg-black/5 rounded-full h-4 mb-2 overflow-hidden">
+                <div className="bg-[#12ccf7] h-4 rounded-full transition-all" style={{ width: `${certProgressPercent}%` }}></div>
+              </div>
+              <p className="text-xs text-black/50 font-bold text-right">{learningProgress.length} / {totalNeededForCert} Completed</p>
+            </div>
+          </section>
+
+          {/* ── LEARNING HISTORY ── */}
+          <section className="mb-16">
+            <h2 className="text-2xl font-bold text-black mb-6 flex items-center gap-2">
+              <BookOpen className="w-6 h-6 text-[#12ccf7]" />
+              Learning History
+            </h2>
+            {learningProgress.length === 0 ? (
+              <p className="text-sm text-black/50 bg-black/5 p-6 rounded-xl border border-black/10">You haven't completed any resources or articles yet.</p>
+            ) : (
+              <div className="space-y-3">
+                {learningProgress.map(p => (
+                  <div key={p.id} className="flex items-center justify-between p-4 bg-white rounded-lg border border-black/10 shadow-sm">
+                    <div className="flex items-center gap-3">
+                      <CheckCircle2 className="w-5 h-5 text-green-500 shrink-0" />
+                      <div>
+                        <p className="font-semibold text-black">{p.content_title}</p>
+                        <p className="text-xs text-black/50 mt-0.5 capitalize">{p.content_type.replace('_', ' ')} • Completed {new Date(p.completed_at).toLocaleDateString()}</p>
+                      </div>
+                    </div>
+                    {p.content_type === "digital_resource" ? (
+                       <Link to={`/DigitalResourceDetail?id=${p.content_id}`} className="text-xs text-[#144fd9] font-bold hover:underline">View</Link>
+                    ) : (
+                       <Link to={`/ThoughtLeadershipDetail?id=${p.content_id}`} className="text-xs text-[#144fd9] font-bold hover:underline">View</Link>
+                    )}
+                  </div>
+                ))}
+              </div>
+            )}
+          </section>
 
           {/* ── IN PROGRESS PROGRAMS ── */}
           {enrollments.filter((e) => e.status === "in_progress").length > 0 && (

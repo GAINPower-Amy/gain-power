@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { ArrowLeft, BookmarkIcon, Share2, ArrowRight } from "lucide-react";
+import { ArrowLeft, BookmarkIcon, Share2, ArrowRight, CheckCircle2, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
 import ShareButton from "../components/shared/ShareButton";
@@ -65,6 +65,37 @@ export default function ThoughtLeadershipDetail() {
         : Promise.resolve([]),
     enabled: !!article,
   });
+
+  const { data: progressRecords = [], refetch: refetchProgress } = useQuery({
+    queryKey: ["learning-progress", articleId, user?.email],
+    queryFn: () => base44.entities.LearningProgress.filter({ 
+      content_id: articleId, 
+      user_email: user?.email,
+      content_type: "thought_leadership"
+    }),
+    enabled: !!articleId && !!user
+  });
+
+  const isCompleted = progressRecords.length > 0;
+
+  const toggleProgress = async () => {
+    if (!user) {
+      base44.auth.redirectToLogin(window.location.href);
+      return;
+    }
+    if (isCompleted) {
+      await base44.entities.LearningProgress.delete(progressRecords[0].id);
+    } else {
+      await base44.entities.LearningProgress.create({
+        user_email: user.email,
+        content_type: "thought_leadership",
+        content_id: article.id,
+        content_title: article.title,
+        completed_at: new Date().toISOString()
+      });
+    }
+    refetchProgress();
+  };
 
   useEffect(() => {
     setIsBookmarked(bookmarks.length > 0);
@@ -144,6 +175,10 @@ export default function ThoughtLeadershipDetail() {
               </div>
 
               <div className="flex items-center gap-2">
+                <Button onClick={toggleProgress} variant="outline" size="sm" className="gap-2 mr-2">
+                  {isCompleted ? <CheckCircle2 className="w-4 h-4 text-green-500" /> : <Circle className="w-4 h-4 text-black/40" />}
+                  <span className="hidden sm:inline">{isCompleted ? "Completed" : "Mark as Completed"}</span>
+                </Button>
                 <button
                   onClick={toggleBookmark}
                   className={`p-2 rounded-lg transition-colors ${
