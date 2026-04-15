@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
 import { MapPin, CheckCircle2, Heart, FolderPlus, Check } from "lucide-react";
@@ -113,7 +113,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   };
 
   return (
-    <div className="group block bg-white border border-black/8 rounded-2xl overflow-hidden hover:border-black/20 hover:shadow-lg transition-all duration-300 flex flex-col relative">
+    <div className="group block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative">
       {user && (
         <div className="absolute top-3 left-3 z-20">
           <DropdownMenu>
@@ -181,24 +181,33 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
         <div className="p-5 pt-0 relative">
           {/* Logo */}
-          <div className="w-14 h-14 rounded-xl border-2 border-white bg-white shadow-sm -mt-7 relative z-10 overflow-hidden flex items-center justify-center">
+          <div className="w-16 h-16 rounded-xl border-[3px] border-white bg-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center">
             {org.logo ? (
               <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
             ) : (
-              <span className="text-xl font-bold text-black/20">{org.org_name?.[0]}</span>
+              <span className="text-2xl font-black text-slate-200 uppercase">{org.org_name?.[0]}</span>
             )}
           </div>
 
-          <div className="mt-3">
+          <div className="mt-4">
             <div className="flex items-center gap-1.5">
-              <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">
+              <h3 className="font-bold text-base text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-1">
                 {org.org_name}
               </h3>
               {org.is_verified && <CheckCircle2 className="w-4 h-4 text-[#12ccf7] shrink-0" />}
             </div>
 
             {org.tagline && (
-              <p className="text-xs text-black/50 mt-1 line-clamp-2 leading-relaxed">{org.tagline}</p>
+              <p className="text-sm text-slate-500 mt-1.5 line-clamp-2 leading-relaxed">{org.tagline}</p>
+            )}
+
+            {/* Badges section */}
+            {(org.women_owned || org.bipoc_owned || org.unionized_workforce) && (
+              <div className="flex flex-wrap gap-1 mt-2.5">
+                {org.women_owned && <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Women-Owned</span>}
+                {org.bipoc_owned && <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">BIPOC-Owned</span>}
+                {org.unionized_workforce && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Unionized</span>}
+              </div>
             )}
 
             {reviews.length > 0 && (

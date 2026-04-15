@@ -189,67 +189,82 @@ export default function Directory() {
   const selectedVendors = sourceList.filter((org) => compareList.includes(org.id));
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Democracy Directory</h1>
-          <p className="text-black/50 mt-2">Organizations serving Democratic and progressive campaigns and causes</p>
+    <div className="min-h-screen bg-slate-50 pb-20">
+      {/* Hero Header */}
+      <div className="bg-white border-b border-slate-200">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div className="max-w-2xl">
+              <div className="inline-flex items-center gap-2 bg-[#144fd9]/10 text-[#144fd9] text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
+                <Building2 className="w-3 h-3" /> Partner Network
+              </div>
+              <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900">Democracy Directory</h1>
+              <p className="text-slate-500 mt-4 text-lg leading-relaxed">
+                Discover and connect with trusted organizations, consultants, and vendors serving Democratic and progressive campaigns.
+              </p>
+            </div>
+            <div className="flex flex-col sm:flex-row gap-3 shrink-0">
+              <Link to={createPageUrl("WhyListYourOrg")}>
+                <Button className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-6 shadow-sm">
+                  List Your Organization
+                </Button>
+              </Link>
+            </div>
+          </div>
         </div>
-        <Link to={createPageUrl("WhyListYourOrg")}>
-          <Button className="bg-black text-white shrink-0 hover:bg-black/80">Add Your Page</Button>
-        </Link>
       </div>
 
-      {/* Tab Toggle */}
-      <div className="flex gap-1 bg-black/[0.04] rounded-xl p-1 mb-6 w-fit">
-        <button
-          onClick={() => { setTab("vendors"); setOrgType("all"); }}
-          className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${tab === "vendors" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}
-        >
-          Consultants & Vendors
-        </button>
-        <button
-          onClick={() => { setTab("orgs"); setOrgType("all"); }}
-          className={`px-5 py-2 rounded-lg text-sm font-medium transition-all ${tab === "orgs" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}
-        >
-          Orgs & Causes
-        </button>
-      </div>
-
-      {/* Search + Sort */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-8">
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, service, location..."
-            className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
-          />
-          {search && (
-            <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2">
-              <X className="w-4 h-4 text-black/30" />
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        {/* Search + Sort Bar */}
+        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+          <div className="flex items-center gap-2 bg-slate-50 p-1 rounded-xl w-full md:w-auto overflow-x-auto">
+            <button
+              onClick={() => { setTab("vendors"); setOrgType("all"); }}
+              className={`flex-1 md:flex-none px-6 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${tab === "vendors" ? "bg-white shadow-sm text-[#144fd9] ring-1 ring-slate-200" : "text-slate-500 hover:text-slate-900"}`}
+            >
+              Consultants & Vendors
             </button>
-          )}
-        </div>
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-40 rounded-xl border-black/10">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="featured">Featured First</SelectItem>
-            <SelectItem value="newest">Newest</SelectItem>
-            <SelectItem value="name">Name A-Z</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
+            <button
+              onClick={() => { setTab("orgs"); setOrgType("all"); }}
+              className={`flex-1 md:flex-none px-6 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${tab === "orgs" ? "bg-white shadow-sm text-[#144fd9] ring-1 ring-slate-200" : "text-slate-500 hover:text-slate-900"}`}
+            >
+              Organizations & Causes
+            </button>
+          </div>
 
-      {/* Main Content with Sidebar */}
-      <div className="flex flex-col lg:flex-row gap-6">
-        {/* Sidebar */}
-        <div className="space-y-6">
+          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-1 md:max-w-md">
+            <div className="relative flex-1">
+              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+              <input
+                type="text"
+                value={search}
+                onChange={(e) => setSearch(e.target.value)}
+                placeholder="Search by name, service, location..."
+                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-[#144fd9]/20 transition-all placeholder:text-slate-400"
+              />
+              {search && (
+                <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-slate-200 rounded-full transition-colors">
+                  <X className="w-3.5 h-3.5 text-slate-500" />
+                </button>
+              )}
+            </div>
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-full sm:w-[160px] bg-slate-50 border-none rounded-xl font-medium text-sm py-2.5">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="featured">Featured First</SelectItem>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="name">Name A-Z</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+        </div>
+
+          {/* Main Content with Sidebar */}
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Sidebar */}
+          <div className="space-y-6">
           <FilterSidebar
             locations={availableLocations}
             sizes={[]}
@@ -277,9 +292,11 @@ export default function Directory() {
         {/* Results */}
         <div className="flex-1">
           <div className="flex items-center justify-between mb-4">
-            <p className="text-xs text-black/40">{filtered.length} {tab === "vendors" ? "vendor" : "organization"}{filtered.length !== 1 ? "s" : ""}</p>
+            <p className="text-sm font-medium text-slate-600">
+              {filtered.length} <span className="text-slate-400 font-normal">{tab === "vendors" ? "vendor" : "organization"}{filtered.length !== 1 ? "s" : ""} found</span>
+            </p>
             {tab === "vendors" && compareList.length > 0 && (
-              <p className="text-xs text-[#144fd9] font-medium">
+              <p className="text-xs text-[#144fd9] font-semibold bg-[#144fd9]/10 px-3 py-1 rounded-full">
                 {compareList.length} selected for comparison
               </p>
             )}
@@ -287,10 +304,10 @@ export default function Directory() {
 
           {/* Compare & RFP hint banner */}
           {tab === "vendors" && compareList.length === 0 && (
-            <div className="mb-5 flex items-center gap-3 bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl px-4 py-3">
-              <Scale className="w-5 h-5 text-[#144fd9] shrink-0" />
-              <p className="text-sm text-[#144fd9]">
-                <strong>Tip:</strong> Select vendors using the checkboxes to <strong>compare side-by-side</strong> or <strong>request proposals</strong> from multiple vendors at once.
+            <div className="mb-5 flex items-center gap-3 bg-[#144fd9]/5 border border-[#144fd9]/15 rounded-xl px-4 py-3">
+              <Scale className="w-4 h-4 text-[#144fd9] shrink-0" />
+              <p className="text-xs text-[#144fd9]">
+                <strong>Tip:</strong> Check boxes on cards to <strong>compare side-by-side</strong> or <strong>request proposals</strong> from multiple vendors.
               </p>
             </div>
           )}
@@ -325,6 +342,7 @@ export default function Directory() {
             </div>
           )}
         </div>
+      </div>
       </div>
 
       {/* Compare Bar */}
