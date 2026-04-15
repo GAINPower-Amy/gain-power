@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Plus, Edit, Trash2, Eye, Save } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Eye, Save, Send, Image } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -20,7 +20,9 @@ export default function OrgPostEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", body: "", tags: "", slug: "", status: "draft", share_image_alt: "" });
+  const [form, setForm] = useState({ title: "", body: "", tags: "", slug: "", status: "draft", share_image_alt: "", share_to_feed: false });
+  const [quickUpdate, setQuickUpdate] = useState({ body: "", featured_image: null });
+  const [postingUpdate, setPostingUpdate] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -49,16 +51,47 @@ export default function OrgPostEdit() {
     setForm({ ...form, [field]: file_url });
   };
 
+  const handleQuickUpdate = async () => {
+    if (!quickUpdate.body.trim()) { toast.error("Write something first"); return; }
+    setPostingUpdate(true);
+    const slug = `update-${Date.now()}`;
+    await base44.entities.Post.create({
+      org_id: orgId,
+      org_name: org?.org_name,
+      author_name: user?.full_name,
+      title: quickUpdate.body.slice(0, 80) + (quickUpdate.body.length > 80 ? '…' : ''),
+      body: quickUpdate.body,
+      featured_image: quickUpdate.featured_image || undefined,
+      tags: ["feed"],
+      slug,
+      status: "published",
+      published_at: new Date().toISOString(),
+    });
+    setQuickUpdate({ body: "", featured_image: null });
+    queryClient.invalidateQueries({ queryKey: ["org-posts-edit", orgId] });
+    toast.success("Update posted to the community feed! 🎉");
+    setPostingUpdate(false);
+  };
+
+  const handleQuickImage = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const { file_url } = await base44.integrations.Core.UploadFile({ file });
+    setQuickUpdate(q => ({ ...q, featured_image: file_url }));
+  };
+
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
     const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const tags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
+    const baseTags = form.tags ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : [];
+    const tags = form.share_to_feed ? [...new Set([...baseTags, "feed"])] : baseTags;
     const data = {
       ...form, org_id: orgId, org_name: org?.org_name, author_name: user?.full_name, slug, tags,
       share_image_alt: form.share_image_alt || undefined,
       published_at: form.status === "published" ? new Date().toISOString() : undefined,
     };
     delete data.tags_input;
+    delete data.share_to_feed;
 
     if (editing) {
       await base44.entities.Post.update(editing, data);
@@ -92,9 +125,38 @@ export default function OrgPostEdit() {
       </Link>
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">Manage Posts</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", body: "", tags: "", slug: "", status: "draft" }); }} className="bg-black text-white hover:bg-black/80 rounded-full">
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", body: "", tags: "", slug: "", status: "draft", share_to_feed: false }); }} className="bg-black text-white hover:bg-black/80 rounded-full">
           <Plus className="w-4 h-4 mr-2" /> New Post
         </Button>
+      </div>
+
+      {/* Quick Community Update */}
+      <div className="bg-[#48f1d0]/10 border border-[#48f1d0]/40 rounded-2xl p-5 mb-8">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-[10px] font-black tracking-widest text-[#0a9983]">COMMUNITY FEED</span>
+          <span className="text-xs text-black/50 ml-1">— Post a quick update visible to all members</span>
+        </div>
+        <textarea
+          value={quickUpdate.body}
+          onChange={(e) => setQuickUpdate(q => ({ ...q, body: e.target.value }))}
+          placeholder={`What's new at ${org?.org_name || 'your organization'}? Share an update, announcement, or news…`}
+          rows={3}
+          className="w-full border border-black/10 rounded-xl p-3 text-sm resize-none focus:outline-none focus:border-[#48f1d0] bg-white"
+        />
+        {quickUpdate.featured_image && (
+          <img src={quickUpdate.featured_image} className="mt-2 h-28 object-cover rounded-xl w-full" />
+        )}
+        <div className="flex items-center gap-2 mt-3">
+          <label className="cursor-pointer">
+            <input type="file" accept="image/*" className="hidden" onChange={handleQuickImage} />
+            <span className="flex items-center gap-1 text-xs text-black/40 hover:text-black border border-black/10 rounded-full px-3 py-1.5 bg-white">
+              <Image className="w-3.5 h-3.5" /> Add Image
+            </span>
+          </label>
+          <Button onClick={handleQuickUpdate} disabled={postingUpdate || !quickUpdate.body.trim()} className="ml-auto bg-[#0a9983] hover:bg-[#0a9983]/80 text-white rounded-full gap-1.5 text-sm">
+            <Send className="w-3.5 h-3.5" /> {postingUpdate ? "Posting…" : "Post to Feed"}
+          </Button>
+        </div>
       </div>
 
       {showForm && (
@@ -125,16 +187,28 @@ export default function OrgPostEdit() {
               <Input value={form.share_image_alt || ""} onChange={(e) => setForm({ ...form, share_image_alt: e.target.value })} placeholder="Describe the image for screen readers" className="mt-1 rounded-lg" />
             </div>
           )}
-          <div>
-            <Label>Status</Label>
-            <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
-              <SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="draft">Draft</SelectItem>
-                <SelectItem value="published">Published</SelectItem>
-                <SelectItem value="archived">Archived</SelectItem>
-              </SelectContent>
-            </Select>
+          <div className="flex flex-col sm:flex-row gap-4 items-start">
+            <div>
+              <Label>Status</Label>
+              <Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}>
+                <SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="draft">Draft</SelectItem>
+                  <SelectItem value="published">Published</SelectItem>
+                  <SelectItem value="archived">Archived</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <label className="flex items-center gap-2 cursor-pointer mt-6">
+              <input
+                type="checkbox"
+                checked={form.share_to_feed}
+                onChange={(e) => setForm({ ...form, share_to_feed: e.target.checked })}
+                className="w-4 h-4 rounded accent-[#48f1d0]"
+              />
+              <span className="text-sm font-medium">Share to Community Feed</span>
+              <span className="text-xs text-black/40">(shows as a "Dispatch" in the activity feed)</span>
+            </label>
           </div>
           <div className="flex gap-2">
             <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> {editing ? "Update" : "Create"}</Button>
