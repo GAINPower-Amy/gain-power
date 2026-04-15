@@ -1,0 +1,75 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+Deno.serve(async (req) => {
+    try {
+        const base44 = createClientFromRequest(req);
+        
+        const now = new Date();
+        const startWindow = new Date(now.getTime() + 23.5 * 60 * 60 * 1000);
+        const endWindow = new Date(now.getTime() + 24.5 * 60 * 60 * 1000);
+
+        const events = await base44.asServiceRole.entities.Event.filter({
+            status: "published"
+        });
+        
+        const upcomingEvents = events.filter(e => {
+            if (!e.start_datetime) return false;
+            const eventTime = new Date(e.start_datetime).getTime();
+            return eventTime >= startWindow.getTime() && eventTime < endWindow.getTime();
+        });
+
+        const host = req.headers.get("host") || "app.base44.com";
+        const protocol = host.includes("localhost") ? "http" : "https";
+
+        let sentCount = 0;
+
+        for (const event of upcomingEvents) {
+            const rsvps = await base44.asServiceRole.entities.EventRSVP.filter({
+                event_id: event.id,
+                rsvp_status: "going"
+            });
+
+            for (const rsvp of rsvps) {
+                const eventUrl = `${protocol}://${host}/EventDetail?id=${event.id}`;
+                
+                const text = encodeURIComponent(event.title);
+                const startDate = new Date(event.start_datetime);
+                const endDate = event.end_datetime ? new Date(event.end_datetime) : new Date(startDate.getTime() + 60 * 60 * 1000);
+                const dates = `${startDate.toISOString().replace(/-|:|\.\d\d\d/g,"")}/${endDate.toISOString().replace(/-|:|\.\d\d\d/g,"")}`;
+                const details = encodeURIComponent(`Join here: ${eventUrl}`);
+                const location = encodeURIComponent(event.location_text || event.location_type || 'Virtual');
+                const gCalLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}&details=${details}&location=${location}`;
+
+                const emailBody = `
+                    <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
+                        <h2 style="color: #144fd9;">Reminder: ${event.title} is starting tomorrow!</h2>
+                        <p>Hi ${rsvp.attendee_name || rsvp.user_email},</p>
+                        <p>This is a quick reminder that <strong>${event.title}</strong> is starting in 24 hours.</p>
+                        <p><strong>When:</strong> ${startDate.toLocaleString()}</p>
+                        <p><strong>Where:</strong> ${event.location_text || event.location_type || 'Virtual'}</p>
+                        <br/>
+                        <p><a href="${eventUrl}" style="background:#12ccf7;color:black;padding:10px 20px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;">View Event Details</a></p>
+                        <br/>
+                        <p>Add to your calendar:</p>
+                        <ul>
+                            <li><a href="${gCalLink}">Google Calendar</a></li>
+                        </ul>
+                    </div>
+                `;
+
+                await base44.asServiceRole.integrations.Core.SendEmail({
+                    to: rsvp.user_email,
+                    subject: `Reminder: ${event.title} starts tomorrow!`,
+                    body: emailBody
+                });
+                
+                sentCount++;
+            }
+        }
+
+        return Response.json({ success: true, sentCount, eventsProcessed: upcomingEvents.length });
+    } catch (error) {
+        console.error(error);
+        return Response.json({ error: error.message }, { status: 500 });
+    }
+});
