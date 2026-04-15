@@ -68,6 +68,7 @@ import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
 import OrgAnalytics from './pages/OrgAnalytics';
 import PersonalizedFeed from './pages/PersonalizedFeed';
+import CareerAgent from './pages/CareerAgent';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -411,6 +412,11 @@ const AuthenticatedApp = () => {
       <Route path="/PersonalizedFeed" element={
         <LayoutWrapper currentPageName="PersonalizedFeed">
           <PersonalizedFeed />
+        </LayoutWrapper>
+      } />
+      <Route path="/CareerAgent" element={
+        <LayoutWrapper currentPageName="CareerAgent">
+          <CareerAgent />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
