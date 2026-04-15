@@ -11,7 +11,8 @@ const NEWSLETTER_META = {
 };
 
 function NewsletterPostCard({ item, accent, sourceName }) {
-  const date = item.pubDate ? (() => {
+  if (!item) return null;
+  const date = item?.pubDate ? (() => {
     try { return format(new Date(item.pubDate), "MMM d, yyyy"); } catch { return ""; }
   })() : "";
 
@@ -118,14 +119,14 @@ export default function NewsletterFeed() {
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                {feed.items.map((item, i) => (
+                {feed.items?.map((item, i) => item ? (
                   <NewsletterPostCard
                     key={i}
                     item={item}
                     accent={meta.accent}
                     sourceName={feed.name}
                   />
-                ))}
+                ) : null)}
               </div>
             </div>
           );

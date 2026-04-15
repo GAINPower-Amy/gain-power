@@ -1,26 +1,25 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-async function searchFiles(dir) {
+async function searchFiles(dir, query) {
   let results = [];
   try {
     for await (const entry of Deno.readDir(dir)) {
       const path = `${dir}/${entry.name}`;
-      if (entry.isDirectory) {
-        results.push(...await searchFiles(path));
-      } else if (entry.isFile && (path.endsWith('.js') || path.endsWith('.jsx') || path.endsWith('.ts') || path.endsWith('.tsx'))) {
-        const text = await Deno.readTextFile(path);
-        if (text.includes('Deno.')) {
+      if (entry.isDirectory && !path.includes('node_modules') && !path.includes('.git')) {
+        results.push(...await searchFiles(path, query));
+      } else if (entry.isFile) {
+        const text = await Deno.readTextFile(path).catch(() => "");
+        if (text.includes(query)) {
           results.push(path);
         }
       }
     }
-  } catch (err) {
-    // Ignore errors for unreadable dirs
-  }
+  } catch (err) {}
   return results;
 }
 
 Deno.serve(async (req) => {
-  const files = await searchFiles('./src');
+  const payload = await req.json();
+  const files = await searchFiles('./src', payload.query || 'data-collection-item-id');
   return Response.json({ files });
 });
