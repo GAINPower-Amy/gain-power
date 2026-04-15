@@ -1,0 +1,86 @@
+{
+  "name": "SalaryReport",
+  "type": "object",
+  "properties": {
+    "job_title": {
+      "type": "string",
+      "description": "The title of the position"
+    },
+    "job_function": {
+      "type": "string",
+      "enum": [
+        "organizing",
+        "communications",
+        "fundraising",
+        "data_analytics",
+        "management",
+        "legal",
+        "other"
+      ],
+      "description": "General category of the role"
+    },
+    "years_of_experience": {
+      "type": "number",
+      "description": "Total years of relevant experience"
+    },
+    "location": {
+      "type": "string",
+      "description": "State or City"
+    },
+    "location_type": {
+      "type": "string",
+      "enum": [
+        "remote",
+        "in_person",
+        "hybrid"
+      ]
+    },
+    "salary": {
+      "type": "number",
+      "description": "Base annual salary in USD"
+    },
+    "org_type": {
+      "type": "string",
+      "description": "Type of organization (e.g., Campaign, Nonprofit, Vendor)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved"
+      ],
+      "default": "approved"
+    }
+  },
+  "required": [
+    "job_title",
+    "job_function",
+    "years_of_experience",
+    "salary"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

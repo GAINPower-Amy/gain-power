@@ -27,6 +27,7 @@ const NAV_ITEMS = [
       { label: "Digital Marketplace", path: "/DigitalMarketplace" },
       { label: "Events & Training", page: "Events" },
       { label: "Career Path", path: "/CareerPath" },
+      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
       { label: "AI Career Coach", path: "/CareerAgent" },
     ]
   },
