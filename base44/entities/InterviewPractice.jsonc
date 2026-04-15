@@ -1,0 +1,43 @@
+{
+  "name": "InterviewPractice",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "track": {
+      "type": "string"
+    },
+    "role_title": {
+      "type": "string"
+    },
+    "question": {
+      "type": "string"
+    },
+    "response_text": {
+      "type": "string"
+    },
+    "ai_feedback": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "user_email",
+    "question",
+    "response_text"
+  ],
+  "rls": {
+    "create": {
+      "created_by": "{{user.email}}"
+    },
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
+}

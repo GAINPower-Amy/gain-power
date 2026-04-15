@@ -70,6 +70,7 @@ import OrgAnalytics from './pages/OrgAnalytics';
 import PersonalizedFeed from './pages/PersonalizedFeed';
 import CareerAgent from './pages/CareerAgent';
 import CareerPath from './pages/CareerPath';
+import InterviewSimulator from './pages/InterviewSimulator';
 import SalaryBenchmarking from './pages/SalaryBenchmarking';
 import Analytics from './pages/Analytics';
 import AdminAds from './pages/AdminAds';
@@ -426,6 +427,11 @@ const AuthenticatedApp = () => {
       <Route path="/CareerPath" element={
         <LayoutWrapper currentPageName="CareerPath">
           <CareerPath />
+        </LayoutWrapper>
+      } />
+      <Route path="/InterviewSimulator" element={
+        <LayoutWrapper currentPageName="InterviewSimulator">
+          <InterviewSimulator />
         </LayoutWrapper>
       } />
       <Route path="/SalaryBenchmarking" element={
