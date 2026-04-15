@@ -10,7 +10,7 @@ import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -314,6 +314,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminDigitalResources" className="cursor-pointer flex items-center gap-2">
                           <BookOpen className="w-4 h-4" /> Admin Marketplace
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminAds" className="cursor-pointer flex items-center gap-2">
+                          <Star className="w-4 h-4" /> Advertisements
                         </Link>
                       </DropdownMenuItem>
                     )}

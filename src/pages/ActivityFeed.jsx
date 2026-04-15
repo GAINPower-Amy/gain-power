@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import RecommendedForYou from "../components/feed/RecommendedForYou";
+import AdBanner from "../components/shared/AdBanner";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -402,6 +403,9 @@ export default function ActivityFeed() {
 
           {/* Personalized recommendations */}
           <RecommendedForYou user={user} />
+
+          {/* Activity Feed Banner Ad */}
+          <AdBanner placement="activity_feed" className="h-32 sm:h-40 w-full" />
 
           {/* Hero feature */}
           {hero && <HeroCard item={hero} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />}

@@ -1,0 +1,46 @@
+{
+  "name": "Advertisement",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Internal name for the ad campaign"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "The banner image URL"
+    },
+    "link_url": {
+      "type": "string",
+      "description": "Where the ad should redirect when clicked"
+    },
+    "placement": {
+      "type": "string",
+      "enum": [
+        "activity_feed",
+        "directory_sidebar",
+        "article_inline",
+        "global_bottom"
+      ],
+      "default": "activity_feed"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "impressions": {
+      "type": "number",
+      "default": 0
+    },
+    "clicks": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "image_url",
+    "link_url",
+    "placement"
+  ]
+}

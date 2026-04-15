@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
+import AdBanner from "../components/shared/AdBanner";
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
 
 // Vendor/services types
@@ -248,27 +249,30 @@ export default function Directory() {
       {/* Main Content with Sidebar */}
       <div className="flex flex-col lg:flex-row gap-6">
         {/* Sidebar */}
-        <FilterSidebar
-          locations={availableLocations}
-          sizes={[]}
-          specialties={availableSpecialties}
-          selectedLocations={selectedLocations}
-          selectedSizes={selectedSizes}
-          selectedSpecialties={selectedSpecialties}
-          verifiedOnly={verifiedOnly}
-          womenOwned={womenOwned}
-          bipocOwned={bipocOwned}
-          unionizedWorkforce={unionizedWorkforce}
-          onLocationChange={toggleLocation}
-          onSizeChange={toggleSize}
-          onSpecialtyChange={toggleSpecialty}
-          onVerifiedChange={setVerifiedOnly}
-          onWomenOwnedChange={setWomenOwned}
-          onBipocOwnedChange={setBipocOwned}
-          onUnionizedWorkforceChange={setUnionizedWorkforce}
-          onReset={resetFilters}
-          activeFiltersCount={activeFilters}
-        />
+        <div className="space-y-6">
+          <FilterSidebar
+            locations={availableLocations}
+            sizes={[]}
+            specialties={availableSpecialties}
+            selectedLocations={selectedLocations}
+            selectedSizes={selectedSizes}
+            selectedSpecialties={selectedSpecialties}
+            verifiedOnly={verifiedOnly}
+            womenOwned={womenOwned}
+            bipocOwned={bipocOwned}
+            unionizedWorkforce={unionizedWorkforce}
+            onLocationChange={toggleLocation}
+            onSizeChange={toggleSize}
+            onSpecialtyChange={toggleSpecialty}
+            onVerifiedChange={setVerifiedOnly}
+            onWomenOwnedChange={setWomenOwned}
+            onBipocOwnedChange={setBipocOwned}
+            onUnionizedWorkforceChange={setUnionizedWorkforce}
+            onReset={resetFilters}
+            activeFiltersCount={activeFilters}
+          />
+          <AdBanner placement="directory_sidebar" className="w-full aspect-square hidden lg:flex" />
+        </div>
 
         {/* Results */}
         <div className="flex-1">

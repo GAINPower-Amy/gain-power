@@ -70,6 +70,7 @@ import OrgAnalytics from './pages/OrgAnalytics';
 import PersonalizedFeed from './pages/PersonalizedFeed';
 import CareerAgent from './pages/CareerAgent';
 import Analytics from './pages/Analytics';
+import AdminAds from './pages/AdminAds';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -423,6 +424,11 @@ const AuthenticatedApp = () => {
       <Route path="/Analytics" element={
         <LayoutWrapper currentPageName="Analytics">
           <Analytics />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminAds" element={
+        <LayoutWrapper currentPageName="AdminAds">
+          <AdminAds />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

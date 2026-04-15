@@ -7,6 +7,7 @@ import { ArrowLeft, BookmarkIcon, Share2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
 import ShareButton from "../components/shared/ShareButton";
+import AdBanner from "../components/shared/AdBanner";
 import ReactMarkdown from "react-markdown";
 
 const CATEGORIES = [
@@ -167,6 +168,7 @@ export default function ThoughtLeadershipDetail() {
 
         {/* ── BODY ── */}
         <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
+          <AdBanner placement="article_inline" className="w-full h-32 mb-10" />
           <div className="prose prose-lg max-w-none">
             <ReactMarkdown
               components={{
