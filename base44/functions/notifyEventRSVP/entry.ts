@@ -1,0 +1,47 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+Deno.serve(async (req) => {
+    try {
+        const base44 = createClientFromRequest(req);
+        const { event, data } = await req.json();
+
+        if (event.type !== 'create') return Response.json({ ok: true });
+
+        const rsvp = data;
+        if (!rsvp?.event_id) return Response.json({ ok: true });
+
+        // Get the event to find the org
+        const events = await base44.asServiceRole.entities.Event.filter({ id: rsvp.event_id });
+        const evt = events[0];
+        if (!evt?.org_id) return Response.json({ ok: true });
+
+        // Find org members to notify
+        const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
+            org_id: evt.org_id,
+        });
+
+        const recipientEmails = memberships
+            .filter((m) => ['owner', 'admin', 'editor'].includes(m.org_role))
+            .map((m) => m.user_email)
+            .filter(Boolean);
+
+        const statusLabel = rsvp.rsvp_status === 'going' ? 'is going' : rsvp.rsvp_status === 'interested' ? 'is interested in' : 'RSVP\'d to';
+
+        await Promise.all(
+            recipientEmails.map((email) =>
+                base44.asServiceRole.entities.Notification.create({
+                    user_email: email,
+                    type: 'event_rsvp',
+                    title: `New RSVP for "${evt.title}"`,
+                    message: `${rsvp.attendee_name || rsvp.user_email} ${statusLabel} your event.`,
+                    link: `/OrgEventTickets?event_id=${rsvp.event_id}`,
+                    is_read: false,
+                })
+            )
+        );
+
+        return Response.json({ ok: true, notified: recipientEmails.length });
+    } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+    }
+});

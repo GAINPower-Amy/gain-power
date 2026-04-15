@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useNavigate } from "react-router-dom";
-import { Bell, MessageSquare, Calendar, FileText, Check } from "lucide-react";
+import { Bell, MessageSquare, Calendar, FileText, Check, Briefcase } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import moment from "moment";
 
@@ -8,12 +8,18 @@ const TYPE_ICON = {
   comment: MessageSquare,
   org_event: Calendar,
   org_article: FileText,
+  job_application: Briefcase,
+  event_rsvp: Calendar,
+  message: MessageSquare,
 };
 
 const TYPE_COLOR = {
   comment: "text-[#144fd9] bg-[#12ccf7]/15",
   org_event: "text-emerald-600 bg-emerald-50",
   org_article: "text-purple-600 bg-purple-50",
+  job_application: "text-[#144fd9] bg-[#144fd9]/10",
+  event_rsvp: "text-orange-500 bg-orange-50",
+  message: "text-[#eb00b0] bg-[#eb00b0]/10",
 };
 
 export default function NotificationBell({ user }) {

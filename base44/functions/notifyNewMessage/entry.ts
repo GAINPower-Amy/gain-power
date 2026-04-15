@@ -1,0 +1,38 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+Deno.serve(async (req) => {
+    try {
+        const base44 = createClientFromRequest(req);
+        const { event, data } = await req.json();
+
+        if (event.type !== 'create') return Response.json({ ok: true });
+
+        const message = data;
+        if (!message?.conversation_id || !message?.sender_email) return Response.json({ ok: true });
+
+        // Get the conversation to find other participants
+        const conversations = await base44.asServiceRole.entities.Conversation.filter({ id: message.conversation_id });
+        const convo = conversations[0];
+        if (!convo?.participant_emails?.length) return Response.json({ ok: true });
+
+        // Notify all participants except the sender
+        const recipients = convo.participant_emails.filter((e) => e !== message.sender_email);
+
+        await Promise.all(
+            recipients.map((email) =>
+                base44.asServiceRole.entities.Notification.create({
+                    user_email: email,
+                    type: 'message',
+                    title: `New message from ${message.sender_name || message.sender_email}`,
+                    message: message.content ? message.content.substring(0, 100) : 'You have a new message.',
+                    link: `/Messages?conversation_id=${message.conversation_id}`,
+                    is_read: false,
+                })
+            )
+        );
+
+        return Response.json({ ok: true, notified: recipients.length });
+    } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+    }
+});
