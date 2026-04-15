@@ -20,6 +20,10 @@ export default function EventCard({ event }) {
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
 
+  const orgSlug = event.org_name ? event.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
+  const dateStr = startDate ? startDate.format('YYYY-MM-DD') : 'date';
+  const eventLink = event.slug ? `/${orgSlug}/events/${dateStr}/${event.slug}` : `/EventDetail?id=${event.id}`;
+
   useEffect(() => {
     base44.auth.me().then(async (me) => {
       setUser(me);
@@ -43,13 +47,21 @@ export default function EventCard({ event }) {
 
   return (
     <Link
-      to={createPageUrl("EventDetail") + `?id=${event.id}`}
+      to={eventLink}
       className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300"
     >
-      <div className="flex">
-        {/* Date block */}
-        {startDate && (
-          <div className="w-20 shrink-0 bg-black/[0.03] flex flex-col items-center justify-center p-3">
+      <div className="flex flex-col sm:flex-row">
+        <div className="w-full sm:w-48 h-32 sm:h-auto shrink-0 bg-black/5">
+          <img 
+            src={event.featured_image || event.share_image || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80&auto=format&fit=crop"} 
+            alt={event.title} 
+            className="w-full h-full object-cover" 
+          />
+        </div>
+        <div className="flex flex-1 min-w-0">
+          {/* Date block */}
+          {startDate && (
+            <div className="w-20 shrink-0 bg-black/[0.03] flex flex-col items-center justify-center p-3 border-r border-black/5">
             <span className="text-[10px] font-semibold uppercase text-black/40">{startDate.format("MMM")}</span>
             <span className="text-2xl font-bold leading-tight">{startDate.format("DD")}</span>
             <span className="text-[10px] text-black/40">{startDate.format("ddd")}</span>
@@ -80,13 +92,13 @@ export default function EventCard({ event }) {
             )}
           </div>
         </div>
-        <div className="flex flex-col items-end justify-between p-3 shrink-0 gap-2">
+        <div className="flex flex-col items-end justify-between p-3 shrink-0 gap-2 border-l border-black/5">
           <SaveButton
             contentType="event"
             contentId={event.id}
             title={event.title}
             image={event.featured_image}
-            link={createPageUrl("EventDetail") + `?id=${event.id}`}
+            link={eventLink}
             meta={event.org_name || (startDate ? startDate.format("MMM D, YYYY") : "")}
           />
           {event.featured && (
@@ -117,6 +129,7 @@ export default function EventCard({ event }) {
               {rsvpStatus === "going" ? "Going" : "RSVP"}
             </button>
           )}
+        </div>
         </div>
       </div>
     </Link>

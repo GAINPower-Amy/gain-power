@@ -75,16 +75,21 @@ export default function CalendarView({ events }) {
                 {d.date()}
               </div>
               <div className="space-y-0.5">
-                {dayEvents.slice(0, 3).map((ev) => (
+                {dayEvents.slice(0, 3).map((ev) => {
+                  const orgSlug = ev.org_name ? ev.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
+                  const dateStr = ev.start_datetime ? moment(ev.start_datetime).format('YYYY-MM-DD') : 'date';
+                  const eventLink = ev.slug ? `/${orgSlug}/events/${dateStr}/${ev.slug}` : `/EventDetail?id=${ev.id}`;
+                  return (
                   <Link
                     key={ev.id}
-                    to={createPageUrl("EventDetail") + `?id=${ev.id}`}
+                    to={eventLink}
                     className="block text-[10px] leading-tight px-1.5 py-0.5 rounded bg-[#12ccf7]/20 text-[#144fd9] hover:bg-[#12ccf7]/40 truncate transition-colors font-medium"
                     title={ev.title}
                   >
                     {ev.title}
                   </Link>
-                ))}
+                  );
+                })}
                 {dayEvents.length > 3 && (
                   <span className="text-[9px] text-black/30 px-1">+{dayEvents.length - 3} more</span>
                 )}
