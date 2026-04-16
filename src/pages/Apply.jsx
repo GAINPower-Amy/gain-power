@@ -201,9 +201,15 @@ export default function Apply() {
                     <textarea value={form.why_join} onChange={e => setForm({...form, why_join: e.target.value})} required rows={3} placeholder="Tell us a bit about yourself and what you're hoping to get from the community..."
                       className={INPUT + " resize-none"} />
                   </div>
-                  <div>
-                    <Label className="text-white/50 text-xs mb-1.5 block">How did you hear about us?</Label>
-                    <input value={form.how_heard} onChange={e => setForm({...form, how_heard: e.target.value})} placeholder="Colleague, social media, event…" className={INPUT} />
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">How did you hear about us?</Label>
+                      <input value={form.how_heard} onChange={e => setForm({...form, how_heard: e.target.value})} placeholder="Social media, event..." className={INPUT} />
+                    </div>
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">Who invited you to join?</Label>
+                      <input value={form.referred_by} onChange={e => setForm({...form, referred_by: e.target.value})} placeholder="Name or email" className={INPUT} />
+                    </div>
                   </div>
                   <Button type="submit" disabled={submitting} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3 text-sm mt-1">
                     {submitting ? "Submitting…" : "Request Access →"}
