@@ -18,9 +18,10 @@ Deno.serve(async (req) => {
       if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
         await base44.asServiceRole.entities.Organization.update(org_id, {
-          membership_plan: tier
+          membership_plan: tier,
+          status: 'approved'
         });
-        console.log(`Org ${org_id} upgraded to ${tier}`);
+        console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
         const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);

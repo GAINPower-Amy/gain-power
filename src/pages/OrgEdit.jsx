@@ -144,10 +144,15 @@ export default function OrgEdit() {
       await base44.entities.Organization.update(orgId, data);
       toast.success("Organization updated");
     } else {
-      data.status = "pending_approval";
+      const isPaid = data.membership_plan && data.membership_plan !== "none";
+      data.status = isPaid ? "approved" : "pending_approval";
       const newOrg = await base44.entities.Organization.create(data);
       await base44.entities.OrgMembership.create({ org_id: newOrg.id, user_email: user.email, org_role: "owner" });
-      toast.success("Organization submitted for approval");
+      if (isPaid) {
+        toast.success("Organization published! Your profile is now live.");
+      } else {
+        toast.success("Organization submitted for approval");
+      }
       navigate(createPageUrl("OrgDashboard"));
     }
     setSaving(false);
