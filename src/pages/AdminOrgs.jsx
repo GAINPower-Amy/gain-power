@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2 } from "lucide-react";
+import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -40,8 +40,23 @@ export default function AdminOrgs() {
     onError: () => toast.error("Update failed")
   });
 
+  const deleteMutation = useMutation({
+    mutationFn: (id) => base44.entities.Organization.delete(id),
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-orgs-crm"]);
+      toast.success("Organization deleted");
+    },
+    onError: () => toast.error("Delete failed")
+  });
+
   const handleCRMUpdate = (id, field, value) => {
     updateMutation.mutate({ id, data: { [field]: value } });
+  };
+
+  const handleDelete = (id) => {
+    if (window.confirm("Are you sure you want to delete this organization?")) {
+      deleteMutation.mutate(id);
+    }
   };
 
   const exportCSV = () => {
@@ -210,9 +225,14 @@ export default function AdminOrgs() {
                     />
                   </td>
                   <td className="px-4 py-3">
-                    <Link to={`/org/${org.slug || org.id}`}>
-                      <Button variant="ghost" size="sm" className="text-xs">View</Button>
-                    </Link>
+                    <div className="flex items-center gap-1">
+                      <Link to={`/org/${org.slug || org.id}`}>
+                        <Button variant="ghost" size="sm" className="text-xs">View</Button>
+                      </Link>
+                      <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50" onClick={() => handleDelete(org.id)}>
+                        <Trash2 className="w-4 h-4" />
+                      </Button>
+                    </div>
                   </td>
                 </tr>
               ))}
