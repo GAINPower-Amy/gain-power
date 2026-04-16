@@ -1,0 +1,128 @@
+import React, { useState, useEffect } from "react";
+import { base44 } from "@/api/base44Client";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { Check, X, FileText } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { toast } from "sonner";
+
+export default function AdminApplications() {
+  const queryClient = useQueryClient();
+  const [isAdmin, setIsAdmin] = useState(false);
+
+  useEffect(() => {
+    base44.auth.me().then(user => {
+      if (user?.role !== "admin") {
+        base44.auth.redirectToLogin();
+      } else {
+        setIsAdmin(true);
+      }
+    });
+  }, []);
+
+  const { data: applications = [], isLoading } = useQuery({
+    queryKey: ["admin-applications"],
+    queryFn: () => base44.entities.AccessApplication.filter({ status: "pending" }, "-created_date"),
+    enabled: isAdmin,
+  });
+
+  const processMutation = useMutation({
+    mutationFn: async ({ applicationId, action }) => {
+      const res = await base44.functions.invoke("processAccessApplication", { applicationId, action });
+      if (res.data?.error) throw new Error(res.data.error);
+      return res.data;
+    },
+    onSuccess: (_, { action }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin-applications"] });
+      toast.success(`Application ${action}d successfully`);
+    },
+    onError: (err) => {
+      toast.error(err.message || "Failed to process application");
+    }
+  });
+
+  if (!isAdmin) return null;
+
+  return (
+    <div className="max-w-6xl mx-auto px-4 py-12">
+      <div className="mb-8">
+        <h1 className="text-3xl font-bold tracking-tight">Access Applications</h1>
+        <p className="text-slate-500 mt-2">Review and approve pending access requests.</p>
+      </div>
+
+      {isLoading ? (
+        <div className="flex items-center justify-center h-64">
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+        </div>
+      ) : applications.length === 0 ? (
+        <div className="text-center py-20 bg-white rounded-2xl border border-slate-200">
+          <FileText className="w-12 h-12 text-slate-300 mx-auto mb-4" />
+          <h3 className="text-lg font-medium">No pending applications</h3>
+          <p className="text-slate-500">You're all caught up!</p>
+        </div>
+      ) : (
+        <div className="bg-white rounded-2xl border border-slate-200 overflow-hidden">
+          <div className="overflow-x-auto">
+            <table className="w-full text-sm text-left">
+              <thead className="bg-slate-50 text-slate-500 border-b border-slate-200">
+                <tr>
+                  <th className="px-6 py-4 font-medium">Applicant</th>
+                  <th className="px-6 py-4 font-medium">Role & Org</th>
+                  <th className="px-6 py-4 font-medium max-w-xs">Why Join</th>
+                  <th className="px-6 py-4 font-medium">Source / Referral</th>
+                  <th className="px-6 py-4 font-medium text-right">Actions</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-slate-100">
+                {applications.map(app => (
+                  <tr key={app.id} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="px-6 py-4 align-top">
+                      <div className="font-medium text-slate-900">{app.full_name}</div>
+                      <div className="text-slate-500">{app.email}</div>
+                    </td>
+                    <td className="px-6 py-4 align-top">
+                      <div className="text-slate-900">{app.current_role || "-"}</div>
+                      <div className="text-slate-500">{app.organization || "-"}</div>
+                    </td>
+                    <td className="px-6 py-4 align-top max-w-xs">
+                      <p className="text-slate-600 line-clamp-3" title={app.why_join}>
+                        {app.why_join || "-"}
+                      </p>
+                    </td>
+                    <td className="px-6 py-4 align-top">
+                      <div className="text-slate-900">{app.how_heard || "-"}</div>
+                      {app.referred_by && (
+                        <div className="text-xs text-[#144fd9] mt-1 bg-[#144fd9]/10 inline-block px-2 py-0.5 rounded-full">
+                          Ref: {app.referred_by}
+                        </div>
+                      )}
+                    </td>
+                    <td className="px-6 py-4 align-top text-right space-x-2 whitespace-nowrap">
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-green-600 border-green-200 hover:bg-green-50"
+                        onClick={() => processMutation.mutate({ applicationId: app.id, action: 'approve' })}
+                        disabled={processMutation.isPending}
+                      >
+                        <Check className="w-4 h-4 mr-1" /> Approve
+                      </Button>
+                      <Button 
+                        size="sm" 
+                        variant="outline" 
+                        className="text-red-600 border-red-200 hover:bg-red-50"
+                        onClick={() => processMutation.mutate({ applicationId: app.id, action: 'deny' })}
+                        disabled={processMutation.isPending}
+                      >
+                        <X className="w-4 h-4 mr-1" /> Deny
+                      </Button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+    </div>
+  );
+}

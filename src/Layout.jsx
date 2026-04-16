@@ -288,6 +288,13 @@ export default function Layout({ children, currentPageName }) {
                     )}
                     {isAdmin && (
                       <DropdownMenuItem asChild>
+                        <Link to="/AdminApplications" className="cursor-pointer flex items-center gap-2">
+                          <FileText className="w-4 h-4" /> Applications
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
                         <Link to="/AdminMembers" className="cursor-pointer flex items-center gap-2">
                           <Users className="w-4 h-4" /> Member CRM
                         </Link>
