@@ -332,6 +332,11 @@
       "type": "string",
       "format": "date",
       "description": "Date of the election for campaigns and ballot measures"
+    },
+    "is_beta": {
+      "type": "boolean",
+      "default": false,
+      "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later"
     }
   },
   "required": [

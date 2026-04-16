@@ -118,6 +118,13 @@ export default function Join() {
     setPromoCode("");
   };
 
+  const handleJoin = () => {
+    if (appliedCoupon) {
+      localStorage.setItem("gainpower_beta_coupon", appliedCoupon.code);
+    }
+    base44.auth.redirectToLogin();
+  };
+
   const calculatePrice = (originalPrice, membershipType) => {
     if (!appliedCoupon) return originalPrice;
     
@@ -224,7 +231,7 @@ export default function Join() {
                   <p className="text-2xl font-bold mt-1">$10<span className="text-sm font-normal text-black/40">/month</span></p>
                 )}
               </div>
-              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={handleJoin}>
                 Join <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </div>
@@ -243,7 +250,7 @@ export default function Join() {
                   <p className="text-2xl font-bold mt-1">$99<span className="text-sm font-normal text-black/40">/year</span></p>
                 )}
               </div>
-              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={() => base44.auth.redirectToLogin()}>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full" onClick={handleJoin}>
                 Join <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
             </div>
@@ -278,7 +285,7 @@ export default function Join() {
                   </li>
                 ))}
               </ul>
-              <Button className={`w-full mt-6 rounded-full ${plan.highlight ? "bg-black text-white hover:bg-black/80" : "bg-white text-black border border-black/20 hover:bg-black/5"}`} onClick={() => base44.auth.redirectToLogin()}>
+              <Button className={`w-full mt-6 rounded-full ${plan.highlight ? "bg-black text-white hover:bg-black/80" : "bg-white text-black border border-black/20 hover:bg-black/5"}`} onClick={handleJoin}>
                 Get Started
               </Button>
             </div>

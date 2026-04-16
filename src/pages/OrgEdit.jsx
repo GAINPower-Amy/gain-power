@@ -127,6 +127,8 @@ export default function OrgEdit() {
     const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = selectedServices;
     const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
+    const betaCoupon = localStorage.getItem("gainpower_beta_coupon");
+    const isBeta = betaCoupon === "FREE2026" || betaCoupon === "DEMOCRACYFREE";
     const data = { 
       ...form, 
       slug, 
@@ -135,6 +137,7 @@ export default function OrgEdit() {
       states_served: selectedStates,
       constituencies_served: selectedConstituencies,
       tactics_programs: selectedTactics,
+      ...(isBeta ? { is_beta: true } : {})
     };
 
     if (orgId) {
