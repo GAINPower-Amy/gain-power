@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2 } from "lucide-react";
+import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2, Shield, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -51,6 +51,18 @@ export default function AdminOrgs() {
 
   const handleCRMUpdate = (id, field, value) => {
     updateMutation.mutate({ id, data: { [field]: value } });
+  };
+
+  const toggleVerification = (org) => {
+    const isVerified = org.verification_status === 'verified';
+    updateMutation.mutate({
+      id: org.id,
+      data: {
+        verification_status: isVerified ? 'unverified' : 'verified',
+        verified_at: isVerified ? null : new Date().toISOString(),
+        is_verified: !isVerified
+      }
+    });
   };
 
   const handleDelete = (id) => {
@@ -169,6 +181,7 @@ export default function AdminOrgs() {
                 <th className="px-4 py-3">Public Status</th>
                 <th className="px-4 py-3">CRM Status</th>
                 <th className="px-4 py-3">Account Owner</th>
+                <th className="px-4 py-3">Verification</th>
                 <th className="px-4 py-3">Engagement</th>
                 <th className="px-4 py-3">LTV ($)</th>
                 <th className="px-4 py-3 rounded-tr-lg">Actions</th>
@@ -229,6 +242,17 @@ export default function AdminOrgs() {
                       }}
                       placeholder="Unassigned"
                     />
+                  </td>
+                  <td className="px-4 py-3">
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      className={`h-8 px-2 text-xs font-medium border ${org.verification_status === 'verified' ? 'bg-blue-50 text-blue-700 border-blue-200 hover:bg-blue-100' : 'bg-gray-50 text-gray-500 border-gray-200 hover:bg-gray-100'}`}
+                      onClick={() => toggleVerification(org)}
+                    >
+                      {org.verification_status === 'verified' ? <ShieldCheck className="w-3 h-3 mr-1" /> : <Shield className="w-3 h-3 mr-1" />}
+                      {org.verification_status === 'verified' ? 'Verified' : 'Unverified'}
+                    </Button>
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-2">

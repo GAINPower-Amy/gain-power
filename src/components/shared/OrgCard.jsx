@@ -194,7 +194,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
               <h3 className="font-bold text-base text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-1">
                 {org.org_name}
               </h3>
-              {org.is_verified && <CheckCircle2 className="w-4 h-4 text-[#12ccf7] shrink-0" />}
+              {(org.is_verified || org.verification_status === 'verified') && <CheckCircle2 className="w-4 h-4 text-[#12ccf7] shrink-0" />}
             </div>
 
             {org.tagline && (

@@ -224,6 +224,21 @@
       "type": "boolean",
       "default": false
     },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "verified",
+        "rejected"
+      ],
+      "default": "unverified",
+      "description": "Admin verification status"
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the organization was verified"
+    },
     "claim_status": {
       "type": "string",
       "enum": [

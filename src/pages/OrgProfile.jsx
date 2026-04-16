@@ -371,7 +371,7 @@ export default function OrgProfile() {
               <div>
                 <div className="flex items-center gap-2">
                   <h1 className="text-2xl md:text-3xl font-bold">{org.org_name}</h1>
-                  {org.is_verified && <CheckCircle2 className="w-6 h-6 text-[#12ccf7]" />}
+                  {(org.is_verified || org.verification_status === 'verified') && <CheckCircle2 className="w-6 h-6 text-[#12ccf7]" />}
                 </div>
                 {org.tagline && <p className="text-black/50 mt-1">{org.tagline}</p>}
                 <div className="flex items-center gap-3 mt-3 flex-wrap">
@@ -590,11 +590,11 @@ export default function OrgProfile() {
                   </div>
                 )}
 
-                {(org.women_owned || org.bipoc_owned || org.unionized_workforce || org.is_verified) && (
+                {(org.women_owned || org.bipoc_owned || org.unionized_workforce || org.is_verified || org.verification_status === 'verified') && (
                   <div>
                     <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Identity</h3>
                     <div className="flex flex-col gap-2">
-                      {org.is_verified && (
+                      {(org.is_verified || org.verification_status === 'verified') && (
                         <Badge className="bg-[#12ccf7]/10 text-[#12ccf7] border border-[#12ccf7]/20 text-xs font-medium px-3 py-1.5 w-fit flex items-center gap-1">
                           <CheckCircle2 className="w-3 h-3" /> Verified Organization
                         </Badge>
