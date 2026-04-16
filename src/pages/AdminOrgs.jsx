@@ -61,7 +61,7 @@ export default function AdminOrgs() {
 
   const exportCSV = () => {
     if (!filteredOrgs.length) return;
-    const headers = ["org_name", "org_type", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
+    const headers = ["org_name", "org_type", "status", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
     const csv = [
       headers.join(","),
       ...filteredOrgs.map(o => headers.map(h => `"${String(o[h] || '').replace(/"/g, '""')}"`).join(","))
@@ -134,6 +134,15 @@ export default function AdminOrgs() {
             />
           </div>
           <div className="flex gap-2 flex-wrap">
+            <select value={statusFilter} onChange={e => setStatusFilter(e.target.value)} className="border border-input rounded-md px-3 text-sm">
+              <option value="all">All Public Statuses</option>
+              <option value="draft">Draft</option>
+              <option value="pending_approval">Pending Approval</option>
+              <option value="approved">Approved</option>
+              <option value="denied">Denied</option>
+              <option value="suspended">Suspended</option>
+              <option value="archived">Archived</option>
+            </select>
             <select value={crmStatusFilter} onChange={e => setCrmStatusFilter(e.target.value)} className="border border-input rounded-md px-3 text-sm">
               <option value="all">All CRM Statuses</option>
               <option value="prospect">Prospect</option>
@@ -157,6 +166,7 @@ export default function AdminOrgs() {
             <thead className="bg-black/5 text-xs uppercase font-semibold text-black/50">
               <tr>
                 <th className="px-4 py-3 rounded-tl-lg">Organization</th>
+                <th className="px-4 py-3">Public Status</th>
                 <th className="px-4 py-3">CRM Status</th>
                 <th className="px-4 py-3">Account Owner</th>
                 <th className="px-4 py-3">Engagement</th>
@@ -172,6 +182,24 @@ export default function AdminOrgs() {
                       {org.org_name}
                     </Link>
                     <div className="text-[10px] text-black/40 mt-0.5">{org.org_type?.replace(/_/g, ' ')}</div>
+                  </td>
+                  <td className="px-4 py-3">
+                    <select 
+                      value={org.status || 'draft'} 
+                      onChange={(e) => handleCRMUpdate(org.id, 'status', e.target.value)}
+                      className={`text-xs border rounded px-2 py-1 ${
+                        org.status === 'approved' ? 'bg-green-50 border-green-200 text-green-700' :
+                        org.status === 'pending_approval' ? 'bg-yellow-50 border-yellow-200 text-yellow-700' :
+                        'bg-gray-50 border-gray-200 text-gray-700'
+                      }`}
+                    >
+                      <option value="draft">Draft</option>
+                      <option value="pending_approval">Pending Approval</option>
+                      <option value="approved">Approved</option>
+                      <option value="denied">Denied</option>
+                      <option value="suspended">Suspended</option>
+                      <option value="archived">Archived</option>
+                    </select>
                   </td>
                   <td className="px-4 py-3">
                     <select 
