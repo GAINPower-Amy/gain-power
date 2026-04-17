@@ -278,6 +278,22 @@
       "type": "number",
       "default": 0
     },
+    "nomination_credits": {
+      "type": "number",
+      "default": 0
+    },
+    "vcf_booth_credits": {
+      "type": "number",
+      "default": 0
+    },
+    "nomination_discount_pct": {
+      "type": "number",
+      "default": 0
+    },
+    "spider_included": {
+      "type": "boolean",
+      "default": false
+    },
     "membership_plan": {
       "type": "string",
       "enum": [

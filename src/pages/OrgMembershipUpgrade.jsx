@@ -14,7 +14,8 @@ const TIERS = [
       "Everything in Free",
       "Full public profile",
       "Team page (up to 5 members)",
-      "5 job posts/month",
+      "2 job posts/month",
+      "1 Award nomination credit",
       "Receive RFP requests (Vendors)",
       "Donation button (Causes)"
     ] 
@@ -24,7 +25,9 @@ const TIERS = [
     features: [
       "Everything in Small",
       "Featured directory placement",
-      "Unlimited job posts",
+      "5 job posts/month",
+      "2 Award nomination credits",
+      "50% off Award nominations",
       "Direct lead messaging",
       "Case studies & portfolio",
       "Client testimonials"
@@ -36,6 +39,11 @@ const TIERS = [
       "Everything in Medium",
       "Premium featured placement",
       "Team page (unlimited members)",
+      "12 job posts/month",
+      "5 Award nomination credits",
+      "1 VCF booth credit",
+      "50% off Award nominations",
+      "GAIN Spider access",
       "Dedicated account manager",
       "Priority phone support"
     ] 

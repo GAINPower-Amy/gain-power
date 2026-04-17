@@ -17,9 +17,27 @@ Deno.serve(async (req) => {
       
       if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
+        
+        let benefits = {
+          job_post_credits: 0,
+          nomination_credits: 0,
+          vcf_booth_credits: 0,
+          nomination_discount_pct: 0,
+          spider_included: false
+        };
+
+        if (tier === 'small') {
+          benefits = { job_post_credits: 2, nomination_credits: 1, vcf_booth_credits: 0, nomination_discount_pct: 0, spider_included: false };
+        } else if (tier === 'medium') {
+          benefits = { job_post_credits: 5, nomination_credits: 2, vcf_booth_credits: 0, nomination_discount_pct: 50, spider_included: false };
+        } else if (tier === 'large') {
+          benefits = { job_post_credits: 12, nomination_credits: 5, vcf_booth_credits: 1, nomination_discount_pct: 50, spider_included: true };
+        }
+
         await base44.asServiceRole.entities.Organization.update(org_id, {
           membership_plan: tier,
-          status: 'approved'
+          status: 'approved',
+          ...benefits
         });
         console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
       } else if (session.metadata?.type === 'digital_resource') {
