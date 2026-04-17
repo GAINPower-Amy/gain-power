@@ -76,6 +76,7 @@ import Analytics from './pages/Analytics';
 import AdminAds from './pages/AdminAds';
 import SubmitFeedback from './pages/SubmitFeedback';
 import AdminApplications from './pages/AdminApplications';
+import OrgInvoices from './pages/OrgInvoices';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -454,6 +455,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminApplications" element={
         <LayoutWrapper currentPageName="AdminApplications">
           <AdminApplications />
+        </LayoutWrapper>
+      } />
+      <Route path="/OrgInvoices" element={
+        <LayoutWrapper currentPageName="OrgInvoices">
+          <OrgInvoices />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

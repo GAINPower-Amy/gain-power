@@ -109,6 +109,7 @@ export default function OrgDashboard() {
                 <div className="flex gap-2 mt-4 flex-wrap">
                   {[
                     { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
+                    { label: "Invoices", page: "OrgInvoices", icon: FileText },
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },
