@@ -77,6 +77,7 @@ import AdminAds from './pages/AdminAds';
 import SubmitFeedback from './pages/SubmitFeedback';
 import AdminApplications from './pages/AdminApplications';
 import OrgInvoices from './pages/OrgInvoices';
+import SubmitProposal from './pages/SubmitProposal';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -460,6 +461,11 @@ const AuthenticatedApp = () => {
       <Route path="/OrgInvoices" element={
         <LayoutWrapper currentPageName="OrgInvoices">
           <OrgInvoices />
+        </LayoutWrapper>
+      } />
+      <Route path="/SubmitProposal" element={
+        <LayoutWrapper currentPageName="SubmitProposal">
+          <SubmitProposal />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={
