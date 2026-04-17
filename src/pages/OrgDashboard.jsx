@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import MembershipCredits from "../components/org/MembershipCredits";
 
 const STATUS_COLORS = {
   draft: "bg-black/5 text-black/50",
@@ -131,6 +132,7 @@ export default function OrgDashboard() {
                     </Button>
                   </Link>
                 </div>
+                <MembershipCredits org={org} />
               </div>
             );
           })}
