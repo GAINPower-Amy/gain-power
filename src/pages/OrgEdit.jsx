@@ -45,9 +45,45 @@ const SERVICES_LIST = [
 
 const US_STATES = ["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho", "Illinois", "Indiana", "Iowa", "Kansas", "Kentucky", "Louisiana", "Maine", "Maryland", "Massachusetts", "Michigan", "Minnesota", "Mississippi", "Missouri", "Montana", "Nebraska", "Nevada", "New Hampshire", "New Jersey", "New Mexico", "New York", "North Carolina", "North Dakota", "Ohio", "Oklahoma", "Oregon", "Pennsylvania", "Rhode Island", "South Carolina", "South Dakota", "Tennessee", "Texas", "Utah", "Vermont", "Virginia", "Washington", "West Virginia", "Wisconsin", "Wyoming"];
 
-const CONSTITUENCIES_LIST = ["Youth", "Women", "LGBTQI+", "Black/African American", "Native American/Indigenous", "Latino/Hispanic", "Asian American/Pacific Islander", "Immigrants", "Labor/Union Members", "Veterans", "Seniors", "Disability Community", "Rural Communities", "Faith-Based Communities"];
+const ISSUE_FOCUS_LIST = [
+  { value: "voting_rights", label: "Voting Rights" },
+  { value: "reproductive_freedom", label: "Reproductive Freedom" },
+  { value: "climate_action", label: "Climate Action" },
+  { value: "racial_justice", label: "Racial Justice" },
+  { value: "immigration", label: "Immigration" },
+  { value: "labor_workers_rights", label: "Labor & Workers' Rights" },
+  { value: "housing", label: "Housing" },
+  { value: "healthcare", label: "Healthcare" },
+  { value: "lgbtq_rights", label: "LGBTQ+ Rights" },
+  { value: "democracy_reform", label: "Democracy Reform" },
+  { value: "campaign_finance", label: "Campaign Finance" },
+  { value: "criminal_justice", label: "Criminal Justice" },
+  { value: "education", label: "Education" },
+  { value: "economic_justice", label: "Economic Justice" },
+  { value: "gun_violence_prevention", label: "Gun Violence Prevention" },
+  { value: "foreign_policy", label: "Foreign Policy" },
+  { value: "other", label: "Other" }
+];
 
-const TACTICS_LIST = ["Voter Registration", "Paid Field/Canvassing", "Volunteer Canvassing", "Postcard Writing", "Phone Banking", "Text Banking", "Relational Organizing", "Digital Organizing", "Community Organizing", "Issue Advocacy", "Direct Action", "Coalition Building", "Voter Education", "Get Out The Vote (GOTV)", "Ballot Access", "Signature Gathering"];
+const PROGRAM_TACTIC_FOCUS_LIST = [
+  { value: "field_organizing", label: "Field Organizing" },
+  { value: "digital_advocacy", label: "Digital Advocacy" },
+  { value: "legal_litigation", label: "Legal / Litigation" },
+  { value: "policy_research", label: "Policy & Research" },
+  { value: "communications_pr", label: "Communications & PR" },
+  { value: "voter_registration", label: "Voter Registration" },
+  { value: "gotv", label: "GOTV" },
+  { value: "training_coaching", label: "Training & Coaching" },
+  { value: "direct_mail", label: "Direct Mail" },
+  { value: "paid_media", label: "Paid Media" },
+  { value: "data_analytics", label: "Data & Analytics" },
+  { value: "fundraising", label: "Fundraising" },
+  { value: "coalition_building", label: "Coalition Building" },
+  { value: "community_organizing", label: "Community Organizing" },
+  { value: "electoral", label: "Electoral Campaigns" },
+  { value: "lobbying", label: "Lobbying" },
+  { value: "other", label: "Other" }
+];
 
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting Firm" },
@@ -80,10 +116,8 @@ export default function OrgEdit() {
   const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
   const [selectedStates, setSelectedStates] = useState([]);
-  const [selectedConstituencies, setSelectedConstituencies] = useState([]);
-  const [selectedTactics, setSelectedTactics] = useState([]);
-  const [customConstituency, setCustomConstituency] = useState("");
-  const [customTactic, setCustomTactic] = useState("");
+  const [selectedIssues, setSelectedIssues] = useState([]);
+  const [selectedProgramTactics, setSelectedProgramTactics] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -105,8 +139,8 @@ export default function OrgEdit() {
       setSelectedServices(existingOrg.tags || []);
       setCatsInput(existingOrg.categories?.join(", ") || "");
       setSelectedStates(existingOrg.states_served || []);
-      setSelectedConstituencies(existingOrg.constituencies_served || []);
-      setSelectedTactics(existingOrg.tactics_programs || []);
+      setSelectedIssues(existingOrg.issue_focus || []);
+      setSelectedProgramTactics(existingOrg.program_tactic_focus || []);
       setValuesAgreed(true);
     }
   }, [existingOrg]);
@@ -135,8 +169,8 @@ export default function OrgEdit() {
       tags, 
       categories,
       states_served: selectedStates,
-      constituencies_served: selectedConstituencies,
-      tactics_programs: selectedTactics,
+      issue_focus: selectedIssues,
+      program_tactic_focus: selectedProgramTactics,
       ...(isBeta ? { is_beta: true } : {})
     };
 
@@ -391,113 +425,6 @@ export default function OrgEdit() {
             )}
           </div>
 
-          <div>
-            <Label>Communities / Constituencies Served</Label>
-            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all communities your organization serves.</p>
-            <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
-              {CONSTITUENCIES_LIST.map((con) => {
-                const active = selectedConstituencies.includes(con);
-                return (
-                  <button
-                    key={con}
-                    type="button"
-                    onClick={() => setSelectedConstituencies(active ? selectedConstituencies.filter((c) => c !== con) : [...selectedConstituencies, con])}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
-                    }`}
-                  >
-                    {con}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex gap-2 mt-2">
-              <Input 
-                value={customConstituency} 
-                onChange={(e) => setCustomConstituency(e.target.value)} 
-                placeholder="Add custom constituency..." 
-                className="rounded-lg text-sm flex-1"
-                onKeyPress={(e) => {
-                  if (e.key === "Enter" && customConstituency.trim()) {
-                    e.preventDefault();
-                    setSelectedConstituencies([...selectedConstituencies, customConstituency.trim()]);
-                    setCustomConstituency("");
-                  }
-                }}
-              />
-              <Button 
-                type="button"
-                onClick={() => {
-                  if (customConstituency.trim()) {
-                    setSelectedConstituencies([...selectedConstituencies, customConstituency.trim()]);
-                    setCustomConstituency("");
-                  }
-                }}
-                variant="outline"
-                size="sm"
-                className="rounded-lg"
-              >
-                Add
-              </Button>
-            </div>
-            {selectedConstituencies.length > 0 && (
-              <p className="text-xs text-black/40 mt-1.5">{selectedConstituencies.length} selected</p>
-            )}
-          </div>
-
-          <div>
-            <Label>Tactics & Programs</Label>
-            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all tactics and programs your organization uses.</p>
-            <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
-              {TACTICS_LIST.map((tac) => {
-                const active = selectedTactics.includes(tac);
-                return (
-                  <button
-                    key={tac}
-                    type="button"
-                    onClick={() => setSelectedTactics(active ? selectedTactics.filter((t) => t !== tac) : [...selectedTactics, tac])}
-                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
-                    }`}
-                  >
-                    {tac}
-                  </button>
-                );
-              })}
-            </div>
-            <div className="flex gap-2 mt-2">
-              <Input 
-                value={customTactic} 
-                onChange={(e) => setCustomTactic(e.target.value)} 
-                placeholder="Add custom tactic/program..." 
-                className="rounded-lg text-sm flex-1"
-                onKeyPress={(e) => {
-                  if (e.key === "Enter" && customTactic.trim()) {
-                    e.preventDefault();
-                    setSelectedTactics([...selectedTactics, customTactic.trim()]);
-                    setCustomTactic("");
-                  }
-                }}
-              />
-              <Button 
-                type="button"
-                onClick={() => {
-                  if (customTactic.trim()) {
-                    setSelectedTactics([...selectedTactics, customTactic.trim()]);
-                    setCustomTactic("");
-                  }
-                }}
-                variant="outline"
-                size="sm"
-                className="rounded-lg"
-              >
-                Add
-              </Button>
-            </div>
-            {selectedTactics.length > 0 && (
-              <p className="text-xs text-black/40 mt-1.5">{selectedTactics.length} selected</p>
-            )}
-          </div>
         </div>
 
         {/* Identity */}
@@ -508,51 +435,87 @@ export default function OrgEdit() {
           <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce} onCheckedChange={(v) => updateField("unionized_workforce", v)} /> Unionized Workforce</label>
         </div>
 
-        {/* Values */}
-        <div className="space-y-4">
-          <h2 className="font-semibold border-b border-black/10 pb-2">Values Alignment</h2>
-          {[
-            ["values_pro_democracy", "Pro-Democracy"],
-            ["values_reproductive_freedom", "Reproductive Freedom"],
-            ["values_union_friendly", "Union-Friendly"],
-            ["values_climate_action", "Climate Action"],
-            ["values_racial_justice", "Racial Justice"],
-            ["values_gender_equity", "Gender Equity"],
-          ].map(([key, label]) => (
-            <label key={key} className="flex items-center gap-2 text-sm">
-              <Checkbox checked={form[key]} onCheckedChange={(v) => updateField(key, v)} /> {label}
-            </label>
-          ))}
-        </div>
+        {/* Issue & Program Focus (Non-Vendors) */}
+        {!VENDOR_ORG_TYPES.has(form.org_type) && form.org_type !== "" && (
+          <div className="space-y-6">
+            <div>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Issue Focus</h2>
+              <p className="text-xs text-black/40 mb-2">Select the primary issues your organization focuses on.</p>
+              <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
+                {ISSUE_FOCUS_LIST.map((issue) => {
+                  const active = selectedIssues.includes(issue.value);
+                  return (
+                    <button
+                      key={issue.value}
+                      type="button"
+                      onClick={() => setSelectedIssues(active ? selectedIssues.filter((i) => i !== issue.value) : [...selectedIssues, issue.value])}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                        active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                      }`}
+                    >
+                      {issue.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
 
-        {/* Availability Status */}
+            <div>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Program & Tactic Focus</h2>
+              <p className="text-xs text-black/40 mb-2">Select the tactics your organization utilizes.</p>
+              <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
+                {PROGRAM_TACTIC_FOCUS_LIST.map((tactic) => {
+                  const active = selectedProgramTactics.includes(tactic.value);
+                  return (
+                    <button
+                      key={tactic.value}
+                      type="button"
+                      onClick={() => setSelectedProgramTactics(active ? selectedProgramTactics.filter((t) => t !== tactic.value) : [...selectedProgramTactics, tactic.value])}
+                      className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                        active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                      }`}
+                    >
+                      {tactic.label}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* Vendor Client Preferences & Availability */}
         {VENDOR_ORG_TYPES.has(form.org_type) && (
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Client Preferences & Availability</h2>
-            
-            <label className="flex items-center gap-2 text-sm bg-blue-50/50 p-3 rounded-xl border border-blue-100">
-              <Checkbox checked={form.progressive_clients_only} onCheckedChange={(v) => updateField("progressive_clients_only", v)} /> 
-              <span className="font-medium text-blue-900">We work exclusively with Democratic and progressive clients</span>
-            </label>
-            
-            <p className="text-xs text-black/40 mt-4 mb-2">Let potential clients know your current availability for new projects.</p>
-            <div className="flex flex-wrap gap-3">
-              {[
-                { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },
-                { value: "limited_availability", label: "◐ Limited Availability", cls: "border-amber-400 text-amber-700 bg-amber-50" },
-                { value: "at_capacity", label: "✕ At Capacity", cls: "border-red-400 text-red-600 bg-red-50" },
-              ].map((opt) => (
-                <button
-                  key={opt.value}
-                  type="button"
-                  onClick={() => updateField("availability_status", form.availability_status === opt.value ? "" : opt.value)}
-                  className={`px-4 py-2 rounded-full text-xs font-semibold border-2 transition-all ${
-                    form.availability_status === opt.value ? opt.cls : "border-black/10 text-black/40 hover:border-black/30"
-                  }`}
-                >
-                  {opt.label}
-                </button>
-              ))}
+          <div className="space-y-6">
+            <div>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Democratic & Progressive Only</h2>
+              <label className="flex items-center gap-2 text-sm bg-blue-50/50 p-3 rounded-xl border border-blue-100">
+                <Checkbox checked={form.progressive_clients_only} onCheckedChange={(v) => updateField("progressive_clients_only", v)} /> 
+                <span className="font-medium text-blue-900">We work exclusively with Democratic and progressive clients</span>
+              </label>
+            </div>
+
+            <div>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Availability Status</h2>
+              <p className="text-xs text-black/40 mb-2">Let potential clients know your current availability for new projects.</p>
+              <div className="flex flex-wrap gap-3">
+                {[
+                  { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },
+                  { value: "limited_availability", label: "◐ Limited Availability", cls: "border-amber-400 text-amber-700 bg-amber-50" },
+                  { value: "at_capacity", label: "✕ At Capacity", cls: "border-red-400 text-red-600 bg-red-50" },
+                ].map((opt) => (
+                  <button
+                    key={opt.value}
+                    type="button"
+                    onClick={() => updateField("availability_status", form.availability_status === opt.value ? "" : opt.value)}
+                    className={`px-4 py-2 rounded-full text-xs font-semibold border-2 transition-all ${
+                      form.availability_status === opt.value ? opt.cls : "border-black/10 text-black/40 hover:border-black/30"
+                    }`}
+                  >
+                    {opt.label}
+                  </button>
+                ))}
+              </div>
             </div>
           </div>
         )}

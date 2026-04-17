@@ -130,14 +130,64 @@
       "items": {
         "type": "string"
       },
-      "description": "Communities/constituencies served"
+      "description": "Communities/constituencies served (deprecated)"
     },
     "tactics_programs": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Tactics and programs"
+      "description": "Tactics and programs (deprecated)"
+    },
+    "issue_focus": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "voting_rights",
+          "reproductive_freedom",
+          "climate_action",
+          "racial_justice",
+          "immigration",
+          "labor_workers_rights",
+          "housing",
+          "healthcare",
+          "lgbtq_rights",
+          "democracy_reform",
+          "campaign_finance",
+          "criminal_justice",
+          "education",
+          "economic_justice",
+          "gun_violence_prevention",
+          "foreign_policy",
+          "other"
+        ]
+      }
+    },
+    "program_tactic_focus": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "field_organizing",
+          "digital_advocacy",
+          "legal_litigation",
+          "policy_research",
+          "communications_pr",
+          "voter_registration",
+          "gotv",
+          "training_coaching",
+          "direct_mail",
+          "paid_media",
+          "data_analytics",
+          "fundraising",
+          "coalition_building",
+          "community_organizing",
+          "electoral",
+          "lobbying",
+          "other"
+        ]
+      }
     },
     "contact_email": {
       "type": "string"
