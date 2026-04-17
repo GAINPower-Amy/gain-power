@@ -1,0 +1,108 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const { event, data, old_data, payload_too_large } = await req.json();
+
+    let rfp = data;
+    if (payload_too_large) {
+      rfp = await base44.asServiceRole.entities.RFP.get(event.entity_id);
+    }
+
+    if (!rfp || rfp.status !== 'active') {
+      return Response.json({ message: 'RFP is not active' });
+    }
+
+    if (event.type === 'update' && old_data?.status === 'active') {
+      return Response.json({ message: 'RFP was already active' });
+    }
+
+    const targetOrgTypes = rfp.target_org_types || [];
+    const targetServices = rfp.target_services || [];
+
+    if (targetOrgTypes.length === 0 && targetServices.length === 0) {
+      return Response.json({ message: 'No target criteria specified' });
+    }
+
+    // Fetch all approved organizations
+    const orgs = await base44.asServiceRole.entities.Organization.filter({ status: 'approved' });
+    
+    // Find matches
+    const matchedOrgs = orgs.filter(org => {
+      // 1. Match by org_type
+      if (targetOrgTypes.length > 0 && org.org_type && targetOrgTypes.includes(org.org_type)) {
+        return true;
+      }
+      
+      // 2. Match by services/tags/categories
+      if (targetServices.length > 0) {
+        const orgTags = [
+          ...(org.tags || []),
+          ...(org.categories || []),
+          ...(org.tactics_programs || [])
+        ];
+        
+        if (targetServices.some(service => orgTags.includes(service))) {
+          return true;
+        }
+      }
+      
+      return false;
+    });
+
+    if (matchedOrgs.length === 0) {
+      return Response.json({ message: 'No organizations matched', matchedCount: 0 });
+    }
+
+    let totalNotified = 0;
+
+    for (const org of matchedOrgs) {
+      const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id });
+      const admins = memberships.filter(m => m.org_role === 'owner' || m.org_role === 'admin');
+      
+      const emailsToNotify = new Set();
+      if (admins.length > 0) {
+        admins.forEach(a => emailsToNotify.add(a.user_email));
+      } else {
+        if (org.created_by) emailsToNotify.add(org.created_by);
+        if (org.contact_email) emailsToNotify.add(org.contact_email);
+      }
+
+      for (const email of emailsToNotify) {
+        // Create in-app notification
+        await base44.asServiceRole.entities.Notification.create({
+          user_email: email,
+          type: 'rfp_match',
+          title: 'New RFP Opportunity',
+          message: `A new RFP "${rfp.title}" matches your organization's services.`,
+          link: `/RFPDetail?id=${rfp.id}`,
+          actor_name: rfp.organization_name || rfp.contact_name || 'System',
+          actor_avatar: null
+        });
+
+        // Send email
+        await base44.asServiceRole.integrations.Core.SendEmail({
+          to: email,
+          subject: `New RFP Match: ${rfp.title}`,
+          body: `Hello,\n\nA new RFP has been posted that matches your organization's services:\n\n**${rfp.title}**\nBudget: ${rfp.budget_range || 'Unspecified'}\nDeadline: ${rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Unspecified'}\n\nReview the full details and submit a proposal on your dashboard.\n\nBest,\nThe Team`
+        });
+      }
+      totalNotified++;
+    }
+
+    // Update RFP broadcast_count
+    await base44.asServiceRole.entities.RFP.update(rfp.id, {
+      broadcast_count: (rfp.broadcast_count || 0) + totalNotified
+    });
+
+    return Response.json({ 
+      message: 'Successfully notified matched organizations', 
+      matchedCount: matchedOrgs.length, 
+      notifiedCount: totalNotified 
+    });
+  } catch (error) {
+    console.error('Error notifying RFP matches:', error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
