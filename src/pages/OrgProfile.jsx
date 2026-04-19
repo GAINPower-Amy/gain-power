@@ -452,6 +452,7 @@ export default function OrgProfile() {
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
+            { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
           ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
 
@@ -758,6 +759,36 @@ export default function OrgProfile() {
 
           <TabsContent value="social">
             <SocialFeedTab org={org} />
+          </TabsContent>
+
+          <TabsContent value="pricing" className="py-8">
+            <div className="max-w-3xl space-y-8">
+              {org.pricing_narrative && (
+                <div>
+                  <h3 className="text-lg font-bold mb-4">Pricing & Engagement Model</h3>
+                  <MarkdownWithMentions text={org.pricing_narrative} className="prose prose-sm max-w-none text-black/70 leading-relaxed" />
+                </div>
+              )}
+              
+              {org.rate_sheet_url && (
+                <div className="bg-black/[0.02] border border-black/10 rounded-2xl p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-[#144fd9]/10 text-[#144fd9] flex items-center justify-center">
+                      <FileText className="w-6 h-6" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-black">Official Rate Sheet</h4>
+                      <p className="text-sm text-black/50">Download or view detailed pricing and service packages.</p>
+                    </div>
+                  </div>
+                  <a href={org.rate_sheet_url} target="_blank" rel="noopener noreferrer">
+                    <Button className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full">
+                      View Rate Sheet
+                    </Button>
+                  </a>
+                </div>
+              )}
+            </div>
           </TabsContent>
         </Tabs>
           );

@@ -110,7 +110,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "",
+    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "",
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -520,6 +520,32 @@ export default function OrgEdit() {
           </div>
         )}
 
+        {/* Pricing & Rates (Vendors) */}
+        {VENDOR_ORG_TYPES.has(form.org_type) && (
+          <div className="space-y-4">
+            <h2 className="font-semibold border-b border-black/10 pb-2">Pricing & Rates</h2>
+            <p className="text-xs text-black/40">Share how you charge for products and services. You can write a narrative description or upload a rate sheet.</p>
+            
+            <div>
+              <div className="flex items-center justify-between mt-1 mb-1">
+                <Label>Pricing Narrative (Markdown supported)</Label>
+              </div>
+              <Textarea placeholder="e.g. We work on monthly retainers starting at $5,000, or project-based flat fees..." value={form.pricing_narrative || ""} onChange={(e) => updateField("pricing_narrative", e.target.value)} rows={4} className="rounded-lg" />
+            </div>
+
+            <div>
+              <Label>Upload Rate Sheet (PDF, Image, or Doc)</Label>
+              {form.rate_sheet_url && (
+                <div className="mt-2 mb-2 flex items-center gap-2">
+                  <a href={form.rate_sheet_url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#144fd9] hover:underline">View Current Rate Sheet</a>
+                  <Button variant="ghost" size="sm" onClick={() => updateField("rate_sheet_url", "")} className="text-red-500 h-6 px-2">Remove</Button>
+                </div>
+              )}
+              <Input type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onChange={(e) => handleFileUpload(e, "rate_sheet_url")} className="mt-1" />
+            </div>
+          </div>
+        )}
+
         {/* Profile Tabs Visibility */}
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Profile Tabs Visibility</h2>
@@ -535,6 +561,7 @@ export default function OrgEdit() {
               { id: "events", label: "Events" },
               { id: "jobs", label: "Jobs" },
               { id: "social", label: "Social" },
+              { id: "pricing", label: "Pricing & Rates" },
             ].map((tab) => (
               <label key={tab.id} className="flex items-center gap-2 text-sm">
                 <Checkbox 

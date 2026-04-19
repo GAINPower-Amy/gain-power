@@ -363,6 +363,14 @@
       ],
       "description": "Current client availability status for vendors"
     },
+    "pricing_narrative": {
+      "type": "string",
+      "description": "Narrative description of how the organization charges"
+    },
+    "rate_sheet_url": {
+      "type": "string",
+      "description": "URL to the uploaded rate sheet document"
+    },
     "hidden_tabs": {
       "type": "array",
       "items": {
