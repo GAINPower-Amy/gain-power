@@ -1,0 +1,47 @@
+{
+  "name": "Project",
+  "type": "object",
+  "properties": {
+    "rfp_id": {
+      "type": "string"
+    },
+    "rfp_response_id": {
+      "type": "string"
+    },
+    "vendor_org_id": {
+      "type": "string"
+    },
+    "owner_org_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "not_started",
+        "in_progress",
+        "completed"
+      ],
+      "default": "not_started"
+    },
+    "start_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "budget": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title"
+  ]
+}

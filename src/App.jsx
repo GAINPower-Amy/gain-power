@@ -75,6 +75,7 @@ import SalaryBenchmarking from './pages/SalaryBenchmarking';
 import Analytics from './pages/Analytics';
 import AdminAds from './pages/AdminAds';
 import SubmitFeedback from './pages/SubmitFeedback';
+import ProjectDashboard from './pages/ProjectDashboard';
 import AdminApplications from './pages/AdminApplications';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
@@ -471,6 +472,11 @@ const AuthenticatedApp = () => {
       <Route path="/SubmitFeedback" element={
         <LayoutWrapper currentPageName="SubmitFeedback">
           <SubmitFeedback />
+        </LayoutWrapper>
+      } />
+      <Route path="/ProjectDashboard" element={
+        <LayoutWrapper currentPageName="ProjectDashboard">
+          <ProjectDashboard />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

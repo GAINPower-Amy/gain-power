@@ -1,0 +1,40 @@
+{
+  "name": "Deliverable",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "to_do",
+        "in_progress",
+        "under_review",
+        "completed"
+      ],
+      "default": "to_do"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "assigned_to": {
+      "type": "string"
+    },
+    "completed_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "project_id",
+    "title"
+  ]
+}
