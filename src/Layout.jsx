@@ -29,7 +29,7 @@ const NAV_ITEMS = [
       { label: "Career Path", path: "/CareerPath" },
       { label: "Interview Simulator", path: "/InterviewSimulator" },
       { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
-      { label: "AI Career Coach", path: "/CareerAgent" },
+      { label: "AI Democracy Career Coach", path: "/CareerAgent" },
     ]
   },
   {

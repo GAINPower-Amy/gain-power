@@ -83,7 +83,7 @@ export default function CareerAgent() {
                             <Bot className="w-6 h-6" />
                         </div>
                         <div>
-                            <h1 className="text-xl font-bold">AI Career Coach</h1>
+                            <h1 className="text-xl font-bold">AI Democracy Career Coach</h1>
                             <p className="text-sm text-slate-500">Your personal guide for career growth</p>
                         </div>
                     </div>
