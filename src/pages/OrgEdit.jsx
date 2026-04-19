@@ -110,7 +110,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "",
+    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -542,6 +542,19 @@ export default function OrgEdit() {
                 </div>
               )}
               <Input type="file" accept=".pdf,.doc,.docx,.png,.jpg,.jpeg" onChange={(e) => handleFileUpload(e, "rate_sheet_url")} className="mt-1" />
+            </div>
+            
+            <div className="space-y-3 pt-2">
+              <label className="flex items-center gap-2 text-sm">
+                <Checkbox checked={form.open_to_selling_online} onCheckedChange={(v) => updateField("open_to_selling_online", v)} />
+                Are you open to selling services online?
+              </label>
+              {form.open_to_selling_online && (
+                <label className="flex items-center gap-2 text-sm ml-6 text-black/70">
+                  <Checkbox checked={form.join_marketplace} onCheckedChange={(v) => updateField("join_marketplace", v)} />
+                  Do you want to be listed in our marketplace?
+                </label>
+              )}
             </div>
           </div>
         )}

@@ -371,6 +371,16 @@
       "type": "string",
       "description": "URL to the uploaded rate sheet document"
     },
+    "open_to_selling_online": {
+      "type": "boolean",
+      "default": false,
+      "description": "Are you open to selling services online?"
+    },
+    "join_marketplace": {
+      "type": "boolean",
+      "default": false,
+      "description": "Do you want to be listed in our marketplace?"
+    },
     "hidden_tabs": {
       "type": "array",
       "items": {

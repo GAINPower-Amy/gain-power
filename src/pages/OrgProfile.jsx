@@ -763,6 +763,18 @@ export default function OrgProfile() {
 
           <TabsContent value="pricing" className="py-8">
             <div className="max-w-3xl space-y-8">
+              {org.open_to_selling_online && (
+                <div className="bg-[#bffa30]/20 text-black p-4 rounded-xl border border-[#bffa30]/50 flex items-start gap-3">
+                  <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+                  <div>
+                    <h4 className="font-semibold">Open to selling services online</h4>
+                    {org.join_marketplace && (
+                      <p className="text-sm mt-1 text-black/70">This organization is also listed in our digital marketplace.</p>
+                    )}
+                  </div>
+                </div>
+              )}
+
               {org.pricing_narrative && (
                 <div>
                   <h3 className="text-lg font-bold mb-4">Pricing & Engagement Model</h3>
