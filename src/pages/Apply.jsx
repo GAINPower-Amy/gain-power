@@ -20,7 +20,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", why_join: "", how_heard: "", referred_by: refCode });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -199,6 +199,11 @@ export default function Apply() {
                       <Label className="text-white/50 text-xs mb-1.5 block">Organization</Label>
                       <input value={form.organization} onChange={e => setForm({...form, organization: e.target.value})} placeholder="Campaign or org" className={INPUT} />
                     </div>
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">How are you involved in democracy, elections, advocacy, or governing? *</Label>
+                    <textarea value={form.democracy_involvement} onChange={e => setForm({...form, democracy_involvement: e.target.value})} required rows={2} placeholder="e.g. I organize local voter registration drives..."
+                      className={INPUT + " resize-none"} />
                   </div>
                   <div>
                     <Label className="text-white/50 text-xs mb-1.5 block">Why do you want to join GAIN? *</Label>

@@ -34,6 +34,10 @@
     "bio": {
       "type": "string"
     },
+    "democracy_involvement": {
+      "type": "string",
+      "description": "How they are involved in democracy, elections, advocacy, or governing"
+    },
     "location": {
       "type": "string"
     },

@@ -17,6 +17,9 @@
     "organization": {
       "type": "string"
     },
+    "democracy_involvement": {
+      "type": "string"
+    },
     "why_join": {
       "type": "string",
       "description": "Why do you want to join GAIN Power?"

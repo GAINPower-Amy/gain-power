@@ -350,6 +350,13 @@ export default function MemberProfileView() {
           </div>
         )}
 
+        {profile.democracy_involvement && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-2">Involvement in Democracy & Advocacy</h2>
+            <p className="text-sm leading-relaxed text-black/70 whitespace-pre-wrap"><TextWithMentions text={profile.democracy_involvement} /></p>
+          </div>
+        )}
+
         {(profile.gain_looking_for || profile.gain_offering) && (
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             {profile.gain_looking_for && (

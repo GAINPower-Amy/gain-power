@@ -70,6 +70,7 @@ export default function MemberProfileEdit() {
     pronouns: "",
     headshot: "",
     bio: "",
+    democracy_involvement: "",
     location: "",
     current_title: "",
     current_employer: "",
@@ -186,6 +187,7 @@ export default function MemberProfileEdit() {
           pronouns: ep.pronouns || "",
           headshot: ep.headshot || "",
           bio: ep.bio || "",
+          democracy_involvement: ep.democracy_involvement || "",
           location: ep.location || "",
           current_title: ep.current_title || "",
           current_employer: ep.current_employer || "",
@@ -239,8 +241,8 @@ export default function MemberProfileEdit() {
   };
 
   const handleSave = async () => {
-    if (!profile.full_name || !profile.current_title || !profile.phone_number) {
-      toast.error("Name, title, and phone number are required");
+    if (!profile.full_name || !profile.current_title || !profile.phone_number || !profile.democracy_involvement) {
+      toast.error("Name, title, phone number, and democracy involvement are required");
       return;
     }
 
@@ -388,6 +390,10 @@ export default function MemberProfileEdit() {
               {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
               <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
               <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+            </div>
+            <div>
+              <Label>How are you involved in democracy, elections, advocacy, or governing? <span className="text-red-500">*</span></Label>
+              <Textarea value={profile.democracy_involvement} onChange={(e) => setProfile({ ...profile, democracy_involvement: e.target.value })} placeholder="e.g. I organize local voter registration drives..." rows={3} className="mt-1 mb-4 rounded-lg" />
             </div>
             <div>
               <div className="flex items-center justify-between mt-1 mb-1">
