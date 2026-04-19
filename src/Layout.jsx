@@ -51,6 +51,7 @@ const NAV_ITEMS = [
       { label: "Consultants & Vendors", page: "DirectoryConsultants" },
       { label: "Campaigns", page: "DirectoryCampaigns" },
       { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
+      { label: "Marketplace", path: "/Marketplace" },
     ]
   },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
