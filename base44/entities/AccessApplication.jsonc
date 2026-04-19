@@ -8,6 +8,9 @@
     "email": {
       "type": "string"
     },
+    "phone_number": {
+      "type": "string"
+    },
     "current_role": {
       "type": "string"
     },
@@ -44,6 +47,7 @@
   },
   "required": [
     "full_name",
-    "email"
+    "email",
+    "phone_number"
   ]
 }

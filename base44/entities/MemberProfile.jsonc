@@ -235,6 +235,7 @@
   },
   "required": [
     "user_email",
-    "full_name"
+    "full_name",
+    "phone_number"
   ]
 }

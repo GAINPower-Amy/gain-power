@@ -20,7 +20,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", current_role: "", organization: "", why_join: "", how_heard: "", referred_by: refCode });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", why_join: "", how_heard: "", referred_by: refCode });
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
 
@@ -185,6 +185,10 @@ export default function Apply() {
                       <Label className="text-white/50 text-xs mb-1.5 block">Email *</Label>
                       <input type="email" value={form.email} onChange={e => setForm({...form, email: e.target.value})} required placeholder="jane@campaign.com" className={INPUT} />
                     </div>
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">Phone Number *</Label>
+                    <input type="tel" value={form.phone_number} onChange={e => setForm({...form, phone_number: e.target.value})} required placeholder="(555) 123-4567" className={INPUT} />
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
