@@ -1,0 +1,30 @@
+{
+  "name": "VendorService",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "price": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "paused"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "org_id",
+    "title"
+  ]
+}

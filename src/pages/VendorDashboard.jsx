@@ -3,8 +3,9 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2, ThumbsUp, XCircle } from "lucide-react";
+import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2 } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
@@ -22,6 +23,40 @@ export default function VendorDashboard() {
   const [responseDialogOpen, setResponseDialogOpen] = useState(false);
   const [selectedRFP, setSelectedRFP] = useState(null);
   const [messagingRFP, setMessagingRFP] = useState(null);
+  const [editingService, setEditingService] = useState(null);
+  const [serviceForm, setServiceForm] = useState({ title: "", description: "", price: 0, status: "active" });
+
+  const handleSaveService = async () => {
+    if (!serviceForm.title) return toast.error("Title is required");
+    try {
+      if (editingService?.id) {
+        await base44.entities.VendorService.update(editingService.id, { ...serviceForm });
+        toast.success("Service updated");
+      } else {
+        await base44.entities.VendorService.create({ ...serviceForm, org_id: selectedOrg.id });
+        toast.success("Service created");
+      }
+      setEditingService(null);
+      setServiceForm({ title: "", description: "", price: 0, status: "active" });
+      refetchServices();
+    } catch (e) {
+      toast.error(e.message);
+    }
+  };
+
+  const handleDeleteService = async (id) => {
+    if (confirm("Delete this service?")) {
+      await base44.entities.VendorService.delete(id);
+      refetchServices();
+      toast.success("Deleted");
+    }
+  };
+
+  const updateInquiryStatus = async (id, status) => {
+    await base44.entities.ServiceInquiry.update(id, { status });
+    refetchInquiries();
+    toast.success(`Inquiry marked as ${status}`);
+  };
 
   useEffect(() => {
     const init = async () => {
@@ -88,6 +123,18 @@ export default function VendorDashboard() {
   const { data: pendingEndorsements = [] } = useQuery({
     queryKey: ["pending-endorsements", selectedOrg?.id],
     queryFn: () => base44.entities.Endorsement.filter({ org_id: selectedOrg.id, status: "pending" }, "-created_date"),
+    enabled: !!selectedOrg,
+  });
+
+  const { data: services = [], refetch: refetchServices } = useQuery({
+    queryKey: ["vendor-services", selectedOrg?.id],
+    queryFn: () => base44.entities.VendorService.filter({ org_id: selectedOrg.id }),
+    enabled: !!selectedOrg,
+  });
+
+  const { data: inquiries = [], refetch: refetchInquiries } = useQuery({
+    queryKey: ["service-inquiries", selectedOrg?.id],
+    queryFn: () => base44.entities.ServiceInquiry.filter({ org_id: selectedOrg.id }, "-created_date"),
     enabled: !!selectedOrg,
   });
 
@@ -182,6 +229,13 @@ export default function VendorDashboard() {
                 RFP Requests
                 {rfpRequests.length > 0 && (
                   <Badge variant="secondary" className="ml-2">{rfpRequests.length}</Badge>
+                )}
+              </TabsTrigger>
+              <TabsTrigger value="services">My Services</TabsTrigger>
+              <TabsTrigger value="inquiries">
+                Service Inquiries
+                {inquiries.filter(i => i.status === "unread").length > 0 && (
+                  <Badge variant="secondary" className="ml-2 bg-[#bffa30] text-black">{inquiries.filter(i => i.status === "unread").length}</Badge>
                 )}
               </TabsTrigger>
               <TabsTrigger value="endorsements">
@@ -445,6 +499,139 @@ export default function VendorDashboard() {
                           )}
                         </div>
                       ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* My Services Tab */}
+            <TabsContent value="services" className="space-y-6">
+              <Card>
+                <CardHeader className="flex flex-row items-center justify-between">
+                  <div>
+                    <CardTitle>My Services</CardTitle>
+                    <CardDescription>Manage the services your organization offers</CardDescription>
+                  </div>
+                  <Button onClick={() => { setEditingService({}); setServiceForm({ title: "", description: "", price: 0, status: "active" }); }}>
+                    <Plus className="w-4 h-4 mr-1" /> Add Service
+                  </Button>
+                </CardHeader>
+                <CardContent>
+                  {editingService && (
+                    <div className="bg-slate-50 border rounded-lg p-6 mb-6">
+                      <h3 className="font-semibold mb-4">{editingService.id ? "Edit Service" : "New Service"}</h3>
+                      <div className="grid gap-4 mb-4">
+                        <Input placeholder="Service Title" value={serviceForm.title} onChange={e => setServiceForm({...serviceForm, title: e.target.value})} />
+                        <textarea placeholder="Description" className="w-full border rounded-md p-3 text-sm min-h-[100px] border-input" value={serviceForm.description} onChange={e => setServiceForm({...serviceForm, description: e.target.value})} />
+                        <div className="grid grid-cols-2 gap-4">
+                          <div>
+                            <label className="text-xs font-medium mb-1 block">Price (USD, optional)</label>
+                            <Input type="number" placeholder="Price" value={serviceForm.price || ""} onChange={e => setServiceForm({...serviceForm, price: parseFloat(e.target.value) || 0})} />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium mb-1 block">Status</label>
+                            <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.status} onChange={e => setServiceForm({...serviceForm, status: e.target.value})}>
+                              <option value="active">Active</option>
+                              <option value="paused">Paused</option>
+                            </select>
+                          </div>
+                        </div>
+                      </div>
+                      <div className="flex gap-2">
+                        <Button onClick={handleSaveService}>{editingService.id ? "Update" : "Create"}</Button>
+                        <Button variant="outline" onClick={() => setEditingService(null)}>Cancel</Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {services.length === 0 ? (
+                    <div className="text-center py-10 border border-dashed rounded-lg">
+                      <p className="text-black/50">No services listed yet.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {services.map(svc => (
+                        <div key={svc.id} className="p-4 border rounded-lg flex items-start justify-between bg-white">
+                          <div>
+                            <div className="flex items-center gap-2 mb-1">
+                              <h4 className="font-semibold">{svc.title}</h4>
+                              <Badge variant={svc.status === 'active' ? 'default' : 'secondary'} className={svc.status === 'active' ? 'bg-green-100 text-green-800 hover:bg-green-100 border-green-200' : ''}>
+                                {svc.status}
+                              </Badge>
+                            </div>
+                            <p className="text-sm text-black/60 mb-2">{svc.description}</p>
+                            {svc.price > 0 && <p className="text-sm font-medium text-black/70">Price: ${svc.price}</p>}
+                          </div>
+                          <div className="flex gap-2 shrink-0 ml-4">
+                            <Button size="sm" variant="outline" onClick={() => { setEditingService(svc); setServiceForm(svc); }}>
+                              <Edit2 className="w-4 h-4" />
+                            </Button>
+                            <Button size="sm" variant="outline" className="text-red-600 hover:text-red-700" onClick={() => handleDeleteService(svc.id)}>
+                              <Trash2 className="w-4 h-4" />
+                            </Button>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </CardContent>
+              </Card>
+            </TabsContent>
+
+            {/* Inquiries Tab */}
+            <TabsContent value="inquiries" className="space-y-6">
+              <Card>
+                <CardHeader>
+                  <CardTitle>Service Inquiries</CardTitle>
+                  <CardDescription>Messages from potential clients regarding your services</CardDescription>
+                </CardHeader>
+                <CardContent>
+                  {inquiries.length === 0 ? (
+                    <div className="text-center py-10 border border-dashed rounded-lg">
+                      <p className="text-black/50">No inquiries yet.</p>
+                    </div>
+                  ) : (
+                    <div className="space-y-4">
+                      {inquiries.map(inq => {
+                        const service = services.find(s => s.id === inq.service_id);
+                        return (
+                          <div key={inq.id} className={`p-4 border rounded-lg ${inq.status === 'unread' ? 'bg-blue-50/30 border-blue-200' : 'bg-white'}`}>
+                            <div className="flex justify-between items-start mb-2">
+                              <div>
+                                <h4 className="font-semibold text-sm">
+                                  {inq.sender_name} <span className="font-normal text-black/50">&lt;{inq.sender_email}&gt;</span>
+                                </h4>
+                                <p className="text-xs text-black/50 mt-0.5">
+                                  Inquiry about: <span className="font-medium text-black/70">{service?.title || 'Unknown Service'}</span>
+                                </p>
+                              </div>
+                              <div className="flex items-center gap-2">
+                                <Badge variant="outline" className="capitalize">{inq.status}</Badge>
+                                <span className="text-xs text-black/40">{new Date(inq.created_date).toLocaleDateString()}</span>
+                              </div>
+                            </div>
+                            <div className="bg-white border rounded p-3 text-sm my-3 whitespace-pre-wrap">
+                              {inq.message}
+                            </div>
+                            <div className="flex gap-2">
+                              <Button size="sm" onClick={() => window.location.href = `mailto:${inq.sender_email}?subject=Re: Inquiry about ${service?.title || 'your service'}`}>
+                                <Mail className="w-4 h-4 mr-2" /> Reply via Email
+                              </Button>
+                              {inq.status !== 'read' && (
+                                <Button size="sm" variant="outline" onClick={() => updateInquiryStatus(inq.id, 'read')}>
+                                  Mark as Read
+                                </Button>
+                              )}
+                              {inq.status !== 'replied' && (
+                                <Button size="sm" variant="outline" onClick={() => updateInquiryStatus(inq.id, 'replied')}>
+                                  Mark as Replied
+                                </Button>
+                              )}
+                            </div>
+                          </div>
+                        );
+                      })}
                     </div>
                   )}
                 </CardContent>

@@ -1,0 +1,36 @@
+{
+  "name": "ServiceInquiry",
+  "type": "object",
+  "properties": {
+    "service_id": {
+      "type": "string"
+    },
+    "org_id": {
+      "type": "string"
+    },
+    "sender_email": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "message": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "unread",
+        "read",
+        "replied"
+      ],
+      "default": "unread"
+    }
+  },
+  "required": [
+    "service_id",
+    "org_id",
+    "sender_email",
+    "message"
+  ]
+}
