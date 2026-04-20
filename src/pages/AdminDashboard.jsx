@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -11,6 +11,7 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -97,6 +98,37 @@ export default function AdminDashboard() {
     queryFn: () => base44.entities.Event.list("-created_date", 200),
     enabled: !!user,
   });
+
+  const { data: applications = [] } = useQuery({
+    queryKey: ["admin-applications-chart"],
+    queryFn: () => base44.entities.AccessApplication.list("-created_date", 500),
+    enabled: !!user,
+  });
+
+  const { data: eventRsvps = [] } = useQuery({
+    queryKey: ["admin-rsvps-chart"],
+    queryFn: () => base44.entities.EventRSVP.list("-created_date", 500),
+    enabled: !!user,
+  });
+
+  const chartData = useMemo(() => {
+    if (!applications.length && !eventRsvps.length) return [];
+    
+    const months = {};
+    
+    const processDate = (dateStr, type) => {
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return;
+      const month = d.toLocaleString('default', { month: 'short', year: 'numeric' });
+      if (!months[month]) months[month] = { name: month, applications: 0, rsvps: 0, timestamp: new Date(d.getFullYear(), d.getMonth(), 1).getTime() };
+      months[month][type]++;
+    };
+    
+    applications.forEach(a => processDate(a.created_date, 'applications'));
+    eventRsvps.forEach(r => processDate(r.created_date, 'rsvps'));
+    
+    return Object.values(months).sort((a, b) => a.timestamp - b.timestamp).slice(-6);
+  }, [applications, eventRsvps]);
 
   const handleApprove = async (orgId) => {
     await base44.entities.Organization.update(orgId, { status: "approved" });
@@ -275,6 +307,25 @@ export default function AdminDashboard() {
           </div>
         ))}
       </div>
+
+      {chartData.length > 0 && (
+        <div className="border border-black/8 rounded-xl p-6 mb-8 bg-white">
+          <h2 className="text-lg font-bold mb-4">Activity Overview (Last 6 Months)</h2>
+          <div className="h-72 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={chartData}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} dx={-10} allowDecimals={false} />
+                <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '20px' }} />
+                <Bar dataKey="applications" name="Applications" fill="#144fd9" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="rsvps" name="Event RSVPs" fill="#00bf63" radius={[4, 4, 0, 0]} maxBarSize={40} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
 
       <Tabs defaultValue="approvals">
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
