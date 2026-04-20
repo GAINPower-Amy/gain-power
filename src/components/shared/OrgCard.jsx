@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, CheckCircle2, Heart, FolderPlus, Check } from "lucide-react";
+import { MapPin, CheckCircle2, Heart, FolderPlus, Check, Calendar } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -254,9 +254,9 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
         </div>
       </Link>
 
-      {/* Donate button for eligible org types */}
-      {showDonate && org.donate_url && org.membership_plan && org.membership_plan !== "none" && (
-        <div className="px-5 pb-4 mt-auto">
+      {/* Buttons for eligible org types */}
+      <div className="px-5 pb-4 mt-auto flex flex-col gap-2">
+        {showDonate && org.donate_url && org.membership_plan && org.membership_plan !== "none" && (
           <a
             href={org.donate_url}
             target="_blank"
@@ -266,8 +266,19 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
           >
             <Heart className="w-3 h-3" /> Donate
           </a>
-        </div>
-      )}
+        )}
+        {org.scheduling_link && org.membership_plan && org.membership_plan !== "none" && (
+          <a
+            href={org.scheduling_link}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={(e) => e.stopPropagation()}
+            className="flex items-center justify-center gap-1.5 w-full py-2 rounded-full bg-[#144fd9] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#144fd9]/90 transition-colors"
+          >
+            <Calendar className="w-3 h-3" /> Schedule Call
+          </a>
+        )}
+      </div>
     </div>
   );
 }

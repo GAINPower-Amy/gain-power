@@ -99,6 +99,10 @@
       "type": "string",
       "description": "Donation page URL (for nonprofits, campaigns, PACs)"
     },
+    "scheduling_link": {
+      "type": "string",
+      "description": "Scheduling link for paid members (e.g. Calendly)"
+    },
     "primary_location": {
       "type": "string",
       "description": "City/State/Country"

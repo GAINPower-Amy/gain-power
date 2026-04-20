@@ -425,6 +425,19 @@ export default function OrgProfile() {
                     </Button>
                   </a>
                 )}
+                {paid && org.scheduling_link && (
+                  <a href={org.scheduling_link} target="_blank" rel="noopener noreferrer" onClick={() => {
+                    base44.entities.OrgAnalyticsEvent.create({
+                      org_id: org.id,
+                      event_type: "schedule_click",
+                      user_email: user?.email || "anonymous"
+                    }).catch(() => {});
+                  }}>
+                    <Button className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full" size="sm">
+                      <Calendar className="w-4 h-4 mr-1.5" /> Schedule Call
+                    </Button>
+                  </a>
+                )}
                 <ClaimOrgButton org={org} user={user} />
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleFollow}>
                   <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-[#eb00b0] text-[#eb00b0]" : ""}`} />
