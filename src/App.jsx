@@ -82,6 +82,8 @@ import SubmitProposal from './pages/SubmitProposal';
 import Marketplace from './pages/Marketplace';
 import AdminJobOrders from './pages/AdminJobOrders';
 import AdminBadges from './pages/AdminBadges';
+import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
+import AdminSpamLog from './pages/AdminSpamLog';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -487,9 +489,14 @@ const AuthenticatedApp = () => {
           <AdminBadges />
         </LayoutWrapper>
       } />
-      <Route path="/AdminBadges" element={
-        <LayoutWrapper currentPageName="AdminBadges">
-          <AdminBadges />
+      <Route path="/AdminDomainAllowlist" element={
+        <LayoutWrapper currentPageName="AdminDomainAllowlist">
+          <AdminDomainAllowlist />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminSpamLog" element={
+        <LayoutWrapper currentPageName="AdminSpamLog">
+          <AdminSpamLog />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

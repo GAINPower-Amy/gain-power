@@ -21,7 +21,15 @@ export default function AdminApplications() {
 
   const { data: applications = [], isLoading } = useQuery({
     queryKey: ["admin-applications"],
-    queryFn: () => base44.entities.AccessApplication.filter({ status: "pending" }, "-created_date"),
+    queryFn: async () => {
+        const apps = await base44.entities.AccessApplication.filter({ status: "pending" }, "-created_date");
+        // Sort Fast-track first, then chronological
+        return apps.sort((a, b) => {
+            if (a.tier === "Fast-track" && b.tier !== "Fast-track") return -1;
+            if (a.tier !== "Fast-track" && b.tier === "Fast-track") return 1;
+            return new Date(b.created_date) - new Date(a.created_date);
+        });
+    },
     enabled: isAdmin,
   });
 
@@ -37,7 +45,10 @@ export default function AdminApplications() {
   });
 
   const processMutation = useMutation({
-    mutationFn: async ({ applicationId, action }) => {
+    mutationFn: async ({ applicationId, action, note }) => {
+      if (note) {
+          await base44.entities.AccessApplication.update(applicationId, { admin_notes: note });
+      }
       const res = await base44.functions.invoke("processAccessApplication", { applicationId, action });
       if (res.data?.error) throw new Error(res.data.error);
       return res.data;
@@ -88,7 +99,10 @@ export default function AdminApplications() {
                   <tr key={app.id} className="hover:bg-slate-50/50 transition-colors">
                     <td className="px-6 py-4 align-top">
                       <div className="font-medium text-slate-900">{app.full_name}</div>
-                      <div className="text-slate-500">{app.email}</div>
+                      <div className="text-slate-500 text-xs mb-2">{app.email}</div>
+                      {app.tier === "Instant" && <span className="bg-[#bffa30]/20 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Instant</span>}
+                      {app.tier === "Fast-track" && <span className="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Fast-Track</span>}
+                      {(!app.tier || app.tier === "Standard") && <span className="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Standard</span>}
                     </td>
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.current_role || "-"}</div>
@@ -106,26 +120,44 @@ export default function AdminApplications() {
                           Ref: {app.referred_by} {referrers.find(r => r.referral_code === app.referred_by) ? `(${referrers.find(r => r.referral_code === app.referred_by).full_name})` : ''}
                         </div>
                       )}
+                      {app.bypass_code_used && (
+                          <div className="text-[10px] bg-slate-100 text-slate-600 px-2 py-0.5 mt-1 rounded-full w-fit">
+                              Used code: {app.bypass_code_used}
+                          </div>
+                      )}
                     </td>
-                    <td className="px-6 py-4 align-top text-right space-x-2 whitespace-nowrap">
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
-                        className="text-green-600 border-green-200 hover:bg-green-50"
-                        onClick={() => processMutation.mutate({ applicationId: app.id, action: 'approve' })}
-                        disabled={processMutation.isPending}
-                      >
-                        <Check className="w-4 h-4 mr-1" /> Approve
-                      </Button>
-                      <Button 
-                        size="sm" 
-                        variant="outline" 
-                        className="text-red-600 border-red-200 hover:bg-red-50"
-                        onClick={() => processMutation.mutate({ applicationId: app.id, action: 'deny' })}
-                        disabled={processMutation.isPending}
-                      >
-                        <X className="w-4 h-4 mr-1" /> Deny
-                      </Button>
+                    <td className="px-6 py-4 align-top text-right whitespace-nowrap">
+                      <div className="flex justify-end gap-2 mb-2">
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="text-green-600 border-green-200 hover:bg-green-50"
+                            onClick={() => {
+                                const note = window.prompt("Optional note for approval:");
+                                if (note !== null) processMutation.mutate({ applicationId: app.id, action: 'approve', note });
+                            }}
+                            disabled={processMutation.isPending}
+                          >
+                            <Check className="w-4 h-4 mr-1" /> Approve
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            variant="outline" 
+                            className="text-red-600 border-red-200 hover:bg-red-50"
+                            onClick={() => {
+                                const note = window.prompt("Optional note for denial:");
+                                if (note !== null) processMutation.mutate({ applicationId: app.id, action: 'deny', note });
+                            }}
+                            disabled={processMutation.isPending}
+                          >
+                            <X className="w-4 h-4 mr-1" /> Deny
+                          </Button>
+                      </div>
+                      {(app.domain_triggered || app.bypass_code_used) && (
+                          <div className="text-[10px] text-slate-400 mt-1">
+                              Triggered by: {app.domain_triggered || app.bypass_code_used}
+                          </div>
+                      )}
                     </td>
                   </tr>
                 ))}

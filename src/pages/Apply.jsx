@@ -21,8 +21,11 @@ export default function Apply() {
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
   const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode });
+  const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
+  const [fastTrack, setFastTrack] = useState(false);
+  const [submitError, setSubmitError] = useState("");
 
   const handleCodeSubmit = async (e) => {
     e.preventDefault();
@@ -40,8 +43,24 @@ export default function Apply() {
   const handleAppSubmit = async (e) => {
     e.preventDefault();
     setSubmitting(true);
-    await base44.entities.AccessApplication.create({ ...form, status: "pending" });
-    setSubmitted(true);
+    setSubmitError("");
+    try {
+        const res = await base44.functions.invoke("submitAccessApplication", { form, honeypot });
+        if (res.data?.success === false && res.data?.duplicate) {
+            setSubmitError(res.data.message);
+            setSubmitting(false);
+            return;
+        }
+        if (res.data?.status === "approved" && res.data?.tier === "Instant") {
+            setCodeSuccess(true);
+        } else if (res.data?.status === "approved" && res.data?.tier === "Fast-track") {
+            setFastTrack(true);
+        } else {
+            setSubmitted(true);
+        }
+    } catch (err) {
+        setSubmitError("An error occurred. Please try again.");
+    }
     setSubmitting(false);
   };
 
@@ -53,8 +72,8 @@ export default function Apply() {
           <CheckCircle2 className="w-8 h-8 text-[#bffa30]" />
         </div>
         <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">YOU'RE ON THE LIST</p>
-        <h2 className="text-3xl font-black text-white mb-3">Application Received</h2>
-        <p className="text-white/50 text-sm leading-relaxed">We review applications in waves and will reach out by email when your spot opens up. Keep doing the work — we'll see you soon.</p>
+        <h2 className="text-3xl font-black text-white mb-3">Thanks for applying!</h2>
+        <p className="text-white/50 text-sm leading-relaxed">We review applications within 2-3 business days. Keep doing the work — we'll see you soon.</p>
       </div>
     </div>
   );
@@ -66,8 +85,24 @@ export default function Apply() {
           <CheckCircle2 className="w-8 h-8 text-[#bffa30]" />
         </div>
         <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">ACCESS GRANTED</p>
-        <h2 className="text-3xl font-black text-white mb-3">Welcome to GAIN Power</h2>
-        <p className="text-white/50 text-sm mb-8">Your code checks out — you're jumping the queue. Sign in or create your account to get started.</p>
+        <h2 className="text-3xl font-black text-white mb-3">You're in!</h2>
+        <p className="text-white/50 text-sm mb-8">Your account is ready. Sign in or create your account to get started.</p>
+        <Button onClick={() => base44.auth.redirectToLogin()} className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8 font-bold text-sm">
+          Continue to Sign In <ArrowRight className="w-4 h-4 ml-1" />
+        </Button>
+      </div>
+    </div>
+  );
+
+  if (fastTrack) return (
+    <div className="min-h-screen bg-black flex items-center justify-center px-4">
+      <div className="text-center max-w-md">
+        <div className="w-16 h-16 rounded-full bg-[#bffa30]/10 flex items-center justify-center mx-auto mb-5">
+          <CheckCircle2 className="w-8 h-8 text-[#bffa30]" />
+        </div>
+        <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">ACCESS GRANTED</p>
+        <h2 className="text-3xl font-black text-white mb-3">You're approved!</h2>
+        <p className="text-white/50 text-sm mb-8">Your email domain is recognized — you're approved! Sign in to get started.</p>
         <Button onClick={() => base44.auth.redirectToLogin()} className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8 font-bold text-sm">
           Continue to Sign In <ArrowRight className="w-4 h-4 ml-1" />
         </Button>
@@ -220,6 +255,15 @@ export default function Apply() {
                       <input value={form.referred_by} onChange={e => setForm({...form, referred_by: e.target.value})} placeholder="Name or email" className={INPUT} />
                     </div>
                   </div>
+                  
+                  {/* Honeypot field for bots */}
+                  <div className="absolute left-[-9999px] top-[-9999px]" aria-hidden="true">
+                    <Label>Leave this field empty</Label>
+                    <input type="text" tabIndex="-1" value={honeypot} onChange={e => setHoneypot(e.target.value)} autoComplete="off" />
+                  </div>
+
+                  {submitError && <p className="text-red-400 text-xs text-center font-medium mt-2">{submitError}</p>}
+                  
                   <Button type="submit" disabled={submitting} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3 text-sm mt-1">
                     {submitting ? "Submitting…" : "Request Access →"}
                   </Button>

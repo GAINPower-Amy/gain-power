@@ -1,0 +1,23 @@
+{
+  "name": "SpamLog",
+  "type": "object",
+  "properties": {
+    "ip_address": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "honeypot",
+        "rate_limit"
+      ]
+    },
+    "email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "ip_address",
+    "type"
+  ]
+}

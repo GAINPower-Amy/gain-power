@@ -10,7 +10,7 @@ import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -106,7 +106,8 @@ export default function Layout({ children, currentPageName }) {
           "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
           "ThoughtLeadership", "ThoughtLeadershipDetail",
-          "DigitalMarketplace", "DigitalResourceDetail"
+          "DigitalMarketplace", "DigitalResourceDetail",
+          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
@@ -135,7 +136,8 @@ export default function Layout({ children, currentPageName }) {
           "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
           "ThoughtLeadership", "ThoughtLeadershipDetail",
-          "DigitalMarketplace", "DigitalResourceDetail"
+          "DigitalMarketplace", "DigitalResourceDetail",
+          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName)) {
           base44.auth.redirectToLogin(window.location.href);
@@ -305,6 +307,20 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
                           <Award className="w-4 h-4" /> Badges Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminDomainAllowlist" className="cursor-pointer flex items-center gap-2">
+                          <Globe className="w-4 h-4" /> Domain Allowlist
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminSpamLog" className="cursor-pointer flex items-center gap-2">
+                          <Shield className="w-4 h-4" /> Spam Log
                         </Link>
                       </DropdownMenuItem>
                     )}
