@@ -13,6 +13,14 @@ Deno.serve(async (req) => {
         const email = data.user_email;
         const name = data.full_name;
 
+        // Auto-generate referral code if missing
+        if (!data.referral_code) {
+            const prefix = name ? name.replace(/[^A-Z]/gi, "").toUpperCase().slice(0, 4) : "GAIN";
+            const randomDigits = Math.floor(1000 + Math.random() * 9000);
+            const referralCode = `${prefix}${randomDigits}`;
+            await base44.asServiceRole.entities.MemberProfile.update(data.id, { referral_code: referralCode });
+        }
+
         // 1. Send Welcome Email Sequence
         await base44.asServiceRole.integrations.Core.SendEmail({
             to: email,

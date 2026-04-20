@@ -25,6 +25,17 @@ export default function AdminApplications() {
     enabled: isAdmin,
   });
 
+  const { data: referrers = [] } = useQuery({
+    queryKey: ["admin-applications-referrers", applications.map(a => a.referred_by).filter(Boolean)],
+    queryFn: async () => {
+      const codes = applications.map(a => a.referred_by).filter(Boolean);
+      if (!codes.length) return [];
+      const res = await Promise.all(codes.map(code => base44.entities.MemberProfile.filter({ referral_code: code })));
+      return res.flat();
+    },
+    enabled: isAdmin && applications.length > 0,
+  });
+
   const processMutation = useMutation({
     mutationFn: async ({ applicationId, action }) => {
       const res = await base44.functions.invoke("processAccessApplication", { applicationId, action });
@@ -92,7 +103,7 @@ export default function AdminApplications() {
                       <div className="text-slate-900">{app.how_heard || "-"}</div>
                       {app.referred_by && (
                         <div className="text-xs text-[#144fd9] mt-1 bg-[#144fd9]/10 inline-block px-2 py-0.5 rounded-full">
-                          Ref: {app.referred_by}
+                          Ref: {app.referred_by} {referrers.find(r => r.referral_code === app.referred_by) ? `(${referrers.find(r => r.referral_code === app.referred_by).full_name})` : ''}
                         </div>
                       )}
                     </td>

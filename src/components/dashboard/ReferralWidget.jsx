@@ -5,12 +5,16 @@ import { Copy, Check, Gift, Users, Star, ArrowRight, Ticket } from "lucide-react
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
-const POINTS_TO_REDEEM = 100;
-const DISCOUNT_VALUE = "20% off one month";
+const REWARD_OPTIONS = [
+  { points: 10, discount_value: "20% off", discount_type: "percentage", amount: 20, label: "20% off coupon" },
+  { points: 20, discount_value: "1 month free", discount_type: "free", amount: 100, label: "1 month free coupon" },
+  { points: 50, discount_value: "1 year free", discount_type: "free", amount: 100, label: "1 year free coupon" }
+];
 
-function generateReferralCode(email) {
-  // Simple deterministic code from email
-  return btoa(email).replace(/[^A-Z0-9]/gi, "").toUpperCase().slice(0, 8);
+function generateReferralCode(name) {
+  const prefix = name ? name.replace(/[^A-Z]/gi, "").toUpperCase().slice(0, 4) : "GAIN";
+  const randomDigits = Math.floor(1000 + Math.random() * 9000);
+  return `${prefix}${randomDigits}`;
 }
 
 export default function ReferralWidget({ user, profile, onProfileUpdate }) {
@@ -19,10 +23,9 @@ export default function ReferralWidget({ user, profile, onProfileUpdate }) {
   const [redeeming, setRedeeming] = useState(false);
 
   // Ensure profile has a referral code
-  const referralCode = profile?.referral_code || generateReferralCode(user?.email || "");
+  const referralCode = profile?.referral_code || generateReferralCode(profile?.full_name || user?.full_name);
   const referralLink = `${window.location.origin}/Apply?ref=${referralCode}`;
   const points = profile?.referral_points || 0;
-  const canRedeem = points >= POINTS_TO_REDEEM;
 
   const { data: referrals = [] } = useQuery({
     queryKey: ["my-referrals", user?.email],
@@ -50,46 +53,83 @@ export default function ReferralWidget({ user, profile, onProfileUpdate }) {
     toast.success("Link copied!");
   };
 
-  const handleRedeem = async () => {
-    if (!canRedeem) return;
+  const handleRedeem = async (option) => {
+    if (points < option.points) return;
     setRedeeming(true);
-    const code = "GAINREF-" + Math.random().toString(36).slice(2, 8).toUpperCase();
-    await base44.entities.ReferralRedemption.create({
-      referrer_email: user.email,
-      points_spent: POINTS_TO_REDEEM,
-      discount_code: code,
-      discount_value: DISCOUNT_VALUE,
-      status: "active",
-    });
-    await base44.entities.MemberProfile.update(profile.id, {
-      referral_points: points - POINTS_TO_REDEEM,
-    });
-    qc.invalidateQueries(["my-redemptions", user.email]);
-    if (onProfileUpdate) onProfileUpdate();
-    toast.success(`Discount code generated: ${code}`);
-    setRedeeming(false);
+    
+    try {
+      const code = "REF-" + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+      
+      // Create the actual coupon
+      await base44.entities.Coupon.create({
+        code,
+        discount_type: option.discount_type,
+        discount_value: option.amount,
+        applies_to: "all",
+        max_uses: 1,
+        current_uses: 0,
+        status: "active",
+        description: `Referral reward — ${option.discount_value}`
+      });
+
+      await base44.entities.ReferralRedemption.create({
+        referrer_email: user.email,
+        points_spent: option.points,
+        discount_code: code,
+        discount_value: option.discount_value,
+        status: "active",
+        notes: "Redeemed from dashboard"
+      });
+      
+      await base44.entities.MemberProfile.update(profile.id, {
+        referral_points: points - option.points,
+      });
+      
+      qc.invalidateQueries(["my-redemptions", user.email]);
+      if (onProfileUpdate) onProfileUpdate();
+      toast.success(`Reward redeemed! Your code: ${code}`);
+    } catch (e) {
+      toast.error("Failed to redeem points");
+    } finally {
+      setRedeeming(false);
+    }
   };
 
   return (
     <div className="space-y-6">
       {/* Points banner */}
-      <div className="rounded-2xl bg-black text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div className="rounded-2xl bg-black text-white p-6 flex flex-col items-start gap-6">
         <div className="flex items-center gap-4">
           <div className="w-12 h-12 rounded-xl bg-[#bffa30]/10 flex items-center justify-center">
             <Star className="w-6 h-6 text-[#bffa30]" />
           </div>
           <div>
             <p className="text-3xl font-black text-[#bffa30]">{points} <span className="text-lg font-normal text-white/50">pts</span></p>
-            <p className="text-white/50 text-xs">{POINTS_TO_REDEEM - (points % POINTS_TO_REDEEM)} more to unlock a discount</p>
+            <p className="text-white/50 text-xs">Redeem points for discounts and free memberships</p>
           </div>
         </div>
-        <Button
-          onClick={handleRedeem}
-          disabled={!canRedeem || redeeming}
-          className={`rounded-full text-sm font-bold shrink-0 ${canRedeem ? "bg-[#bffa30] text-black hover:bg-[#bffa30]/90" : "bg-white/10 text-white/30 cursor-not-allowed"}`}
-        >
-          <Gift className="w-4 h-4 mr-1.5" /> Redeem {POINTS_TO_REDEEM} pts for {DISCOUNT_VALUE}
-        </Button>
+        
+        <div className="w-full border-t border-white/10 pt-4 flex flex-col gap-3">
+          <p className="text-sm font-semibold">Redeem Rewards</p>
+          <div className="grid sm:grid-cols-3 gap-3">
+            {REWARD_OPTIONS.map((opt) => (
+              <div key={opt.points} className="bg-white/5 rounded-xl p-3 flex flex-col justify-between gap-3">
+                <div>
+                  <p className="font-bold text-sm text-[#bffa30]">{opt.points} pts</p>
+                  <p className="text-sm">{opt.label}</p>
+                </div>
+                <Button
+                  onClick={() => handleRedeem(opt)}
+                  disabled={points < opt.points || redeeming}
+                  size="sm"
+                  className={`w-full rounded-lg text-xs font-bold ${points >= opt.points ? "bg-[#bffa30] text-black hover:bg-[#bffa30]/90" : "bg-white/10 text-white/30 cursor-not-allowed"}`}
+                >
+                  Redeem
+                </Button>
+              </div>
+            ))}
+          </div>
+        </div>
       </div>
 
       {/* Referral link */}
