@@ -39,7 +39,6 @@ import AdminAccessCodes from './pages/AdminAccessCodes';
 import AdminMembers from './pages/AdminMembers';
 import AdminOrgs from './pages/AdminOrgs';
 import Referral from './pages/Referral';
-import ReferralLeaderboard from './pages/ReferralLeaderboard';
 import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
 import CheckoutPage from './pages/CheckoutPage';
@@ -82,6 +81,7 @@ import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
 import Marketplace from './pages/Marketplace';
 import AdminJobOrders from './pages/AdminJobOrders';
+import AdminBadges from './pages/AdminBadges';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -325,11 +325,6 @@ const AuthenticatedApp = () => {
           <Referral />
         </LayoutWrapper>
       } />
-      <Route path="/ReferralLeaderboard" element={
-        <LayoutWrapper currentPageName="ReferralLeaderboard">
-          <ReferralLeaderboard />
-        </LayoutWrapper>
-      } />
       <Route path="/JobProducts" element={
         <LayoutWrapper currentPageName="JobProducts">
           <JobProducts />
@@ -485,6 +480,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminJobOrders" element={
         <LayoutWrapper currentPageName="AdminJobOrders">
           <AdminJobOrders />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminBadges" element={
+        <LayoutWrapper currentPageName="AdminBadges">
+          <AdminBadges />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

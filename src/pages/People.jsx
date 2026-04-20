@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
+import { calculateProfileCompletion } from "../utils/profileCompletion";
 
 const VALUES_FILTERS = [
   { key: "values_pro_democracy", label: "Pro-Democracy" },
@@ -228,21 +229,33 @@ export default function People() {
         <div className="text-center py-20 text-black/30">No members found.</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((member) => (
+          {filtered.map((member) => {
+            const isMe = user && user.email === member.user_email;
+            const completion = isMe ? calculateProfileCompletion(member).score : null;
+            const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
+            return (
             <Link key={member.id} to={`/member/${encodeURIComponent(member.user_email)}`}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
-                  <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
-                    {member.headshot
-                      ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
-                      : <span className="text-lg font-bold text-black/15">{member.full_name?.[0]}</span>}
+                  <div className="relative shrink-0">
+                    <div className="w-12 h-12 rounded-full bg-black/5 overflow-hidden flex items-center justify-center relative z-10 border-2 border-white">
+                      {member.headshot
+                        ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
+                        : <span className="text-lg font-bold text-black/15">{member.full_name?.[0]}</span>}
+                    </div>
+                    {isMe && completion !== null && (
+                      <svg className="absolute inset-0 w-12 h-12 -rotate-90 z-0" style={{ transform: "scale(1.15) rotate(-90deg)", top: 0, left: 0 }}>
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="#e5e7eb" strokeWidth="2" />
+                        <circle cx="24" cy="24" r="22" fill="none" stroke="#144fd9" strokeWidth="2" strokeDasharray="138" strokeDashoffset={138 - (138 * completion) / 100} className="transition-all duration-1000" />
+                      </svg>
+                    )}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5">
+                    <div className="flex items-center gap-1.5 flex-wrap">
                       <p className="font-semibold text-sm truncate">{member.full_name}</p>
-                      {allBadges.filter(b => b.user_email === member.user_email).length > 0 && (
-                        <span className="text-[9px] bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded-full font-bold" title={`${allBadges.filter(b => b.user_email === member.user_email).length} Badges`}>
-                          🏆 {allBadges.filter(b => b.user_email === member.user_email).length}
+                      {memberBadges.length > 0 && (
+                        <span className="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-full border border-amber-200">
+                          {memberBadges.length} 🏅
                         </span>
                       )}
                     </div>
@@ -276,7 +289,8 @@ export default function People() {
                 )}
               </div>
             </Link>
-          ))}
+          );
+          })}
         </div>
       )}
     </div>

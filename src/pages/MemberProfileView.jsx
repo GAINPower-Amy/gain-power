@@ -95,15 +95,15 @@ export default function MemberProfileView() {
     enabled: !!user && !!profile,
   });
 
-  const { data: badges = [] } = useQuery({
-    queryKey: ["member-badges", profile?.user_email],
-    queryFn: () => base44.entities.Badge.filter({ user_email: profile.user_email }, "-earned_at"),
-    enabled: !!profile,
-  });
-
   const { data: memberships = [] } = useQuery({
     queryKey: ["member-orgs", profile?.user_email],
     queryFn: () => base44.entities.OrgMembership.filter({ user_email: profile.user_email }),
+    enabled: !!profile,
+  });
+
+  const { data: badges = [] } = useQuery({
+    queryKey: ["member-badges", profile?.user_email],
+    queryFn: () => base44.entities.Badge.filter({ user_email: profile.user_email }, "-earned_at"),
     enabled: !!profile,
   });
 
@@ -223,11 +223,11 @@ export default function MemberProfileView() {
         <div className="flex-1">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-2 flex-wrap">
                 <h1 className="text-2xl font-bold">{profile.full_name}</h1>
                 {badges.length > 0 && (
-                  <span className="text-xs font-semibold bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full flex items-center gap-1">
-                    🏆 {badges.length} Badge{badges.length > 1 ? "s" : ""}
+                  <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200">
+                    {badges.length} Badge{badges.length !== 1 ? "s" : ""}
                   </span>
                 )}
               </div>
@@ -387,6 +387,22 @@ export default function MemberProfileView() {
           </div>
         )}
 
+        {badges.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">Badges & Achievements</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              {badges.map((badge) => (
+                <div key={badge.id} className="border border-black/8 rounded-xl p-4 flex flex-col items-center text-center bg-white hover:border-black/15 transition-all">
+                  <div className="text-3xl mb-2">{badge.badge_icon}</div>
+                  <h3 className="font-bold text-sm mb-1">{badge.badge_name}</h3>
+                  <p className="text-xs text-black/50 leading-relaxed mb-2">{badge.description}</p>
+                  <p className="text-[10px] text-black/30 mt-auto font-medium">Earned {new Date(badge.earned_at).toLocaleDateString()}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
         <SkillEndorsements
           profile={profile}
           currentUser={user}
@@ -395,26 +411,6 @@ export default function MemberProfileView() {
         />
 
         <TrainingsSection memberEmail={profile.user_email} />
-
-        {badges.length > 0 && (
-          <div>
-            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">Badges & Achievements</h2>
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-              {badges.map((badge) => (
-                <div key={badge.id} className="border border-black/10 rounded-xl p-4 flex flex-col items-center text-center bg-gradient-to-b from-white to-black/[0.02]">
-                  <div className="text-4xl mb-2">{badge.badge_icon}</div>
-                  <p className="text-sm font-bold leading-tight">{badge.badge_name}</p>
-                  <p className="text-[10px] text-black/50 mt-1 line-clamp-2">{badge.description}</p>
-                  {badge.earned_at && (
-                    <p className="text-[9px] text-black/30 mt-2 font-medium uppercase tracking-wider">
-                      Earned {new Date(badge.earned_at).toLocaleDateString()}
-                    </p>
-                  )}
-                </div>
-              ))}
-            </div>
-          </div>
-        )}
 
         {values.length > 0 && (
           <div>

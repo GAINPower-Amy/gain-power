@@ -34,7 +34,7 @@ const NAV_ITEMS = [
   },
   {
     label: "Programs", icon: Award, children: [
-      { label: "Powerful IDEA Awards", page: "Awards" },
+      { label: "Powerful IDEA Awards", page: "ProgramIdea" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
       { label: "Employer Services (MPX)", page: "ProgramMPX" },
@@ -298,6 +298,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminMembers" className="cursor-pointer flex items-center gap-2">
                           <Users className="w-4 h-4" /> Member CRM
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
+                          <Award className="w-4 h-4" /> Badges Admin
                         </Link>
                       </DropdownMenuItem>
                     )}
