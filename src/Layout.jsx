@@ -343,6 +343,13 @@ export default function Layout({ children, currentPageName }) {
                         </Link>
                       </DropdownMenuItem>
                     )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
+                          <Award className="w-4 h-4" /> Badges
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
 
                     <DropdownMenuSeparator />
                     <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer flex items-center gap-2 text-red-500">

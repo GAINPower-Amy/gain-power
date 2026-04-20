@@ -487,6 +487,11 @@ const AuthenticatedApp = () => {
           <AdminBadges />
         </LayoutWrapper>
       } />
+      <Route path="/AdminBadges" element={
+        <LayoutWrapper currentPageName="AdminBadges">
+          <AdminBadges />
+        </LayoutWrapper>
+      } />
       <Route path="/SubmitFeedback" element={
         <LayoutWrapper currentPageName="SubmitFeedback">
           <SubmitFeedback />

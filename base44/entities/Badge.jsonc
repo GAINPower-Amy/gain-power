@@ -1,0 +1,60 @@
+{
+  "name": "Badge",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who earned the badge"
+    },
+    "badge_name": {
+      "type": "string",
+      "description": "Name of the badge"
+    },
+    "badge_icon": {
+      "type": "string",
+      "description": "Icon/image URL for the badge"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "program_completion",
+        "skill_achievement",
+        "leadership",
+        "community_contribution",
+        "learning_streak"
+      ],
+      "description": "Badge category"
+    },
+    "description": {
+      "type": "string",
+      "description": "Badge description"
+    },
+    "earned_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "related_program": {
+      "type": "string",
+      "description": "Program or event that earned this badge"
+    },
+    "admin_note": {
+      "type": "string",
+      "description": "Manual award note"
+    }
+  },
+  "required": [
+    "user_email",
+    "badge_name",
+    "category"
+  ],
+  "rls": {
+    "create": false,
+    "read": true,
+    "update": false,
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

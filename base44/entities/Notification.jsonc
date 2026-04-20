@@ -13,8 +13,7 @@
         "org_event",
         "org_article",
         "rfp_match",
-        "badge",
-        "award"
+        "badge"
       ],
       "description": "Notification type"
     },
@@ -47,5 +46,17 @@
     "user_email",
     "type",
     "title"
-  ]
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "created_by": "{{user.email}}"
+    },
+    "update": {
+      "created_by": "{{user.email}}"
+    },
+    "delete": {
+      "created_by": "{{user.email}}"
+    }
+  }
 }
