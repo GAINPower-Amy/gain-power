@@ -80,6 +80,7 @@ import AdminApplications from './pages/AdminApplications';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
 import Marketplace from './pages/Marketplace';
+import AdminJobOrders from './pages/AdminJobOrders';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -473,6 +474,11 @@ const AuthenticatedApp = () => {
       <Route path="/Marketplace" element={
         <LayoutWrapper currentPageName="Marketplace">
           <Marketplace />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminJobOrders" element={
+        <LayoutWrapper currentPageName="AdminJobOrders">
+          <AdminJobOrders />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

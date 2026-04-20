@@ -74,6 +74,12 @@ export default function JobProducts() {
         <p className="text-black/50">Choose a package and reach progressive professionals</p>
       </div>
 
+      <div className="bg-[#bffa30]/20 border border-[#bffa30]/50 rounded-xl p-4 mb-8 flex items-center justify-center text-center">
+        <p className="text-sm font-semibold text-black">
+          🎉 <span className="font-bold">Post 2, Get 1 Free</span> — buy two 30-Day Job Postings and your third is on us!
+        </p>
+      </div>
+
       <div className="mb-6">
         <label className="block text-sm font-medium mb-2">Select Organization</label>
         <select value={orgId} onChange={e => setOrgId(e.target.value)} className="border rounded-lg px-3 py-2 w-full">

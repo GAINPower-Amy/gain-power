@@ -53,9 +53,14 @@ export default function AdminJobs() {
     <div className="max-w-6xl mx-auto px-4 py-10">
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-3xl font-bold">Admin: Manage Jobs</h1>
-        <Link to={createPageUrl("AdminDashboard")} className="text-sm text-black/50 hover:underline">
-          Back to Admin Dashboard
-        </Link>
+        <div className="flex gap-4">
+          <Link to={createPageUrl("AdminJobOrders")} className="text-sm text-black/50 hover:underline">
+            View Job Orders
+          </Link>
+          <Link to={createPageUrl("AdminDashboard")} className="text-sm text-black/50 hover:underline">
+            Back to Admin Dashboard
+          </Link>
+        </div>
       </div>
 
       <div className="bg-white rounded-xl border overflow-x-auto">

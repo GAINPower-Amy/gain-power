@@ -43,6 +43,9 @@
       "type": "string",
       "format": "date-time",
       "description": "When this job posting expires"
+    },
+    "coupon_code": {
+      "type": "string"
     }
   },
   "required": [

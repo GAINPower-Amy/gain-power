@@ -4,12 +4,19 @@ import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { AlertCircle, CheckCircle2, Loader2 } from 'lucide-react';
+import { Input } from '@/components/ui/input';
+import { AlertCircle, CheckCircle2, Loader2, Tag } from 'lucide-react';
 
-function CheckoutForm({ product, org }) {
+function CheckoutForm({ product, org, user }) {
   const stripe = useStripe();
   const elements = useElements();
   const [loading, setLoading] = useState(false);
+  const [couponCode, setCouponCode] = useState('');
+  const [appliedCoupon, setAppliedCoupon] = useState(null);
+  const [couponLoading, setCouponLoading] = useState(false);
+  const [couponError, setCouponError] = useState('');
+
+  const finalPrice = appliedCoupon?.discount_type === 'free' ? 0 : product.price;
   const [error, setError] = useState('');
   const [clientSecret, setClientSecret] = useState('');
   const navigate = useNavigate();
@@ -35,8 +42,77 @@ function CheckoutForm({ product, org }) {
     }
   }, [product, org]);
 
+  const handleApplyCoupon = async () => {
+    setCouponError('');
+    setCouponLoading(true);
+    try {
+      const coupons = await base44.entities.Coupon.filter({ code: couponCode, status: 'active' });
+      if (!coupons.length) {
+        setCouponError('Invalid or expired coupon code.');
+        return;
+      }
+      const coupon = coupons[0];
+      if (coupon.max_uses && coupon.current_uses >= coupon.max_uses) {
+        setCouponError('Coupon has reached its usage limit.');
+        return;
+      }
+      if (coupon.discount_type !== 'free') {
+        setCouponError('Only free job coupons are supported here right now.');
+        return;
+      }
+      setAppliedCoupon(coupon);
+    } catch (err) {
+      setCouponError('Failed to apply coupon.');
+    } finally {
+      setCouponLoading(false);
+    }
+  };
+
+  const handleFreeCheckout = async () => {
+    setLoading(true);
+    setError('');
+    try {
+      await base44.entities.JobOrder.create({
+        org_id: org.id,
+        org_name: org.org_name,
+        product_id: product.id,
+        product_title: product.title,
+        amount_cents: 0,
+        stripe_session_id: 'free_' + Math.random().toString(36).slice(2, 10),
+        stripe_customer_id: '',
+        status: 'completed',
+        expires_at: new Date(Date.now() + product.duration_days * 24 * 60 * 60 * 1000).toISOString(),
+        coupon_code: appliedCoupon.code
+      });
+
+      await base44.entities.CouponRedemption.create({
+        coupon_id: appliedCoupon.id,
+        coupon_code: appliedCoupon.code,
+        user_email: user.email,
+        membership_type: product.title,
+        original_price: product.price,
+        discount_amount: product.price,
+        final_price: 0
+      });
+
+      await base44.entities.Coupon.update(appliedCoupon.id, {
+        current_uses: (appliedCoupon.current_uses || 0) + 1,
+        status: ((appliedCoupon.current_uses || 0) + 1) >= appliedCoupon.max_uses ? 'used' : 'active'
+      });
+
+      navigate('/CheckoutSuccess?product=' + product.title);
+    } catch (err) {
+      setError(err.message || 'Checkout failed. Please try again.');
+      setLoading(false);
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
+    
+    if (finalPrice === 0) {
+      return handleFreeCheckout();
+    }
     
     if (!stripe || !elements || !clientSecret) {
       setError('Checkout is not ready. Please refresh and try again.');
@@ -96,18 +172,47 @@ function CheckoutForm({ product, org }) {
             <span className="text-slate-600">Duration</span>
             <span className="font-medium">{product.duration_days} days</span>
           </div>
+          {appliedCoupon && (
+            <div className="flex justify-between text-green-600">
+              <span>Discount ({appliedCoupon.code})</span>
+              <span>-${product.price.toFixed(2)}</span>
+            </div>
+          )}
           <div className="border-t border-slate-200 pt-2 mt-2 flex justify-between font-semibold">
             <span>Total</span>
-            <span>${product.price.toFixed(2)}</span>
+            <span>${finalPrice.toFixed(2)}</span>
           </div>
         </div>
       </div>
 
-      {/* Card Element */}
+      {/* Coupon Code */}
       <div className="space-y-2">
-        <label className="block text-sm font-medium">Card Information</label>
-        <div className="border border-input rounded-md p-3 bg-white">
-          <CardElement
+        <label className="block text-sm font-medium">Coupon Code</label>
+        <div className="flex gap-2">
+          <Input
+            value={couponCode}
+            onChange={(e) => setCouponCode(e.target.value)}
+            placeholder="e.g. JOBFREE-XXXXXX"
+            disabled={!!appliedCoupon || loading}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            onClick={appliedCoupon ? () => { setAppliedCoupon(null); setCouponCode(''); } : handleApplyCoupon}
+            disabled={!couponCode || loading || couponLoading}
+          >
+            {couponLoading ? <Loader2 className="w-4 h-4 animate-spin" /> : appliedCoupon ? 'Remove' : 'Apply'}
+          </Button>
+        </div>
+        {couponError && <p className="text-xs text-red-500">{couponError}</p>}
+      </div>
+
+      {/* Card Element */}
+      {finalPrice > 0 && (
+        <div className="space-y-2">
+          <label className="block text-sm font-medium">Card Information</label>
+          <div className="border border-input rounded-md p-3 bg-white">
+            <CardElement
             options={{
               style: {
                 base: {
@@ -118,9 +223,10 @@ function CheckoutForm({ product, org }) {
                 invalid: { color: '#dc2626' },
               },
             }}
-          />
+            />
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Error Message */}
       {error && (
@@ -133,16 +239,18 @@ function CheckoutForm({ product, org }) {
       {/* Submit Button */}
       <Button
         type="submit"
-        disabled={loading || !clientSecret || !stripe}
+        disabled={loading || (finalPrice > 0 && (!clientSecret || !stripe))}
         className="w-full"
       >
         {loading ? (
           <>
-            <Loader2 className="w-4 h-4 animate-spin" />
+            <Loader2 className="w-4 h-4 animate-spin mr-2" />
             Processing...
           </>
+        ) : finalPrice === 0 ? (
+          'Complete Free Order'
         ) : (
-          `Pay $${product.price.toFixed(2)}`
+          `Pay $${finalPrice.toFixed(2)}`
         )}
       </Button>
 
@@ -240,7 +348,7 @@ export default function CheckoutPage() {
       </div>
 
       <Elements stripe={stripePromise}>
-        <CheckoutForm product={product} org={org} />
+        <CheckoutForm product={product} org={org} user={user} />
       </Elements>
     </div>
   );
