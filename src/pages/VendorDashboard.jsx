@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2 } from "lucide-react";
+import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2, Eye, Activity } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
@@ -640,6 +640,40 @@ export default function VendorDashboard() {
 
             {/* Analytics Tab */}
             <TabsContent value="analytics" className="space-y-6">
+              <h3 className="text-lg font-semibold border-b pb-2">Profile & Services Performance</h3>
+              <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6">
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" /> Profile Views</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">{selectedOrg.view_count || 0}</div>
+                    <p className="text-xs text-black/30 mt-1">Total public profile views</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Eye className="w-3.5 h-3.5" /> Service Views</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">{services.reduce((acc, s) => acc + (s.view_count || 0), 0)}</div>
+                    <p className="text-xs text-black/30 mt-1">Total views across all services</p>
+                  </CardContent>
+                </Card>
+                <Card>
+                  <CardHeader className="pb-2">
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Activity className="w-3.5 h-3.5" /> Service Conversion Rate</CardTitle>
+                  </CardHeader>
+                  <CardContent>
+                    <div className="text-3xl font-black">
+                      {services.reduce((acc, s) => acc + (s.view_count || 0), 0) > 0 ? Math.round((inquiries.length / services.reduce((acc, s) => acc + (s.view_count || 0), 0)) * 100) : 0}%
+                    </div>
+                    <p className="text-xs text-black/30 mt-1">Inquiries per service view</p>
+                  </CardContent>
+                </Card>
+              </div>
+
+              <h3 className="text-lg font-semibold border-b pb-2">Opportunities & Engagement</h3>
               <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
                 <Card>
                   <CardHeader className="pb-2">

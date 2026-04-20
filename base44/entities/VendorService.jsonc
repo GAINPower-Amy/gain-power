@@ -21,6 +21,10 @@
         "paused"
       ],
       "default": "active"
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0
     }
   },
   "required": [
