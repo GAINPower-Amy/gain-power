@@ -1,7 +1,8 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import ReferralWidget from "@/components/dashboard/ReferralWidget";
-import { Share2 } from "lucide-react";
+import { Share2, Trophy } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function Referral() {
   const [user, setUser] = useState(null);
@@ -39,6 +40,11 @@ export default function Referral() {
         <div>
           <h1 className="text-2xl font-black">Refer & Earn</h1>
           <p className="text-sm text-black/50">Share GAIN Power — earn points, unlock discounts</p>
+        </div>
+        <div className="ml-auto">
+          <Link to="/ReferralLeaderboard" className="text-xs font-bold uppercase tracking-wider text-[#bffa30] hover:text-[#bffa30]/80 flex items-center gap-1 bg-black px-4 py-2 rounded-full">
+            <Trophy className="w-4 h-4" /> Top Recruiters
+          </Link>
         </div>
       </div>
 

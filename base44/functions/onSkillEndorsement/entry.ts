@@ -1,0 +1,53 @@
+import { createClientFromRequest } from "npm:@base44/sdk@0.8.25";
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const payload = await req.json();
+    const data = payload.data;
+
+    // Create Notification
+    await base44.asServiceRole.entities.Notification.create({
+      user_email: data.endorsed_user_email,
+      type: "other",
+      title: "New Skill Endorsement",
+      message: `${data.endorser_name} endorsed your skill in ${data.skill}`,
+      link: `/member/${data.endorsed_user_email}`,
+    });
+
+    // Check for Skill Magnet badge
+    const endorsements = await base44.asServiceRole.entities.SkillEndorsement.filter({
+      endorsed_user_email: data.endorsed_user_email,
+    });
+
+    if (endorsements.length >= 3) {
+      const badges = await base44.asServiceRole.entities.Badge.filter({
+        user_email: data.endorsed_user_email,
+        badge_name: "Skill Magnet",
+      });
+
+      if (badges.length === 0) {
+        await base44.asServiceRole.entities.Badge.create({
+          user_email: data.endorsed_user_email,
+          badge_name: "Skill Magnet",
+          badge_icon: "🧲",
+          category: "skill_achievement",
+          description: "Your peers recognize your skills.",
+          earned_at: new Date().toISOString(),
+        });
+
+        await base44.asServiceRole.entities.Notification.create({
+          user_email: data.endorsed_user_email,
+          type: "other",
+          title: "You earned a new badge!",
+          message: `You earned the 'Skill Magnet' badge. Your peers recognize your skills.`,
+          link: `/member/${data.endorsed_user_email}`,
+        });
+      }
+    }
+
+    return Response.json({ success: true });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});

@@ -1,0 +1,36 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+async function awardBadge(base44, params) {
+    const { user_email, badge_name, badge_icon, category, description } = params;
+    if (!user_email) return;
+    const existing = await base44.asServiceRole.entities.Badge.filter({ user_email, badge_name });
+    if (existing.length > 0) return false;
+    
+    await base44.asServiceRole.entities.Badge.create({
+        user_email, badge_name, badge_icon: badge_icon || "🏆", category, description, earned_at: new Date().toISOString()
+    });
+    await base44.asServiceRole.entities.Notification.create({
+        user_email, type: "badge", title: "You earned a new badge!", message: `You earned the '${badge_name}' badge. ${description}`, link: `/member/${encodeURIComponent(user_email)}`, is_read: false, actor_name: "System", actor_avatar: badge_icon || "🏆"
+    });
+    return true;
+}
+
+Deno.serve(async (req) => {
+    try {
+        const base44 = createClientFromRequest(req);
+        const { event, data } = await req.json();
+        if (!data || !data.user_email) return Response.json({ success: true });
+
+        await awardBadge(base44, {
+            user_email: data.user_email,
+            badge_name: "Event Goer",
+            badge_icon: "🎟️",
+            category: "program_completion",
+            description: "You showed up. That's how movements are built."
+        });
+        
+        return Response.json({ success: true });
+    } catch (error) {
+        return Response.json({ error: error.message }, { status: 500 });
+    }
+});

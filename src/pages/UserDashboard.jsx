@@ -302,6 +302,17 @@ export default function UserDashboard() {
         </TabsContent>
 
         <TabsContent value="referrals" className="py-6">
+          <div className="bg-black/5 border border-black/10 rounded-xl p-4 mb-6 flex items-center justify-between">
+            <div>
+              <h3 className="font-bold text-sm">Top Recruiters Leaderboard</h3>
+              <p className="text-xs text-black/50 mt-1">See the movement builders bringing people to GAIN Power.</p>
+            </div>
+            <Link to="/ReferralLeaderboard">
+              <Button size="sm" className="bg-black text-[#bffa30] hover:bg-black/90 rounded-full text-xs font-bold uppercase tracking-wider">
+                View Leaderboard
+              </Button>
+            </Link>
+          </div>
           <ReferralWidget user={user} profile={myProfile} onProfileUpdate={() => {
             base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
           }} />

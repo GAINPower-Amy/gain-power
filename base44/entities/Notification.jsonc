@@ -12,7 +12,8 @@
         "comment",
         "org_event",
         "org_article",
-        "rfp_match"
+        "rfp_match",
+        "badge"
       ],
       "description": "Notification type"
     },

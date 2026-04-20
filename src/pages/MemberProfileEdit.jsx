@@ -12,6 +12,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { calculateProfileCompletion } from "../utils/profileCompletion";
 
 const EXPERIENCE_LEVELS = [
   { value: "entry", label: "Entry Level (0–2 years)" },
@@ -271,6 +272,30 @@ export default function MemberProfileEdit() {
       await base44.entities.MemberProfile.create(data);
       toast.success("Profile submitted for review! You'll be notified once approved.");
     }
+
+    const { score } = calculateProfileCompletion(data);
+    if (score === 100) {
+      const existingBadges = await base44.entities.Badge.filter({ user_email: user.email, badge_name: "Profile Complete" });
+      if (existingBadges.length === 0) {
+        await base44.entities.Badge.create({
+          user_email: user.email,
+          badge_name: "Profile Complete",
+          badge_icon: "✅",
+          category: "skill_achievement",
+          description: "Your profile is fully set up and ready to be found.",
+          earned_at: new Date().toISOString()
+        });
+        await base44.entities.Notification.create({
+          user_email: user.email,
+          type: "comment",
+          title: "You earned a new badge!",
+          message: "You earned the 'Profile Complete' badge. Your profile is fully set up and ready to be found.",
+          is_read: false
+        });
+        toast.success("🏆 You earned the 'Profile Complete' badge!");
+      }
+    }
+
     setSaving(false);
     navigate(createPageUrl("UserDashboard"));
   };
@@ -355,8 +380,39 @@ export default function MemberProfileEdit() {
         </div>
       )}
 
-      {step === 2 && (
+      {step === 2 && (() => {
+        const { score, missing } = calculateProfileCompletion({ ...profile, ...screening });
+        let progressLabel = "Let's get you set up!";
+        if (score === 100) progressLabel = "Your profile is fully complete!";
+        else if (score >= 80) progressLabel = "You're almost there!";
+        else if (score >= 40) progressLabel = "Great start!";
+
+        return (
         <div className="space-y-6">
+          {/* Progress Bar */}
+          <div className="bg-white border border-black/10 rounded-xl p-6 shadow-sm mb-6">
+            <div className="flex items-center justify-between mb-2">
+              <h3 className="font-bold text-sm">Profile Completion</h3>
+              <span className="font-bold text-[#144fd9]">{score}%</span>
+            </div>
+            <div className="w-full bg-black/5 rounded-full h-2.5 mb-3 overflow-hidden">
+              <div className="bg-[#144fd9] h-2.5 rounded-full transition-all duration-500" style={{ width: `${score}%` }}></div>
+            </div>
+            <p className="text-sm font-medium mb-4">{progressLabel}</p>
+            {missing.length > 0 && (
+              <div>
+                <p className="text-xs text-black/50 uppercase tracking-wider font-semibold mb-2">Missing Items to Complete Your Profile:</p>
+                <div className="flex flex-wrap gap-2">
+                  {missing.map((item, idx) => (
+                    <span key={idx} className="inline-flex items-center text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-md">
+                      {item.label} <span className="ml-1 opacity-70">(+{item.points}%)</span>
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
             <div>
               <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
@@ -665,7 +721,8 @@ export default function MemberProfileEdit() {
             </Button>
           </div>
         </div>
-      )}
+        );
+      })()}
     </div>
   );
 }

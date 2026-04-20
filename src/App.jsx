@@ -39,6 +39,7 @@ import AdminAccessCodes from './pages/AdminAccessCodes';
 import AdminMembers from './pages/AdminMembers';
 import AdminOrgs from './pages/AdminOrgs';
 import Referral from './pages/Referral';
+import ReferralLeaderboard from './pages/ReferralLeaderboard';
 import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
 import CheckoutPage from './pages/CheckoutPage';
@@ -322,6 +323,11 @@ const AuthenticatedApp = () => {
       <Route path="/Referral" element={
         <LayoutWrapper currentPageName="Referral">
           <Referral />
+        </LayoutWrapper>
+      } />
+      <Route path="/ReferralLeaderboard" element={
+        <LayoutWrapper currentPageName="ReferralLeaderboard">
+          <ReferralLeaderboard />
         </LayoutWrapper>
       } />
       <Route path="/JobProducts" element={
