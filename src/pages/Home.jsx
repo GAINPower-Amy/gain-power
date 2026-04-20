@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap, ShoppingBag, BookOpen } from "lucide-react";
+import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Zap, ShoppingBag, BookOpen, Trophy } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
@@ -388,6 +388,36 @@ export default function Home() {
                 </div>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ── AWARDS STRIP ── */}
+      <section className="mt-20 bg-[#F720BB] overflow-hidden relative">
+        <div className="absolute inset-0 opacity-10">
+          <img src="https://images.unsplash.com/photo-1475721027785-f74eccf877e2?w=1600&q=80" alt="" className="w-full h-full object-cover" />
+        </div>
+        <div className="relative max-w-6xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-center justify-between gap-6">
+          <div className="flex items-start gap-5">
+            <div className="shrink-0 bg-white/20 rounded-full p-3">
+              <Trophy className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <p className="text-[10px] font-black uppercase tracking-[0.2em] text-white/70 mb-1">Recognizing Excellence</p>
+              <h3 className="text-xl md:text-2xl font-black uppercase tracking-tight text-white leading-tight">
+                Powerful IDEA Awards
+              </h3>
+              <p className="text-white/90 text-sm mt-1 max-w-xl leading-relaxed">
+                Celebrating the boldest leaders, campaigns, and technology in the pro-democracy movement.
+              </p>
+            </div>
+          </div>
+          <div className="shrink-0 flex flex-col sm:flex-row gap-3">
+            <Link to={createPageUrl("Awards")}>
+              <Button className="bg-white text-black hover:bg-white/90 rounded-full px-7 text-xs font-bold uppercase tracking-wider whitespace-nowrap">
+                View Awards
+              </Button>
+            </Link>
           </div>
         </div>
       </section>

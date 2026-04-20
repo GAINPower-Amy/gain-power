@@ -19,12 +19,12 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         const { event, data } = await req.json();
-        if (!data || !data.target_email) return Response.json({ success: true });
+        if (!data || !data.endorsed_user_email) return Response.json({ success: true });
 
-        const endorsements = await base44.asServiceRole.entities.SkillEndorsement.filter({ target_email: data.target_email });
+        const endorsements = await base44.asServiceRole.entities.SkillEndorsement.filter({ endorsed_user_email: data.endorsed_user_email });
         if (endorsements.length >= 3) {
             await awardBadge(base44, {
-                user_email: data.target_email,
+                user_email: data.endorsed_user_email,
                 badge_name: "Skill Magnet",
                 badge_icon: "🧲",
                 category: "skill_achievement",

@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle } from "lucide-react";
+import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle, Award } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -20,6 +20,41 @@ export default function AdminMembers() {
     queryKey: ["admin-members"],
     queryFn: () => base44.entities.MemberProfile.list(),
   });
+
+  const { data: badges = [] } = useQuery({
+    queryKey: ["admin-badges"],
+    queryFn: () => base44.entities.Badge.list(),
+  });
+
+  const awardBadgeMutation = useMutation({
+    mutationFn: async ({ user_email, badge_name, badge_icon, description, category }) => {
+      await base44.entities.Badge.create({
+        user_email,
+        badge_name,
+        badge_icon,
+        description,
+        category,
+        earned_at: new Date().toISOString()
+      });
+      await base44.entities.Notification.create({
+        user_email,
+        type: "badge",
+        title: "You earned a new badge!",
+        message: `You earned the '${badge_name}' badge. ${description}`,
+        link: `/member/${encodeURIComponent(user_email)}`,
+        is_read: false,
+        actor_name: "System",
+        actor_avatar: badge_icon
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-badges"]);
+      toast.success("Badge awarded manually");
+    }
+  });
+
+  const [showBadgeModal, setShowBadgeModal] = useState(false);
+  const [badgeForm, setBadgeForm] = useState({ user_email: "", badge_name: "", badge_icon: "🏆", description: "", category: "community_contribution" });
 
   const updateMemberMutation = useMutation({
     mutationFn: ({ id, data }) => base44.entities.MemberProfile.update(id, data),
@@ -64,10 +99,33 @@ export default function AdminMembers() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 py-8">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
         <div>
           <h1 className="text-3xl font-bold flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-blue-600"/> Member CRM & Analytics</h1>
-          <p className="text-black/60 mt-1">Manage engagement, track financials, and update internal CRM fields.</p>
+          <p className="text-black/60 mt-1">Manage engagement, track financials, update internal CRM fields, and award badges.</p>
+        </div>
+        <Button onClick={() => setShowBadgeModal(true)} className="bg-yellow-500 text-black hover:bg-yellow-600 font-bold gap-2">
+          <Award className="w-4 h-4" /> Award Badge Manually
+        </Button>
+      </div>
+
+      <div className="bg-white border rounded-xl p-6 shadow-sm mb-10 flex flex-col md:flex-row gap-8 items-center">
+        <div>
+          <div className="flex items-center gap-3 text-yellow-600 mb-2 font-bold"><Award className="w-5 h-5" /> Badges Overview</div>
+          <div className="text-3xl font-black">{badges.length} <span className="text-sm font-normal text-black/50">Total Awarded</span></div>
+        </div>
+        <div className="flex-1 flex gap-2 flex-wrap">
+          {Object.entries(
+            badges.reduce((acc, b) => {
+              acc[b.badge_name] = (acc[b.badge_name] || 0) + 1;
+              return acc;
+            }, {})
+          ).map(([name, count]) => (
+            <div key={name} className="px-3 py-1.5 bg-black/5 rounded-lg text-sm flex items-center gap-2">
+              <span className="font-semibold">{name}</span>
+              <span className="bg-white px-2 py-0.5 rounded-full text-xs font-bold">{count}</span>
+            </div>
+          ))}
         </div>
       </div>
 
@@ -284,6 +342,73 @@ export default function AdminMembers() {
               <Button variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
               <Button onClick={handleSave} className="gap-2" disabled={updateMemberMutation.isPending}>
                 {updateMemberMutation.isPending ? "Saving..." : <><Save className="w-4 h-4"/> Save CRM Data</>}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Manual Badge Modal */}
+      {showBadgeModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="p-6 border-b flex justify-between items-center bg-black/5">
+              <h2 className="text-xl font-bold flex items-center gap-2"><Award className="w-5 h-5 text-yellow-500" /> Award Custom Badge</h2>
+              <button onClick={() => setShowBadgeModal(false)} className="p-2 hover:bg-black/10 rounded-full"><X className="w-5 h-5"/></button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div>
+                <label className="block text-xs font-bold uppercase text-black/50 mb-1">Member Email</label>
+                <select 
+                  className="w-full border rounded-lg px-3 py-2 text-sm"
+                  value={badgeForm.user_email}
+                  onChange={e => setBadgeForm({...badgeForm, user_email: e.target.value})}
+                >
+                  <option value="">Select Member...</option>
+                  {members.map(m => <option key={m.user_email} value={m.user_email}>{m.full_name} ({m.user_email})</option>)}
+                </select>
+              </div>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="col-span-2">
+                  <label className="block text-xs font-bold uppercase text-black/50 mb-1">Badge Name</label>
+                  <Input value={badgeForm.badge_name} onChange={e => setBadgeForm({...badgeForm, badge_name: e.target.value})} placeholder="e.g. VIP Sponsor" />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase text-black/50 mb-1">Icon (Emoji)</label>
+                  <Input value={badgeForm.badge_icon} onChange={e => setBadgeForm({...badgeForm, badge_icon: e.target.value})} placeholder="🏆" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-black/50 mb-1">Category</label>
+                <select className="w-full border rounded-lg px-3 py-2 text-sm" value={badgeForm.category} onChange={e => setBadgeForm({...badgeForm, category: e.target.value})}>
+                  <option value="program_completion">Program Completion</option>
+                  <option value="skill_achievement">Skill Achievement</option>
+                  <option value="leadership">Leadership</option>
+                  <option value="community_contribution">Community Contribution</option>
+                  <option value="learning_streak">Learning Streak</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-bold uppercase text-black/50 mb-1">Description / Note</label>
+                <textarea 
+                  className="w-full border rounded-lg px-3 py-2 text-sm min-h-[80px]"
+                  placeholder="Why did they earn this badge?"
+                  value={badgeForm.description}
+                  onChange={e => setBadgeForm({...badgeForm, description: e.target.value})}
+                />
+              </div>
+            </div>
+            <div className="p-4 border-t bg-black/5 flex justify-end gap-3">
+              <Button variant="outline" onClick={() => setShowBadgeModal(false)}>Cancel</Button>
+              <Button 
+                className="bg-yellow-500 text-black hover:bg-yellow-600 font-bold" 
+                disabled={!badgeForm.user_email || !badgeForm.badge_name || awardBadgeMutation.isPending}
+                onClick={() => {
+                  awardBadgeMutation.mutate(badgeForm);
+                  setShowBadgeModal(false);
+                }}
+              >
+                Award Badge
               </Button>
             </div>
           </div>

@@ -13,7 +13,8 @@
         "org_event",
         "org_article",
         "rfp_match",
-        "badge"
+        "badge",
+        "award"
       ],
       "description": "Notification type"
     },

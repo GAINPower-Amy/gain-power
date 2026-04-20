@@ -95,6 +95,12 @@ export default function MemberProfileView() {
     enabled: !!user && !!profile,
   });
 
+  const { data: badges = [] } = useQuery({
+    queryKey: ["member-badges", profile?.user_email],
+    queryFn: () => base44.entities.Badge.filter({ user_email: profile.user_email }, "-earned_at"),
+    enabled: !!profile,
+  });
+
   const { data: memberships = [] } = useQuery({
     queryKey: ["member-orgs", profile?.user_email],
     queryFn: () => base44.entities.OrgMembership.filter({ user_email: profile.user_email }),
@@ -217,7 +223,14 @@ export default function MemberProfileView() {
         <div className="flex-1">
           <div className="flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <h1 className="text-2xl font-bold">{profile.full_name}</h1>
+              <div className="flex items-center gap-2">
+                <h1 className="text-2xl font-bold">{profile.full_name}</h1>
+                {badges.length > 0 && (
+                  <span className="text-xs font-semibold bg-yellow-100 text-yellow-800 px-2 py-1 rounded-full flex items-center gap-1">
+                    🏆 {badges.length} Badge{badges.length > 1 ? "s" : ""}
+                  </span>
+                )}
+              </div>
               {profile.pronouns && <span className="text-xs text-black/40">{profile.pronouns}</span>}
               {profile.current_title && (
                 <p className="text-black/60 text-sm mt-1">
@@ -382,6 +395,26 @@ export default function MemberProfileView() {
         />
 
         <TrainingsSection memberEmail={profile.user_email} />
+
+        {badges.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">Badges & Achievements</h2>
+            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
+              {badges.map((badge) => (
+                <div key={badge.id} className="border border-black/10 rounded-xl p-4 flex flex-col items-center text-center bg-gradient-to-b from-white to-black/[0.02]">
+                  <div className="text-4xl mb-2">{badge.badge_icon}</div>
+                  <p className="text-sm font-bold leading-tight">{badge.badge_name}</p>
+                  <p className="text-[10px] text-black/50 mt-1 line-clamp-2">{badge.description}</p>
+                  {badge.earned_at && (
+                    <p className="text-[9px] text-black/30 mt-2 font-medium uppercase tracking-wider">
+                      Earned {new Date(badge.earned_at).toLocaleDateString()}
+                    </p>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
 
         {values.length > 0 && (
           <div>

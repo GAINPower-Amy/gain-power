@@ -6,7 +6,6 @@ import { createPageUrl } from "../utils";
 import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
-import { calculateProfileCompletion } from "@/lib/utils";
 
 const VALUES_FILTERS = [
   { key: "values_pro_democracy", label: "Pro-Democracy" },
@@ -41,6 +40,12 @@ export default function People() {
   const { data: members = [], isLoading } = useQuery({
     queryKey: ["approved-members"],
     queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 200),
+    enabled: !!user,
+  });
+
+  const { data: allBadges = [] } = useQuery({
+    queryKey: ["all-badges"],
+    queryFn: () => base44.entities.Badge.list(),
     enabled: !!user,
   });
 
@@ -223,12 +228,9 @@ export default function People() {
         <div className="text-center py-20 text-black/30">No members found.</div>
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          {filtered.map((member) => {
-            const isMe = member.user_email === user?.email;
-            const myScore = isMe ? calculateProfileCompletion(member).score : 0;
-            return (
+          {filtered.map((member) => (
             <Link key={member.id} to={`/member/${encodeURIComponent(member.user_email)}`}>
-              <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full relative">
+              <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
                   <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                     {member.headshot
@@ -236,11 +238,11 @@ export default function People() {
                       : <span className="text-lg font-bold text-black/15">{member.full_name?.[0]}</span>}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-1.5">
                       <p className="font-semibold text-sm truncate">{member.full_name}</p>
-                      {isMe && (
-                        <span className="text-[9px] font-bold tracking-wider uppercase text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded-full border border-blue-100 shrink-0">
-                          {myScore}% Profile
+                      {allBadges.filter(b => b.user_email === member.user_email).length > 0 && (
+                        <span className="text-[9px] bg-yellow-100 text-yellow-800 px-1.5 py-0.5 rounded-full font-bold" title={`${allBadges.filter(b => b.user_email === member.user_email).length} Badges`}>
+                          🏆 {allBadges.filter(b => b.user_email === member.user_email).length}
                         </span>
                       )}
                     </div>
@@ -274,7 +276,7 @@ export default function People() {
                 )}
               </div>
             </Link>
-          )})}
+          ))}
         </div>
       )}
     </div>

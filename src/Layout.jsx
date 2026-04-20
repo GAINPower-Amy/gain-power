@@ -34,7 +34,7 @@ const NAV_ITEMS = [
   },
   {
     label: "Programs", icon: Award, children: [
-      { label: "Powerful IDEA Awards", page: "ProgramIdea" },
+      { label: "Powerful IDEA Awards", page: "Awards" },
       { label: "RootsCamp", page: "ProgramRootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
       { label: "Employer Services (MPX)", page: "ProgramMPX" },

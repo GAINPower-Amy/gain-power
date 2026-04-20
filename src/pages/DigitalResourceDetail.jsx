@@ -6,6 +6,7 @@ import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock, Circle } from "l
 import { Button } from "@/components/ui/button";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import SecureDownloadButton from "../components/shared/SecureDownloadButton";
+import PollWidget from "../components/resources/PollWidget";
 
 export default function DigitalResourceDetail() {
   const params = new URLSearchParams(window.location.search);
@@ -139,6 +140,9 @@ export default function DigitalResourceDetail() {
           <p className="text-black/60 mb-6 whitespace-pre-wrap">{resource.description}</p>
           <div className="text-sm text-black/50 mb-8 border-b pb-8">
             Created by <span className="font-bold text-black">{resource.creator_name}</span>
+            <div className="mt-6">
+              <PollWidget contentType="training" contentId={resource.id} />
+            </div>
           </div>
 
           <div className="bg-slate-50 p-6 rounded-2xl border">

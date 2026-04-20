@@ -7,6 +7,7 @@ import { ArrowLeft, Clock, Tag, BookOpen } from "lucide-react";
 import PageMeta from "../components/shared/PageMeta";
 import SaveButton from "../components/shared/SaveButton";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
+import PollWidget from "../components/resources/PollWidget";
 
 const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
@@ -131,6 +132,10 @@ export default function GuideDetail() {
           className="rich-text-content"
           dangerouslySetInnerHTML={{ __html: guide.body || "" }} 
         />
+        
+        <div className="mt-8">
+          <PollWidget contentType="guide" contentId={guide.id} />
+        </div>
       </div>
 
       {/* CTA */}
