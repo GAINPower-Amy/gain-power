@@ -7,7 +7,6 @@ import { Search, ArrowRight, Building2, Briefcase, Calendar, FileText, Users, Za
 
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
-import OrgCard from "../components/shared/OrgCard";
 import FeaturedStrip from "../components/home/FeaturedStrip";
 import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
@@ -19,19 +18,11 @@ import TestimonialStrip from "../components/home/TestimonialStrip";
 import ThoughtLeadershipFeed from "../components/home/ThoughtLeadershipFeed";
 import ForYouSection from "../components/home/ForYouSection";
 import SuggestedConnections from "../components/home/SuggestedConnections";
+import FeaturedOrganizationsCarousel from "../components/home/FeaturedOrganizationsCarousel";
 
 export default function Home() {
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
-
-  const { data: orgs = [] } = useQuery({
-    queryKey: ["featured-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ 
-      status: "approved", 
-      featured: true,
-      membership_plan: { $in: ["small", "medium", "large"] }
-    }, "-created_date", 6),
-  });
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["latest-jobs"],
@@ -197,27 +188,7 @@ export default function Home() {
       <SuggestedConnections />
 
       {/* ── FEATURED ORGS ── */}
-      {orgs.length > 0 && (
-        <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
-          <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
-            <div>
-              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Trusted Partners</p>
-              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Organizations</h2>
-            </div>
-            <Link
-              to={createPageUrl("Directory")}
-              className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
-            >
-              Browse All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-            </Link>
-          </div>
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-            {orgs.map((org) => (
-              <OrgCard key={org.id} org={org} />
-            ))}
-          </div>
-        </section>
-      )}
+      <FeaturedOrganizationsCarousel />
 
       {/* ── JOBS + EVENTS side by side ── */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20 grid md:grid-cols-2 gap-12">
