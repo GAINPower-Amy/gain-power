@@ -94,56 +94,53 @@ export default function DirectoryMap({ organizations }) {
     'DC': [38.907192, -77.036873]
   };
 
-  // Process organizations to map them to coordinates
-  const mappedOrgs = useMemo(() => {
-    return organizations.map(org => {
-      // Try to extract state from primary_location (e.g. "Washington, DC", "Austin, TX")
-      let lat = null;
-      let lng = null;
+  // Process organizations and group them into state clusters
+  const stateClusters = useMemo(() => {
+    const clusters = {};
+    
+    organizations.forEach(org => {
+      let stateCode = null;
 
       if (org.primary_location) {
         const parts = org.primary_location.split(',');
         if (parts.length > 1) {
-          const stateCode = parts[parts.length - 1].trim().toUpperCase();
-          if (stateCoordinates[stateCode]) {
-            lat = stateCoordinates[stateCode][0];
-            lng = stateCoordinates[stateCode][1];
-          }
+          stateCode = parts[parts.length - 1].trim().toUpperCase();
         }
       }
 
-      // If we couldn't find a coordinate from primary_location, try states_served
-      if (!lat && org.states_served && org.states_served.length > 0) {
-        const stateCode = org.states_served[0].trim().toUpperCase();
-        if (stateCoordinates[stateCode]) {
-          lat = stateCoordinates[stateCode][0];
-          lng = stateCoordinates[stateCode][1];
+      if (!stateCode && org.states_served && org.states_served.length > 0) {
+        stateCode = org.states_served[0].trim().toUpperCase();
+      }
+
+      if (stateCode && stateCoordinates[stateCode]) {
+        if (!clusters[stateCode]) {
+          clusters[stateCode] = {
+            stateCode,
+            lat: stateCoordinates[stateCode][0],
+            lng: stateCoordinates[stateCode][1],
+            orgs: []
+          };
         }
+        clusters[stateCode].orgs.push(org);
       }
-
-      // Add a tiny bit of random jitter so markers in the same state don't perfectly overlap
-      if (lat && lng) {
-        lat += (Math.random() - 0.5) * 0.5;
-        lng += (Math.random() - 0.5) * 0.5;
-      }
-
-      return { ...org, lat, lng };
-    }).filter(org => org.lat && org.lng);
+    });
+    
+    return Object.values(clusters);
   }, [organizations]);
 
   const bounds = useMemo(() => {
-    if (mappedOrgs.length === 0) return null;
-    const lats = mappedOrgs.map(o => o.lat);
-    const lngs = mappedOrgs.map(o => o.lng);
+    if (stateClusters.length === 0) return null;
+    const lats = stateClusters.map(c => c.lat);
+    const lngs = stateClusters.map(c => c.lng);
     return [
       [Math.min(...lats), Math.min(...lngs)],
       [Math.max(...lats), Math.max(...lngs)]
     ];
-  }, [mappedOrgs]);
+  }, [stateClusters]);
 
   const center = [39.8283, -98.5795]; // Center of US
 
-  if (!mappedOrgs || mappedOrgs.length === 0) {
+  if (!stateClusters || stateClusters.length === 0) {
     return (
       <div className="w-full h-[500px] bg-slate-100 rounded-2xl flex flex-col items-center justify-center border border-slate-200">
         <MapPin className="w-12 h-12 text-slate-300 mb-4" />
@@ -152,6 +149,23 @@ export default function DirectoryMap({ organizations }) {
       </div>
     );
   }
+
+  // Create a dynamic divIcon for clusters based on count
+  const createClusterIcon = (count) => {
+    const size = Math.min(60, Math.max(30, 20 + count * 2));
+    // Color intensity based on count
+    const bgClass = count > 10 ? 'bg-[#144fd9]' : count > 5 ? 'bg-[#12ccf7]' : 'bg-slate-800';
+    const textClass = count > 5 && count <= 10 ? 'text-black' : 'text-white';
+    
+    return new L.divIcon({
+      html: `<div class="flex items-center justify-center rounded-full ${bgClass} ${textClass} font-bold shadow-lg border-2 border-white" style="width: ${size}px; height: ${size}px; font-size: ${size > 40 ? '16px' : '14px'}">
+              ${count}
+            </div>`,
+      className: 'custom-cluster-icon',
+      iconSize: [size, size],
+      iconAnchor: [size / 2, size / 2],
+    });
+  };
 
   return (
     <div className="w-full h-[600px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative z-0">
@@ -162,33 +176,46 @@ export default function DirectoryMap({ organizations }) {
         />
         {bounds && <MapBounds bounds={bounds} />}
         
-        {mappedOrgs.map(org => (
+        {stateClusters.map(cluster => (
           <Marker 
-            key={org.id} 
-            position={[org.lat, org.lng]}
-            icon={customIcon}
+            key={cluster.stateCode} 
+            position={[cluster.lat, cluster.lng]}
+            icon={cluster.orgs.length > 1 ? createClusterIcon(cluster.orgs.length) : customIcon}
+            zIndexOffset={cluster.orgs.length * 10} // Bring larger clusters to front
           >
-            <Popup className="rounded-xl">
-              <div className="p-1 min-w-[200px]">
-                <div className="flex items-center gap-3 mb-2">
-                  {org.logo ? (
-                    <img src={org.logo} alt={org.org_name} className="w-10 h-10 rounded-md object-cover border border-slate-200" />
-                  ) : (
-                    <div className="w-10 h-10 rounded-md bg-slate-100 flex items-center justify-center border border-slate-200">
-                      <Building2 className="w-5 h-5 text-slate-400" />
-                    </div>
-                  )}
-                  <div>
-                    <h4 className="font-bold text-sm leading-tight text-slate-900">{org.org_name}</h4>
-                    <p className="text-[10px] text-slate-500 uppercase tracking-wider">{org.org_type.replace(/_/g, ' ')}</p>
-                  </div>
+            <Popup className="rounded-xl custom-popup">
+              <div className="p-1 min-w-[240px] max-w-[300px]">
+                <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+                  <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Cluster</h3>
+                  <span className="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
+                    {cluster.orgs.length} org{cluster.orgs.length > 1 ? 's' : ''}
+                  </span>
                 </div>
-                {org.tagline && <p className="text-xs text-slate-600 mb-3 line-clamp-2">{org.tagline}</p>}
-                <Link to={createPageUrl("OrgProfile") + "?slug=" + org.slug} className="block w-full">
-                  <Button size="sm" className="w-full bg-[#144fd9] hover:bg-[#144fd9]/90 text-white h-8 text-xs">
-                    View Profile
-                  </Button>
-                </Link>
+                
+                <div className="max-h-[250px] overflow-y-auto pr-1 space-y-3">
+                  {cluster.orgs.map(org => (
+                    <div key={org.id} className="bg-slate-50 rounded-lg p-2 border border-slate-100 hover:border-slate-200 transition-colors">
+                      <div className="flex items-center gap-3 mb-2">
+                        {org.logo ? (
+                          <img src={org.logo} alt={org.org_name} className="w-8 h-8 rounded-md object-cover border border-slate-200 shrink-0" />
+                        ) : (
+                          <div className="w-8 h-8 rounded-md bg-white flex items-center justify-center border border-slate-200 shrink-0">
+                            <Building2 className="w-4 h-4 text-slate-400" />
+                          </div>
+                        )}
+                        <div className="min-w-0">
+                          <h4 className="font-bold text-xs leading-tight text-slate-900 truncate" title={org.org_name}>{org.org_name}</h4>
+                          <p className="text-[9px] text-slate-500 uppercase tracking-wider truncate">{org.org_type.replace(/_/g, ' ')}</p>
+                        </div>
+                      </div>
+                      <Link to={createPageUrl("OrgProfile") + "?slug=" + org.slug} className="block w-full">
+                        <Button size="sm" variant="outline" className="w-full h-7 text-[10px]">
+                          View Profile
+                        </Button>
+                      </Link>
+                    </div>
+                  ))}
+                </div>
               </div>
             </Popup>
           </Marker>
