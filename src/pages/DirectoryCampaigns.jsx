@@ -28,7 +28,7 @@ export default function DirectoryCampaigns() {
   const [selectedStates, setSelectedStates] = useState([]);
   const [selectedConstituencies, setSelectedConstituencies] = useState([]);
   const [selectedTactics, setSelectedTactics] = useState([]);
-  const [activeValues, setActiveValues] = useState([]);
+  const [selectedIssueFocus, setSelectedIssueFocus] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
 
   const { data: orgs = [], isLoading } = useQuery({
@@ -86,6 +86,14 @@ export default function DirectoryCampaigns() {
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
 
+  const availableIssueFocus = useMemo(() => {
+    const issues = new Set();
+    orgs.forEach((o) => {
+      if (Array.isArray(o.issue_focus)) o.issue_focus.forEach((i) => issues.add(i));
+    });
+    return Array.from(issues).sort().map((issue) => ({ value: issue, label: issue.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  }, [orgs]);
+
   const toggleLocation = (loc) => {
     setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
   };
@@ -110,8 +118,8 @@ export default function DirectoryCampaigns() {
     setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]);
   };
 
-  const toggleValue = (key) => {
-    setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
+  const toggleIssueFocus = (issue) => {
+    setSelectedIssueFocus((prev) => prev.includes(issue) ? prev.filter((i) => i !== issue) : [...prev, issue]);
   };
 
   const filtered = useMemo(() => {
@@ -140,7 +148,7 @@ export default function DirectoryCampaigns() {
     if (selectedStates.length > 0) result = result.filter((o) => Array.isArray(o.states_served) && o.states_served.some((s) => selectedStates.includes(s)));
     if (selectedConstituencies.length > 0) result = result.filter((o) => Array.isArray(o.constituencies_served) && o.constituencies_served.some((c) => selectedConstituencies.includes(c)));
     if (selectedTactics.length > 0) result = result.filter((o) => Array.isArray(o.tactics_programs) && o.tactics_programs.some((t) => selectedTactics.includes(t)));
-    if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
+    if (selectedIssueFocus.length > 0) result = result.filter((o) => Array.isArray(o.issue_focus) && o.issue_focus.some((i) => selectedIssueFocus.includes(i)));
 
     // Premium sorting - always prioritize paid members first
     const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
@@ -159,16 +167,7 @@ export default function DirectoryCampaigns() {
       }
     });
     return result;
-  }, [orgs, search, campaignType, selectedLocations, selectedSpecialties, activeValues, sortBy]);
-
-  const valuesOptions = [
-    { value: "values_pro_democracy", label: "Pro-Democracy" },
-    { value: "values_reproductive_freedom", label: "Reproductive Freedom" },
-    { value: "values_union_friendly", label: "Union-Friendly" },
-    { value: "values_climate_action", label: "Climate Action" },
-    { value: "values_racial_justice", label: "Racial Justice" },
-    { value: "values_gender_equity", label: "Gender Equity" },
-  ];
+  }, [orgs, search, campaignType, selectedLocations, selectedSpecialties, selectedIssueFocus, sortBy]);
 
   const activeFilters = [
     campaignType !== "all",
@@ -178,7 +177,7 @@ export default function DirectoryCampaigns() {
     selectedStates.length > 0,
     selectedConstituencies.length > 0,
     selectedTactics.length > 0,
-    activeValues.length > 0,
+    selectedIssueFocus.length > 0,
   ].filter(Boolean).length;
 
   const resetFilters = () => {
@@ -189,7 +188,7 @@ export default function DirectoryCampaigns() {
     setSelectedStates([]);
     setSelectedConstituencies([]);
     setSelectedTactics([]);
-    setActiveValues([]);
+    setSelectedIssueFocus([]);
   };
 
   return (
@@ -243,7 +242,7 @@ export default function DirectoryCampaigns() {
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
-          values={valuesOptions}
+          issueFocus={availableIssueFocus}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -251,7 +250,7 @@ export default function DirectoryCampaigns() {
           selectedStates={selectedStates}
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
-          selectedValues={activeValues}
+          selectedIssueFocus={selectedIssueFocus}
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
@@ -260,10 +259,11 @@ export default function DirectoryCampaigns() {
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
-          onValueChange={toggleValue}
+          onIssueFocusChange={toggleIssueFocus}
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
+          showVendorFilters={false}
         />
 
         {/* Results */}
