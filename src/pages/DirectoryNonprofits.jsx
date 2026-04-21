@@ -277,6 +277,7 @@ export default function DirectoryNonprofits() {
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
+          showVendorFilters={false}
         />
 
         {/* Results */}

@@ -61,6 +61,7 @@ export default function FilterSidebar({
   womenOwned = false,
   bipocOwned = false,
   unionizedWorkforce = false,
+  showVendorFilters = true,
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
@@ -219,26 +220,32 @@ export default function FilterSidebar({
 
         {/* Verified Checkbox */}
         <div className="border-t border-black/8 pt-4 space-y-3">
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
-            <span className="text-black/70">Democratic/Progressive Clients Only</span>
-          </label>
+          {showVendorFilters && (
+            <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+              <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
+              <span className="text-black/70">Democratic/Progressive Clients Only</span>
+            </label>
+          )}
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <Checkbox checked={verifiedOnly} onCheckedChange={onVerifiedChange} />
             <span className="text-black/70">Verified Only</span>
           </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={womenOwned} onCheckedChange={onWomenOwnedChange} />
-            <span className="text-black/70">Women-Owned</span>
-          </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={bipocOwned} onCheckedChange={onBipocOwnedChange} />
-            <span className="text-black/70">BIPOC-Owned</span>
-          </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={unionizedWorkforce} onCheckedChange={onUnionizedWorkforceChange} />
-            <span className="text-black/70">Union-Friendly</span>
-          </label>
+          {showVendorFilters && (
+            <>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={womenOwned} onCheckedChange={onWomenOwnedChange} />
+                <span className="text-black/70">Women-Owned</span>
+              </label>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={bipocOwned} onCheckedChange={onBipocOwnedChange} />
+                <span className="text-black/70">BIPOC-Owned</span>
+              </label>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={unionizedWorkforce} onCheckedChange={onUnionizedWorkforceChange} />
+                <span className="text-black/70">Union-Friendly</span>
+              </label>
+            </>
+          )}
         </div>
       </div>
     </div>
