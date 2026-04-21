@@ -98,6 +98,16 @@ export default function DirectoryMap({ organizations }) {
   const stateClusters = useMemo(() => {
     const clusters = {};
     
+    // Initialize all states to show regions with no coverage
+    Object.keys(stateCoordinates).forEach(stateCode => {
+      clusters[stateCode] = {
+        stateCode,
+        lat: stateCoordinates[stateCode][0],
+        lng: stateCoordinates[stateCode][1],
+        orgs: []
+      };
+    });
+    
     organizations.forEach(org => {
       let stateCode = null;
 
@@ -112,15 +122,7 @@ export default function DirectoryMap({ organizations }) {
         stateCode = org.states_served[0].trim().toUpperCase();
       }
 
-      if (stateCode && stateCoordinates[stateCode]) {
-        if (!clusters[stateCode]) {
-          clusters[stateCode] = {
-            stateCode,
-            lat: stateCoordinates[stateCode][0],
-            lng: stateCoordinates[stateCode][1],
-            orgs: []
-          };
-        }
+      if (stateCode && clusters[stateCode]) {
         clusters[stateCode].orgs.push(org);
       }
     });
@@ -156,6 +158,15 @@ export default function DirectoryMap({ organizations }) {
 
   // Create a dynamic divIcon for clusters based on count
   const createClusterIcon = (count) => {
+    if (count === 0) {
+      return new L.divIcon({
+        html: `<div class="flex items-center justify-center rounded-full bg-red-100 text-red-600 font-bold shadow-sm border border-red-200" style="width: 24px; height: 24px; font-size: 10px">0</div>`,
+        className: 'custom-cluster-icon',
+        iconSize: [24, 24],
+        iconAnchor: [12, 12],
+      });
+    }
+
     const size = Math.min(60, Math.max(30, 20 + count * 2));
     // Color intensity based on count
     const bgClass = count > 10 ? 'bg-[#144fd9]' : count > 5 ? 'bg-[#12ccf7]' : 'bg-slate-800';
@@ -181,8 +192,10 @@ export default function DirectoryMap({ organizations }) {
         {bounds && <MapBounds bounds={bounds} />}
         
         {stateClusters.map(cluster => {
-          const density = cluster.orgs.length / maxCount;
-          const radius = 60000 + (density * 180000); // 60km to 240km
+          const count = cluster.orgs.length;
+          const density = count / maxCount;
+          // Base radius for 0 count to show gap, larger for more density
+          const radius = count === 0 ? 40000 : 60000 + (density * 180000); 
 
           return (
             <React.Fragment key={cluster.stateCode}>
@@ -191,56 +204,61 @@ export default function DirectoryMap({ organizations }) {
                 center={[cluster.lat, cluster.lng]}
                 radius={radius}
                 pathOptions={{
-                  fillColor: density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8',
-                  fillOpacity: Math.max(0.15, density * 0.6),
-                  color: density > 0.7 ? '#1e3a8a' : '#0284c7',
+                  fillColor: count === 0 ? '#ef4444' : density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8',
+                  fillOpacity: count === 0 ? 0.2 : Math.max(0.15, density * 0.6),
+                  color: count === 0 ? '#b91c1c' : density > 0.7 ? '#1e3a8a' : '#0284c7',
                   weight: 1,
-                  opacity: 0.4
+                  opacity: count === 0 ? 0.3 : 0.4
                 }}
               />
               <Marker 
                 position={[cluster.lat, cluster.lng]}
-            icon={cluster.orgs.length > 1 ? createClusterIcon(cluster.orgs.length) : customIcon}
-            zIndexOffset={cluster.orgs.length * 10} // Bring larger clusters to front
-          >
-            <Popup className="rounded-xl custom-popup">
-              <div className="p-1 min-w-[240px] max-w-[300px]">
-                <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
-                  <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Cluster</h3>
-                  <span className="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-0.5 rounded-full">
-                    {cluster.orgs.length} org{cluster.orgs.length > 1 ? 's' : ''}
-                  </span>
-                </div>
-                
-                <div className="max-h-[250px] overflow-y-auto pr-1 space-y-3">
-                  {cluster.orgs.map(org => (
-                    <div key={org.id} className="bg-slate-50 rounded-lg p-2 border border-slate-100 hover:border-slate-200 transition-colors">
-                      <div className="flex items-center gap-3 mb-2">
-                        {org.logo ? (
-                          <img src={org.logo} alt={org.org_name} className="w-8 h-8 rounded-md object-cover border border-slate-200 shrink-0" />
-                        ) : (
-                          <div className="w-8 h-8 rounded-md bg-white flex items-center justify-center border border-slate-200 shrink-0">
-                            <Building2 className="w-4 h-4 text-slate-400" />
-                          </div>
-                        )}
-                        <div className="min-w-0">
-                          <h4 className="font-bold text-xs leading-tight text-slate-900 truncate" title={org.org_name}>{org.org_name}</h4>
-                          <p className="text-[9px] text-slate-500 uppercase tracking-wider truncate">{org.org_type.replace(/_/g, ' ')}</p>
-                        </div>
-                      </div>
-                      <Link to={createPageUrl("OrgProfile") + "?slug=" + org.slug} className="block w-full">
-                        <Button size="sm" variant="outline" className="w-full h-7 text-[10px]">
-                          View Profile
-                        </Button>
-                      </Link>
+                icon={createClusterIcon(count)}
+                zIndexOffset={count * 10} // Bring larger clusters to front
+              >
+                <Popup className="rounded-xl custom-popup">
+                  <div className="p-1 min-w-[240px] max-w-[300px]">
+                    <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
+                      <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Coverage</h3>
+                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${count === 0 ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
+                        {count} org{count !== 1 ? 's' : ''}
+                      </span>
                     </div>
-                  ))}
-                </div>
-              </div>
-            </Popup>
-          </Marker>
+                    
+                    {count === 0 ? (
+                      <p className="text-sm text-slate-500 italic py-2">No organizations currently listed in this region matching your filters.</p>
+                    ) : (
+                      <div className="max-h-[250px] overflow-y-auto pr-1 space-y-3">
+                        {cluster.orgs.map(org => (
+                          <div key={org.id} className="bg-slate-50 rounded-lg p-2 border border-slate-100 hover:border-slate-200 transition-colors">
+                            <div className="flex items-center gap-3 mb-2">
+                              {org.logo ? (
+                                <img src={org.logo} alt={org.org_name} className="w-8 h-8 rounded-md object-cover border border-slate-200 shrink-0" />
+                              ) : (
+                                <div className="w-8 h-8 rounded-md bg-white flex items-center justify-center border border-slate-200 shrink-0">
+                                  <Building2 className="w-4 h-4 text-slate-400" />
+                                </div>
+                              )}
+                              <div className="min-w-0">
+                                <h4 className="font-bold text-xs leading-tight text-slate-900 truncate" title={org.org_name}>{org.org_name}</h4>
+                                <p className="text-[9px] text-slate-500 uppercase tracking-wider truncate">{org.org_type.replace(/_/g, ' ')}</p>
+                              </div>
+                            </div>
+                            <Link to={createPageUrl("OrgProfile") + "?slug=" + org.slug} className="block w-full">
+                              <Button size="sm" variant="outline" className="w-full h-7 text-[10px]">
+                                View Profile
+                              </Button>
+                            </Link>
+                          </div>
+                        ))}
+                      </div>
+                    )}
+                  </div>
+                </Popup>
+              </Marker>
             </React.Fragment>
-        )})}
+          );
+        })}
       </MapContainer>
     </div>
   );
