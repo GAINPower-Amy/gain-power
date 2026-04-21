@@ -84,6 +84,7 @@ import AdminJobOrders from './pages/AdminJobOrders';
 import AdminBadges from './pages/AdminBadges';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
+import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -497,6 +498,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminSpamLog" element={
         <LayoutWrapper currentPageName="AdminSpamLog">
           <AdminSpamLog />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminEcosystemGaps" element={
+        <LayoutWrapper currentPageName="AdminEcosystemGaps">
+          <AdminEcosystemGaps />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

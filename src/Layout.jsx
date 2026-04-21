@@ -333,6 +333,13 @@ export default function Layout({ children, currentPageName }) {
                     )}
                     {isAdmin && (
                       <DropdownMenuItem asChild>
+                        <Link to="/AdminEcosystemGaps" className="cursor-pointer flex items-center gap-2">
+                          <BarChart2 className="w-4 h-4" /> Ecosystem Gaps
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
                         <Link to="/AdminPolls" className="cursor-pointer flex items-center gap-2">
                           <BarChart2 className="w-4 h-4" /> Polls
                         </Link>
