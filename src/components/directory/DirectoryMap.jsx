@@ -226,7 +226,7 @@ export default function DirectoryMap({ organizations }) {
                     </div>
                     
                     {count === 0 ? (
-                      <p className="text-sm text-slate-500 italic py-2">No organizations currently listed in this region matching your filters.</p>
+                      <p className="text-sm text-slate-500 italic py-2">No organizations in our database currently match your filters in this region. This doesn't mean nothing is happening here—we just haven't added them yet!</p>
                     ) : (
                       <div className="max-h-[250px] overflow-y-auto pr-1 space-y-3">
                         {cluster.orgs.map(org => (

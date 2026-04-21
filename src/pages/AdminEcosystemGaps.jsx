@@ -92,7 +92,10 @@ export default function AdminEcosystemGaps() {
         <div className="flex items-center justify-between">
           <div>
             <h1 className="text-3xl font-bold text-slate-900 tracking-tight">Ecosystem Gap Report</h1>
-            <p className="text-slate-500 mt-1">Analyzing directory density across {totalOrgs} verified organizations</p>
+            <p className="text-slate-500 mt-1">
+              Analyzing directory density across {totalOrgs} verified organizations. 
+              <br/><span className="text-amber-600 font-medium">Note: Gaps reflect our current database coverage, not necessarily the actual progressive ecosystem.</span>
+            </p>
           </div>
         </div>
 

@@ -294,6 +294,9 @@ export default function Directory() {
               <p className="text-slate-500 mt-4 text-lg leading-relaxed">
                 Discover and connect with trusted organizations, consultants, and vendors serving Democratic and progressive campaigns.
               </p>
+              <div className="mt-4 inline-block bg-amber-50 text-amber-800 text-sm px-4 py-2 rounded-lg border border-amber-200">
+                <strong>Note:</strong> We are actively growing this directory. A lack of listings in a specific area or issue simply means they haven't been added to our database yet!
+              </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
               <Link to={createPageUrl("WhyListYourOrg")}>
