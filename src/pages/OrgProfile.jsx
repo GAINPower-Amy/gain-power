@@ -4,8 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
   Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign
-} from "lucide-react";
+  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp
+  } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -17,6 +17,7 @@ import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import MemberPostCard from "../components/feed/MemberPostCard";
 import PremiumLock from "../components/shared/PremiumLock";
+import ImpactDashboardTab from "../components/org/ImpactDashboardTab";
 import CaseStudiesTab from "../components/org/CaseStudiesTab";
 import SocialFeedTab from "../components/org/SocialFeedTab";
 import ClientsTab from "../components/org/ClientsTab";
@@ -224,6 +225,12 @@ export default function OrgProfile() {
   const { data: reviews = [] } = useQuery({
     queryKey: ["reviews", orgId],
     queryFn: () => base44.entities.Review.filter({ org_id: orgId, status: "approved" }, "-created_date"),
+    enabled: !!orgId,
+  });
+
+  const { data: impactMetrics = [] } = useQuery({
+    queryKey: ["org-impact-metrics", orgId],
+    queryFn: () => base44.entities.OrgImpactMetric.filter({ org_id: orgId }, "-created_date"),
     enabled: !!orgId,
   });
 
@@ -456,6 +463,7 @@ export default function OrgProfile() {
         {(() => {
           const availableTabs = [
             { value: "about", label: "About", icon: Building2 },
+            { value: "impact", label: "Impact", icon: TrendingUp, count: impactMetrics.length, isEmpty: impactMetrics.length === 0 && !isOrgMember },
             { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length, isEmpty: reviews.length === 0 },
             { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
             { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
@@ -536,6 +544,11 @@ export default function OrgProfile() {
                 )}
               </div>
             </div>
+          </TabsContent>
+
+          {/* Impact Dashboard */}
+          <TabsContent value="impact" className="py-0">
+            <ImpactDashboardTab orgId={orgId} isOwner={isOrgMember} metrics={impactMetrics} />
           </TabsContent>
 
           {/* About — always free */}

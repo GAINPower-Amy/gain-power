@@ -1,0 +1,33 @@
+{
+  "name": "OrgImpactMetric",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "metric_name": {
+      "type": "string",
+      "description": "e.g., 'Volunteers Reached', 'States Impacted'"
+    },
+    "metric_value": {
+      "type": "number"
+    },
+    "description": {
+      "type": "string"
+    },
+    "year": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "org_id",
+    "metric_name",
+    "metric_value"
+  ],
+  "rls": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  }
+}
