@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap } from 'react-leaflet';
+import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useMemo } from 'react';
@@ -128,6 +128,10 @@ export default function DirectoryMap({ organizations }) {
     return Object.values(clusters);
   }, [organizations]);
 
+  const maxCount = useMemo(() => {
+    return Math.max(...stateClusters.map(c => c.orgs.length), 1);
+  }, [stateClusters]);
+
   const bounds = useMemo(() => {
     if (stateClusters.length === 0) return null;
     const lats = stateClusters.map(c => c.lat);
@@ -176,10 +180,26 @@ export default function DirectoryMap({ organizations }) {
         />
         {bounds && <MapBounds bounds={bounds} />}
         
-        {stateClusters.map(cluster => (
-          <Marker 
-            key={cluster.stateCode} 
-            position={[cluster.lat, cluster.lng]}
+        {stateClusters.map(cluster => {
+          const density = cluster.orgs.length / maxCount;
+          const radius = 60000 + (density * 180000); // 60km to 240km
+
+          return (
+            <React.Fragment key={cluster.stateCode}>
+              {/* Density Layer Overlay */}
+              <Circle
+                center={[cluster.lat, cluster.lng]}
+                radius={radius}
+                pathOptions={{
+                  fillColor: density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8',
+                  fillOpacity: Math.max(0.15, density * 0.6),
+                  color: density > 0.7 ? '#1e3a8a' : '#0284c7',
+                  weight: 1,
+                  opacity: 0.4
+                }}
+              />
+              <Marker 
+                position={[cluster.lat, cluster.lng]}
             icon={cluster.orgs.length > 1 ? createClusterIcon(cluster.orgs.length) : customIcon}
             zIndexOffset={cluster.orgs.length * 10} // Bring larger clusters to front
           >
@@ -219,7 +239,8 @@ export default function DirectoryMap({ organizations }) {
               </div>
             </Popup>
           </Marker>
-        ))}
+            </React.Fragment>
+        )})}
       </MapContainer>
     </div>
   );
