@@ -2,7 +2,9 @@ import React, { useEffect } from 'react';
 import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
 import { MapPin, Building2 } from 'lucide-react';
@@ -38,6 +40,22 @@ function MapBounds({ bounds }) {
 }
 
 export default function DirectoryMap({ organizations }) {
+  const [layerMode, setLayerMode] = useState('density');
+
+  const { data: metrics = [] } = useQuery({
+    queryKey: ["all-org-impact-metrics"],
+    queryFn: () => base44.entities.OrgImpactMetric.list(null, 1000)
+  });
+
+  const orgMetrics = useMemo(() => {
+    const map = {};
+    metrics.forEach(m => {
+      if (!map[m.org_id]) map[m.org_id] = 0;
+      map[m.org_id] += (Number(m.metric_value) || 0);
+    });
+    return map;
+  }, [metrics]);
+
   // A simple mapping from State abbreviation to rough lat/lng
   // In a real app, you might want a geocoding service or store lat/lng on the Organization entity
   const stateCoordinates = {
@@ -104,7 +122,8 @@ export default function DirectoryMap({ organizations }) {
         stateCode,
         lat: stateCoordinates[stateCode][0],
         lng: stateCoordinates[stateCode][1],
-        orgs: []
+        orgs: [],
+        impact: 0
       };
     });
     
@@ -124,14 +143,19 @@ export default function DirectoryMap({ organizations }) {
 
       if (stateCode && clusters[stateCode]) {
         clusters[stateCode].orgs.push(org);
+        clusters[stateCode].impact += (orgMetrics[org.id] || 0);
       }
     });
     
     return Object.values(clusters);
-  }, [organizations]);
+  }, [organizations, orgMetrics]);
 
   const maxCount = useMemo(() => {
     return Math.max(...stateClusters.map(c => c.orgs.length), 1);
+  }, [stateClusters]);
+
+  const maxImpact = useMemo(() => {
+    return Math.max(...stateClusters.map(c => c.impact), 1);
   }, [stateClusters]);
 
   const bounds = useMemo(() => {
@@ -184,6 +208,20 @@ export default function DirectoryMap({ organizations }) {
 
   return (
     <div className="w-full h-[600px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative z-0">
+      <div className="absolute top-4 right-4 z-[400] bg-white rounded-lg shadow-md border border-slate-200 p-1 flex text-xs font-medium">
+        <button 
+          onClick={() => setLayerMode('density')} 
+          className={`px-3 py-1.5 rounded-md transition-colors ${layerMode === 'density' ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:text-slate-700'}`}
+        >
+          Org Density
+        </button>
+        <button 
+          onClick={() => setLayerMode('impact')} 
+          className={`px-3 py-1.5 rounded-md transition-colors ${layerMode === 'impact' ? 'bg-orange-100 text-orange-700' : 'text-slate-500 hover:text-slate-700'}`}
+        >
+          Impact Heatmap
+        </button>
+      </div>
       <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }}>
         <TileLayer
           attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
@@ -194,8 +232,24 @@ export default function DirectoryMap({ organizations }) {
         {stateClusters.map(cluster => {
           const count = cluster.orgs.length;
           const density = count / maxCount;
-          // Base radius for 0 count to show gap, larger for more density
-          const radius = count === 0 ? 40000 : 60000 + (density * 180000); 
+          const impact = cluster.impact;
+          const impactDensity = impact / maxImpact;
+
+          let radius, fillColor, color, fillOpacity, opacity;
+          
+          if (layerMode === 'impact') {
+            radius = impact === 0 ? 40000 : 60000 + (impactDensity * 200000);
+            fillColor = impact === 0 ? '#94a3b8' : impactDensity > 0.7 ? '#ea580c' : impactDensity > 0.3 ? '#f97316' : '#fdba74';
+            fillOpacity = impact === 0 ? 0.1 : Math.max(0.3, impactDensity * 0.7);
+            color = impact === 0 ? '#cbd5e1' : impactDensity > 0.7 ? '#c2410c' : '#ea580c';
+            opacity = impact === 0 ? 0.3 : 0.5;
+          } else {
+            radius = count === 0 ? 40000 : 60000 + (density * 180000); 
+            fillColor = count === 0 ? '#ef4444' : density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8';
+            fillOpacity = count === 0 ? 0.2 : Math.max(0.15, density * 0.6);
+            color = count === 0 ? '#b91c1c' : density > 0.7 ? '#1e3a8a' : '#0284c7';
+            opacity = count === 0 ? 0.3 : 0.4;
+          }
 
           return (
             <React.Fragment key={cluster.stateCode}>
@@ -204,11 +258,11 @@ export default function DirectoryMap({ organizations }) {
                 center={[cluster.lat, cluster.lng]}
                 radius={radius}
                 pathOptions={{
-                  fillColor: count === 0 ? '#ef4444' : density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8',
-                  fillOpacity: count === 0 ? 0.2 : Math.max(0.15, density * 0.6),
-                  color: count === 0 ? '#b91c1c' : density > 0.7 ? '#1e3a8a' : '#0284c7',
+                  fillColor,
+                  fillOpacity,
+                  color,
                   weight: 1,
-                  opacity: count === 0 ? 0.3 : 0.4
+                  opacity
                 }}
               />
               <Marker 
@@ -218,11 +272,18 @@ export default function DirectoryMap({ organizations }) {
               >
                 <Popup className="rounded-xl custom-popup">
                   <div className="p-1 min-w-[240px] max-w-[300px]">
-                    <div className="mb-3 pb-2 border-b border-slate-100 flex items-center justify-between">
-                      <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Coverage</h3>
-                      <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${count === 0 ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
-                        {count} org{count !== 1 ? 's' : ''}
-                      </span>
+                    <div className="mb-3 pb-2 border-b border-slate-100 flex flex-col gap-1">
+                      <div className="flex items-center justify-between">
+                        <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Coverage</h3>
+                        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${count === 0 ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
+                          {count} org{count !== 1 ? 's' : ''}
+                        </span>
+                      </div>
+                      {impact > 0 && (
+                        <div className="text-xs font-semibold text-orange-600">
+                          {impact.toLocaleString()} Impact Reach
+                        </div>
+                      )}
                     </div>
                     
                     {count === 0 ? (
