@@ -39,6 +39,7 @@ export default function FilterSidebar({
   locations = [],
   sizes = [],
   specialties = [],
+  issueFocus = [],
   geographyScopes = [],
   states = [],
   constituencies = [],
@@ -48,6 +49,7 @@ export default function FilterSidebar({
   selectedLocations = [],
   selectedSizes = [],
   selectedSpecialties = [],
+  selectedIssueFocus = [],
   selectedGeographyScopes = [],
   selectedStates = [],
   selectedConstituencies = [],
@@ -62,6 +64,7 @@ export default function FilterSidebar({
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
+  onIssueFocusChange,
   onGeographyScopeChange,
   onStateChange,
   onConstituencyChange,
@@ -131,6 +134,16 @@ export default function FilterSidebar({
             items={specialties.slice(0, 8)}
             selected={selectedSpecialties}
             onToggle={onSpecialtyChange}
+          />
+        )}
+
+        {/* Issue Focus */}
+        {issueFocus.length > 0 && (
+          <FilterSection
+            title="Issue Focus"
+            items={issueFocus}
+            selected={selectedIssueFocus}
+            onToggle={onIssueFocusChange}
           />
         )}
 

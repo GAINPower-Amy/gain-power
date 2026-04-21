@@ -49,6 +49,11 @@ export default function Directory() {
   const [orgType, setOrgType] = useState("all");
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedSpecialties, setSelectedSpecialties] = useState([]);
+  const [selectedIssueFocus, setSelectedIssueFocus] = useState([]);
+  const [selectedLegalStructures, setSelectedLegalStructures] = useState([]);
+  const [selectedGeographyScopes, setSelectedGeographyScopes] = useState([]);
+  const [selectedStates, setSelectedStates] = useState([]);
+  const [selectedTactics, setSelectedTactics] = useState([]);
   const [selectedSizes, setSelectedSizes] = useState([]);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [remoteOnly, setRemoteOnly] = useState(false);
@@ -86,6 +91,46 @@ export default function Directory() {
     return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
   }, [sourceList]);
 
+  const availableIssueFocus = useMemo(() => {
+    const issues = new Set();
+    sourceList.forEach((o) => {
+      if (Array.isArray(o.issue_focus)) o.issue_focus.forEach((i) => issues.add(i));
+    });
+    return Array.from(issues).sort().map((issue) => ({ value: issue, label: issue.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  }, [sourceList]);
+
+  const availableTactics = useMemo(() => {
+    const tacticsSet = new Set();
+    sourceList.forEach((o) => {
+      if (Array.isArray(o.program_tactic_focus)) o.program_tactic_focus.forEach((t) => tacticsSet.add(t));
+    });
+    return Array.from(tacticsSet).sort().map((tactic) => ({ value: tactic, label: tactic.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  }, [sourceList]);
+
+  const availableLegalStructures = useMemo(() => {
+    const structures = new Set();
+    sourceList.forEach((o) => {
+      if (o.legal_structure) structures.add(o.legal_structure);
+    });
+    return Array.from(structures).sort().map((struct) => ({ value: struct, label: struct.toUpperCase() }));
+  }, [sourceList]);
+
+  const availableGeographyScopes = useMemo(() => {
+    const scopes = new Set();
+    sourceList.forEach((o) => {
+      if (o.geography_scope) scopes.add(o.geography_scope);
+    });
+    return Array.from(scopes).sort().map((scope) => ({ value: scope, label: scope.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  }, [sourceList]);
+
+  const availableStates = useMemo(() => {
+    const statesSet = new Set();
+    sourceList.forEach((o) => {
+      if (Array.isArray(o.states_served)) o.states_served.forEach((s) => statesSet.add(s));
+    });
+    return Array.from(statesSet).sort().map((state) => ({ value: state, label: state }));
+  }, [sourceList]);
+
   const toggleLocation = (loc) => {
     setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
   };
@@ -96,6 +141,26 @@ export default function Directory() {
 
   const toggleSize = (size) => {
     setSelectedSizes((prev) => prev.includes(size) ? prev.filter((s) => s !== size) : [...prev, size]);
+  };
+
+  const toggleIssueFocus = (issue) => {
+    setSelectedIssueFocus((prev) => prev.includes(issue) ? prev.filter((i) => i !== issue) : [...prev, issue]);
+  };
+
+  const toggleTactic = (tactic) => {
+    setSelectedTactics((prev) => prev.includes(tactic) ? prev.filter((t) => t !== tactic) : [...prev, tactic]);
+  };
+
+  const toggleLegalStructure = (struct) => {
+    setSelectedLegalStructures((prev) => prev.includes(struct) ? prev.filter((s) => s !== struct) : [...prev, struct]);
+  };
+
+  const toggleGeographyScope = (scope) => {
+    setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]);
+  };
+
+  const toggleState = (state) => {
+    setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]);
   };
 
   const toggleValue = (key) => {
@@ -124,6 +189,21 @@ export default function Directory() {
         selectedSpecialties.some((spec) => (Array.isArray(o.tags) && o.tags.includes(spec)) || (Array.isArray(o.categories) && o.categories.includes(spec)))
       );
     }
+    if (selectedIssueFocus.length > 0) {
+      result = result.filter((o) => selectedIssueFocus.some((issue) => Array.isArray(o.issue_focus) && o.issue_focus.includes(issue)));
+    }
+    if (selectedTactics.length > 0) {
+      result = result.filter((o) => selectedTactics.some((tactic) => Array.isArray(o.program_tactic_focus) && o.program_tactic_focus.includes(tactic)));
+    }
+    if (selectedLegalStructures.length > 0) {
+      result = result.filter((o) => selectedLegalStructures.includes(o.legal_structure));
+    }
+    if (selectedGeographyScopes.length > 0) {
+      result = result.filter((o) => selectedGeographyScopes.includes(o.geography_scope));
+    }
+    if (selectedStates.length > 0) {
+      result = result.filter((o) => selectedStates.some((state) => Array.isArray(o.states_served) && o.states_served.includes(state)));
+    }
     if (remoteOnly) result = result.filter((o) => o.remote_only);
     if (verifiedOnly) result = result.filter((o) => o.is_verified);
     if (womenOwned) result = result.filter((o) => o.women_owned);
@@ -148,13 +228,18 @@ export default function Directory() {
       }
     });
     return result;
-  }, [sourceList, search, orgType, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, womenOwned, bipocOwned, unionizedWorkforce, activeValues, sortBy]);
+  }, [sourceList, search, orgType, selectedLocations, selectedSpecialties, selectedIssueFocus, selectedTactics, selectedLegalStructures, selectedGeographyScopes, selectedStates, remoteOnly, verifiedOnly, womenOwned, bipocOwned, unionizedWorkforce, activeValues, sortBy]);
 
   const activeFilters = [
     orgType !== "all",
     selectedLocations.length > 0,
     selectedSizes.length > 0,
     selectedSpecialties.length > 0,
+    selectedIssueFocus.length > 0,
+    selectedTactics.length > 0,
+    selectedLegalStructures.length > 0,
+    selectedGeographyScopes.length > 0,
+    selectedStates.length > 0,
     remoteOnly,
     verifiedOnly,
     womenOwned,
@@ -168,6 +253,11 @@ export default function Directory() {
     setSelectedLocations([]);
     setSelectedSizes([]);
     setSelectedSpecialties([]);
+    setSelectedIssueFocus([]);
+    setSelectedTactics([]);
+    setSelectedLegalStructures([]);
+    setSelectedGeographyScopes([]);
+    setSelectedStates([]);
     setRemoteOnly(false);
     setVerifiedOnly(false);
     setWomenOwned(false);
@@ -269,9 +359,19 @@ export default function Directory() {
             locations={availableLocations}
             sizes={[]}
             specialties={availableSpecialties}
+            issueFocus={availableIssueFocus}
+            tactics={availableTactics}
+            legalStructures={availableLegalStructures}
+            geographyScopes={availableGeographyScopes}
+            states={availableStates}
             selectedLocations={selectedLocations}
             selectedSizes={selectedSizes}
             selectedSpecialties={selectedSpecialties}
+            selectedIssueFocus={selectedIssueFocus}
+            selectedTactics={selectedTactics}
+            selectedLegalStructures={selectedLegalStructures}
+            selectedGeographyScopes={selectedGeographyScopes}
+            selectedStates={selectedStates}
             verifiedOnly={verifiedOnly}
             womenOwned={womenOwned}
             bipocOwned={bipocOwned}
@@ -279,6 +379,11 @@ export default function Directory() {
             onLocationChange={toggleLocation}
             onSizeChange={toggleSize}
             onSpecialtyChange={toggleSpecialty}
+            onIssueFocusChange={toggleIssueFocus}
+            onTacticChange={toggleTactic}
+            onLegalStructureChange={toggleLegalStructure}
+            onGeographyScopeChange={toggleGeographyScope}
+            onStateChange={toggleState}
             onVerifiedChange={setVerifiedOnly}
             onWomenOwnedChange={setWomenOwned}
             onBipocOwnedChange={setBipocOwned}
