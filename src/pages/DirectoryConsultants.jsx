@@ -31,7 +31,6 @@ export default function DirectoryConsultants() {
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
   const [bipocOwned, setBipocOwned] = useState(false);
-  const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
 
   const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
@@ -172,10 +171,6 @@ export default function DirectoryConsultants() {
     setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]);
   };
 
-  const toggleValue = (key) => {
-    setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
-  };
-
   const filtered = useMemo(() => {
     let result = [...orgs];
 
@@ -206,7 +201,6 @@ export default function DirectoryConsultants() {
     if (progressiveClientsOnly) result = result.filter((o) => o.progressive_clients_only);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
-    if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
     if (selectedTargetConstituencies.length > 0) result = result.filter((o) => selectedTargetConstituencies.some((val) => Array.isArray(o.target_constituencies) && o.target_constituencies.includes(val)));
     if (selectedProgramTacticFocus.length > 0) result = result.filter((o) => selectedProgramTacticFocus.some((val) => Array.isArray(o.program_tactic_focus) && o.program_tactic_focus.includes(val)));
@@ -242,16 +236,14 @@ export default function DirectoryConsultants() {
       }
     });
     return result;
-  }, [orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, activeValues, sortBy]);
-
-  const valuesOptions = [
-    { value: "values_pro_democracy", label: "Pro-Democracy" },
-    { value: "values_reproductive_freedom", label: "Reproductive Freedom" },
-    { value: "values_union_friendly", label: "Union-Friendly" },
-    { value: "values_climate_action", label: "Climate Action" },
-    { value: "values_racial_justice", label: "Racial Justice" },
-    { value: "values_gender_equity", label: "Gender Equity" },
-  ];
+  }, [
+    orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, 
+    progressiveClientsOnly, womenOwned, bipocOwned, sortBy,
+    selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
+    selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
+    selectedBudgetScales, selectedTeamSizes, selectedOrgTypes,
+    endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants
+  ]);
 
   const activeFilters = [
     selectedLocations.length > 0,
@@ -265,7 +257,6 @@ export default function DirectoryConsultants() {
     progressiveClientsOnly,
     womenOwned,
     bipocOwned,
-    activeValues.length > 0,
     selectedTargetConstituencies.length > 0,
     selectedProgramTacticFocus.length > 0,
     selectedGeographyRegions.length > 0,
@@ -310,7 +301,6 @@ export default function DirectoryConsultants() {
     setProgressiveClientsOnly(false);
     setWomenOwned(false);
     setBipocOwned(false);
-    setActiveValues([]);
   };
 
   const toggleCompare = (orgId) => {
@@ -421,7 +411,6 @@ export default function DirectoryConsultants() {
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
-          values={valuesOptions}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
@@ -429,7 +418,6 @@ export default function DirectoryConsultants() {
           selectedStates={selectedStates}
           selectedConstituencies={selectedConstituencies}
           selectedTactics={selectedTactics}
-          selectedValues={activeValues}
           verifiedOnly={verifiedOnly}
           progressiveClientsOnly={progressiveClientsOnly}
           onLocationChange={toggleLocation}
@@ -439,7 +427,6 @@ export default function DirectoryConsultants() {
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
           onTacticChange={toggleTactic}
-          onValueChange={toggleValue}
           onVerifiedChange={setVerifiedOnly}
           onProgressiveClientsChange={setProgressiveClientsOnly}
           onReset={resetFilters}
