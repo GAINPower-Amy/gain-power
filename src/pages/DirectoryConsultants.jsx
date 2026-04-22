@@ -33,6 +33,34 @@ export default function DirectoryConsultants() {
   const [bipocOwned, setBipocOwned] = useState(false);
   const [activeValues, setActiveValues] = useState([]);
   const [sortBy, setSortBy] = useState("featured");
+
+  const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
+  const [selectedProgramTacticFocus, setSelectedProgramTacticFocus] = useState([]);
+  const [selectedGeographyRegions, setSelectedGeographyRegions] = useState([]);
+  const [selectedOrgValues, setSelectedOrgValues] = useState([]);
+  const [selectedTrainingFocus, setSelectedTrainingFocus] = useState([]);
+  const [selectedLanguagesServed, setSelectedLanguagesServed] = useState([]);
+  const [selectedHiringStatuses, setSelectedHiringStatuses] = useState([]);
+  const [selectedBudgetScales, setSelectedBudgetScales] = useState([]);
+  const [selectedTeamSizes, setSelectedTeamSizes] = useState([]);
+  const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
+  
+  const [endorsesCandidates, setEndorsesCandidates] = useState(false);
+  const [donatesToCandidates, setDonatesToCandidates] = useState(false);
+  const [makesIndependentExpenditures, setMakesIndependentExpenditures] = useState(false);
+  const [offersFellowships, setOffersFellowships] = useState(false);
+  const [offersGrants, setOffersGrants] = useState(false);
+
+  const toggleTargetConstituency = (val) => setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleProgramTacticFocus = (val) => setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleGeographyRegion = (val) => setSelectedGeographyRegions((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleOrgValue = (val) => setSelectedOrgValues((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleTrainingFocus = (val) => setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleLanguageServed = (val) => setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleHiringStatus = (val) => setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleBudgetScale = (val) => setSelectedBudgetScales((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleTeamSize = (val) => setSelectedTeamSizes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
 
@@ -66,6 +94,26 @@ export default function DirectoryConsultants() {
     });
     return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
   }, [orgs]);
+
+  const getOptions = (key, isArray = true) => {
+    const items = new Set();
+    orgs.forEach((o) => {
+      if (isArray && Array.isArray(o[key])) o[key].forEach((i) => items.add(i));
+      else if (!isArray && o[key]) items.add(o[key]);
+    });
+    return Array.from(items).sort().map((item) => ({ value: item, label: item.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  };
+
+  const availableTargetConstituencies = useMemo(() => getOptions("target_constituencies"), [orgs]);
+  const availableProgramTacticFocus = useMemo(() => getOptions("program_tactic_focus"), [orgs]);
+  const availableGeographyRegions = useMemo(() => getOptions("geography_regions"), [orgs]);
+  const availableOrgValues = useMemo(() => getOptions("org_values"), [orgs]);
+  const availableTrainingFocus = useMemo(() => getOptions("training_focus"), [orgs]);
+  const availableLanguagesServed = useMemo(() => getOptions("languages_served"), [orgs]);
+  const availableHiringStatuses = useMemo(() => getOptions("hiring_status", false), [orgs]);
+  const availableBudgetScales = useMemo(() => getOptions("budget_scale", false), [orgs]);
+  const availableTeamSizes = useMemo(() => getOptions("team_size", false), [orgs]);
+  const availableOrgTypes = useMemo(() => getOptions("org_type", false), [orgs]);
 
   const geographyScopes = [
     { value: "national", label: "National" },
@@ -160,6 +208,23 @@ export default function DirectoryConsultants() {
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
     if (activeValues.length > 0) result = result.filter((o) => activeValues.every((v) => o[v]));
 
+    if (selectedTargetConstituencies.length > 0) result = result.filter((o) => selectedTargetConstituencies.some((val) => Array.isArray(o.target_constituencies) && o.target_constituencies.includes(val)));
+    if (selectedProgramTacticFocus.length > 0) result = result.filter((o) => selectedProgramTacticFocus.some((val) => Array.isArray(o.program_tactic_focus) && o.program_tactic_focus.includes(val)));
+    if (selectedGeographyRegions.length > 0) result = result.filter((o) => selectedGeographyRegions.some((val) => Array.isArray(o.geography_regions) && o.geography_regions.includes(val)));
+    if (selectedOrgValues.length > 0) result = result.filter((o) => selectedOrgValues.some((val) => Array.isArray(o.org_values) && o.org_values.includes(val)));
+    if (selectedTrainingFocus.length > 0) result = result.filter((o) => selectedTrainingFocus.some((val) => Array.isArray(o.training_focus) && o.training_focus.includes(val)));
+    if (selectedLanguagesServed.length > 0) result = result.filter((o) => selectedLanguagesServed.some((val) => Array.isArray(o.languages_served) && o.languages_served.includes(val)));
+    if (selectedHiringStatuses.length > 0) result = result.filter((o) => selectedHiringStatuses.includes(o.hiring_status));
+    if (selectedBudgetScales.length > 0) result = result.filter((o) => selectedBudgetScales.includes(o.budget_scale));
+    if (selectedTeamSizes.length > 0) result = result.filter((o) => selectedTeamSizes.includes(o.team_size));
+    if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
+
+    if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
+    if (donatesToCandidates) result = result.filter((o) => o.donates_to_candidates);
+    if (makesIndependentExpenditures) result = result.filter((o) => o.makes_independent_expenditures);
+    if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
+    if (offersGrants) result = result.filter((o) => o.offers_grants);
+
     // Premium sorting - always prioritize paid members first
     const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
     result.sort((a, b) => {
@@ -201,9 +266,39 @@ export default function DirectoryConsultants() {
     womenOwned,
     bipocOwned,
     activeValues.length > 0,
+    selectedTargetConstituencies.length > 0,
+    selectedProgramTacticFocus.length > 0,
+    selectedGeographyRegions.length > 0,
+    selectedOrgValues.length > 0,
+    selectedTrainingFocus.length > 0,
+    selectedLanguagesServed.length > 0,
+    selectedHiringStatuses.length > 0,
+    selectedBudgetScales.length > 0,
+    selectedTeamSizes.length > 0,
+    selectedOrgTypes.length > 0,
+    endorsesCandidates,
+    donatesToCandidates,
+    makesIndependentExpenditures,
+    offersFellowships,
+    offersGrants,
   ].filter(Boolean).length;
 
   const resetFilters = () => {
+    setSelectedTargetConstituencies([]);
+    setSelectedProgramTacticFocus([]);
+    setSelectedGeographyRegions([]);
+    setSelectedOrgValues([]);
+    setSelectedTrainingFocus([]);
+    setSelectedLanguagesServed([]);
+    setSelectedHiringStatuses([]);
+    setSelectedBudgetScales([]);
+    setSelectedTeamSizes([]);
+    setSelectedOrgTypes([]);
+    setEndorsesCandidates(false);
+    setDonatesToCandidates(false);
+    setMakesIndependentExpenditures(false);
+    setOffersFellowships(false);
+    setOffersGrants(false);
     setSelectedLocations([]);
     setSelectedSpecialties([]);
     setSelectedGeographyScopes([]);
@@ -274,6 +369,51 @@ export default function DirectoryConsultants() {
       {/* Main Content with Sidebar */}
       <div className="flex flex-col lg:flex-row gap-6">
         <FilterSidebar
+          orgTypes={availableOrgTypes}
+          budgetScales={availableBudgetScales}
+          teamSizes={availableTeamSizes}
+          targetConstituencies={availableTargetConstituencies}
+          programTacticFocus={availableProgramTacticFocus}
+          geographyRegions={availableGeographyRegions}
+          orgValues={availableOrgValues}
+          trainingFocus={availableTrainingFocus}
+          languagesServed={availableLanguagesServed}
+          hiringStatuses={availableHiringStatuses}
+          
+          selectedOrgTypes={selectedOrgTypes}
+          selectedBudgetScales={selectedBudgetScales}
+          selectedTeamSizes={selectedTeamSizes}
+          selectedTargetConstituencies={selectedTargetConstituencies}
+          selectedProgramTacticFocus={selectedProgramTacticFocus}
+          selectedGeographyRegions={selectedGeographyRegions}
+          selectedOrgValues={selectedOrgValues}
+          selectedTrainingFocus={selectedTrainingFocus}
+          selectedLanguagesServed={selectedLanguagesServed}
+          selectedHiringStatuses={selectedHiringStatuses}
+
+          endorsesCandidates={endorsesCandidates}
+          donatesToCandidates={donatesToCandidates}
+          makesIndependentExpenditures={makesIndependentExpenditures}
+          offersFellowships={offersFellowships}
+          offersGrants={offersGrants}
+
+          onOrgTypeChange={toggleOrgType}
+          onBudgetScaleChange={toggleBudgetScale}
+          onTeamSizeChange={toggleTeamSize}
+          onTargetConstituencyChange={toggleTargetConstituency}
+          onProgramTacticFocusChange={toggleProgramTacticFocus}
+          onGeographyRegionChange={toggleGeographyRegion}
+          onOrgValueChange={toggleOrgValue}
+          onTrainingFocusChange={toggleTrainingFocus}
+          onLanguageServedChange={toggleLanguageServed}
+          onHiringStatusChange={toggleHiringStatus}
+          
+          onEndorsesCandidatesChange={setEndorsesCandidates}
+          onDonatesToCandidatesChange={setDonatesToCandidates}
+          onMakesIndependentExpendituresChange={setMakesIndependentExpenditures}
+          onOffersFellowshipsChange={setOffersFellowships}
+          onOffersGrantsChange={setOffersGrants}
+
           locations={availableLocations}
           sizes={[]}
           specialties={availableSpecialties}

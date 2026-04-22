@@ -94,6 +94,7 @@ const ORG_TYPES = [
   { value: "field_organizing_vendor", label: "Field / Organizing Vendor" },
   { value: "training_coaching", label: "Training / Coaching" },
   { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy Organization" },
+  { value: "labor_union", label: "Labor Union" },
   { value: "other", label: "Other" },
 ];
 
