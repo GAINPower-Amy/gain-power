@@ -22,6 +22,7 @@
         "party_committee",
         "pac_super_pac",
         "voter_education_registration",
+        "labor_union",
         "other"
       ],
       "description": "Organization type"
@@ -189,6 +190,7 @@
           "community_organizing",
           "electoral",
           "lobbying",
+          "advocacy",
           "other"
         ]
       }
@@ -440,6 +442,199 @@
       "type": "boolean",
       "default": false,
       "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later"
+    },
+    "target_constituencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "women",
+          "bipoc",
+          "black_community",
+          "latino_hispanic",
+          "asian_pacific_islander",
+          "native_indigenous",
+          "lgbtq",
+          "youth_gen_z",
+          "seniors",
+          "veterans",
+          "working_class",
+          "rural_communities",
+          "urban_communities",
+          "suburban_communities",
+          "immigrants",
+          "people_with_disabilities",
+          "faith_communities",
+          "students",
+          "low_income",
+          "small_business_owners",
+          "general_public"
+        ]
+      },
+      "description": "Target groups, identities, and communities this org focuses on"
+    },
+    "endorses_candidates": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this organization formally endorse candidates?"
+    },
+    "donates_to_candidates": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this org make direct contributions to candidates?"
+    },
+    "makes_independent_expenditures": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this org run independent expenditure campaigns (ads, mail, etc.) for or against candidates?"
+    },
+    "electoral_focus": {
+      "type": "string",
+      "enum": [
+        "nonpartisan",
+        "partisan_electoral",
+        "issue_advocacy_only",
+        "mixed"
+      ],
+      "description": "How focused is this org on electoral work vs. issue advocacy?"
+    },
+    "election_cycles": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "federal",
+          "statewide",
+          "state_legislative",
+          "local",
+          "ballot_measures",
+          "primaries",
+          "school_board"
+        ]
+      },
+      "description": "Which types of elections this org participates in"
+    },
+    "geography_regions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "northeast",
+          "mid_atlantic",
+          "southeast",
+          "midwest",
+          "great_plains",
+          "southwest",
+          "mountain_west",
+          "pacific_coast",
+          "new_england",
+          "rust_belt",
+          "sun_belt",
+          "appalachia",
+          "gulf_coast",
+          "great_lakes",
+          "national",
+          "international"
+        ]
+      },
+      "description": "Broader regions where this org operates (complements states_served)"
+    },
+    "org_values": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "women_led",
+          "bipoc_led",
+          "lgbtq_led",
+          "union_shop",
+          "worker_owned",
+          "immigrant_led",
+          "youth_led",
+          "faith_based",
+          "secular",
+          "intersectional",
+          "grassroots",
+          "nonpartisan_501c3"
+        ]
+      },
+      "description": "Organizational identity and values markers"
+    },
+    "training_focus": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "candidate_training",
+          "campaign_staff_training",
+          "organizer_training",
+          "communications_training",
+          "digital_training",
+          "fundraising_training",
+          "leadership_development",
+          "civic_education",
+          "policy_training",
+          "other"
+        ]
+      },
+      "description": "If this org does training or leadership development, what kind?"
+    },
+    "offers_fellowships": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this org offer fellowships or internship programs?"
+    },
+    "offers_grants": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this org offer grants to other orgs or individuals?"
+    },
+    "is_membership_org": {
+      "type": "boolean",
+      "default": false,
+      "description": "Is this a membership-based organization with dues-paying members?"
+    },
+    "accepts_volunteers": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this org actively recruit volunteers?"
+    },
+    "languages_served": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "english",
+          "spanish",
+          "mandarin",
+          "cantonese",
+          "tagalog",
+          "vietnamese",
+          "arabic",
+          "korean",
+          "french",
+          "haitian_creole",
+          "portuguese",
+          "hindi",
+          "other"
+        ]
+      },
+      "description": "Languages in which this org operates or serves constituents"
+    },
+    "hiring_status": {
+      "type": "string",
+      "enum": [
+        "actively_hiring",
+        "occasionally_hiring",
+        "not_hiring",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Current general hiring status"
+    },
+    "annual_report_url": {
+      "type": "string",
+      "description": "Link to most recent public annual report"
     }
   },
   "required": [
