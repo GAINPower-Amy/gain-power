@@ -29,6 +29,21 @@ export default function DirectoryCampaigns() {
   const [selectedConstituencies, setSelectedConstituencies] = useState([]);
   const [selectedTactics, setSelectedTactics] = useState([]);
   const [selectedIssueFocus, setSelectedIssueFocus] = useState([]);
+  const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
+  const [selectedBudgetScales, setSelectedBudgetScales] = useState([]);
+  const [selectedTeamSizes, setSelectedTeamSizes] = useState([]);
+  const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
+  const [selectedProgramTacticFocus, setSelectedProgramTacticFocus] = useState([]);
+  const [selectedGeographyRegions, setSelectedGeographyRegions] = useState([]);
+  const [selectedOrgValues, setSelectedOrgValues] = useState([]);
+  const [selectedTrainingFocus, setSelectedTrainingFocus] = useState([]);
+  const [selectedLanguagesServed, setSelectedLanguagesServed] = useState([]);
+  const [endorsesCandidates, setEndorsesCandidates] = useState(false);
+  const [donatesToCandidates, setDonatesToCandidates] = useState(false);
+  const [makesIndependentExpenditures, setMakesIndependentExpenditures] = useState(false);
+  const [offersFellowships, setOffersFellowships] = useState(false);
+  const [offersGrants, setOffersGrants] = useState(false);
+  const [hiringStatus, setHiringStatus] = useState("all");
   const [sortBy, setSortBy] = useState("featured");
 
   const { data: orgs = [], isLoading } = useQuery({
@@ -86,13 +101,27 @@ export default function DirectoryCampaigns() {
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
 
-  const availableIssueFocus = useMemo(() => {
-    const issues = new Set();
-    orgs.forEach((o) => {
-      if (Array.isArray(o.issue_focus)) o.issue_focus.forEach((i) => issues.add(i));
-    });
-    return Array.from(issues).sort().map((issue) => ({ value: issue, label: issue.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
-  }, [orgs]);
+  const getArrayOptions = (field) => {
+    const vals = new Set();
+    orgs.forEach(o => { if (Array.isArray(o[field])) o[field].forEach(v => vals.add(v)); });
+    return Array.from(vals).sort().map(v => ({ value: v, label: v.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  };
+  const getSingleOptions = (field) => {
+    const vals = new Set();
+    orgs.forEach(o => { if (o[field]) vals.add(o[field]); });
+    return Array.from(vals).sort().map(v => ({ value: v, label: v.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+  };
+
+  const availableIssueFocus = useMemo(() => getArrayOptions("issue_focus"), [orgs]);
+  const targetConstituencies = useMemo(() => getArrayOptions("target_constituencies"), [orgs]);
+  const programTacticFocus = useMemo(() => getArrayOptions("program_tactic_focus"), [orgs]);
+  const geographyRegions = useMemo(() => getArrayOptions("geography_regions"), [orgs]);
+  const orgValues = useMemo(() => getArrayOptions("org_values"), [orgs]);
+  const trainingFocus = useMemo(() => getArrayOptions("training_focus"), [orgs]);
+  const languagesServed = useMemo(() => getArrayOptions("languages_served"), [orgs]);
+  const orgTypes = useMemo(() => getSingleOptions("org_type"), [orgs]);
+  const budgetScales = useMemo(() => getSingleOptions("budget_scale"), [orgs]);
+  const teamSizes = useMemo(() => getSingleOptions("team_size"), [orgs]);
 
   const toggleLocation = (loc) => {
     setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
@@ -120,6 +149,9 @@ export default function DirectoryCampaigns() {
 
   const toggleIssueFocus = (issue) => {
     setSelectedIssueFocus((prev) => prev.includes(issue) ? prev.filter((i) => i !== issue) : [...prev, issue]);
+  };
+  const toggleArrayItem = (setter) => (item) => {
+    setter(prev => prev.includes(item) ? prev.filter(i => i !== item) : [...prev, item]);
   };
 
   const filtered = useMemo(() => {
@@ -150,6 +182,23 @@ export default function DirectoryCampaigns() {
     if (selectedTactics.length > 0) result = result.filter((o) => Array.isArray(o.tactics_programs) && o.tactics_programs.some((t) => selectedTactics.includes(t)));
     if (selectedIssueFocus.length > 0) result = result.filter((o) => Array.isArray(o.issue_focus) && o.issue_focus.some((i) => selectedIssueFocus.includes(i)));
 
+    if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
+    if (selectedBudgetScales.length > 0) result = result.filter((o) => selectedBudgetScales.includes(o.budget_scale));
+    if (selectedTeamSizes.length > 0) result = result.filter((o) => selectedTeamSizes.includes(o.team_size));
+    if (selectedTargetConstituencies.length > 0) result = result.filter((o) => Array.isArray(o.target_constituencies) && o.target_constituencies.some((i) => selectedTargetConstituencies.includes(i)));
+    if (selectedProgramTacticFocus.length > 0) result = result.filter((o) => Array.isArray(o.program_tactic_focus) && o.program_tactic_focus.some((i) => selectedProgramTacticFocus.includes(i)));
+    if (selectedGeographyRegions.length > 0) result = result.filter((o) => Array.isArray(o.geography_regions) && o.geography_regions.some((i) => selectedGeographyRegions.includes(i)));
+    if (selectedOrgValues.length > 0) result = result.filter((o) => Array.isArray(o.org_values) && o.org_values.some((i) => selectedOrgValues.includes(i)));
+    if (selectedTrainingFocus.length > 0) result = result.filter((o) => Array.isArray(o.training_focus) && o.training_focus.some((i) => selectedTrainingFocus.includes(i)));
+    if (selectedLanguagesServed.length > 0) result = result.filter((o) => Array.isArray(o.languages_served) && o.languages_served.some((i) => selectedLanguagesServed.includes(i)));
+    
+    if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
+    if (donatesToCandidates) result = result.filter((o) => o.donates_to_candidates);
+    if (makesIndependentExpenditures) result = result.filter((o) => o.makes_independent_expenditures);
+    if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
+    if (offersGrants) result = result.filter((o) => o.offers_grants);
+    if (hiringStatus === "actively_hiring") result = result.filter((o) => o.hiring_status === "actively_hiring");
+
     // Premium sorting - always prioritize paid members first
     const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
     result.sort((a, b) => {
@@ -178,6 +227,21 @@ export default function DirectoryCampaigns() {
     selectedConstituencies.length > 0,
     selectedTactics.length > 0,
     selectedIssueFocus.length > 0,
+    selectedOrgTypes.length > 0,
+    selectedBudgetScales.length > 0,
+    selectedTeamSizes.length > 0,
+    selectedTargetConstituencies.length > 0,
+    selectedProgramTacticFocus.length > 0,
+    selectedGeographyRegions.length > 0,
+    selectedOrgValues.length > 0,
+    selectedTrainingFocus.length > 0,
+    selectedLanguagesServed.length > 0,
+    endorsesCandidates,
+    donatesToCandidates,
+    makesIndependentExpenditures,
+    offersFellowships,
+    offersGrants,
+    hiringStatus !== "all"
   ].filter(Boolean).length;
 
   const resetFilters = () => {
@@ -189,6 +253,21 @@ export default function DirectoryCampaigns() {
     setSelectedConstituencies([]);
     setSelectedTactics([]);
     setSelectedIssueFocus([]);
+    setSelectedOrgTypes([]);
+    setSelectedBudgetScales([]);
+    setSelectedTeamSizes([]);
+    setSelectedTargetConstituencies([]);
+    setSelectedProgramTacticFocus([]);
+    setSelectedGeographyRegions([]);
+    setSelectedOrgValues([]);
+    setSelectedTrainingFocus([]);
+    setSelectedLanguagesServed([]);
+    setEndorsesCandidates(false);
+    setDonatesToCandidates(false);
+    setMakesIndependentExpenditures(false);
+    setOffersFellowships(false);
+    setOffersGrants(false);
+    setHiringStatus("all");
   };
 
   return (
@@ -252,6 +331,51 @@ export default function DirectoryCampaigns() {
           selectedTactics={selectedTactics}
           selectedIssueFocus={selectedIssueFocus}
           verifiedOnly={false}
+          
+          orgTypes={orgTypes}
+          budgetScales={budgetScales}
+          teamSizes={teamSizes}
+          targetConstituencies={targetConstituencies}
+          programTacticFocus={programTacticFocus}
+          geographyRegions={geographyRegions}
+          orgValues={orgValues}
+          trainingFocus={trainingFocus}
+          languagesServed={languagesServed}
+          
+          selectedOrgTypes={selectedOrgTypes}
+          selectedBudgetScales={selectedBudgetScales}
+          selectedTeamSizes={selectedTeamSizes}
+          selectedTargetConstituencies={selectedTargetConstituencies}
+          selectedProgramTacticFocus={selectedProgramTacticFocus}
+          selectedGeographyRegions={selectedGeographyRegions}
+          selectedOrgValues={selectedOrgValues}
+          selectedTrainingFocus={selectedTrainingFocus}
+          selectedLanguagesServed={selectedLanguagesServed}
+          
+          endorsesCandidates={endorsesCandidates}
+          donatesToCandidates={donatesToCandidates}
+          makesIndependentExpenditures={makesIndependentExpenditures}
+          offersFellowships={offersFellowships}
+          offersGrants={offersGrants}
+          hiringStatus={hiringStatus}
+          
+          onOrgTypeChange={toggleArrayItem(setSelectedOrgTypes)}
+          onBudgetScaleChange={toggleArrayItem(setSelectedBudgetScales)}
+          onTeamSizeChange={toggleArrayItem(setSelectedTeamSizes)}
+          onTargetConstituencyChange={toggleArrayItem(setSelectedTargetConstituencies)}
+          onProgramTacticFocusChange={toggleArrayItem(setSelectedProgramTacticFocus)}
+          onGeographyRegionChange={toggleArrayItem(setSelectedGeographyRegions)}
+          onOrgValueChange={toggleArrayItem(setSelectedOrgValues)}
+          onTrainingFocusChange={toggleArrayItem(setSelectedTrainingFocus)}
+          onLanguageServedChange={toggleArrayItem(setSelectedLanguagesServed)}
+          
+          onEndorsesCandidatesChange={setEndorsesCandidates}
+          onDonatesToCandidatesChange={setDonatesToCandidates}
+          onMakesIndependentExpendituresChange={setMakesIndependentExpenditures}
+          onOffersFellowshipsChange={setOffersFellowships}
+          onOffersGrantsChange={setOffersGrants}
+          onHiringStatusChange={setHiringStatus}
+
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onSpecialtyChange={toggleSpecialty}

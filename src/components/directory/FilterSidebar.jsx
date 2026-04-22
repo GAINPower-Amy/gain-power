@@ -36,47 +36,92 @@ const FilterSection = ({ title, items, selected, onToggle, isMulti = true }) => 
 };
 
 export default function FilterSidebar({
+  orgTypes = [],
+  budgetScales = [],
+  teamSizes = [],
   locations = [],
   sizes = [],
   specialties = [],
   issueFocus = [],
   geographyScopes = [],
+  geographyRegions = [],
   states = [],
   constituencies = [],
+  targetConstituencies = [],
   tactics = [],
+  programTacticFocus = [],
   values = [],
+  orgValues = [],
   legalStructures = [],
+  trainingFocus = [],
+  languagesServed = [],
+  hiringStatuses = [],
+  
+  selectedOrgTypes = [],
+  selectedBudgetScales = [],
+  selectedTeamSizes = [],
   selectedLocations = [],
   selectedSizes = [],
   selectedSpecialties = [],
   selectedIssueFocus = [],
   selectedGeographyScopes = [],
+  selectedGeographyRegions = [],
   selectedStates = [],
   selectedConstituencies = [],
+  selectedTargetConstituencies = [],
   selectedTactics = [],
+  selectedProgramTacticFocus = [],
   selectedValues = [],
+  selectedOrgValues = [],
   selectedLegalStructures = [],
+  selectedTrainingFocus = [],
+  selectedLanguagesServed = [],
+  selectedHiringStatuses = [],
+  
   verifiedOnly = false,
   progressiveClientsOnly = false,
   womenOwned = false,
   bipocOwned = false,
   unionizedWorkforce = false,
+  endorsesCandidates = false,
+  donatesToCandidates = false,
+  makesIndependentExpenditures = false,
+  offersFellowships = false,
+  offersGrants = false,
+  
   showVendorFilters = true,
+  
+  onOrgTypeChange,
+  onBudgetScaleChange,
+  onTeamSizeChange,
   onLocationChange,
   onSizeChange,
   onSpecialtyChange,
   onIssueFocusChange,
   onGeographyScopeChange,
+  onGeographyRegionChange,
   onStateChange,
   onConstituencyChange,
+  onTargetConstituencyChange,
   onTacticChange,
+  onProgramTacticFocusChange,
   onValueChange,
+  onOrgValueChange,
   onVerifiedChange,
   onProgressiveClientsChange,
   onLegalStructureChange,
   onWomenOwnedChange,
   onBipocOwnedChange,
   onUnionizedWorkforceChange,
+  onTrainingFocusChange,
+  onLanguageServedChange,
+  onHiringStatusChange,
+  onEndorsesCandidatesChange,
+  onDonatesToCandidatesChange,
+  onMakesIndependentExpendituresChange,
+  onOffersFellowshipsChange,
+  onOffersGrantsChange,
+  
   onReset,
   activeFiltersCount = 0,
 }) {
@@ -123,103 +168,130 @@ export default function FilterSidebar({
           </button>
         )}
 
-        {/* Organization Size Filter */}
-        {sizes.length > 0 && (
-          <FilterSection title="Organization Size" items={sizes} selected={selectedSizes} onToggle={onSizeChange} />
+        {/* Top Level Filters */}
+        {orgTypes.length > 0 && (
+          <FilterSection title="Organization Type" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
+        )}
+        
+        {budgetScales.length > 0 && (
+          <FilterSection title="Budget Scale" items={budgetScales} selected={selectedBudgetScales} onToggle={onBudgetScaleChange} />
+        )}
+        
+        {teamSizes.length > 0 && (
+          <FilterSection title="Team Size" items={teamSizes} selected={selectedTeamSizes} onToggle={onTeamSizeChange} />
         )}
 
-        {/* Specialty/Services Filter */}
-        {specialties.length > 0 && (
-          <FilterSection
-            title="Specialty"
-            items={specialties.slice(0, 8)}
-            selected={selectedSpecialties}
-            onToggle={onSpecialtyChange}
-          />
+        {sizes.length > 0 && (
+          <FilterSection title="Organization Size (Legacy)" items={sizes} selected={selectedSizes} onToggle={onSizeChange} />
         )}
 
         {/* Issue Focus */}
         {issueFocus.length > 0 && (
-          <FilterSection
-            title="Issue Focus"
-            items={issueFocus}
-            selected={selectedIssueFocus}
-            onToggle={onIssueFocusChange}
-          />
+          <FilterSection title="Issue Focus" items={issueFocus} selected={selectedIssueFocus} onToggle={onIssueFocusChange} />
         )}
 
-        {/* Geography Scope */}
+        {/* Who They Serve */}
+        {targetConstituencies.length > 0 && (
+          <FilterSection title="Who They Serve" items={targetConstituencies} selected={selectedTargetConstituencies} onToggle={onTargetConstituencyChange} />
+        )}
+        {constituencies.length > 0 && (
+          <FilterSection title="Community/Constituency (Legacy)" items={constituencies} selected={selectedConstituencies} onToggle={onConstituencyChange} />
+        )}
+
+        {/* How They Work (Tactics) */}
+        {programTacticFocus.length > 0 && (
+          <FilterSection title="How They Work" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
+        )}
+        {tactics.length > 0 && (
+          <FilterSection title="Tactics & Programs (Legacy)" items={tactics} selected={selectedTactics} onToggle={onTacticChange} />
+        )}
+
+        {/* Geography */}
         {geographyScopes.length > 0 && (
-          <FilterSection
-            title="Geographic Scope"
-            items={geographyScopes}
-            selected={selectedGeographyScopes}
-            onToggle={onGeographyScopeChange}
-          />
+          <FilterSection title="Geographic Scope" items={geographyScopes} selected={selectedGeographyScopes} onToggle={onGeographyScopeChange} />
+        )}
+        {geographyRegions.length > 0 && (
+          <FilterSection title="Geographic Regions" items={geographyRegions} selected={selectedGeographyRegions} onToggle={onGeographyRegionChange} />
+        )}
+
+        {/* Org Identity / Values */}
+        {orgValues.length > 0 && (
+          <FilterSection title="Org Identity / Values" items={orgValues} selected={selectedOrgValues} onToggle={onOrgValueChange} />
+        )}
+        {values.length > 0 && (
+          <FilterSection title="Values Alignment (Legacy)" items={values} selected={selectedValues} onToggle={onValueChange} />
+        )}
+
+        {/* Training & Fellowships */}
+        {trainingFocus.length > 0 && (
+          <FilterSection title="Training Focus" items={trainingFocus} selected={selectedTrainingFocus} onToggle={onTrainingFocusChange} />
+        )}
+
+        {/* Languages Served */}
+        {languagesServed.length > 0 && (
+          <FilterSection title="Languages Served" items={languagesServed} selected={selectedLanguagesServed} onToggle={onLanguageServedChange} />
+        )}
+
+        {/* Hiring Status */}
+        {hiringStatuses.length > 0 && (
+          <FilterSection title="Hiring Status" items={hiringStatuses} selected={selectedHiringStatuses} onToggle={onHiringStatusChange} />
         )}
 
         {/* Legal Structure */}
         {legalStructures && legalStructures.length > 0 && (
-          <FilterSection
-            title="Legal Structure"
-            items={legalStructures}
-            selected={selectedLegalStructures || []}
-            onToggle={onLegalStructureChange}
-          />
+          <FilterSection title="Legal Structure" items={legalStructures} selected={selectedLegalStructures} onToggle={onLegalStructureChange} />
+        )}
+
+        {/* Location Filter */}
+        {locations.length > 0 && (
+          <FilterSection title="Location" items={displayedLocations} selected={selectedLocations} onToggle={onLocationChange} />
+        )}
+        {locations.length > 5 && !showAllLocations && (
+          <button onClick={() => setShowAllLocations(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors">
+            Show {locations.length - 5} more locations...
+          </button>
         )}
 
         {/* States Served */}
         {states.length > 0 && (
           <>
-            <FilterSection
-              title="States Served"
-              items={displayedStates}
-              selected={selectedStates}
-              onToggle={onStateChange}
-            />
+            <FilterSection title="States Served" items={displayedStates} selected={selectedStates} onToggle={onStateChange} />
             {states.length > 8 && !showAllStates && (
-              <button
-                onClick={() => setShowAllStates(true)}
-                className="text-xs font-medium text-black/60 hover:text-black transition-colors ml-4"
-              >
+              <button onClick={() => setShowAllStates(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors ml-4">
                 Show {states.length - 8} more states...
               </button>
             )}
           </>
         )}
 
-        {/* Constituencies Served */}
-        {constituencies.length > 0 && (
-          <FilterSection
-            title="Community/Constituency"
-            items={constituencies}
-            selected={selectedConstituencies}
-            onToggle={onConstituencyChange}
-          />
+        {/* Specialty/Services Filter */}
+        {specialties.length > 0 && (
+          <FilterSection title="Specialty (Legacy)" items={specialties.slice(0, 8)} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
         )}
 
-        {/* Tactics/Programs */}
-        {tactics.length > 0 && (
-          <FilterSection
-            title="Tactics & Programs"
-            items={tactics}
-            selected={selectedTactics}
-            onToggle={onTacticChange}
-          />
-        )}
-
-        {/* Values Alignment */}
-        {values && values.length > 0 && (
-          <FilterSection
-            title="Values Alignment"
-            items={values}
-            selected={selectedValues}
-            onToggle={onValueChange}
-          />
-        )}
-
-        {/* Verified Checkbox */}
+        {/* Boolean Toggles */}
         <div className="border-t border-black/8 pt-4 space-y-3">
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={endorsesCandidates} onCheckedChange={onEndorsesCandidatesChange} />
+            <span className="text-black/70">Endorses Candidates</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={donatesToCandidates} onCheckedChange={onDonatesToCandidatesChange} />
+            <span className="text-black/70">Donates to Candidates</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={makesIndependentExpenditures} onCheckedChange={onMakesIndependentExpendituresChange} />
+            <span className="text-black/70">Makes Independent Expenditures</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={offersFellowships} onCheckedChange={onOffersFellowshipsChange} />
+            <span className="text-black/70">Offers Fellowships</span>
+          </label>
+          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+            <Checkbox checked={offersGrants} onCheckedChange={onOffersGrantsChange} />
+            <span className="text-black/70">Offers Grants</span>
+          </label>
+
           {showVendorFilters && (
             <label className="flex items-center gap-2.5 text-sm cursor-pointer">
               <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
