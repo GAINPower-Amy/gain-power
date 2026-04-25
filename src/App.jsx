@@ -85,6 +85,7 @@ import AdminBadges from './pages/AdminBadges';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
+import UserSettings from './pages/UserSettings';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -513,6 +514,11 @@ const AuthenticatedApp = () => {
       <Route path="/ProjectDashboard" element={
         <LayoutWrapper currentPageName="ProjectDashboard">
           <ProjectDashboard />
+        </LayoutWrapper>
+      } />
+      <Route path="/UserSettings" element={
+        <LayoutWrapper currentPageName="UserSettings">
+          <UserSettings />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

@@ -275,6 +275,11 @@ export default function Layout({ children, currentPageName }) {
                         <Share2 className="w-4 h-4" /> Refer & Earn
                       </Link>
                     </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
+                      <Link to="/UserSettings" className="cursor-pointer flex items-center gap-2">
+                        <Settings className="w-4 h-4" /> Settings
+                      </Link>
+                    </DropdownMenuItem>
                     {isAdmin && (
                       <DropdownMenuItem asChild>
                         <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer flex items-center gap-2">

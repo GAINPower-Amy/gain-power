@@ -1,0 +1,24 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "phone": {
+      "type": "string"
+    },
+    "company": {
+      "type": "string"
+    },
+    "notify_new_applicant": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_messages": {
+      "type": "boolean",
+      "default": true
+    },
+    "notify_marketing": {
+      "type": "boolean",
+      "default": false
+    }
+  }
+}
