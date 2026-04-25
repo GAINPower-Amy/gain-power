@@ -138,9 +138,14 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
-      <Route path="/Program/PowerfulDEA" element={
+      <Route path="/Programs/PowerfulIDEA" element={
         <LayoutWrapper currentPageName="ProgramIdea">
           {Pages.ProgramIdea ? <Pages.ProgramIdea /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
+      <Route path="/Programs/RootsCamp" element={
+        <LayoutWrapper currentPageName="ProgramRootsCamp">
+          {Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}
         </LayoutWrapper>
       } />
       <Route path="/ThoughtLeadership" element={
