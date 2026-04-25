@@ -477,7 +477,7 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Programs</h4>
               <div className="space-y-2">
-                <Link to="/Program/PowerfulDEA" className="block text-sm text-white/50 hover:text-white">IDEA Awards</Link>
+                <Link to="/Program/PowerfulDEA" className="block text-sm text-white/50 hover:text-white">Powerful IDEA Awards</Link>
                 <Link to={createPageUrl("ProgramRootsCamp")} className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to={createPageUrl("ProgramCareerFairs")} className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to={createPageUrl("ProgramMPX")} className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
