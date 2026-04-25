@@ -251,6 +251,11 @@ export default function Layout({ children, currentPageName }) {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to="/CandidateProfile" className="cursor-pointer flex items-center gap-2">
+                        <User className="w-4 h-4" /> My Profile & Bookmarks
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to="/MyConnections" className="cursor-pointer flex items-center gap-2">
                         <Users className="w-4 h-4" /> My Network
                       </Link>

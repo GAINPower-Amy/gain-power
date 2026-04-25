@@ -86,6 +86,7 @@ import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import UserSettings from './pages/UserSettings';
+import CandidateProfile from './pages/CandidateProfile';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -519,6 +520,11 @@ const AuthenticatedApp = () => {
       <Route path="/UserSettings" element={
         <LayoutWrapper currentPageName="UserSettings">
           <UserSettings />
+        </LayoutWrapper>
+      } />
+      <Route path="/CandidateProfile" element={
+        <LayoutWrapper currentPageName="CandidateProfile">
+          <CandidateProfile />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
