@@ -16,15 +16,27 @@ export default function CandidateCard({ candidate, index }) {
           <h4 className="font-semibold text-sm text-black mb-1">{candidate.candidate_name}</h4>
           <p className="text-xs text-black/50 mb-2">{candidate.candidate_email}</p>
           
-          {candidate.rating && (
-            <div className="flex items-center gap-1 mb-2">
-              <span className="text-xs font-semibold text-black/60">★ {candidate.rating}/5</span>
-            </div>
-          )}
+          <div className="flex items-center gap-2 mb-2 flex-wrap">
+            {candidate.rating > 0 && (
+              <span className="text-xs font-semibold text-amber-500">★ {candidate.rating}/5</span>
+            )}
+            {candidate.ai_score !== undefined && (
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-purple-100 text-purple-700">
+                ✨ {candidate.ai_score}/100
+              </span>
+            )}
+            {candidate.ai_red_flags?.length > 0 && (
+              <span className="text-[10px] font-bold px-1.5 py-0.5 rounded bg-red-100 text-red-700" title={candidate.ai_red_flags.join(", ")}>
+                🚩 {candidate.ai_red_flags.length} Flags
+              </span>
+            )}
+          </div>
 
-          {candidate.notes && (
+          {candidate.ai_summary ? (
+            <p className="text-xs text-purple-800 mb-2 line-clamp-2">{candidate.ai_summary}</p>
+          ) : candidate.notes ? (
             <p className="text-xs text-black/60 mb-2 line-clamp-2">{candidate.notes}</p>
-          )}
+          ) : null}
 
           <div className="flex items-center gap-3 text-xs text-black/40">
             {candidate.candidate_phone && (

@@ -28,23 +28,45 @@ function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating })
   const [editing, setEditing] = useState(false);
   const [notes, setNotes] = useState(app.notes || "");
   const [rating, setRating] = useState(app.rating || 0);
-  const [aiAnalysis, setAiAnalysis] = useState("");
   const [analyzing, setAnalyzing] = useState(false);
 
   const handleAnalyze = async () => {
     setAnalyzing(true);
     try {
       const res = await base44.integrations.Core.InvokeLLM({
+        model: "claude_sonnet_4_6",
         prompt: `Analyze this candidate for the role of ${app.job_title}. 
 Candidate Name: ${app.candidate_name}
 Cover Letter: ${app.cover_letter || 'None provided'}
 Internal Notes: ${app.notes || 'None'}
 
-Give a short 2-sentence summary of their potential fit based on the provided info.`
+Please review the attached resume and provide a JSON response with:
+1. "score": A fit score from 0 to 100.
+2. "skills": An array of key skills found.
+3. "summary": A 2-sentence summary of their fit for the role.
+4. "red_flags": An array of potential red flags or missing requirements (empty array if none).`,
+        file_urls: app.resume_url ? [app.resume_url] : [],
+        response_json_schema: {
+          type: "object",
+          properties: {
+            score: { type: "number" },
+            skills: { type: "array", items: { type: "string" } },
+            summary: { type: "string" },
+            red_flags: { type: "array", items: { type: "string" } }
+          }
+        }
       });
-      setAiAnalysis(res);
+      
+      await base44.entities.JobApplication.update(app.id, {
+        ai_score: res.score,
+        ai_skills: res.skills,
+        ai_summary: res.summary,
+        ai_red_flags: res.red_flags
+      });
+      
+      toast.success("AI analysis complete");
     } catch (e) {
-      toast.error("Failed to analyze candidate");
+      toast.error("Failed to analyze candidate. " + e.message);
     } finally {
       setAnalyzing(false);
     }
@@ -108,14 +130,38 @@ Give a short 2-sentence summary of their potential fit based on the provided inf
         )}
       </div>
 
-      {aiAnalysis ? (
+      {app.ai_summary ? (
         <div className="text-xs bg-purple-50 text-purple-900 p-3 rounded-lg mb-4 border border-purple-100">
-          <div className="font-semibold mb-1 flex items-center gap-1">✨ AI Insight</div>
-          {aiAnalysis}
+          <div className="flex items-center justify-between mb-2">
+            <div className="font-semibold flex items-center gap-1">✨ AI Screening Insight</div>
+            <div className="font-bold text-lg">{app.ai_score}/100</div>
+          </div>
+          <p className="mb-2 leading-relaxed">{app.ai_summary}</p>
+          
+          {app.ai_skills && app.ai_skills.length > 0 && (
+            <div className="mb-2 flex flex-wrap gap-1">
+              {app.ai_skills.map((s, i) => (
+                <span key={i} className="bg-purple-100 px-1.5 py-0.5 rounded text-[10px]">{s}</span>
+              ))}
+            </div>
+          )}
+          
+          {app.ai_red_flags && app.ai_red_flags.length > 0 && (
+            <div className="mt-2 text-red-700 bg-red-50 p-2 rounded border border-red-100">
+              <div className="font-semibold mb-1">🚩 Potential Red Flags:</div>
+              <ul className="list-disc pl-4 space-y-0.5">
+                {app.ai_red_flags.map((flag, i) => <li key={i}>{flag}</li>)}
+              </ul>
+            </div>
+          )}
+          
+          <Button size="sm" variant="ghost" onClick={handleAnalyze} disabled={analyzing} className="w-full text-xs text-purple-600 hover:text-purple-700 hover:bg-purple-100 mt-2 h-6">
+            {analyzing ? "Re-analyzing..." : "Regenerate Analysis"}
+          </Button>
         </div>
       ) : (
         <Button size="sm" variant="ghost" onClick={handleAnalyze} disabled={analyzing} className="w-full text-xs text-purple-600 hover:text-purple-700 hover:bg-purple-50 mb-4 h-7">
-          {analyzing ? "Analyzing..." : "✨ AI Candidate Analysis"}
+          {analyzing ? "Analyzing resume..." : "✨ Run AI Resume Screening"}
         </Button>
       )}
 

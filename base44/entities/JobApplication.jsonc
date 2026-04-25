@@ -60,6 +60,28 @@
     "last_status_update": {
       "type": "string",
       "format": "date-time"
+    },
+    "ai_score": {
+      "type": "number",
+      "description": "AI-generated fit score (0-100)"
+    },
+    "ai_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key skills extracted by AI"
+    },
+    "ai_summary": {
+      "type": "string",
+      "description": "AI-generated fit summary"
+    },
+    "ai_red_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Potential red flags identified by AI"
     }
   },
   "required": [
