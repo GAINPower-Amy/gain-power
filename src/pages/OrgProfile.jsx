@@ -81,7 +81,7 @@ const AVAILABILITY_CONFIG = {
 
 export default function OrgProfile() {
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = window.location.pathname.split("/").pop();
+  const slug = decodeURIComponent(window.location.pathname.split("/").pop());
   const orgId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [isFollowed, setIsFollowed] = useState(false);

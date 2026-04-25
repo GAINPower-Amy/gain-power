@@ -37,7 +37,7 @@ const HERE_TO_CONFIG = {
 
 export default function MemberProfileView() {
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = window.location.pathname.split("/").pop();
+  const slug = decodeURIComponent(window.location.pathname.split("/").pop());
   const profileId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
