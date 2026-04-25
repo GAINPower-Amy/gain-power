@@ -111,8 +111,14 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: jobApplications = [] } = useQuery({
+    queryKey: ["admin-job-applications-chart"],
+    queryFn: () => base44.entities.JobApplication.list("-created_date", 500),
+    enabled: !!user,
+  });
+
   const chartData = useMemo(() => {
-    if (!applications.length && !eventRsvps.length) return [];
+    if (!applications.length && !eventRsvps.length && !jobApplications.length) return [];
     
     const months = {};
     
@@ -120,15 +126,16 @@ export default function AdminDashboard() {
       const d = new Date(dateStr);
       if (isNaN(d.getTime())) return;
       const month = d.toLocaleString('default', { month: 'short', year: 'numeric' });
-      if (!months[month]) months[month] = { name: month, applications: 0, rsvps: 0, timestamp: new Date(d.getFullYear(), d.getMonth(), 1).getTime() };
+      if (!months[month]) months[month] = { name: month, applications: 0, rsvps: 0, jobApps: 0, timestamp: new Date(d.getFullYear(), d.getMonth(), 1).getTime() };
       months[month][type]++;
     };
     
     applications.forEach(a => processDate(a.created_date, 'applications'));
     eventRsvps.forEach(r => processDate(r.created_date, 'rsvps'));
+    jobApplications.forEach(j => processDate(j.created_date, 'jobApps'));
     
     return Object.values(months).sort((a, b) => a.timestamp - b.timestamp).slice(-6);
-  }, [applications, eventRsvps]);
+  }, [applications, eventRsvps, jobApplications]);
 
   const handleApprove = async (orgId) => {
     await base44.entities.Organization.update(orgId, { status: "approved" });
@@ -319,8 +326,9 @@ export default function AdminDashboard() {
                 <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} dx={-10} allowDecimals={false} />
                 <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '20px' }} />
-                <Bar dataKey="applications" name="Applications" fill="#144fd9" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="applications" name="Access Applications" fill="#144fd9" radius={[4, 4, 0, 0]} maxBarSize={40} />
                 <Bar dataKey="rsvps" name="Event RSVPs" fill="#00bf63" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="jobApps" name="Job Applications" fill="#eb00b0" radius={[4, 4, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>
