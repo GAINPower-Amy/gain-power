@@ -138,6 +138,11 @@ const AuthenticatedApp = () => {
           }
         />
       ))}
+      <Route path="/Program/PowerfulDEA" element={
+        <LayoutWrapper currentPageName="ProgramIdea">
+          {Pages.ProgramIdea ? <Pages.ProgramIdea /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
       <Route path="/ThoughtLeadership" element={
         <LayoutWrapper currentPageName="ThoughtLeadership">
           <ThoughtLeadership />
