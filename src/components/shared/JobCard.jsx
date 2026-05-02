@@ -67,6 +67,15 @@ export default function JobCard({ job }) {
                 : job.compensation_range}
             </p>
           )}
+          <div className="flex items-center gap-3 mt-4 pt-3 border-t border-slate-100 flex-wrap">
+            <span className="text-xs text-slate-500 font-medium hover:text-[#144fd9] transition-colors">
+              Explore hiring organization →
+            </span>
+            <span className="text-slate-300 text-[10px] hidden sm:inline">•</span>
+            <Link to={createPageUrl("DirectoryConsultants")} onClick={(e) => e.stopPropagation()} className="text-xs text-slate-400 hover:text-slate-600 transition-colors hidden sm:inline">
+              Need a vendor? Browse Services
+            </Link>
+          </div>
         </div>
         <div className="flex flex-col items-end gap-2 shrink-0">
           {job.featured && (

@@ -279,14 +279,23 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
           </a>
         )}
         
-        {/* View Profile CTA */}
-        <Link
-          to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`}
-          onClick={(e) => e.stopPropagation()}
-          className="flex items-center justify-center gap-1.5 w-full py-2 rounded-full border border-black/10 text-black text-xs font-bold uppercase tracking-wider hover:bg-black/5 transition-colors mt-1"
-        >
-          View Profile
-        </Link>
+        {/* Action CTAs */}
+        <div className="flex gap-2 w-full mt-1">
+          <Link
+            to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full border border-black/10 text-black text-xs font-bold uppercase tracking-wider hover:bg-black/5 transition-colors"
+          >
+            View Profile
+          </Link>
+          <a
+            href={`mailto:${org.contact_email || 'hello@gainpower.org'}?subject=Inquiry via GAIN Power`}
+            onClick={(e) => e.stopPropagation()}
+            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#12ccf7]/90 transition-colors shadow-sm"
+          >
+            Request Intro
+          </a>
+        </div>
       </div>
     </div>
   );

@@ -444,6 +444,19 @@ export default function DirectoryConsultants() {
             )}
           </div>
 
+          {/* Hiring CTA */}
+          <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="font-semibold text-sm text-slate-900">Is your organization also hiring?</h3>
+              <p className="text-xs text-slate-500 mt-1">Reach thousands of progressive professionals by posting your open roles on our job board.</p>
+            </div>
+            <Link to={createPageUrl("JobProducts")} className="shrink-0">
+              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+                Post a Job
+              </Button>
+            </Link>
+          </div>
+
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {Array(6).fill(0).map((_, i) => (

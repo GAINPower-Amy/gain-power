@@ -146,55 +146,55 @@ export default function Home() {
       </section>
 
       {/* ── ACTION BLOCK ── */}
-      <section className="bg-slate-50 py-20 border-t border-white/10 relative -mt-4 rounded-t-3xl z-10">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-12">
+      <section className="relative z-20 -mt-24 mb-16 px-4 sm:px-6">
+        <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-slate-100">
+          <div className="text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-slate-900">What do you want to do?</h2>
-            <p className="text-slate-500 mt-4 text-lg">Find talent, jobs, vendors, training, and community across the progressive ecosystem.</p>
+            <p className="text-slate-500 mt-4 text-lg">Connect, hire, and build with the progressive ecosystem.</p>
           </div>
           <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            <Link to={createPageUrl("People")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#12ccf7] transition-all group flex flex-col h-full">
-              <div className="bg-[#12ccf7]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Users className="w-7 h-7 text-[#12ccf7]" />
+            <Link to={createPageUrl("People")} className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#12ccf7] transition-all group flex flex-col h-full">
+              <div className="bg-[#12ccf7]/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Users className="w-6 h-6 text-[#12ccf7]" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Find Talent</h3>
-              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Discover people, skills, and future hires.</p>
-              <div className="mt-6 flex items-center text-[#12ccf7] font-bold text-sm uppercase tracking-wider">
-                Explore Network <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Find Talent</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Search for progressive professionals and future hires.</p>
+              <Button className="mt-6 w-full bg-[#12ccf7]/10 text-[#12ccf7] hover:bg-[#12ccf7] hover:text-black font-bold uppercase tracking-wider transition-colors">
+                Browse Talent
+              </Button>
             </Link>
             
-            <Link to={createPageUrl("Jobs")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#bffa30] transition-all group flex flex-col h-full">
-              <div className="bg-[#bffa30]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Briefcase className="w-7 h-7 text-black" />
+            <Link to={createPageUrl("Jobs")} className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#bffa30] transition-all group flex flex-col h-full">
+              <div className="bg-[#bffa30]/20 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Briefcase className="w-6 h-6 text-black" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Find Jobs</h3>
-              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Explore roles across campaigns, advocacy, unions, firms, and nonprofits.</p>
-              <div className="mt-6 flex items-center text-black font-bold text-sm uppercase tracking-wider">
-                Browse Jobs <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Find Jobs</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Explore roles across campaigns, advocacy, and firms.</p>
+              <Button className="mt-6 w-full bg-[#bffa30]/20 text-black hover:bg-[#bffa30] hover:text-black font-bold uppercase tracking-wider transition-colors">
+                Browse Jobs
+              </Button>
             </Link>
             
-            <Link to={createPageUrl("DirectoryConsultants")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#eb00b0] transition-all group flex flex-col h-full">
-              <div className="bg-[#eb00b0]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Building2 className="w-7 h-7 text-[#eb00b0]" />
+            <Link to={createPageUrl("DirectoryConsultants")} className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#eb00b0] transition-all group flex flex-col h-full">
+              <div className="bg-[#eb00b0]/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Building2 className="w-6 h-6 text-[#eb00b0]" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Hire Vendors</h3>
-              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Find consultants, firms, tools, and services for your work.</p>
-              <div className="mt-6 flex items-center text-[#eb00b0] font-bold text-sm uppercase tracking-wider">
-                View Directory <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Hire Vendors</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Find consultants, tech, and services for your work.</p>
+              <Button className="mt-6 w-full bg-[#eb00b0]/10 text-[#eb00b0] hover:bg-[#eb00b0] hover:text-white font-bold uppercase tracking-wider transition-colors">
+                Browse Services
+              </Button>
             </Link>
             
-            <Link to="/UserSettings" className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#144fd9] transition-all group flex flex-col h-full">
-              <div className="bg-[#144fd9]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
-                <Zap className="w-7 h-7 text-[#144fd9]" />
+            <Link to="/UserSettings" className="bg-slate-50 rounded-2xl p-6 border border-slate-200 shadow-sm hover:shadow-lg hover:border-[#144fd9] transition-all group flex flex-col h-full">
+              <div className="bg-[#144fd9]/10 w-12 h-12 rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                <Zap className="w-6 h-6 text-[#144fd9]" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Build Profile</h3>
+              <h3 className="text-xl font-black uppercase tracking-tight mb-2">Build Profile</h3>
               <p className="text-slate-500 text-sm leading-relaxed flex-grow">Get discovered, apply faster, and connect your work.</p>
-              <div className="mt-6 flex items-center text-[#144fd9] font-bold text-sm uppercase tracking-wider">
-                Update Profile <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
-              </div>
+              <Button className="mt-6 w-full bg-[#144fd9]/10 text-[#144fd9] hover:bg-[#144fd9] hover:text-white font-bold uppercase tracking-wider transition-colors">
+                Update Profile
+              </Button>
             </Link>
           </div>
         </div>
@@ -251,11 +251,14 @@ export default function Home() {
               </Link>
             ))}
           </div>
-          <div className="mt-8 text-center">
+          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-6">
             <Link to={createPageUrl("DirectoryConsultants")}>
-              <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 font-bold uppercase tracking-wider">
-                Browse All Vendors & Services
+              <Button className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full px-10 py-6 font-bold uppercase tracking-wider text-sm shadow-md">
+                Browse All Services
               </Button>
+            </Link>
+            <Link to={createPageUrl("WhyListYourOrg")} className="text-sm font-semibold text-[#144fd9] hover:text-[#144fd9]/80 transition-colors flex items-center gap-1">
+              Claim or upgrade your vendor profile <ArrowRight className="w-4 h-4" />
             </Link>
           </div>
         </div>
