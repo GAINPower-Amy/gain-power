@@ -19,21 +19,29 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  { label: "People", page: "People", icon: Users },
+  { label: "People / Talent", page: "People", icon: Users },
+  { label: "Jobs", page: "Jobs", icon: Briefcase },
   {
-    label: "Resources", icon: BookOpen, children: [
+    label: "Organizations", icon: Building2, children: [
+      { label: "All Organizations", page: "Directory" },
+      { label: "Campaigns", page: "DirectoryCampaigns" },
+      { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
+    ]
+  },
+  {
+    label: "Vendors / Services", icon: Building2, children: [
+      { label: "Consultants & Firms", page: "DirectoryConsultants" },
+      { label: "Marketplace", path: "/Marketplace" },
+    ]
+  },
+  { label: "Events", page: "Events", icon: Calendar },
+  {
+    label: "Learning / Programs", icon: BookOpen, children: [
       { label: "Resource Library", page: "Resources" },
-      { label: "Thought Leadership", page: "ThoughtLeadership" },
-      { label: "Digital Marketplace", path: "/DigitalMarketplace" },
-      { label: "Events & Training", page: "Events" },
       { label: "Career Path", path: "/CareerPath" },
       { label: "Interview Simulator", path: "/InterviewSimulator" },
       { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
       { label: "AI Democracy Career Coach", path: "/CareerAgent" },
-    ]
-  },
-  {
-    label: "Programs", icon: Award, children: [
       { label: "Powerful IDEA Awards", path: "/Programs/PowerfulIDEA" },
       { label: "RootsCamp", path: "/Programs/RootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
@@ -41,21 +49,13 @@ const NAV_ITEMS = [
     ]
   },
   {
-    label: "Feed", icon: Monitor, children: [
+    label: "Content / Newsletters", icon: Monitor, children: [
       { label: "Global Activity Feed", page: "ActivityFeed" },
+      { label: "Thought Leadership", page: "ThoughtLeadership" },
       { label: "For You (Personalized)", path: "/PersonalizedFeed" },
+      { label: "Digital Marketplace", path: "/DigitalMarketplace" },
     ]
   },
-  {
-    label: "Directory", icon: Building2, children: [
-      { label: "Consultants & Vendors", page: "DirectoryConsultants" },
-      { label: "Campaigns", page: "DirectoryCampaigns" },
-      { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
-      { label: "Marketplace", path: "/Marketplace" },
-    ]
-  },
-  { label: "Jobs", page: "Jobs", icon: Briefcase },
-  { label: "Events", page: "Events", icon: Calendar },
   {
     label: "About", icon: Users, children: [
       { label: "About GAIN", page: "About" },

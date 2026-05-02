@@ -319,8 +319,8 @@ export default function DirectoryConsultants() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
         <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Consultants & Vendors</h1>
-          <p className="text-black/50 mt-2">Political consultants and vendors serving Democratic campaigns and causes</p>
+          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Find Services & Partners</h1>
+          <p className="text-black/50 mt-2">Discover trusted consultants, firms, technology, products, and services for campaigns, advocacy organizations, unions, and progressive institutions.</p>
         </div>
         <Link to={createPageUrl("WhyListYourOrg")}>
           <Button className="bg-black text-white shrink-0 hover:bg-black/80">Add Your Page</Button>
@@ -335,7 +335,7 @@ export default function DirectoryConsultants() {
             type="text"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search consultants and vendors..."
+            placeholder="Search by firm, service, tool, issue, or location..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
           {search && (

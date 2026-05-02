@@ -173,7 +173,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             )}
             {org.featured && (
               <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
-                Featured
+                Featured Partner
               </span>
             )}
           </div>
@@ -278,6 +278,15 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             <Calendar className="w-3 h-3" /> Schedule Call
           </a>
         )}
+        
+        {/* View Profile CTA */}
+        <Link
+          to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`}
+          onClick={(e) => e.stopPropagation()}
+          className="flex items-center justify-center gap-1.5 w-full py-2 rounded-full border border-black/10 text-black text-xs font-bold uppercase tracking-wider hover:bg-black/5 transition-colors mt-1"
+        >
+          View Profile
+        </Link>
       </div>
     </div>
   );

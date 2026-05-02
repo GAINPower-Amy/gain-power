@@ -145,35 +145,57 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── QUICK NAV TILES ── */}
-      <section className="bg-black border-t border-white/5">
+      {/* ── ACTION BLOCK ── */}
+      <section className="bg-slate-50 py-20 border-t border-white/10 relative -mt-4 rounded-t-3xl z-10">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid grid-cols-2 md:grid-cols-4">
-            {[
-              { label: "Network", sublabel: "Connect with leaders & peers", page: "People", icon: Users, accent: "#12ccf7" },
-              { label: "Learning", sublabel: "Training, resources & events", page: "Resources", icon: BookOpen, accent: "#bffa30" },
-              { label: "Community", sublabel: "Share knowledge & insights", page: "Feed", icon: FileText, accent: "#eb00b0" },
-              { label: "Directory", sublabel: "Find trusted vendors", page: "Directory", icon: Building2, accent: "#48f1d0" },
-            ].map((item, i) => (
-              <Link
-                key={item.page}
-                to={createPageUrl(item.page)}
-                className="group flex flex-col gap-3 p-6 md:p-8 border-r border-white/5 last:border-r-0 hover:bg-white/3 transition-colors"
-                style={{ borderRight: i < 3 ? "1px solid rgba(255,255,255,0.05)" : "none" }}
-              >
-                <item.icon className="w-6 h-6" style={{ color: item.accent }} />
-                <div>
-                  <p className="text-white font-bold text-sm uppercase tracking-wide">{item.label}</p>
-                  {item.sublabel && (
-                    <p className="text-white/30 text-xs mt-0.5 leading-snug">{item.sublabel}</p>
-                  )}
-                  <div
-                    className="mt-2 h-0.5 w-0 group-hover:w-8 transition-all duration-300"
-                    style={{ backgroundColor: item.accent }}
-                  />
-                </div>
-              </Link>
-            ))}
+          <div className="text-center mb-12">
+            <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-slate-900">What do you want to do?</h2>
+            <p className="text-slate-500 mt-4 text-lg">Find talent, jobs, vendors, training, and community across the progressive ecosystem.</p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <Link to={createPageUrl("People")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#12ccf7] transition-all group flex flex-col h-full">
+              <div className="bg-[#12ccf7]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Users className="w-7 h-7 text-[#12ccf7]" />
+              </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Find Talent</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Discover people, skills, and future hires.</p>
+              <div className="mt-6 flex items-center text-[#12ccf7] font-bold text-sm uppercase tracking-wider">
+                Explore Network <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+            
+            <Link to={createPageUrl("Jobs")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#bffa30] transition-all group flex flex-col h-full">
+              <div className="bg-[#bffa30]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Briefcase className="w-7 h-7 text-black" />
+              </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Find Jobs</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Explore roles across campaigns, advocacy, unions, firms, and nonprofits.</p>
+              <div className="mt-6 flex items-center text-black font-bold text-sm uppercase tracking-wider">
+                Browse Jobs <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+            
+            <Link to={createPageUrl("DirectoryConsultants")} className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#eb00b0] transition-all group flex flex-col h-full">
+              <div className="bg-[#eb00b0]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Building2 className="w-7 h-7 text-[#eb00b0]" />
+              </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Hire Vendors</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Find consultants, firms, tools, and services for your work.</p>
+              <div className="mt-6 flex items-center text-[#eb00b0] font-bold text-sm uppercase tracking-wider">
+                View Directory <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
+            
+            <Link to="/UserSettings" className="bg-white rounded-3xl p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#144fd9] transition-all group flex flex-col h-full">
+              <div className="bg-[#144fd9]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Zap className="w-7 h-7 text-[#144fd9]" />
+              </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3">Build Profile</h3>
+              <p className="text-slate-500 text-sm leading-relaxed flex-grow">Get discovered, apply faster, and connect your work.</p>
+              <div className="mt-6 flex items-center text-[#144fd9] font-bold text-sm uppercase tracking-wider">
+                Update Profile <ArrowRight className="w-4 h-4 ml-2 group-hover:translate-x-1 transition-transform" />
+              </div>
+            </Link>
           </div>
         </div>
       </section>
@@ -186,6 +208,58 @@ export default function Home() {
 
       {/* ── SUGGESTED CONNECTIONS ── */}
       <SuggestedConnections />
+
+      {/* ── FIND SERVICES & PARTNERS ── */}
+      <section className="bg-white py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row items-end justify-between mb-10 border-b-2 border-black pb-4">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Vendors & Marketplace</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Find Services & Partners</h2>
+              <p className="text-black/60 mt-2">Discover trusted consultants, firms, technology, products, and services.</p>
+            </div>
+            <Link
+              to={createPageUrl("DirectoryConsultants")}
+              className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
+            >
+              Browse All Vendors & Services <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+            </Link>
+          </div>
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+            {[
+              { title: "Digital & Advertising", desc: "Ads, media buying, & digital strategy" },
+              { title: "Fundraising", desc: "Direct mail, email, & donor modeling" },
+              { title: "Field & Organizing", desc: "Canvassing, phone banking, & tools" },
+              { title: "Data, Tech & CRM", desc: "Software, voter files, & analytics" },
+              { title: "Polling & Research", desc: "Public opinion & opposition research" },
+              { title: "Direct Mail & Creative", desc: "Print, design, & video production" },
+              { title: "Compliance, Legal & Finance", desc: "FEC compliance, accounting, & legal" },
+              { title: "HR, Payroll & Benefits", desc: "Staffing, payroll, & employer of record" },
+            ].map((cat) => (
+              <Link
+                key={cat.title}
+                to={createPageUrl("DirectoryConsultants") + `?q=${encodeURIComponent(cat.title)}`}
+                className="group bg-slate-50 border border-slate-200 rounded-2xl p-6 hover:shadow-lg hover:border-black/20 transition-all flex flex-col justify-between"
+              >
+                <div>
+                  <h3 className="font-bold text-black mb-2 leading-tight">{cat.title}</h3>
+                  <p className="text-black/60 text-xs leading-relaxed">{cat.desc}</p>
+                </div>
+                <div className="mt-6 flex items-center text-[#144fd9] text-xs font-bold uppercase tracking-wider group-hover:gap-2 transition-all">
+                  Browse <ArrowRight className="w-3 h-3 ml-1" />
+                </div>
+              </Link>
+            ))}
+          </div>
+          <div className="mt-8 text-center">
+            <Link to={createPageUrl("DirectoryConsultants")}>
+              <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 font-bold uppercase tracking-wider">
+                Browse All Vendors & Services
+              </Button>
+            </Link>
+          </div>
+        </div>
+      </section>
 
       {/* ── FEATURED ORGS ── */}
       <FeaturedOrganizationsCarousel />
