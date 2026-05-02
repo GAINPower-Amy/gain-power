@@ -568,6 +568,34 @@ export default function Directory() {
             )}
           </div>
 
+          {/* Cross-linking CTAs */}
+          {tab === "orgs" && (
+            <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-sm text-slate-900">Looking for your next role?</h3>
+                <p className="text-xs text-slate-500 mt-1">Explore open positions across campaigns, nonprofits, and progressive organizations.</p>
+              </div>
+              <Link to={createPageUrl("Jobs")} className="shrink-0">
+                <Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+                  View Open Jobs
+                </Button>
+              </Link>
+            </div>
+          )}
+          {tab === "vendors" && (
+            <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-sm text-slate-900">Are you a service provider?</h3>
+                <p className="text-xs text-slate-500 mt-1">Claim your listing or upgrade to stand out to campaigns and organizations.</p>
+              </div>
+              <Link to={createPageUrl("WhyListYourOrg")} className="shrink-0">
+                <Button variant="outline" className="border-[#144fd9]/20 text-[#144fd9] hover:bg-[#144fd9]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+                  Promote Your Firm
+                </Button>
+              </Link>
+            </div>
+          )}
+
           {/* Compare & RFP hint banner */}
           {tab === "vendors" && compareList.length === 0 && viewMode === "list" && (
             <div className="mb-5 flex items-center gap-3 bg-[#144fd9]/5 border border-[#144fd9]/15 rounded-xl px-4 py-3">

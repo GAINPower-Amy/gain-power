@@ -226,6 +226,19 @@ export default function Jobs() {
         </div>
       </div>
 
+      {/* Create Profile Prompt */}
+      {!user && (
+        <div className="mb-8 bg-blue-50 border border-blue-100 rounded-xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div>
+            <h3 className="font-semibold text-sm text-blue-900">Apply Faster & Get Discovered</h3>
+            <p className="text-xs text-blue-700 mt-1">Create your GAIN Power profile to stand out to employers and network with peers.</p>
+          </div>
+          <Button onClick={() => base44.auth.redirectToLogin()} className="shrink-0 bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full text-xs font-bold uppercase tracking-wider px-6">
+            Create Profile
+          </Button>
+        </div>
+      )}
+
       {/* Search Bar */}
       <div className="flex flex-col sm:flex-row gap-3 mb-8">
         <div className="relative flex-1">
@@ -274,6 +287,19 @@ export default function Jobs() {
           <div className="flex-1">
             <div className="flex items-center justify-between mb-4">
               <p className="text-xs text-black/40">{filtered.length} job{filtered.length !== 1 ? "s" : ""}</p>
+            </div>
+
+            {/* Need a vendor CTA */}
+            <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-sm text-slate-900">Need help instead of hiring staff?</h3>
+                <p className="text-xs text-slate-500 mt-1">Find top progressive consultants, agencies, and tech vendors.</p>
+              </div>
+              <Link to={createPageUrl("DirectoryConsultants")} className="shrink-0">
+                <Button variant="outline" className="border-[#eb00b0]/20 text-[#eb00b0] hover:bg-[#eb00b0]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+                  Browse Services
+                </Button>
+              </Link>
             </div>
 
             {isLoading ? (

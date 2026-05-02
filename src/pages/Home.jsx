@@ -92,20 +92,26 @@ export default function Home() {
             Mobilize. Win.<br />
             <span className="text-[#12ccf7]">GAIN Power.</span>
           </h1>
-          <div className="mt-6 max-w-xl space-y-1">
-            <p className="text-white/80 text-base md:text-lg font-semibold leading-snug">
-              A Professional Network for Pro-Democracy Leaders
-            </p>
-            <p className="text-white/60 text-sm md:text-base leading-relaxed">
-              Build relationships, develop skills, and access the training and resources you need to lead effectively in progressive politics.
+          <div className="mt-6 max-w-2xl space-y-1">
+            <p className="text-white/90 text-lg md:text-xl font-semibold leading-snug">
+              The professional network and hiring platform for progressive organizations, campaigns, unions, and firms.
             </p>
           </div>
 
-          <div className="mt-8 md:mt-10 grid md:grid-cols-2 gap-8 items-end">
-            <p className="text-white/60 text-base md:text-lg leading-relaxed max-w-md">
-              GAIN Power is where pro-democracy professionals connect, learn from each other, and grow as leaders — through networking, training programs, and shared knowledge.
-            </p>
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
+            <Link to={createPageUrl("JobProducts")}>
+              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg">
+                Post a Job
+              </Button>
+            </Link>
+            <Link to={createPageUrl("DirectoryConsultants")}>
+              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider backdrop-blur-sm">
+                Hire Vendors
+              </Button>
+            </Link>
+          </div>
 
+          <div className="mt-12 pt-8 border-t border-white/10 max-w-3xl">
             {/* Search */}
             <form onSubmit={handleSearch}>
               <div className="relative">
@@ -145,8 +151,34 @@ export default function Home() {
         </div>
       </section>
 
+      {/* ── SOCIAL PROOF ── */}
+      <section className="bg-slate-900 py-10 relative z-10 border-b border-black">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="flex flex-col md:flex-row items-center justify-between gap-8 text-center md:text-left">
+            <div>
+              <p className="text-white/50 text-xs uppercase tracking-widest font-bold mb-2">Trusted Nationwide</p>
+              <p className="text-white/90 text-lg font-medium leading-tight max-w-sm">The ecosystem powering progressive politics and campaigns.</p>
+            </div>
+            <div className="flex flex-wrap justify-center md:justify-end gap-10 md:gap-16">
+              <div>
+                <p className="text-3xl md:text-4xl font-black text-[#12ccf7]">15,000+</p>
+                <p className="text-xs text-white/50 uppercase tracking-wider font-semibold mt-1">Professionals</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-black text-[#bffa30]">8,000+</p>
+                <p className="text-xs text-white/50 uppercase tracking-wider font-semibold mt-1">Organizations</p>
+              </div>
+              <div>
+                <p className="text-3xl md:text-4xl font-black text-[#eb00b0]">1,000+</p>
+                <p className="text-xs text-white/50 uppercase tracking-wider font-semibold mt-1">Firms & Vendors</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* ── ACTION BLOCK ── */}
-      <section className="relative z-20 -mt-24 mb-16 px-4 sm:px-6">
+      <section className="relative z-20 -mt-8 mb-16 px-4 sm:px-6">
         <div className="max-w-6xl mx-auto bg-white rounded-3xl shadow-2xl p-8 md:p-12 border border-slate-100">
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight text-slate-900">What do you want to do?</h2>

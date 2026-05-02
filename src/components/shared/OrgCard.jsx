@@ -286,15 +286,29 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             onClick={(e) => e.stopPropagation()}
             className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full border border-black/10 text-black text-xs font-bold uppercase tracking-wider hover:bg-black/5 transition-colors"
           >
-            View Profile
+            Explore
           </Link>
-          <a
-            href={`mailto:${org.contact_email || 'hello@gainpower.org'}?subject=Inquiry via GAIN Power`}
-            onClick={(e) => e.stopPropagation()}
-            className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#12ccf7]/90 transition-colors shadow-sm"
-          >
-            Request Intro
-          </a>
+          {org.org_type && [
+            "political_consulting", "tech_data_vendor", "creative_media_vendor", 
+            "legal_compliance_accounting", "fundraising_vendor", "field_organizing_vendor", 
+            "training_coaching"
+          ].includes(org.org_type) ? (
+            <a
+              href={`mailto:${org.contact_email || 'hello@gainpower.org'}?subject=Inquiry via GAIN Power`}
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#eb00b0]/10 text-[#eb00b0] text-xs font-bold uppercase tracking-wider hover:bg-[#eb00b0]/20 transition-colors shadow-sm"
+            >
+              Request Intro
+            </a>
+          ) : (
+            <Link
+              to={createPageUrl("Jobs")}
+              onClick={(e) => e.stopPropagation()}
+              className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#bffa30]/20 text-black text-xs font-bold uppercase tracking-wider hover:bg-[#bffa30]/40 transition-colors shadow-sm"
+            >
+              View Jobs
+            </Link>
+          )}
         </div>
       </div>
     </div>
