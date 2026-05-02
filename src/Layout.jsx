@@ -19,7 +19,13 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  { label: "Talent", page: "People", icon: Users },
+  {
+    label: "Talent", icon: Users, children: [
+      { label: "Browse Talent", page: "People" },
+      { label: "Featured Talent", page: "People" },
+      { label: "Talent Categories", page: "People" },
+    ]
+  },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
   {
     label: "Organizations", icon: Building2, children: [
@@ -30,8 +36,15 @@ const NAV_ITEMS = [
   },
   {
     label: "Services", icon: Building2, children: [
-      { label: "Consultants & Firms", page: "DirectoryConsultants" },
-      { label: "Marketplace", path: "/Marketplace" },
+      { label: "Browse All Services", page: "DirectoryConsultants" },
+      { label: "Digital & Advertising", path: "/DirectoryConsultants?q=Digital+%26+Advertising" },
+      { label: "Fundraising", path: "/DirectoryConsultants?q=Fundraising" },
+      { label: "Field & Organizing", path: "/DirectoryConsultants?q=Field+%26+Organizing" },
+      { label: "Data, Tech & CRM", path: "/DirectoryConsultants?q=Data%2C+Tech+%26+CRM" },
+      { label: "Polling & Research", path: "/DirectoryConsultants?q=Polling+%26+Research" },
+      { label: "Direct Mail & Creative", path: "/DirectoryConsultants?q=Direct+Mail+%26+Creative" },
+      { label: "Compliance, Legal & Finance", path: "/DirectoryConsultants?q=Compliance%2C+Legal+%26+Finance" },
+      { label: "HR, Payroll & Benefits", path: "/DirectoryConsultants?q=HR%2C+Payroll+%26+Benefits" },
     ]
   },
   { label: "Events", page: "Events", icon: Calendar },
@@ -401,6 +414,12 @@ export default function Layout({ children, currentPageName }) {
               >
                 <Search className="w-5 h-5" />
               </button>
+              <button
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="lg:hidden p-2 rounded-full hover:bg-black/5 transition-colors"
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
         </div>
@@ -408,6 +427,13 @@ export default function Layout({ children, currentPageName }) {
         {/* Mobile Menu */}
         {mobileOpen && (
           <div className="lg:hidden border-t border-black/10 bg-white">
+            <div className="p-4 border-b border-black/10">
+              <Link to={createPageUrl("JobProducts")} onClick={() => setMobileOpen(false)}>
+                <Button className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-10 text-sm font-bold uppercase tracking-wider">
+                  Post a Job
+                </Button>
+              </Link>
+            </div>
             <nav className="px-4 py-4 space-y-1">
               {NAV_ITEMS.map((item) =>
                 item.children ? (
