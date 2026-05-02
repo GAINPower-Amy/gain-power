@@ -384,11 +384,11 @@ export default function Directory() {
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-6">
             <div className="max-w-2xl">
               <div className="inline-flex items-center gap-2 bg-[#144fd9]/10 text-[#144fd9] text-xs font-bold uppercase tracking-widest px-3 py-1 rounded-full mb-4">
-                <Building2 className="w-3 h-3" /> Partner Network
+                <Building2 className="w-3 h-3" /> Organizations
               </div>
-              <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900">Democracy Directory</h1>
+              <h1 className="text-4xl md:text-5xl font-black tracking-tight text-slate-900">Organizations Powering the Movement</h1>
               <p className="text-slate-500 mt-4 text-lg leading-relaxed">
-                Discover and connect with trusted organizations, consultants, and vendors serving Democratic and progressive campaigns.
+                Explore the ecosystem of campaigns, nonprofits, unions, firms, and partners driving change.
               </p>
               <div className="mt-4 inline-block bg-amber-50 text-amber-800 text-sm px-4 py-2 rounded-lg border border-amber-200">
                 <strong>Note:</strong> We are actively growing this directory. A lack of listings in a specific area or issue simply means they haven't been added to our database yet!

@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  { label: "People / Talent", page: "People", icon: Users },
+  { label: "Talent", page: "People", icon: Users },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
   {
     label: "Organizations", icon: Building2, children: [
@@ -29,14 +29,14 @@ const NAV_ITEMS = [
     ]
   },
   {
-    label: "Vendors / Services", icon: Building2, children: [
+    label: "Services", icon: Building2, children: [
       { label: "Consultants & Firms", page: "DirectoryConsultants" },
       { label: "Marketplace", path: "/Marketplace" },
     ]
   },
   { label: "Events", page: "Events", icon: Calendar },
   {
-    label: "Learning / Programs", icon: BookOpen, children: [
+    label: "Learning", icon: BookOpen, children: [
       { label: "Resource Library", page: "Resources" },
       { label: "Career Path", path: "/CareerPath" },
       { label: "Interview Simulator", path: "/InterviewSimulator" },
@@ -49,7 +49,7 @@ const NAV_ITEMS = [
     ]
   },
   {
-    label: "Content / Newsletters", icon: Monitor, children: [
+    label: "Content", icon: Monitor, children: [
       { label: "Global Activity Feed", page: "ActivityFeed" },
       { label: "Thought Leadership", page: "ThoughtLeadership" },
       { label: "For You (Personalized)", path: "/PersonalizedFeed" },
@@ -75,8 +75,7 @@ const NAV_ITEMS = [
       { label: "Find Vendors", path: "/GuideDetail?slug=find-vendors-directory" },
       { label: "Networking Guide", path: "/GuideDetail?slug=networking-guide" },
     ]
-  },
-  { label: "Join", page: "Join", icon: Heart },
+  }
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -234,6 +233,11 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
+              <Link to={createPageUrl("JobProducts")} className="hidden md:block mr-2">
+                <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-5 h-8 text-xs font-bold uppercase tracking-wider">
+                  Post a Job
+                </Button>
+              </Link>
               {isAuth && <NotificationBell user={user} />}
               {isAuth && <MessageNotificationBell user={user} />}
               {isAuth && (
