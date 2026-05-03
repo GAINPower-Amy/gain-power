@@ -8,7 +8,8 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import JobCard from '@/components/shared/JobCard';
-import { Briefcase, User as UserIcon } from 'lucide-react';
+import { Briefcase, User as UserIcon, Sparkles } from 'lucide-react';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function CandidateProfile() {
   const [user, setUser] = useState(null);
@@ -22,6 +23,9 @@ export default function CandidateProfile() {
     bio: '',
     location: '',
     current_title: '',
+    experience_level: '',
+    open_to_work: false,
+    open_to_hiring: false,
   });
 
   useEffect(() => {
@@ -46,6 +50,9 @@ export default function CandidateProfile() {
           bio: profiles[0].bio || '',
           location: profiles[0].location || '',
           current_title: profiles[0].current_title || '',
+          experience_level: profiles[0].experience_level || '',
+          open_to_work: profiles[0].open_to_work || false,
+          open_to_hiring: profiles[0].open_to_hiring || false,
         });
       } else {
         setFormData(prev => ({ ...prev, full_name: me.full_name || '' }));
@@ -113,6 +120,16 @@ export default function CandidateProfile() {
       <div>
         <h1 className="text-3xl font-bold">My Profile & Bookmarks</h1>
         <p className="text-slate-500 mt-2">Update your profile information and view your saved jobs.</p>
+        
+        {(!profile || !profile.bio || !profile.current_title) && (
+          <div className="mt-4 bg-[#12ccf7]/10 border border-[#12ccf7]/30 rounded-xl p-4 flex items-start gap-3">
+            <Sparkles className="w-5 h-5 text-[#12ccf7] shrink-0 mt-0.5" />
+            <div>
+              <h3 className="text-sm font-semibold text-slate-900">Complete your profile to stand out</h3>
+              <p className="text-xs text-slate-600 mt-1">A complete profile allows you to apply for jobs faster, receive targeted opportunities, and be discovered by top progressive organizations.</p>
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
@@ -163,6 +180,31 @@ export default function CandidateProfile() {
                     rows={5} 
                     placeholder="Tell us about yourself and your experience..." 
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label>Experience Level</Label>
+                  <Select value={formData.experience_level} onValueChange={v => setFormData({...formData, experience_level: v})}>
+                    <SelectTrigger>
+                      <SelectValue placeholder="Select experience level..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="entry">Entry Level</SelectItem>
+                      <SelectItem value="mid">Mid Level</SelectItem>
+                      <SelectItem value="senior">Senior Level</SelectItem>
+                      <SelectItem value="director">Director</SelectItem>
+                      <SelectItem value="executive">Executive</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                <div className="flex gap-6 mt-4 mb-2">
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" checked={formData.open_to_work} onChange={e => setFormData({...formData, open_to_work: e.target.checked})} className="rounded border-slate-300" />
+                    Open to Work
+                  </label>
+                  <label className="flex items-center gap-2 text-sm">
+                    <input type="checkbox" checked={formData.open_to_hiring} onChange={e => setFormData({...formData, open_to_hiring: e.target.checked})} className="rounded border-slate-300" />
+                    Hiring for my team
+                  </label>
                 </div>
                 <Button type="submit" disabled={saving} className="w-full">
                   {saving ? 'Saving...' : 'Save Profile'}

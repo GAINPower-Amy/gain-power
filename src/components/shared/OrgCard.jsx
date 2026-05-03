@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import RatingDisplay from "../reviews/RatingDisplay";
+import RequestIntroDialog from "../directory/RequestIntroDialog";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -36,6 +37,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
+  const [isIntroOpen, setIsIntroOpen] = useState(false);
 
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -202,8 +204,9 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             )}
 
             {/* Badges section */}
-            {(org.women_owned || org.bipoc_owned || org.unionized_workforce) && (
+            {(org.women_owned || org.bipoc_owned || org.unionized_workforce || org.hiring_status === 'actively_hiring') && (
               <div className="flex flex-wrap gap-1 mt-2.5">
+                {org.hiring_status === 'actively_hiring' && <span className="px-2 py-0.5 bg-[#bffa30]/30 text-green-900 text-[9px] font-bold rounded-sm uppercase tracking-wider">Actively Hiring</span>}
                 {org.women_owned && <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Women-Owned</span>}
                 {org.bipoc_owned && <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">BIPOC-Owned</span>}
                 {org.unionized_workforce && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Unionized</span>}
@@ -293,13 +296,12 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             "legal_compliance_accounting", "fundraising_vendor", "field_organizing_vendor", 
             "training_coaching"
           ].includes(org.org_type) ? (
-            <a
-              href={`mailto:${org.contact_email || 'hello@gainpower.org'}?subject=Inquiry via GAIN Power`}
-              onClick={(e) => e.stopPropagation()}
+            <button
+              onClick={(e) => { e.stopPropagation(); e.preventDefault(); setIsIntroOpen(true); }}
               className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#eb00b0]/10 text-[#eb00b0] text-xs font-bold uppercase tracking-wider hover:bg-[#eb00b0]/20 transition-colors shadow-sm"
             >
               Request Intro
-            </a>
+            </button>
           ) : (
             <Link
               to={createPageUrl("Jobs")}
@@ -311,6 +313,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
           )}
         </div>
       </div>
+      <RequestIntroDialog isOpen={isIntroOpen} onClose={() => setIsIntroOpen(false)} vendor={org} user={user} />
     </div>
   );
 }

@@ -28,6 +28,8 @@ import ReviewCard from "../components/reviews/ReviewCard";
 import ReviewForm from "../components/reviews/ReviewForm";
 import ClaimOrgButton from "../components/org/ClaimOrgButton";
 import ShareButton from "../components/shared/ShareButton";
+import RequestIntroDialog from "../components/directory/RequestIntroDialog";
+import { Sparkles, MessageSquare } from "lucide-react";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -87,6 +89,7 @@ export default function OrgProfile() {
   const [isFollowed, setIsFollowed] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
+  const [isIntroOpen, setIsIntroOpen] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -406,6 +409,11 @@ export default function OrgProfile() {
                 )}
               </div>
               <div className="flex items-center gap-2 flex-wrap">
+                {['political_consulting', 'tech_data_vendor', 'creative_media_vendor', 'legal_compliance_accounting', 'fundraising_vendor', 'field_organizing_vendor', 'training_coaching'].includes(org.org_type) && (
+                  <Button onClick={() => setIsIntroOpen(true)} className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full" size="sm">
+                    <MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro
+                  </Button>
+                )}
                 {org.website && (
                   <a href={org.website} target="_blank" rel="noopener noreferrer" onClick={() => {
                     base44.entities.OrgAnalyticsEvent.create({
@@ -561,6 +569,32 @@ export default function OrgProfile() {
                   </div>
                 )}
                 
+                {org.issue_focus?.length > 0 && (
+                  <div>
+                    <h3 className="text-base font-semibold mb-3 text-black">Issue Expertise</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {org.issue_focus.map((t) => (
+                        <span key={t} className="text-xs bg-blue-50 text-blue-700 px-3 py-1.5 rounded-full border border-blue-100">
+                          {t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {org.target_constituencies?.length > 0 && (
+                  <div>
+                    <h3 className="text-base font-semibold mb-3 text-black">Target Constituencies</h3>
+                    <div className="flex flex-wrap gap-2">
+                      {org.target_constituencies.map((t) => (
+                        <span key={t} className="text-xs bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full border border-amber-100">
+                          {t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                
                 {values.length > 0 && (
                   <div>
                     <h3 className="text-base font-semibold mb-3 text-black">Values Alignment</h3>
@@ -647,6 +681,35 @@ export default function OrgProfile() {
                         </Badge>
                       )}
                     </div>
+                  </div>
+                )}
+
+                {/* Upgrade prompt */}
+                {!org.featured && isOrgMember && (
+                  <div className="bg-gradient-to-r from-amber-50 to-orange-50 border border-amber-200 rounded-xl p-4 mt-6">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Sparkles className="w-4 h-4 text-amber-600" />
+                      <h4 className="font-semibold text-sm text-amber-900">Upgrade Your Listing</h4>
+                    </div>
+                    <p className="text-xs text-amber-700 mb-3">Get "Featured" status, priority placement, and unlock premium profile tabs to attract more clients.</p>
+                    <Link to="/MembershipManagement">
+                      <Button size="sm" className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
+                        Upgrade Now
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+                
+                {/* Also hiring link */}
+                {jobs.length > 0 && (
+                  <div className="bg-[#bffa30]/20 border border-[#bffa30]/50 rounded-xl p-4 mt-4 flex items-center justify-between gap-4">
+                    <div>
+                      <h4 className="font-semibold text-sm text-green-900">Also Hiring</h4>
+                      <p className="text-xs text-green-800">This organization has {jobs.length} open position{jobs.length !== 1 ? 's' : ''}.</p>
+                    </div>
+                    <Button variant="outline" size="sm" onClick={() => document.querySelector('[value="jobs"]')?.click()} className="bg-white rounded-full text-xs border-green-200 hover:bg-green-50 text-green-900">
+                      View Jobs
+                    </Button>
                   </div>
                 )}
               </div>
@@ -832,6 +895,7 @@ export default function OrgProfile() {
           );
         })()}
       </div>
+      <RequestIntroDialog isOpen={isIntroOpen} onClose={() => setIsIntroOpen(false)} vendor={org} user={user} />
     </div>
   );
 }
