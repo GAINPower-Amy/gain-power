@@ -98,15 +98,15 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center">
-            <Link to={createPageUrl("JobProducts")}>
-              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg">
+          <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center w-full">
+            <Link to={createPageUrl("JobProducts")} className="w-full sm:w-auto">
+              <Button className="w-full sm:w-auto bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg">
                 Post a Job
               </Button>
             </Link>
-            <Link to={createPageUrl("DirectoryConsultants")}>
-              <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider backdrop-blur-sm">
-                Hire Vendors
+            <Link to={createPageUrl("DirectoryConsultants")} className="w-full sm:w-auto">
+              <Button variant="outline" className="w-full sm:w-auto border-2 border-[#eb00b0] text-[#eb00b0] bg-transparent hover:bg-[#eb00b0] hover:text-white rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider backdrop-blur-sm transition-colors">
+                Find a Consultant
               </Button>
             </Link>
           </div>
