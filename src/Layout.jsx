@@ -20,43 +20,73 @@ import {
 
 const NAV_ITEMS = [
   {
-    label: "Marketplace", icon: Briefcase, children: [
-      { label: "Find Jobs", page: "Jobs" },
-      { label: "Hire Talent", page: "People" },
-      { label: "Find Vendors & Services", page: "DirectoryConsultants" },
-      { label: "Browse Organizations", page: "Directory" },
+    label: "Talent", icon: Users, children: [
+      { label: "Browse Talent", page: "People" },
+      { label: "Featured Talent", page: "People" },
+      { label: "Talent Categories", page: "People" },
+    ]
+  },
+  { label: "Jobs", page: "Jobs", icon: Briefcase },
+  {
+    label: "Organizations", icon: Building2, children: [
+      { label: "All Organizations", page: "Directory" },
+      { label: "Campaigns", page: "DirectoryCampaigns" },
+      { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
     ]
   },
   {
-    label: "Programs", icon: Calendar, children: [
+    label: "Services", icon: Building2, children: [
+      { label: "Browse All Services", page: "DirectoryConsultants" },
+      { label: "Digital & Advertising", path: "/DirectoryConsultants?q=Digital+%26+Advertising" },
+      { label: "Fundraising", path: "/DirectoryConsultants?q=Fundraising" },
+      { label: "Field & Organizing", path: "/DirectoryConsultants?q=Field+%26+Organizing" },
+      { label: "Data, Tech & CRM", path: "/DirectoryConsultants?q=Data%2C+Tech+%26+CRM" },
+      { label: "Polling & Research", path: "/DirectoryConsultants?q=Polling+%26+Research" },
+      { label: "Direct Mail & Creative", path: "/DirectoryConsultants?q=Direct+Mail+%26+Creative" },
+      { label: "Compliance, Legal & Finance", path: "/DirectoryConsultants?q=Compliance%2C+Legal+%26+Finance" },
+      { label: "HR, Payroll & Benefits", path: "/DirectoryConsultants?q=HR%2C+Payroll+%26+Benefits" },
+    ]
+  },
+  { label: "Events", page: "Events", icon: Calendar },
+  {
+    label: "Learning", icon: BookOpen, children: [
+      { label: "Resource Library", page: "Resources" },
+      { label: "Career Path", path: "/CareerPath" },
+      { label: "Interview Simulator", path: "/InterviewSimulator" },
+      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
+      { label: "AI Democracy Career Coach", path: "/CareerAgent" },
       { label: "Powerful IDEA Awards", path: "/Programs/PowerfulIDEA" },
       { label: "RootsCamp", path: "/Programs/RootsCamp" },
       { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
       { label: "Employer Services (MPX)", page: "ProgramMPX" },
-      { label: "Upcoming Events", page: "Events" },
     ]
   },
   {
-    label: "Insights", icon: BookOpen, children: [
+    label: "Content", icon: Monitor, children: [
       { label: "Global Activity Feed", page: "ActivityFeed" },
       { label: "Thought Leadership", page: "ThoughtLeadership" },
-      { label: "Resource Library", page: "Resources" },
-      { label: "Platform Analytics", path: "/Analytics" },
+      { label: "For You (Personalized)", path: "/PersonalizedFeed" },
+      { label: "Digital Marketplace", path: "/DigitalMarketplace" },
     ]
   },
   {
     label: "About", icon: Users, children: [
-      { label: "About GAIN Power", page: "About" },
+      { label: "About GAIN", page: "About" },
+      { label: "Platform Analytics", path: "/Analytics" },
       { label: "Our Team", page: "TeamPage" },
       { label: "Honorary Council", page: "HonoraryCouncil" },
-      { label: "Contact Us", page: "Contact" },
+      { label: "Rate Sheet", page: "RateSheet" },
+      { label: "Contact", page: "Contact" },
     ]
   },
   {
-    label: "Get Involved", icon: Users, children: [
-      { label: "Join / Create Profile", path: "/UserSettings" },
-      { label: "List Your Organization", page: "WhyListYourOrg" },
+    label: "Help", icon: Users, children: [
       { label: "Help Center", page: "Help" },
+      { label: "Create Your Profile", path: "/GuideDetail?slug=create-member-profile" },
+      { label: "Create an Organization", path: "/GuideDetail?slug=create-organization-profile" },
+      { label: "Post a Job", path: "/GuideDetail?slug=post-job-opening" },
+      { label: "Find Vendors", path: "/GuideDetail?slug=find-vendors-directory" },
+      { label: "Networking Guide", path: "/GuideDetail?slug=networking-guide" },
     ]
   }
 ];

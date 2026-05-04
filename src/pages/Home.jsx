@@ -87,31 +87,26 @@ export default function Home() {
           </div>
 
           {/* Big headline */}
-          <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[100px] uppercase">
-            The Talent &<br />
-            Infrastructure Hub<br />
-            <span className="text-[#12ccf7]">For Democracy.</span>
+          <h1 className="font-black leading-[0.92] tracking-tight text-5xl sm:text-7xl md:text-8xl lg:text-[110px] uppercase">
+            Organize.<br />
+            Mobilize. Win.<br />
+            <span className="text-[#12ccf7]">GAIN Power.</span>
           </h1>
           <div className="mt-6 max-w-2xl space-y-1">
             <p className="text-white/90 text-lg md:text-xl font-semibold leading-snug">
-              GAIN Power is the professional marketplace connecting progressive organizations, campaigns, unions, and top-tier talent to win elections and advance policy.
+              The professional network and hiring platform for progressive organizations, campaigns, unions, and firms.
             </p>
           </div>
 
           <div className="mt-10 flex flex-col sm:flex-row gap-4 items-center w-full">
-            <Link to={createPageUrl("Jobs")} className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg transition-colors">
-                Find Jobs
-              </Button>
-            </Link>
             <Link to={createPageUrl("JobProducts")} className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-white text-black hover:bg-white/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg transition-colors">
-                Post Jobs
+              <Button className="w-full sm:w-auto bg-[#12ccf7] text-black hover:bg-[#12ccf7]/80 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg transition-colors">
+                Post a Job
               </Button>
             </Link>
             <Link to={createPageUrl("DirectoryConsultants")} className="w-full sm:w-auto">
-              <Button className="w-full sm:w-auto bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg transition-colors">
-                Hire Vendors
+              <Button className="w-full sm:w-auto bg-[#eb00b0] text-white hover:bg-[#eb00b0]/80 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider shadow-lg transition-colors">
+                Find a Consultant
               </Button>
             </Link>
           </div>
@@ -182,50 +177,58 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ── AUDIENCE PATHWAYS ── */}
+      {/* ── ACTION BLOCK ── */}
       <section className="bg-slate-50 border-b border-slate-200 py-20 relative z-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-16">
-            <p className="text-xs font-bold uppercase tracking-widest text-[#144fd9] mb-3">Choose Your Path</p>
-            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-slate-900">How can GAIN Power help you?</h2>
-            <p className="text-slate-500 mt-4 text-xl max-w-2xl mx-auto">Explore our ecosystem tailored to your specific needs.</p>
+            <p className="text-xs font-bold uppercase tracking-widest text-[#144fd9] mb-3">Start Here</p>
+            <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight text-slate-900">What do you want to do?</h2>
+            <p className="text-slate-500 mt-4 text-xl max-w-2xl mx-auto">Connect, hire, and build with the progressive ecosystem.</p>
           </div>
-          <div className="grid md:grid-cols-3 gap-8">
-            <div className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#12ccf7] transition-all duration-300 flex flex-col h-full">
-              <div className="bg-[#12ccf7]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <Link to={createPageUrl("People")} className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#12ccf7] transition-all duration-300 group flex flex-col h-full hover:-translate-y-1">
+              <div className="bg-[#12ccf7]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <Users className="w-7 h-7 text-[#12ccf7]" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">For Jobseekers</h3>
-              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Build your professional identity, find your next role, and connect with peers across the progressive movement.</p>
-              <div className="space-y-3">
-                <Link to={createPageUrl("Jobs")} className="block"><Button className="w-full bg-[#12ccf7]/10 text-[#12ccf7] hover:bg-[#12ccf7] hover:text-black font-bold uppercase tracking-wider transition-colors py-6 shadow-none">Find Jobs</Button></Link>
-                <Link to="/UserSettings" className="block text-center text-sm font-bold text-[#144fd9] hover:underline mt-2">Create Your Profile</Link>
-              </div>
-            </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">Find Talent</h3>
+              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Search for progressive professionals and future hires.</p>
+              <Button className="w-full bg-[#12ccf7]/10 text-[#12ccf7] hover:bg-[#12ccf7] hover:text-black font-bold uppercase tracking-wider transition-colors py-6 shadow-none">
+                Browse Talent
+              </Button>
+            </Link>
             
-            <div className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#bffa30] transition-all duration-300 flex flex-col h-full">
-              <div className="bg-[#bffa30]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+            <Link to={createPageUrl("Jobs")} className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#bffa30] transition-all duration-300 group flex flex-col h-full hover:-translate-y-1">
+              <div className="bg-[#bffa30]/20 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <Briefcase className="w-7 h-7 text-slate-900" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">For Employers</h3>
-              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Post jobs, source top progressive talent, and build your organization's brand in our employer directory.</p>
-              <div className="space-y-3">
-                <Link to={createPageUrl("JobProducts")} className="block"><Button className="w-full bg-[#bffa30]/20 text-slate-900 hover:bg-[#bffa30] hover:text-black font-bold uppercase tracking-wider transition-colors py-6 shadow-none">Post a Job</Button></Link>
-                <Link to={createPageUrl("People")} className="block text-center text-sm font-bold text-[#144fd9] hover:underline mt-2">Browse Talent</Link>
-              </div>
-            </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">Find Jobs</h3>
+              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Explore roles across campaigns, advocacy, and firms.</p>
+              <Button className="w-full bg-[#bffa30]/20 text-slate-900 hover:bg-[#bffa30] hover:text-black font-bold uppercase tracking-wider transition-colors py-6 shadow-none">
+                Browse Jobs
+              </Button>
+            </Link>
             
-            <div className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#eb00b0] transition-all duration-300 flex flex-col h-full">
-              <div className="bg-[#eb00b0]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6">
+            <Link to={createPageUrl("DirectoryConsultants")} className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#eb00b0] transition-all duration-300 group flex flex-col h-full hover:-translate-y-1">
+              <div className="bg-[#eb00b0]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
                 <Building2 className="w-7 h-7 text-[#eb00b0]" />
               </div>
-              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">For Partners & Vendors</h3>
-              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Showcase your firm's services, discover RFPs, and connect with campaigns that need your expertise.</p>
-              <div className="space-y-3">
-                <Link to={createPageUrl("DirectoryConsultants")} className="block"><Button className="w-full bg-[#eb00b0]/10 text-[#eb00b0] hover:bg-[#eb00b0] hover:text-white font-bold uppercase tracking-wider transition-colors py-6 shadow-none">Browse Marketplace</Button></Link>
-                <Link to={createPageUrl("WhyListYourOrg")} className="block text-center text-sm font-bold text-[#144fd9] hover:underline mt-2">List Your Firm</Link>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">Hire Vendors</h3>
+              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Find consultants, tech, and services for your work.</p>
+              <Button className="w-full bg-[#eb00b0]/10 text-[#eb00b0] hover:bg-[#eb00b0] hover:text-white font-bold uppercase tracking-wider transition-colors py-6 shadow-none">
+                Browse Services
+              </Button>
+            </Link>
+            
+            <Link to="/UserSettings" className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm hover:shadow-xl hover:border-[#144fd9] transition-all duration-300 group flex flex-col h-full hover:-translate-y-1">
+              <div className="bg-[#144fd9]/10 w-14 h-14 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                <Zap className="w-7 h-7 text-[#144fd9]" />
               </div>
-            </div>
+              <h3 className="text-2xl font-black uppercase tracking-tight mb-3 text-slate-900">Build Profile</h3>
+              <p className="text-slate-500 text-base leading-relaxed flex-grow mb-8">Get discovered, apply faster, and connect your work.</p>
+              <Button className="w-full bg-[#144fd9]/10 text-[#144fd9] hover:bg-[#144fd9] hover:text-white font-bold uppercase tracking-wider transition-colors py-6 shadow-none">
+                Update Profile
+              </Button>
+            </Link>
           </div>
         </div>
       </section>
@@ -233,10 +236,14 @@ export default function Home() {
       {/* ── FEATURED STRIP ── */}
       <FeaturedStrip />
 
-      {/* FOR YOU SECTION REMOVED FOR DECLUTTERING */}
+      {/* ── FOR YOU SECTION ── */}
+      <ForYouSection />
+
+      {/* ── SUGGESTED CONNECTIONS ── */}
+      <SuggestedConnections />
 
       {/* ── FIND SERVICES & PARTNERS ── */}
-      <section className="bg-white pt-10 pb-20">
+      <section className="bg-white py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="flex flex-col md:flex-row items-end justify-between mb-10 border-b-2 border-black pb-4">
             <div>
@@ -535,24 +542,24 @@ export default function Home() {
       <section className="mt-24 bg-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 md:py-20 flex flex-col md:flex-row items-center justify-between gap-8">
           <div>
-            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Grow With GAIN Power</p>
+            <p className="text-xs font-bold uppercase tracking-[0.2em] text-white/30 mb-2">Join the Network</p>
             <h2 className="text-4xl md:text-6xl font-black uppercase tracking-tight text-white leading-tight">
-              Organize. Mobilize.<br />
-              <span className="text-[#12ccf7]">Win Together.</span>
+              Connect. Learn.<br />
+              <span className="text-[#12ccf7]">Lead Together.</span>
             </h2>
-            <p className="mt-4 text-white/40 text-sm max-w-lg leading-relaxed">
-              Join a professional community of pro-democracy leaders, access world-class training programs, and build the relationships that will power your career and your campaigns.
+            <p className="mt-4 text-white/40 text-sm max-w-sm leading-relaxed">
+              Join a professional community of pro-democracy leaders, access world-class training programs, and build the relationships that will power your career in progressive politics.
             </p>
           </div>
           <div className="flex flex-col sm:flex-row gap-3 shrink-0">
             <Link to={createPageUrl("Join")}>
-              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
+              <Button className="bg-white text-black hover:bg-white/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
                 Join the Network
               </Button>
             </Link>
-            <Link to={createPageUrl("Events")}>
+            <Link to={createPageUrl("People")}>
               <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider">
-                Attend Events
+                Explore Members
               </Button>
             </Link>
           </div>
