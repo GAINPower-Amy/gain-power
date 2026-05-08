@@ -169,8 +169,8 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenu>
                 ) : (
                   <Link
-                    key={item.page}
-                    to={createPageUrl(item.page)}
+                    key={item.label}
+                    to={item.path || createPageUrl(item.page)}
                     className={`px-3 py-2 text-sm font-medium transition-colors ${
                       item.label === "Join"
                         ? "bg-black text-white rounded-full px-5 hover:bg-black/80"
@@ -410,8 +410,8 @@ export default function Layout({ children, currentPageName }) {
                   </div>
                 ) : (
                   <Link
-                    key={item.page}
-                    to={createPageUrl(item.page)}
+                    key={item.label}
+                    to={item.path || createPageUrl(item.page)}
                     onClick={() => setMobileOpen(false)}
                     className="block px-3 py-2 text-sm font-medium text-black/70 hover:text-black hover:bg-black/5 rounded-lg"
                   >
