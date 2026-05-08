@@ -115,10 +115,15 @@ The interview question is: "${questionText}"
 The user's drafted response is:
 "${responseText}"
 
-Provide constructive feedback on their response. Keep your formatting clean using markdown.
-1. Highlight what they did well.
-2. Suggest what could be improved or expanded upon.
-3. Give a specific insider tip for answering this type of question for this specific role.
+Evaluate their response and provide constructive feedback. Use the following markdown structure:
+### Overall Score: [X/10]
+### 💪 Strengths
+- [Highlight what they did well]
+### 📈 Areas for Improvement
+- [Suggest what could be improved or expanded upon]
+### 💡 Insider Tip
+- [Give a specific insider tip for answering this type of question for this specific role]
+
 Keep your tone encouraging and professional.`;
 
       const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
@@ -181,7 +186,16 @@ Generate 4-5 thoughtful, strategic questions that the candidate should ask the i
 The candidate plans to ask the interviewer these questions:
 "${askText}"
 
-Provide constructive feedback. Highlight which questions are strong and why, suggest improvements or rephrasing for any weak ones, and point out any red flags. Use markdown format.`;
+Evaluate their questions and provide constructive feedback. Use the following markdown structure:
+### Overall Score: [X/10]
+### 💪 Strengths
+- [Highlight which questions are strong and why]
+### 📈 Areas for Improvement
+- [Suggest improvements or rephrasing for any weak ones, point out red flags]
+### 💡 Insider Tip
+- [Give a specific tip on asking questions for this role]
+
+Keep your tone encouraging and professional.`;
 
       const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
       setAskFeedback(aiResponse);
