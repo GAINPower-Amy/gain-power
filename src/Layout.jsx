@@ -19,15 +19,12 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  { label: "Front Page", page: "Home", icon: Globe },
-  { label: "Office Hours", path: "/OfficeHours", icon: Calendar },
-  { label: "Advisors", path: "/People", icon: Users },
+  { label: "Home", page: "Home", icon: Globe },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
+  { label: "Office Hours", path: "/OfficeHours", icon: Users },
   { label: "Trainings", path: "/LearningDashboard", icon: BookOpen },
-  { label: "Resources", page: "Resources", icon: FileText },
-  { label: "Talent", path: "/People", icon: Users },
-  { label: "Coaching", path: "/OfficeHours", icon: Target },
-  { label: "Community", page: "Directory", icon: Building2 },
+  { label: "Directory", page: "Directory", icon: Building2 },
+  { label: "Resources", path: "/ThoughtLeadership", icon: FileText },
 ];
 
 export default function Layout({ children, currentPageName }) {
