@@ -1,0 +1,221 @@
+import React, { useState, useEffect } from 'react';
+import { useParams, useNavigate } from 'react-router-dom';
+import { base44 } from '@/api/base44Client';
+import { useQuery, useMutation } from '@tanstack/react-query';
+import { Button } from '@/components/ui/button';
+import { Textarea } from '@/components/ui/textarea';
+import { Badge } from '@/components/ui/badge';
+import { toast } from 'sonner';
+import { Calendar, MapPin, Briefcase, Award, CheckCircle2, ChevronLeft, ExternalLink, MessageSquare } from 'lucide-react';
+import PageMeta from '@/components/shared/PageMeta';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
+
+export default function AdvisorDetail() {
+  const { id } = useParams();
+  const navigate = useNavigate();
+  const [user, setUser] = useState(null);
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  const [intakeNotes, setIntakeNotes] = useState("");
+
+  useEffect(() => {
+    base44.auth.me().then(setUser).catch(() => {});
+  }, []);
+
+  const { data: advisor, isLoading } = useQuery({
+    queryKey: ["advisor", id],
+    queryFn: () => base44.entities.AdvisorProfile.get(id)
+  });
+
+  const bookMutation = useMutation({
+    mutationFn: async () => {
+      if (!user) throw new Error("Must be logged in");
+      return base44.entities.AdviceSession.create({
+        advisor_email: advisor.user_email,
+        member_email: user.email,
+        advisor_name: advisor.full_name,
+        member_name: user.full_name,
+        intake_notes: intakeNotes,
+        status: advisor.scheduling_link ? "requested" : "requested" // Simplification for MVP
+      });
+    },
+    onSuccess: () => {
+      toast.success("Session request submitted successfully!");
+      setIsBookingOpen(false);
+      if (advisor.scheduling_link) {
+        window.open(advisor.scheduling_link, '_blank');
+      }
+    },
+    onError: () => toast.error("Failed to book session. Please ensure you are logged in.")
+  });
+
+  const handleBook = (e) => {
+    e.preventDefault();
+    if (!user) {
+      base44.auth.redirectToLogin();
+      return;
+    }
+    bookMutation.mutate();
+  };
+
+  if (isLoading) return <div className="p-20 text-center text-slate-500 animate-pulse">Loading profile...</div>;
+  if (!advisor) return <div className="p-20 text-center text-slate-500">Advisor not found.</div>;
+
+  return (
+    <div className="min-h-screen bg-slate-50 pb-20">
+      <PageMeta title={`${advisor.full_name} - Career Advice`} />
+      
+      <div className="bg-slate-900 pt-8 pb-32">
+        <div className="max-w-4xl mx-auto px-4 sm:px-6">
+          <button onClick={() => navigate('/OfficeHours')} className="text-slate-400 hover:text-white flex items-center gap-2 text-sm font-medium mb-8 transition-colors">
+            <ChevronLeft className="w-4 h-4" /> Back to Advisors
+          </button>
+        </div>
+      </div>
+
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 -mt-24">
+        <div className="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+          <div className="p-8 md:p-10">
+            <div className="flex flex-col md:flex-row gap-8 items-start">
+              <div className="w-32 h-32 md:w-40 md:h-40 rounded-2xl bg-slate-100 border-4 border-white shadow-lg overflow-hidden shrink-0">
+                {advisor.headshot ? (
+                  <img src={advisor.headshot} alt={advisor.full_name} className="w-full h-full object-cover" />
+                ) : (
+                  <div className="w-full h-full flex items-center justify-center bg-slate-200 text-slate-400 text-4xl font-bold">
+                    {advisor.full_name[0]}
+                  </div>
+                )}
+              </div>
+              
+              <div className="flex-1 w-full">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div>
+                    <div className="flex items-center gap-3 mb-2">
+                      <h1 className="text-3xl font-black text-slate-900">{advisor.full_name}</h1>
+                      {advisor.advisor_type === "paid_coach" ? (
+                        <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold">Professional Coach</Badge>
+                      ) : (
+                        <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold">Career Advisor</Badge>
+                      )}
+                    </div>
+                    <p className="text-xl text-slate-700 font-medium">{advisor.title}</p>
+                    <p className="text-lg text-slate-500">{advisor.organization}</p>
+                  </div>
+                  
+                  {advisor.is_accepting_bookings ? (
+                    <Button onClick={() => setIsBookingOpen(true)} className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white rounded-full px-8 py-6 shadow-md w-full md:w-auto">
+                      <Calendar className="w-5 h-5 mr-2" /> Book a Session
+                    </Button>
+                  ) : (
+                    <Button disabled variant="outline" className="rounded-full px-8 py-6 w-full md:w-auto">
+                      Not currently accepting bookings
+                    </Button>
+                  )}
+                </div>
+
+                <div className="flex flex-wrap items-center gap-6 mt-6 text-sm text-slate-600">
+                  {advisor.location && (
+                    <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-slate-400" /> {advisor.location}</span>
+                  )}
+                  {advisor.years_experience && (
+                    <span className="flex items-center gap-2"><Briefcase className="w-4 h-4 text-slate-400" /> {advisor.years_experience}+ Years Experience</span>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div className="border-t border-slate-100 bg-slate-50/50 p-8 md:p-10 grid grid-cols-1 md:grid-cols-3 gap-10">
+            <div className="md:col-span-2 space-y-10">
+              <section>
+                <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                  <MessageSquare className="w-5 h-5 text-[#12ccf7]" /> About Me
+                </h3>
+                <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed">
+                  {advisor.bio?.split('\n').map((para, i) => <p key={i}>{para}</p>)}
+                </div>
+              </section>
+
+              {advisor.expertise_areas?.length > 0 && (
+                <section>
+                  <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <CheckCircle2 className="w-5 h-5 text-[#00bf63]" /> Areas of Expertise
+                  </h3>
+                  <div className="flex flex-wrap gap-2">
+                    {advisor.expertise_areas.map(area => (
+                      <span key={area} className="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm shadow-sm">
+                        {area}
+                      </span>
+                    ))}
+                  </div>
+                </section>
+              )}
+            </div>
+
+            <div className="space-y-6">
+              <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+                <h4 className="font-bold text-slate-900 mb-4 uppercase tracking-wider text-xs text-slate-500">Session Information</h4>
+                
+                <div className="space-y-4 text-sm">
+                  <div>
+                    <span className="block text-slate-500 mb-1">Session Type</span>
+                    <span className="font-medium text-slate-900">
+                      {advisor.advisor_type === "paid_coach" ? "Paid Coaching Discovery" : "Free Career Advice"}
+                    </span>
+                  </div>
+                  <div>
+                    <span className="block text-slate-500 mb-1">Availability</span>
+                    <span className="font-medium text-slate-900">
+                      {advisor.monthly_session_cap ? `Up to ${advisor.monthly_session_cap} sessions/month` : "Flexible"}
+                    </span>
+                  </div>
+                  {advisor.offers_trainings && (
+                    <div className="pt-4 border-t border-slate-100 flex items-start gap-3">
+                      <Award className="w-5 h-5 text-[#eb00b0] shrink-0" />
+                      <p className="text-slate-600 text-xs">This advisor is also available for panels, webinars, and group trainings.</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <Dialog open={isBookingOpen} onOpenChange={setIsBookingOpen}>
+        <DialogContent className="sm:max-w-[500px]">
+          <DialogHeader>
+            <DialogTitle>Request Session with {advisor.full_name}</DialogTitle>
+            <DialogDescription>
+              {advisor.scheduling_link 
+                ? "Fill out this quick intake form, then you'll be redirected to their calendar to pick a time."
+                : "Submit a request and the advisor will follow up to coordinate a time."}
+            </DialogDescription>
+          </DialogHeader>
+          <form onSubmit={handleBook} className="space-y-4 py-4">
+            <div>
+              <label className="text-sm font-semibold text-slate-900 mb-2 block">What would you like to discuss? *</label>
+              <Textarea 
+                value={intakeNotes}
+                onChange={e => setIntakeNotes(e.target.value)}
+                placeholder="E.g., I'm looking to transition from field organizing to digital strategy and would love your advice on building my portfolio..."
+                className="h-32 resize-none"
+                required
+              />
+              <p className="text-xs text-slate-500 mt-2">Providing context helps the advisor prepare for your session.</p>
+            </div>
+            <DialogFooter className="mt-6">
+              <Button type="button" variant="outline" onClick={() => setIsBookingOpen(false)}>Cancel</Button>
+              <Button type="submit" disabled={bookMutation.isPending} className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white">
+                {advisor.scheduling_link ? (
+                  <span className="flex items-center gap-2">Continue to Calendar <ExternalLink className="w-4 h-4" /></span>
+                ) : (
+                  "Submit Request"
+                )}
+              </Button>
+            </DialogFooter>
+          </form>
+        </DialogContent>
+      </Dialog>
+    </div>
+  );
+}

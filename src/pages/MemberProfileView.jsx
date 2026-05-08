@@ -107,6 +107,12 @@ export default function MemberProfileView() {
     enabled: !!profile,
   });
 
+  const { data: validations = [] } = useQuery({
+    queryKey: ["member-validations", profile?.user_email],
+    queryFn: () => base44.entities.SkillValidation.filter({ member_email: profile.user_email, is_approved_by_member: true }),
+    enabled: !!profile,
+  });
+
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["all-orgs-for-member"],
     queryFn: () => base44.entities.Organization.filter({ status: "approved" }),
@@ -384,6 +390,23 @@ export default function MemberProfileView() {
                 <p className="text-sm text-black/70 leading-relaxed">{profile.gain_offering}</p>
               </div>
             )}
+          </div>
+        )}
+
+        {validations.length > 0 && (
+          <div>
+            <h2 className="text-sm font-semibold text-black/40 uppercase tracking-wider mb-3">Professional Validations</h2>
+            <div className="space-y-3">
+              {validations.map((val) => (
+                <div key={val.id} className="border border-[#144fd9]/20 bg-[#144fd9]/[0.02] rounded-xl p-4 relative">
+                  <div className="absolute top-4 right-4 text-[10px] font-bold text-[#144fd9] uppercase bg-[#144fd9]/10 px-2 py-0.5 rounded-full">
+                    {val.skill_category}
+                  </div>
+                  <p className="text-sm text-black/80 italic pr-24">"{val.public_endorsement}"</p>
+                  <p className="text-xs text-black/50 mt-2 font-medium">— {val.advisor_name}, GAIN Power Advisor</p>
+                </div>
+              ))}
+            </div>
           </div>
         )}
 

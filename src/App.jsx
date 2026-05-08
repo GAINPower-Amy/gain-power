@@ -82,11 +82,16 @@ import SubmitProposal from './pages/SubmitProposal';
 import Marketplace from './pages/Marketplace';
 import AdminJobOrders from './pages/AdminJobOrders';
 import AdminBadges from './pages/AdminBadges';
+import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import UserSettings from './pages/UserSettings';
 import CandidateProfile from './pages/CandidateProfile';
+import OfficeHours from './pages/OfficeHours';
+import AdvisorDetail from './pages/AdvisorDetail';
+import AdvisorOnboarding from './pages/AdvisorOnboarding';
+import MySessions from './pages/MySessions';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -502,6 +507,11 @@ const AuthenticatedApp = () => {
           <AdminBadges />
         </LayoutWrapper>
       } />
+      <Route path="/AdminAdvisors" element={
+        <LayoutWrapper currentPageName="AdminAdvisors">
+          <AdminAdvisors />
+        </LayoutWrapper>
+      } />
       <Route path="/AdminDomainAllowlist" element={
         <LayoutWrapper currentPageName="AdminDomainAllowlist">
           <AdminDomainAllowlist />
@@ -535,6 +545,26 @@ const AuthenticatedApp = () => {
       <Route path="/CandidateProfile" element={
         <LayoutWrapper currentPageName="CandidateProfile">
           <CandidateProfile />
+        </LayoutWrapper>
+      } />
+      <Route path="/OfficeHours" element={
+        <LayoutWrapper currentPageName="OfficeHours">
+          <OfficeHours />
+        </LayoutWrapper>
+      } />
+      <Route path="/advisor/:id" element={
+        <LayoutWrapper currentPageName="AdvisorDetail">
+          <AdvisorDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdvisorOnboarding" element={
+        <LayoutWrapper currentPageName="AdvisorOnboarding">
+          <AdvisorOnboarding />
+        </LayoutWrapper>
+      } />
+      <Route path="/MySessions" element={
+        <LayoutWrapper currentPageName="MySessions">
+          <MySessions />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

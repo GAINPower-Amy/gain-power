@@ -1,0 +1,57 @@
+{
+  "name": "SkillValidation",
+  "type": "object",
+  "properties": {
+    "advisor_email": {
+      "type": "string"
+    },
+    "advisor_name": {
+      "type": "string"
+    },
+    "member_email": {
+      "type": "string"
+    },
+    "skill_category": {
+      "type": "string"
+    },
+    "public_endorsement": {
+      "type": "string"
+    },
+    "private_admin_note": {
+      "type": "string"
+    },
+    "private_advisor_note": {
+      "type": "string"
+    },
+    "recommendation_flags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "promising_talent",
+          "leadership_potential",
+          "ready_for_promotion",
+          "good_for_fellowship"
+        ]
+      }
+    },
+    "is_approved_by_member": {
+      "type": "boolean",
+      "default": false
+    },
+    "admin_moderation_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    }
+  },
+  "required": [
+    "advisor_email",
+    "member_email",
+    "skill_category"
+  ]
+}

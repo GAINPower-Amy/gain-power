@@ -1,0 +1,50 @@
+{
+  "name": "AdviceSession",
+  "type": "object",
+  "properties": {
+    "advisor_email": {
+      "type": "string"
+    },
+    "member_email": {
+      "type": "string"
+    },
+    "advisor_name": {
+      "type": "string"
+    },
+    "member_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "requested",
+        "confirmed",
+        "completed",
+        "cancelled",
+        "no_show"
+      ],
+      "default": "requested"
+    },
+    "scheduled_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "intake_notes": {
+      "type": "string",
+      "description": "What the member wants to discuss"
+    },
+    "meeting_link": {
+      "type": "string"
+    },
+    "advisor_feedback": {
+      "type": "string"
+    },
+    "member_feedback": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "advisor_email",
+    "member_email"
+  ]
+}

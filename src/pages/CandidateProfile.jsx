@@ -8,8 +8,9 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import JobCard from '@/components/shared/JobCard';
-import { Briefcase, User as UserIcon, Sparkles } from 'lucide-react';
+import { Briefcase, User as UserIcon, Sparkles, Award, CheckCircle2 } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Badge } from "@/components/ui/badge";
 
 export default function CandidateProfile() {
   const [user, setUser] = useState(null);
@@ -79,6 +80,22 @@ export default function CandidateProfile() {
     },
     enabled: !!user,
   });
+
+  const { data: validations = [], refetch: refetchValidations } = useQuery({
+    queryKey: ['candidate-validations', user?.email],
+    queryFn: () => base44.entities.SkillValidation.filter({ member_email: user.email }),
+    enabled: !!user,
+  });
+
+  const handleApproveValidation = async (id) => {
+    try {
+      await base44.entities.SkillValidation.update(id, { is_approved_by_member: true });
+      toast.success("Validation approved and added to public profile!");
+      refetchValidations();
+    } catch {
+      toast.error("Failed to approve validation");
+    }
+  };
 
   const handleSave = async (e) => {
     e.preventDefault();
@@ -212,6 +229,44 @@ export default function CandidateProfile() {
               </CardContent>
             </Card>
           </form>
+
+          {/* Validations Section */}
+          <Card>
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><Award className="w-5 h-5" /> Professional Validations</CardTitle>
+              <CardDescription>Endorsements from GAIN Power Advisors</CardDescription>
+            </CardHeader>
+            <CardContent>
+              {validations.length === 0 ? (
+                <div className="text-center py-8 text-slate-400">
+                  <p className="text-sm">No validations yet.</p>
+                  <p className="text-xs mt-1">Book an office hours session to get endorsed!</p>
+                </div>
+              ) : (
+                <div className="space-y-4">
+                  {validations.map(val => (
+                    <div key={val.id} className="border border-slate-100 bg-slate-50 rounded-xl p-4">
+                      <div className="flex items-center justify-between mb-2">
+                        <Badge className="bg-blue-100 text-blue-800 border-none">{val.skill_category}</Badge>
+                        {val.is_approved_by_member ? (
+                          <span className="text-[10px] font-bold text-green-600 flex items-center gap-1 uppercase"><CheckCircle2 className="w-3 h-3" /> Public</span>
+                        ) : (
+                          <span className="text-[10px] font-bold text-amber-600 uppercase">Pending Approval</span>
+                        )}
+                      </div>
+                      <p className="text-xs text-slate-700 italic mb-2">"{val.public_endorsement}"</p>
+                      <p className="text-[10px] text-slate-500">— {val.advisor_name}</p>
+                      {!val.is_approved_by_member && (
+                        <Button size="sm" variant="outline" className="w-full mt-3 h-7 text-xs" onClick={() => handleApproveValidation(val.id)}>
+                          Approve for Public Profile
+                        </Button>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              )}
+            </CardContent>
+          </Card>
         </div>
 
         <div className="lg:col-span-2">

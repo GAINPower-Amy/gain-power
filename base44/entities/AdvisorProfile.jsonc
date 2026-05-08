@@ -1,0 +1,81 @@
+{
+  "name": "AdvisorProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the advisor"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "headshot": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "advisor_type": {
+      "type": "string",
+      "enum": [
+        "free_advice",
+        "paid_coach"
+      ],
+      "default": "free_advice",
+      "description": "Whether this is a volunteer advisor or a paid professional coach"
+    },
+    "expertise_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sector_knowledge": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "location": {
+      "type": "string"
+    },
+    "years_experience": {
+      "type": "number"
+    },
+    "monthly_session_cap": {
+      "type": "number",
+      "default": 4
+    },
+    "scheduling_link": {
+      "type": "string",
+      "description": "External calendar link like Calendly"
+    },
+    "is_accepting_bookings": {
+      "type": "boolean",
+      "default": true
+    },
+    "offers_trainings": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "pending"
+    }
+  },
+  "required": [
+    "user_email",
+    "full_name"
+  ]
+}

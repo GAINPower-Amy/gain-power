@@ -50,6 +50,7 @@ const NAV_ITEMS = [
   { label: "Events", page: "Events", icon: Calendar },
   {
     label: "Learning", icon: BookOpen, children: [
+      { label: "Career Advice & Office Hours", path: "/OfficeHours" },
       { label: "Resource Library", page: "Resources" },
       { label: "Career Path", path: "/CareerPath" },
       { label: "Interview Simulator", path: "/InterviewSimulator" },
@@ -273,6 +274,11 @@ export default function Layout({ children, currentPageName }) {
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
+                      <Link to="/MySessions" className="cursor-pointer flex items-center gap-2">
+                        <Calendar className="w-4 h-4" /> My Sessions & Advising
+                      </Link>
+                    </DropdownMenuItem>
+                    <DropdownMenuItem asChild>
                       <Link to="/MyConnections" className="cursor-pointer flex items-center gap-2">
                         <Users className="w-4 h-4" /> My Network
                       </Link>
@@ -397,6 +403,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
                           <Award className="w-4 h-4" /> Badges
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminAdvisors" className="cursor-pointer flex items-center gap-2">
+                          <Users className="w-4 h-4" /> Advisors & Moderation
                         </Link>
                       </DropdownMenuItem>
                     )}
