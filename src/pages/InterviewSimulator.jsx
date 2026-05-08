@@ -294,78 +294,135 @@ Provide constructive feedback. Highlight which questions are strong and why, sug
             </div>
           </div>
 
-          {/* Question Selection */}
-          {selectedTrack === "custom" ? (
-            <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
-              <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Custom Question</label>
-              <Input 
-                value={customQuestion}
-                onChange={e => setCustomQuestion(e.target.value)}
-                placeholder="Type the interview question you want to practice..."
-                className="bg-black/[0.02]"
-              />
-            </div>
+          {practiceMode === "answer" ? (
+            <>
+              {/* Question Selection */}
+              {selectedTrack === "custom" ? (
+                <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
+                  <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Custom Question</label>
+                  <Input 
+                    value={customQuestion}
+                    onChange={e => setCustomQuestion(e.target.value)}
+                    placeholder="Type the interview question you want to practice..."
+                    className="bg-black/[0.02]"
+                  />
+                </div>
+              ) : (
+                <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
+                  <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Select a Question to Practice</label>
+                  <div className="space-y-2">
+                    {CAREER_TRACKS[selectedTrack].questions.map((q, i) => (
+                      <button
+                      key={i}
+                      onClick={() => {
+                        setSelectedQuestion(q);
+                        setResponseText("");
+                        setCurrentFeedback(null);
+                      }}
+                      className={`w-full text-left px-4 py-3 rounded-xl border transition-all flex items-start gap-3 ${
+                        selectedQuestion === q 
+                          ? "bg-[#144fd9]/5 border-[#144fd9] text-[#144fd9]" 
+                          : "bg-white border-black/10 text-black/70 hover:border-black/30"
+                      }`}
+                    >
+                      <PlayCircle className={`w-5 h-5 shrink-0 mt-0.5 ${selectedQuestion === q ? "text-[#144fd9]" : "text-black/30"}`} />
+                      <span className="font-medium text-sm leading-relaxed">{q}</span>
+                    </button>
+                  ))}
+                </div>
+              </div>
+              )}
+
+              {/* Draft Response */}
+              <div className="bg-white border border-[#144fd9]/20 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#144fd9]"></div>
+                <h3 className="font-bold text-lg mb-4 text-black">Draft Your Response</h3>
+                <Textarea 
+                  value={responseText}
+                  onChange={(e) => setResponseText(e.target.value)}
+                  placeholder="Type your response here... (Imagine you are answering this aloud in an interview)"
+                  className="min-h-[160px] text-base resize-y bg-black/[0.02] border-black/10 focus-visible:ring-[#144fd9]"
+                />
+                <div className="mt-4 flex justify-end">
+                  <Button 
+                    onClick={handleGetFeedback} 
+                    disabled={isGenerating || !responseText.trim()}
+                    className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 px-6"
+                  >
+                    {isGenerating ? (
+                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...</>
+                    ) : (
+                      <><Bot className="w-4 h-4 mr-2" /> Get AI Feedback</>
+                    )}
+                  </Button>
+                </div>
+              </div>
+
+              {/* Feedback Display */}
+              {currentFeedback && (
+                <div className="bg-[#12ccf7]/5 border border-[#12ccf7]/20 rounded-2xl p-6 shadow-sm">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Bot className="w-6 h-6 text-[#12ccf7]" />
+                    <h3 className="font-bold text-lg text-black">AI Coach Feedback</h3>
+                  </div>
+                  <div className="prose prose-sm max-w-none text-black/80 prose-headings:text-black prose-a:text-[#144fd9]">
+                    <ReactMarkdown>{currentFeedback}</ReactMarkdown>
+                  </div>
+                </div>
+              )}
+            </>
           ) : (
-            <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
-              <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Select a Question to Practice</label>
-              <div className="space-y-2">
-                {CAREER_TRACKS[selectedTrack].questions.map((q, i) => (
-                  <button
-                  key={i}
-                  onClick={() => {
-                    setSelectedQuestion(q);
-                    setResponseText("");
-                    setCurrentFeedback(null);
-                  }}
-                  className={`w-full text-left px-4 py-3 rounded-xl border transition-all flex items-start gap-3 ${
-                    selectedQuestion === q 
-                      ? "bg-[#144fd9]/5 border-[#144fd9] text-[#144fd9]" 
-                      : "bg-white border-black/10 text-black/70 hover:border-black/30"
-                  }`}
-                >
-                  <PlayCircle className={`w-5 h-5 shrink-0 mt-0.5 ${selectedQuestion === q ? "text-[#144fd9]" : "text-black/30"}`} />
-                  <span className="font-medium text-sm leading-relaxed">{q}</span>
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Draft Response */}
-          <div className="bg-white border border-[#144fd9]/20 rounded-2xl p-6 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 left-0 w-1 h-full bg-[#144fd9]"></div>
-            <h3 className="font-bold text-lg mb-4 text-black">Draft Your Response</h3>
-            <Textarea 
-              value={responseText}
-              onChange={(e) => setResponseText(e.target.value)}
-              placeholder="Type your response here... (Imagine you are answering this aloud in an interview)"
-              className="min-h-[160px] text-base resize-y bg-black/[0.02] border-black/10 focus-visible:ring-[#144fd9]"
-            />
-            <div className="mt-4 flex justify-end">
-              <Button 
-                onClick={handleGetFeedback} 
-                disabled={isGenerating || !responseText.trim()}
-                className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 px-6"
-              >
-                {isGenerating ? (
-                  <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...</>
-                ) : (
-                  <><Bot className="w-4 h-4 mr-2" /> Get AI Feedback</>
-                )}
-              </Button>
-            </div>
-          </div>
-
-          {/* Feedback Display */}
-          {currentFeedback && (
-            <div className="bg-[#12ccf7]/5 border border-[#12ccf7]/20 rounded-2xl p-6 shadow-sm">
-              <div className="flex items-center gap-2 mb-4">
-                <Bot className="w-6 h-6 text-[#12ccf7]" />
-                <h3 className="font-bold text-lg text-black">AI Coach Feedback</h3>
+            <>
+              {/* Draft Questions to Ask */}
+              <div className="bg-white border border-[#12ccf7]/20 rounded-2xl p-6 shadow-sm relative overflow-hidden">
+                <div className="absolute top-0 left-0 w-1 h-full bg-[#12ccf7]"></div>
+                <h3 className="font-bold text-lg mb-2 text-black">Questions for the Interviewer</h3>
+                <p className="text-sm text-black/60 mb-4">
+                  Always come prepared with thoughtful questions to ask the interviewer. Draft your questions below to get feedback, or ask the AI Coach to suggest some tailored to the role.
+                </p>
+                <Textarea 
+                  value={askText}
+                  onChange={(e) => setAskText(e.target.value)}
+                  placeholder="Type the questions you want to ask..."
+                  className="min-h-[160px] text-base resize-y bg-black/[0.02] border-black/10 focus-visible:ring-[#12ccf7]"
+                />
+                <div className="mt-4 flex flex-wrap justify-end gap-3">
+                  <Button 
+                    onClick={handleGenerateQuestions} 
+                    variant="outline"
+                    disabled={isGeneratingAsk}
+                    className="border-[#12ccf7] text-[#12ccf7] hover:bg-[#12ccf7]/10 bg-white"
+                  >
+                    {isGeneratingAsk && !askText.trim() ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Bot className="w-4 h-4 mr-2" />}
+                    Suggest Questions to Ask
+                  </Button>
+                  <Button 
+                    onClick={handleGetAskFeedback} 
+                    disabled={isGeneratingAsk || !askText.trim()}
+                    className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 px-6"
+                  >
+                    {isGeneratingAsk && askText.trim() ? (
+                      <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Analyzing...</>
+                    ) : (
+                      <><CheckCircle2 className="w-4 h-4 mr-2" /> Get Feedback on My Questions</>
+                    )}
+                  </Button>
+                </div>
               </div>
-              <div className="prose prose-sm max-w-none text-black/80 prose-headings:text-black prose-a:text-[#144fd9]">
-                <ReactMarkdown>{currentFeedback}</ReactMarkdown>
-              </div>
-            </div>
+
+              {/* Feedback Display */}
+              {askFeedback && (
+                <div className="bg-[#12ccf7]/5 border border-[#12ccf7]/20 rounded-2xl p-6 shadow-sm">
+                  <div className="flex items-center gap-2 mb-4">
+                    <Bot className="w-6 h-6 text-[#12ccf7]" />
+                    <h3 className="font-bold text-lg text-black">AI Coach Feedback</h3>
+                  </div>
+                  <div className="prose prose-sm max-w-none text-black/80 prose-headings:text-black prose-a:text-[#144fd9]">
+                    <ReactMarkdown>{askFeedback}</ReactMarkdown>
+                  </div>
+                </div>
+              )}
+            </>
           )}
         </div>
 
