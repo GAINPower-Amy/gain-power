@@ -27,6 +27,12 @@ export default function Home() {
     initialData: []
   });
 
+  const { data: advisors } = useQuery({
+    queryKey: ['featured_advisors'],
+    queryFn: () => base44.entities.AdvisorProfile.filter({ status: 'approved' }, '-created_date', 4),
+    initialData: []
+  });
+
   const leadStory = stories.find(s => s.homepage_placement === 'lead_story') || stories[0];
 
   return (
@@ -83,7 +89,7 @@ export default function Home() {
 
       {/* Middle & Lower Sections */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-16">
-        <FrontPageBelowFold stories={stories.filter(s => s.id !== leadStory?.id)} />
+        <FrontPageBelowFold stories={stories.filter(s => s.id !== leadStory?.id)} advisors={advisors} />
       </div>
     </div>
   );

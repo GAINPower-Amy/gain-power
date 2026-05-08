@@ -2,7 +2,7 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Compass, Users, BookOpen, Briefcase, Calendar } from 'lucide-react';
 
-export default function FrontPageBelowFold({ stories }) {
+export default function FrontPageBelowFold({ stories, advisors = [] }) {
   return (
     <div className="space-y-16">
       
@@ -57,6 +57,67 @@ export default function FrontPageBelowFold({ stories }) {
               <p className="text-sm text-slate-500">Join virtual and in-person events, career fairs, and networking.</p>
             </Link>
           </div>
+        </div>
+      </section>
+
+      {/* Featured Advisors */}
+      <section className="pt-8">
+        <div className="flex items-center justify-between mb-8 pb-4 border-b border-slate-200">
+          <div className="flex items-center gap-2">
+            <Users className="w-5 h-5 text-slate-400" />
+            <h2 className="text-2xl font-bold tracking-tight text-slate-900">Featured Advisors</h2>
+          </div>
+          <Link to="/OfficeHours" className="text-sm font-semibold text-blue-600 hover:text-blue-800 flex items-center gap-1 transition-colors">
+            Browse Office Hours <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {(advisors.length > 0 ? advisors : [1, 2, 3, 4]).map((adv, i) => {
+            const isPlaceholder = typeof adv === 'number';
+            const advisor = isPlaceholder ? {
+              id: i,
+              full_name: `Advisor ${i}`,
+              title: "Senior Director",
+              organization: "Progressive Org",
+              expertise_areas: ["Organizing", "Digital"],
+              advisor_type: i % 2 === 0 ? "paid_coach" : "free_advice"
+            } : adv;
+
+            return (
+              <Link key={advisor.id} to={isPlaceholder ? "#" : `/advisor/${advisor.id}`} className="block group">
+                <div className="bg-white border border-slate-100 rounded-2xl p-5 hover:border-emerald-200 hover:shadow-md transition-all h-full flex flex-col">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-12 h-12 rounded-full bg-slate-100 shrink-0 overflow-hidden border border-slate-200">
+                      {advisor.headshot ? (
+                        <img src={advisor.headshot} alt={advisor.full_name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold">
+                          {advisor.full_name?.[0]}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-sm text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-1">{advisor.full_name}</h3>
+                      <p className="text-[11px] font-medium text-slate-500 line-clamp-1">{advisor.title}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {advisor.expertise_areas?.slice(0, 2).map(exp => (
+                      <span key={exp} className="text-[10px] bg-slate-50 text-slate-600 px-2 py-1 rounded-md border border-slate-100">{exp}</span>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-4 border-t border-slate-50 flex items-center justify-between">
+                    <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded-md ${advisor.advisor_type === "paid_coach" ? "bg-amber-50 text-amber-700" : "bg-blue-50 text-blue-700"}`}>
+                      {advisor.advisor_type === "paid_coach" ? "Pro Coach" : "Free Advice"}
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-600 group-hover:text-emerald-800 transition-colors flex items-center gap-1">
+                      Book <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </div>
+              </Link>
+            );
+          })}
         </div>
       </section>
 
