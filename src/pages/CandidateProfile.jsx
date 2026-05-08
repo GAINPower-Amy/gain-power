@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import JobCard from '@/components/shared/JobCard';
-import { Briefcase, User as UserIcon, Sparkles, Award, CheckCircle2 } from 'lucide-react';
+import { Briefcase, User as UserIcon, Sparkles, Award, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 
@@ -231,12 +231,12 @@ export default function CandidateProfile() {
           </form>
 
           {/* Validations Section */}
-          <Card>
-            <CardHeader>
-              <CardTitle className="flex items-center gap-2"><Award className="w-5 h-5" /> Professional Validations</CardTitle>
-              <CardDescription>Endorsements from GAIN Power Advisors</CardDescription>
+          <Card className="border-green-200">
+            <CardHeader className="bg-green-50/50 border-b border-green-100 pb-4">
+              <CardTitle className="flex items-center gap-2 text-green-800"><ShieldCheck className="w-5 h-5 text-green-600" /> Verified Strengths</CardTitle>
+              <CardDescription className="text-green-700/70">Professional validations from trusted GAIN Power advisors.</CardDescription>
             </CardHeader>
-            <CardContent>
+            <CardContent className="pt-6">
               {validations.length === 0 ? (
                 <div className="text-center py-8 text-slate-400">
                   <p className="text-sm">No validations yet.</p>

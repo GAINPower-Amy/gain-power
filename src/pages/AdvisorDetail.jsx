@@ -6,7 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
-import { Calendar, MapPin, Briefcase, Award, CheckCircle2, ChevronLeft, ExternalLink, MessageSquare } from 'lucide-react';
+import { Calendar, MapPin, Briefcase, Award, CheckCircle2, ChevronLeft, ExternalLink, MessageSquare, ShieldCheck, HeartHandshake, History, FileText } from 'lucide-react';
 import PageMeta from '@/components/shared/PageMeta';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 
@@ -92,9 +92,16 @@ export default function AdvisorDetail() {
                     <div className="flex items-center gap-3 mb-2">
                       <h1 className="text-3xl font-black text-slate-900">{advisor.full_name}</h1>
                       {advisor.advisor_type === "paid_coach" ? (
-                        <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold">Professional Coach</Badge>
+                        <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><Briefcase className="w-3 h-3" /> Paid Coaching</Badge>
                       ) : (
-                        <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold">Career Advisor</Badge>
+                        <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><HeartHandshake className="w-3 h-3" /> Free Advice</Badge>
+                      )}
+                      
+                      {advisor.is_founding_advisor && (
+                        <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white hover:from-purple-500 hover:to-indigo-500 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><Award className="w-3 h-3" /> Founding Advisor</Badge>
+                      )}
+                      {advisor.is_verified && (
+                        <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> Verified</Badge>
                       )}
                     </div>
                     <p className="text-xl text-slate-700 font-medium">{advisor.title}</p>
@@ -149,6 +156,33 @@ export default function AdvisorDetail() {
                   </div>
                 </section>
               )}
+
+              {advisor.session_themes?.length > 0 && (
+                <section>
+                  <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <MessageSquare className="w-5 h-5 text-[#144fd9]" /> Common Session Themes
+                  </h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    {advisor.session_themes.map(theme => (
+                      <div key={theme} className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-start gap-3">
+                        <CheckCircle2 className="w-4 h-4 text-[#144fd9] shrink-0 mt-0.5" />
+                        <span className="text-sm font-medium text-slate-800">{theme}</span>
+                      </div>
+                    ))}
+                  </div>
+                </section>
+              )}
+
+              {advisor.featured_experience && (
+                <section>
+                  <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
+                    <History className="w-5 h-5 text-purple-500" /> Featured Experience
+                  </h3>
+                  <div className="bg-purple-50/50 border border-purple-100 rounded-xl p-6 text-slate-700 text-sm leading-relaxed">
+                    {advisor.featured_experience}
+                  </div>
+                </section>
+              )}
             </div>
 
             <div className="space-y-6">
@@ -158,9 +192,17 @@ export default function AdvisorDetail() {
                 <div className="space-y-4 text-sm">
                   <div>
                     <span className="block text-slate-500 mb-1">Session Type</span>
-                    <span className="font-medium text-slate-900">
-                      {advisor.advisor_type === "paid_coach" ? "Paid Coaching Discovery" : "Free Career Advice"}
-                    </span>
+                    {advisor.advisor_type === "paid_coach" ? (
+                      <div className="bg-amber-50 border border-amber-200 text-amber-900 p-3 rounded-lg">
+                        <strong className="block mb-1">Paid Coaching</strong>
+                        <span className="text-xs text-amber-800">This advisor offers professional, paid coaching services. Sessions booked here may be introductory discovery calls.</span>
+                      </div>
+                    ) : (
+                      <div className="bg-blue-50 border border-blue-200 text-blue-900 p-3 rounded-lg">
+                        <strong className="block mb-1">Free Career Advice</strong>
+                        <span className="text-xs text-blue-800">This advisor volunteers their time to support emerging talent in the ecosystem.</span>
+                      </div>
+                    )}
                   </div>
                   <div>
                     <span className="block text-slate-500 mb-1">Availability</span>
@@ -202,6 +244,15 @@ export default function AdvisorDetail() {
                 required
               />
               <p className="text-xs text-slate-500 mt-2">Providing context helps the advisor prepare for your session.</p>
+            </div>
+            
+            <div className="bg-slate-50 p-4 rounded-xl border border-slate-100">
+              <h4 className="text-sm font-bold text-slate-900 mb-2 flex items-center gap-2"><FileText className="w-4 h-4 text-slate-500" /> Pre-Session Best Practices</h4>
+              <ul className="text-xs text-slate-600 space-y-1 pl-4 list-disc">
+                <li>Be specific about your goals.</li>
+                <li>Respect the advisor's time boundaries.</li>
+                <li>Come prepared with 2-3 targeted questions.</li>
+              </ul>
             </div>
             <DialogFooter className="mt-6">
               <Button type="button" variant="outline" onClick={() => setIsBookingOpen(false)}>Cancel</Button>

@@ -154,6 +154,13 @@ export default function MySessions() {
                         <strong className="block text-slate-700 mb-1">Intake Notes:</strong>
                         <p className="text-slate-600 italic">"{session.intake_notes}"</p>
                       </div>
+                      
+                      {session.session_notes && (
+                        <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl text-sm mt-4">
+                          <strong className="block text-blue-900 mb-1 flex items-center gap-2"><Check className="w-4 h-4" /> Follow-up & Next Steps:</strong>
+                          <p className="text-blue-800 whitespace-pre-wrap">{session.session_notes}</p>
+                        </div>
+                      )}
                     </div>
 
                     <div className="shrink-0 md:w-64 flex flex-col gap-3">

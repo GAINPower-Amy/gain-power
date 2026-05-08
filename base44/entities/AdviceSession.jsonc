@@ -41,6 +41,15 @@
     },
     "member_feedback": {
       "type": "string"
+    },
+    "pre_session_goals": {
+      "type": "string"
+    },
+    "post_session_next_steps": {
+      "type": "string"
+    },
+    "session_notes": {
+      "type": "string"
     }
   },
   "required": [

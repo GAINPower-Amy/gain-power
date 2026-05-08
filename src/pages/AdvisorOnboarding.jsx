@@ -8,12 +8,19 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import PageMeta from '@/components/shared/PageMeta';
 import { Checkbox } from "@/components/ui/checkbox";
+import { Sparkles, ArrowRight, ShieldCheck, HeartHandshake, Award, Calendar } from "lucide-react";
 
 const EXPERTISE_AREAS = [
   "Campaign Management", "Digital Campaigning", "Organizing", "Fundraising",
   "Communications", "Press", "Data & Analytics", "Field", "Political Consulting",
   "Hill Jobs", "State Legislative Jobs", "Advocacy Organizations", "Nonprofit Leadership",
   "Labor Organizing", "Coalition Building", "Operations", "Career Transitions"
+];
+
+const THEMES = [
+  "First 90 Days in a Role", "Negotiating Salary", "Transitioning to Tech",
+  "Managing Up", "Building a Diverse Team", "Burnout & Boundaries",
+  "Navigating Campaign Culture", "Starting a Firm"
 ];
 
 export default function AdvisorOnboarding() {
@@ -26,6 +33,7 @@ export default function AdvisorOnboarding() {
     bio: "",
     advisor_type: "free_advice",
     expertise_areas: [],
+    session_themes: [],
     location: "",
     years_experience: "",
     scheduling_link: "",
@@ -45,6 +53,15 @@ export default function AdvisorOnboarding() {
       expertise_areas: prev.expertise_areas.includes(area) 
         ? prev.expertise_areas.filter(a => a !== area)
         : [...prev.expertise_areas, area]
+    }));
+  };
+
+  const toggleTheme = (theme) => {
+    setFormData(prev => ({
+      ...prev,
+      session_themes: prev.session_themes?.includes(theme) 
+        ? prev.session_themes.filter(t => t !== theme)
+        : [...(prev.session_themes || []), theme]
     }));
   };
 
@@ -79,12 +96,29 @@ export default function AdvisorOnboarding() {
       <PageMeta title="Become an Advisor" />
       <div className="max-w-3xl mx-auto px-4">
         <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
-          <div className="bg-slate-900 p-8 md:p-12 text-white">
-            <h1 className="text-3xl font-black mb-4">Become a GAIN Power Advisor</h1>
-            <p className="text-slate-300 leading-relaxed max-w-2xl">
-              Share your expertise and guide the next generation of democracy professionals. 
-              Whether you offer occasional free advice or paid professional coaching, your experience is invaluable to the ecosystem.
-            </p>
+          <div className="bg-slate-900 p-8 md:p-12 text-white relative overflow-hidden">
+            <div className="absolute top-0 right-0 -mr-16 -mt-16 text-[#144fd9] opacity-20">
+              <Sparkles className="w-64 h-64" />
+            </div>
+            <div className="relative z-10">
+              <div className="inline-flex items-center gap-2 bg-[#bffa30]/20 text-[#bffa30] px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-6">
+                <ShieldCheck className="w-4 h-4" /> Beta Collaborator Program
+              </div>
+              <h1 className="text-3xl md:text-4xl font-black mb-4">Become a Founding Advisor</h1>
+              <p className="text-slate-300 leading-relaxed max-w-2xl text-lg">
+                Join the trusted infrastructure layer for democracy professionals. Help guide emerging talent, validate critical skills, and strengthen our ecosystem.
+              </p>
+              <div className="mt-8 flex flex-col sm:flex-row gap-4">
+                <div className="flex items-center gap-3 bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#12ccf7]/20 p-2 rounded-lg text-[#12ccf7]"><Award className="w-5 h-5" /></div>
+                  <div className="text-sm"><strong className="block text-white">Founding Badge</strong> Early adopters receive a special profile badge.</div>
+                </div>
+                <div className="flex items-center gap-3 bg-white/5 rounded-xl p-4">
+                  <div className="bg-[#eb00b0]/20 p-2 rounded-lg text-[#eb00b0]"><HeartHandshake className="w-5 h-5" /></div>
+                  <div className="text-sm"><strong className="block text-white">Meaningful Impact</strong> Validate skills and shape career paths.</div>
+                </div>
+              </div>
+            </div>
           </div>
 
           <form onSubmit={handleSubmit} className="p-8 md:p-12 space-y-8">
@@ -153,6 +187,25 @@ export default function AdvisorOnboarding() {
               </div>
 
               <div>
+                <label className="text-sm font-semibold text-slate-900 mb-3 block">Suggested Session Themes</label>
+                <p className="text-xs text-slate-500 mb-3">What specific topics do you love advising on? This helps members know what to ask you.</p>
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  {THEMES.map(theme => (
+                    <label key={theme} className="flex items-center gap-2 text-sm bg-slate-50 p-2.5 rounded-lg cursor-pointer hover:bg-slate-100">
+                      <Checkbox checked={formData.session_themes?.includes(theme)} onCheckedChange={() => toggleTheme(theme)} />
+                      <span className="text-slate-700">{theme}</span>
+                    </label>
+                  ))}
+                </div>
+              </div>
+
+              <div className="bg-blue-50 border border-blue-100 rounded-xl p-6">
+                <h3 className="font-bold text-blue-900 mb-2 flex items-center gap-2">
+                  <Calendar className="w-5 h-5 text-blue-600" /> Pro Tip: Set Manageable Availability
+                </h3>
+                <p className="text-sm text-blue-800 mb-4">
+                  To avoid overwhelm, we suggest creating a specific recurring offering. For example: "First Tuesday of the month from 3-5 PM" or "2 slots per week for campaign chats."
+                </p>
                 <label className="text-sm font-semibold text-slate-900 mb-2 block">Scheduling Link</label>
                 <p className="text-xs text-slate-500 mb-3">If you use Calendly or a similar tool, paste the link here to allow users to book directly.</p>
                 <Input value={formData.scheduling_link} onChange={e => setFormData({...formData, scheduling_link: e.target.value})} placeholder="https://calendly.com/your-name" />

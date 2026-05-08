@@ -72,6 +72,52 @@
         "rejected"
       ],
       "default": "pending"
+    },
+    "is_founding_advisor": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_design_partner": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "languages_spoken": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "geographic_expertise": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "session_themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "availability_status": {
+      "type": "string",
+      "enum": [
+        "accepting",
+        "limited",
+        "paused"
+      ],
+      "default": "accepting"
+    },
+    "featured_experience": {
+      "type": "string"
+    },
+    "onboarding_completed": {
+      "type": "boolean",
+      "default": false
     }
   },
   "required": [
