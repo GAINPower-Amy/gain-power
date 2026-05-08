@@ -2,6 +2,7 @@ import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
+import { Link } from 'react-router-dom';
 import FrontPageNewsRail from '@/components/home/FrontPageNewsRail';
 import FrontPageLeadStory from '@/components/home/FrontPageLeadStory';
 import FrontPageFeaturedVoices from '@/components/home/FrontPageFeaturedVoices';
@@ -29,47 +30,58 @@ export default function Home() {
   const leadStory = stories.find(s => s.homepage_placement === 'lead_story') || stories[0];
 
   return (
-    <div className="bg-slate-50/50 min-h-screen pb-20">
-      <PageMeta title="The Daily Front Page" />
+    <div className="bg-slate-50 min-h-screen pb-20">
+      <PageMeta title="GAIN Power | The Civic Talent Network" />
       
-      {/* Top Front Page Section */}
-      <div className="bg-white border-b border-slate-200 pt-10 pb-16">
+      {/* Platform Orientation Hero */}
+      <div className="bg-white border-b border-slate-200 pt-16 pb-20">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <header className="mb-10 pb-6 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-100">
-            <div>
-              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50/50 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide mb-4">
-                <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span></span>
-                Live Intelligence
+          <div className="max-w-3xl mb-16">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 border border-blue-100 text-blue-700 text-xs font-semibold tracking-wide mb-6">
+              <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span></span>
+              The Professional Platform for Democracy
+            </div>
+            <h1 className="text-4xl md:text-6xl font-bold text-slate-900 tracking-tight leading-[1.1] mb-6">
+              The operating system for civic talent.
+            </h1>
+            <p className="text-xl text-slate-500 leading-relaxed mb-10">
+              Connect with expert advisors, discover high-impact roles, attend specialized trainings, and access the intelligence you need to navigate your progressive career.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Link to="/Jobs" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-blue-600 text-white rounded-xl text-sm font-semibold hover:bg-blue-700 transition-all shadow-sm">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path></svg>
+                Find Jobs
+              </Link>
+              <Link to="/OfficeHours" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-all shadow-sm">
+                <svg className="w-4 h-4 text-emerald-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z"></path></svg>
+                Book Office Hours
+              </Link>
+              <Link to="/LearningDashboard" className="inline-flex items-center justify-center gap-2 px-6 py-3.5 bg-white border border-slate-200 text-slate-700 rounded-xl text-sm font-semibold hover:bg-slate-50 transition-all shadow-sm">
+                <svg className="w-4 h-4 text-pink-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
+                Attend Trainings
+              </Link>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start pt-16 border-t border-slate-100">
+            {/* Center/Left: Lead Story/Featured Intelligence */}
+            <div className="lg:col-span-8">
+              <div className="flex items-center justify-between mb-6">
+                <h2 className="text-lg font-bold text-slate-900 tracking-tight">Featured Intelligence</h2>
               </div>
-              <h1 className="text-3xl md:text-4xl font-bold text-slate-900 tracking-tight">The Front Page</h1>
-              <p className="text-slate-500 mt-2 text-base">The operating system for the democracy talent ecosystem.</p>
-            </div>
-            <div className="flex flex-col md:items-end text-sm text-slate-500 font-medium">
-              <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-              <span className="text-slate-400">Curated for Democracy Professionals</span>
-            </div>
-          </header>
-
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
-            {/* Left Column: What's Happening */}
-            <div className="lg:col-span-3">
-              <FrontPageNewsRail briefs={briefs} />
-            </div>
-
-            {/* Center Column: Lead Story */}
-            <div className="lg:col-span-6 lg:border-x lg:border-slate-200 lg:px-10">
               <FrontPageLeadStory story={leadStory} />
             </div>
 
-            {/* Right Column: Featured Voices */}
-            <div className="lg:col-span-3">
+            {/* Right Column: Briefs & Voices */}
+            <div className="lg:col-span-4 space-y-8">
+              <FrontPageNewsRail briefs={briefs} />
               <FrontPageFeaturedVoices voices={voices} />
             </div>
           </div>
         </div>
       </div>
 
-      {/* Below the Fold Sections */}
+      {/* Middle & Lower Sections */}
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-16">
         <FrontPageBelowFold stories={stories.filter(s => s.id !== leadStory?.id)} />
       </div>
