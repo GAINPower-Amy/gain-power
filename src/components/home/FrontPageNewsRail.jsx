@@ -14,30 +14,28 @@ export default function FrontPageNewsRail({ briefs }) {
   const items = briefs?.length > 0 ? briefs : FALLBACK_BRIEFS;
 
   return (
-    <div className="flex flex-col h-full">
-      <div className="flex items-center gap-2 mb-6">
-        <div className="p-1.5 bg-orange-100 text-orange-600 rounded-lg">
-          <Zap className="w-4 h-4" />
-        </div>
-        <h2 className="text-lg font-bold text-slate-900 tracking-tight">The Briefing</h2>
+    <div className="flex flex-col h-full bg-slate-50/50 rounded-2xl p-6 border border-slate-100">
+      <div className="flex items-center justify-between mb-6 pb-4 border-b border-slate-200/60">
+        <h2 className="text-xs font-bold text-slate-900 uppercase tracking-widest">The Briefing</h2>
+        <div className="w-2 h-2 rounded-full bg-orange-500" />
       </div>
       
-      <div className="flex flex-col gap-4">
+      <div className="flex flex-col gap-5">
         {items.map(item => (
-          <div key={item.id} className="group cursor-pointer p-4 bg-white border border-slate-100 rounded-2xl hover:border-blue-200 hover:shadow-sm transition-all">
+          <div key={item.id} className="group cursor-pointer pb-5 border-b border-slate-200/60 last:border-0 last:pb-0">
             <div className="flex items-center justify-between gap-2 mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md">{item.category_label}</span>
+              <span className="text-[10px] font-semibold text-orange-600 bg-orange-50 px-2 py-0.5 rounded text-orange-600/80">{item.category_label}</span>
               {item.timestamp && (
-                <span className="text-[10px] text-slate-400 font-medium">
+                <span className="text-[10px] text-slate-400">
                   {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true })}
                 </span>
               )}
             </div>
-            <h3 className="text-sm font-semibold text-slate-800 leading-snug group-hover:text-blue-700 transition-colors">
+            <h3 className="text-[15px] font-medium text-slate-900 leading-snug group-hover:text-blue-600 transition-colors">
               {item.headline}
             </h3>
             {item.cta_label && (
-              <Link to={item.cta_destination || '#'} className="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-blue-600 group-hover:text-blue-800 transition-colors">
+              <Link to={item.cta_destination || '#'} className="inline-flex items-center gap-1 mt-2 text-xs font-medium text-slate-500 group-hover:text-blue-600 transition-colors">
                 {item.cta_label} <ArrowRight className="w-3 h-3" />
               </Link>
             )}
