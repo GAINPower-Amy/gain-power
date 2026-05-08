@@ -1,0 +1,40 @@
+{
+  "name": "DailyBriefItem",
+  "type": "object",
+  "properties": {
+    "category_label": {
+      "type": "string"
+    },
+    "headline": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "cta_label": {
+      "type": "string"
+    },
+    "cta_destination": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "priority": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "category_label",
+    "headline",
+    "status"
+  ]
+}

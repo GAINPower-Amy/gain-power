@@ -1,0 +1,55 @@
+{
+  "name": "FeaturedVoice",
+  "type": "object",
+  "properties": {
+    "type": {
+      "type": "string",
+      "enum": [
+        "advisor_spotlight",
+        "emerging_leader",
+        "advice_of_the_day",
+        "thought_leadership",
+        "featured_office_hours",
+        "featured_training",
+        "quick_career_insight"
+      ]
+    },
+    "name": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "quote_or_insight": {
+      "type": "string"
+    },
+    "cta_label": {
+      "type": "string"
+    },
+    "cta_destination": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "priority": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "type",
+    "name",
+    "quote_or_insight",
+    "status"
+  ]
+}

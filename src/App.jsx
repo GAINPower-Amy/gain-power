@@ -86,6 +86,7 @@ import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
+import AdminHomepage from './pages/AdminHomepage';
 import UserSettings from './pages/UserSettings';
 import CandidateProfile from './pages/CandidateProfile';
 import OfficeHours from './pages/OfficeHours';
@@ -525,6 +526,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminEcosystemGaps" element={
         <LayoutWrapper currentPageName="AdminEcosystemGaps">
           <AdminEcosystemGaps />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminHomepage" element={
+        <LayoutWrapper currentPageName="AdminHomepage">
+          <AdminHomepage />
         </LayoutWrapper>
       } />
       <Route path="/SubmitFeedback" element={

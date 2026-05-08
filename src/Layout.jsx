@@ -10,7 +10,7 @@ import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -19,77 +19,15 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 const NAV_ITEMS = [
-  {
-    label: "Talent", icon: Users, children: [
-      { label: "Browse Talent", page: "People" },
-      { label: "Featured Talent", page: "People" },
-      { label: "Talent Categories", page: "People" },
-    ]
-  },
+  { label: "Front Page", page: "Home", icon: Globe },
+  { label: "Office Hours", path: "/OfficeHours", icon: Calendar },
+  { label: "Advisors", path: "/People", icon: Users },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
-  {
-    label: "Organizations", icon: Building2, children: [
-      { label: "All Organizations", page: "Directory" },
-      { label: "Campaigns", page: "DirectoryCampaigns" },
-      { label: "Nonprofits & Advocacy", page: "DirectoryNonprofits" },
-    ]
-  },
-  {
-    label: "Services", icon: Building2, children: [
-      { label: "Browse All Services", page: "DirectoryConsultants" },
-      { label: "Digital & Advertising", path: "/DirectoryConsultants?q=Digital+%26+Advertising" },
-      { label: "Fundraising", path: "/DirectoryConsultants?q=Fundraising" },
-      { label: "Field & Organizing", path: "/DirectoryConsultants?q=Field+%26+Organizing" },
-      { label: "Data, Tech & CRM", path: "/DirectoryConsultants?q=Data%2C+Tech+%26+CRM" },
-      { label: "Polling & Research", path: "/DirectoryConsultants?q=Polling+%26+Research" },
-      { label: "Direct Mail & Creative", path: "/DirectoryConsultants?q=Direct+Mail+%26+Creative" },
-      { label: "Compliance, Legal & Finance", path: "/DirectoryConsultants?q=Compliance%2C+Legal+%26+Finance" },
-      { label: "HR, Payroll & Benefits", path: "/DirectoryConsultants?q=HR%2C+Payroll+%26+Benefits" },
-    ]
-  },
-  { label: "Events", page: "Events", icon: Calendar },
-  {
-    label: "Learning", icon: BookOpen, children: [
-      { label: "Career Advice & Office Hours", path: "/OfficeHours" },
-      { label: "Resource Library", page: "Resources" },
-      { label: "Career Path", path: "/CareerPath" },
-      { label: "Interview Simulator", path: "/InterviewSimulator" },
-      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
-      { label: "AI Democracy Career Coach", path: "/CareerAgent" },
-      { label: "Powerful IDEA Awards", path: "/Programs/PowerfulIDEA" },
-      { label: "RootsCamp", path: "/Programs/RootsCamp" },
-      { label: "Virtual Career Fairs", page: "ProgramCareerFairs" },
-      { label: "Employer Services (MPX)", page: "ProgramMPX" },
-    ]
-  },
-  {
-    label: "Content", icon: Monitor, children: [
-      { label: "Global Activity Feed", page: "ActivityFeed" },
-      { label: "Thought Leadership", page: "ThoughtLeadership" },
-      { label: "For You (Personalized)", path: "/PersonalizedFeed" },
-      { label: "Digital Marketplace", path: "/DigitalMarketplace" },
-    ]
-  },
-  {
-    label: "About", icon: Users, children: [
-      { label: "About GAIN", page: "About" },
-      { label: "Platform Analytics", path: "/Analytics" },
-      { label: "Our Team", page: "TeamPage" },
-      { label: "Honorary Council", page: "HonoraryCouncil" },
-      { label: "Rate Sheet", page: "RateSheet" },
-      { label: "Contact", page: "Contact" },
-    ]
-  },
-  {
-    label: "Help", icon: Users, children: [
-      { label: "Help Center", page: "Help" },
-      { label: "Create Your Profile", path: "/GuideDetail?slug=create-member-profile" },
-      { label: "Create an Organization", path: "/GuideDetail?slug=create-organization-profile" },
-      { label: "Post a Job", path: "/GuideDetail?slug=post-job-opening" },
-      { label: "Find Vendors", path: "/GuideDetail?slug=find-vendors-directory" },
-      { label: "Networking Guide", path: "/GuideDetail?slug=networking-guide" },
-    ]
-  }
+  { label: "Trainings", path: "/LearningDashboard", icon: BookOpen },
+  { label: "Resources", page: "Resources", icon: FileText },
+  { label: "Talent", path: "/People", icon: Users },
+  { label: "Coaching", path: "/OfficeHours", icon: Target },
+  { label: "Community", page: "Directory", icon: Building2 },
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -312,6 +250,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer flex items-center gap-2">
                           <Settings className="w-4 h-4" /> Admin
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminHomepage" className="cursor-pointer flex items-center gap-2">
+                          <Newspaper className="w-4 h-4" /> Front Page Curation
                         </Link>
                       </DropdownMenuItem>
                     )}

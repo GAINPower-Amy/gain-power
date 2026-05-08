@@ -1,0 +1,67 @@
+{
+  "name": "EditorialStory",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "subtitle": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "author": {
+      "type": "string"
+    },
+    "publish_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "featured_image": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "scheduled",
+        "published",
+        "archived"
+      ],
+      "default": "draft"
+    },
+    "homepage_placement": {
+      "type": "string",
+      "enum": [
+        "lead_story",
+        "below_fold",
+        "hidden"
+      ],
+      "default": "hidden"
+    },
+    "priority": {
+      "type": "number",
+      "default": 0
+    },
+    "cta_label": {
+      "type": "string"
+    },
+    "cta_destination": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "status"
+  ]
+}
