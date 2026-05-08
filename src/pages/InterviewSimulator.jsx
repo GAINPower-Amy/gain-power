@@ -4,6 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Mic, MessageSquare, CheckCircle2, ChevronRight, Loader2, Bot, PlayCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
@@ -47,9 +48,16 @@ export default function InterviewSimulator() {
   const [selectedTrack, setSelectedTrack] = useState("organizing");
   const [selectedRole, setSelectedRole] = useState(CAREER_TRACKS["organizing"].roles[0]);
   const [selectedQuestion, setSelectedQuestion] = useState(CAREER_TRACKS["organizing"].questions[0]);
+  const [customTrack, setCustomTrack] = useState("");
+  const [customRole, setCustomRole] = useState("");
+  const [customQuestion, setCustomQuestion] = useState("");
   const [responseText, setResponseText] = useState("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [currentFeedback, setCurrentFeedback] = useState(null);
+  const [practiceMode, setPracticeMode] = useState("answer");
+  const [askText, setAskText] = useState("");
+  const [isGeneratingAsk, setIsGeneratingAsk] = useState(false);
+  const [askFeedback, setAskFeedback] = useState(null);
 
   useEffect(() => {
     base44.auth.isAuthenticated().then(async (auth) => {
@@ -70,8 +78,13 @@ export default function InterviewSimulator() {
 
   const handleTrackChange = (trackKey) => {
     setSelectedTrack(trackKey);
-    setSelectedRole(CAREER_TRACKS[trackKey].roles[0]);
-    setSelectedQuestion(CAREER_TRACKS[trackKey].questions[0]);
+    if (trackKey === "custom") {
+      setSelectedRole("");
+      setSelectedQuestion("");
+    } else {
+      setSelectedRole(CAREER_TRACKS[trackKey].roles[0]);
+      setSelectedQuestion(CAREER_TRACKS[trackKey].questions[0]);
+    }
     setResponseText("");
     setCurrentFeedback(null);
   };
@@ -82,13 +95,22 @@ export default function InterviewSimulator() {
       return;
     }
     
+    const questionText = selectedTrack === "custom" ? customQuestion : selectedQuestion;
+    if (selectedTrack === "custom" && !questionText.trim()) {
+      toast.error("Please enter a custom question.");
+      return;
+    }
+    
     setIsGenerating(true);
     setCurrentFeedback(null);
 
     try {
-      const prompt = `You are an expert political campaign recruiter and AI career coach. The user is practicing for a "${selectedRole}" role in the "${CAREER_TRACKS[selectedTrack].name}" track. 
+      const trackName = selectedTrack === "custom" ? (customTrack || "Custom") : CAREER_TRACKS[selectedTrack].name;
+      const roleName = selectedTrack === "custom" ? (customRole || "Candidate") : selectedRole;
+
+      const prompt = `You are an expert political campaign recruiter and AI career coach. The user is practicing for a "${roleName}" role in the "${trackName}" track. 
       
-The interview question is: "${selectedQuestion}"
+The interview question is: "${questionText}"
 
 The user's drafted response is:
 "${responseText}"
@@ -107,9 +129,9 @@ Keep your tone encouraging and professional.`;
       // Save the practice session
       await base44.entities.InterviewPractice.create({
         user_email: user.email,
-        track: CAREER_TRACKS[selectedTrack].name,
-        role_title: selectedRole,
-        question: selectedQuestion,
+        track: trackName,
+        role_title: roleName,
+        question: questionText,
         response_text: responseText,
         ai_feedback: feedback
       });
@@ -125,14 +147,65 @@ Keep your tone encouraging and professional.`;
     }
   };
 
+  const handleGenerateQuestions = async () => {
+    setIsGeneratingAsk(true);
+    setAskFeedback(null);
+    try {
+      const trackName = selectedTrack === "custom" ? (customTrack || "Custom") : CAREER_TRACKS[selectedTrack].name;
+      const roleName = selectedTrack === "custom" ? (customRole || "Candidate") : selectedRole;
+      
+      const prompt = `You are an expert political campaign recruiter and AI career coach. The user is interviewing for a "${roleName}" role in the "${trackName}" track.
+      
+Generate 4-5 thoughtful, strategic questions that the candidate should ask the interviewer to stand out and gather important information about the role/organization. Include a brief sentence on WHY each question is good to ask. Use markdown format.`;
+
+      const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
+      setAskFeedback(aiResponse);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to generate questions. Please try again.");
+    } finally {
+      setIsGeneratingAsk(false);
+    }
+  };
+
+  const handleGetAskFeedback = async () => {
+    if (!askText.trim()) return;
+    setIsGeneratingAsk(true);
+    setAskFeedback(null);
+    try {
+      const trackName = selectedTrack === "custom" ? (customTrack || "Custom") : CAREER_TRACKS[selectedTrack].name;
+      const roleName = selectedTrack === "custom" ? (customRole || "Candidate") : selectedRole;
+      
+      const prompt = `You are an expert political campaign recruiter and AI career coach. The user is interviewing for a "${roleName}" role in the "${trackName}" track.
+      
+The candidate plans to ask the interviewer these questions:
+"${askText}"
+
+Provide constructive feedback. Highlight which questions are strong and why, suggest improvements or rephrasing for any weak ones, and point out any red flags. Use markdown format.`;
+
+      const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
+      setAskFeedback(aiResponse);
+    } catch (error) {
+      console.error(error);
+      toast.error("Failed to get feedback. Please try again.");
+    } finally {
+      setIsGeneratingAsk(false);
+    }
+  };
+
   const loadPastSession = (session) => {
     // Attempt to match track
     const trackEntry = Object.entries(CAREER_TRACKS).find(([_, t]) => t.name === session.track);
     if (trackEntry) {
       setSelectedTrack(trackEntry[0]);
+      setSelectedRole(session.role_title);
+      setSelectedQuestion(session.question);
+    } else {
+      setSelectedTrack("custom");
+      setCustomTrack(session.track);
+      setCustomRole(session.role_title);
+      setCustomQuestion(session.question);
     }
-    setSelectedRole(session.role_title);
-    setSelectedQuestion(session.question);
     setResponseText(session.response_text);
     setCurrentFeedback(session.ai_feedback);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -157,6 +230,22 @@ Keep your tone encouraging and professional.`;
         
         {/* Main Practice Area */}
         <div className="lg:col-span-2 space-y-6">
+          {/* Modes */}
+          <div className="flex items-center gap-4 border-b border-black/10 pb-4">
+            <button 
+              onClick={() => setPracticeMode("answer")}
+              className={`font-bold pb-2 border-b-2 transition-colors ${practiceMode === "answer" ? "border-[#144fd9] text-[#144fd9]" : "border-transparent text-black/50 hover:text-black"}`}
+            >
+              Answering Questions
+            </button>
+            <button 
+              onClick={() => setPracticeMode("ask")}
+              className={`font-bold pb-2 border-b-2 transition-colors ${practiceMode === "ask" ? "border-[#144fd9] text-[#144fd9]" : "border-transparent text-black/50 hover:text-black"}`}
+            >
+              Asking Questions
+            </button>
+          </div>
+
           {/* Settings */}
           <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm flex flex-col md:flex-row gap-4">
             <div className="flex-1">
@@ -169,30 +258,59 @@ Keep your tone encouraging and professional.`;
                   {Object.entries(CAREER_TRACKS).map(([k, v]) => (
                     <SelectItem key={k} value={k}>{v.name}</SelectItem>
                   ))}
+                  <SelectItem value="custom">Other / Custom</SelectItem>
                 </SelectContent>
               </Select>
+              {selectedTrack === "custom" && (
+                <Input 
+                  value={customTrack}
+                  onChange={e => setCustomTrack(e.target.value)}
+                  placeholder="e.g. Data & Analytics"
+                  className="mt-2 bg-black/[0.02]"
+                />
+              )}
             </div>
             <div className="flex-1">
               <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-1 block">Target Role</label>
-              <Select value={selectedRole} onValueChange={setSelectedRole}>
-                <SelectTrigger>
-                  <SelectValue />
-                </SelectTrigger>
-                <SelectContent>
-                  {CAREER_TRACKS[selectedTrack].roles.map(r => (
-                    <SelectItem key={r} value={r}>{r}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
+              {selectedTrack === "custom" ? (
+                <Input 
+                  value={customRole}
+                  onChange={e => setCustomRole(e.target.value)}
+                  placeholder="e.g. Data Director"
+                  className="bg-black/[0.02]"
+                />
+              ) : (
+                <Select value={selectedRole} onValueChange={setSelectedRole}>
+                  <SelectTrigger>
+                    <SelectValue />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {CAREER_TRACKS[selectedTrack].roles.map(r => (
+                      <SelectItem key={r} value={r}>{r}</SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              )}
             </div>
           </div>
 
           {/* Question Selection */}
-          <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
-            <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Select a Question to Practice</label>
-            <div className="space-y-2">
-              {CAREER_TRACKS[selectedTrack].questions.map((q, i) => (
-                <button
+          {selectedTrack === "custom" ? (
+            <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
+              <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Custom Question</label>
+              <Input 
+                value={customQuestion}
+                onChange={e => setCustomQuestion(e.target.value)}
+                placeholder="Type the interview question you want to practice..."
+                className="bg-black/[0.02]"
+              />
+            </div>
+          ) : (
+            <div className="bg-white border border-black/10 rounded-2xl p-6 shadow-sm">
+              <label className="text-xs font-bold text-black/60 uppercase tracking-wider mb-3 block">Select a Question to Practice</label>
+              <div className="space-y-2">
+                {CAREER_TRACKS[selectedTrack].questions.map((q, i) => (
+                  <button
                   key={i}
                   onClick={() => {
                     setSelectedQuestion(q);
