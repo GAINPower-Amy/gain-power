@@ -35,13 +35,18 @@ export default function Home() {
       {/* Top Front Page Section */}
       <div className="bg-[#fdfdfc] border-b border-slate-200 shadow-sm pt-8 pb-12">
         <div className="max-w-[1400px] mx-auto px-4 sm:px-6">
-          <header className="text-center mb-10 border-b-[6px] border-slate-900 pb-8">
-            <h1 className="text-5xl md:text-6xl font-black text-slate-900 uppercase tracking-tighter font-serif">The Daily Front Page</h1>
-            <p className="text-slate-500 mt-3 font-semibold tracking-widest uppercase text-sm">The Intelligence Hub for the Democracy Talent Ecosystem</p>
-            <div className="flex justify-between items-center mt-8 text-xs font-bold text-slate-400 uppercase tracking-widest border-t-2 border-slate-900 pt-3">
-              <span>Vol. 1</span>
+          <header className="mb-12 pb-8 flex flex-col md:flex-row md:items-end justify-between gap-6 border-b border-slate-200">
+            <div>
+              <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold uppercase tracking-wider mb-4">
+                <span className="relative flex h-2 w-2"><span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span><span className="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span></span>
+                Daily Intelligence
+              </div>
+              <h1 className="text-4xl md:text-5xl font-black text-slate-900 tracking-tight">The Front Page</h1>
+              <p className="text-slate-500 mt-2 text-lg">The operating system for the democracy talent ecosystem.</p>
+            </div>
+            <div className="flex flex-col md:items-end text-sm text-slate-500 font-medium">
               <span>{new Date().toLocaleDateString('en-US', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}</span>
-              <span>Washington, D.C. & Everywhere</span>
+              <span className="text-slate-400">Curated for Democracy Professionals</span>
             </div>
           </header>
 

@@ -15,27 +15,29 @@ export default function FrontPageNewsRail({ briefs }) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-5 pb-2 border-b-[3px] border-slate-900">
-        <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight font-serif">What's Happening</h2>
-        <Zap className="w-5 h-5 text-red-600 fill-red-600" />
+      <div className="flex items-center gap-2 mb-6">
+        <div className="p-1.5 bg-orange-100 text-orange-600 rounded-lg">
+          <Zap className="w-4 h-4" />
+        </div>
+        <h2 className="text-lg font-bold text-slate-900 tracking-tight">The Briefing</h2>
       </div>
       
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         {items.map(item => (
-          <div key={item.id} className="group cursor-pointer pb-6 border-b border-slate-200 last:border-0">
-            <div className="flex items-center gap-2 mb-2">
-              <span className="text-[10px] font-bold uppercase tracking-wider text-white bg-red-600 px-2 py-0.5 rounded-sm">{item.category_label}</span>
+          <div key={item.id} className="group cursor-pointer p-4 bg-white border border-slate-100 rounded-2xl hover:border-blue-200 hover:shadow-sm transition-all">
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <span className="text-[10px] font-bold uppercase tracking-wider text-orange-600 bg-orange-50 px-2 py-0.5 rounded-md">{item.category_label}</span>
               {item.timestamp && (
-                <span className="text-[10px] text-slate-400 font-medium uppercase tracking-wider">
+                <span className="text-[10px] text-slate-400 font-medium">
                   {formatDistanceToNow(new Date(item.timestamp), { addSuffix: true })}
                 </span>
               )}
             </div>
-            <h3 className="text-[15px] font-bold text-slate-800 leading-snug group-hover:text-blue-700 transition-colors font-serif">
+            <h3 className="text-sm font-semibold text-slate-800 leading-snug group-hover:text-blue-700 transition-colors">
               {item.headline}
             </h3>
             {item.cta_label && (
-              <Link to={item.cta_destination || '#'} className="inline-flex items-center gap-1 mt-3 text-xs font-bold text-slate-900 group-hover:text-blue-700 transition-colors border-b border-slate-300 pb-0.5">
+              <Link to={item.cta_destination || '#'} className="inline-flex items-center gap-1 mt-3 text-xs font-semibold text-blue-600 group-hover:text-blue-800 transition-colors">
                 {item.cta_label} <ArrowRight className="w-3 h-3" />
               </Link>
             )}

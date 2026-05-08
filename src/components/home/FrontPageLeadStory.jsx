@@ -19,30 +19,30 @@ export default function FrontPageLeadStory({ story }) {
 
   return (
     <article className="group flex flex-col h-full">
-      <div className="text-center md:text-left mb-6">
-        <span className="text-xs font-bold text-blue-700 uppercase tracking-widest mb-3 block border-b-2 border-blue-700 inline-block pb-1">
+      <div className="mb-8">
+        <span className="inline-block px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold uppercase tracking-wider mb-4">
           {data.category}
         </span>
-        <h2 className="text-4xl md:text-5xl font-black text-slate-900 leading-[1.1] mb-5 font-serif tracking-tight">
+        <h2 className="text-3xl md:text-5xl font-black text-slate-900 leading-[1.15] mb-4 tracking-tight">
           {data.title}
         </h2>
-        <p className="text-lg text-slate-600 leading-relaxed mb-6 font-serif">
+        <p className="text-lg md:text-xl text-slate-600 leading-relaxed mb-8">
           {data.subtitle}
         </p>
         
-        <div className="flex flex-col md:flex-row items-center justify-between pt-6 border-t border-slate-200 mb-6">
-          <div className="flex items-center gap-3 mb-4 md:mb-0">
-            <div className="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-sm font-bold text-slate-600">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-blue-100 to-indigo-100 flex items-center justify-center text-sm font-bold text-blue-700 border border-blue-200">
               {data.author?.charAt(0) || "E"}
             </div>
-            <div className="text-left text-xs">
-              <span className="block font-bold text-slate-900 uppercase tracking-wider">{data.author}</span>
-              <span className="text-slate-500 uppercase tracking-widest">{data.publish_date ? format(new Date(data.publish_date), 'MMM d, yyyy') : 'Recently'}</span>
+            <div className="text-left">
+              <span className="block font-semibold text-slate-900 text-sm">{data.author}</span>
+              <span className="text-slate-500 text-xs">{data.publish_date ? format(new Date(data.publish_date), 'MMM d, yyyy') : 'Recently'}</span>
             </div>
           </div>
           
-          <Link to={data.cta_destination || '#'} className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-slate-900 text-white rounded-full text-sm font-bold hover:bg-blue-700 transition-colors w-full md:w-auto">
-            {data.cta_label || "Read Story"} <ArrowRight className="w-4 h-4" />
+          <Link to={data.cta_destination || '#'} className="inline-flex items-center justify-center gap-2 px-6 py-2.5 bg-[#144fd9] text-white rounded-xl text-sm font-semibold hover:bg-blue-800 transition-all shadow-sm hover:shadow w-full sm:w-auto">
+            {data.cta_label || "Read Analysis"} <ArrowRight className="w-4 h-4" />
           </Link>
         </div>
       </div>

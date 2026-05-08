@@ -12,27 +12,29 @@ export default function FrontPageFeaturedVoices({ voices }) {
 
   return (
     <div className="flex flex-col h-full">
-      <div className="flex items-center justify-between mb-5 pb-2 border-b-[3px] border-slate-900">
-        <h2 className="text-xl font-black text-slate-900 uppercase tracking-tight font-serif">Featured Voices</h2>
-        <UserCheck className="w-5 h-5 text-blue-700" />
+      <div className="flex items-center gap-2 mb-6">
+        <div className="p-1.5 bg-indigo-100 text-indigo-600 rounded-lg">
+          <UserCheck className="w-4 h-4" />
+        </div>
+        <h2 className="text-lg font-bold text-slate-900 tracking-tight">Network Insights</h2>
       </div>
       
-      <div className="flex flex-col gap-6">
+      <div className="flex flex-col gap-4">
         {items.map((item, idx) => (
-          <div key={item.id || idx} className="bg-white border border-slate-200 p-6 rounded-2xl relative shadow-sm hover:shadow-md transition-shadow">
-            <Quote className="absolute top-4 right-4 w-10 h-10 text-slate-100" />
-            <div className="flex items-center gap-3 mb-5">
-              <img src={item.image_url || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"} alt={item.name} className="w-12 h-12 rounded-full object-cover shadow-sm border border-slate-200" />
+          <div key={item.id || idx} className="bg-white border border-slate-100 p-5 rounded-2xl relative shadow-sm hover:shadow hover:border-indigo-200 transition-all group">
+            <Quote className="absolute top-4 right-4 w-8 h-8 text-indigo-50 transition-colors group-hover:text-indigo-100" />
+            <div className="flex items-center gap-3 mb-4 relative z-10">
+              <img src={item.image_url || "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?q=80&w=100&auto=format&fit=crop"} alt={item.name} className="w-10 h-10 rounded-full object-cover shadow-sm border border-slate-200" />
               <div>
-                <h4 className="text-[15px] font-bold text-slate-900">{item.name}</h4>
-                <p className="text-[10px] font-bold text-blue-700 uppercase tracking-wider">{item.role}</p>
+                <h4 className="text-sm font-bold text-slate-900 leading-tight">{item.name}</h4>
+                <p className="text-xs font-medium text-slate-500">{item.role}</p>
               </div>
             </div>
-            <p className="text-[15px] text-slate-700 italic font-serif leading-relaxed mb-5 relative z-10">
+            <p className="text-sm text-slate-700 leading-relaxed mb-4 relative z-10">
               "{item.quote_or_insight}"
             </p>
             {item.cta_label && (
-              <Link to={item.cta_destination || '#'} className="block text-center text-xs font-bold text-slate-900 bg-slate-50 border border-slate-200 hover:border-slate-400 py-2.5 rounded-lg transition-colors uppercase tracking-wider">
+              <Link to={item.cta_destination || '#'} className="inline-flex w-full items-center justify-center text-xs font-semibold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 py-2 rounded-xl transition-colors">
                 {item.cta_label}
               </Link>
             )}
