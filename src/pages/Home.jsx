@@ -117,9 +117,9 @@ export default function Home() {
       </section>
 
       {/* WHAT DO YOU WANT TO DO SECTION */}
-      <section className="py-20 bg-white border-b border-gray-100">
+      <section className="py-12 bg-white border-b border-gray-100">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-16">
+          <div className="text-center mb-10">
             <p className="text-[#144fd9] text-[10px] font-bold tracking-widest uppercase mb-4">Start Here</p>
             <h2 className="text-3xl md:text-4xl font-black text-[#1a1a1a] tracking-tight uppercase mb-4">
               What do you want to do?
