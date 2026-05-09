@@ -1,293 +1,294 @@
 import React from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
+import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar } from 'lucide-react';
+import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
+import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
-import { ArrowRight, Calendar, MapPin, Briefcase, BookOpen } from 'lucide-react';
-import moment from 'moment';
 
 export default function Home() {
-  const { data: latestPosts = [] } = useQuery({
-    queryKey: ['latest-posts-home'],
-    queryFn: async () => {
-      try {
-        return await base44.entities.Post.filter({ status: 'published' }, '-created_date', 4);
-      } catch (err) {
-        // Fallback to ThoughtLeadership if Post entity isn't what we want
-        return await base44.entities.ThoughtLeadership.filter({ status: 'published' }, '-published_at', 4);
-      }
-    },
+  const navigate = useNavigate();
+  
+  const { data: jobs = [] } = useQuery({
+    queryKey: ['home_jobs'],
+    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-published_at', 4),
   });
 
   const { data: events = [] } = useQuery({
-    queryKey: ['upcoming-events-home'],
-    queryFn: async () => {
-      try {
-        return await base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4);
-      } catch (err) {
-        return [];
-      }
-    },
+    queryKey: ['home_events'],
+    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4),
   });
 
-  const { data: jobs = [] } = useQuery({
-    queryKey: ['latest-jobs-home'],
-    queryFn: async () => {
-      try {
-        return await base44.entities.Job.filter({ status: 'published' }, '-published_at', 4);
-      } catch (err) {
-        return [];
-      }
-    },
-  });
+  const handleSearch = (e) => {
+    e.preventDefault();
+    const q = e.target.search.value;
+    if (q) navigate(`/Directory?q=${encodeURIComponent(q)}`);
+  };
 
   return (
-    <div className="bg-white min-h-screen pb-0">
-      <PageMeta title="GAIN Power | The Civic Talent Network" />
-      
-      {/* 1. HERO SECTION */}
-      <section className="relative bg-black text-white py-32 overflow-hidden">
-        {/* Background image based on screenshot */}
-        <div className="absolute inset-0 z-0">
+    <div className="bg-white min-h-screen">
+      <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
+
+      {/* HERO SECTION */}
+      <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
+        {/* Background Image */}
+        <div className="absolute inset-0 opacity-40">
           <img 
-            src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/201ac1036_BASE44GAINPOWERAPPcovermockup.png" 
-            alt="Hero Background" 
-            className="w-full h-full object-cover opacity-30"
+            src="https://images.unsplash.com/photo-1542361345-89e58247f2d5?q=80&w=2940&auto=format&fit=crop" 
+            alt="Protest background" 
+            className="w-full h-full object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
         </div>
+        
+        <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="max-w-3xl">
+            <p className="text-[#12ccf7] text-xs font-bold tracking-widest uppercase mb-4">
+              A Professional Network for Pro-Democracy Leaders
+            </p>
+            <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-[1.05] mb-6 uppercase">
+              Organize.<br />
+              Mobilize.<br />
+              Win.<br />
+              <span className="text-[#12ccf7]">Gain Power.</span>
+            </h1>
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10 max-w-2xl">
+              Build relationships, share knowledge, and discover career opportunities in campaigns and advocacy.
+            </p>
+            
+            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 max-w-2xl mb-16">
+              <div className="relative flex-1">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" />
+                <input 
+                  type="text" 
+                  name="search"
+                  placeholder="Search jobs, organizations, or people..." 
+                  className="w-full pl-12 pr-4 py-4 rounded-full bg-white/90 focus:bg-white text-black placeholder:text-black/40 border-none outline-none focus:ring-2 focus:ring-[#12ccf7]"
+                />
+              </div>
+              <button type="submit" className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm transition-colors whitespace-nowrap">
+                Search
+              </button>
+            </form>
 
-        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
-          <p className="text-[#12ccf7] text-xs font-bold uppercase tracking-[0.2em] mb-4">A Professional Network for Pro-Democracy Leaders</p>
-          <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1] mb-6 max-w-3xl uppercase">
-            Organize.<br/>Mobilize. Win.<br/><span className="text-[#12ccf7]">Gain Power.</span>
-          </h1>
-          <p className="text-lg text-white/80 max-w-2xl mb-8 leading-relaxed font-medium">
-            GAIN Power is a networking platform for progressive professionals. We connect talent, organizations, and campaigns to build political power and win elections.
-          </p>
-
-          <div className="flex bg-white/10 p-2 rounded-full max-w-2xl mb-16 backdrop-blur-sm border border-white/20">
-            <input 
-              type="text" 
-              placeholder="Search jobs, organizations, people..." 
-              className="flex-1 bg-transparent text-white px-4 outline-none placeholder:text-white/50"
-            />
-            <Link to="/Directory" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
-              Search
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/20">
-            <div>
-              <p className="text-4xl font-black text-[#12ccf7] mb-1">195K+</p>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Members</p>
-              <p className="text-[10px] text-white/40 mt-1">Progressive professionals</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-[#bffa30] mb-1">6,000+</p>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Organizations</p>
-              <p className="text-[10px] text-white/40 mt-1">Campaigns and nonprofits</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-[#48f1d0] mb-1">50</p>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Communities</p>
-              <p className="text-[10px] text-white/40 mt-1">State & Issue specific networks</p>
-            </div>
-            <div>
-              <p className="text-4xl font-black text-[#eb00b0] mb-1">32K+</p>
-              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Jobs Posted</p>
-              <p className="text-[10px] text-white/40 mt-1">All-time career opportunities</p>
+            {/* Metrics */}
+            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/20">
+              <div>
+                <p className="text-3xl font-black text-[#12ccf7] mb-1">105k+</p>
+                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
+                  <Users className="w-4 h-4 text-[#12ccf7]" /> Networks
+                </div>
+              </div>
+              <div>
+                <p className="text-3xl font-black text-[#12ccf7] mb-1">6,000+</p>
+                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
+                  <Briefcase className="w-4 h-4 text-[#bffa30]" /> Placements
+                </div>
+              </div>
+              <div>
+                <p className="text-3xl font-black text-[#12ccf7] mb-1">50</p>
+                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
+                  <Building2 className="w-4 h-4 text-[#eb00b0]" /> Campaigns
+                </div>
+              </div>
+              <div>
+                <p className="text-3xl font-black text-[#12ccf7] mb-1">22k+</p>
+                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
+                  <BookOpen className="w-4 h-4 text-[#48f1d0]" /> Directory
+                </div>
+              </div>
             </div>
           </div>
         </div>
       </section>
 
-      {/* 2. FEATURED STRIP */}
+      {/* FEATURED STRIP */}
       <FeaturedStrip />
 
-      {/* 3. FEATURED ORGANIZATIONS */}
+      {/* FEATURED ORGANIZATIONS */}
       <FeaturedOrganizationsCarousel />
 
-      {/* 4. JOBS AND EVENTS COLUMNS */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
-        <div className="grid md:grid-cols-2 gap-12">
+      {/* JOBS & EVENTS */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           
-          {/* JOBS COLUMN */}
+          {/* JOBS */}
           <div>
-            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Career Center</p>
-                <h2 className="text-2xl font-black uppercase tracking-tight">Jobs</h2>
-              </div>
-              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#12ccf7] hover:text-black transition-colors mb-1">
+            <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Jobs</h2>
+              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
                 All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-            
             <div className="space-y-4">
-              {jobs.map((job) => (
-                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 border border-black/10 rounded-xl hover:border-[#12ccf7]/50 hover:shadow-md transition-all">
-                  <div className="w-12 h-12 bg-black/5 rounded-lg flex items-center justify-center shrink-0 border border-black/5 overflow-hidden">
-                    {job.org_logo ? <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" /> : <Briefcase className="w-6 h-6 text-black/20" />}
+              {jobs.map(job => (
+                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
+                  <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                    {job.org_logo ? (
+                      <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
+                    ) : (
+                      <Briefcase className="w-6 h-6 text-slate-400" />
+                    )}
                   </div>
-                  <div>
-                    <h3 className="font-bold text-sm leading-snug hover:text-[#144fd9] transition-colors">{job.title}</h3>
-                    <p className="text-xs text-black/60 font-medium mt-1">{job.org_name}</p>
-                    <div className="flex items-center gap-3 mt-2 text-[10px] text-black/40 uppercase tracking-wider font-bold">
-                      <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {job.location_text || 'Remote'}</span>
-                    </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-base text-slate-900 line-clamp-1">{job.title}</h3>
+                    <p className="text-sm text-slate-500">{job.org_name}</p>
+                    <p className="text-xs text-slate-400 mt-1">{job.location_text}</p>
                   </div>
+                  {job.featured && (
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-1 rounded">
+                      Featured
+                    </span>
+                  )}
                 </Link>
               ))}
               {jobs.length === 0 && (
-                <div className="text-sm text-black/50 p-4 border border-black/5 rounded-xl bg-black/5">No recent jobs available.</div>
+                <div className="text-slate-500 text-sm py-8 text-center border border-dashed border-slate-200 rounded-xl">
+                  No jobs currently available.
+                </div>
               )}
             </div>
           </div>
 
-          {/* EVENTS COLUMN */}
+          {/* EVENTS */}
           <div>
-            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
-              <div>
-                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Community Calendar</p>
-                <h2 className="text-2xl font-black uppercase tracking-tight">Events</h2>
-              </div>
-              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#eb00b0] hover:text-black transition-colors mb-1">
+            <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Events</h2>
+              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
                 All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
-
             <div className="space-y-4">
-              {events.map((event) => (
-                <Link key={event.id} to={`/EventDetail?id=${event.id}`} className="flex items-start gap-4 p-4 border border-black/10 rounded-xl hover:border-[#eb00b0]/50 hover:shadow-md transition-all">
-                  <div className="w-12 h-12 bg-[#eb00b0]/10 text-[#eb00b0] rounded-lg flex flex-col items-center justify-center shrink-0 border border-[#eb00b0]/20">
-                    <span className="text-[10px] font-bold uppercase">{moment(event.start_datetime).format('MMM')}</span>
-                    <span className="text-lg font-black leading-none">{moment(event.start_datetime).format('D')}</span>
+              {events.map(event => (
+                <Link key={event.id} to={`/EventDetail?id=${event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
+                  <div className="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
+                    <span className="text-[10px] font-bold uppercase text-red-500 bg-red-50 w-full py-0.5">
+                      {moment(event.start_datetime).format('MMM')}
+                    </span>
+                    <span className="text-lg font-black text-slate-900 mt-0.5">
+                      {moment(event.start_datetime).format('D')}
+                    </span>
                   </div>
-                  <div>
-                    <h3 className="font-bold text-sm leading-snug hover:text-[#eb00b0] transition-colors line-clamp-2">{event.title}</h3>
-                    <p className="text-xs text-black/60 font-medium mt-1">{event.org_name || 'GAIN Power'}</p>
-                    <div className="flex items-center gap-3 mt-2 text-[10px] text-black/40 uppercase tracking-wider font-bold">
-                      <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {moment(event.start_datetime).format('h:mm A')}</span>
-                    </div>
+                  <div className="flex-1">
+                    <h3 className="font-bold text-base text-slate-900 line-clamp-2">{event.title}</h3>
+                    <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                      <Calendar className="w-3 h-3" /> {moment(event.start_datetime).format('h:mm A')}
+                    </p>
                   </div>
                 </Link>
               ))}
               {events.length === 0 && (
-                <div className="text-sm text-black/50 p-4 border border-black/5 rounded-xl bg-black/5">No upcoming events available.</div>
+                <div className="text-slate-500 text-sm py-8 text-center border border-dashed border-slate-200 rounded-xl">
+                  No upcoming events.
+                </div>
               )}
             </div>
           </div>
-
+          
         </div>
       </section>
 
-      {/* 5. LATEST POSTS */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
-        <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
-          <div>
-            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">From The Community</p>
-            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Latest Posts</h2>
-          </div>
-          <Link to="/Posts" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
-            View All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
-          </Link>
-        </div>
-        
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-          {latestPosts.map((post) => (
-            <Link key={post.id} to={`/PostDetail?id=${post.id}`} className="group flex flex-col h-full bg-white border border-black/10 rounded-xl overflow-hidden hover:border-[#12ccf7]/50 hover:shadow-lg transition-all">
-              {post.featured_image ? (
-                <div className="aspect-[16/9] overflow-hidden bg-black/5">
-                  <img src={post.featured_image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                </div>
-              ) : (
-                <div className="aspect-[16/9] bg-gradient-to-br from-black/5 to-black/10 flex items-center justify-center">
-                  <BookOpen className="w-8 h-8 text-black/20" />
-                </div>
-              )}
-              <div className="p-4 flex-1 flex flex-col">
-                <h3 className="font-bold text-sm leading-snug line-clamp-3 group-hover:text-[#144fd9] transition-colors mb-3">{post.title}</h3>
-                <div className="mt-auto pt-3 border-t border-black/5 flex items-center justify-between">
-                  <span className="text-[10px] font-bold text-black/40 uppercase tracking-wider">
-                    {post.created_date ? moment(post.created_date).fromNow() : ''}
-                  </span>
-                  <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#12ccf7] transition-colors" />
-                </div>
-              </div>
-            </Link>
-          ))}
-          {latestPosts.length === 0 && (
-            <div className="col-span-4 text-sm text-black/50 p-8 border border-black/5 rounded-xl bg-black/5 text-center">No posts available.</div>
-          )}
-        </div>
-      </section>
+      {/* LATEST POSTS */}
+      <ThoughtLeadershipFeed />
 
-      {/* 6. NEWSLETTERS */}
+      {/* NEWSLETTERS */}
       <NewsletterFeed />
 
-      {/* 7. BUILD YOUR SKILLS BANNER */}
-      <section className="bg-black text-white mt-24 py-20">
+      {/* CTA SECTION */}
+      <section className="bg-black text-white py-24 mt-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <div className="grid md:grid-cols-2 gap-12 items-center">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <div>
-              <p className="text-[#bffa30] text-xs font-bold uppercase tracking-[0.2em] mb-4">Level Up Your Career</p>
-              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-[1.1] mb-6">
-                Build Your Skills.<br/>Expand Your Impact.
-              </h2>
-              <p className="text-white/70 mb-8 leading-relaxed max-w-md">
-                Access premium political campaign trainings, strategic playbooks, and exclusive mentorship from top industry veterans.
+              <p className="text-[#bffa30] text-xs font-bold tracking-widest uppercase mb-4">
+                Grow Your Career
               </p>
-              <div className="flex gap-4">
-                <Link to="/LearningDashboard" className="bg-[#bffa30] text-black px-8 py-3.5 rounded-full font-black text-sm uppercase tracking-wider hover:bg-white transition-colors">
-                  View Trainings
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-6">
+                Build Your Skills.<br />
+                Expand Your Impact.
+              </h2>
+              <p className="text-white/70 text-lg mb-10 max-w-md">
+                Get access to high-impact jobs, tools, and training. Join our network of progressive professionals.
+              </p>
+              <div className="flex flex-wrap gap-4">
+                <Link to="/Resources" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#a5e020] transition-colors">
+                  View All Resources
                 </Link>
-                <Link to="/OfficeHours" className="bg-transparent border border-white/20 text-white px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors">
-                  Find a Mentor
+                <Link to="/LearningDashboard" className="bg-white/10 text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/20 transition-colors border border-white/20">
+                  Explore Trainings
                 </Link>
               </div>
             </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
-                <h3 className="font-bold text-lg mb-2 text-[#12ccf7]">Strategic Playbooks</h3>
-                <p className="text-xs text-white/50 leading-relaxed">Download guides and templates from winning campaigns.</p>
+            <div className="grid grid-cols-2 gap-8 lg:border-l lg:border-white/10 lg:pl-16">
+              <div>
+                <h3 className="text-white/50 text-[10px] font-bold uppercase tracking-widest mb-6">For Professionals</h3>
+                <ul className="space-y-4">
+                  <li><Link to="/Directory" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Directory</Link></li>
+                  <li><Link to="/Jobs" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Find a Job</Link></li>
+                  <li><Link to="/Events" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Events</Link></li>
+                </ul>
               </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
-                <h3 className="font-bold text-lg mb-2 text-[#eb00b0]">Video Courses</h3>
-                <p className="text-xs text-white/50 leading-relaxed">Learn at your own pace with expert-led training sessions.</p>
-              </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
-                <h3 className="font-bold text-lg mb-2 text-[#48f1d0]">Live Workshops</h3>
-                <p className="text-xs text-white/50 leading-relaxed">Join interactive sessions with industry leaders.</p>
-              </div>
-              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
-                <h3 className="font-bold text-lg mb-2 text-[#ffaffc]">1:1 Coaching</h3>
-                <p className="text-xs text-white/50 leading-relaxed">Get personalized advice for your career path.</p>
+              <div>
+                <h3 className="text-white/50 text-[10px] font-bold uppercase tracking-widest mb-6">For Organizations</h3>
+                <ul className="space-y-4">
+                  <li><Link to="/JobProducts" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Post a Job</Link></li>
+                  <li><Link to="/SubmitResource" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Host Training</Link></li>
+                  <li><Link to="/Join" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Join Directory</Link></li>
+                </ul>
               </div>
             </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
+             <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
+               <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                 <p className="text-white font-bold text-lg">Find your next role.</p>
+               </div>
+             </div>
+             <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
+               <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                 <p className="text-white font-bold text-lg">Connect with leaders.</p>
+               </div>
+             </div>
+             <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
+               <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
+                 <p className="text-white font-bold text-lg">Master new skills.</p>
+               </div>
+             </div>
           </div>
         </div>
       </section>
 
-      {/* 8. STRONGER EMPLOYERS BANNER */}
-      <section className="bg-[#12ccf7] py-16">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8">
-          <div>
-            <p className="text-black/60 text-xs font-bold uppercase tracking-[0.2em] mb-2">For Organizations & Campaigns</p>
-            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-black mb-4">
-              Stronger Employers. Stronger Campaigns.
-            </h2>
-            <p className="text-black/80 font-medium max-w-2xl">
-              Post jobs, find vetted vendors, connect with top talent, and build your organization's brand on GAIN Power.
-            </p>
+      {/* STRONGER EMPLOYERS BANNER */}
+      <section className="bg-[#12ccf7] py-12">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-6 text-center md:text-left">
+          <div className="flex items-center gap-4">
+            <div className="w-12 h-12 bg-black rounded-lg flex items-center justify-center shrink-0">
+              <Briefcase className="w-6 h-6 text-white" />
+            </div>
+            <div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-black mb-1">
+                Stronger Employers. Stronger Campaigns.
+              </h3>
+              <p className="text-black/80 font-medium text-sm">
+                Join GAIN Power's employer network to recruit top progressive talent.
+              </p>
+            </div>
           </div>
-          <Link to="/Directory" className="bg-black text-white px-8 py-4 rounded-full font-black text-sm uppercase tracking-wider hover:bg-black/80 transition-colors whitespace-nowrap shadow-lg">
-            Create Org Profile
-          </Link>
+          <div className="flex items-center gap-4">
+            <Link to="/JobProducts" className="bg-black text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-black/80 transition-colors">
+              Post a Job
+            </Link>
+            <Link to="/WhyListYourOrg" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/90 transition-colors">
+              Learn More
+            </Link>
+          </div>
         </div>
       </section>
     </div>
