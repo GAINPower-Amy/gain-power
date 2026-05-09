@@ -47,6 +47,11 @@ const NAV_ITEMS = [
     { label: "Digital Marketplace", path: "/DigitalMarketplace" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards & Programs", path: "/Awards" }
+  ]},
+  { label: "About", children: [
+    { label: "About GAIN Power", path: "/About" },
+    { label: "Help Center", path: "/Help" },
+    { label: "Contact Us", path: "/Contact" }
   ]}
 ];
 
@@ -205,14 +210,14 @@ export default function Layout({ children, currentPageName }) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center gap-1 transition-colors">
-                      For Organizations <ChevronDown className="w-3 h-3" />
+                      Employers <ChevronDown className="w-3 h-3" />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-[600px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
                     <div className="grid grid-cols-2 gap-8">
                       {/* Left Column - Tools */}
                       <div>
-                        <h3 className="font-bold text-sm text-black mb-4">Org Tools</h3>
+                        <h3 className="font-bold text-sm text-black mb-4">Employer Tools</h3>
                         <div className="space-y-4">
                           <Link to="/DirectoryConsultants" className="flex items-start gap-3 group">
                             <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition-colors">
@@ -285,6 +290,15 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
+              {!isAuth ? (
+                <Link to="/Join" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors mr-2">
+                  Join GAIN
+                </Link>
+              ) : (
+                <Link to="/JobProducts" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors mr-2">
+                  Post a Job
+                </Link>
+              )}
               {isAuth && <NotificationBell user={user} />}
               {isAuth && <MessageNotificationBell user={user} />}
               {isAuth && (
