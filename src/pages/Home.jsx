@@ -16,7 +16,7 @@ export default function Home() {
 
   const heroVideos = [
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
-    // You can upload more videos and we'll add them to this list!
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/1289b8cae_IMG_15231.mov",
   ];
 
   const handleVideoEnded = () => {
@@ -55,7 +55,7 @@ export default function Home() {
               muted
               playsInline
               onEnded={handleVideoEnded}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-cover object-center"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
