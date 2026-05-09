@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -12,6 +12,16 @@ import NewsletterFeed from '@/components/home/NewsletterFeed';
 
 export default function Home() {
   const navigate = useNavigate();
+  const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+
+  const heroVideos = [
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
+    // You can upload more videos and we'll add them to this list!
+  ];
+
+  const handleVideoEnded = () => {
+    setCurrentVideoIndex((prev) => (prev + 1) % heroVideos.length);
+  };
   
   const { data: jobs = [] } = useQuery({
     queryKey: ['home_jobs'],
@@ -37,14 +47,17 @@ export default function Home() {
       <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 opacity-40">
-          <video 
-            src="https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov" 
-            autoPlay
-            loop
-            muted
-            playsInline
-            className="w-full h-full object-cover"
-          />
+          {heroVideos.length > 0 && (
+            <video 
+              key={currentVideoIndex}
+              src={heroVideos[currentVideoIndex]} 
+              autoPlay
+              muted
+              playsInline
+              onEnded={handleVideoEnded}
+              className="w-full h-full object-cover"
+            />
+          )}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
         </div>
         
