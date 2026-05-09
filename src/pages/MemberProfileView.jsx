@@ -226,8 +226,9 @@ export default function MemberProfileView() {
           {/* Intro Card */}
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
             {/* Cover Image Placeholder */}
-            <div className="h-32 sm:h-48 bg-slate-300 relative">
-              <img src="https://images.unsplash.com/photo-1579548122080-c35fd6820ceb?q=80&w=2940&auto=format&fit=crop" alt="Cover" className="w-full h-full object-cover opacity-80" />
+            <div className="h-32 sm:h-48 bg-black relative">
+              <img src="https://images.unsplash.com/photo-1579548122080-c35fd6820ceb?q=80&w=2940&auto=format&fit=crop" alt="Cover" className="w-full h-full object-cover opacity-40 mix-blend-overlay grayscale" />
+              <div className="absolute inset-0 bg-gradient-to-r from-[#12ccf7]/30 via-transparent to-[#eb00b0]/30"></div>
             </div>
             
             <div className="px-6 pb-6 relative">
@@ -242,15 +243,15 @@ export default function MemberProfileView() {
                 <div className="flex gap-2 mt-4">
                   {isOwnProfile ? (
                     <Link to={createPageUrl("MemberProfileEdit")}>
-                      <Button variant="outline" className="rounded-full font-semibold border-slate-500 text-slate-600 hover:bg-slate-50 hover:border-slate-600"><Edit className="w-4 h-4 mr-1.5" /> Edit profile</Button>
+                      <Button variant="outline" className="rounded-full font-semibold border-black/20 text-black hover:bg-black/5 hover:border-black/40"><Edit className="w-4 h-4 mr-1.5" /> Edit profile</Button>
                     </Link>
                   ) : (
                     <>
-                      <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} />
-                      <Button variant="outline" className="rounded-full font-semibold border-blue-600 text-blue-600 hover:bg-blue-50" onClick={() => setShowMessageModal(true)}>
+                      <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} className="bg-black text-white hover:bg-black/80" />
+                      <Button variant="outline" className="rounded-full font-semibold border-[#eb00b0] text-[#eb00b0] hover:bg-[#eb00b0]/10" onClick={() => setShowMessageModal(true)}>
                         Message
                       </Button>
-                      <Button variant={isFollowing ? "outline" : "default"} className={`rounded-full font-semibold ${!isFollowing ? "bg-blue-600 hover:bg-blue-700 text-white" : "border-slate-500 text-slate-600 hover:bg-slate-50"}`} onClick={handleFollow}>
+                      <Button variant={isFollowing ? "outline" : "default"} className={`rounded-full font-semibold ${!isFollowing ? "bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black" : "border-black/20 text-black hover:bg-black/5"}`} onClick={handleFollow}>
                         {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
                       </Button>
                     </>
@@ -279,25 +280,25 @@ export default function MemberProfileView() {
                 
                 {profile.location && (
                   <p className="text-sm text-slate-500 mb-3">
-                    {profile.location} <span className="mx-1">·</span> <span className="text-blue-600 font-semibold cursor-pointer hover:underline">Contact info</span>
+                    {profile.location} <span className="mx-1">·</span> <span className="text-[#144fd9] font-semibold cursor-pointer hover:underline">Contact info</span>
                   </p>
                 )}
 
                 {/* Contact info reveals */}
                 <div className="flex flex-wrap gap-x-4 gap-y-2 mb-4">
                   {(isOwnProfile || (isConnection && profile.show_email_to_connections)) && (
-                    <a href={`mailto:${profile.user_email}`} className="text-sm text-slate-600 hover:text-blue-600 flex items-center gap-1.5">
+                    <a href={`mailto:${profile.user_email}`} className="text-sm text-slate-600 hover:text-[#144fd9] flex items-center gap-1.5">
                       <Mail className="w-4 h-4" /> {profile.user_email}
                     </a>
                   )}
                   {profile.phone_number && (isOwnProfile || (isConnection && profile.show_phone_to_connections)) && (
-                    <a href={`tel:${profile.phone_number}`} className="text-sm text-slate-600 hover:text-blue-600 flex items-center gap-1.5">
+                    <a href={`tel:${profile.phone_number}`} className="text-sm text-slate-600 hover:text-[#144fd9] flex items-center gap-1.5">
                       <Phone className="w-4 h-4" /> {profile.phone_number}
                     </a>
                   )}
                 </div>
                 
-                <div className="flex items-center gap-2 text-sm text-blue-600 font-semibold">
+                <div className="flex items-center gap-2 text-sm text-[#144fd9] font-semibold">
                   <span>{connections.length > 500 ? '500+' : connections.length} connections</span>
                 </div>
               </div>
@@ -343,10 +344,27 @@ export default function MemberProfileView() {
             </div>
           )}
 
+          {/* Values Highlight Card */}
+          {values.length > 0 && (
+            <div className="bg-gradient-to-r from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 rounded-xl border border-[#12ccf7]/20 p-6">
+              <h2 className="text-xl font-bold mb-4 text-[#1a1a1a] flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#12ccf7]"></span> My Core Values
+              </h2>
+              <div className="flex flex-wrap gap-2">
+                {values.map(([key, label]) => (
+                  <Badge key={key} className="bg-white text-black border border-black/10 text-sm font-semibold px-3 py-1.5 rounded-full shadow-sm">
+                    {label}
+                  </Badge>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Involvement Card */}
           {profile.democracy_involvement && (
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-xl font-bold mb-4">Involvement in Democracy & Advocacy</h2>
+            <div className="bg-white rounded-xl border border-slate-200 p-6 relative overflow-hidden">
+              <div className="absolute top-0 left-0 w-1 h-full bg-[#eb00b0]"></div>
+              <h2 className="text-xl font-bold mb-4 text-[#1a1a1a]">Involvement in Democracy & Advocacy</h2>
               <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap"><TextWithMentions text={profile.democracy_involvement} /></p>
             </div>
           )}
@@ -362,7 +380,7 @@ export default function MemberProfileView() {
                       {org.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <span className="font-bold text-slate-400">{org.org_name?.[0]}</span>}
                     </Link>
                     <div>
-                      <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="font-bold text-base hover:text-blue-600 hover:underline">{org.org_name}</Link>
+                      <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="font-bold text-base hover:text-[#144fd9] hover:underline">{org.org_name}</Link>
                       <p className="text-sm text-slate-600">{org.org_type?.replace(/_/g, ' ')}</p>
                     </div>
                   </div>
@@ -405,25 +423,13 @@ export default function MemberProfileView() {
 
         {/* Right Column (Sidebar) */}
         <div className="space-y-4">
-          {/* Values Card */}
-          {values.length > 0 && (
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-base font-bold mb-4">Values</h2>
-              <div className="flex flex-wrap gap-2">
-                {values.map(([key, label]) => (
-                  <Badge key={key} className="bg-green-50 text-green-700 border-green-200 text-xs font-semibold px-2 py-1 rounded-md">{label}</Badge>
-                ))}
-              </div>
-            </div>
-          )}
-
           {/* Social Links Card */}
           <div className="bg-white rounded-xl border border-slate-200 p-6">
             <h2 className="text-base font-bold mb-4">Social Links</h2>
             <div className="flex flex-col gap-3">
               {profile.linkedin_url && (
-                <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 group">
-                  <Linkedin className="w-5 h-5 text-slate-400 group-hover:text-blue-600" /> LinkedIn
+                <a href={profile.linkedin_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
+                  <Linkedin className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" /> LinkedIn
                 </a>
               )}
               {profile.twitter_url && (
@@ -432,23 +438,23 @@ export default function MemberProfileView() {
                 </a>
               )}
               {profile.facebook_url && (
-                <a href={profile.facebook_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 group">
-                  <Facebook className="w-5 h-5 text-slate-400 group-hover:text-blue-600" /> Facebook
+                <a href={profile.facebook_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
+                  <Facebook className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" /> Facebook
                 </a>
               )}
               {profile.instagram_url && (
-                <a href={profile.instagram_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-pink-600 group">
-                  <Instagram className="w-5 h-5 text-slate-400 group-hover:text-pink-600" /> Instagram
+                <a href={profile.instagram_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#eb00b0] group">
+                  <Instagram className="w-5 h-5 text-slate-400 group-hover:text-[#eb00b0]" /> Instagram
                 </a>
               )}
               {profile.bluesky_url && (
-                <a href={profile.bluesky_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-500 group">
-                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-blue-500" /> Bluesky
+                <a href={profile.bluesky_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#12ccf7] group">
+                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#12ccf7]" /> Bluesky
                 </a>
               )}
               {profile.website_url && (
-                <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-blue-600 group">
-                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-blue-600" /> Website
+                <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
+                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" /> Website
                 </a>
               )}
             </div>
