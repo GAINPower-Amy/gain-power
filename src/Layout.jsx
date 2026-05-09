@@ -21,7 +21,6 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Home", page: "Home" },
   { label: "Community & Networking", children: [
     { label: "Activity Feed", path: "/ActivityFeed" },
     { label: "People", path: "/People" },
