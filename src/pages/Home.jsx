@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
-import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar } from 'lucide-react';
+import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar, Zap } from 'lucide-react';
 import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
@@ -72,60 +72,118 @@ export default function Home() {
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
           <div className="max-w-3xl">
-            <p className="text-[#12ccf7] text-xs font-bold tracking-widest uppercase mb-4">
-              A Professional Network for Pro-Democracy Leaders
-            </p>
+            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 mb-6">
+              <span className="w-2 h-2 rounded-full bg-[#12ccf7]"></span>
+              <span className="text-[#12ccf7] text-[10px] font-bold tracking-widest uppercase">
+                Leadership Network for Democracy
+              </span>
+            </div>
+            
             <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-[1.05] mb-6 uppercase">
               Organize.<br />
-              Mobilize.<br />
-              Win.<br />
+              Mobilize. Win.<br />
               <span className="text-[#12ccf7]">Gain Power.</span>
             </h1>
-            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-10 max-w-2xl">
-              Build relationships, share knowledge, and discover career opportunities in campaigns and advocacy.
+            
+            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl font-medium">
+              The professional network and hiring platform for progressive organizations, campaigns, unions, and firms.
             </p>
             
-            <form onSubmit={handleSearch} className="flex flex-col sm:flex-row gap-3 max-w-2xl mb-16">
-              <div className="relative flex-1">
-                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" />
+            <div className="flex flex-wrap gap-4 mb-12">
+              <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90 transition-colors">
+                Post a Job
+              </Link>
+              <Link to="/DirectoryConsultants" className="bg-[#eb00b0] text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#eb00b0]/90 transition-colors">
+                Find a Consultant
+              </Link>
+            </div>
+            
+            <form onSubmit={handleSearch} className="flex items-center max-w-2xl mb-16 bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">
+              <div className="flex-1 flex items-center pl-4">
+                <Search className="w-5 h-5 text-white/40 mr-3 shrink-0" />
                 <input 
                   type="text" 
                   name="search"
-                  placeholder="Search jobs, organizations, or people..." 
-                  className="w-full pl-12 pr-4 py-4 rounded-full bg-white/90 focus:bg-white text-black placeholder:text-black/40 border-none outline-none focus:ring-2 focus:ring-[#12ccf7]"
+                  placeholder="Search orgs, jobs, services..." 
+                  className="w-full bg-transparent text-white placeholder:text-white/40 border-none outline-none focus:ring-0"
                 />
               </div>
-              <button type="submit" className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm transition-colors whitespace-nowrap">
+              <button type="submit" className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs transition-colors whitespace-nowrap ml-2">
                 Search
               </button>
             </form>
+          </div>
+        </div>
+      </section>
 
-            {/* Metrics */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/20">
-              <div>
-                <p className="text-3xl font-black text-[#12ccf7] mb-1">105k+</p>
-                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
-                  <Users className="w-4 h-4 text-[#12ccf7]" /> Networks
-                </div>
+      {/* WHAT DO YOU WANT TO DO SECTION */}
+      <section className="py-20 bg-white border-b border-gray-100">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
+          <div className="text-center mb-16">
+            <p className="text-[#144fd9] text-[10px] font-bold tracking-widest uppercase mb-4">Start Here</p>
+            <h2 className="text-3xl md:text-4xl font-black text-[#1a1a1a] tracking-tight uppercase mb-4">
+              What do you want to do?
+            </h2>
+            <p className="text-lg text-gray-500 font-medium">
+              Connect, hire, and build with the progressive ecosystem.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            {/* Find Talent Card */}
+            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#12ccf7]/10 text-[#12ccf7] flex items-center justify-center mb-6">
+                <Users className="w-6 h-6" />
               </div>
-              <div>
-                <p className="text-3xl font-black text-[#12ccf7] mb-1">6,000+</p>
-                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
-                  <Briefcase className="w-4 h-4 text-[#bffa30]" /> Placements
-                </div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Talent</h3>
+              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+                Search for progressive professionals and future hires.
+              </p>
+              <Link to="/People" className="w-full py-3.5 px-4 rounded-xl bg-[#12ccf7]/10 text-[#12ccf7] font-bold text-xs uppercase tracking-wider hover:bg-[#12ccf7]/20 transition-colors">
+                Browse Talent
+              </Link>
+            </div>
+
+            {/* Find Jobs Card */}
+            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#bffa30]/20 text-black flex items-center justify-center mb-6">
+                <Briefcase className="w-6 h-6 text-black" />
               </div>
-              <div>
-                <p className="text-3xl font-black text-[#12ccf7] mb-1">50</p>
-                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
-                  <Building2 className="w-4 h-4 text-[#eb00b0]" /> Campaigns
-                </div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Jobs</h3>
+              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+                Explore roles across campaigns, advocacy, and firms.
+              </p>
+              <Link to="/Jobs" className="w-full py-3.5 px-4 rounded-xl bg-[#bffa30]/20 text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bffa30]/40 transition-colors">
+                Browse Jobs
+              </Link>
+            </div>
+
+            {/* Hire Vendors Card */}
+            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#eb00b0]/10 text-[#eb00b0] flex items-center justify-center mb-6">
+                <Building2 className="w-6 h-6" />
               </div>
-              <div>
-                <p className="text-3xl font-black text-[#12ccf7] mb-1">22k+</p>
-                <div className="flex items-center gap-2 text-white/60 text-xs font-bold uppercase tracking-wider">
-                  <BookOpen className="w-4 h-4 text-[#48f1d0]" /> Directory
-                </div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Hire Vendors</h3>
+              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+                Find consultants, tech, and services for your work.
+              </p>
+              <Link to="/DirectoryConsultants" className="w-full py-3.5 px-4 rounded-xl bg-[#eb00b0]/10 text-[#eb00b0] font-bold text-xs uppercase tracking-wider hover:bg-[#eb00b0]/20 transition-colors">
+                Browse Services
+              </Link>
+            </div>
+
+            {/* Build Profile Card */}
+            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#144fd9]/10 text-[#144fd9] flex items-center justify-center mb-6">
+                <Zap className="w-6 h-6" />
               </div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Build Profile</h3>
+              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+                Get discovered, apply faster, and connect your work.
+              </p>
+              <Link to="/CandidateProfile" className="w-full py-3.5 px-4 rounded-xl bg-[#144fd9]/10 text-[#144fd9] font-bold text-xs uppercase tracking-wider hover:bg-[#144fd9]/20 transition-colors">
+                Update Profile
+              </Link>
             </div>
           </div>
         </div>
