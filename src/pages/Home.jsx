@@ -3,215 +3,229 @@ import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
 import { Link } from 'react-router-dom';
-import { format } from 'date-fns';
-import { ChevronRight, Briefcase, Users } from 'lucide-react';
+import { Briefcase, Users, BookOpen, ArrowRight, PlayCircle, Star, Compass, Zap, Quote } from 'lucide-react';
 
 export default function Home() {
-  const { data: leadStories } = useQuery({
-    queryKey: ['lead_stories'],
-    queryFn: () => base44.entities.EditorialStory.filter({ status: 'published', homepage_placement: 'lead_story' }, '-priority', 1),
+  const { data: stories } = useQuery({
+    queryKey: ['editorial_stories'],
+    queryFn: () => base44.entities.EditorialStory.filter({ status: 'published' }, '-priority', 4),
     initialData: []
   });
 
-  const { data: belowFoldStories } = useQuery({
-    queryKey: ['below_fold_stories'],
-    queryFn: () => base44.entities.EditorialStory.filter({ status: 'published', homepage_placement: 'below_fold' }, '-priority', 4),
-    initialData: []
-  });
-
-  const { data: briefItems } = useQuery({
-    queryKey: ['daily_briefs'],
-    queryFn: () => base44.entities.DailyBriefItem.filter({ status: 'published' }, '-priority', 5),
-    initialData: []
-  });
-
-  const { data: featuredVoices } = useQuery({
-    queryKey: ['featured_voices'],
-    queryFn: () => base44.entities.FeaturedVoice.filter({ status: 'published' }, '-priority', 3),
+  const { data: advisors } = useQuery({
+    queryKey: ['featured_advisors'],
+    queryFn: () => base44.entities.AdvisorProfile.filter({ status: 'approved' }, '-created_date', 4),
     initialData: []
   });
 
   const { data: jobs } = useQuery({
     queryKey: ['featured_jobs'],
-    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-published_at', 5),
+    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-published_at', 6),
     initialData: []
   });
 
-  const today = format(new Date(), 'EEEE, MMMM d, yyyy');
-
-  const leadStory = leadStories[0];
-
   return (
-    <div className="bg-[#f9f8f6] min-h-screen text-slate-900 font-serif pb-20">
-      <PageMeta title="GAIN Power | The Intelligence Hub" />
+    <div className="bg-slate-50 min-h-screen pb-24">
+      <PageMeta title="GAIN Power | The Civic Talent Network" />
       
-      {/* Newspaper Header */}
-      <header className="max-w-[1400px] mx-auto px-4 sm:px-6 pt-12 pb-6">
-        <div className="border-b-4 border-black pb-6 text-center">
-          <h1 className="text-6xl md:text-8xl font-black uppercase tracking-tighter mb-4 font-serif">
-            The Intelligence Hub
+      {/* HERO SECTION */}
+      <section className="bg-white border-b border-slate-200 pt-20 pb-24 text-center">
+        <div className="max-w-[900px] mx-auto px-4 sm:px-6">
+          <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.1] mb-6">
+            The modern ecosystem for <span className="text-[#144fd9]">democracy professionals.</span>
           </h1>
-          <div className="flex justify-between items-center border-t border-b border-black py-2 mt-4 text-sm font-bold uppercase tracking-widest font-sans">
-            <span>Vol. 1</span>
-            <span>{today}</span>
-            <span>Democracy's Front Page</span>
+          <p className="text-xl text-slate-500 leading-relaxed mb-10 max-w-2xl mx-auto">
+            Find high-impact jobs, connect with expert advisors, access strategic trainings, and build your career in progressive politics and advocacy.
+          </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link to="/Jobs" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#144fd9] text-white rounded-full text-base font-bold hover:bg-blue-800 transition-all shadow-sm w-full sm:w-auto">
+              <Briefcase className="w-5 h-5" /> Explore Jobs
+            </Link>
+            <Link to="/OfficeHours" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border border-slate-200 text-slate-700 rounded-full text-base font-bold hover:bg-slate-50 transition-all shadow-sm w-full sm:w-auto">
+              <Users className="w-5 h-5 text-emerald-500" /> Find an Advisor
+            </Link>
           </div>
         </div>
-      </header>
+      </section>
 
-      <main className="max-w-[1400px] mx-auto px-4 sm:px-6">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-          
-          {/* Left Column: The Daily Brief & Jobs */}
-          <div className="lg:col-span-3 space-y-8">
-            <div className="border-t-2 border-black pt-4">
-              <h2 className="text-xl font-black uppercase mb-4 font-sans tracking-tight">The Daily Brief</h2>
-              <div className="space-y-6">
-                {(briefItems.length > 0 ? briefItems : [1,2,3]).map((item, i) => {
-                  const isPlaceholder = typeof item === 'number';
-                  return (
-                    <div key={i} className="border-b border-slate-300 pb-4 last:border-0">
-                      <span className="text-xs font-bold text-red-700 uppercase font-sans">{isPlaceholder ? "Breaking" : item.category_label}</span>
-                      <h3 className="text-md font-bold mt-1 leading-snug">
-                        {isPlaceholder ? "New organizing tactics sweeping the midwest ahead of midterms." : item.headline}
-                      </h3>
-                    </div>
-                  );
-                })}
-              </div>
+      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 space-y-24">
+        
+        {/* FEATURED JOBS */}
+        <section>
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-3">
+              <div className="bg-blue-100 p-2 rounded-xl"><Briefcase className="w-6 h-6 text-blue-600" /></div>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Featured Opportunities</h2>
             </div>
+            <Link to="/Jobs" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
+              View Job Board <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {(jobs.length > 0 ? jobs : [1, 2, 3, 4, 5, 6]).map((item, i) => {
+              const isPlaceholder = typeof item === 'number';
+              const job = isPlaceholder ? {
+                id: i,
+                title: "Senior Campaign Manager",
+                org_name: "Progressive Victory Fund",
+                location_text: "Washington, DC",
+                compensation_range: "$80,000 - $100,000"
+              } : item;
 
-            <div className="border-t-2 border-black pt-4 bg-slate-100 p-4">
-              <h2 className="text-xl font-black uppercase mb-4 font-sans tracking-tight flex items-center gap-2">
-                <Briefcase className="w-5 h-5" /> Hot Jobs
-              </h2>
-              <div className="space-y-4">
-                {(jobs.length > 0 ? jobs : [1,2,3]).map((job, i) => {
-                  const isPlaceholder = typeof job === 'number';
-                  return (
-                    <div key={i} className="border-b border-slate-300 pb-3 last:border-0">
-                      <Link to={isPlaceholder ? "/Jobs" : `/job/${job.id}`}>
-                        <h3 className="font-bold text-sm leading-tight hover:underline cursor-pointer">
-                          {isPlaceholder ? "Senior Digital Strategist" : job.title}
-                        </h3>
-                        <p className="text-xs text-slate-600 font-sans mt-1">
-                          {isPlaceholder ? "Progressive Victory Fund" : job.org_name}
-                        </p>
-                      </Link>
+              return (
+                <Link key={job.id} to={isPlaceholder ? "#" : `/job/${job.id}`} className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-md hover:border-blue-200 transition-all group">
+                  <div className="flex items-start justify-between mb-4">
+                    <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                      {job.org_logo ? <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" /> : <Briefcase className="w-6 h-6 text-slate-400" />}
                     </div>
-                  );
-                })}
+                    {job.featured && <Star className="w-5 h-5 text-amber-400 fill-amber-400" />}
+                  </div>
+                  <h3 className="font-bold text-slate-900 text-lg mb-1 group-hover:text-blue-600 transition-colors line-clamp-1">{job.title}</h3>
+                  <p className="text-slate-500 text-sm font-medium mb-4">{job.org_name}</p>
+                  <div className="flex flex-col gap-2 text-xs text-slate-500">
+                    <div className="flex items-center gap-2"><Compass className="w-4 h-4" /> {job.location_text || "Remote"}</div>
+                    <div className="flex items-center gap-2"><Zap className="w-4 h-4" /> {job.compensation_range || "Salary negotiable"}</div>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          <Link to="/Jobs" className="sm:hidden mt-6 flex items-center justify-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 py-3 rounded-xl">
+            View All Jobs <ArrowRight className="w-4 h-4" />
+          </Link>
+        </section>
+
+        {/* FEATURED ADVISORS */}
+        <section>
+          <div className="flex items-center justify-between mb-8">
+            <div className="flex items-center gap-3">
+              <div className="bg-emerald-100 p-2 rounded-xl"><Users className="w-6 h-6 text-emerald-600" /></div>
+              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Expert Advisors</h2>
+            </div>
+            <Link to="/OfficeHours" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-800 transition-colors">
+              Browse Office Hours <ArrowRight className="w-4 h-4" />
+            </Link>
+          </div>
+          
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {(advisors.length > 0 ? advisors : [1, 2, 3, 4]).map((adv, i) => {
+              const isPlaceholder = typeof adv === 'number';
+              const advisor = isPlaceholder ? {
+                id: i,
+                full_name: `Advisor ${i}`,
+                title: "Senior Director",
+                organization: "Progressive Org",
+                expertise_areas: ["Organizing", "Digital"],
+                advisor_type: i % 2 === 0 ? "paid_coach" : "free_advice"
+              } : adv;
+
+              return (
+                <Link key={advisor.id} to={isPlaceholder ? "#" : `/advisor/${advisor.id}`} className="bg-white border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all group flex flex-col h-full">
+                  <div className="flex items-center gap-4 mb-4">
+                    <div className="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 shrink-0 overflow-hidden">
+                      {advisor.headshot ? (
+                        <img src={advisor.headshot} alt={advisor.full_name} className="w-full h-full object-cover" />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold text-lg">
+                          {advisor.full_name?.[0]}
+                        </div>
+                      )}
+                    </div>
+                    <div>
+                      <h3 className="font-bold text-sm text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-1">{advisor.full_name}</h3>
+                      <p className="text-[11px] font-medium text-slate-500 line-clamp-1">{advisor.title}</p>
+                    </div>
+                  </div>
+                  <div className="flex flex-wrap gap-1.5 mb-5">
+                    {advisor.expertise_areas?.slice(0, 2).map(exp => (
+                      <span key={exp} className="text-[10px] bg-slate-50 text-slate-600 px-2 py-1 rounded border border-slate-100">{exp}</span>
+                    ))}
+                  </div>
+                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
+                    <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded ${advisor.advisor_type === "paid_coach" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
+                      {advisor.advisor_type === "paid_coach" ? "Pro Coach" : "Free Advice"}
+                    </span>
+                    <span className="text-xs font-semibold text-emerald-600 group-hover:text-emerald-800 transition-colors flex items-center gap-1">
+                      Book <ArrowRight className="w-3 h-3" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+          <Link to="/OfficeHours" className="sm:hidden mt-6 flex items-center justify-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-800 transition-colors bg-emerald-50 py-3 rounded-xl">
+            Browse Office Hours <ArrowRight className="w-4 h-4" />
+          </Link>
+        </section>
+
+        {/* CORE PLATFORM AREAS */}
+        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="bg-slate-900 rounded-3xl p-10 text-white relative overflow-hidden group">
+            <div className="relative z-10">
+              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
+                <BookOpen className="w-6 h-6 text-pink-400" />
               </div>
-              <Link to="/Jobs" className="block text-center text-xs font-bold uppercase mt-4 hover:underline font-sans">
-                View All Opportunities →
+              <h2 className="text-2xl font-bold mb-3">Learning Hub & Trainings</h2>
+              <p className="text-slate-400 mb-8 max-w-sm">Access exclusive playbooks, webinars, and skill-building resources to level up your campaign expertise.</p>
+              <Link to="/LearningDashboard" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-900 rounded-full text-sm font-bold hover:bg-slate-100 transition-colors">
+                Explore Trainings <ArrowRight className="w-4 h-4" />
               </Link>
             </div>
           </div>
-
-          {/* Center Column: Lead Story */}
-          <div className="lg:col-span-6 border-l border-r border-slate-300 px-0 lg:px-8">
-            {leadStory ? (
-              <article>
-                <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4">
-                  {leadStory.title}
-                </h1>
-                <p className="text-xl text-slate-700 mb-6 italic">
-                  {leadStory.subtitle}
-                </p>
-                {leadStory.featured_image && (
-                  <div className="mb-6">
-                    <img src={leadStory.featured_image} alt={leadStory.title} className="w-full grayscale hover:grayscale-0 transition-all duration-700 border border-slate-300 p-1" />
-                    <p className="text-xs text-right mt-2 text-slate-500 font-sans uppercase">Photography / GAIN Power</p>
-                  </div>
-                )}
-                <div className="prose prose-slate font-serif max-w-none text-lg">
-                  {leadStory.body ? <p>{leadStory.body.substring(0, 500)}...</p> : <p>The landscape of political organizing is shifting dramatically as new technologies and grassroots strategies merge. Campaigns are finding that traditional methods must be augmented with hyper-targeted digital outreach to maintain engagement...</p>}
-                </div>
-                <Link to="/ThoughtLeadership" className="inline-flex items-center text-sm font-bold uppercase mt-6 hover:underline font-sans">
-                  Read Full Investigation <ChevronRight className="w-4 h-4" />
-                </Link>
-              </article>
-            ) : (
-              <article>
-                <h1 className="text-4xl md:text-5xl font-black leading-tight mb-4">
-                  The Future of Progressive Infrastructure
-                </h1>
-                <p className="text-xl text-slate-700 mb-6 italic">
-                  How a new generation of operatives is reshaping the way campaigns are run, from local school boards to national races.
-                </p>
-                <div className="mb-6 bg-slate-200 aspect-[4/3] flex items-center justify-center border border-slate-300 p-1">
-                  <span className="text-slate-400 font-sans uppercase text-sm font-bold">Lead Image Placement</span>
-                </div>
-                <div className="prose prose-slate font-serif max-w-none text-lg">
-                  <p>The landscape of political organizing is shifting dramatically as new technologies and grassroots strategies merge. Campaigns are finding that traditional methods must be augmented with hyper-targeted digital outreach to maintain engagement...</p>
-                </div>
-                <Link to="/ThoughtLeadership" className="inline-flex items-center text-sm font-bold uppercase mt-6 hover:underline font-sans">
-                  Read Full Investigation <ChevronRight className="w-4 h-4" />
-                </Link>
-              </article>
-            )}
-
-            {/* Below the Fold Stories */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-12 border-t-2 border-black pt-8">
-              {(belowFoldStories.length > 0 ? belowFoldStories.slice(0,2) : [1,2]).map((story, i) => {
-                const isPlaceholder = typeof story === 'number';
-                return (
-                  <article key={i}>
-                    {(!isPlaceholder && story.featured_image) ? (
-                      <img src={story.featured_image} className="w-full h-40 object-cover grayscale mb-3" alt=""/>
-                    ) : (
-                      <div className="w-full h-40 bg-slate-200 mb-3 grayscale"></div>
-                    )}
-                    <h3 className="text-2xl font-bold leading-tight mb-2 hover:underline cursor-pointer">
-                      <Link to="/ThoughtLeadership">
-                        {isPlaceholder ? "Fundraising in the Digital Age: What Works Now" : story.title}
-                      </Link>
-                    </h3>
-                    <p className="text-sm text-slate-700 line-clamp-3">
-                      {isPlaceholder ? "An analysis of Q3 reports shows a surprising trend in small-dollar donations across competitive districts." : story.subtitle}
-                    </p>
-                  </article>
-                );
-              })}
+          <div className="bg-white border border-slate-200 rounded-3xl p-10 relative overflow-hidden group hover:border-slate-300 transition-colors">
+            <div className="relative z-10">
+              <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
+                <Users className="w-6 h-6 text-indigo-600" />
+              </div>
+              <h2 className="text-2xl font-bold mb-3 text-slate-900">Ecosystem Directory</h2>
+              <p className="text-slate-500 mb-8 max-w-sm">Discover and connect with progressive organizations, political vendors, and nonprofits across the country.</p>
+              <Link to="/Directory" className="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 text-slate-900 rounded-full text-sm font-bold hover:bg-slate-200 transition-colors">
+                Search Directory <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
           </div>
+        </section>
 
-          {/* Right Column: Featured Voices */}
-          <div className="lg:col-span-3 space-y-8">
-            <div className="border-t-2 border-black pt-4">
-              <h2 className="text-xl font-black uppercase mb-4 font-sans tracking-tight flex items-center gap-2">
-                <Users className="w-5 h-5" /> Voices
-              </h2>
-              <div className="space-y-8">
-                {(featuredVoices.length > 0 ? featuredVoices : [1,2,3]).map((voice, i) => {
-                  const isPlaceholder = typeof voice === 'number';
-                  return (
-                    <div key={i} className="text-center border-b border-slate-300 pb-6 last:border-0">
-                      <div className="w-24 h-24 mx-auto bg-slate-200 rounded-full mb-4 overflow-hidden grayscale border-2 border-white outline outline-1 outline-slate-300">
-                        {(!isPlaceholder && voice.image_url) && <img src={voice.image_url} alt="" className="w-full h-full object-cover"/>}
-                      </div>
-                      <p className="text-lg italic font-medium leading-snug mb-3">
-                        "{isPlaceholder ? "The most important work happens between election cycles, not just during them." : voice.quote_or_insight}"
-                      </p>
-                      <h4 className="font-bold text-sm uppercase font-sans">{isPlaceholder ? "Jane Doe" : voice.name}</h4>
-                      <p className="text-xs text-slate-500 font-sans">{isPlaceholder ? "Veteran Strategist" : voice.role}</p>
-                    </div>
-                  );
-                })}
+        {/* ECOSYSTEM STORIES (Simplified) */}
+        {stories.length > 0 && (
+          <section className="border-t border-slate-200 pt-16">
+            <div className="flex items-center justify-between mb-8">
+              <div className="flex items-center gap-3">
+                <div className="bg-purple-100 p-2 rounded-xl"><Quote className="w-6 h-6 text-purple-600" /></div>
+                <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Ecosystem Intelligence</h2>
               </div>
+              <Link to="/ThoughtLeadership" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-purple-600 hover:text-purple-800 transition-colors">
+                Read More <ArrowRight className="w-4 h-4" />
+              </Link>
             </div>
             
-            <div className="bg-black text-white p-6 text-center">
-              <h3 className="text-xl font-bold uppercase font-sans mb-2">Need Expert Guidance?</h3>
-              <p className="text-sm text-slate-300 mb-4 font-sans">Connect with seasoned professionals for 1-on-1 coaching.</p>
-              <Link to="/OfficeHours" className="inline-block bg-white text-black font-bold uppercase font-sans text-xs px-6 py-3 hover:bg-slate-200 transition-colors">
-                Book Office Hours
-              </Link>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+              {stories.slice(0, 3).map((story, i) => (
+                <Link key={story.id || i} to="/ThoughtLeadership" className="group flex flex-col h-full">
+                  <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-slate-100 border border-slate-200 relative">
+                    {story.featured_image ? (
+                      <img src={story.featured_image} alt={story.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center text-slate-400"><BookOpen className="w-8 h-8" /></div>
+                    )}
+                    {story.homepage_placement === 'lead_story' && (
+                      <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors">
+                        <PlayCircle className="w-12 h-12 text-white/90 shadow-sm" />
+                      </div>
+                    )}
+                  </div>
+                  <div className="flex-1">
+                    <span className="inline-block text-purple-600 bg-purple-50 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider mb-3">{story.category || "Insight"}</span>
+                    <h3 className="text-lg font-bold text-slate-900 leading-snug group-hover:text-purple-600 transition-colors mb-2">{story.title}</h3>
+                    <p className="text-sm text-slate-500 line-clamp-2">{story.subtitle || story.body?.substring(0, 100)}</p>
+                  </div>
+                </Link>
+              ))}
             </div>
-          </div>
-          
-        </div>
-      </main>
+          </section>
+        )}
+      </div>
     </div>
   );
 }
