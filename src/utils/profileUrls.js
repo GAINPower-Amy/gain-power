@@ -10,5 +10,5 @@ export const getOrgUrl = (org) => {
 export const getMemberUrl = (profile) => {
   if (!profile) return '/MemberProfileView';
   // Use email as slug for members (clean, unique, editable)
-  return profile.user_email ? `/member/${encodeURIComponent(profile.user_email)}` : `/member/${profile.id}`;
+  return profile.user_email ? `/profile/${encodeURIComponent(profile.user_email)}` : `/profile/${profile.id}`;
 };

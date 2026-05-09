@@ -20,14 +20,15 @@ import {
 
 const NAV_ITEMS = [
   { label: "Front Page", page: "Home", icon: Globe },
-  { label: "Office Hours", path: "/OfficeHours", icon: Calendar },
-  { label: "Advisors", path: "/People", icon: Users },
+  { label: "Community", icon: Users, children: [
+    { label: "People", path: "/People" },
+    { label: "Advisors", path: "/People?tab=advisors" },
+    { label: "Organizations", path: "/Directory" }
+  ]},
+  { label: "Office Hours & Coaching", path: "/OfficeHours", icon: Calendar },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
   { label: "Trainings", path: "/LearningDashboard", icon: BookOpen },
   { label: "Resources", page: "Resources", icon: FileText },
-  { label: "Talent", path: "/People", icon: Users },
-  { label: "Coaching", path: "/OfficeHours", icon: Target },
-  { label: "Community", page: "Directory", icon: Building2 },
 ];
 
 export default function Layout({ children, currentPageName }) {

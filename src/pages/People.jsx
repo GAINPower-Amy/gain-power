@@ -1,7 +1,7 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
@@ -50,12 +50,25 @@ export default function People() {
     enabled: !!user,
   });
 
+  const { data: advisors = [] } = useQuery({
+    queryKey: ["approved-advisors"],
+    queryFn: () => base44.entities.AdvisorProfile.filter({ status: "approved" }, "-created_date", 500),
+    enabled: !!user,
+  });
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const viewMode = searchParams.get("tab") === "advisors" ? "advisors" : "all";
+
   const toggleValue = (key) => {
     setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
   };
 
   const filtered = useMemo(() => {
     let result = [...members];
+    if (viewMode === "advisors") {
+      const advisorEmails = new Set(advisors.map((a) => a.user_email));
+      result = result.filter((m) => advisorEmails.has(m.user_email));
+    }
     if (search.trim()) {
       const q = search.toLowerCase();
       result = result.filter((m) =>
@@ -86,7 +99,7 @@ export default function People() {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, skillFilter, employerFilter, activeValues]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, activeValues, viewMode, advisors]);
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
@@ -129,6 +142,21 @@ export default function People() {
         <Link to={createPageUrl("MemberProfileEdit")}>
           <Button variant="outline" size="sm" className="rounded-full">Edit My Profile</Button>
         </Link>
+      </div>
+
+      <div className="flex border-b border-black/10 mb-6 gap-6">
+        <button
+          onClick={() => setSearchParams({})}
+          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "all" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
+        >
+          All People
+        </button>
+        <button
+          onClick={() => setSearchParams({ tab: "advisors" })}
+          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "advisors" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
+        >
+          Advisors
+        </button>
       </div>
 
       {/* Search + Filters */}
@@ -234,7 +262,7 @@ export default function People() {
             const completion = isMe ? calculateProfileCompletion(member).score : null;
             const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
             return (
-            <Link key={member.id} to={`/member/${encodeURIComponent(member.user_email)}`}>
+            <Link key={member.id} to={`/profile/${encodeURIComponent(member.user_email)}`}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
                   <div className="relative shrink-0">

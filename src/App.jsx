@@ -174,7 +174,7 @@ const AuthenticatedApp = () => {
           {Pages.OrgProfile ? <Pages.OrgProfile /> : <div>Loading...</div>}
         </LayoutWrapper>
       } />
-      <Route path="/member/:slug" element={
+      <Route path="/profile/:slug" element={
         <LayoutWrapper currentPageName="MemberProfileView">
           {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
         </LayoutWrapper>
