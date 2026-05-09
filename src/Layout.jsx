@@ -28,6 +28,12 @@ const NAV_ITEMS = [
     { label: "Organizations", path: "/Directory" }
   ]},
   { label: "Jobs", page: "Jobs", icon: Briefcase },
+  { label: "Career Tools", icon: Monitor, children: [
+    { label: "AI Career Agent", path: "/CareerAgent" },
+    { label: "Interview Simulator", path: "/InterviewSimulator" },
+    { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
+    { label: "Career Path", path: "/CareerPath" }
+  ]},
 ];
 
 export default function Layout({ children, currentPageName }) {
