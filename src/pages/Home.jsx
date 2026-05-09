@@ -1,231 +1,295 @@
 import React from 'react';
+import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
-import { Link } from 'react-router-dom';
-import { Briefcase, Users, BookOpen, ArrowRight, PlayCircle, Star, Compass, Zap, Quote } from 'lucide-react';
+import FeaturedStrip from '@/components/home/FeaturedStrip';
+import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
+import NewsletterFeed from '@/components/home/NewsletterFeed';
+import { ArrowRight, Calendar, MapPin, Briefcase, BookOpen } from 'lucide-react';
+import moment from 'moment';
 
 export default function Home() {
-  const { data: stories } = useQuery({
-    queryKey: ['editorial_stories'],
-    queryFn: () => base44.entities.EditorialStory.filter({ status: 'published' }, '-priority', 4),
-    initialData: []
+  const { data: latestPosts = [] } = useQuery({
+    queryKey: ['latest-posts-home'],
+    queryFn: async () => {
+      try {
+        return await base44.entities.Post.filter({ status: 'published' }, '-created_date', 4);
+      } catch (err) {
+        // Fallback to ThoughtLeadership if Post entity isn't what we want
+        return await base44.entities.ThoughtLeadership.filter({ status: 'published' }, '-published_at', 4);
+      }
+    },
   });
 
-  const { data: advisors } = useQuery({
-    queryKey: ['featured_advisors'],
-    queryFn: () => base44.entities.AdvisorProfile.filter({ status: 'approved' }, '-created_date', 4),
-    initialData: []
+  const { data: events = [] } = useQuery({
+    queryKey: ['upcoming-events-home'],
+    queryFn: async () => {
+      try {
+        return await base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4);
+      } catch (err) {
+        return [];
+      }
+    },
   });
 
-  const { data: jobs } = useQuery({
-    queryKey: ['featured_jobs'],
-    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-published_at', 6),
-    initialData: []
+  const { data: jobs = [] } = useQuery({
+    queryKey: ['latest-jobs-home'],
+    queryFn: async () => {
+      try {
+        return await base44.entities.Job.filter({ status: 'published' }, '-published_at', 4);
+      } catch (err) {
+        return [];
+      }
+    },
   });
 
   return (
-    <div className="bg-slate-50 min-h-screen pb-24">
+    <div className="bg-white min-h-screen pb-0">
       <PageMeta title="GAIN Power | The Civic Talent Network" />
       
-      {/* HERO SECTION */}
-      <section className="bg-white border-b border-slate-200 pt-20 pb-24 text-center">
-        <div className="max-w-[900px] mx-auto px-4 sm:px-6">
-          <h1 className="text-5xl md:text-6xl font-black text-slate-900 tracking-tight leading-[1.1] mb-6">
-            The modern ecosystem for <span className="text-[#144fd9]">democracy professionals.</span>
+      {/* 1. HERO SECTION */}
+      <section className="relative bg-black text-white py-32 overflow-hidden">
+        {/* Background image based on screenshot */}
+        <div className="absolute inset-0 z-0">
+          <img 
+            src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/201ac1036_BASE44GAINPOWERAPPcovermockup.png" 
+            alt="Hero Background" 
+            className="w-full h-full object-cover opacity-30"
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent" />
+        </div>
+
+        <div className="relative z-10 max-w-6xl mx-auto px-4 sm:px-6">
+          <p className="text-[#12ccf7] text-xs font-bold uppercase tracking-[0.2em] mb-4">A Professional Network for Pro-Democracy Leaders</p>
+          <h1 className="text-5xl md:text-7xl font-black tracking-tight leading-[1] mb-6 max-w-3xl uppercase">
+            Organize.<br/>Mobilize. Win.<br/><span className="text-[#12ccf7]">Gain Power.</span>
           </h1>
-          <p className="text-xl text-slate-500 leading-relaxed mb-10 max-w-2xl mx-auto">
-            Find high-impact jobs, connect with expert advisors, access strategic trainings, and build your career in progressive politics and advocacy.
+          <p className="text-lg text-white/80 max-w-2xl mb-8 leading-relaxed font-medium">
+            GAIN Power is a networking platform for progressive professionals. We connect talent, organizations, and campaigns to build political power and win elections.
           </p>
-          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link to="/Jobs" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-[#144fd9] text-white rounded-full text-base font-bold hover:bg-blue-800 transition-all shadow-sm w-full sm:w-auto">
-              <Briefcase className="w-5 h-5" /> Explore Jobs
+
+          <div className="flex bg-white/10 p-2 rounded-full max-w-2xl mb-16 backdrop-blur-sm border border-white/20">
+            <input 
+              type="text" 
+              placeholder="Search jobs, organizations, people..." 
+              className="flex-1 bg-transparent text-white px-4 outline-none placeholder:text-white/50"
+            />
+            <Link to="/Directory" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+              Search
             </Link>
-            <Link to="/OfficeHours" className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-white border border-slate-200 text-slate-700 rounded-full text-base font-bold hover:bg-slate-50 transition-all shadow-sm w-full sm:w-auto">
-              <Users className="w-5 h-5 text-emerald-500" /> Find an Advisor
-            </Link>
+          </div>
+
+          {/* Stats */}
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 pt-8 border-t border-white/20">
+            <div>
+              <p className="text-4xl font-black text-[#12ccf7] mb-1">195K+</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Members</p>
+              <p className="text-[10px] text-white/40 mt-1">Progressive professionals</p>
+            </div>
+            <div>
+              <p className="text-4xl font-black text-[#bffa30] mb-1">6,000+</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Organizations</p>
+              <p className="text-[10px] text-white/40 mt-1">Campaigns and nonprofits</p>
+            </div>
+            <div>
+              <p className="text-4xl font-black text-[#48f1d0] mb-1">50</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Communities</p>
+              <p className="text-[10px] text-white/40 mt-1">State & Issue specific networks</p>
+            </div>
+            <div>
+              <p className="text-4xl font-black text-[#eb00b0] mb-1">32K+</p>
+              <p className="text-xs font-bold uppercase tracking-wider text-white/70">Jobs Posted</p>
+              <p className="text-[10px] text-white/40 mt-1">All-time career opportunities</p>
+            </div>
           </div>
         </div>
       </section>
 
-      <div className="max-w-[1200px] mx-auto px-4 sm:px-6 py-16 space-y-24">
-        
-        {/* FEATURED JOBS */}
-        <section>
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-              <div className="bg-blue-100 p-2 rounded-xl"><Briefcase className="w-6 h-6 text-blue-600" /></div>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Featured Opportunities</h2>
-            </div>
-            <Link to="/Jobs" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors">
-              View Job Board <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      {/* 2. FEATURED STRIP */}
+      <FeaturedStrip />
+
+      {/* 3. FEATURED ORGANIZATIONS */}
+      <FeaturedOrganizationsCarousel />
+
+      {/* 4. JOBS AND EVENTS COLUMNS */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
+        <div className="grid md:grid-cols-2 gap-12">
           
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {(jobs.length > 0 ? jobs : [1, 2, 3, 4, 5, 6]).map((item, i) => {
-              const isPlaceholder = typeof item === 'number';
-              const job = isPlaceholder ? {
-                id: i,
-                title: "Senior Campaign Manager",
-                org_name: "Progressive Victory Fund",
-                location_text: "Washington, DC",
-                compensation_range: "$80,000 - $100,000"
-              } : item;
-
-              return (
-                <Link key={job.id} to={isPlaceholder ? "#" : `/job/${job.id}`} className="bg-white border border-slate-200 rounded-2xl p-6 hover:shadow-md hover:border-blue-200 transition-all group">
-                  <div className="flex items-start justify-between mb-4">
-                    <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
-                      {job.org_logo ? <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" /> : <Briefcase className="w-6 h-6 text-slate-400" />}
-                    </div>
-                    {job.featured && <Star className="w-5 h-5 text-amber-400 fill-amber-400" />}
-                  </div>
-                  <h3 className="font-bold text-slate-900 text-lg mb-1 group-hover:text-blue-600 transition-colors line-clamp-1">{job.title}</h3>
-                  <p className="text-slate-500 text-sm font-medium mb-4">{job.org_name}</p>
-                  <div className="flex flex-col gap-2 text-xs text-slate-500">
-                    <div className="flex items-center gap-2"><Compass className="w-4 h-4" /> {job.location_text || "Remote"}</div>
-                    <div className="flex items-center gap-2"><Zap className="w-4 h-4" /> {job.compensation_range || "Salary negotiable"}</div>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-          <Link to="/Jobs" className="sm:hidden mt-6 flex items-center justify-center gap-1 text-sm font-semibold text-blue-600 hover:text-blue-800 transition-colors bg-blue-50 py-3 rounded-xl">
-            View All Jobs <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
-
-        {/* FEATURED ADVISORS */}
-        <section>
-          <div className="flex items-center justify-between mb-8">
-            <div className="flex items-center gap-3">
-              <div className="bg-emerald-100 p-2 rounded-xl"><Users className="w-6 h-6 text-emerald-600" /></div>
-              <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Expert Advisors</h2>
-            </div>
-            <Link to="/OfficeHours" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-800 transition-colors">
-              Browse Office Hours <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
-            {(advisors.length > 0 ? advisors : [1, 2, 3, 4]).map((adv, i) => {
-              const isPlaceholder = typeof adv === 'number';
-              const advisor = isPlaceholder ? {
-                id: i,
-                full_name: `Advisor ${i}`,
-                title: "Senior Director",
-                organization: "Progressive Org",
-                expertise_areas: ["Organizing", "Digital"],
-                advisor_type: i % 2 === 0 ? "paid_coach" : "free_advice"
-              } : adv;
-
-              return (
-                <Link key={advisor.id} to={isPlaceholder ? "#" : `/advisor/${advisor.id}`} className="bg-white border border-slate-200 rounded-2xl p-6 hover:border-emerald-300 hover:shadow-md transition-all group flex flex-col h-full">
-                  <div className="flex items-center gap-4 mb-4">
-                    <div className="w-14 h-14 rounded-full bg-slate-100 border border-slate-200 shrink-0 overflow-hidden">
-                      {advisor.headshot ? (
-                        <img src={advisor.headshot} alt={advisor.full_name} className="w-full h-full object-cover" />
-                      ) : (
-                        <div className="w-full h-full flex items-center justify-center text-slate-400 font-bold text-lg">
-                          {advisor.full_name?.[0]}
-                        </div>
-                      )}
-                    </div>
-                    <div>
-                      <h3 className="font-bold text-sm text-slate-900 group-hover:text-emerald-600 transition-colors line-clamp-1">{advisor.full_name}</h3>
-                      <p className="text-[11px] font-medium text-slate-500 line-clamp-1">{advisor.title}</p>
-                    </div>
-                  </div>
-                  <div className="flex flex-wrap gap-1.5 mb-5">
-                    {advisor.expertise_areas?.slice(0, 2).map(exp => (
-                      <span key={exp} className="text-[10px] bg-slate-50 text-slate-600 px-2 py-1 rounded border border-slate-100">{exp}</span>
-                    ))}
-                  </div>
-                  <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between">
-                    <span className={`text-[10px] font-bold uppercase px-2 py-1 rounded ${advisor.advisor_type === "paid_coach" ? "bg-amber-50 text-amber-700" : "bg-emerald-50 text-emerald-700"}`}>
-                      {advisor.advisor_type === "paid_coach" ? "Pro Coach" : "Free Advice"}
-                    </span>
-                    <span className="text-xs font-semibold text-emerald-600 group-hover:text-emerald-800 transition-colors flex items-center gap-1">
-                      Book <ArrowRight className="w-3 h-3" />
-                    </span>
-                  </div>
-                </Link>
-              );
-            })}
-          </div>
-          <Link to="/OfficeHours" className="sm:hidden mt-6 flex items-center justify-center gap-1 text-sm font-semibold text-emerald-600 hover:text-emerald-800 transition-colors bg-emerald-50 py-3 rounded-xl">
-            Browse Office Hours <ArrowRight className="w-4 h-4" />
-          </Link>
-        </section>
-
-        {/* CORE PLATFORM AREAS */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <div className="bg-slate-900 rounded-3xl p-10 text-white relative overflow-hidden group">
-            <div className="relative z-10">
-              <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center mb-6">
-                <BookOpen className="w-6 h-6 text-pink-400" />
+          {/* JOBS COLUMN */}
+          <div>
+            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Career Center</p>
+                <h2 className="text-2xl font-black uppercase tracking-tight">Jobs</h2>
               </div>
-              <h2 className="text-2xl font-bold mb-3">Learning Hub & Trainings</h2>
-              <p className="text-slate-400 mb-8 max-w-sm">Access exclusive playbooks, webinars, and skill-building resources to level up your campaign expertise.</p>
-              <Link to="/LearningDashboard" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-slate-900 rounded-full text-sm font-bold hover:bg-slate-100 transition-colors">
-                Explore Trainings <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-          <div className="bg-white border border-slate-200 rounded-3xl p-10 relative overflow-hidden group hover:border-slate-300 transition-colors">
-            <div className="relative z-10">
-              <div className="w-12 h-12 bg-indigo-100 rounded-xl flex items-center justify-center mb-6">
-                <Users className="w-6 h-6 text-indigo-600" />
-              </div>
-              <h2 className="text-2xl font-bold mb-3 text-slate-900">Ecosystem Directory</h2>
-              <p className="text-slate-500 mb-8 max-w-sm">Discover and connect with progressive organizations, political vendors, and nonprofits across the country.</p>
-              <Link to="/Directory" className="inline-flex items-center gap-2 px-6 py-3 bg-slate-100 text-slate-900 rounded-full text-sm font-bold hover:bg-slate-200 transition-colors">
-                Search Directory <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </section>
-
-        {/* ECOSYSTEM STORIES (Simplified) */}
-        {stories.length > 0 && (
-          <section className="border-t border-slate-200 pt-16">
-            <div className="flex items-center justify-between mb-8">
-              <div className="flex items-center gap-3">
-                <div className="bg-purple-100 p-2 rounded-xl"><Quote className="w-6 h-6 text-purple-600" /></div>
-                <h2 className="text-2xl font-bold text-slate-900 tracking-tight">Ecosystem Intelligence</h2>
-              </div>
-              <Link to="/ThoughtLeadership" className="hidden sm:flex items-center gap-1 text-sm font-semibold text-purple-600 hover:text-purple-800 transition-colors">
-                Read More <ArrowRight className="w-4 h-4" />
+              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#12ccf7] hover:text-black transition-colors mb-1">
+                All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-              {stories.slice(0, 3).map((story, i) => (
-                <Link key={story.id || i} to="/ThoughtLeadership" className="group flex flex-col h-full">
-                  <div className="aspect-[16/10] rounded-2xl overflow-hidden mb-5 bg-slate-100 border border-slate-200 relative">
-                    {story.featured_image ? (
-                      <img src={story.featured_image} alt={story.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
-                    ) : (
-                      <div className="w-full h-full flex items-center justify-center text-slate-400"><BookOpen className="w-8 h-8" /></div>
-                    )}
-                    {story.homepage_placement === 'lead_story' && (
-                      <div className="absolute inset-0 flex items-center justify-center bg-black/10 group-hover:bg-black/20 transition-colors">
-                        <PlayCircle className="w-12 h-12 text-white/90 shadow-sm" />
-                      </div>
-                    )}
+            <div className="space-y-4">
+              {jobs.map((job) => (
+                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 border border-black/10 rounded-xl hover:border-[#12ccf7]/50 hover:shadow-md transition-all">
+                  <div className="w-12 h-12 bg-black/5 rounded-lg flex items-center justify-center shrink-0 border border-black/5 overflow-hidden">
+                    {job.org_logo ? <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" /> : <Briefcase className="w-6 h-6 text-black/20" />}
                   </div>
-                  <div className="flex-1">
-                    <span className="inline-block text-purple-600 bg-purple-50 px-2 py-1 rounded text-[10px] font-bold uppercase tracking-wider mb-3">{story.category || "Insight"}</span>
-                    <h3 className="text-lg font-bold text-slate-900 leading-snug group-hover:text-purple-600 transition-colors mb-2">{story.title}</h3>
-                    <p className="text-sm text-slate-500 line-clamp-2">{story.subtitle || story.body?.substring(0, 100)}</p>
+                  <div>
+                    <h3 className="font-bold text-sm leading-snug hover:text-[#144fd9] transition-colors">{job.title}</h3>
+                    <p className="text-xs text-black/60 font-medium mt-1">{job.org_name}</p>
+                    <div className="flex items-center gap-3 mt-2 text-[10px] text-black/40 uppercase tracking-wider font-bold">
+                      <span className="flex items-center gap-1"><MapPin className="w-3 h-3" /> {job.location_text || 'Remote'}</span>
+                    </div>
                   </div>
                 </Link>
               ))}
+              {jobs.length === 0 && (
+                <div className="text-sm text-black/50 p-4 border border-black/5 rounded-xl bg-black/5">No recent jobs available.</div>
+              )}
             </div>
-          </section>
-        )}
-      </div>
+          </div>
+
+          {/* EVENTS COLUMN */}
+          <div>
+            <div className="flex items-end justify-between mb-6 border-b-2 border-black pb-4">
+              <div>
+                <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Community Calendar</p>
+                <h2 className="text-2xl font-black uppercase tracking-tight">Events</h2>
+              </div>
+              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-[#eb00b0] hover:text-black transition-colors mb-1">
+                All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+              </Link>
+            </div>
+
+            <div className="space-y-4">
+              {events.map((event) => (
+                <Link key={event.id} to={`/EventDetail?id=${event.id}`} className="flex items-start gap-4 p-4 border border-black/10 rounded-xl hover:border-[#eb00b0]/50 hover:shadow-md transition-all">
+                  <div className="w-12 h-12 bg-[#eb00b0]/10 text-[#eb00b0] rounded-lg flex flex-col items-center justify-center shrink-0 border border-[#eb00b0]/20">
+                    <span className="text-[10px] font-bold uppercase">{moment(event.start_datetime).format('MMM')}</span>
+                    <span className="text-lg font-black leading-none">{moment(event.start_datetime).format('D')}</span>
+                  </div>
+                  <div>
+                    <h3 className="font-bold text-sm leading-snug hover:text-[#eb00b0] transition-colors line-clamp-2">{event.title}</h3>
+                    <p className="text-xs text-black/60 font-medium mt-1">{event.org_name || 'GAIN Power'}</p>
+                    <div className="flex items-center gap-3 mt-2 text-[10px] text-black/40 uppercase tracking-wider font-bold">
+                      <span className="flex items-center gap-1"><Calendar className="w-3 h-3" /> {moment(event.start_datetime).format('h:mm A')}</span>
+                    </div>
+                  </div>
+                </Link>
+              ))}
+              {events.length === 0 && (
+                <div className="text-sm text-black/50 p-4 border border-black/5 rounded-xl bg-black/5">No upcoming events available.</div>
+              )}
+            </div>
+          </div>
+
+        </div>
+      </section>
+
+      {/* 5. LATEST POSTS */}
+      <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
+        <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
+          <div>
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">From The Community</p>
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Latest Posts</h2>
+          </div>
+          <Link to="/Posts" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
+            View All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
+          </Link>
+        </div>
+        
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {latestPosts.map((post) => (
+            <Link key={post.id} to={`/PostDetail?id=${post.id}`} className="group flex flex-col h-full bg-white border border-black/10 rounded-xl overflow-hidden hover:border-[#12ccf7]/50 hover:shadow-lg transition-all">
+              {post.featured_image ? (
+                <div className="aspect-[16/9] overflow-hidden bg-black/5">
+                  <img src={post.featured_image} alt={post.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />
+                </div>
+              ) : (
+                <div className="aspect-[16/9] bg-gradient-to-br from-black/5 to-black/10 flex items-center justify-center">
+                  <BookOpen className="w-8 h-8 text-black/20" />
+                </div>
+              )}
+              <div className="p-4 flex-1 flex flex-col">
+                <h3 className="font-bold text-sm leading-snug line-clamp-3 group-hover:text-[#144fd9] transition-colors mb-3">{post.title}</h3>
+                <div className="mt-auto pt-3 border-t border-black/5 flex items-center justify-between">
+                  <span className="text-[10px] font-bold text-black/40 uppercase tracking-wider">
+                    {post.created_date ? moment(post.created_date).fromNow() : ''}
+                  </span>
+                  <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#12ccf7] transition-colors" />
+                </div>
+              </div>
+            </Link>
+          ))}
+          {latestPosts.length === 0 && (
+            <div className="col-span-4 text-sm text-black/50 p-8 border border-black/5 rounded-xl bg-black/5 text-center">No posts available.</div>
+          )}
+        </div>
+      </section>
+
+      {/* 6. NEWSLETTERS */}
+      <NewsletterFeed />
+
+      {/* 7. BUILD YOUR SKILLS BANNER */}
+      <section className="bg-black text-white mt-24 py-20">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            <div>
+              <p className="text-[#bffa30] text-xs font-bold uppercase tracking-[0.2em] mb-4">Level Up Your Career</p>
+              <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-[1.1] mb-6">
+                Build Your Skills.<br/>Expand Your Impact.
+              </h2>
+              <p className="text-white/70 mb-8 leading-relaxed max-w-md">
+                Access premium political campaign trainings, strategic playbooks, and exclusive mentorship from top industry veterans.
+              </p>
+              <div className="flex gap-4">
+                <Link to="/LearningDashboard" className="bg-[#bffa30] text-black px-8 py-3.5 rounded-full font-black text-sm uppercase tracking-wider hover:bg-white transition-colors">
+                  View Trainings
+                </Link>
+                <Link to="/OfficeHours" className="bg-transparent border border-white/20 text-white px-8 py-3.5 rounded-full font-bold text-sm uppercase tracking-wider hover:bg-white/10 transition-colors">
+                  Find a Mentor
+                </Link>
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
+                <h3 className="font-bold text-lg mb-2 text-[#12ccf7]">Strategic Playbooks</h3>
+                <p className="text-xs text-white/50 leading-relaxed">Download guides and templates from winning campaigns.</p>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
+                <h3 className="font-bold text-lg mb-2 text-[#eb00b0]">Video Courses</h3>
+                <p className="text-xs text-white/50 leading-relaxed">Learn at your own pace with expert-led training sessions.</p>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
+                <h3 className="font-bold text-lg mb-2 text-[#48f1d0]">Live Workshops</h3>
+                <p className="text-xs text-white/50 leading-relaxed">Join interactive sessions with industry leaders.</p>
+              </div>
+              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 hover:bg-white/10 transition-colors cursor-pointer">
+                <h3 className="font-bold text-lg mb-2 text-[#ffaffc]">1:1 Coaching</h3>
+                <p className="text-xs text-white/50 leading-relaxed">Get personalized advice for your career path.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 8. STRONGER EMPLOYERS BANNER */}
+      <section className="bg-[#12ccf7] py-16">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-center justify-between gap-8">
+          <div>
+            <p className="text-black/60 text-xs font-bold uppercase tracking-[0.2em] mb-2">For Organizations & Campaigns</p>
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight text-black mb-4">
+              Stronger Employers. Stronger Campaigns.
+            </h2>
+            <p className="text-black/80 font-medium max-w-2xl">
+              Post jobs, find vetted vendors, connect with top talent, and build your organization's brand on GAIN Power.
+            </p>
+          </div>
+          <Link to="/Directory" className="bg-black text-white px-8 py-4 rounded-full font-black text-sm uppercase tracking-wider hover:bg-black/80 transition-colors whitespace-nowrap shadow-lg">
+            Create Org Profile
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }
