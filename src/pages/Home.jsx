@@ -64,7 +64,7 @@ export default function Home() {
               playsInline
               onEnded={handleVideoEnded}
               onError={handleVideoEnded}
-              className="w-full h-full object-cover object-center"
+              className="w-full h-full object-cover object-center grayscale"
             />
           )}
           <div className="absolute inset-0 bg-gradient-to-t from-black via-black/80 to-transparent" />
