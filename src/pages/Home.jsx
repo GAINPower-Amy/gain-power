@@ -129,7 +129,7 @@ export default function Home() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {/* Find Talent Card */}
             <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
               <div className="w-14 h-14 rounded-2xl bg-[#12ccf7]/10 text-[#12ccf7] flex items-center justify-center mb-6">
@@ -183,6 +183,20 @@ export default function Home() {
               </p>
               <Link to="/CandidateProfile" className="w-full py-3.5 px-4 rounded-xl bg-[#144fd9]/10 text-[#144fd9] font-bold text-xs uppercase tracking-wider hover:bg-[#144fd9]/20 transition-colors">
                 Update Profile
+              </Link>
+            </div>
+
+            {/* Get Trained Card */}
+            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#00bf63]/10 text-[#00bf63] flex items-center justify-center mb-6">
+                <BookOpen className="w-6 h-6" />
+              </div>
+              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Get Trained</h3>
+              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+                Learn new skills, attend workshops, and grow your career.
+              </p>
+              <Link to="/LearningDashboard" className="w-full py-3.5 px-4 rounded-xl bg-[#00bf63]/10 text-[#00bf63] font-bold text-xs uppercase tracking-wider hover:bg-[#00bf63]/20 transition-colors">
+                Browse Trainings
               </Link>
             </div>
           </div>
