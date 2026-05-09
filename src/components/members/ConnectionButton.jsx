@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { UserPlus, UserCheck, Clock, UserX, X } from "lucide-react";
 
-export default function ConnectionButton({ currentUser, currentUserProfile, targetProfile }) {
+export default function ConnectionButton({ currentUser, currentUserProfile, targetProfile, className }) {
   const [showNote, setShowNote] = useState(false);
   const [note, setNote] = useState("");
   const queryClient = useQueryClient();
@@ -70,7 +70,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
             </div>
           </div>
         ) : (
-          <Button size="sm" className="rounded-full" onClick={() => setShowNote(true)}>
+          <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => setShowNote(true)}>
             <UserPlus className="w-4 h-4 mr-1.5" /> Connect
           </Button>
         )}
@@ -80,7 +80,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
 
   if (connection.status === "pending" && isSender) {
     return (
-      <Button variant="outline" size="sm" className="rounded-full text-black/50"
+      <Button variant="outline" size="sm" className={`rounded-full text-black/50 ${className || ""}`}
         onClick={() => updateStatus.mutate({ id: connection.id, status: "withdrawn" })}>
         <Clock className="w-4 h-4 mr-1.5" /> Pending
       </Button>
@@ -90,7 +90,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
   if (connection.status === "pending" && isReceiver) {
     return (
       <div className="flex gap-2">
-        <Button size="sm" className="rounded-full bg-black text-white"
+        <Button size="sm" className={`rounded-full bg-black text-white ${className || ""}`}
           onClick={() => updateStatus.mutate({ id: connection.id, status: "accepted" })}>
           <UserCheck className="w-4 h-4 mr-1.5" /> Accept
         </Button>
@@ -104,7 +104,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
 
   if (connection.status === "accepted") {
     return (
-      <Button variant="outline" size="sm" className="rounded-full text-green-600 border-green-200">
+      <Button variant="outline" size="sm" className={`rounded-full text-green-600 border-green-200 ${className || ""}`}>
         <UserCheck className="w-4 h-4 mr-1.5" /> Connected
       </Button>
     );
@@ -112,7 +112,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
 
   // declined or withdrawn — allow re-request
   return (
-    <Button size="sm" className="rounded-full" onClick={() => sendRequest.mutate()}>
+    <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => sendRequest.mutate()}>
       <UserPlus className="w-4 h-4 mr-1.5" /> Connect
     </Button>
   );
