@@ -87,7 +87,7 @@ export default function Home() {
             </h1>
             
             <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl font-medium">
-              The professional network and hiring platform for progressive organizations, campaigns, unions, and firms.
+              The professional network and hiring platform for Democratic and Progressive democracy professionals, organizations, campaigns, unions, and firms.
             </p>
             
             <div className="flex flex-wrap gap-4 mb-12">
