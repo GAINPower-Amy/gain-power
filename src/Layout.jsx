@@ -18,17 +18,16 @@ import {
   DropdownMenuSeparator, DropdownMenuTrigger
 } from "@/components/ui/dropdown-menu";
 
+import { Grid } from "lucide-react";
+
 const NAV_ITEMS = [
-  { label: "Front Page", page: "Home", icon: Globe },
+  { label: "Home", page: "ActivityFeed", icon: Globe },
   { label: "Community", icon: Users, children: [
     { label: "People", path: "/People" },
     { label: "Advisors", path: "/People?tab=advisors" },
     { label: "Organizations", path: "/Directory" }
   ]},
-  { label: "Office Hours & Coaching", path: "/OfficeHours", icon: Calendar },
   { label: "Jobs", page: "Jobs", icon: Briefcase },
-  { label: "Trainings", path: "/LearningDashboard", icon: BookOpen },
-  { label: "Resources", page: "Resources", icon: FileText },
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -182,15 +181,91 @@ export default function Layout({ children, currentPageName }) {
                   </Link>
                 )
               )}
+              {isAuth && (
+                <DropdownMenu>
+                  <DropdownMenuTrigger asChild>
+                    <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center flex-col gap-0.5 transition-colors group">
+                      <Grid className="w-5 h-5 mx-auto group-hover:text-black" />
+                      <span className="flex items-center gap-1">For Organizations <ChevronDown className="w-3 h-3" /></span>
+                    </button>
+                  </DropdownMenuTrigger>
+                  <DropdownMenuContent align="end" className="w-[600px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
+                    <div className="grid grid-cols-2 gap-8">
+                      {/* Left Column - Tools */}
+                      <div>
+                        <h3 className="font-bold text-sm text-black mb-4">Org Tools</h3>
+                        <div className="space-y-4">
+                          <Link to="/DirectoryConsultants" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition-colors">
+                              <Users className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Find Consultants</h4>
+                              <p className="text-xs text-black/50">Search for vendors and talent</p>
+                            </div>
+                          </Link>
+                          
+                          <Link to="/JobProducts" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
+                              <Briefcase className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Hire Talent</h4>
+                              <p className="text-xs text-black/50">Post jobs and manage candidates</p>
+                            </div>
+                          </Link>
+
+                          <Link to="/OrgDashboard" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-purple-50 text-purple-600 rounded-lg group-hover:bg-purple-100 transition-colors">
+                              <Building2 className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-purple-600 transition-colors">Manage Organization</h4>
+                              <p className="text-xs text-black/50">Update profile and settings</p>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
+
+                      {/* Right Column - Explore/Services */}
+                      <div className="border-l border-black/5 pl-8">
+                        <h3 className="font-bold text-sm text-black mb-4">Explore more for organizations</h3>
+                        <div className="space-y-4">
+                          <Link to="/JobProducts" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Post a Job</h4>
+                            <p className="text-xs text-black/50">Find top progressive candidates</p>
+                          </Link>
+                          
+                          <Link to="/RateSheet" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Pricing & Plans</h4>
+                            <p className="text-xs text-black/50">View packages for hiring and visibility</p>
+                          </Link>
+                          
+                          <Link to="/SubmitSpotlight" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Get Featured</h4>
+                            <p className="text-xs text-black/50">Amplify your organization's reach</p>
+                          </Link>
+
+                          <Link to="/WhyListYourOrg" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Why Join GAIN?</h4>
+                            <p className="text-xs text-black/50">Learn about the benefits of our network</p>
+                          </Link>
+
+                          <div className="pt-4 border-t border-black/5">
+                            <Link to="/Apply" className="text-sm font-semibold text-black hover:text-blue-600 flex items-center gap-1">
+                              Create an Organization Page <span className="text-lg leading-none">+</span>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </DropdownMenuContent>
+                </DropdownMenu>
+              )}
             </nav>
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
-              <Link to={createPageUrl("JobProducts")} className="hidden md:block mr-2">
-                <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-5 h-8 text-xs font-bold uppercase tracking-wider">
-                  Post a Job
-                </Button>
-              </Link>
               {isAuth && <NotificationBell user={user} />}
               {isAuth && <MessageNotificationBell user={user} />}
               {isAuth && (
