@@ -129,6 +129,9 @@
     "gain_offering": {
       "type": "string"
     },
+    "gained_from_gain_power": {
+      "type": "string"
+    },
     "referral_code": {
       "type": "string",
       "description": "Unique code for this member's referral link"

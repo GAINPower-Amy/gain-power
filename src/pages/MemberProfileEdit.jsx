@@ -92,6 +92,7 @@ export default function MemberProfileEdit() {
     here_to: [],
     gain_looking_for: "",
     gain_offering: "",
+    gained_from_gain_power: "",
     values_pro_democracy: false,
     values_reproductive_freedom: false,
     values_union_friendly: false,
@@ -209,6 +210,7 @@ export default function MemberProfileEdit() {
           here_to: ep.here_to || [],
           gain_looking_for: ep.gain_looking_for || "",
           gain_offering: ep.gain_offering || "",
+          gained_from_gain_power: ep.gained_from_gain_power || "",
           values_pro_democracy: ep.values_pro_democracy || false,
           values_reproductive_freedom: ep.values_reproductive_freedom || false,
           values_union_friendly: ep.values_union_friendly || false,
@@ -633,28 +635,47 @@ export default function MemberProfileEdit() {
           </div>
 
           {/* GAIN Exchange */}
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Your GAIN Exchange</h2>
-            <p className="text-xs text-black/50">Help others find collaboration, mentorship, and learning opportunities with you.</p>
+          <div className="space-y-6 bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 p-6 rounded-xl border border-[#12ccf7]/20">
             <div>
-              <Label>What are you looking to <span className="font-bold text-[#144fd9]">GAIN</span>? <span className="text-black/30 font-normal">(learn, build, or grow)</span></Label>
-              <Textarea
-                value={profile.gain_looking_for}
-                onChange={(e) => setProfile({ ...profile, gain_looking_for: e.target.value })}
-                placeholder="e.g. I want to learn more about data analytics and build relationships with digital organizers in the Southeast..."
-                rows={3}
-                className="mt-1 rounded-lg"
-              />
+              <h2 className="text-lg font-bold text-black mb-1">The GAIN Exchange</h2>
+              <p className="text-sm text-black/60 leading-relaxed">
+                We believe in paying it forward. This community is built on 6 degrees of separation and showing how you're a changemaker building power. Let folks know how you want to be of service, and what you've GAINed here.
+              </p>
             </div>
-            <div>
-              <Label>What are you offering others to <span className="font-bold text-[#eb00b0]">GAIN</span>? <span className="text-black/30 font-normal">(teach, lead, or share)</span></Label>
-              <Textarea
-                value={profile.gain_offering}
-                onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
-                placeholder="e.g. I can offer mentorship in field organizing, help folks get comfortable with VAN, and connect people to campaigns in my region..."
-                rows={3}
-                className="mt-1 rounded-lg"
-              />
+            
+            <div className="space-y-4">
+              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                <Label className="text-sm font-semibold text-black">How do you seek to build and <span className="font-black text-[#144fd9] tracking-tight">GAIN</span> power? <span className="text-black/40 font-normal ml-1">(What are you looking to learn, build, or grow?)</span></Label>
+                <Textarea
+                  value={profile.gain_looking_for}
+                  onChange={(e) => setProfile({ ...profile, gain_looking_for: e.target.value })}
+                  placeholder="e.g. I'm looking to connect with digital strategists to build a coalition in the Midwest..."
+                  rows={3}
+                  className="mt-2 rounded-lg bg-transparent"
+                />
+              </div>
+
+              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                <Label className="text-sm font-semibold text-black">How do you want to be of service? <span className="font-black text-[#eb00b0] tracking-tight">PAY IT FORWARD</span> <span className="text-black/40 font-normal ml-1">(What are you offering to teach, lead, or share?)</span></Label>
+                <Textarea
+                  value={profile.gain_offering}
+                  onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
+                  placeholder="e.g. I can mentor junior organizers in field operations or help people navigate VAN..."
+                  rows={3}
+                  className="mt-2 rounded-lg bg-transparent"
+                />
+              </div>
+
+              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                <Label className="text-sm font-semibold text-black">What have you <span className="font-black text-[#00bf63] tracking-tight">GAINed</span> from GAIN Power? <span className="text-black/40 font-normal ml-1">(Connections, jobs, insights, skills)</span></Label>
+                <Textarea
+                  value={profile.gained_from_gain_power}
+                  onChange={(e) => setProfile({ ...profile, gained_from_gain_power: e.target.value })}
+                  placeholder="e.g. I found my last job here and met an incredible mentor through an office hours session..."
+                  rows={3}
+                  className="mt-2 rounded-lg bg-transparent"
+                />
+              </div>
             </div>
           </div>
 

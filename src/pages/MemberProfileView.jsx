@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare } from "lucide-react";
+import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare, Zap, Target, Heart } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
@@ -305,36 +305,71 @@ export default function MemberProfileView() {
             </div>
             
             {/* Open to... section (like LinkedIn) */}
-            {(profile.here_to?.length > 0 || profile.gain_looking_for || profile.gain_offering) && (
+            {profile.here_to?.length > 0 && (
               <div className="px-6 pb-6">
                 <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                  <p className="font-semibold text-sm text-slate-900 mb-2">Open to</p>
-                  {profile.here_to?.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-2">
-                      {profile.here_to.map((item) => {
-                        const config = HERE_TO_CONFIG[item] || { label: item, color: "#000" };
-                        return (
-                          <span
-                            key={item}
-                            className="text-xs font-medium px-2.5 py-1 rounded border"
-                            style={{
-                              backgroundColor: config.color + "15",
-                              borderColor: config.color + "30",
-                              color: config.color,
-                            }}
-                          >
-                            {config.label}
-                          </span>
-                        );
-                      })}
-                    </div>
-                  )}
-                  {profile.gain_looking_for && <p className="text-sm text-slate-600 mt-2"><span className="font-semibold">Looking for:</span> {profile.gain_looking_for}</p>}
-                  {profile.gain_offering && <p className="text-sm text-slate-600 mt-1"><span className="font-semibold">Offering:</span> {profile.gain_offering}</p>}
+                  <p className="font-semibold text-sm text-slate-900 mb-3">Open to</p>
+                  <div className="flex flex-wrap gap-2">
+                    {profile.here_to.map((item) => {
+                      const config = HERE_TO_CONFIG[item] || { label: item, color: "#000" };
+                      return (
+                        <span
+                          key={item}
+                          className="text-xs font-medium px-2.5 py-1 rounded border"
+                          style={{
+                            backgroundColor: config.color + "15",
+                            borderColor: config.color + "30",
+                            color: config.color,
+                          }}
+                        >
+                          {config.label}
+                        </span>
+                      );
+                    })}
+                  </div>
                 </div>
               </div>
             )}
           </div>
+
+          {/* The GAIN Exchange - Unique GAIN Section */}
+          {(profile.gain_looking_for || profile.gain_offering || profile.gained_from_gain_power) && (
+            <div className="bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 rounded-xl border border-[#12ccf7]/30 p-6 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-[#eb00b0]/5 rounded-full blur-3xl"></div>
+              <h2 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-6 flex items-center gap-2">
+                <Zap className="w-5 h-5 text-[#144fd9]" /> The GAIN Exchange
+              </h2>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                {profile.gain_looking_for && (
+                  <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-[#144fd9] mb-2 flex items-center gap-1.5">
+                      <Target className="w-3 h-3" /> Seeking to build & GAIN power
+                    </p>
+                    <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gain_looking_for}</p>
+                  </div>
+                )}
+                
+                {profile.gain_offering && (
+                  <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-[#eb00b0] mb-2 flex items-center gap-1.5">
+                      <Heart className="w-3 h-3" /> Paying it forward
+                    </p>
+                    <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gain_offering}</p>
+                  </div>
+                )}
+
+                {profile.gained_from_gain_power && (
+                  <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm md:col-span-2">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-[#00bf63] mb-2 flex items-center gap-1.5">
+                      <Zap className="w-3 h-3" /> What I've GAINed here
+                    </p>
+                    <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gained_from_gain_power}</p>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
 
           {/* About Card */}
           {profile.bio && (
