@@ -21,19 +21,30 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Home", page: "ActivityFeed", icon: Globe },
-  { label: "Community", icon: Users, children: [
+  { label: "Home", page: "Home" },
+  { label: "Community & Networking", children: [
+    { label: "Activity Feed", path: "/ActivityFeed" },
     { label: "People", path: "/People" },
     { label: "Advisors", path: "/People?tab=advisors" },
-    { label: "Organizations", path: "/Directory" }
+    { label: "Organizations", path: "/Directory" },
+    { label: "Events", path: "/Events" },
+    { label: "My Network", path: "/MyConnections" },
+    { label: "Messages", path: "/Messages" }
   ]},
-  { label: "Jobs", page: "Jobs", icon: Briefcase },
-  { label: "Career Tools", icon: Monitor, children: [
+  { label: "Jobs & Talent", children: [
+    { label: "Find Jobs", path: "/Jobs" },
+    { label: "Post a Job", path: "/JobProducts" },
     { label: "AI Career Agent", path: "/CareerAgent" },
     { label: "Interview Simulator", path: "/InterviewSimulator" },
     { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
+  { label: "Learning & Growth", children: [
+    { label: "Thought Leadership", path: "/ThoughtLeadership" },
+    { label: "Digital Marketplace", path: "/DigitalMarketplace" },
+    { label: "Trainings", path: "/LearningDashboard" },
+    { label: "Awards & Programs", path: "/Awards" }
+  ]}
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -190,9 +201,8 @@ export default function Layout({ children, currentPageName }) {
               {isAuth && (
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
-                    <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center flex-col gap-0.5 transition-colors group">
-                      <Grid className="w-5 h-5 mx-auto group-hover:text-black" />
-                      <span className="flex items-center gap-1">For Organizations <ChevronDown className="w-3 h-3" /></span>
+                    <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center gap-1 transition-colors">
+                      For Organizations <ChevronDown className="w-3 h-3" />
                     </button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-[600px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
