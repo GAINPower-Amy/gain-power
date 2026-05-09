@@ -294,7 +294,9 @@ export default function Home() {
       <ThoughtLeadershipFeed />
 
       {/* NEWSLETTERS */}
-      <NewsletterFeed />
+      <div id="newsletters">
+        <NewsletterFeed />
+      </div>
 
       {/* CTA SECTION */}
       <section className="bg-black text-white py-24 mt-20">
