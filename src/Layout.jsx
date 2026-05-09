@@ -290,15 +290,9 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
-              {!isAuth ? (
-                <Link to="/Join" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors mr-2">
-                  Join GAIN
-                </Link>
-              ) : (
-                <Link to="/JobProducts" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors mr-2">
-                  Post a Job
-                </Link>
-              )}
+              <Link to="/Join" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors mr-2">
+                Join GAIN
+              </Link>
               {isAuth && <NotificationBell user={user} />}
               {isAuth && <MessageNotificationBell user={user} />}
               {isAuth && (
