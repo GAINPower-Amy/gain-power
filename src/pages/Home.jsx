@@ -16,8 +16,8 @@ export default function Home() {
   const videoRef = useRef(null);
 
   const heroVideos = [
-    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/1289b8cae_IMG_15231.mov",
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
   ];
 
   const handleVideoEnded = () => {
@@ -62,6 +62,7 @@ export default function Home() {
               autoPlay
               muted
               playsInline
+              poster="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=2940&auto=format&fit=crop"
               onEnded={handleVideoEnded}
               onError={handleVideoEnded}
               className="w-full h-full object-cover object-center grayscale"
