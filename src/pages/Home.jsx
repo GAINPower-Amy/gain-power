@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
@@ -13,6 +13,7 @@ import NewsletterFeed from '@/components/home/NewsletterFeed';
 export default function Home() {
   const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const videoRef = useRef(null);
 
   const heroVideos = [
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
@@ -22,6 +23,13 @@ export default function Home() {
   const handleVideoEnded = () => {
     setCurrentVideoIndex((prev) => (prev + 1) % heroVideos.length);
   };
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch(e => console.log("Video play error:", e));
+    }
+  }, [currentVideoIndex]);
   
   const { data: jobs = [] } = useQuery({
     queryKey: ['home_jobs'],
@@ -49,12 +57,13 @@ export default function Home() {
         <div className="absolute inset-0 opacity-40">
           {heroVideos.length > 0 && (
             <video 
-              key={currentVideoIndex}
+              ref={videoRef}
               src={heroVideos[currentVideoIndex]} 
               autoPlay
               muted
               playsInline
               onEnded={handleVideoEnded}
+              onError={handleVideoEnded}
               className="w-full h-full object-cover object-center"
             />
           )}
