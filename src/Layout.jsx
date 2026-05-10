@@ -27,6 +27,7 @@ const NAV_ITEMS = [
     { label: "Advisors", path: "/People?tab=advisors" },
     { label: "Organizations", path: "/Directory" },
     { label: "Events", path: "/Events" },
+    { label: "Ecosystem Map", path: "/EcosystemMap" },
     { label: "My Network", path: "/MyConnections" },
     { label: "Messages", path: "/Messages" }
   ]},
