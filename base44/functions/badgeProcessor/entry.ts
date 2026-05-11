@@ -35,15 +35,8 @@ Deno.serve(async (req) => {
         badge_icon: bInfo.icon,
         category: bInfo.category,
         description: bInfo.desc,
+        status: "pending",
         earned_at: new Date().toISOString()
-      });
-      
-      await base44.asServiceRole.entities.Notification.create({
-        user_email: userEmail,
-        type: "badge",
-        title: "You earned a new badge!",
-        message: `You earned the '${bInfo.name}' badge. ${bInfo.desc}`,
-        link: `/member/${encodeURIComponent(userEmail)}`
       });
     }
 

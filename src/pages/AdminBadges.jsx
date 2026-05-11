@@ -1,11 +1,12 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Award, Search, Plus, Trash2 } from "lucide-react";
+import { Award, Search, Plus, Trash2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import {
   Dialog,
@@ -59,6 +60,25 @@ export default function AdminBadges() {
     }
   });
 
+  const updateBadgeStatus = useMutation({
+    mutationFn: async ({ id, status, badge }) => {
+      await base44.entities.Badge.update(id, { status });
+      if (status === 'approved') {
+        await base44.entities.Notification.create({
+          user_email: badge.user_email,
+          type: "badge",
+          title: "You earned a new badge!",
+          message: `You earned the '${badge.badge_name}' badge!`,
+          link: `/member/${encodeURIComponent(badge.user_email)}`
+        });
+      }
+    },
+    onSuccess: (_, { status }) => {
+      queryClient.invalidateQueries({ queryKey: ["admin-badges"] });
+      toast.success(status === 'approved' ? "Badge approved" : "Badge rejected");
+    }
+  });
+
   const awardBadge = useMutation({
     mutationFn: async (data) => {
       const bInfo = BADGES[data.badge_key];
@@ -69,6 +89,7 @@ export default function AdminBadges() {
         category: bInfo.category,
         description: `Manually awarded. Note: ${data.note}`,
         admin_note: data.note,
+        status: "approved",
         earned_at: new Date().toISOString()
       });
       await base44.entities.Notification.create({
@@ -91,12 +112,20 @@ export default function AdminBadges() {
   if (!user) return null;
 
   // Analytics
-  const badgeCounts = badges.reduce((acc, b) => {
+  const approvedBadgesList = badges.filter(b => b.status === "approved" || !b.status);
+  const pendingBadgesList = badges.filter(b => b.status === "pending");
+
+  const badgeCounts = approvedBadgesList.reduce((acc, b) => {
     acc[b.badge_name] = (acc[b.badge_name] || 0) + 1;
     return acc;
   }, {});
 
-  const filteredBadges = badges.filter(b => 
+  const filteredApproved = approvedBadgesList.filter(b => 
+    b.user_email.toLowerCase().includes(search.toLowerCase()) || 
+    b.badge_name.toLowerCase().includes(search.toLowerCase())
+  );
+  
+  const filteredPending = pendingBadgesList.filter(b => 
     b.user_email.toLowerCase().includes(search.toLowerCase()) || 
     b.badge_name.toLowerCase().includes(search.toLowerCase())
   );
@@ -173,29 +202,63 @@ export default function AdminBadges() {
           </div>
         </CardHeader>
         <CardContent>
-          <div className="space-y-2">
-            {filteredBadges.map(b => (
-              <div key={b.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-black/[0.02]">
-                <div className="flex items-center gap-3">
-                  <div className="text-2xl">{b.badge_icon}</div>
-                  <div>
-                    <p className="font-semibold text-sm">{b.badge_name}</p>
-                    <p className="text-xs text-black/50">{b.user_email}</p>
-                    {b.admin_note && <p className="text-xs text-amber-600 mt-0.5">Note: {b.admin_note}</p>}
+          <Tabs defaultValue="pending" className="w-full">
+            <TabsList className="mb-4">
+              <TabsTrigger value="pending">Pending Proposals ({pendingBadgesList.length})</TabsTrigger>
+              <TabsTrigger value="approved">Approved Badges ({approvedBadgesList.length})</TabsTrigger>
+            </TabsList>
+            
+            <TabsContent value="pending" className="space-y-2">
+              {filteredPending.map(b => (
+                <div key={b.id} className="flex items-center justify-between p-3 border rounded-lg bg-amber-50/50 hover:bg-amber-50">
+                  <div className="flex items-center gap-3">
+                    <div className="text-2xl">{b.badge_icon}</div>
+                    <div>
+                      <p className="font-semibold text-sm">{b.badge_name}</p>
+                      <p className="text-xs text-black/50">{b.user_email}</p>
+                      {b.description && <p className="text-xs text-black/60 mt-0.5">{b.description}</p>}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs text-black/40 mr-2">{new Date(b.earned_at).toLocaleDateString()}</span>
+                    <Button variant="outline" size="sm" onClick={() => { if(confirm("Approve this badge?")) updateBadgeStatus.mutate({ id: b.id, status: 'approved', badge: b }) }} className="text-green-600 border-green-200 hover:bg-green-50 h-8 gap-1">
+                      <Check className="w-4 h-4" /> Approve
+                    </Button>
+                    <Button variant="outline" size="sm" onClick={() => { if(confirm("Reject this badge?")) updateBadgeStatus.mutate({ id: b.id, status: 'rejected', badge: b }) }} className="text-red-500 border-red-200 hover:bg-red-50 h-8 w-8 p-0">
+                      <X className="w-4 h-4" />
+                    </Button>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
-                  <span className="text-xs text-black/40">{new Date(b.earned_at).toLocaleDateString()}</span>
-                  <Button variant="ghost" size="sm" onClick={() => { if(confirm("Remove this badge?")) deleteBadge.mutate(b.id) }} className="text-red-500 h-8 w-8 p-0">
-                    <Trash2 className="w-4 h-4" />
-                  </Button>
+              ))}
+              {filteredPending.length === 0 && (
+                <p className="text-center py-8 text-black/40 text-sm">No pending badge proposals.</p>
+              )}
+            </TabsContent>
+            
+            <TabsContent value="approved" className="space-y-2">
+              {filteredApproved.map(b => (
+                <div key={b.id} className="flex items-center justify-between p-3 border rounded-lg hover:bg-black/[0.02]">
+                  <div className="flex items-center gap-3">
+                    <div className="text-2xl">{b.badge_icon}</div>
+                    <div>
+                      <p className="font-semibold text-sm">{b.badge_name}</p>
+                      <p className="text-xs text-black/50">{b.user_email}</p>
+                      {b.admin_note && <p className="text-xs text-amber-600 mt-0.5">Note: {b.admin_note}</p>}
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4">
+                    <span className="text-xs text-black/40">{new Date(b.earned_at).toLocaleDateString()}</span>
+                    <Button variant="ghost" size="sm" onClick={() => { if(confirm("Remove this badge?")) deleteBadge.mutate(b.id) }} className="text-red-500 h-8 w-8 p-0">
+                      <Trash2 className="w-4 h-4" />
+                    </Button>
+                  </div>
                 </div>
-              </div>
-            ))}
-            {filteredBadges.length === 0 && (
-              <p className="text-center py-8 text-black/40 text-sm">No badges found matching your search.</p>
-            )}
-          </div>
+              ))}
+              {filteredApproved.length === 0 && (
+                <p className="text-center py-8 text-black/40 text-sm">No badges found matching your search.</p>
+              )}
+            </TabsContent>
+          </Tabs>
         </CardContent>
       </Card>
     </div>

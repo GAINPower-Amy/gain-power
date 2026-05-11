@@ -9,14 +9,8 @@ async function awardBadgeIfNotExists(base44, user_email, badge_name, badge_icon,
       badge_icon,
       category,
       description,
+      status: "pending",
       earned_at: new Date().toISOString()
-    });
-    await base44.asServiceRole.entities.Notification.create({
-      user_email,
-      type: "comment",
-      title: "You earned a new badge!",
-      message: `You earned the '${badge_name}' badge. ${description}`,
-      is_read: false
     });
   }
 }

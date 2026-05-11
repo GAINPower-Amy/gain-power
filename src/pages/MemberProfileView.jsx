@@ -101,11 +101,12 @@ export default function MemberProfileView() {
     enabled: !!profile,
   });
 
-  const { data: badges = [] } = useQuery({
+  const { data: rawBadges = [] } = useQuery({
     queryKey: ["member-badges", profile?.user_email],
     queryFn: () => base44.entities.Badge.filter({ user_email: profile.user_email }, "-earned_at"),
     enabled: !!profile,
   });
+  const badges = rawBadges.filter(b => b.status === "approved" || !b.status);
 
   const { data: validations = [] } = useQuery({
     queryKey: ["member-validations", profile?.user_email],

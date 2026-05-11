@@ -40,6 +40,15 @@
     "admin_note": {
       "type": "string",
       "description": "Manual award note"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
     }
   },
   "required": [
@@ -50,7 +59,11 @@
   "rls": {
     "create": false,
     "read": true,
-    "update": false,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
     "delete": {
       "user_condition": {
         "role": "admin"
