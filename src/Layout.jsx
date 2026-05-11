@@ -21,7 +21,7 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Network", children: [
+  { label: "Connect", children: [
     { label: "Activity Feed", path: "/ActivityFeed" },
     { label: "People", path: "/People" },
     { label: "Advisors", path: "/People?tab=advisors" },
@@ -31,7 +31,7 @@ const NAV_ITEMS = [
     { label: "My Network", path: "/MyConnections" },
     { label: "Messages", path: "/Messages" }
   ]},
-  { label: "Careers", children: [
+  { label: "Work", children: [
     { label: "Find Jobs", path: "/Jobs" },
     { label: "Post a Job", path: "/JobProducts" },
     { label: "AI Career Agent", path: "/CareerAgent" },
@@ -39,11 +39,11 @@ const NAV_ITEMS = [
     { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
-  { label: "News", children: [
+  { label: "Read", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Newsletters", path: "/#newsletters" }
   ]},
-  { label: "Learning", children: [
+  { label: "Learn", children: [
     { label: "Digital Marketplace", path: "/DigitalMarketplace" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards and Programs", path: "/Awards" }
