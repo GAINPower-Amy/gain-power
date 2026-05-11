@@ -290,75 +290,70 @@ export default function Layout({ children, currentPageName }) {
                         For Organizations <ChevronDown className="w-3 h-3" />
                       </button>
                     </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end" className="w-[700px] p-0 overflow-hidden bg-white shadow-xl rounded-xl border border-black/10">
-                      <div className="flex">
-                        <div className="w-[35%] bg-slate-900 relative">
-                          <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?q=80&w=600&auto=format&fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
-                          <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/90 via-black/40 to-transparent" />
-                          <div className="relative p-6 h-full flex flex-col justify-end">
-                            <h3 className="text-white font-black text-xl leading-tight uppercase">Amplify Impact</h3>
-                            <p className="text-white/90 font-medium text-xs mt-2">Hire top talent and find the best progressive vendors.</p>
+                    <DropdownMenuContent align="end" className="w-[600px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
+                      <div className="grid grid-cols-2 gap-8">
+                        <div>
+                          <h3 className="font-bold text-sm text-black mb-4">Organization Tools</h3>
+                          <div className="space-y-4">
+                            <Link to="/DirectoryConsultants" className="flex items-start gap-3 group">
+                              <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition-colors">
+                                <Users className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Find Consultants</h4>
+                                <p className="text-xs text-black/50">Search for vendors and talent</p>
+                              </div>
+                            </Link>
+                            
+                            <Link to="/JobProducts" className="flex items-start gap-3 group">
+                              <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
+                                <Briefcase className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Hire Talent</h4>
+                                <p className="text-xs text-black/50">Post jobs and manage candidates</p>
+                              </div>
+                            </Link>
+
+                            <Link to="/OrgDashboard" className="flex items-start gap-3 group">
+                              <div className="p-2 bg-purple-50 text-purple-600 rounded-lg group-hover:bg-purple-100 transition-colors">
+                                <Building2 className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <h4 className="text-sm font-semibold text-black group-hover:text-purple-600 transition-colors">Manage Organization</h4>
+                                <p className="text-xs text-black/50">Update profile and settings</p>
+                              </div>
+                            </Link>
                           </div>
                         </div>
-                        <div className="w-[65%] p-6 grid grid-cols-2 gap-6">
-                          <div>
-                            <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">Campaign & Org Tools</h3>
-                            <div className="space-y-4">
-                              <Link to="/DirectoryConsultants" className="flex items-start gap-3 group">
-                                <div className="p-2 bg-[#144fd9]/10 text-[#144fd9] rounded-lg group-hover:bg-[#144fd9]/20 transition-colors">
-                                  <Users className="w-4 h-4" />
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-semibold text-black group-hover:text-[#144fd9] transition-colors">Find Vendors</h4>
-                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">Search for specialized talent</p>
-                                </div>
-                              </Link>
-                              
-                              <Link to="/JobProducts" className="flex items-start gap-3 group">
-                                <div className="p-2 bg-[#00bf63]/10 text-[#00bf63] rounded-lg group-hover:bg-[#00bf63]/20 transition-colors">
-                                  <Briefcase className="w-4 h-4" />
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-semibold text-black group-hover:text-[#00bf63] transition-colors">Hire Talent</h4>
-                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">Post jobs & candidates</p>
-                                </div>
-                              </Link>
 
-                              <Link to="/OrgDashboard" className="flex items-start gap-3 group">
-                                <div className="p-2 bg-[#12ccf7]/10 text-[#12ccf7] rounded-lg group-hover:bg-[#12ccf7]/20 transition-colors">
-                                  <Building2 className="w-4 h-4" />
-                                </div>
-                                <div>
-                                  <h4 className="text-sm font-semibold text-black group-hover:text-[#12ccf7] transition-colors">Manage Org</h4>
-                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">Update profile & settings</p>
-                                </div>
-                              </Link>
-                            </div>
-                          </div>
+                        <div className="border-l border-black/5 pl-8">
+                          <h3 className="font-bold text-sm text-black mb-4">Explore more for organizations</h3>
+                          <div className="space-y-4">
+                            <Link to="/JobProducts" className="block group">
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Post a Job</h4>
+                              <p className="text-xs text-black/50">Find top progressive candidates</p>
+                            </Link>
+                            
+                            <Link to="/RateSheet" className="block group">
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Pricing & Plans</h4>
+                              <p className="text-xs text-black/50">View packages for hiring and visibility</p>
+                            </Link>
+                            
+                            <Link to="/SubmitSpotlight" className="block group">
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Get Featured</h4>
+                              <p className="text-xs text-black/50">Amplify your organization's reach</p>
+                            </Link>
 
-                          <div>
-                            <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">Grow Your Reach</h3>
-                            <div className="space-y-4">
-                              <Link to="/JobProducts" className="block group">
-                                <h4 className="text-sm font-semibold text-black group-hover:text-[#eb00b0] transition-colors">Post a Job</h4>
-                                <p className="text-[10px] text-black/50 leading-tight mt-0.5">Find top candidates</p>
-                              </Link>
-                              
-                              <Link to="/RateSheet" className="block group">
-                                <h4 className="text-sm font-semibold text-black group-hover:text-[#eb00b0] transition-colors">Pricing & Plans</h4>
-                                <p className="text-[10px] text-black/50 leading-tight mt-0.5">View packages for hiring</p>
-                              </Link>
-                              
-                              <Link to="/SubmitSpotlight" className="block group">
-                                <h4 className="text-sm font-semibold text-black group-hover:text-[#eb00b0] transition-colors">Amplify Your Org</h4>
-                                <p className="text-[10px] text-black/50 leading-tight mt-0.5">Get featured in network</p>
-                              </Link>
+                            <Link to="/WhyListYourOrg" className="block group">
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Why Join GAIN?</h4>
+                              <p className="text-xs text-black/50">Learn about the benefits of our network</p>
+                            </Link>
 
-                              <div className="pt-3 mt-3 border-t border-black/5">
-                                <Link to="/Apply" className="text-xs font-bold text-black hover:text-[#eb00b0] flex items-center gap-1 uppercase tracking-wider">
-                                  Create Org Page <span className="text-sm leading-none">+</span>
-                                </Link>
-                              </div>
+                            <div className="pt-4 border-t border-black/5">
+                              <Link to="/Apply" className="text-sm font-semibold text-black hover:text-blue-600 flex items-center gap-1">
+                                Create an Organization Page <span className="text-lg leading-none">+</span>
+                              </Link>
                             </div>
                           </div>
                         </div>
