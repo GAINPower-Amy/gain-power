@@ -3,10 +3,11 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
 import JobAlertsTab from "../components/dashboard/JobAlertsTab";
+import ImpactDashboardTab from "../components/dashboard/ImpactDashboardTab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Download } from "lucide-react";
 import NominationSocialShare from "@/components/awards/NominationSocialShare";
@@ -178,6 +179,9 @@ export default function UserDashboard() {
           <TabsTrigger value="matches" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Sparkles className="w-4 h-4 mr-1.5" /> AI Matches
           </TabsTrigger>
+          <TabsTrigger value="impact" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Zap className="w-4 h-4 mr-1.5" /> Impact
+          </TabsTrigger>
           <TabsTrigger value="lists" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <FolderOpen className="w-4 h-4 mr-1.5" /> My Lists
           </TabsTrigger>
@@ -212,6 +216,10 @@ export default function UserDashboard() {
 
         <TabsContent value="matches" className="py-6">
           <AIMatchmaker user={user} />
+        </TabsContent>
+
+        <TabsContent value="impact" className="py-6">
+          <ImpactDashboardTab user={user} />
         </TabsContent>
 
         <TabsContent value="lists" className="py-6">
