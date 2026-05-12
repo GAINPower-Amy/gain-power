@@ -8,6 +8,7 @@ import { Badge } from "@/components/ui/badge";
 import {
   CheckCircle2, X, ArrowLeft, Building2, ExternalLink, Mail, Globe, Users
 } from "lucide-react";
+import RatingDisplay from "@/components/reviews/RatingDisplay";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -44,6 +45,22 @@ export default function ConsultantCompare() {
       if (compareIds.length === 0) return [];
       const allOrgs = await base44.entities.Organization.filter({ status: "approved" });
       return allOrgs.filter((o) => compareIds.includes(o.id));
+    },
+    enabled: compareIds.length > 0,
+  });
+
+  const { data: endorsementsByOrg = {} } = useQuery({
+    queryKey: ["compare-endorsements", compareIds],
+    queryFn: async () => {
+      if (compareIds.length === 0) return {};
+      const endorsements = await Promise.all(
+        compareIds.map((id) => base44.entities.Endorsement.filter({ org_id: id, status: "approved" }))
+      );
+      const map = {};
+      compareIds.forEach((id, index) => {
+        map[id] = endorsements[index] || [];
+      });
+      return map;
     },
     enabled: compareIds.length > 0,
   });
@@ -260,6 +277,84 @@ export default function ConsultantCompare() {
                       ) : "—"}
                     </td>
                   );
+                })}
+              </tr>
+
+              {/* Client History */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Client History</td>
+                {orgs.map(org => {
+                  const endorsements = endorsementsByOrg[org.id] || [];
+                  const clients = new Set(endorsements.filter(e => e.endorser_org).map(e => e.endorser_org));
+                  const projectTypes = new Set(endorsements.filter(e => e.project_type).map(e => e.project_type));
+                  
+                  return (
+                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                      {clients.size > 0 || projectTypes.size > 0 ? (
+                        <div className="space-y-3">
+                          {clients.size > 0 && (
+                            <div>
+                              <p className="text-[10px] font-bold text-black/40 uppercase mb-1">Organizations</p>
+                              <div className="flex flex-wrap gap-1">
+                                {Array.from(clients).map(client => (
+                                  <Badge key={client} variant="secondary" className="text-[10px]">{client}</Badge>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                          {projectTypes.size > 0 && (
+                            <div>
+                              <p className="text-[10px] font-bold text-black/40 uppercase mb-1">Project Types</p>
+                              <div className="flex flex-wrap gap-1">
+                                {Array.from(projectTypes).map(pt => (
+                                  <Badge key={pt} variant="outline" className="text-[10px] bg-white border-black/10 text-black/60">{pt}</Badge>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      ) : "—"}
+                    </td>
+                  )
+                })}
+              </tr>
+
+              {/* Endorsements */}
+              <tr>
+                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">User Endorsements</td>
+                {orgs.map(org => {
+                  const endorsements = endorsementsByOrg[org.id] || [];
+                  const avgRating = endorsements.filter(e => e.star_rating).length > 0
+                    ? endorsements.filter(e => e.star_rating).reduce((sum, e) => sum + e.star_rating, 0) / endorsements.filter(e => e.star_rating).length
+                    : null;
+
+                  return (
+                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                      {endorsements.length > 0 ? (
+                        <div className="space-y-4">
+                          <div className="flex items-center gap-2 mb-2">
+                            <RatingDisplay count={endorsements.length} avgRating={avgRating} size="sm" />
+                          </div>
+                          <div className="space-y-3">
+                            {endorsements.slice(0, 2).map((e) => (
+                              <div key={e.id} className="bg-black/5 p-3 rounded-xl">
+                                {e.title && <p className="font-bold text-xs mb-1 line-clamp-1">{e.title}</p>}
+                                <p className="text-xs text-black/70 italic line-clamp-3 leading-relaxed">"{e.endorsement_text}"</p>
+                                <p className="text-[10px] text-black/50 mt-2 font-medium">— {e.endorser_name}</p>
+                              </div>
+                            ))}
+                          </div>
+                          {endorsements.length > 2 && (
+                            <Link to={createPageUrl("OrgProfile") + `?id=${org.id}#endorsements`} className="text-xs text-[#144fd9] hover:underline inline-block mt-1 font-medium">
+                              View all {endorsements.length} endorsements
+                            </Link>
+                          )}
+                        </div>
+                      ) : (
+                        <p className="text-xs text-black/40 italic">No endorsements yet.</p>
+                      )}
+                    </td>
+                  )
                 })}
               </tr>
 

@@ -472,15 +472,13 @@ export default function DirectoryConsultants() {
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {filtered.map((org) => (
                 <div key={org.id} className="relative">
-                  {org.membership_plan && org.membership_plan !== "none" && (
-                    <div className="absolute top-3 left-3 z-10">
-                      <Checkbox
-                        checked={compareList.includes(org.id)}
-                        onCheckedChange={() => toggleCompare(org.id)}
-                        className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]"
-                      />
-                    </div>
-                  )}
+                  <div className="absolute top-3 left-3 z-30">
+                    <Checkbox
+                      checked={compareList.includes(org.id)}
+                      onCheckedChange={() => toggleCompare(org.id)}
+                      className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9] w-5 h-5"
+                    />
+                  </div>
                   <OrgCard org={org} />
                 </div>
               ))}
