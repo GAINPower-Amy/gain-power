@@ -44,7 +44,6 @@ const NAV_ITEMS = [
     { label: "Newsletters", path: "/#newsletters" }
   ]},
   { label: "Learning", children: [
-    { label: "Digital Marketplace", path: "/DigitalMarketplace" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards and Programs", path: "/Awards" }
   ]},
@@ -417,7 +416,7 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/MyDigitalProducts" className="cursor-pointer flex items-center gap-2">
-                        <BookOpen className="w-4 h-4" /> My Digital Products
+                        <BookOpen className="w-4 h-4" /> My Tools & Resources
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -522,7 +521,7 @@ export default function Layout({ children, currentPageName }) {
                     {isAdmin && (
                       <DropdownMenuItem asChild>
                         <Link to="/AdminDigitalResources" className="cursor-pointer flex items-center gap-2">
-                          <BookOpen className="w-4 h-4" /> Admin Marketplace
+                          <BookOpen className="w-4 h-4" /> Admin Tools & Resources
                         </Link>
                       </DropdownMenuItem>
                     )}
