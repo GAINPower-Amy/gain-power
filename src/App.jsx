@@ -67,6 +67,8 @@ import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
 import OrgAnalytics from './pages/OrgAnalytics';
+import ProcurementProjects from './pages/ProcurementProjects';
+import ProcurementProjectDetail from './pages/ProcurementProjectDetail';
 import PersonalizedFeed from './pages/PersonalizedFeed';
 import CareerAgent from './pages/CareerAgent';
 import CareerPath from './pages/CareerPath';
@@ -442,6 +444,16 @@ const AuthenticatedApp = () => {
       <Route path="/OrgAnalytics" element={
         <LayoutWrapper currentPageName="OrgAnalytics">
           <OrgAnalytics />
+        </LayoutWrapper>
+      } />
+      <Route path="/ProcurementProjects" element={
+        <LayoutWrapper currentPageName="ProcurementProjects">
+          <ProcurementProjects />
+        </LayoutWrapper>
+      } />
+      <Route path="/ProcurementProjectDetail" element={
+        <LayoutWrapper currentPageName="ProcurementProjectDetail">
+          <ProcurementProjectDetail />
         </LayoutWrapper>
       } />
       <Route path="/PersonalizedFeed" element={

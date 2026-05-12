@@ -10,7 +10,7 @@ import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper, FolderOpen
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -312,6 +312,16 @@ export default function Layout({ children, currentPageName }) {
                               <div>
                                 <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Hire Talent</h4>
                                 <p className="text-xs text-black/50">Post jobs and manage candidates</p>
+                              </div>
+                            </Link>
+
+                            <Link to="/ProcurementProjects" className="flex items-start gap-3 group">
+                              <div className="p-2 bg-amber-50 text-amber-600 rounded-lg group-hover:bg-amber-100 transition-colors">
+                                <FolderOpen className="w-4 h-4" />
+                              </div>
+                              <div>
+                                <h4 className="text-sm font-semibold text-black group-hover:text-amber-600 transition-colors">Procurement Projects</h4>
+                                <p className="text-xs text-black/50">Manage RFPs & vendors</p>
                               </div>
                             </Link>
 

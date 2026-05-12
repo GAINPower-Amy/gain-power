@@ -55,6 +55,36 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     enabled: !!user,
   });
 
+  const { data: procurementProjects = [] } = useQuery({
+    queryKey: ["my-procurement-projects"],
+    queryFn: async () => {
+      if (!user) return [];
+      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
+      if (memberships.length === 0) return [];
+      const orgIds = memberships.map(m => m.org_id);
+      const projects = [];
+      for (const oId of orgIds) {
+        const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
+        projects.push(...orgProjects);
+      }
+      return projects;
+    },
+    enabled: !!user
+  });
+
+  const addToProjectMutation = useMutation({
+    mutationFn: async (projectId) => {
+      return base44.entities.ProcurementVendor.create({
+        project_id: projectId,
+        vendor_org_id: org.id,
+        status: "shortlisted"
+      });
+    },
+    onSuccess: () => {
+      toast.success("Added to procurement project!");
+    }
+  });
+
   const addToListMutation = useMutation({
     mutationFn: async ({ listId, orgId }) => {
       const list = userLists.find((l) => l.id === listId);
@@ -117,7 +147,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   return (
     <div className="group block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative">
       {user && (
-        <div className="absolute top-3 left-3 z-20">
+        <div className="absolute top-3 left-3 z-20 flex gap-2">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button
@@ -128,7 +158,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 }`}
                 onClick={(e) => e.stopPropagation()}
               >
-                {isInAnyList ? <Check className="w-4 h-4" /> : <FolderPlus className="w-4 h-4" />}
+                {isInAnyList ? <Check className="w-4 h-4" /> : <Heart className="w-4 h-4" />}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="start" className="w-48">
@@ -156,6 +186,33 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 ))}
             </DropdownMenuContent>
           </DropdownMenu>
+
+          {procurementProjects.length > 0 && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  size="sm"
+                  variant="ghost"
+                  className="h-8 w-8 p-0 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white shadow-sm text-black/40"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <FolderPlus className="w-4 h-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-48">
+                {procurementProjects.map((p) => (
+                  <DropdownMenuItem
+                    key={p.id}
+                    onClick={(e) => { e.stopPropagation(); addToProjectMutation.mutate(p.id); }}
+                    className="cursor-pointer"
+                  >
+                    <FolderPlus className="w-4 h-4 mr-2" />
+                    {p.name}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       )}
 

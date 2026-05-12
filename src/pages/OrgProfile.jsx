@@ -4,9 +4,12 @@ import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
   Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp
+  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus
   } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ReactMarkdown from "react-markdown";
@@ -237,6 +240,38 @@ export default function OrgProfile() {
     enabled: !!orgId,
   });
 
+  const queryClient = useQueryClient();
+
+  const { data: procurementProjects = [] } = useQuery({
+    queryKey: ["my-procurement-projects"],
+    queryFn: async () => {
+      if (!user) return [];
+      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
+      if (memberships.length === 0) return [];
+      const orgIds = memberships.map(m => m.org_id);
+      const projects = [];
+      for (const oId of orgIds) {
+        const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
+        projects.push(...orgProjects);
+      }
+      return projects;
+    },
+    enabled: !!user
+  });
+
+  const addToProjectMutation = useMutation({
+    mutationFn: async (projectId) => {
+      return base44.entities.ProcurementVendor.create({
+        project_id: projectId,
+        vendor_org_id: orgId,
+        status: "shortlisted"
+      });
+    },
+    onSuccess: () => {
+      toast.success("Added to procurement project!");
+    }
+  });
+
   useEffect(() => {
     if (follows.length) {
       setIsFollowed(follows.some((f) => f.type === "follow"));
@@ -454,6 +489,28 @@ export default function OrgProfile() {
                   </a>
                 )}
                 <ClaimOrgButton org={org} user={user} />
+                
+                {procurementProjects.length > 0 && (
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button variant="outline" size="sm" className="rounded-full">
+                        <FolderPlus className="w-4 h-4 mr-1.5" /> Save to Project
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      {procurementProjects.map(p => (
+                        <DropdownMenuItem key={p.id} onClick={() => addToProjectMutation.mutate(p.id)} className="cursor-pointer">
+                          {p.name}
+                        </DropdownMenuItem>
+                      ))}
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem asChild>
+                        <Link to="/ProcurementProjects">Manage Projects</Link>
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                )}
+
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleFollow}>
                   <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-[#eb00b0] text-[#eb00b0]" : ""}`} />
                   {isFollowed ? "Following" : "Follow"}

@@ -1,0 +1,40 @@
+{
+  "name": "ProcurementVendor",
+  "type": "object",
+  "properties": {
+    "project_id": {
+      "type": "string",
+      "description": "ID of the ProcurementProject"
+    },
+    "vendor_org_id": {
+      "type": "string",
+      "description": "ID of the Organization being evaluated"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Private notes about this vendor"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "shortlisted",
+        "rfp_sent",
+        "rfp_received",
+        "interviewing",
+        "selected",
+        "rejected"
+      ],
+      "default": "shortlisted"
+    }
+  },
+  "required": [
+    "project_id",
+    "vendor_org_id"
+  ],
+  "rls": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  }
+}

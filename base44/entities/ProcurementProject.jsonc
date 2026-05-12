@@ -1,0 +1,37 @@
+{
+  "name": "ProcurementProject",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization ID (Campaign) creating the project"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the procurement project"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description or goals for the project"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "archived"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "org_id",
+    "name"
+  ],
+  "rls": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  }
+}
