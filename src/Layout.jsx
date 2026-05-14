@@ -22,35 +22,35 @@ import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Network", children: [
-    { label: "Activity Feed", path: "/ActivityFeed" },
-    { label: "People", path: "/People" },
-    { label: "Advisors", path: "/People?tab=advisors" },
-    { label: "Organizations", path: "/Directory" },
-    { label: "Events", path: "/Events" },
-    { label: "Ecosystem Map", path: "/EcosystemMap" },
-    { label: "My Network", path: "/MyConnections" },
-    { label: "Messages", path: "/Messages" }
+    { label: "Activity Feed", path: "/network/activity-feed" },
+    { label: "People", path: "/network/people" },
+    { label: "Advisors", path: "/network/people?tab=advisors" },
+    { label: "Organizations", path: "/network/organizations" },
+    { label: "Events", path: "/network/events" },
+    { label: "Ecosystem Map", path: "/network/ecosystem-map" },
+    { label: "My Network", path: "/network/connections" },
+    { label: "Messages", path: "/network/messages" }
   ]},
   { label: "Careers", children: [
-    { label: "Find Jobs", path: "/Jobs" },
-    { label: "Post a Job", path: "/JobProducts" },
-    { label: "AI Career Agent", path: "/CareerAgent" },
-    { label: "Interview Simulator", path: "/InterviewSimulator" },
-    { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
-    { label: "Career Path", path: "/CareerPath" }
+    { label: "Find Jobs", path: "/careers/jobs" },
+    { label: "Post a Job", path: "/careers/post-job" },
+    { label: "AI Career Agent", path: "/careers/agent" },
+    { label: "Interview Simulator", path: "/careers/interview-simulator" },
+    { label: "Salary Benchmarking", path: "/careers/salary-benchmarking" },
+    { label: "Career Path", path: "/careers/path" }
   ]},
   { label: "News", children: [
-    { label: "Thought Leadership", path: "/ThoughtLeadership" },
+    { label: "Thought Leadership", path: "/news/thought-leadership" },
     { label: "Newsletters", path: "/#newsletters" }
   ]},
   { label: "Learning", children: [
-    { label: "Trainings", path: "/LearningDashboard" },
-    { label: "Awards and Programs", path: "/Awards" }
+    { label: "Trainings", path: "/learning/trainings" },
+    { label: "Awards and Programs", path: "/learning/awards" }
   ]},
   { label: "About", children: [
-    { label: "About GAIN Power", path: "/About" },
-    { label: "Help Center", path: "/Help" },
-    { label: "Contact Us", path: "/Contact" }
+    { label: "About GAIN Power", path: "/about" },
+    { label: "Help Center", path: "/about/help" },
+    { label: "Contact Us", path: "/about/contact" }
   ]}
 ];
 
@@ -320,7 +320,7 @@ export default function Layout({ children, currentPageName }) {
                               </div>
                               <div>
                                 <h4 className="text-sm font-semibold text-black group-hover:text-amber-600 transition-colors">Procurement Projects</h4>
-                                <p className="text-xs text-black/50">Manage RFPs & vendors</p>
+                                <p className="text-xs text-black/50">Manage RFPs & consultants</p>
                               </div>
                             </Link>
 
@@ -665,7 +665,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to={createPageUrl("GuideDetail") + "?slug=create-member-profile"} className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to={createPageUrl("GuideDetail") + "?slug=create-organization-profile"} className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
                 <Link to={createPageUrl("GuideDetail") + "?slug=post-job-opening"} className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
-                <Link to={createPageUrl("GuideDetail") + "?slug=find-vendors-directory"} className="block text-sm text-white/50 hover:text-white">Find Vendors</Link>
+                <Link to={createPageUrl("GuideDetail") + "?slug=find-vendors-directory"} className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
                 <Link to={createPageUrl("GuideDetail") + "?slug=networking-guide"} className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
