@@ -22,35 +22,35 @@ import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Network", children: [
-    { label: "Activity Feed", path: "/network/activity-feed" },
-    { label: "People", path: "/network/people" },
-    { label: "Advisors", path: "/network/people?tab=advisors" },
-    { label: "Organizations", path: "/network/organizations" },
-    { label: "Events", path: "/network/events" },
-    { label: "Ecosystem Map", path: "/network/ecosystem-map" },
-    { label: "My Network", path: "/network/connections" },
-    { label: "Messages", path: "/network/messages" }
+    { label: "Activity Feed", path: "/ActivityFeed" },
+    { label: "People", path: "/People" },
+    { label: "Advisors", path: "/People?tab=advisors" },
+    { label: "Organizations", path: "/Directory" },
+    { label: "Events", path: "/Events" },
+    { label: "Ecosystem Map", path: "/EcosystemMap" },
+    { label: "My Network", path: "/MyConnections" },
+    { label: "Messages", path: "/Messages" }
   ]},
   { label: "Careers", children: [
-    { label: "Find Jobs", path: "/careers/jobs" },
-    { label: "Post a Job", path: "/careers/post-job" },
-    { label: "AI Career Agent", path: "/careers/agent" },
-    { label: "Interview Simulator", path: "/careers/interview-simulator" },
-    { label: "Salary Benchmarking", path: "/careers/salary-benchmarking" },
-    { label: "Career Path", path: "/careers/path" }
+    { label: "Find Jobs", path: "/Jobs" },
+    { label: "Post a Job", path: "/JobProducts" },
+    { label: "AI Career Agent", path: "/CareerAgent" },
+    { label: "Interview Simulator", path: "/InterviewSimulator" },
+    { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
+    { label: "Career Path", path: "/CareerPath" }
   ]},
   { label: "News", children: [
-    { label: "Thought Leadership", path: "/news/thought-leadership" },
+    { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Newsletters", path: "/#newsletters" }
   ]},
   { label: "Learning", children: [
-    { label: "Trainings", path: "/learning/trainings" },
-    { label: "Awards and Programs", path: "/learning/awards" }
+    { label: "Trainings", path: "/LearningDashboard" },
+    { label: "Awards and Programs", path: "/Awards" }
   ]},
   { label: "About", children: [
-    { label: "About GAIN Power", path: "/about" },
-    { label: "Help Center", path: "/about/help" },
-    { label: "Contact Us", path: "/about/contact" }
+    { label: "About GAIN Power", path: "/About" },
+    { label: "Help Center", path: "/Help" },
+    { label: "Contact Us", path: "/Contact" }
   ]}
 ];
 

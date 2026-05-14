@@ -93,10 +93,10 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
-                <Link to="/careers/post-job" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
+                <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Post a Job
                 </Link>
-                <Link to="/network/consultants" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
+                <Link to="/DirectoryConsultants" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
                   Find a Consultant
                 </Link>
               </div>
@@ -128,7 +128,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Search for progressive professionals.
                 </p>
-                <Link to="/network/people" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
+                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
                   Browse Talent
                 </Link>
               </div>
@@ -142,7 +142,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Explore roles across campaigns.
                 </p>
-                <Link to="/careers/jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
                   Browse Jobs
                 </Link>
               </div>
@@ -156,7 +156,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Find consultants and services.
                 </p>
-                <Link to="/network/consultants" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                <Link to="/DirectoryConsultants" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                   Browse Services
                 </Link>
               </div>
@@ -170,7 +170,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Learn skills and grow your career.
                 </p>
-                <Link to="/learning/trainings" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                <Link to="/LearningDashboard" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
                   Browse Trainings
                 </Link>
               </div>
@@ -193,7 +193,7 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Jobs</h2>
-              <Link to="/careers/jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
+              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -231,7 +231,7 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Events</h2>
-              <Link to="/network/events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
+              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -292,7 +292,7 @@ export default function Home() {
                 <Link to="/Resources" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#a5e020] transition-colors">
                   View All Resources
                 </Link>
-                <Link to="/learning/trainings" className="bg-white/10 text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/20 transition-colors border border-white/20">
+                <Link to="/LearningDashboard" className="bg-white/10 text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/20 transition-colors border border-white/20">
                   Explore Trainings
                 </Link>
               </div>
@@ -301,15 +301,15 @@ export default function Home() {
               <div>
                 <h3 className="text-white/50 text-[10px] font-bold uppercase tracking-widest mb-6">For Professionals</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/network/organizations" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Directory</Link></li>
-                  <li><Link to="/careers/jobs" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Find a Job</Link></li>
-                  <li><Link to="/network/events" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Events</Link></li>
+                  <li><Link to="/Directory" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Directory</Link></li>
+                  <li><Link to="/Jobs" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Find a Job</Link></li>
+                  <li><Link to="/Events" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Browse Events</Link></li>
                 </ul>
               </div>
               <div>
                 <h3 className="text-white/50 text-[10px] font-bold uppercase tracking-widest mb-6">For Organizations</h3>
                 <ul className="space-y-4">
-                  <li><Link to="/careers/post-job" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Post a Job</Link></li>
+                  <li><Link to="/JobProducts" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Post a Job</Link></li>
                   <li><Link to="/SubmitResource" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Host Training</Link></li>
                   <li><Link to="/Join" className="text-white font-semibold hover:text-[#12ccf7] transition-colors text-sm">Join Directory</Link></li>
                 </ul>
@@ -357,7 +357,7 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/careers/post-job" className="bg-black text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-black/80 transition-colors">
+            <Link to="/JobProducts" className="bg-black text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-black/80 transition-colors">
               Post a Job
             </Link>
             <Link to="/WhyListYourOrg" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/90 transition-colors">
