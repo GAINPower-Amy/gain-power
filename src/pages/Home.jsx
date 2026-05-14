@@ -52,7 +52,7 @@ export default function Home() {
       <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
 
       {/* HERO SECTION */}
-      <section className="relative bg-black pt-32 pb-48 lg:pt-40 lg:pb-64 overflow-hidden">
+      <section className="relative bg-black pt-32 pb-64 lg:pt-40 lg:pb-80 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 opacity-40">
           {heroVideos.length > 0 && (
@@ -118,8 +118,8 @@ export default function Home() {
       </section>
 
       {/* WHAT DO YOU WANT TO DO SECTION */}
-      <section className="relative border-b border-gray-100 pb-12 bg-gray-50/50">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-20 -mt-32 lg:-mt-48">
+      <section className="relative z-20 -mt-40 lg:-mt-56 pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6">
           
           <div className="text-center mb-10">
             <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight uppercase drop-shadow-[2px_2px_0px_rgba(0,0,0,0.8)]">
