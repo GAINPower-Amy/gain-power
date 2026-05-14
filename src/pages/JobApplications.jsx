@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Badge } from "@/components/ui/badge";
-import { Search, FileText, Mail, Phone, Star, ChevronDown, LayoutGrid, List } from "lucide-react";
+import { Search, FileText, Mail, Phone, Star, ChevronDown, LayoutGrid, List, MoreHorizontal, Send, Loader2 } from "lucide-react";
 import KanbanBoard from "@/components/kanban/KanbanBoard";
 import { toast } from "sonner";
 import {
@@ -29,6 +29,23 @@ function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating })
   const [notes, setNotes] = useState(app.notes || "");
   const [rating, setRating] = useState(app.rating || 0);
   const [analyzing, setAnalyzing] = useState(false);
+  const [sending, setSending] = useState(false);
+
+  const handleSendEmail = async (emailType) => {
+    setSending(true);
+    const toastId = toast.loading("Sending email...");
+    try {
+      await base44.functions.invoke("sendCandidateEmail", {
+        application_id: app.id,
+        email_type: emailType
+      });
+      toast.success("Email sent successfully!", { id: toastId });
+    } catch (e) {
+      toast.error("Failed to send email: " + e.message, { id: toastId });
+    } finally {
+      setSending(false);
+    }
+  };
 
   const handleAnalyze = async () => {
     setAnalyzing(true);
@@ -86,7 +103,28 @@ Please review the attached resume and provide a JSON response with:
     <div className="border border-black/10 rounded-xl p-4 hover:border-black/25 hover:shadow-sm transition-all">
       <div className="flex items-start justify-between gap-4 mb-3">
         <div className="flex-1 min-w-0">
-          <h3 className="font-semibold text-sm">{app.candidate_name}</h3>
+          <div className="flex items-center gap-2">
+            <h3 className="font-semibold text-sm">{app.candidate_name}</h3>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-6 w-6 -mt-0.5 text-black/40 hover:text-black">
+                  {sending ? <Loader2 className="w-3 h-3 animate-spin" /> : <MoreHorizontal className="w-4 h-4" />}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="start" className="w-56">
+                <div className="px-2 py-1.5 text-xs font-semibold text-black/50 uppercase tracking-wider">Automated Outreach</div>
+                <DropdownMenuItem onClick={() => handleSendEmail("acknowledgement")} className="cursor-pointer text-xs">
+                  <Send className="w-3 h-3 mr-2" /> Send Acknowledgement
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSendEmail("interview")} className="cursor-pointer text-xs">
+                  <Send className="w-3 h-3 mr-2 text-blue-500" /> Request Interview
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSendEmail("rejection")} className="cursor-pointer text-xs text-red-600 focus:text-red-700">
+                  <Send className="w-3 h-3 mr-2" /> Send Rejection
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
           <p className="text-xs text-black/50 mt-0.5">{app.job_title}</p>
         </div>
         <div className="flex items-center gap-1 shrink-0">

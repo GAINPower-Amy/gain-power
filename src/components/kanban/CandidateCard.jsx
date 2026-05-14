@@ -1,7 +1,30 @@
+import { useState } from "react";
 import { Draggable } from "@hello-pangea/dnd";
-import { Mail, Phone, FileText } from "lucide-react";
+import { Mail, Phone, FileText, Send, MoreHorizontal, Loader2 } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Button } from "@/components/ui/button";
 
 export default function CandidateCard({ candidate, index }) {
+  const [sending, setSending] = useState(false);
+
+  const handleSendEmail = async (emailType) => {
+    setSending(true);
+    const toastId = toast.loading("Sending email...");
+    try {
+      await base44.functions.invoke("sendCandidateEmail", {
+        application_id: candidate.id,
+        email_type: emailType
+      });
+      toast.success("Email sent successfully!", { id: toastId });
+    } catch (e) {
+      toast.error("Failed to send email: " + e.message, { id: toastId });
+    } finally {
+      setSending(false);
+    }
+  };
+
   return (
     <Draggable draggableId={candidate.id} index={index}>
       {(provided, snapshot) => (
@@ -13,7 +36,29 @@ export default function CandidateCard({ candidate, index }) {
             snapshot.isDragging ? "shadow-lg ring-2 ring-blue-400" : "shadow-sm hover:shadow-md"
           }`}
         >
-          <h4 className="font-semibold text-sm text-black mb-1">{candidate.candidate_name}</h4>
+          <div className="flex justify-between items-start mb-1">
+            <h4 className="font-semibold text-sm text-black">{candidate.candidate_name}</h4>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" className="h-6 w-6 -mr-1 -mt-1 text-black/40 hover:text-black">
+                  {sending ? <Loader2 className="w-3 h-3 animate-spin" /> : <MoreHorizontal className="w-4 h-4" />}
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <div className="px-2 py-1.5 text-xs font-semibold text-black/50 uppercase tracking-wider">Automated Outreach</div>
+                <DropdownMenuItem onClick={() => handleSendEmail("acknowledgement")} className="cursor-pointer text-xs">
+                  <Send className="w-3 h-3 mr-2" /> Send Acknowledgement
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSendEmail("interview")} className="cursor-pointer text-xs">
+                  <Send className="w-3 h-3 mr-2 text-blue-500" /> Request Interview
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => handleSendEmail("rejection")} className="cursor-pointer text-xs text-red-600 focus:text-red-700">
+                  <Send className="w-3 h-3 mr-2" /> Send Rejection
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          </div>
+          
           <p className="text-xs text-black/50 mb-2">{candidate.candidate_email}</p>
           
           <div className="flex items-center gap-2 mb-2 flex-wrap">

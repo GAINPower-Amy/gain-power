@@ -1,0 +1,92 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    
+    if (!user) {
+      return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    }
+
+    const { application_id, email_type } = await req.json();
+
+    if (!application_id || !email_type) {
+      return Response.json({ error: 'Missing required fields' }, { status: 400 });
+    }
+
+    // Fetch the application and organization
+    const app = await base44.asServiceRole.entities.JobApplication.get(application_id);
+    if (!app) {
+      return Response.json({ error: 'Application not found' }, { status: 404 });
+    }
+
+    const org = await base44.asServiceRole.entities.Organization.get(app.org_id);
+    if (!org) {
+      return Response.json({ error: 'Organization not found' }, { status: 404 });
+    }
+
+    const candidate_email = app.candidate_email;
+    const candidate_name = app.candidate_name.split(' ')[0]; // Use first name
+    const job_title = app.job_title;
+    const org_name = org.org_name;
+
+    let subject = '';
+    let body = '';
+
+    if (email_type === 'acknowledgement') {
+      subject = `Application Received: ${job_title} at ${org_name}`;
+      body = `Hi ${candidate_name},
+
+Thank you for applying for the ${job_title} position at ${org_name}. 
+
+We have received your application and our team is currently reviewing your qualifications. If your profile is a strong match for the role, we will reach out to schedule an interview.
+
+Thanks again for your interest in joining our team!
+
+Best regards,
+The Team at ${org_name}`;
+    } else if (email_type === 'interview') {
+      subject = `Interview Invitation: ${job_title} at ${org_name}`;
+      body = `Hi ${candidate_name},
+
+Thank you for applying for the ${job_title} position at ${org_name}. 
+
+We were very impressed by your background and would love to invite you to an interview to discuss your experience and how it aligns with our needs.
+
+Please let us know your availability over the next few days, or if you have a scheduling link we can use to find a time.
+
+We look forward to speaking with you soon!
+
+Best regards,
+The Team at ${org_name}`;
+    } else if (email_type === 'rejection') {
+      subject = `Update regarding your application for ${job_title} at ${org_name}`;
+      body = `Hi ${candidate_name},
+
+Thank you for taking the time to apply for the ${job_title} position at ${org_name} and for sharing your background with us.
+
+While we were impressed by your experience, we have decided to move forward with other candidates whose qualifications more closely align with our current needs for this particular role. 
+
+We appreciate your interest in our organization and wish you the best of luck in your job search.
+
+Best regards,
+The Team at ${org_name}`;
+    } else {
+      return Response.json({ error: 'Invalid email type' }, { status: 400 });
+    }
+
+    // Use the core SendEmail integration
+    await base44.asServiceRole.integrations.Core.SendEmail({
+      to: candidate_email,
+      subject: subject,
+      body: body,
+      from_name: org_name
+    });
+
+    return Response.json({ success: true, message: 'Email sent successfully' });
+  } catch (error) {
+    console.error("Error sending email:", error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
