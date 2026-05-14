@@ -219,7 +219,8 @@ export default function MemberProfileView() {
       <PageMeta
         title={profile.full_name}
         description={profile.bio ? profile.bio.replace(/[#*>\-`]/g, "").slice(0, 200) : `View ${profile.full_name}'s profile on GAIN Power.`}
-        image={profile.headshot}
+        image={profile.share_image || profile.headshot}
+        imageAlt={profile.share_image_alt || profile.full_name}
       />
       
       <div className="max-w-[1128px] mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-6">

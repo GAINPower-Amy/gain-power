@@ -1,0 +1,102 @@
+{
+  "name": "ThoughtLeadership",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Article or case study title"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug"
+    },
+    "author_email": {
+      "type": "string",
+      "description": "Author's email"
+    },
+    "author_name": {
+      "type": "string",
+      "description": "Author's display name"
+    },
+    "author_headshot": {
+      "type": "string",
+      "description": "Author's profile image"
+    },
+    "author_title": {
+      "type": "string",
+      "description": "Author's role/title"
+    },
+    "excerpt": {
+      "type": "string",
+      "description": "Short summary for preview"
+    },
+    "body": {
+      "type": "string",
+      "description": "Full article/case study content (rich text)"
+    },
+    "featured_image": {
+      "type": "string",
+      "description": "Hero image URL"
+    },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended)"
+    },
+    "share_image_alt": {
+      "type": "string",
+      "description": "Alt text and image description for the share image"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "organizing",
+        "tech",
+        "leadership",
+        "fundraising",
+        "field",
+        "strategy",
+        "communications",
+        "general"
+      ],
+      "description": "Primary category"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Additional tags"
+    },
+    "read_time_minutes": {
+      "type": "number",
+      "description": "Estimated reading time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Featured on home page"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "author_email",
+    "body",
+    "category"
+  ]
+}

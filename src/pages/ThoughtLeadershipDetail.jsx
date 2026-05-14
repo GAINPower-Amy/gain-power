@@ -137,7 +137,12 @@ export default function ThoughtLeadershipDetail() {
 
   return (
     <>
-      <PageMeta title={article.title} description={article.excerpt} image={article.featured_image} />
+      <PageMeta 
+        title={article.title} 
+        description={article.excerpt} 
+        image={article.share_image || article.featured_image} 
+        imageAlt={article.share_image_alt || article.title} 
+      />
       <div className="min-h-screen bg-white">
         {/* ── HEADER ── */}
         <div className="max-w-4xl mx-auto px-4 sm:px-6 py-8">

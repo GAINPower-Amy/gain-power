@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import SecureDownloadButton from "../components/shared/SecureDownloadButton";
 import PollWidget from "../components/resources/PollWidget";
+import PageMeta from "../components/shared/PageMeta";
 
 export default function DigitalResourceDetail() {
   const params = new URLSearchParams(window.location.search);
@@ -111,6 +112,12 @@ export default function DigitalResourceDetail() {
 
   return (
     <div className="max-w-4xl mx-auto px-4 py-12">
+      <PageMeta
+        title={resource.title}
+        description={resource.description ? resource.description.slice(0, 200) : ""}
+        image={resource.share_image || resource.cover_image}
+        imageAlt={resource.share_image_alt || resource.title}
+      />
       <Link to="/DigitalMarketplace" className="inline-flex items-center gap-1.5 text-xs text-black/40 hover:text-black mb-8 uppercase tracking-wider font-semibold">
         <ArrowLeft className="w-3.5 h-3.5" /> Back to Marketplace
       </Link>

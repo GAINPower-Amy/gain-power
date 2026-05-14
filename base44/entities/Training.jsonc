@@ -1,0 +1,93 @@
+{
+  "name": "Training",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "provider": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "video",
+        "course",
+        "webinar",
+        "workshop",
+        "certification",
+        "article"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hiring",
+        "strategy",
+        "tech",
+        "creative",
+        "fundraising",
+        "field",
+        "research",
+        "general"
+      ]
+    },
+    "cost_model": {
+      "type": "string",
+      "enum": [
+        "free",
+        "paid",
+        "scholarship_available"
+      ]
+    },
+    "duration": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended)"
+    },
+    "share_image_alt": {
+      "type": "string",
+      "description": "Alt text and image description for the share image"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_approval",
+        "published",
+        "denied"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "submitter_name": {
+      "type": "string",
+      "description": "Name of the person who submitted this resource"
+    },
+    "submitter_email": {
+      "type": "string",
+      "description": "Email of the person who submitted this resource"
+    }
+  },
+  "required": [
+    "title",
+    "description"
+  ]
+}

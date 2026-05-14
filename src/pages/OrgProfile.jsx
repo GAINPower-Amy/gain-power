@@ -384,6 +384,7 @@ export default function OrgProfile() {
         title={org.org_name}
         description={org.tagline || org.about?.replace(/[#*>\-`]/g, "").slice(0, 200)}
         image={org.share_image || org.cover_image || org.logo}
+        imageAlt={org.share_image_alt || org.org_name}
       />
       {/* Cover */}
       <div className="h-48 md:h-64 bg-black/5 relative">

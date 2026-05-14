@@ -21,6 +21,14 @@
       "type": "string",
       "description": "Cover image for the resource"
     },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended)"
+    },
+    "share_image_alt": {
+      "type": "string",
+      "description": "Alt text and image description for the share image"
+    },
     "creator_email": {
       "type": "string"
     },
