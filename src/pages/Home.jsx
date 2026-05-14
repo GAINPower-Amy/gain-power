@@ -52,7 +52,7 @@ export default function Home() {
       <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
 
       {/* HERO SECTION */}
-      <section className="relative bg-black pt-32 pb-64 lg:pt-40 lg:pb-80 overflow-hidden">
+      <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 opacity-40">
           {heroVideos.length > 0 && (
@@ -72,130 +72,108 @@ export default function Home() {
         </div>
         
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 mb-6">
-              <span className="w-2 h-2 rounded-full bg-[#12ccf7]"></span>
-              <span className="text-[#12ccf7] text-[10px] font-bold tracking-widest uppercase">
-                Leadership Network for Democracy
-              </span>
-            </div>
-            
-            <h1 className="text-5xl md:text-7xl font-black text-white tracking-tight leading-[1.05] mb-6 uppercase">
-              Organize.<br />
-              Mobilize. Win.<br />
-              <span className="text-[#12ccf7]">Gain Power.</span>
-            </h1>
-            
-            <p className="text-lg md:text-xl text-white/80 leading-relaxed mb-8 max-w-2xl font-medium">
-              The professional network and hiring platform for Democratic and Progressive democracy professionals, organizations, campaigns, unions, and firms.
-            </p>
-            
-            <div className="flex flex-wrap gap-4 mb-12">
-              <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90 transition-colors">
-                Post a Job
-              </Link>
-              <Link to="/DirectoryConsultants" className="bg-[#eb00b0] text-white px-8 py-3.5 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#eb00b0]/90 transition-colors">
-                Find a Consultant
-              </Link>
-            </div>
-            
-            <form onSubmit={handleSearch} className="flex items-center max-w-2xl mb-16 bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">
-              <div className="flex-1 flex items-center pl-4">
-                <Search className="w-5 h-5 text-white/40 mr-3 shrink-0" />
-                <input 
-                  type="text" 
-                  name="search"
-                  placeholder="Search orgs, jobs, services..." 
-                  className="w-full bg-transparent text-white placeholder:text-white/40 border-none outline-none focus:ring-0"
-                />
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-8 items-center">
+            {/* LEFT COLUMN: HERO TEXT */}
+            <div className="max-w-xl">
+              <div className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-md border border-white/20 rounded-full px-4 py-1.5 mb-6">
+                <span className="w-2 h-2 rounded-full bg-[#12ccf7]"></span>
+                <span className="text-[#12ccf7] text-[10px] font-bold tracking-widest uppercase">
+                  Leadership Network for Democracy
+                </span>
               </div>
-              <button type="submit" className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs transition-colors whitespace-nowrap ml-2">
-                Search
-              </button>
-            </form>
-          </div>
-        </div>
-      </section>
-
-      {/* WHAT DO YOU WANT TO DO SECTION */}
-      <section className="relative z-20 -mt-40 lg:-mt-56 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          
-          <div className="text-center mb-10">
-            <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight uppercase drop-shadow-[2px_2px_0px_rgba(0,0,0,0.8)]">
-              What do you want to do?
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
-            {/* Find Talent Card */}
-            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-6">
-                <Users className="w-6 h-6" />
-              </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Talent</h3>
-              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
-                Search for progressive professionals and future hires.
+              
+              <h1 className="text-5xl md:text-6xl font-black text-white tracking-tight leading-[1.05] mb-6 uppercase">
+                Organize.<br />
+                Mobilize. Win.<br />
+                <span className="text-[#12ccf7]">Gain Power.</span>
+              </h1>
+              
+              <p className="text-lg text-white/80 leading-relaxed mb-8 font-medium">
+                The professional network and hiring platform for Democratic and Progressive democracy professionals, organizations, campaigns, unions, and firms.
               </p>
-              <Link to="/People" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#12ccf7] hover:text-black transition-colors">
-                Browse Talent
-              </Link>
+
+              <div className="flex flex-wrap gap-4 mb-10">
+                <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
+                  Post a Job
+                </Link>
+                <Link to="/DirectoryConsultants" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
+                  Find a Consultant
+                </Link>
+              </div>
+              
+              <form onSubmit={handleSearch} className="flex items-center max-w-xl bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">
+                <div className="flex-1 flex items-center pl-4">
+                  <Search className="w-5 h-5 text-white/40 mr-3 shrink-0" />
+                  <input 
+                    type="text" 
+                    name="search"
+                    placeholder="Search orgs, jobs, services..." 
+                    className="w-full bg-transparent text-white placeholder:text-white/40 border-none outline-none focus:ring-0"
+                  />
+                </div>
+                <button type="submit" className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black px-6 py-2.5 rounded-full font-bold uppercase tracking-wider text-xs transition-colors whitespace-nowrap ml-2">
+                  Search
+                </button>
+              </form>
             </div>
 
-            {/* Find Jobs Card */}
-            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-6">
-                <Briefcase className="w-6 h-6 text-black" />
+            {/* RIGHT COLUMN: WIDGETS */}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              {/* Find Talent Card */}
+              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+                <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
+                  <Users className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Talent</h3>
+                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                  Search for progressive professionals.
+                </p>
+                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
+                  Browse Talent
+                </Link>
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Jobs</h3>
-              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
-                Explore roles across campaigns, advocacy, and firms.
-              </p>
-              <Link to="/Jobs" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#bffa30] hover:text-black transition-colors">
-                Browse Jobs
-              </Link>
-            </div>
 
-            {/* Hire Vendors Card */}
-            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-6">
-                <Building2 className="w-6 h-6" />
+              {/* Find Jobs Card */}
+              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+                <div className="w-12 h-12 rounded-xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-4">
+                  <Briefcase className="w-6 h-6 text-black" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Jobs</h3>
+                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                  Explore roles across campaigns.
+                </p>
+                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+                  Browse Jobs
+                </Link>
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Hire Vendors</h3>
-              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
-                Find consultants, tech, and services for your work.
-              </p>
-              <Link to="/DirectoryConsultants" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
-                Browse Services
-              </Link>
-            </div>
 
-            {/* Build Profile Card */}
-            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#144fd9] border-2 border-black text-white flex items-center justify-center mb-6">
-                <Zap className="w-6 h-6" />
+              {/* Hire Vendors Card */}
+              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+                <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
+                  <Building2 className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Hire Vendors</h3>
+                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                  Find consultants and services.
+                </p>
+                <Link to="/DirectoryConsultants" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                  Browse Services
+                </Link>
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Build Profile</h3>
-              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
-                Get discovered, apply faster, and connect your work.
-              </p>
-              <Link to="/CandidateProfile" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#144fd9] hover:text-white transition-colors">
-                Update Profile
-              </Link>
-            </div>
 
-            {/* Get Trained Card */}
-            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-6">
-                <BookOpen className="w-6 h-6" />
+              {/* Get Trained Card */}
+              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+                <div className="w-12 h-12 rounded-xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-4">
+                  <BookOpen className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Get Trained</h3>
+                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                  Learn skills and grow your career.
+                </p>
+                <Link to="/LearningDashboard" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                  Browse Trainings
+                </Link>
               </div>
-              <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Get Trained</h3>
-              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
-                Learn new skills, attend workshops, and grow your career.
-              </p>
-              <Link to="/LearningDashboard" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
-                Browse Trainings
-              </Link>
             </div>
           </div>
         </div>
