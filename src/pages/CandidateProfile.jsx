@@ -11,6 +11,7 @@ import JobCard from '@/components/shared/JobCard';
 import { Briefcase, User as UserIcon, Sparkles, Award, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
+import Walkthrough from '@/components/shared/Walkthrough';
 
 export default function CandidateProfile() {
   const [user, setUser] = useState(null);
@@ -152,7 +153,7 @@ export default function CandidateProfile() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6">
           <form onSubmit={handleSave}>
-            <Card>
+            <Card id="profile-form-section">
               <CardHeader>
                 <CardTitle className="flex items-center gap-2"><UserIcon className="w-5 h-5" /> Profile Info</CardTitle>
                 <CardDescription>Your details for networking and applying</CardDescription>
@@ -213,7 +214,7 @@ export default function CandidateProfile() {
                     </SelectContent>
                   </Select>
                 </div>
-                <div className="flex gap-6 mt-4 mb-2">
+                <div id="open-to-work-section" className="flex gap-6 mt-4 mb-2">
                   <label className="flex items-center gap-2 text-sm">
                     <input type="checkbox" checked={formData.open_to_work} onChange={e => setFormData({...formData, open_to_work: e.target.checked})} className="rounded border-slate-300" />
                     Open to Work
@@ -231,7 +232,7 @@ export default function CandidateProfile() {
           </form>
 
           {/* Validations Section */}
-          <Card className="border-green-200">
+          <Card id="validations-section" className="border-green-200">
             <CardHeader className="bg-green-50/50 border-b border-green-100 pb-4">
               <CardTitle className="flex items-center gap-2 text-green-800"><ShieldCheck className="w-5 h-5 text-green-600" /> Verified Strengths</CardTitle>
               <CardDescription className="text-green-700/70">Professional validations from trusted GAIN Power advisors.</CardDescription>
@@ -293,6 +294,27 @@ export default function CandidateProfile() {
           </Card>
         </div>
       </div>
+
+      <Walkthrough 
+        tourId="candidate_profile_setup"
+        steps={[
+          {
+            target: '#profile-form-section',
+            title: 'Complete Your Profile',
+            content: 'Fill out your core details like Title, Location, and Bio to stand out to employers and connections.'
+          },
+          {
+            target: '#open-to-work-section',
+            title: 'Set Your Availability',
+            content: 'Let recruiters know if you are open to new opportunities, or if you are hiring for your team.'
+          },
+          {
+            target: '#validations-section',
+            title: 'Verified Strengths',
+            content: 'Here you will see endorsements from advisors. You can choose which ones to display on your public profile.'
+          }
+        ]}
+      />
     </div>
   );
 }

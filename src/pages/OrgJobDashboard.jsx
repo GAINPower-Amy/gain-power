@@ -8,6 +8,7 @@ import {
   Briefcase, Edit2, Plus, Calendar, AlertCircle, CheckCircle,
   Clock, Users, CreditCard, Eye, ChevronRight, TrendingUp, Star
 } from 'lucide-react';
+import Walkthrough from '@/components/shared/Walkthrough';
 
 const STATUS_CONFIG = {
   draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-600 border-gray-200' },
@@ -131,7 +132,7 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
           <p className="text-black/50 mt-1">{selectedOrg?.org_name || 'Your organization'}</p>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} className="gap-1.5">
+          <Button id="new-job-btn" variant="outline" size="sm" onClick={() => navigate(`/OrgJobEdit?org_id=${orgId}`)} className="gap-1.5">
             <Plus className="w-4 h-4" /> New Job
           </Button>
           <Button size="sm" onClick={() => navigate(`/JobApplications?org_id=${orgId}`)} className="gap-1.5 bg-black text-white hover:bg-black/80">
@@ -141,7 +142,7 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
       </div>
 
       {/* AI Insights */}
-      <div className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 rounded-2xl p-5 mb-8">
+      <div id="ai-insights-section" className="bg-gradient-to-r from-purple-50 to-blue-50 border border-purple-100 rounded-2xl p-5 mb-8">
         <div className="flex flex-col sm:flex-row items-start justify-between gap-4">
           <div className="flex-1">
             <h3 className="font-bold text-purple-900 flex items-center gap-2 mb-2">
@@ -179,7 +180,7 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
       )}
 
       {/* Stats Row */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div id="job-stats-section" className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
         <div className="bg-white border border-black/10 rounded-2xl p-5">
           <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Active Jobs</p>
           <p className="text-3xl font-bold">{publishedJobs.length}</p>
@@ -252,6 +253,27 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
           </button>
         ))}
       </div>
+
+      <Walkthrough 
+        tourId="org_job_dashboard"
+        steps={[
+          {
+            target: '#job-stats-section',
+            title: 'Track Your Performance',
+            content: 'Keep an eye on active jobs, total applications, and how many new unread applications you have.'
+          },
+          {
+            target: '#new-job-btn',
+            title: 'Post Your First Job',
+            content: 'Click here to create a new job posting. You will need Job Post Credits to publish it.'
+          },
+          {
+            target: '#ai-insights-section',
+            title: 'AI Posting Insights',
+            content: 'Use our AI to get recommendations on the best times to post and how to optimize your job descriptions.'
+          }
+        ]}
+      />
 
       {/* Job List */}
       {filteredJobs.length === 0 ? (

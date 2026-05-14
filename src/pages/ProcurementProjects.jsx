@@ -22,6 +22,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { toast } from "sonner";
+import Walkthrough from '@/components/shared/Walkthrough';
 
 export default function ProcurementProjects() {
   const navigate = useNavigate();
@@ -122,6 +123,7 @@ export default function ProcurementProjects() {
             <p className="text-slate-500 mt-2">Manage RFPs, track vendor evaluations, and coordinate hiring for your campaigns.</p>
           </div>
           <Button 
+            id="new-project-btn"
             onClick={() => setIsNewProjectOpen(true)}
             className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full"
             disabled={myOrgs.length === 0}
@@ -142,6 +144,7 @@ export default function ProcurementProjects() {
           </div>
         )}
 
+        <div id="project-list-section">
         {myOrgs.length > 0 && projects.length === 0 && !isLoading && (
           <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center">
             <FolderOpen className="w-16 h-16 text-slate-200 mx-auto mb-4" />
@@ -191,6 +194,24 @@ export default function ProcurementProjects() {
             })}
           </div>
         )}
+        </div>
+
+      <Walkthrough 
+        tourId="procurement_projects_setup"
+        steps={[
+          {
+            target: '#new-project-btn',
+            title: 'Start a New Project',
+            content: 'Click here to create a workspace for your next vendor search or RFP process.'
+          },
+          {
+            target: '#project-list-section',
+            title: 'Manage Your Projects',
+            content: 'Your active and completed procurement projects will appear here. Click into any project to manage shortlisted vendors and notes.'
+          }
+        ]}
+      />
+
       </div>
 
       <Dialog open={isNewProjectOpen} onOpenChange={setIsNewProjectOpen}>
