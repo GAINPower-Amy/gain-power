@@ -147,12 +147,12 @@ export default function Home() {
                 </Link>
               </div>
 
-              {/* Hire Vendors Card */}
+              {/* Hire Consultants Card */}
               <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Hire Vendors</h3>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Hire Consultants</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Find consultants and services.
                 </p>
