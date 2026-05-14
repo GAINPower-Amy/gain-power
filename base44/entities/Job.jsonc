@@ -87,6 +87,10 @@
       "type": "string",
       "description": "Alt text and image description for the share image"
     },
+    "video_url": {
+      "type": "string",
+      "description": "Embedded video link for the job posting"
+    },
     "tags": {
       "type": "array",
       "items": {

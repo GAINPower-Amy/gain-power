@@ -84,6 +84,10 @@
       "type": "string",
       "description": "Social share image URL (1200x627px recommended)"
     },
+    "culture_video_url": {
+      "type": "string",
+      "description": "Promotional or Meet the Team video URL"
+    },
     "tagline": {
       "type": "string",
       "description": "Short tagline (max 120 chars)"
