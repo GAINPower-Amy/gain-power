@@ -118,8 +118,15 @@ export default function Home() {
       </section>
 
       {/* WHAT DO YOU WANT TO DO SECTION */}
-      <section className="bg-white border-b border-gray-100 pb-12">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 -mt-24 lg:-mt-32">
+      <section className="relative border-b border-gray-100 pb-12 bg-gray-50/50">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-20 -mt-32 lg:-mt-48">
+          
+          <div className="text-center mb-10">
+            <h2 className="text-3xl md:text-4xl font-black text-white tracking-tight uppercase drop-shadow-[2px_2px_0px_rgba(0,0,0,0.8)]">
+              What do you want to do?
+            </h2>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {/* Find Talent Card */}
             <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
