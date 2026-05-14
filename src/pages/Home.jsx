@@ -52,7 +52,7 @@ export default function Home() {
       <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
 
       {/* HERO SECTION */}
-      <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
+      <section className="relative bg-black pt-32 pb-48 lg:pt-40 lg:pb-64 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 opacity-40">
           {heroVideos.length > 0 && (
@@ -118,18 +118,8 @@ export default function Home() {
       </section>
 
       {/* WHAT DO YOU WANT TO DO SECTION */}
-      <section className="py-12 bg-white border-b border-gray-100">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="text-center mb-10">
-            <p className="text-[#144fd9] text-[10px] font-bold tracking-widest uppercase mb-4">Start Here</p>
-            <h2 className="text-4xl md:text-5xl font-black text-black tracking-tight uppercase mb-4 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">
-              What do you want to do?
-            </h2>
-            <p className="text-lg text-gray-600 font-bold">
-              Connect, hire, and build with the progressive ecosystem.
-            </p>
-          </div>
-
+      <section className="bg-white border-b border-gray-100 pb-12">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 relative z-10 -mt-24 lg:-mt-32">
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {/* Find Talent Card */}
             <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
