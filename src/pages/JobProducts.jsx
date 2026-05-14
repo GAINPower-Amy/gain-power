@@ -1,7 +1,8 @@
 import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Check, Loader2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Check, Loader2, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -65,7 +66,22 @@ export default function JobProducts() {
 
   if (loading) return <div className="max-w-5xl mx-auto px-4 py-16 text-center">Loading...</div>;
   if (!user) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/50">Sign in to post jobs</div>;
-  if (orgs.length === 0) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/50">No approved organizations found. Please submit your organization profile to the directory first.</div>;
+  if (orgs.length === 0) return (
+    <div className="max-w-5xl mx-auto px-4 py-16 text-center">
+      <div className="p-8 border border-black/10 rounded-2xl bg-white shadow-sm inline-block max-w-lg">
+        <div className="w-12 h-12 bg-gray-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <Building2 className="w-6 h-6 text-gray-500" />
+        </div>
+        <h2 className="text-xl font-bold mb-2">No Organization Found</h2>
+        <p className="text-black/60 mb-6">
+          You need an approved organization profile before you can post a job.
+        </p>
+        <Link to="/Apply" className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors">
+          Create Organization Profile
+        </Link>
+      </div>
+    </div>
+  );
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
