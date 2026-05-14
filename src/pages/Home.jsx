@@ -122,81 +122,81 @@ export default function Home() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="text-center mb-10">
             <p className="text-[#144fd9] text-[10px] font-bold tracking-widest uppercase mb-4">Start Here</p>
-            <h2 className="text-3xl md:text-4xl font-black text-[#1a1a1a] tracking-tight uppercase mb-4">
+            <h2 className="text-4xl md:text-5xl font-black text-black tracking-tight uppercase mb-4 drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">
               What do you want to do?
             </h2>
-            <p className="text-lg text-gray-500 font-medium">
+            <p className="text-lg text-gray-600 font-bold">
               Connect, hire, and build with the progressive ecosystem.
             </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 lg:grid-cols-5 gap-6">
             {/* Find Talent Card */}
-            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#12ccf7]/10 text-[#12ccf7] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-6">
                 <Users className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Talent</h3>
-              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
                 Search for progressive professionals and future hires.
               </p>
-              <Link to="/People" className="w-full py-3.5 px-4 rounded-xl bg-[#12ccf7]/10 text-[#12ccf7] font-bold text-xs uppercase tracking-wider hover:bg-[#12ccf7]/20 transition-colors">
+              <Link to="/People" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#12ccf7] hover:text-black transition-colors">
                 Browse Talent
               </Link>
             </div>
 
             {/* Find Jobs Card */}
-            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#bffa30]/20 text-black flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-6">
                 <Briefcase className="w-6 h-6 text-black" />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Find Jobs</h3>
-              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
                 Explore roles across campaigns, advocacy, and firms.
               </p>
-              <Link to="/Jobs" className="w-full py-3.5 px-4 rounded-xl bg-[#bffa30]/20 text-black font-bold text-xs uppercase tracking-wider hover:bg-[#bffa30]/40 transition-colors">
+              <Link to="/Jobs" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#bffa30] hover:text-black transition-colors">
                 Browse Jobs
               </Link>
             </div>
 
             {/* Hire Vendors Card */}
-            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#eb00b0]/10 text-[#eb00b0] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-6">
                 <Building2 className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Hire Vendors</h3>
-              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
                 Find consultants, tech, and services for your work.
               </p>
-              <Link to="/DirectoryConsultants" className="w-full py-3.5 px-4 rounded-xl bg-[#eb00b0]/10 text-[#eb00b0] font-bold text-xs uppercase tracking-wider hover:bg-[#eb00b0]/20 transition-colors">
+              <Link to="/DirectoryConsultants" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                 Browse Services
               </Link>
             </div>
 
             {/* Build Profile Card */}
-            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#144fd9]/10 text-[#144fd9] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#144fd9] border-2 border-black text-white flex items-center justify-center mb-6">
                 <Zap className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Build Profile</h3>
-              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
                 Get discovered, apply faster, and connect your work.
               </p>
-              <Link to="/CandidateProfile" className="w-full py-3.5 px-4 rounded-xl bg-[#144fd9]/10 text-[#144fd9] font-bold text-xs uppercase tracking-wider hover:bg-[#144fd9]/20 transition-colors">
+              <Link to="/CandidateProfile" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#144fd9] hover:text-white transition-colors">
                 Update Profile
               </Link>
             </div>
 
             {/* Get Trained Card */}
-            <div className="bg-white rounded-[24px] p-8 border border-gray-100 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
-              <div className="w-14 h-14 rounded-2xl bg-[#00bf63]/10 text-[#00bf63] flex items-center justify-center mb-6">
+            <div className="bg-white rounded-[24px] p-8 border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:shadow-[8px_8px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-all flex flex-col h-full text-center items-center">
+              <div className="w-14 h-14 rounded-2xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-6">
                 <BookOpen className="w-6 h-6" />
               </div>
               <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-3">Get Trained</h3>
-              <p className="text-sm text-gray-500 mb-8 flex-1 font-medium px-2">
+              <p className="text-sm text-gray-600 mb-8 flex-1 font-medium px-2">
                 Learn new skills, attend workshops, and grow your career.
               </p>
-              <Link to="/LearningDashboard" className="w-full py-3.5 px-4 rounded-xl bg-[#00bf63]/10 text-[#00bf63] font-bold text-xs uppercase tracking-wider hover:bg-[#00bf63]/20 transition-colors">
+              <Link to="/LearningDashboard" className="w-full py-3.5 px-4 rounded-xl bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-xs uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
                 Browse Trainings
               </Link>
             </div>
@@ -216,16 +216,16 @@ export default function Home() {
           
           {/* JOBS */}
           <div>
-            <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
-              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Jobs</h2>
-              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
+            <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Jobs</h2>
+              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
             <div className="space-y-4">
               {jobs.map(job => (
-                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
-                  <div className="w-12 h-12 rounded-lg bg-slate-100 border border-slate-200 flex items-center justify-center shrink-0 overflow-hidden">
+                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/10 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
+                  <div className="w-12 h-12 rounded-lg bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0 overflow-hidden">
                     {job.org_logo ? (
                       <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
                     ) : (
@@ -234,18 +234,18 @@ export default function Home() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-base text-slate-900 line-clamp-1">{job.title}</h3>
-                    <p className="text-sm text-slate-500">{job.org_name}</p>
-                    <p className="text-xs text-slate-400 mt-1">{job.location_text}</p>
+                    <p className="text-sm text-slate-700 font-medium">{job.org_name}</p>
+                    <p className="text-xs text-slate-500 mt-1">{job.location_text}</p>
                   </div>
                   {job.featured && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-1 rounded">
+                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#12ccf7] text-black border-2 border-black px-2 py-1 rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
                       Featured
                     </span>
                   )}
                 </Link>
               ))}
               {jobs.length === 0 && (
-                <div className="text-slate-500 text-sm py-8 text-center border border-dashed border-slate-200 rounded-xl">
+                <div className="text-slate-500 text-sm py-8 text-center border-2 border-dashed border-slate-300 rounded-xl">
                   No jobs currently available.
                 </div>
               )}
@@ -254,17 +254,17 @@ export default function Home() {
 
           {/* EVENTS */}
           <div>
-            <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
-              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Events</h2>
-              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1">
+            <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Events</h2>
+              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
             <div className="space-y-4">
               {events.map(event => (
-                <Link key={event.id} to={`/EventDetail?id=${event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-slate-50 transition-colors border border-transparent hover:border-slate-200">
-                  <div className="w-14 h-14 rounded-xl bg-slate-100 border border-slate-200 flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
-                    <span className="text-[10px] font-bold uppercase text-red-500 bg-red-50 w-full py-0.5">
+                <Link key={event.id} to={`/EventDetail?id=${event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#bffa30]/20 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
+                  <div className="w-14 h-14 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
+                    <span className="text-[10px] font-bold uppercase text-black bg-[#eb00b0] border-b-2 border-black w-full py-0.5">
                       {moment(event.start_datetime).format('MMM')}
                     </span>
                     <span className="text-lg font-black text-slate-900 mt-0.5">
@@ -273,14 +273,14 @@ export default function Home() {
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-base text-slate-900 line-clamp-2">{event.title}</h3>
-                    <p className="text-xs text-slate-500 mt-1 flex items-center gap-1">
+                    <p className="text-xs text-slate-700 font-medium mt-1 flex items-center gap-1">
                       <Calendar className="w-3 h-3" /> {moment(event.start_datetime).format('h:mm A')}
                     </p>
                   </div>
                 </Link>
               ))}
               {events.length === 0 && (
-                <div className="text-slate-500 text-sm py-8 text-center border border-dashed border-slate-200 rounded-xl">
+                <div className="text-slate-500 text-sm py-8 text-center border-2 border-dashed border-slate-300 rounded-xl">
                   No upcoming events.
                 </div>
               )}
