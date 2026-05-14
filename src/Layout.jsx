@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { createPageUrl } from "./utils";
+
 import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import AIChatWidget from "@/components/shared/AIChatWidget";
@@ -130,7 +130,7 @@ export default function Layout({ children, currentPageName }) {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(createPageUrl("Directory") + `?q=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/Directory?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchOpen(false);
       setSearchQuery("");
     }
@@ -165,7 +165,7 @@ export default function Layout({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link to={createPageUrl("Home")} className="flex items-center gap-2 shrink-0">
+            <Link to="/" className="flex items-center gap-2 shrink-0">
               <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png" alt="GAIN Power icon" className="w-9 h-9 rounded-lg object-cover" />
               <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/9e6021ce4_BlackOfficial2023GAINPowerLogowide2500x500px.png" alt="GAIN Power" className="h-7 w-auto hidden sm:block" />
             </Link>
@@ -184,7 +184,7 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuContent align="start" className="min-w-[180px]">
                       {item.children.map((child) => (
                         <DropdownMenuItem key={child.label} asChild>
-                          <Link to={child.path || createPageUrl(child.page)} className="cursor-pointer">
+                          <Link to={child.path || `/${child.page}`} className="cursor-pointer">
                             {child.label}
                           </Link>
                         </DropdownMenuItem>
@@ -194,7 +194,7 @@ export default function Layout({ children, currentPageName }) {
                 ) : (
                   <Link
                     key={item.label}
-                    to={item.path || createPageUrl(item.page)}
+                    to={item.path || `/${item.page}`}
                     className={`px-3 py-2 text-sm font-medium transition-colors ${
                       item.label === "Join"
                         ? "bg-black text-white rounded-full px-5 hover:bg-black/80"
@@ -393,7 +393,7 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="min-w-[180px]">
                     <DropdownMenuItem asChild>
-                      <Link to={createPageUrl("UserDashboard")} className="cursor-pointer flex items-center gap-2">
+                      <Link to="/UserDashboard" className="cursor-pointer flex items-center gap-2">
                         <User className="w-4 h-4" /> My Dashboard
                       </Link>
                     </DropdownMenuItem>
@@ -439,7 +439,7 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     {isAdmin && (
                       <DropdownMenuItem asChild>
-                        <Link to={createPageUrl("AdminDashboard")} className="cursor-pointer flex items-center gap-2">
+                        <Link to="/AdminDashboard" className="cursor-pointer flex items-center gap-2">
                           <Settings className="w-4 h-4" /> Admin
                         </Link>
                       </DropdownMenuItem>
@@ -577,7 +577,7 @@ export default function Layout({ children, currentPageName }) {
         {mobileOpen && (
           <div className="lg:hidden border-t border-black/10 bg-white">
             <div className="p-4 border-b border-black/10">
-              <Link to={createPageUrl("JobProducts")} onClick={() => setMobileOpen(false)}>
+              <Link to="/JobProducts" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-10 text-sm font-bold uppercase tracking-wider">
                   Post a Job
                 </Button>
@@ -591,7 +591,7 @@ export default function Layout({ children, currentPageName }) {
                     {item.children.map((child) => (
                       <Link
                         key={child.label}
-                        to={child.path || createPageUrl(child.page)}
+                        to={child.path || `/${child.page}`}
                         onClick={() => setMobileOpen(false)}
                         className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6"
                       >
@@ -602,7 +602,7 @@ export default function Layout({ children, currentPageName }) {
                 ) : (
                   <Link
                     key={item.label}
-                    to={item.path || createPageUrl(item.page)}
+                    to={item.path || `/${item.page}`}
                     onClick={() => setMobileOpen(false)}
                     className="block px-3 py-2 text-sm font-medium text-black/70 hover:text-black hover:bg-black/5 rounded-lg"
                   >
@@ -647,10 +647,10 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Explore</h4>
               <div className="space-y-2">
-                <Link to={createPageUrl("Directory")} className="block text-sm text-white/50 hover:text-white">Directory</Link>
-                <Link to={createPageUrl("Jobs")} className="block text-sm text-white/50 hover:text-white">Jobs</Link>
-                <Link to={createPageUrl("Events")} className="block text-sm text-white/50 hover:text-white">Events</Link>
-                <Link to={createPageUrl("Posts")} className="block text-sm text-white/50 hover:text-white">Posts</Link>
+                <Link to="/Directory" className="block text-sm text-white/50 hover:text-white">Directory</Link>
+                <Link to="/Jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
+                <Link to="/Events" className="block text-sm text-white/50 hover:text-white">Events</Link>
+                <Link to="/Posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
               </div>
             </div>
             <div>
@@ -658,37 +658,37 @@ export default function Layout({ children, currentPageName }) {
               <div className="space-y-2">
                 <Link to="/Programs/PowerfulIDEA" className="block text-sm text-white/50 hover:text-white">Powerful IDEA Awards</Link>
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
-                <Link to={createPageUrl("ProgramCareerFairs")} className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
-                <Link to={createPageUrl("ProgramMPX")} className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
+                <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
+                <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
               </div>
             </div>
             <div>
               <h4 className="font-semibold text-sm mb-3">Help & Resources</h4>
               <div className="space-y-2">
-                <Link to={createPageUrl("GuideDetail") + "?slug=create-member-profile"} className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
-                <Link to={createPageUrl("GuideDetail") + "?slug=create-organization-profile"} className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
-                <Link to={createPageUrl("GuideDetail") + "?slug=post-job-opening"} className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
-                <Link to={createPageUrl("GuideDetail") + "?slug=find-vendors-directory"} className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
-                <Link to={createPageUrl("GuideDetail") + "?slug=networking-guide"} className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
+                <Link to="/GuideDetail?slug=create-member-profile" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
+                <Link to="/GuideDetail?slug=create-organization-profile" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
+                <Link to="/GuideDetail?slug=post-job-opening" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
+                <Link to="/GuideDetail?slug=find-vendors-directory" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
+                <Link to="/GuideDetail?slug=networking-guide" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
             </div>
             <div>
               <h4 className="font-semibold text-sm mb-3">Organization</h4>
               <div className="space-y-2">
-                <Link to={createPageUrl("About")} className="block text-sm text-white/50 hover:text-white">About</Link>
-                <Link to={createPageUrl("WhyListYourOrg")} className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
-                <Link to={createPageUrl("Contact")} className="block text-sm text-white/50 hover:text-white">Contact</Link>
-                <Link to={createPageUrl("RateSheet")} className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
-                <Link to={createPageUrl("Join")} className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
+                <Link to="/About" className="block text-sm text-white/50 hover:text-white">About</Link>
+                <Link to="/WhyListYourOrg" className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
+                <Link to="/Contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
+                <Link to="/RateSheet" className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
+                <Link to="/Join" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
               </div>
             </div>
           </div>
           <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/30">© 2026 GAINPower. All rights reserved.</p>
             <div className="flex gap-6">
-              <Link to={createPageUrl("About")} className="text-xs text-white/30 hover:text-white/60">Terms</Link>
-              <Link to={createPageUrl("About")} className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
+              <Link to="/About" className="text-xs text-white/30 hover:text-white/60">Terms</Link>
+              <Link to="/About" className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
               <Link to="/CookiePolicy" className="text-xs text-white/30 hover:text-white/60">Cookie Policy</Link>
             </div>
           </div>
