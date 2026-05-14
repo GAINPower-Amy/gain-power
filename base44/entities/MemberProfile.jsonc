@@ -34,6 +34,10 @@
     "bio": {
       "type": "string"
     },
+    "video_pitch_url": {
+      "type": "string",
+      "description": "YouTube, Vimeo, or TikTok URL for a short elevator pitch video"
+    },
     "democracy_involvement": {
       "type": "string",
       "description": "How they are involved in democracy, elections, advocacy, or governing"

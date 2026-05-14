@@ -71,6 +71,7 @@ export default function MemberProfileEdit() {
     pronouns: "",
     headshot: "",
     bio: "",
+    video_pitch_url: "",
     democracy_involvement: "",
     location: "",
     current_title: "",
@@ -189,6 +190,7 @@ export default function MemberProfileEdit() {
           pronouns: ep.pronouns || "",
           headshot: ep.headshot || "",
           bio: ep.bio || "",
+          video_pitch_url: ep.video_pitch_url || "",
           democracy_involvement: ep.democracy_involvement || "",
           location: ep.location || "",
           current_title: ep.current_title || "",
@@ -448,6 +450,11 @@ export default function MemberProfileEdit() {
               {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
               <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
               <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+            </div>
+            <div className="col-span-2">
+              <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
+              <Input value={profile.video_pitch_url} onChange={(e) => setProfile({ ...profile, video_pitch_url: e.target.value })} placeholder="https://youtube.com/watch?v=... or TikTok/Vimeo link" className="mt-1 rounded-lg" />
+              <p className="text-xs text-black/40 mt-1">Add a short intro video to stand out to recruiters and connections.</p>
             </div>
             <div>
               <Label>How are you involved in democracy, elections, advocacy, or governing? <span className="text-red-500">*</span></Label>

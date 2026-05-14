@@ -12,8 +12,9 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import TextWithMentions from "../components/shared/TextWithMentions";
 import ShareButton from "../components/shared/ShareButton";
+import VideoInput from "../components/shared/VideoInput";
 import { toast } from "sonner";
-import { X, Send } from "lucide-react";
+import { X, Send, Video } from "lucide-react";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -368,6 +369,18 @@ export default function MemberProfileView() {
                     <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gained_from_gain_power}</p>
                   </div>
                 )}
+              </div>
+            </div>
+          )}
+
+          {/* Elevator Pitch Video */}
+          {profile.video_pitch_url && (
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h2 className="text-xl font-bold mb-4 flex items-center gap-2">
+                <Video className="w-5 h-5 text-[#144fd9]" /> Elevator Pitch
+              </h2>
+              <div className="rounded-xl overflow-hidden bg-slate-100 border border-slate-200">
+                <VideoInput url={profile.video_pitch_url} readOnly={true} />
               </div>
             </div>
           )}

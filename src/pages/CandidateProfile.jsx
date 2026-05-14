@@ -23,6 +23,7 @@ export default function CandidateProfile() {
     full_name: '',
     phone_number: '',
     bio: '',
+    video_pitch_url: '',
     location: '',
     current_title: '',
     experience_level: '',
@@ -50,6 +51,7 @@ export default function CandidateProfile() {
           full_name: profiles[0].full_name || me.full_name || '',
           phone_number: profiles[0].phone_number || '',
           bio: profiles[0].bio || '',
+          video_pitch_url: profiles[0].video_pitch_url || '',
           location: profiles[0].location || '',
           current_title: profiles[0].current_title || '',
           experience_level: profiles[0].experience_level || '',
@@ -198,6 +200,15 @@ export default function CandidateProfile() {
                     rows={5} 
                     placeholder="Tell us about yourself and your experience..." 
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
+                  <Input 
+                    value={formData.video_pitch_url} 
+                    onChange={e => setFormData({...formData, video_pitch_url: e.target.value})} 
+                    placeholder="https://youtube.com/watch?v=... or TikTok/Vimeo link" 
+                  />
+                  <p className="text-xs text-black/40">Add a short intro video to stand out to recruiters and connections.</p>
                 </div>
                 <div className="space-y-2">
                   <Label>Experience Level</Label>
