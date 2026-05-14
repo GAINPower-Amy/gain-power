@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { Compass, Briefcase, Users, User, ArrowRight, Building2, BookOpen } from "lucide-react";
+import { Compass, Briefcase, Users, User, ArrowRight, Building2, BookOpen, Sparkles } from "lucide-react";
 import JobCard from "../shared/JobCard";
 import OrgCard from "../shared/OrgCard";
 
@@ -101,7 +101,12 @@ export default function NextStepsWidget({ myProfile, recommendedJobs = [], recom
               </h3>
               <div className="space-y-3">
                 {recommendedJobs.slice(0, 2).map(job => (
-                  <div key={job.id} className="scale-95 origin-left w-[105%]">
+                  <div key={job.id} className="scale-95 origin-left w-[105%] relative">
+                     {job._match_reason && (
+                       <div className="absolute -top-3 left-4 z-10 bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-0.5 rounded-full flex items-center gap-1 shadow-sm border border-blue-200">
+                         <Sparkles className="w-3 h-3" /> {job._match_reason}
+                       </div>
+                     )}
                      <JobCard job={job} />
                   </div>
                 ))}

@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 import ReferralWidget from "../components/dashboard/ReferralWidget";
+import OnboardingSurveyModal from "../components/dashboard/OnboardingSurveyModal";
 import JobAlertsTab from "../components/dashboard/JobAlertsTab";
 import ImpactDashboardTab from "../components/dashboard/ImpactDashboardTab";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
@@ -133,8 +134,24 @@ export default function UserDashboard() {
   const savedJobs = allJobs.filter((j) => jobBookmarks.some((b) => b.job_id === j.id));
   const rsvpEvents = allEvents.filter((e) => rsvps.some((r) => r.event_id === e.id));
 
+  const { data: llmRecommendations = [] } = useQuery({
+    queryKey: ["llm-recommendations", user?.email],
+    queryFn: async () => {
+      try {
+        const res = await base44.functions.invoke('getRecommendations', {});
+        return res.data.recommendations || [];
+      } catch (e) {
+        console.error(e);
+        return [];
+      }
+    },
+    enabled: !!user && !!myProfile,
+  });
+
   // Determine smart recommendations
   const userSkills = myProfile?.skills || [];
+  const recommendedJobsLLM = llmRecommendations.filter(r => r._type === 'job');
+  
   const recommendedJobs = allJobs.filter(j => 
     !jobBookmarks.some(b => b.job_id === j.id) &&
     (j.title.toLowerCase().includes(myProfile?.current_title?.toLowerCase() || 'xyz123') ||
@@ -142,7 +159,7 @@ export default function UserDashboard() {
   ).slice(0, 5);
 
   // Fallback to recent jobs if no semantic matches
-  const displayJobs = recommendedJobs.length > 0 ? recommendedJobs : allJobs.slice(0, 5);
+  const displayJobs = recommendedJobsLLM.length > 0 ? recommendedJobsLLM : (recommendedJobs.length > 0 ? recommendedJobs : allJobs.slice(0, 5));
 
   const recommendedConnections = allMembers.filter(m => 
     m.user_email !== user?.email &&
@@ -179,13 +196,21 @@ export default function UserDashboard() {
       </div>
 
       {myProfile && (
-        <NextStepsWidget 
-          myProfile={myProfile} 
-          recommendedJobs={displayJobs}
-          recommendedConnections={displayConnections}
-          hiringOrgs={hiringOrgs}
-          recommendedContent={displayContent}
-        />
+        <>
+          <OnboardingSurveyModal 
+            profile={myProfile} 
+            onComplete={() => {
+              base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
+            }} 
+          />
+          <NextStepsWidget 
+            myProfile={myProfile} 
+            recommendedJobs={displayJobs}
+            recommendedConnections={displayConnections}
+            hiringOrgs={hiringOrgs}
+            recommendedContent={displayContent}
+          />
+        </>
       )}
 
       <Tabs defaultValue={defaultTab}>

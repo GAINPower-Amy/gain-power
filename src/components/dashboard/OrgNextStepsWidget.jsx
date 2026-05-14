@@ -4,7 +4,14 @@ import { createPageUrl } from "../../utils";
 import { Compass, Users, Building2, BookOpen, ArrowRight } from "lucide-react";
 import OrgCard from "../shared/OrgCard";
 
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+
 export default function OrgNextStepsWidget({ myOrgs = [], allOrgs = [], allMembers = [] }) {
+  const { data: allResources = [] } = useQuery({
+    queryKey: ["all-digital-resources-org-dash"],
+    queryFn: () => base44.entities.DigitalResource.filter({ status: "published" }, "-created_date", 100),
+  });
   if (myOrgs.length === 0) return null;
 
   // Combine tags/focus from all user's orgs to find matches
@@ -22,6 +29,13 @@ export default function OrgNextStepsWidget({ myOrgs = [], allOrgs = [], allMembe
     m.open_to_work && m.status === 'approved'
   ).slice(0, 3);
 
+  const recommendedResources = allResources.filter(r => 
+    (r.tags || []).some(t => myOrgIssues.includes(t)) ||
+    (r.target_audience || []).some(t => myOrgTypes.includes(t))
+  ).slice(0, 2);
+
+  const displayResources = recommendedResources.length > 0 ? recommendedResources : allResources.slice(0, 2);
+
   return (
     <div className="bg-white rounded-2xl border border-black/8 shadow-sm p-6 mb-8">
       <div className="flex items-center gap-2 mb-6">
@@ -30,8 +44,10 @@ export default function OrgNextStepsWidget({ myOrgs = [], allOrgs = [], allMembe
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-        {/* Recommended Talent */}
-        <div className="space-y-4">
+        {/* Left Column */}
+        <div className="space-y-8">
+          {/* Recommended Talent */}
+          <div className="space-y-4">
           <h3 className="font-semibold text-sm flex items-center gap-2 text-black/70">
             <Users className="w-4 h-4" /> Top Talent Open to Work
           </h3>
@@ -55,6 +71,25 @@ export default function OrgNextStepsWidget({ myOrgs = [], allOrgs = [], allMembe
             )}
           </div>
           <Link to={createPageUrl("DirectoryConsultants")} className="text-xs text-[#144fd9] hover:underline mt-2 inline-block font-medium">Browse more professionals →</Link>
+        </div>
+
+          {/* Recommended Resources */}
+          {displayResources.length > 0 && (
+            <div className="space-y-4">
+              <h3 className="font-semibold text-sm flex items-center gap-2 text-black/70">
+                <BookOpen className="w-4 h-4" /> Recommended Resources & Guides
+              </h3>
+              <div className="space-y-3">
+                {displayResources.map(resource => (
+                  <Link key={resource.id} to={`/DigitalResourceDetail?id=${resource.id}`} className="block border border-black/10 rounded-xl p-3 hover:bg-black/5 transition-colors">
+                    <h4 className="font-semibold text-sm text-black group-hover:text-[#144fd9] line-clamp-2">{resource.title}</h4>
+                    <p className="text-xs text-black/50 mt-1">{resource.price > 0 ? `$${resource.price}` : 'Free'} • {resource.resource_type?.replace('_', ' ')}</p>
+                  </Link>
+                ))}
+              </div>
+              <Link to={createPageUrl("DigitalMarketplace")} className="text-xs text-[#144fd9] hover:underline mt-2 inline-block font-medium">Browse more tools & resources →</Link>
+            </div>
+          )}
         </div>
 
         {/* Potential Partners */}
