@@ -55,6 +55,7 @@ export default function OrgMembershipUpgrade() {
   const orgId = urlParams.get("org_id");
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
+  const [portalLoading, setPortalLoading] = useState(false);
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -80,6 +81,21 @@ export default function OrgMembershipUpgrade() {
   const isOrgAdmin = membership.some(m => m.org_role === 'owner' || m.org_role === 'admin');
   const isPlatformAdmin = user?.role === 'admin';
   const canEdit = isOrgAdmin || isPlatformAdmin;
+
+  const handleManageBilling = async () => {
+    setPortalLoading(true);
+    try {
+      const res = await base44.functions.invoke("createStripePortalSession", { orgId });
+      if (res.data.url) {
+        window.location.href = res.data.url;
+      } else {
+        toast.error(res.data.error || "Could not open billing portal.");
+      }
+    } catch (e) {
+      toast.error("Failed to connect to billing portal.");
+    }
+    setPortalLoading(false);
+  };
 
   const handleCheckout = async (tier) => {
     setLoading(true);
@@ -129,8 +145,20 @@ export default function OrgMembershipUpgrade() {
           Unlock premium features like the portfolio builder, testimonials, direct messaging, and advanced directory placements.
         </p>
         {org.membership_plan !== 'none' && (
-          <div className="mt-4 inline-block bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">
-            Current Plan: {org.membership_plan.toUpperCase()}
+          <div className="mt-4 flex flex-col items-center gap-3">
+            <div className="inline-block bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">
+              Current Plan: {org.membership_plan.toUpperCase()}
+            </div>
+            {org.stripe_customer_id && (
+              <Button 
+                variant="outline" 
+                onClick={handleManageBilling}
+                disabled={portalLoading}
+                className="rounded-full border-black/20"
+              >
+                {portalLoading ? 'Loading...' : 'Manage Billing & Subscriptions'}
+              </Button>
+            )}
           </div>
         )}
       </div>

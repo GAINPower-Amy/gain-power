@@ -31,13 +31,22 @@ Deno.serve(async (req) => {
             name: `Organization Membership - ${tier.charAt(0).toUpperCase() + tier.slice(1)} Tier`,
           },
           unit_amount: amount,
+          recurring: { interval: 'month' },
         },
         quantity: 1,
       }],
-      mode: 'payment',
+      mode: 'subscription',
       success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${Deno.env.get('BASE44_APP_URL')}/OrgDashboard`,
       customer_email: user.email,
+      subscription_data: {
+        metadata: {
+          base44_app_id: Deno.env.get('BASE44_APP_ID'),
+          type: 'org_membership',
+          org_id: orgId,
+          tier: tier
+        }
+      },
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
         type: 'org_membership',

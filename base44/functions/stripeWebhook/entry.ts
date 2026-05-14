@@ -11,7 +11,23 @@ Deno.serve(async (req) => {
 
     const event = await stripe.webhooks.constructEventAsync(body, signature, WEBHOOK_SECRET);
 
-    if (event.type === 'checkout.session.completed') {
+    if (event.type === 'customer.subscription.deleted') {
+      const subscription = event.data.object;
+      const base44 = createClientFromRequest(req);
+      if (subscription.metadata?.type === 'org_membership') {
+        const org_id = subscription.metadata.org_id;
+        await base44.asServiceRole.entities.Organization.update(org_id, {
+          membership_plan: 'none',
+          job_post_credits: 0,
+          nomination_credits: 0,
+          vcf_booth_credits: 0,
+          nomination_discount_pct: 0,
+          spider_included: false,
+          stripe_subscription_id: null
+        });
+        console.log(`Org ${org_id} membership canceled`);
+      }
+    } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       const base44 = createClientFromRequest(req);
       
@@ -37,6 +53,8 @@ Deno.serve(async (req) => {
         await base44.asServiceRole.entities.Organization.update(org_id, {
           membership_plan: tier,
           status: 'approved',
+          stripe_customer_id: session.customer,
+          stripe_subscription_id: session.subscription,
           ...benefits
         });
         console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
@@ -105,7 +123,7 @@ Deno.serve(async (req) => {
           });
           console.log(`Job ${job_id} featured`);
         }
-      } else {
+      } else if (session.metadata?.type === 'job_order') {
         const { org_id, product_id } = session.metadata;
 
         // Record order

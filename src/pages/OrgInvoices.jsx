@@ -7,11 +7,14 @@ import { FileText, Download, Building2, Calendar, ChevronLeft } from "lucide-rea
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 
+import { toast } from "sonner";
+
 export default function OrgInvoices() {
   const [searchParams] = useSearchParams();
   const orgId = searchParams.get("org_id");
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
+  const [portalLoading, setPortalLoading] = useState(false);
 
   useEffect(() => {
     (async () => {
@@ -34,6 +37,21 @@ export default function OrgInvoices() {
   });
 
   const payments = response?.data?.payments || [];
+
+  const handleManageBilling = async () => {
+    setPortalLoading(true);
+    try {
+      const res = await base44.functions.invoke("createStripePortalSession", { orgId });
+      if (res.data.url) {
+        window.location.href = res.data.url;
+      } else {
+        toast.error(res.data.error || "Could not open billing portal.");
+      }
+    } catch (e) {
+      toast.error("Failed to connect to billing portal.");
+    }
+    setPortalLoading(false);
+  };
 
   if (!orgId) return <div className="p-10 text-center text-red-500">Organization ID missing</div>;
   if (loadingOrg || !user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
@@ -70,9 +88,20 @@ export default function OrgInvoices() {
                 {org?.membership_plan !== 'none' && <Badge className="bg-green-500 text-white">Active</Badge>}
               </div>
             </div>
-            <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${orgId}`}>
-              <Button variant="outline" className="rounded-full">Manage Plan</Button>
-            </Link>
+            <div className="flex items-center gap-2">
+              {org?.stripe_customer_id && (
+                <Button 
+                  onClick={handleManageBilling} 
+                  disabled={portalLoading}
+                  className="rounded-full bg-[#144fd9] hover:bg-[#144fd9]/90 text-white"
+                >
+                  {portalLoading ? 'Loading...' : 'Manage Billing & Cards'}
+                </Button>
+              )}
+              <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${orgId}`}>
+                <Button variant="outline" className="rounded-full">Change Plan</Button>
+              </Link>
+            </div>
           </div>
         </div>
       </div>

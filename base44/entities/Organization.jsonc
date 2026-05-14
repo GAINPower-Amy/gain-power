@@ -635,6 +635,14 @@
     "annual_report_url": {
       "type": "string",
       "description": "Link to most recent public annual report"
+    },
+    "stripe_customer_id": {
+      "type": "string",
+      "description": "Stripe customer ID for billing"
+    },
+    "stripe_subscription_id": {
+      "type": "string",
+      "description": "Stripe active subscription ID"
     }
   },
   "required": [
