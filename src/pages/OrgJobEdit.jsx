@@ -18,7 +18,7 @@ import "react-quill/dist/quill.snow.css";
 const DEFAULT_FORM = {
   title: "", description: "", job_requirements: "", employment_type: "full_time", location_type: "remote", location_text: "",
   compensation_range: "", salary_range_from: "", salary_range_to: "", pay_type: "salary", how_to_apply: "",
-  share_image: "", share_image_alt: "", slug: "", tags: "", status: "draft",
+  share_image: "", share_image_alt: "", video_url: "", slug: "", tags: "", status: "draft",
   product_selection: "regular", internal_job_name: "", save_as_template: false, anonymous_posting: false, include_company_profile: true, enable_ai_summary: false,
   use_different_company_name: false, custom_company_name: "", include_logo: true, custom_logo: "", organization_type: "", job_function: "",
   job_duration: "", required_travel: "", minimum_education: "", minimum_experience: "", entry_level: false,
@@ -64,7 +64,7 @@ export default function OrgJobEdit() {
     const defaultSlugBase = org?.org_name ? `${org.org_name} ${form.title}` : form.title;
     const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags && typeof form.tags === 'string' ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : (Array.isArray(form.tags) ? form.tags : []);
-    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined };
+    const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined, video_url: form.video_url || undefined };
 
     if (form.status === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
@@ -223,6 +223,11 @@ export default function OrgJobEdit() {
 
           <h2 className="text-xl font-bold border-b pb-2">5. Job Content</h2>
           <div className="space-y-4">
+            <div>
+              <Label>Video URL</Label>
+              <Input value={form.video_url} onChange={(e) => setForm({ ...form, video_url: e.target.value })} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1" />
+              <p className="text-xs text-black/40 mt-1">Embed a video to talk about the role, the team, and the mission.</p>
+            </div>
             <div>
               <Label>Job Description *</Label>
               <div className="mt-1 bg-white"><ReactQuill value={form.description} onChange={v => setForm({...form, description: v})} theme="snow" /></div>

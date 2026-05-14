@@ -195,9 +195,16 @@ export default function ThoughtLeadershipDetail() {
         </div>
 
         {/* ── FEATURED IMAGE ── */}
-        {article.featured_image && (
+        {article.featured_image ? (
           <div className="w-full h-96 bg-black/5 overflow-hidden mb-8">
             <img src={article.featured_image} alt={article.title} className="w-full h-full object-cover" />
+          </div>
+        ) : (
+          <div className="w-full h-96 bg-black/5 overflow-hidden mb-8 relative bg-black">
+            <video src="https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/9556bc680_generated_video.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover opacity-60" />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent flex items-end p-8">
+              <h2 className="text-3xl font-black text-white uppercase tracking-wider">Thought Leadership</h2>
+            </div>
           </div>
         )}
 

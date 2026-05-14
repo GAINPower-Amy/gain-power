@@ -108,7 +108,7 @@ export default function OrgEdit() {
     org_name: "", org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
     primary_location: "", remote_only: false, contact_email: "", show_contact_email: false, scheduling_link: "",
     social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
-    categories: [], tags: [], share_image: "",
+    categories: [], tags: [], share_image: "", culture_video_url: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
     women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
@@ -322,6 +322,13 @@ export default function OrgEdit() {
             <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" />
             <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
               <strong>Recommended:</strong> 1200×627px. Used when your profile is shared on LinkedIn, Twitter, Slack, etc. Falls back to your cover image if not set.
+            </p>
+          </div>
+          <div>
+            <Label>Culture / Meet the Team Video URL</Label>
+            <Input value={form.culture_video_url || ""} onChange={(e) => updateField("culture_video_url", e.target.value)} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1 rounded-lg" />
+            <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
+              Add a promotional or culture video to show candidates and partners what it's like to work with you.
             </p>
           </div>
         </div>

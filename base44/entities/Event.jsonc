@@ -1,0 +1,85 @@
+{
+  "name": "Event",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "virtual",
+        "in_person",
+        "hybrid"
+      ]
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "networking",
+        "training",
+        "fundraiser",
+        "rally",
+        "panel",
+        "other"
+      ]
+    },
+    "start_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "end_time": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "timezone": {
+      "type": "string",
+      "default": "America/New_York"
+    },
+    "location": {
+      "type": "string",
+      "description": "Physical address"
+    },
+    "virtual_link": {
+      "type": "string",
+      "description": "Zoom, Meet, or livestream URL"
+    },
+    "recording_video_url": {
+      "type": "string",
+      "description": "Post-event recording video link (YouTube, Vimeo, etc.)"
+    },
+    "featured_image": {
+      "type": "string"
+    },
+    "registration_url": {
+      "type": "string",
+      "description": "External registration link (e.g. Mobilize, ActionNetwork)"
+    },
+    "is_ticketed": {
+      "type": "boolean",
+      "default": false
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "cancelled"
+      ],
+      "default": "draft"
+    },
+    "slug": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "title",
+    "start_time"
+  ]
+}

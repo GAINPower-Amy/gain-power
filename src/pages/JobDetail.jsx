@@ -17,6 +17,7 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
+import VideoInput from "../components/shared/VideoInput";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -177,11 +178,18 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>
 
-      {job.share_image && (
+      {job.share_image ? (
         <div className="rounded-2xl overflow-hidden mb-8 max-h-80 bg-black/5">
           <img src={job.share_image} alt={job.title} className="w-full h-full object-cover" />
         </div>
-      )}
+      ) : job.featured ? (
+        <div className="rounded-2xl overflow-hidden mb-8 max-h-80 bg-black/5 relative">
+          <video src="https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/17b571e5d_generated_video.mp4" autoPlay loop muted playsInline className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/20 flex items-center justify-center">
+            <h2 className="text-3xl font-black text-white uppercase tracking-wider">Featured Opportunity</h2>
+          </div>
+        </div>
+      ) : null}
 
       <div className="flex items-start gap-5 mb-8">
         <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
@@ -249,6 +257,15 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
           className="rounded-full" 
         />
       </div>
+
+      {job.video_url && (
+        <div className="mt-8">
+          <h2 className="text-xl font-bold mb-4">About this Role</h2>
+          <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+            <VideoInput url={job.video_url} readOnly={true} />
+          </div>
+        </div>
+      )}
 
       {job.description && (
         <div className="mt-8">

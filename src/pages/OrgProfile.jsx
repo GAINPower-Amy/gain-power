@@ -16,6 +16,7 @@ import ReactMarkdown from "react-markdown";
 import { Link } from "react-router-dom";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
+import VideoInput from "../components/shared/VideoInput";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import MemberPostCard from "../components/feed/MemberPostCard";
@@ -620,6 +621,14 @@ export default function OrgProfile() {
           <TabsContent value="about" className="py-8">
             <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
               <div className="md:col-span-2 space-y-8">
+                {org.culture_video_url && (
+                  <div className="mb-6">
+                    <h3 className="text-base font-semibold mb-3 text-black">Meet the Team / Culture</h3>
+                    <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+                      <VideoInput url={org.culture_video_url} readOnly={true} />
+                    </div>
+                  </div>
+                )}
                 {org.about && (
                   <div>
                     <MarkdownWithMentions text={org.about} className="prose prose-sm max-w-none text-black/70 leading-relaxed" />

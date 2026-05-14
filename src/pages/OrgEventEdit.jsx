@@ -20,7 +20,7 @@ export default function OrgEventEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft", capacity: "" });
+  const [form, setForm] = useState({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", capacity: "" });
   const [editingTicketsForEvent, setEditingTicketsForEvent] = useState(null);
   const [ticketForm, setTicketForm] = useState({ name: "", description: "", price: "0", capacity: "" });
   const [addingTicket, setAddingTicket] = useState(false);
@@ -52,7 +52,7 @@ export default function OrgEventEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft" });
+    setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft" });
     queryClient.invalidateQueries({ queryKey: ["org-events-edit", orgId] });
   };
 
@@ -67,7 +67,7 @@ export default function OrgEventEdit() {
 
   const handleEdit = (e) => {
     setEditing(e.id);
-    setForm({ title: e.title, description: e.description || "", start_datetime: e.start_datetime?.slice(0, 16) || "", end_datetime: e.end_datetime?.slice(0, 16) || "", location_type: e.location_type || "virtual", location_text: e.location_text || "", registration_link: e.registration_link || "", featured_image: e.featured_image || "", share_image: e.share_image || "", slug: e.slug || "", status: e.status || "draft", capacity: e.capacity || "" });
+    setForm({ title: e.title, description: e.description || "", start_datetime: e.start_datetime?.slice(0, 16) || "", end_datetime: e.end_datetime?.slice(0, 16) || "", location_type: e.location_type || "virtual", location_text: e.location_text || "", registration_link: e.registration_link || "", featured_image: e.featured_image || "", share_image: e.share_image || "", recording_video_url: e.recording_video_url || "", slug: e.slug || "", status: e.status || "draft", capacity: e.capacity || "" });
     setShowForm(true);
   };
 
@@ -118,6 +118,7 @@ export default function OrgEventEdit() {
             <div><Label>Location</Label><Input value={form.location_text} onChange={(e) => setForm({ ...form, location_text: e.target.value })} placeholder="e.g. Zoom, 123 Main St" className="mt-1 rounded-lg" /></div>
           </div>
           <div><Label>Registration Link</Label><Input value={form.registration_link} onChange={(e) => setForm({ ...form, registration_link: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div><Label>Post-Event Recording URL</Label><Input value={form.recording_video_url} onChange={(e) => setForm({ ...form, recording_video_url: e.target.value })} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1 rounded-lg" /></div>
           <div>
             <Label>Custom URL Slug</Label>
             <Input value={form.slug} onChange={(e) => setForm({ ...form, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, "-") })} placeholder="auto-generated-from-title" className="mt-1 rounded-lg font-mono text-sm" />

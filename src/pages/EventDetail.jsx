@@ -11,6 +11,7 @@ import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import ShareButton from "../components/shared/ShareButton";
+import VideoInput from "../components/shared/VideoInput";
 
 export default function EventDetail() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -266,6 +267,15 @@ export default function EventDetail() {
         )}
         <ShareButton className="rounded-full" title={event.title} url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`} />
       </div>
+
+      {event.recording_video_url && (
+        <div className="mt-8">
+          <h2 className="text-xl font-bold mb-4">Event Recording</h2>
+          <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
+            <VideoInput url={event.recording_video_url} readOnly={true} />
+          </div>
+        </div>
+      )}
 
       {event.description && (
         <div className="prose prose-sm max-w-none mt-8">
