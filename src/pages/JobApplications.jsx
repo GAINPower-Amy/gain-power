@@ -223,7 +223,11 @@ export default function JobApplications() {
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [searchQuery, setSearchQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState("all");
-  const [viewMode, setViewMode] = useState("list");
+  
+  const urlParams = new URLSearchParams(window.location.search);
+  const initialJobId = urlParams.get("job_id");
+  const [selectedJobFilter, setSelectedJobFilter] = useState(initialJobId || "all");
+  const [viewMode, setViewMode] = useState(initialJobId ? "kanban" : "list");
 
   React.useEffect(() => {
     (async () => {
@@ -252,15 +256,23 @@ export default function JobApplications() {
     enabled: !!selectedOrg,
   });
 
+  const { data: jobs = [] } = useQuery({
+    queryKey: ["org-jobs-for-apps", selectedOrg],
+    queryFn: () =>
+      selectedOrg
+        ? base44.entities.Job.filter({ org_id: selectedOrg }, "-created_date", 100)
+        : Promise.resolve([]),
+    enabled: !!selectedOrg,
+  });
+
   useEffect(() => {
     const unsub = base44.entities.JobApplication.subscribe(() => refetch());
     return () => unsub();
   }, [refetch]);
 
-  const selectedJob = selectedOrg ? applications[0]?.job_id : null;
-
   const filtered = useMemo(() => {
     return applications.filter((app) => {
+      if (selectedJobFilter !== "all" && app.job_id !== selectedJobFilter) return false;
       if (statusFilter !== "all" && app.status !== statusFilter) return false;
       if (searchQuery.trim()) {
         const q = searchQuery.toLowerCase();
@@ -323,12 +335,43 @@ export default function JobApplications() {
           </label>
           <select
             value={selectedOrg || ""}
-            onChange={(e) => setSelectedOrg(e.target.value)}
-            className="w-full border border-input rounded-lg px-3 py-2 text-sm bg-white"
+            onChange={(e) => {
+              setSelectedOrg(e.target.value);
+              setSelectedJobFilter("all");
+            }}
+            className="w-full border border-input rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-black/20"
           >
             {orgs.map((org) => (
               <option key={org.id} value={org.id}>
                 {org.org_name}
+              </option>
+            ))}
+          </select>
+        </div>
+      )}
+
+      {/* Job Selector */}
+      {jobs.length > 0 && (
+        <div className="mb-6">
+          <label className="text-xs font-semibold text-black/60 uppercase tracking-wider block mb-2">
+            Filter by Job
+          </label>
+          <select
+            value={selectedJobFilter}
+            onChange={(e) => {
+              setSelectedJobFilter(e.target.value);
+              if (e.target.value !== "all") {
+                setViewMode("kanban");
+              } else {
+                setViewMode("list");
+              }
+            }}
+            className="w-full border border-input rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-1 focus:ring-black/20"
+          >
+            <option value="all">All Jobs</option>
+            {jobs.map((job) => (
+              <option key={job.id} value={job.id}>
+                {job.title}
               </option>
             ))}
           </select>
@@ -367,10 +410,16 @@ export default function JobApplications() {
       </div>
 
       {/* Kanban View */}
-      {viewMode === "kanban" && selectedJob && (
-        <div className="mb-6">
-          <KanbanBoard jobId={selectedJob} orgId={selectedOrg} />
-        </div>
+      {viewMode === "kanban" && (
+        selectedJobFilter !== "all" ? (
+          <div className="mb-6">
+            <KanbanBoard jobId={selectedJobFilter} orgId={selectedOrg} />
+          </div>
+        ) : (
+          <div className="text-center py-12 border border-dashed border-black/15 rounded-2xl mb-6">
+            <p className="text-black/50 text-sm">Please select a specific job from the dropdown above to view the Kanban board.</p>
+          </div>
+        )
       )}
 
       {/* Status Filter Tabs - only for list view */}

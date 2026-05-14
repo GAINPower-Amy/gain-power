@@ -304,13 +304,13 @@ export default function Layout({ children, currentPageName }) {
                               </div>
                             </Link>
                             
-                            <Link to="/JobProducts" className="flex items-start gap-3 group">
+                            <Link to="/OrgJobDashboard" className="flex items-start gap-3 group">
                               <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
                                 <Briefcase className="w-4 h-4" />
                               </div>
                               <div>
-                                <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Hire Talent</h4>
-                                <p className="text-xs text-black/50">Post jobs and manage candidates</p>
+                                <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Employer Dashboard</h4>
+                                <p className="text-xs text-black/50">Manage jobs and candidates</p>
                               </div>
                             </Link>
 

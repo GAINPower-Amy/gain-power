@@ -45,8 +45,8 @@ export default function CandidateCard({ candidate, index }) {
               </div>
             )}
             {candidate.resume_url && (
-              <a href={candidate.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-blue-600">
-                <FileText className="w-3 h-3" />
+              <a href={candidate.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded text-[10px] font-medium border border-blue-100">
+                <FileText className="w-3 h-3" /> Resume
               </a>
             )}
           </div>
