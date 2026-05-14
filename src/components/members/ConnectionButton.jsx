@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -20,7 +20,15 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
     enabled: !!currentUser && !!targetProfile,
   });
 
-  const invalidate = () => queryClient.invalidateQueries(["connection", currentUser?.email, targetProfile?.user_email]);
+  const invalidate = () => queryClient.invalidateQueries({ queryKey: ["connection", currentUser?.email, targetProfile?.user_email] });
+
+  useEffect(() => {
+    if (!currentUser || !targetProfile) return;
+    const unsubscribe = base44.entities.Connection.subscribe(() => {
+      invalidate();
+    });
+    return () => unsubscribe();
+  }, [currentUser, targetProfile, queryClient]);
 
   const sendRequest = useMutation({
     mutationFn: () => base44.entities.Connection.create({

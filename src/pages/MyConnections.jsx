@@ -31,8 +31,16 @@ export default function MyConnections() {
 
   const updateStatus = useMutation({
     mutationFn: ({ id, status }) => base44.entities.Connection.update(id, { status }),
-    onSuccess: () => queryClient.invalidateQueries(["my-connections", user?.email]),
+    onSuccess: () => queryClient.invalidateQueries({ queryKey: ["my-connections", user?.email] }),
   });
+
+  useEffect(() => {
+    if (!user) return;
+    const unsubscribe = base44.entities.Connection.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ["my-connections", user.email] });
+    });
+    return () => unsubscribe();
+  }, [user, queryClient]);
 
   const accepted = allConnections.filter(c => c.status === "accepted");
   const incomingPending = allConnections.filter(c => c.status === "pending" && c.recipient_email === user?.email);

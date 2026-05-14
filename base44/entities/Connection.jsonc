@@ -1,0 +1,98 @@
+{
+  "name": "Connection",
+  "type": "object",
+  "properties": {
+    "requester_email": {
+      "type": "string",
+      "description": "Email of the person who sent the request"
+    },
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_headshot": {
+      "type": "string"
+    },
+    "requester_title": {
+      "type": "string"
+    },
+    "recipient_email": {
+      "type": "string",
+      "description": "Email of the person receiving the request"
+    },
+    "recipient_name": {
+      "type": "string"
+    },
+    "recipient_headshot": {
+      "type": "string"
+    },
+    "recipient_title": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "declined",
+        "withdrawn"
+      ],
+      "default": "pending"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional personal note with the request"
+    }
+  },
+  "required": [
+    "requester_email",
+    "recipient_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "data.recipient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "create": true,
+    "update": {
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "data.recipient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "data.recipient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
