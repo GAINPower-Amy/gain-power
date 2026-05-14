@@ -121,6 +121,12 @@ export default function UserDashboard() {
     enabled: !!user,
   });
 
+  const { data: allPosts = [] } = useQuery({
+    queryKey: ["all-posts-dash"],
+    queryFn: () => base44.entities.EditorialStory.filter({ status: "published" }, "-publish_date", 50),
+    enabled: !!user,
+  });
+
   const followedOrgs = allOrgs.filter((o) => follows.some((f) => f.org_id === o.id));
   const bookmarkedOrgs = allOrgs.filter((o) => orgBookmarks.some((b) => b.org_id === o.id));
   const myOrgs = allOrgs.filter((o) => myMemberships.some((m) => m.org_id === o.id));
@@ -151,6 +157,13 @@ export default function UserDashboard() {
   const hiringOrgIds = [...new Set(allJobs.map(j => j.org_id))];
   const hiringOrgs = allOrgs.filter(o => hiringOrgIds.includes(o.id)).slice(0, 4);
 
+  // Recommended Content
+  const recommendedContent = allPosts.filter(p => 
+    (p.tags || []).some(t => userSkills.includes(t)) ||
+    p.category === myProfile?.experience_level
+  );
+  const displayContent = recommendedContent.length > 0 ? recommendedContent : allPosts.slice(0, 3);
+
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
   return (
@@ -171,6 +184,7 @@ export default function UserDashboard() {
           recommendedJobs={displayJobs}
           recommendedConnections={displayConnections}
           hiringOrgs={hiringOrgs}
+          recommendedContent={displayContent}
         />
       )}
 

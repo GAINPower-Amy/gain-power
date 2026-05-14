@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { Compass, Briefcase, Users, User, ArrowRight, Building2 } from "lucide-react";
+import { Compass, Briefcase, Users, User, ArrowRight, Building2, BookOpen } from "lucide-react";
 import JobCard from "../shared/JobCard";
 import OrgCard from "../shared/OrgCard";
 
-export default function NextStepsWidget({ myProfile, recommendedJobs = [], recommendedConnections = [], hiringOrgs = [] }) {
+export default function NextStepsWidget({ myProfile, recommendedJobs = [], recommendedConnections = [], hiringOrgs = [], recommendedContent = [] }) {
   // Determine profile completion percentage roughly
   let profileScore = 0;
   if (myProfile?.headshot) profileScore += 20;
@@ -43,6 +43,23 @@ export default function NextStepsWidget({ myProfile, recommendedJobs = [], recom
                   Edit Profile <ArrowRight className="w-3 h-3" />
                 </button>
               </Link>
+            </div>
+          )}
+
+          {/* Recommended Content */}
+          {recommendedContent.length > 0 && (
+            <div className="mb-6">
+              <h3 className="font-semibold text-sm mb-3 flex items-center gap-2 text-black/70">
+                <BookOpen className="w-4 h-4" /> Recommended Reading
+              </h3>
+              <div className="space-y-3">
+                {recommendedContent.slice(0, 2).map(post => (
+                  <Link key={post.id} to={`/ThoughtLeadershipDetail?id=${post.id}`} className="block border border-black/10 rounded-xl p-3 hover:bg-black/5 transition-colors">
+                    <h4 className="font-semibold text-sm text-black group-hover:text-[#144fd9] line-clamp-2">{post.title}</h4>
+                    <p className="text-xs text-black/50 mt-1">{post.author}</p>
+                  </Link>
+                ))}
+              </div>
             </div>
           )}
 

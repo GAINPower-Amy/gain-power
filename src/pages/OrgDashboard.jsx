@@ -7,6 +7,7 @@ import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, Chevr
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
+import OrgNextStepsWidget from "../components/dashboard/OrgNextStepsWidget";
 
 const STATUS_COLORS = {
   draft: "bg-black/5 text-black/50",
@@ -39,6 +40,12 @@ export default function OrgDashboard() {
     enabled: memberships.length > 0,
   });
 
+  const { data: allMembers = [] } = useQuery({
+    queryKey: ["all-members-for-org-dash"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: 'approved' }, "-created_date", 200),
+    enabled: memberships.length > 0,
+  });
+
   const myOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
 
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
@@ -56,6 +63,8 @@ export default function OrgDashboard() {
           </Button>
         </Link>
       </div>
+
+      <OrgNextStepsWidget myOrgs={myOrgs} allOrgs={allOrgs} allMembers={allMembers} />
 
       {myOrgs.length === 0 ? (
         <div className="text-center py-20 border border-black/8 rounded-2xl">
