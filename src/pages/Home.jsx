@@ -96,8 +96,8 @@ export default function Home() {
                 <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Post a Job
                 </Link>
-                <Link to="/DirectoryConsultants" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
-                  Find a Consultant
+                <Link to="/Apply" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
+                  Create Organization Page
                 </Link>
               </div>
               
