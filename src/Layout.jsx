@@ -42,9 +42,11 @@ const NAV_ITEMS = [
   { label: "News", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "All Newsletters", path: "/#newsletters" },
-    { label: "Jobs That Are Left", path: "https://www.jobsthatareleft.org" },
-    { label: "RootsCamp", path: "https://www.rootscamp.com" },
-    { label: "Consultant Class", path: "https://consultantclass.substack.com" }
+    { label: "JobsThatAreLeft - Newsletter", path: "https://www.jobsthatareleft.org" },
+    { label: "RootsCamp - Newsletter", path: "https://www.rootscamp.com" },
+    { label: "ConsultantClass - Newsletter", path: "https://consultantclass.substack.com" },
+    { label: "Democracy and the GAINiverse Newsletter", path: "https://gainpower.substack.com" },
+    { label: "Democracy University - Newsletter", path: "https://democracyuniversity.substack.com" }
   ]},
   { label: "Learning", children: [
     { label: "Trainings", path: "/LearningDashboard" },
