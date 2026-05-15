@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "../utils";
+
 import { base44 } from "@/api/base44Client";
 import { User, Building2, Heart, ArrowRight, Check, Tag, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
