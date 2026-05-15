@@ -41,7 +41,10 @@ const NAV_ITEMS = [
   ]},
   { label: "News", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
-    { label: "Newsletters", path: "/#newsletters" }
+    { label: "All Newsletters", path: "/#newsletters" },
+    { label: "Jobs That Are Left", path: "https://www.jobsthatareleft.org" },
+    { label: "RootsCamp", path: "https://www.rootscamp.com" },
+    { label: "Consultant Class", path: "https://consultantclass.substack.com" }
   ]},
   { label: "Learning", children: [
     { label: "Trainings", path: "/LearningDashboard" },
@@ -184,9 +187,15 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuContent align="start" className="min-w-[180px]">
                       {item.children.map((child) => (
                         <DropdownMenuItem key={child.label} asChild>
-                          <Link to={child.path || `/${child.page}`} className="cursor-pointer">
-                            {child.label}
-                          </Link>
+                          {child.path && child.path.startsWith('http') ? (
+                            <a href={child.path} target="_blank" rel="noopener noreferrer" className="cursor-pointer">
+                              {child.label}
+                            </a>
+                          ) : (
+                            <Link to={child.path || `/${child.page}`} className="cursor-pointer">
+                              {child.label}
+                            </Link>
+                          )}
                         </DropdownMenuItem>
                       ))}
                     </DropdownMenuContent>
@@ -589,14 +598,27 @@ export default function Layout({ children, currentPageName }) {
                   <div key={item.label}>
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">{item.label}</p>
                     {item.children.map((child) => (
-                      <Link
-                        key={child.label}
-                        to={child.path || `/${child.page}`}
-                        onClick={() => setMobileOpen(false)}
-                        className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6"
-                      >
-                        {child.label}
-                      </Link>
+                      child.path && child.path.startsWith('http') ? (
+                        <a
+                          key={child.label}
+                          href={child.path}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6"
+                        >
+                          {child.label}
+                        </a>
+                      ) : (
+                        <Link
+                          key={child.label}
+                          to={child.path || `/${child.page}`}
+                          onClick={() => setMobileOpen(false)}
+                          className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6"
+                        >
+                          {child.label}
+                        </Link>
+                      )
                     ))}
                   </div>
                 ) : (
