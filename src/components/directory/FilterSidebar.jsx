@@ -210,9 +210,6 @@ export default function FilterSidebar({
         {geographyScopes.length > 0 && (
           <FilterSection title="Geographic Scope" items={geographyScopes} selected={selectedGeographyScopes} onToggle={onGeographyScopeChange} />
         )}
-        {geographyRegions.length > 0 && (
-          <FilterSection title="Geographic Regions" items={geographyRegions} selected={selectedGeographyRegions} onToggle={onGeographyRegionChange} />
-        )}
 
         {/* Org Identity / Values */}
         {orgValues.length > 0 && (
@@ -266,7 +263,7 @@ export default function FilterSidebar({
 
         {/* Specialty/Services Filter */}
         {specialties.length > 0 && (
-          <FilterSection title="Specialty (Legacy)" items={specialties.slice(0, 8)} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
+          <FilterSection title="Specialty" items={specialties.slice(0, 8)} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
         )}
 
         {/* Boolean Toggles */}

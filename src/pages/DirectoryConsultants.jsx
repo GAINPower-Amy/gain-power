@@ -31,6 +31,7 @@ export default function DirectoryConsultants() {
   const [remoteOnly, setRemoteOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
   const [bipocOwned, setBipocOwned] = useState(false);
+  const [unionizedWorkforce, setUnionizedWorkforce] = useState(false);
   const [sortBy, setSortBy] = useState("featured");
 
   const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
@@ -201,6 +202,7 @@ export default function DirectoryConsultants() {
     if (progressiveClientsOnly) result = result.filter((o) => o.progressive_clients_only);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
+    if (unionizedWorkforce) result = result.filter((o) => o.unionized_workforce || o.values_union_friendly);
 
     if (selectedTargetConstituencies.length > 0) result = result.filter((o) => selectedTargetConstituencies.some((val) => Array.isArray(o.target_constituencies) && o.target_constituencies.includes(val)));
     if (selectedProgramTacticFocus.length > 0) result = result.filter((o) => selectedProgramTacticFocus.some((val) => Array.isArray(o.program_tactic_focus) && o.program_tactic_focus.includes(val)));
@@ -238,7 +240,7 @@ export default function DirectoryConsultants() {
     return result;
   }, [
     orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, 
-    progressiveClientsOnly, womenOwned, bipocOwned, sortBy,
+    progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy,
     selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
     selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
     selectedBudgetScales, selectedTeamSizes, selectedOrgTypes,
@@ -257,6 +259,7 @@ export default function DirectoryConsultants() {
     progressiveClientsOnly,
     womenOwned,
     bipocOwned,
+    unionizedWorkforce,
     selectedTargetConstituencies.length > 0,
     selectedProgramTacticFocus.length > 0,
     selectedGeographyRegions.length > 0,
@@ -301,6 +304,7 @@ export default function DirectoryConsultants() {
     setProgressiveClientsOnly(false);
     setWomenOwned(false);
     setBipocOwned(false);
+    setUnionizedWorkforce(false);
   };
 
   const toggleCompare = (orgId) => {
@@ -420,6 +424,9 @@ export default function DirectoryConsultants() {
           selectedTactics={selectedTactics}
           verifiedOnly={verifiedOnly}
           progressiveClientsOnly={progressiveClientsOnly}
+          womenOwned={womenOwned}
+          bipocOwned={bipocOwned}
+          unionizedWorkforce={unionizedWorkforce}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onSpecialtyChange={toggleSpecialty}
@@ -429,6 +436,9 @@ export default function DirectoryConsultants() {
           onTacticChange={toggleTactic}
           onVerifiedChange={setVerifiedOnly}
           onProgressiveClientsChange={setProgressiveClientsOnly}
+          onWomenOwnedChange={setWomenOwned}
+          onBipocOwnedChange={setBipocOwned}
+          onUnionizedWorkforceChange={setUnionizedWorkforce}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
         />
