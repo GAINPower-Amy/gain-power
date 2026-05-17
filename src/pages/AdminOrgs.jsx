@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2, Shield, ShieldCheck } from "lucide-react";
+import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2, Shield, ShieldCheck, Edit, X, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Badge } from "@/components/ui/badge";
@@ -16,6 +16,10 @@ export default function AdminOrgs() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [crmStatusFilter, setCrmStatusFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("-created_date");
+  
+  const [selectedOrg, setSelectedOrg] = useState(null);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editForm, setEditForm] = useState({});
   
   const queryClient = useQueryClient();
 
@@ -51,6 +55,24 @@ export default function AdminOrgs() {
 
   const handleCRMUpdate = (id, field, value) => {
     updateMutation.mutate({ id, data: { [field]: value } });
+  };
+
+  const handleEdit = (org) => {
+    setSelectedOrg(org);
+    setEditForm({
+      status: org.status || "draft",
+      crm_status: org.crm_status || "prospect",
+      crm_account_owner: org.crm_account_owner || "",
+      engagement_score: org.engagement_score || 0,
+      lifetime_value: org.lifetime_value || 0,
+    });
+    setIsEditing(true);
+  };
+
+  const handleSave = () => {
+    updateMutation.mutate({ id: selectedOrg.id, data: editForm });
+    setIsEditing(false);
+    setSelectedOrg(null);
   };
 
   const toggleVerification = (org) => {
@@ -278,8 +300,11 @@ export default function AdminOrgs() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
+                      <Button variant="ghost" size="sm" onClick={() => handleEdit(org)}>
+                        <Edit className="w-4 h-4 mr-2"/> CRM
+                      </Button>
                       <Link to={`/org/${org.slug || org.id}`}>
-                        <Button variant="ghost" size="sm" className="text-xs">View</Button>
+                        <Button variant="ghost" size="sm" className="text-xs">Page</Button>
                       </Link>
                       <Button variant="ghost" size="icon" className="h-8 w-8 text-red-500 hover:text-red-700 hover:bg-red-50" onClick={() => handleDelete(org.id)}>
                         <Trash2 className="w-4 h-4" />
@@ -297,6 +322,107 @@ export default function AdminOrgs() {
           </table>
         </div>
       </div>
+
+      {/* Individual CRM View Modal */}
+      {isEditing && selectedOrg && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4" onClick={() => setIsEditing(false)}>
+          <div className="bg-white rounded-2xl w-full max-w-2xl max-h-[90vh] flex flex-col shadow-2xl" onClick={e => e.stopPropagation()}>
+            <div className="p-6 border-b flex justify-between items-center bg-black/5">
+              <div>
+                <h2 className="text-xl font-bold flex items-center gap-3">
+                  {selectedOrg.logo ? (
+                    <img src={selectedOrg.logo} className="w-8 h-8 rounded-lg object-cover" />
+                  ) : <Building2 className="w-6 h-6"/>}
+                  {selectedOrg.org_name} — CRM View
+                </h2>
+                <div className="text-sm text-black/60 mt-1">{selectedOrg.contact_email || 'No email provided'}</div>
+              </div>
+              <button onClick={() => setIsEditing(false)} className="p-2 hover:bg-black/10 rounded-full">
+                <X className="w-5 h-5"/>
+              </button>
+            </div>
+
+            <div className="p-6 overflow-y-auto space-y-6 flex-1">
+              <div className="grid grid-cols-2 gap-6">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Public Status</label>
+                  <select 
+                    className="w-full border rounded-lg px-3 py-2 text-sm"
+                    value={editForm.status}
+                    onChange={(e) => setEditForm({...editForm, status: e.target.value})}
+                  >
+                    <option value="draft">Draft</option>
+                    <option value="pending_approval">Pending Approval</option>
+                    <option value="approved">Approved</option>
+                    <option value="denied">Denied</option>
+                    <option value="suspended">Suspended</option>
+                    <option value="archived">Archived</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">CRM Status</label>
+                  <select 
+                    className="w-full border rounded-lg px-3 py-2 text-sm"
+                    value={editForm.crm_status}
+                    onChange={(e) => setEditForm({...editForm, crm_status: e.target.value})}
+                  >
+                    <option value="prospect">Prospect</option>
+                    <option value="active">Active</option>
+                    <option value="at_risk">At Risk</option>
+                    <option value="churned">Churned</option>
+                  </select>
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Account Owner</label>
+                  <Input 
+                    placeholder="Unassigned"
+                    value={editForm.crm_account_owner}
+                    onChange={(e) => setEditForm({...editForm, crm_account_owner: e.target.value})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Engagement Score (0-100)</label>
+                  <Input 
+                    type="number"
+                    min="0" max="100"
+                    value={editForm.engagement_score}
+                    onChange={(e) => setEditForm({...editForm, engagement_score: Number(e.target.value)})}
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-black/50 mb-2">Lifetime Value ($)</label>
+                  <Input 
+                    type="number"
+                    value={editForm.lifetime_value}
+                    onChange={(e) => setEditForm({...editForm, lifetime_value: Number(e.target.value)})}
+                  />
+                </div>
+              </div>
+
+              <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
+                <h4 className="font-bold text-blue-900 text-sm mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4"/> Organization Details (Read-only)</h4>
+                <div className="grid grid-cols-2 gap-4 text-sm text-blue-800/80">
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Org Type</strong> {(selectedOrg.org_type || 'N/A').replace(/_/g, ' ')}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Legal Structure</strong> {selectedOrg.legal_structure || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Location</strong> {selectedOrg.primary_location || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Team Size</strong> {selectedOrg.team_size || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Budget Scale</strong> {selectedOrg.budget_scale || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Website</strong> {selectedOrg.website ? <a href={selectedOrg.website} target="_blank" rel="noreferrer" className="text-blue-600 underline">Link</a> : 'N/A'}</div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Issue Focus</strong> {(selectedOrg.issue_focus || []).join(', ') || 'N/A'}</div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">About</strong> <p className="line-clamp-3">{selectedOrg.about || 'N/A'}</p></div>
+                </div>
+              </div>
+            </div>
+
+            <div className="p-4 border-t bg-black/5 flex justify-end gap-3 rounded-b-2xl">
+              <Button variant="outline" onClick={() => setIsEditing(false)}>Cancel</Button>
+              <Button onClick={handleSave} className="gap-2" disabled={updateMutation.isPending}>
+                {updateMutation.isPending ? "Saving..." : <><Save className="w-4 h-4"/> Save CRM Data</>}
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

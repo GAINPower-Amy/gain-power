@@ -328,12 +328,19 @@ export default function AdminMembers() {
               </div>
 
               <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
-                <h4 className="font-bold text-blue-900 text-sm mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4"/> System Data (Read-only)</h4>
+                <h4 className="font-bold text-blue-900 text-sm mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4"/> Member Details (Read-only)</h4>
                 <div className="grid grid-cols-2 gap-4 text-sm text-blue-800/80">
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Plan</strong> {(selectedMember.membership_plan || 'free').replace('_', ' ')}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Expires</strong> {selectedMember.membership_expires_at ? new Date(selectedMember.membership_expires_at).toLocaleDateString() : 'N/A'}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Current Title</strong> {selectedMember.current_title || 'N/A'}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Employer</strong> {selectedMember.current_employer || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Phone Number</strong> {selectedMember.phone_number || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Location</strong> {selectedMember.location || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Pronouns</strong> {selectedMember.pronouns || 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Experience Level</strong> {selectedMember.experience_level || 'N/A'}</div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Skills</strong> {(selectedMember.skills || []).join(', ') || 'N/A'}</div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Bio</strong> <p className="line-clamp-3">{selectedMember.bio || 'N/A'}</p></div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">LinkedIn</strong> {selectedMember.linkedin_url ? <a href={selectedMember.linkedin_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">View Profile</a> : 'N/A'}</div>
                 </div>
               </div>
             </div>
