@@ -371,7 +371,7 @@ export default function Layout({ children, currentPageName }) {
                             </Link>
 
                             <div className="pt-4 border-t border-black/5">
-                              <Link to="/Apply" className="text-sm font-semibold text-black hover:text-blue-600 flex items-center gap-1">
+                              <Link to="/Apply?intent=org" className="text-sm font-semibold text-black hover:text-blue-600 flex items-center gap-1">
                                 Create an Organization Page <span className="text-lg leading-none">+</span>
                               </Link>
                             </div>

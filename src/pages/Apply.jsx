@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap } from "lucide-react";
+import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
@@ -16,7 +16,9 @@ const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 tex
 export default function Apply() {
   const urlParams = new URLSearchParams(window.location.search);
   const refCode = urlParams.get("ref") || "";
-  const [mode, setMode] = useState("choose"); // choose | code | apply
+  const intentParam = urlParams.get("intent");
+
+  const [mode, setMode] = useState(intentParam || "choose"); // choose | code | apply | org
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
@@ -26,6 +28,21 @@ export default function Apply() {
   const [submitted, setSubmitted] = useState(false);
   const [fastTrack, setFastTrack] = useState(false);
   const [submitError, setSubmitError] = useState("");
+
+  // New Org States
+  const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "" });
+  const [orgSubmitting, setOrgSubmitting] = useState(false);
+
+  const [user, setUser] = useState(null);
+  const [isAuth, setIsAuth] = useState(false);
+
+  React.useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      setIsAuth(auth);
+      if (auth) setUser(await base44.auth.me());
+    })();
+  }, []);
 
   const handleCodeSubmit = async (e) => {
     e.preventDefault();
@@ -62,6 +79,34 @@ export default function Apply() {
         setSubmitError("An error occurred. Please try again.");
     }
     setSubmitting(false);
+  };
+
+  const handleOrgSubmit = async (e) => {
+    e.preventDefault();
+    if (!isAuth) {
+      base44.auth.redirectToLogin(window.location.href.split('?')[0] + "?intent=org");
+      return;
+    }
+    setOrgSubmitting(true);
+    try {
+      const newOrg = await base44.entities.Organization.create({
+        ...orgForm,
+        contact_email: user.email,
+        status: "approved", // auto-approve for seamless onboarding
+      });
+      await base44.entities.OrgMembership.create({
+        org_id: newOrg.id,
+        user_email: user.email,
+        org_role: "owner"
+      });
+      localStorage.setItem("gainpower_bypass_code", "ORG-FAST-TRACK");
+      window.location.href = "/OrgDashboard"; // full redirect to refresh auth/layout states
+    } catch (err) {
+      console.error(err);
+      alert("Failed to create organization.");
+    } finally {
+      setOrgSubmitting(false);
+    }
   };
 
   // Success screens
@@ -150,19 +195,38 @@ export default function Apply() {
 
             {mode === "choose" && (
               <div>
-                <h2 className="text-2xl font-black mb-1">Request Access</h2>
-                <p className="text-white/40 text-sm mb-7">Have an invite code? Use it instantly. Otherwise, apply and we'll be in touch.</p>
+                <h2 className="text-2xl font-black mb-1">Join GAIN Power</h2>
+                <p className="text-white/40 text-sm mb-7">How are you looking to use the platform?</p>
                 <div className="space-y-3">
-                  <button onClick={() => setMode("apply")}
-                    className="w-full bg-[#bffa30] text-black rounded-2xl p-5 text-left hover:bg-[#bffa30]/90 transition-colors group">
+                  
+                  <button onClick={() => setMode("org")}
+                    className="w-full bg-[#12ccf7] text-black rounded-2xl p-5 text-left hover:bg-[#12ccf7]/90 transition-colors group">
                     <div className="flex items-center justify-between">
                       <div>
-                        <p className="font-black text-base">Join the waitlist</p>
-                        <p className="text-black/55 text-xs mt-0.5">Request early access — we onboard in waves</p>
+                        <div className="flex items-center gap-2">
+                          <Building2 className="w-4 h-4 text-black/60" />
+                          <p className="font-black text-base">I'm an Employer / Vendor</p>
+                        </div>
+                        <p className="text-black/60 text-xs mt-0.5 pl-6">Create an org profile and post jobs</p>
                       </div>
                       <ArrowRight className="w-5 h-5 text-black/50 group-hover:translate-x-1 transition-transform" />
                     </div>
                   </button>
+
+                  <button onClick={() => setMode("apply")}
+                    className="w-full bg-[#bffa30] text-black rounded-2xl p-5 text-left hover:bg-[#bffa30]/90 transition-colors group">
+                    <div className="flex items-center justify-between">
+                      <div>
+                        <div className="flex items-center gap-2">
+                          <Users className="w-4 h-4 text-black/60" />
+                          <p className="font-black text-base">I'm a Professional</p>
+                        </div>
+                        <p className="text-black/55 text-xs mt-0.5 pl-6">Join the waitlist to find jobs & network</p>
+                      </div>
+                      <ArrowRight className="w-5 h-5 text-black/50 group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </button>
+
                   <button onClick={() => setMode("code")}
                     className="w-full border border-white/15 rounded-2xl p-5 text-left hover:border-white/30 transition-colors group">
                     <div className="flex items-center justify-between">
@@ -181,6 +245,42 @@ export default function Apply() {
                   Already have an account?{" "}
                   <button onClick={() => base44.auth.redirectToLogin()} className="underline hover:text-white transition-colors">Sign in →</button>
                 </p>
+              </div>
+            )}
+
+            {mode === "org" && (
+              <div>
+                <button onClick={() => setMode("choose")} className="text-white/35 text-xs mb-6 hover:text-white transition-colors">← Back</button>
+                <h2 className="text-2xl font-black mb-1">Create Organization</h2>
+                <p className="text-white/40 text-sm mb-6">Set up your profile in seconds so you can start posting jobs and finding talent.</p>
+                <form onSubmit={handleOrgSubmit} className="space-y-4">
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">Organization Name *</Label>
+                    <input value={orgForm.org_name} onChange={e => setOrgForm({...orgForm, org_name: e.target.value})} required placeholder="e.g. Acme Campaigns" className={INPUT} />
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
+                    <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
+                      <option value="" disabled>Select a type...</option>
+                      <option value="political_consulting">Political Consulting Firm</option>
+                      <option value="tech_data_vendor">Tech / Data Vendor</option>
+                      <option value="candidate_campaign">Candidate Campaign</option>
+                      <option value="nonprofit_advocacy_501c4">Nonprofit / Advocacy (501c4)</option>
+                      <option value="nonprofit_education_501c3">Nonprofit / Education (501c3)</option>
+                      <option value="labor_union">Labor Union</option>
+                      <option value="pac">PAC / Super PAC</option>
+                      <option value="other">Other</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">Website</Label>
+                    <input type="url" value={orgForm.website} onChange={e => setOrgForm({...orgForm, website: e.target.value})} placeholder="https://..." className={INPUT} />
+                  </div>
+                  
+                  <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
+                    {orgSubmitting ? "Creating..." : isAuth ? "Create Organization →" : "Sign In to Create →"}
+                  </Button>
+                </form>
               </div>
             )}
 

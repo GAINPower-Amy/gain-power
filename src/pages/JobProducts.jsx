@@ -76,7 +76,7 @@ export default function JobProducts() {
         <p className="text-black/60 mb-6">
           You need an approved organization profile before you can post a job.
         </p>
-        <Link to="/Apply" className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors">
+        <Link to="/Apply?intent=org" className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors">
           Create Organization Profile
         </Link>
       </div>
