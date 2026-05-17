@@ -5,7 +5,7 @@ import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import {
   MapPin, Clock, Briefcase, Building2, ExternalLink, Bookmark,
-  ArrowLeft, DollarSign, Calendar, X, Upload
+  ArrowLeft, DollarSign, Calendar, X, Upload, Check
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -40,6 +40,7 @@ export default function JobDetail() {
     cover_letter: "",
     resume_url: "",
   });
+  const [applied, setApplied] = useState(false);
   const [aiFeedback, setAiFeedback] = useState("");
   const [generatingFeedback, setGeneratingFeedback] = useState(false);
 
@@ -128,11 +129,34 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
   const handleResumeUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
+
+    // Check size limit (max 5MB)
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      toast.error("File size must be under 5MB");
+      return;
+    }
+
+    // Check allowed file types
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!allowedTypes.includes(file.type)) {
+       toast.error("Please upload a PDF or Word document");
+       return;
+    }
+
     setUploadingResume(true);
     try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setApplyForm(prev => ({ ...prev, resume_url: file_url }));
+      // Use UploadPrivateFile to keep resumes secure
+      const res = await base44.integrations.Core.UploadPrivateFile({ file });
+      // The return value should contain file_uri
+      if (res && res.file_uri) {
+         setApplyForm(prev => ({ ...prev, resume_url: res.file_uri }));
+         toast.success("Resume uploaded securely!");
+      } else {
+         throw new Error("Invalid response from server");
+      }
     } catch (err) {
+      console.error(err);
       toast.error("Failed to upload resume.");
     } finally {
       setUploadingResume(false);
@@ -146,6 +170,10 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
       toast.error("Name and email are required");
       return;
     }
+    if (!applyForm.resume_url) {
+      toast.error("Please upload a resume");
+      return;
+    }
     
     try {
       await base44.entities.JobApplication.create({
@@ -154,8 +182,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         job_title: job.title,
         ...applyForm
       });
+      setApplied(true);
       toast.success("Application submitted successfully!");
-      setShowApplyModal(false);
     } catch (err) {
       toast.error("Failed to submit application");
     }
@@ -322,38 +350,56 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">
           <div className="bg-white rounded-2xl w-full max-w-lg shadow-xl overflow-hidden max-h-[90vh] flex flex-col">
             <div className="p-6 border-b border-black/10 flex items-center justify-between">
-              <h2 className="text-xl font-bold">Apply for {job.title}</h2>
-              <button onClick={() => setShowApplyModal(false)} className="text-black/50 hover:text-black">
+              <h2 className="text-xl font-bold">{applied ? "Application Submitted" : `Apply for ${job.title}`}</h2>
+              <button onClick={() => { setShowApplyModal(false); if(applied) setApplied(false); }} className="text-black/50 hover:text-black">
                 <X className="w-5 h-5" />
               </button>
             </div>
             
             <div className="p-6 overflow-y-auto">
-              <div className="mb-6 bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4">
-                <p className="text-sm text-[#144fd9]">
-                  <strong>Reminder:</strong> Employers can view your platform profile. Make sure your <Link to={createPageUrl("UserDashboard")} className="underline font-semibold">full profile</Link> is filled out and up to date before applying!
-                </p>
-              </div>
-              <form onSubmit={submitApplication} className="space-y-4">
-                <div>
-                  <Label>Full Name *</Label>
-                  <Input 
-                    value={applyForm.candidate_name} 
-                    onChange={e => setApplyForm({...applyForm, candidate_name: e.target.value})} 
-                    className="mt-1" 
-                    required 
-                  />
+              {applied ? (
+                <div className="text-center py-8">
+                  <div className="w-16 h-16 bg-green-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-green-200">
+                    <Check className="w-8 h-8 text-green-600" />
+                  </div>
+                  <h3 className="text-2xl font-bold text-slate-900 mb-2">You're all set!</h3>
+                  <p className="text-slate-500 mb-8">Your application has been securely sent to {job.org_name}. They will review your resume and cover letter.</p>
+                  <div className="flex gap-3 justify-center">
+                    <Button variant="outline" onClick={() => { setShowApplyModal(false); setApplied(false); }}>Close</Button>
+                    <Link to="/Jobs">
+                      <Button className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90">Browse More Jobs</Button>
+                    </Link>
+                  </div>
                 </div>
-                
-                <div>
-                  <Label>Email *</Label>
-                  <Input 
-                    type="email"
-                    value={applyForm.candidate_email} 
-                    onChange={e => setApplyForm({...applyForm, candidate_email: e.target.value})} 
-                    className="mt-1" 
-                    required 
-                  />
+              ) : (
+                <>
+                  <div className="mb-6 bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4">
+                    <p className="text-sm text-[#144fd9]">
+                      <strong>Reminder:</strong> Employers can view your platform profile. Make sure your <Link to={createPageUrl("UserDashboard")} className="underline font-semibold">full profile</Link> is filled out and up to date before applying!
+                    </p>
+                  </div>
+                  <form onSubmit={submitApplication} className="space-y-4">
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Full Name *</Label>
+                    <Input 
+                      value={applyForm.candidate_name} 
+                      onChange={e => setApplyForm({...applyForm, candidate_name: e.target.value})} 
+                      className="mt-1" 
+                      required 
+                    />
+                  </div>
+                  
+                  <div>
+                    <Label>Email *</Label>
+                    <Input 
+                      type="email"
+                      value={applyForm.candidate_email} 
+                      onChange={e => setApplyForm({...applyForm, candidate_email: e.target.value})} 
+                      className="mt-1" 
+                      required 
+                    />
+                  </div>
                 </div>
 
                 <div>
@@ -367,20 +413,22 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
                 </div>
                 
                 <div>
-                  <Label>Resume / CV</Label>
+                  <Label>Resume / CV *</Label>
                   <div className="mt-1 flex items-center gap-3">
-                    <label className="cursor-pointer px-4 py-2 border border-black/10 rounded-lg text-sm font-medium hover:bg-black/5 flex items-center gap-2">
+                    <label className="cursor-pointer px-4 py-2 border border-[#144fd9]/30 bg-[#144fd9]/5 rounded-lg text-sm font-medium text-[#144fd9] hover:bg-[#144fd9]/10 transition-colors flex items-center gap-2">
                       <Upload className="w-4 h-4" />
-                      {uploadingResume ? "Uploading..." : applyForm.resume_url ? "Replace File" : "Upload File"}
+                      {uploadingResume ? "Uploading Securely..." : applyForm.resume_url ? "Replace File" : "Upload File"}
                       <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeUpload} disabled={uploadingResume} />
                     </label>
                     {applyForm.resume_url && (
-                      <a href={applyForm.resume_url} target="_blank" rel="noopener noreferrer" className="text-sm text-[#144fd9] hover:underline flex items-center gap-1">
-                        View Uploaded <ExternalLink className="w-3 h-3" />
-                      </a>
+                      <div className="flex items-center gap-1 text-sm font-medium text-green-700 bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
+                        <Check className="w-4 h-4" /> Uploaded Securely
+                      </div>
                     )}
                   </div>
-                  <p className="text-xs text-black/40 mt-1">PDF or Word document (Max 5MB)</p>
+                  <p className="text-xs text-black/40 mt-2 leading-relaxed">
+                    Resumes are stored securely and only shared with the employer. PDF or Word doc (Max 5MB).
+                  </p>
                 </div>
 
                 <div>
@@ -399,6 +447,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
                   <Button type="submit" className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white">Submit Application</Button>
                 </div>
               </form>
+              </>
+              )}
             </div>
           </div>
         </div>
