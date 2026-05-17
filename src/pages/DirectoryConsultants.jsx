@@ -20,7 +20,15 @@ export default function DirectoryConsultants() {
 
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("q") || "");
+  const [debouncedSearch, setDebouncedSearch] = useState(search);
   const [selectedLocations, setSelectedLocations] = useState([]);
+
+  useEffect(() => {
+    const handler = setTimeout(() => {
+      setDebouncedSearch(search);
+    }, 300);
+    return () => clearTimeout(handler);
+  }, [search]);
   const [selectedSpecialties, setSelectedSpecialties] = useState([]);
   const [selectedGeographyScopes, setSelectedGeographyScopes] = useState([]);
   const [selectedStates, setSelectedStates] = useState([]);
@@ -175,8 +183,8 @@ export default function DirectoryConsultants() {
   const filtered = useMemo(() => {
     let result = [...orgs];
 
-    if (search) {
-      const q = search.toLowerCase();
+    if (debouncedSearch) {
+      const q = debouncedSearch.toLowerCase();
       result = result.filter(
         (o) =>
           o.org_name?.toLowerCase().includes(q) ||
@@ -239,7 +247,7 @@ export default function DirectoryConsultants() {
     });
     return result;
   }, [
-    orgs, search, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, 
+    orgs, debouncedSearch, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, 
     progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy,
     selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
     selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
@@ -499,28 +507,38 @@ export default function DirectoryConsultants() {
 
       {/* Compare Bar */}
       {compareList.length > 0 && (
-        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50">
-          <div className="bg-black text-white rounded-2xl shadow-2xl px-6 py-4 flex items-center gap-4">
-            <Scale className="w-5 h-5" />
-            <span className="font-semibold">
-              {compareList.length} consultant{compareList.length !== 1 ? "s" : ""} selected
-            </span>
-            <Button
-              onClick={() => setRfpDialogOpen(true)}
-              className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90"
-            >
-              Request Proposals
-            </Button>
-            <Button
-              onClick={goToCompare}
-              disabled={compareList.length < 2}
-              className="bg-white text-black hover:bg-white/90"
-            >
-              Compare
-            </Button>
+        <div className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 animate-in slide-in-from-bottom-8 fade-in duration-300">
+          <div className="bg-slate-900 text-white rounded-full shadow-[0_20px_40px_-15px_rgba(0,0,0,0.5)] px-3 py-3 pr-5 flex items-center gap-5 border border-white/10 backdrop-blur-md">
+            <div className="bg-white/10 p-2.5 rounded-full flex items-center justify-center shrink-0">
+              <Scale className="w-5 h-5 text-white" />
+            </div>
+            <div className="flex flex-col shrink-0 min-w-[140px]">
+              <span className="font-bold text-sm leading-tight">
+                {compareList.length} Vendor{compareList.length !== 1 ? "s" : ""} Selected
+              </span>
+              <span className="text-xs text-white/60">Ready to evaluate</span>
+            </div>
+            
+            <div className="flex items-center gap-2 shrink-0 border-l border-white/10 pl-5">
+              <Button
+                onClick={goToCompare}
+                disabled={compareList.length < 2}
+                variant="outline"
+                className="bg-transparent text-white border-white/20 hover:bg-white/10 rounded-full"
+              >
+                Compare Side-by-Side
+              </Button>
+              <Button
+                onClick={() => setRfpDialogOpen(true)}
+                className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full shadow-[0_0_20px_rgba(18,204,247,0.3)] font-semibold"
+              >
+                Request Proposals
+              </Button>
+            </div>
+            
             <button
               onClick={() => setCompareList([])}
-              className="p-1.5 hover:bg-white/10 rounded-full transition-colors"
+              className="p-2 ml-2 hover:bg-white/10 rounded-full transition-colors shrink-0 text-white/50 hover:text-white"
             >
               <X className="w-4 h-4" />
             </button>

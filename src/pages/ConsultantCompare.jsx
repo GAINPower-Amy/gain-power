@@ -79,17 +79,19 @@ export default function ConsultantCompare() {
 
   if (compareIds.length === 0) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-50 to-white">
+      <div className="min-h-screen flex items-center justify-center bg-slate-50/50">
         <div className="text-center max-w-md px-4">
-          <Building2 className="w-16 h-16 mx-auto text-black/20 mb-4" />
-          <h2 className="text-2xl font-bold mb-2">No Consultants Selected</h2>
-          <p className="text-black/60 mb-6">
-            Select consultants from the directory to compare their services and specialties side-by-side.
+          <div className="w-20 h-20 bg-white border border-slate-200 rounded-full flex items-center justify-center mx-auto mb-6 shadow-sm">
+            <Building2 className="w-8 h-8 text-slate-300" />
+          </div>
+          <h2 className="text-2xl font-bold mb-3 text-slate-900">No Consultants Selected</h2>
+          <p className="text-slate-500 mb-8 leading-relaxed">
+            Select consultants from the directory to compare their services and specialties side-by-side before requesting proposals.
           </p>
           <Link to={createPageUrl("DirectoryConsultants")}>
-            <Button className="bg-black text-white hover:bg-black/80">
-              <ArrowLeft className="w-4 h-4 mr-2" />
-              Go to Directory
+            <Button className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-8 py-6 shadow-md shadow-[#144fd9]/20 font-semibold text-base transition-all hover:scale-[1.02]">
+              <ArrowLeft className="w-5 h-5 mr-2" />
+              Return to Directory
             </Button>
           </Link>
         </div>
@@ -98,101 +100,111 @@ export default function ConsultantCompare() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-slate-50 to-white">
+    <div className="min-h-screen bg-slate-50/50 pb-20">
       <div className="max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
-        <div className="mb-8">
-          <Link to={createPageUrl("DirectoryConsultants")} className="inline-flex items-center gap-2 text-sm text-black/60 hover:text-black mb-4">
-            <ArrowLeft className="w-4 h-4" />
-            Back to Directory
-          </Link>
-          <h1 className="text-3xl md:text-4xl font-bold">Compare Consultants</h1>
-          <p className="text-black/60 mt-2">
-            Comparing {orgs.length} consultant{orgs.length !== 1 ? "s" : ""} side-by-side
-          </p>
+        <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+          <div>
+            <Link to={createPageUrl("DirectoryConsultants")} className="inline-flex items-center gap-2 text-sm text-slate-500 hover:text-slate-900 mb-6 transition-colors font-medium">
+              <ArrowLeft className="w-4 h-4" />
+              Back to Directory
+            </Link>
+            <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Compare Vendors</h1>
+            <p className="text-slate-500 mt-3 text-lg">
+              Comparing {orgs.length} consultant{orgs.length !== 1 ? "s" : ""} side-by-side
+            </p>
+          </div>
+          <div className="shrink-0 flex gap-3">
+             <Button variant="outline" className="rounded-full bg-white border-slate-200 text-slate-700 hover:bg-slate-50 shadow-sm" onClick={() => window.print()}>
+               Export PDF
+             </Button>
+          </div>
         </div>
 
-        <div className="bg-white border border-black/10 rounded-2xl shadow-sm overflow-x-auto">
+        <div className="bg-white border border-slate-200 rounded-3xl shadow-xl shadow-slate-200/50 overflow-x-auto">
           <table className="w-full text-left border-collapse min-w-[800px]">
             <thead>
               <tr>
-                <th className="p-5 border-b border-r border-black/10 w-48 bg-slate-50 align-bottom sticky left-0 z-20">
-                  <span className="text-sm font-bold text-black/60 uppercase tracking-wider">Feature</span>
+                <th className="p-6 border-b border-r border-slate-200 w-56 bg-slate-50/80 align-bottom sticky left-0 z-20 backdrop-blur-sm">
+                  <span className="text-xs font-black text-slate-400 uppercase tracking-widest">Comparison Criteria</span>
                 </th>
                 {orgs.map((org) => (
-                  <th key={org.id} className="p-5 border-b border-black/10 min-w-[300px] max-w-[350px] relative align-top">
+                  <th key={org.id} className="p-6 border-b border-slate-200 min-w-[320px] max-w-[380px] relative align-top bg-white">
                     <button
                       onClick={() => removeOrg(org.id)}
-                      className="absolute top-4 right-4 w-8 h-8 rounded-full bg-black/5 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all"
+                      className="absolute top-4 right-4 w-8 h-8 rounded-full bg-slate-100 text-slate-400 hover:bg-red-500 hover:text-white flex items-center justify-center transition-all"
+                      title="Remove from comparison"
                     >
                       <X className="w-4 h-4" />
                     </button>
-                    <div className="flex items-start gap-4 pr-8">
-                      <div className="w-16 h-16 rounded-xl bg-black/5 flex items-center justify-center overflow-hidden shrink-0 border border-black/10">
+                    <div className="flex items-start gap-4 pr-10">
+                      <div className="w-16 h-16 rounded-2xl bg-white flex items-center justify-center overflow-hidden shrink-0 border border-slate-200 shadow-sm">
                         {org.logo ? (
                           <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
                         ) : (
-                          <span className="font-bold text-2xl text-black/20">{org.org_name?.[0]}</span>
+                          <span className="font-bold text-2xl text-slate-300">{org.org_name?.[0]}</span>
                         )}
                       </div>
-                      <div>
-                        <h3 className="font-bold text-lg leading-tight flex items-center gap-1.5">
+                      <div className="pt-1">
+                        <h3 className="font-bold text-lg leading-tight flex items-center gap-1.5 text-slate-900">
                           {org.org_name}
                           {org.is_verified && <CheckCircle2 className="w-4 h-4 text-[#12ccf7]" />}
                         </h3>
-                        <p className="text-xs text-black/60 font-medium mt-1">
+                        <p className="text-xs text-[#144fd9] font-semibold mt-1.5 bg-[#144fd9]/5 inline-block px-2 py-0.5 rounded-full border border-[#144fd9]/10">
                           {ORG_TYPE_LABELS[org.org_type] || org.org_type}
                         </p>
-                        {org.tagline && <p className="text-xs text-black/50 mt-2 line-clamp-2">{org.tagline}</p>}
+                        {org.tagline && <p className="text-sm text-slate-500 mt-2.5 line-clamp-2 leading-relaxed">{org.tagline}</p>}
                       </div>
                     </div>
-                    <div className="mt-4">
-                      <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}>
-                        <Button className="w-full bg-black text-white hover:bg-black/80">View Profile</Button>
+                    <div className="mt-6 flex gap-2">
+                      <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`} className="flex-1">
+                        <Button variant="outline" className="w-full bg-white border-slate-200 text-slate-700 hover:bg-slate-50 rounded-xl shadow-sm">
+                          View Profile
+                        </Button>
                       </Link>
                     </div>
                   </th>
                 ))}
               </tr>
             </thead>
-            <tbody className="text-sm">
+            <tbody className="text-sm text-slate-700">
               {/* Location */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Location</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Location</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10">
+                  <td key={org.id} className="p-6 border-b border-slate-200">
                     <div className="flex items-center gap-2">
                       <span>{org.primary_location || "—"}</span>
-                      {org.remote_only && <Badge className="text-[10px] bg-green-100 text-green-700 border-green-200">Remote OK</Badge>}
+                      {org.remote_only && <Badge className="text-[10px] font-bold bg-emerald-50 text-emerald-700 border-emerald-200 rounded-full px-2">Remote OK</Badge>}
                     </div>
                   </td>
                 ))}
               </tr>
 
               {/* Team Size */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Team Size</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Team Size</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10">{org.team_size ? `${org.team_size} employees` : "—"}</td>
+                  <td key={org.id} className="p-6 border-b border-slate-200">{org.team_size ? `${org.team_size} employees` : "—"}</td>
                 ))}
               </tr>
 
               {/* Budget Scale */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Budget Scale</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Budget Scale</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10">{org.budget_scale ? BUDGET_SCALE_LABELS[org.budget_scale] : "—"}</td>
+                  <td key={org.id} className="p-6 border-b border-slate-200">{org.budget_scale ? BUDGET_SCALE_LABELS[org.budget_scale] : "—"}</td>
                 ))}
               </tr>
 
               {/* Specialties / Services */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Services & Specialties</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Services & Specialties</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                  <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                     {org.tags?.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5">
                         {org.tags.map(tag => (
-                          <Badge key={tag} variant="outline" className="text-xs bg-white text-black/70 border-black/10">{tag}</Badge>
+                          <Badge key={tag} variant="outline" className="text-xs bg-white text-slate-600 border-slate-200 shadow-sm">{tag}</Badge>
                         ))}
                       </div>
                     ) : "—"}
@@ -201,22 +213,22 @@ export default function ConsultantCompare() {
               </tr>
 
               {/* Geography Scope */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Geographic Scope</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Geographic Scope</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10 capitalize">{org.geography_scope || "—"}</td>
+                  <td key={org.id} className="p-6 border-b border-slate-200 capitalize">{org.geography_scope || "—"}</td>
                 ))}
               </tr>
 
               {/* Constituencies Served */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Constituencies Served</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Constituencies Served</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                  <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                     {org.constituencies_served?.length > 0 ? (
                       <div className="flex flex-wrap gap-1.5">
                         {org.constituencies_served.map(c => (
-                          <Badge key={c} variant="outline" className="text-xs bg-white text-black/70 border-black/10">{c}</Badge>
+                          <Badge key={c} variant="outline" className="text-xs bg-white text-slate-600 border-slate-200 shadow-sm">{c}</Badge>
                         ))}
                       </div>
                     ) : "—"}
@@ -225,8 +237,8 @@ export default function ConsultantCompare() {
               </tr>
               
               {/* Union & Diversity Status */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Union & Diversity</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Union & Diversity</td>
                 {orgs.map(org => {
                   const items = [];
                   if (org.women_owned) items.push({ label: "Women-Owned", color: "text-[#eb00b0]" });
@@ -235,13 +247,13 @@ export default function ConsultantCompare() {
                   if (org.unionized_workforce) items.push({ label: "Unionized Workforce", color: "text-purple-600" });
 
                   return (
-                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                       {items.length > 0 ? (
                         <div className="space-y-2">
                           {items.map(v => (
-                            <div key={v.label} className="flex items-center gap-2 text-xs font-medium">
-                              <CheckCircle2 className={`w-3.5 h-3.5 ${v.color}`} />
-                              <span className="text-black/70">{v.label}</span>
+                            <div key={v.label} className="flex items-center gap-2 text-xs font-semibold">
+                              <CheckCircle2 className={`w-4 h-4 ${v.color}`} />
+                              <span className="text-slate-700">{v.label}</span>
                             </div>
                           ))}
                         </div>
@@ -252,25 +264,25 @@ export default function ConsultantCompare() {
               </tr>
 
               {/* Political Values */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Political Values</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Political Values</td>
                 {orgs.map(org => {
                   const values = [];
-                  if (org.values_pro_democracy) values.push({ label: "Pro-Democracy", color: "text-green-600" });
-                  if (org.values_reproductive_freedom) values.push({ label: "Reproductive Freedom", color: "text-green-600" });
-                  if (org.values_climate_action) values.push({ label: "Climate Action", color: "text-green-600" });
-                  if (org.values_racial_justice) values.push({ label: "Racial Justice", color: "text-green-600" });
-                  if (org.values_gender_equity) values.push({ label: "Gender Equity", color: "text-green-600" });
+                  if (org.values_pro_democracy) values.push({ label: "Pro-Democracy", color: "text-emerald-600" });
+                  if (org.values_reproductive_freedom) values.push({ label: "Reproductive Freedom", color: "text-emerald-600" });
+                  if (org.values_climate_action) values.push({ label: "Climate Action", color: "text-emerald-600" });
+                  if (org.values_racial_justice) values.push({ label: "Racial Justice", color: "text-emerald-600" });
+                  if (org.values_gender_equity) values.push({ label: "Gender Equity", color: "text-emerald-600" });
                   if (org.progressive_clients_only) values.push({ label: "Democratic & Progressive Clients Only", color: "text-blue-600" });
 
                   return (
-                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                       {values.length > 0 ? (
                         <div className="space-y-2">
                           {values.map(v => (
-                            <div key={v.label} className="flex items-center gap-2 text-xs font-medium">
-                              <CheckCircle2 className={`w-3.5 h-3.5 ${v.color}`} />
-                              <span className="text-black/70">{v.label}</span>
+                            <div key={v.label} className="flex items-center gap-2 text-xs font-semibold">
+                              <CheckCircle2 className={`w-4 h-4 ${v.color}`} />
+                              <span className="text-slate-700">{v.label}</span>
                             </div>
                           ))}
                         </div>
@@ -281,33 +293,33 @@ export default function ConsultantCompare() {
               </tr>
 
               {/* Client History */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">Client History</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Client History</td>
                 {orgs.map(org => {
                   const endorsements = endorsementsByOrg[org.id] || [];
                   const clients = new Set(endorsements.filter(e => e.endorser_org).map(e => e.endorser_org));
                   const projectTypes = new Set(endorsements.filter(e => e.project_type).map(e => e.project_type));
                   
                   return (
-                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                       {clients.size > 0 || projectTypes.size > 0 ? (
-                        <div className="space-y-3">
+                        <div className="space-y-4">
                           {clients.size > 0 && (
                             <div>
-                              <p className="text-[10px] font-bold text-black/40 uppercase mb-1">Organizations</p>
-                              <div className="flex flex-wrap gap-1">
+                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Organizations</p>
+                              <div className="flex flex-wrap gap-1.5">
                                 {Array.from(clients).map(client => (
-                                  <Badge key={client} variant="secondary" className="text-[10px]">{client}</Badge>
+                                  <Badge key={client} variant="secondary" className="text-[10px] bg-slate-100 text-slate-700 hover:bg-slate-200">{client}</Badge>
                                 ))}
                               </div>
                             </div>
                           )}
                           {projectTypes.size > 0 && (
                             <div>
-                              <p className="text-[10px] font-bold text-black/40 uppercase mb-1">Project Types</p>
-                              <div className="flex flex-wrap gap-1">
+                              <p className="text-[10px] font-black text-slate-400 uppercase tracking-widest mb-1.5">Project Types</p>
+                              <div className="flex flex-wrap gap-1.5">
                                 {Array.from(projectTypes).map(pt => (
-                                  <Badge key={pt} variant="outline" className="text-[10px] bg-white border-black/10 text-black/60">{pt}</Badge>
+                                  <Badge key={pt} variant="outline" className="text-[10px] bg-white border-slate-200 text-slate-600 shadow-sm">{pt}</Badge>
                                 ))}
                               </div>
                             </div>
@@ -320,8 +332,8 @@ export default function ConsultantCompare() {
               </tr>
 
               {/* Endorsements */}
-              <tr>
-                <td className="p-5 border-b border-r border-black/10 font-semibold bg-slate-50 text-black/70 align-top sticky left-0 z-10">User Endorsements</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">User Endorsements</td>
                 {orgs.map(org => {
                   const endorsements = endorsementsByOrg[org.id] || [];
                   const avgRating = endorsements.filter(e => e.star_rating).length > 0
@@ -329,29 +341,30 @@ export default function ConsultantCompare() {
                     : null;
 
                   return (
-                    <td key={org.id} className="p-5 border-b border-black/10 align-top">
+                    <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                       {endorsements.length > 0 ? (
                         <div className="space-y-4">
-                          <div className="flex items-center gap-2 mb-2">
+                          <div className="flex items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
                             <RatingDisplay count={endorsements.length} avgRating={avgRating} size="sm" />
                           </div>
                           <div className="space-y-3">
                             {endorsements.slice(0, 2).map((e) => (
-                              <div key={e.id} className="bg-black/5 p-3 rounded-xl">
-                                {e.title && <p className="font-bold text-xs mb-1 line-clamp-1">{e.title}</p>}
-                                <p className="text-xs text-black/70 italic line-clamp-3 leading-relaxed">"{e.endorsement_text}"</p>
-                                <p className="text-[10px] text-black/50 mt-2 font-medium">— {e.endorser_name}</p>
+                              <div key={e.id} className="bg-white border border-slate-200 shadow-sm p-4 rounded-xl relative">
+                                {e.title && <p className="font-bold text-xs mb-2 text-slate-900 line-clamp-1 pr-6">{e.title}</p>}
+                                <p className="text-xs text-slate-600 italic line-clamp-3 leading-relaxed">"{e.endorsement_text}"</p>
+                                <p className="text-[10px] text-slate-400 mt-3 font-semibold tracking-wide uppercase">— {e.endorser_name}</p>
                               </div>
                             ))}
                           </div>
                           {endorsements.length > 2 && (
-                            <Link to={createPageUrl("OrgProfile") + `?id=${org.id}#endorsements`} className="text-xs text-[#144fd9] hover:underline inline-block mt-1 font-medium">
+                            <Link to={createPageUrl("OrgProfile") + `?id=${org.id}#endorsements`} className="text-xs text-[#144fd9] hover:text-[#144fd9]/80 font-bold inline-flex items-center gap-1 group">
                               View all {endorsements.length} endorsements
+                              <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
                             </Link>
                           )}
                         </div>
                       ) : (
-                        <p className="text-xs text-black/40 italic">No endorsements yet.</p>
+                        <p className="text-xs text-slate-400 italic">No endorsements yet.</p>
                       )}
                     </td>
                   )
@@ -359,34 +372,34 @@ export default function ConsultantCompare() {
               </tr>
 
               {/* Links */}
-              <tr>
-                <td className="p-5 border-r border-black/10 font-semibold bg-slate-50 text-black/70 sticky left-0 z-10">Links & Contact</td>
+              <tr className="hover:bg-slate-50/50 transition-colors">
+                <td className="p-6 border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Links & Contact</td>
                 {orgs.map(org => (
-                  <td key={org.id} className="p-5">
-                    <div className="space-y-2">
+                  <td key={org.id} className="p-6">
+                    <div className="space-y-3">
                       {org.website && (
                         <a
                           href={org.website.startsWith("http") ? org.website : `https://${org.website}`}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="flex items-center gap-2 text-xs text-[#144fd9] hover:underline"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-slate-700 bg-white border border-slate-200 shadow-sm px-4 py-2 rounded-xl hover:bg-slate-50 transition-colors w-full"
                         >
-                          <Globe className="w-3.5 h-3.5" />
+                          <Globe className="w-4 h-4 text-slate-400" />
                           Visit Website
-                          <ExternalLink className="w-3 h-3" />
+                          <ExternalLink className="w-3 h-3 text-slate-400 ml-auto" />
                         </a>
                       )}
                       {org.show_contact_email && org.contact_email && (
                         <a
                           href={`mailto:${org.contact_email}`}
-                          className="flex items-center gap-2 text-xs text-[#144fd9] hover:underline"
+                          className="inline-flex items-center gap-2 text-sm font-semibold text-[#144fd9] bg-[#144fd9]/5 border border-[#144fd9]/20 px-4 py-2 rounded-xl hover:bg-[#144fd9]/10 transition-colors w-full"
                         >
-                          <Mail className="w-3.5 h-3.5" />
+                          <Mail className="w-4 h-4" />
                           Email Contact
                         </a>
                       )}
                       {!org.website && !(org.show_contact_email && org.contact_email) && (
-                        <span className="text-xs text-black/40">—</span>
+                        <span className="text-sm text-slate-400">—</span>
                       )}
                     </div>
                   </td>
