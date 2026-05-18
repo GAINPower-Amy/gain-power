@@ -7,7 +7,7 @@ export default function About() {
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-16 space-y-16">
         {/* Hero / Vision & Mission */}
-        <div className="text-center max-w-3xl mx-auto space-y-6">
+        <div className="max-w-3xl space-y-6">
           <h2 className="text-3xl font-bold">Our Vision & Mission</h2>
           <p className="text-lg text-black/70 leading-relaxed">
             GAIN Power envisions a democracy where progressive politics is a respected, sustainable profession. We diversify, demystify, and democratize democracy work by bridging employment gaps and acting as a vital cross-sector connector for professionals and organizations.
