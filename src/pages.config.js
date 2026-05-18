@@ -53,7 +53,7 @@ import Contact from './pages/Contact';
 import Directory from './pages/Directory';
 import EventDetail from './pages/EventDetail';
 import Events from './pages/Events';
-import Feed from './pages/Feed';
+
 import GuideDetail from './pages/GuideDetail';
 import Home from './pages/Home';
 import HonoraryCouncil from './pages/HonoraryCouncil';
@@ -77,14 +77,14 @@ import ProgramCareerFairs from './pages/ProgramCareerFairs';
 
 import ProgramMPX from './pages/ProgramMPX';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
-import Resources from './pages/Resources';
+
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import MemberPerks from './pages/MemberPerks';
 import ConsultantCompare from './pages/ConsultantCompare';
-import RFPPortal from './pages/RFPPortal';
 import RFPCreate from './pages/RFPCreate';
 import RFPDetail from './pages/RFPDetail';
+
 import __Layout from './Layout.jsx';
 
 
@@ -95,7 +95,7 @@ export const PAGES = {
     "Directory": Directory,
     "EventDetail": EventDetail,
     "Events": Events,
-    "Feed": Feed,
+
     "GuideDetail": GuideDetail,
     "Home": Home,
     "HonoraryCouncil": HonoraryCouncil,
@@ -119,14 +119,14 @@ export const PAGES = {
 
     "ProgramMPX": ProgramMPX,
     "ProgramRootsCamp": ProgramRootsCamp,
-    "Resources": Resources,
+
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
     "MemberPerks": MemberPerks,
     "ConsultantCompare": ConsultantCompare,
-    "RFPPortal": RFPPortal,
     "RFPCreate": RFPCreate,
     "RFPDetail": RFPDetail,
+
 }
 
 export const pagesConfig = {

@@ -81,7 +81,7 @@ import ProjectDashboard from './pages/ProjectDashboard';
 import AdminApplications from './pages/AdminApplications';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
-import Marketplace from './pages/Marketplace';
+
 import AdminJobOrders from './pages/AdminJobOrders';
 import AdminBadges from './pages/AdminBadges';
 import AdminAdvisors from './pages/AdminAdvisors';
@@ -502,11 +502,7 @@ const AuthenticatedApp = () => {
           <SubmitProposal />
         </LayoutWrapper>
       } />
-      <Route path="/Marketplace" element={
-        <LayoutWrapper currentPageName="Marketplace">
-          <Marketplace />
-        </LayoutWrapper>
-      } />
+
       <Route path="/AdminJobOrders" element={
         <LayoutWrapper currentPageName="AdminJobOrders">
           <AdminJobOrders />
