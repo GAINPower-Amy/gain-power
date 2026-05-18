@@ -50,9 +50,6 @@ export default function DirectoryConsultants() {
   const [selectedHiringStatuses, setSelectedHiringStatuses] = useState([]);
   const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
   
-  const [endorsesCandidates, setEndorsesCandidates] = useState(false);
-  const [donatesToCandidates, setDonatesToCandidates] = useState(false);
-  const [makesIndependentExpenditures, setMakesIndependentExpenditures] = useState(false);
   const [offersFellowships, setOffersFellowships] = useState(false);
   const [offersGrants, setOffersGrants] = useState(false);
 
@@ -204,9 +201,6 @@ export default function DirectoryConsultants() {
     if (selectedHiringStatuses.length > 0) result = result.filter((o) => selectedHiringStatuses.includes(o.hiring_status));
     if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
 
-    if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
-    if (donatesToCandidates) result = result.filter((o) => o.donates_to_candidates);
-    if (makesIndependentExpenditures) result = result.filter((o) => o.makes_independent_expenditures);
     if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
     if (offersGrants) result = result.filter((o) => o.offers_grants);
 
@@ -233,7 +227,7 @@ export default function DirectoryConsultants() {
     selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
     selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
     selectedOrgTypes,
-    endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants
+    offersFellowships, offersGrants
   ]);
 
   const activeFilters = [
@@ -256,9 +250,6 @@ export default function DirectoryConsultants() {
     selectedLanguagesServed.length > 0,
     selectedHiringStatuses.length > 0,
     selectedOrgTypes.length > 0,
-    endorsesCandidates,
-    donatesToCandidates,
-    makesIndependentExpenditures,
     offersFellowships,
     offersGrants,
   ].filter(Boolean).length;
@@ -272,9 +263,6 @@ export default function DirectoryConsultants() {
     setSelectedLanguagesServed([]);
     setSelectedHiringStatuses([]);
     setSelectedOrgTypes([]);
-    setEndorsesCandidates(false);
-    setDonatesToCandidates(false);
-    setMakesIndependentExpenditures(false);
     setOffersFellowships(false);
     setOffersGrants(false);
     setSelectedSpecialties([]);
@@ -364,9 +352,7 @@ export default function DirectoryConsultants() {
           selectedLanguagesServed={selectedLanguagesServed}
           selectedHiringStatuses={selectedHiringStatuses}
 
-          endorsesCandidates={endorsesCandidates}
-          donatesToCandidates={donatesToCandidates}
-          makesIndependentExpenditures={makesIndependentExpenditures}
+          showPoliticalFilters={false}
           offersFellowships={offersFellowships}
           offersGrants={offersGrants}
 
@@ -379,9 +365,7 @@ export default function DirectoryConsultants() {
           onLanguageServedChange={toggleLanguageServed}
           onHiringStatusChange={toggleHiringStatus}
           
-          onEndorsesCandidatesChange={setEndorsesCandidates}
-          onDonatesToCandidatesChange={setDonatesToCandidates}
-          onMakesIndependentExpendituresChange={setMakesIndependentExpenditures}
+
           onOffersFellowshipsChange={setOffersFellowships}
           onOffersGrantsChange={setOffersGrants}
 

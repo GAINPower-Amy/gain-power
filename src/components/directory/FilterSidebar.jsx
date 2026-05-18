@@ -90,6 +90,7 @@ export default function FilterSidebar({
   offersGrants = false,
   
   showVendorFilters = true,
+  showPoliticalFilters = true,
   
   onOrgTypeChange,
   onBudgetScaleChange,
@@ -268,18 +269,22 @@ export default function FilterSidebar({
 
         {/* Boolean Toggles */}
         <div className="border-t border-black/8 pt-4 space-y-3">
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={endorsesCandidates} onCheckedChange={onEndorsesCandidatesChange} />
-            <span className="text-black/70">Endorses Candidates</span>
-          </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={donatesToCandidates} onCheckedChange={onDonatesToCandidatesChange} />
-            <span className="text-black/70">Donates to Candidates</span>
-          </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={makesIndependentExpenditures} onCheckedChange={onMakesIndependentExpendituresChange} />
-            <span className="text-black/70">Makes Independent Expenditures</span>
-          </label>
+          {showPoliticalFilters && (
+            <>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={endorsesCandidates} onCheckedChange={onEndorsesCandidatesChange} />
+                <span className="text-black/70">Endorses Candidates</span>
+              </label>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={donatesToCandidates} onCheckedChange={onDonatesToCandidatesChange} />
+                <span className="text-black/70">Donates to Candidates</span>
+              </label>
+              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={makesIndependentExpenditures} onCheckedChange={onMakesIndependentExpendituresChange} />
+                <span className="text-black/70">Makes Independent Expenditures</span>
+              </label>
+            </>
+          )}
           <label className="flex items-center gap-2.5 text-sm cursor-pointer">
             <Checkbox checked={offersFellowships} onCheckedChange={onOffersFellowshipsChange} />
             <span className="text-black/70">Offers Fellowships</span>
