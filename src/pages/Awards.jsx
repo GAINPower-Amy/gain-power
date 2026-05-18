@@ -8,11 +8,11 @@ import { Button } from "@/components/ui/button";
 
 // Official IDEA Awards brand palette
 const BROADER_LABELS = {
-  creative_communications:  { label: "Creative Communications",   icon: Mic,       color: "#48F1D0" },
-  inspirational_orgs:       { label: "Inspirational Organizations",icon: Building2, color: "#FFAFFC" },
-  powerful_programs:        { label: "Powerful Programs",          icon: Zap,       color: "#BFFA30" },
-  transformational_talent:  { label: "Transformational Talent",    icon: Users,     color: "#F720BB" },
-  transformative_technology:{ label: "Transformative Technology",  icon: Zap,       color: "#144FD9" },
+  creative_communications:  { label: "Creative Communications",   icon: Mic,       color: "#48f1d0" },
+  inspirational_orgs:       { label: "Inspirational Organizations",icon: Building2, color: "#eb00b0" },
+  powerful_programs:        { label: "Powerful Programs",          icon: Zap,       color: "#48f1d0" },
+  transformational_talent:  { label: "Transformational Talent",    icon: Users,     color: "#eb00b0" },
+  transformative_technology:{ label: "Transformative Technology",  icon: Zap,       color: "#48f1d0" },
 };
 
 export default function Awards() {
@@ -37,15 +37,15 @@ export default function Awards() {
       {/* Hero */}
       <section className="relative overflow-hidden bg-black text-white">
         {/* Left accent bar */}
-        <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#BFFA30]" />
-        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#F720BB] blur-[260px] opacity-10 pointer-events-none" />
+        <div className="absolute left-0 top-0 bottom-0 w-2 bg-[#eb00b0]" />
+        <div className="absolute top-0 right-0 w-[500px] h-[500px] rounded-full bg-[#eb00b0] blur-[260px] opacity-15 pointer-events-none" />
         <div className="max-w-5xl mx-auto px-6 sm:px-10 py-24 relative">
-          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#BFFA30] mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
+          <p className="text-[10px] font-bold uppercase tracking-[0.3em] text-[#48f1d0] mb-3" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
             GAIN Power · 5th Annual
           </p>
           <h1 className="text-6xl md:text-8xl font-black uppercase leading-[0.9] tracking-tight mb-2">
             POWERFUL<br />
-            <span className="text-[#BFFA30]">IDEA</span><br />
+            <span className="text-[#eb00b0]">IDEA</span><br />
             AWARDS
           </h1>
           <p className="text-[11px] font-bold uppercase tracking-[0.25em] text-white/40 mb-6" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
@@ -57,14 +57,14 @@ export default function Awards() {
           <div className="flex flex-wrap gap-3">
             {currentCycle?.status === "nominations_open" && (
               <Link to="/AwardNominate">
-                <Button className="bg-[#BFFA30] text-black hover:bg-[#BFFA30]/90 rounded-none px-8 py-3 font-black uppercase tracking-wider text-xs">
+                <Button className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-none px-8 py-3 font-black uppercase tracking-wider text-xs">
                   Nominate Someone →
                 </Button>
               </Link>
             )}
             {currentCycle?.status === "voting_open" && (
               <Link to="/AwardVote">
-                <Button className="bg-[#F720BB] text-white hover:bg-[#F720BB]/90 rounded-none px-8 py-3 font-black uppercase tracking-wider text-xs">
+                <Button className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-none px-8 py-3 font-black uppercase tracking-wider text-xs">
                   Vote Now →
                 </Button>
               </Link>
@@ -83,7 +83,7 @@ export default function Awards() {
         <section className="border-y border-white/10 bg-white/5">
           <div className="max-w-5xl mx-auto px-6 sm:px-10 py-5 flex items-center justify-between gap-4 flex-wrap">
             <div>
-              <p className="text-[10px] font-bold uppercase tracking-widest text-[#BFFA30] mb-0.5" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
+              <p className="text-[10px] font-bold uppercase tracking-widest text-[#48f1d0] mb-0.5" style={{ fontFamily: "'IBM Plex Sans Condensed', sans-serif" }}>
                 {currentCycle.status === "nominations_open" ? "🟢 Nominations Open" : "🗳️ Voting Open"}
               </p>
               <h3 className="text-lg font-black uppercase text-white">{currentCycle.title}</h3>
@@ -137,7 +137,7 @@ export default function Awards() {
                 const cat = BROADER_LABELS[w.broader_category];
                 return (
                   <div key={w.id} className="border border-white/10 p-5 hover:border-white/20 transition-colors relative">
-                    <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: cat?.color || "#BFFA30" }} />
+                    <div className="absolute left-0 top-0 bottom-0 w-1" style={{ background: cat?.color || "#48f1d0" }} />
                     <div className="flex items-center gap-3 mb-3 pl-3">
                       {w.nominee_headshot ? (
                         <img src={w.nominee_headshot} alt={w.nominee_name} className="w-10 h-10 object-cover grayscale" />
@@ -175,10 +175,10 @@ export default function Awards() {
           </div>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
             {[
-              { step: "01", title: "Nominations Open", desc: "Community members nominate people, orgs, programs, or tools in that month's featured categories.", color: "#BFFA30" },
-              { step: "02", title: "Admin Review", desc: "Nominations are reviewed and a shortlist is approved for the community vote.", color: "#48F1D0" },
-              { step: "03", title: "Community Votes", desc: "Members cast votes for their top picks in each category during the voting window.", color: "#F720BB" },
-              { step: "04", title: "Winners Announced", desc: "Winners receive recognition on their profile, are featured on the homepage, and celebrated across the platform.", color: "#144FD9" },
+              { step: "01", title: "Nominations Open", desc: "Community members nominate people, orgs, programs, or tools in that month's featured categories.", color: "#eb00b0" },
+              { step: "02", title: "Admin Review", desc: "Nominations are reviewed and a shortlist is approved for the community vote.", color: "#48f1d0" },
+              { step: "03", title: "Community Votes", desc: "Members cast votes for their top picks in each category during the voting window.", color: "#eb00b0" },
+              { step: "04", title: "Winners Announced", desc: "Winners receive recognition on their profile, are featured on the homepage, and celebrated across the platform.", color: "#48f1d0" },
             ].map(s => (
               <div key={s.step} className="border-l-2 pl-4" style={{ borderColor: s.color }}>
                 <p className="text-3xl font-black mb-2" style={{ color: s.color }}>{s.step}</p>

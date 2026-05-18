@@ -74,7 +74,7 @@ import People from './pages/People';
 import PostDetail from './pages/PostDetail';
 import Posts from './pages/Posts';
 import ProgramCareerFairs from './pages/ProgramCareerFairs';
-import ProgramIdea from './pages/ProgramIdea';
+
 import ProgramMPX from './pages/ProgramMPX';
 import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import Resources from './pages/Resources';
@@ -116,7 +116,7 @@ export const PAGES = {
     "PostDetail": PostDetail,
     "Posts": Posts,
     "ProgramCareerFairs": ProgramCareerFairs,
-    "ProgramIdea": ProgramIdea,
+
     "ProgramMPX": ProgramMPX,
     "ProgramRootsCamp": ProgramRootsCamp,
     "Resources": Resources,
