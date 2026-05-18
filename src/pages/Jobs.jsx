@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Briefcase, MapPin, Building2, ExternalLink, Search } from "lucide-react";
+import { Briefcase, MapPin, Building2, ExternalLink, Search, Lock } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
@@ -308,7 +308,27 @@ export default function Jobs() {
               </div>
             ) : filtered.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filtered.map(job => <JobCard key={job.id} job={job} />)}
+                {filtered.slice(0, 3).map(job => <JobCard key={job.id} job={job} />)}
+                {!user && filtered.length > 3 && (
+                  <div className="relative col-span-full mt-4">
+                    <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl p-6 text-center border border-black/10">
+                      <div className="w-14 h-14 bg-[#bffa30] text-[#8ec800] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                        <Lock className="w-6 h-6" />
+                      </div>
+                      <h3 className="text-2xl font-bold mb-2">Unlock the Job Board</h3>
+                      <p className="text-sm text-black/70 mb-6 max-w-sm mx-auto">
+                        Create a free account to access hundreds of open roles in the progressive movement.
+                      </p>
+                      <Button onClick={() => base44.auth.redirectToLogin()} className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-2 text-sm font-bold uppercase tracking-wider">
+                        Create Profile
+                      </Button>
+                    </div>
+                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 opacity-30 select-none pointer-events-none">
+                      {filtered.slice(3, 6).map(job => <JobCard key={job.id} job={job} />)}
+                    </div>
+                  </div>
+                )}
+                {user && filtered.slice(3).map(job => <JobCard key={job.id} job={job} />)}
               </div>
             ) : (
               <div className="text-center py-20 border border-black/10 rounded-2xl">

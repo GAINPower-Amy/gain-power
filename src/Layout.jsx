@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import NotificationBell from "@/components/shared/NotificationBell";
 import PageMeta from "@/components/shared/PageMeta";
 import {
@@ -182,7 +183,11 @@ export default function Layout({ children, currentPageName }) {
                 item.children ? (
                   <DropdownMenu key={item.label}>
                     <DropdownMenuTrigger asChild>
-                      <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center gap-1 transition-colors">
+                      <button className={`px-3 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
+                        item.label === "Careers" ? "bg-[#bffa30] text-black rounded-lg px-4 hover:bg-[#bffa30]/80 shadow-sm" :
+                        item.label === "Directory" ? "bg-[#12ccf7] text-black rounded-lg px-4 hover:bg-[#12ccf7]/80 shadow-sm" :
+                        "text-black/70 hover:text-black"
+                      }`}>
                         {item.label}
                         <ChevronDown className="w-3 h-3" />
                       </button>
@@ -653,6 +658,7 @@ export default function Layout({ children, currentPageName }) {
 
       <AIChatWidget />
       <FeedbackWidget />
+      <QuickAccessBar />
 
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">

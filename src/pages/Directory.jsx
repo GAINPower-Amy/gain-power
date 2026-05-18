@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Search, X, Building2, Scale, Map as MapIcon, List } from "lucide-react";
+import { Search, X, Building2, Scale, Map as MapIcon, List, Lock } from "lucide-react";
 import DirectoryMap from "../components/directory/DirectoryMap";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -41,8 +41,10 @@ const ORG_CAUSE_TYPE_KEYS = new Set(ORG_CAUSE_TYPES.map((t) => t.value));
 export default function Directory() {
   const navigate = useNavigate();
 
+  const [user, setUser] = useState(null);
+
   useEffect(() => {
-    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
+    base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
   const urlParams = new URLSearchParams(window.location.search);
@@ -621,7 +623,44 @@ export default function Directory() {
             <DirectoryMap organizations={filtered} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filtered.map((org) => (
+              {filtered.slice(0, 3).map((org) => (
+                <div key={org.id} className="relative">
+                  {tab === "vendors" && (
+                    <div className="absolute top-3 left-3 z-10">
+                      <Checkbox
+                        checked={compareList.includes(org.id)}
+                        onCheckedChange={() => toggleCompare(org.id)}
+                        className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]"
+                      />
+                    </div>
+                  )}
+                  <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
+                </div>
+              ))}
+              {!user && filtered.length > 3 && (
+                <div className="relative col-span-full mt-4">
+                  <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl p-6 text-center border border-black/10">
+                    <div className="w-14 h-14 bg-[#144fd9] text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                      <Lock className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Unlock the Full Directory</h3>
+                    <p className="text-sm text-black/70 mb-6 max-w-sm mx-auto">
+                      Join the GAIN Power network for free to explore thousands of progressive organizations and consultants.
+                    </p>
+                    <Button onClick={() => base44.auth.redirectToLogin()} className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-2 text-sm font-bold uppercase tracking-wider">
+                      Join Now
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-30 select-none pointer-events-none">
+                    {filtered.slice(3, 7).map((org) => (
+                      <div key={org.id} className="relative">
+                        <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} />
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {user && filtered.slice(3).map((org) => (
                 <div key={org.id} className="relative">
                   {tab === "vendors" && (
                     <div className="absolute top-3 left-3 z-10">
