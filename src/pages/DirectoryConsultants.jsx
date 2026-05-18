@@ -21,7 +21,6 @@ export default function DirectoryConsultants() {
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("q") || "");
   const [debouncedSearch, setDebouncedSearch] = useState(search);
-  const [selectedLocations, setSelectedLocations] = useState([]);
 
   useEffect(() => {
     const handler = setTimeout(() => {
@@ -49,8 +48,6 @@ export default function DirectoryConsultants() {
   const [selectedTrainingFocus, setSelectedTrainingFocus] = useState([]);
   const [selectedLanguagesServed, setSelectedLanguagesServed] = useState([]);
   const [selectedHiringStatuses, setSelectedHiringStatuses] = useState([]);
-  const [selectedBudgetScales, setSelectedBudgetScales] = useState([]);
-  const [selectedTeamSizes, setSelectedTeamSizes] = useState([]);
   const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
   
   const [endorsesCandidates, setEndorsesCandidates] = useState(false);
@@ -66,8 +63,6 @@ export default function DirectoryConsultants() {
   const toggleTrainingFocus = (val) => setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleLanguageServed = (val) => setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleHiringStatus = (val) => setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleBudgetScale = (val) => setSelectedBudgetScales((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleTeamSize = (val) => setSelectedTeamSizes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
@@ -88,11 +83,6 @@ export default function DirectoryConsultants() {
       ]}
     }, "-created_date", 300),
   });
-
-  const availableLocations = useMemo(() => {
-    const locs = new Set(orgs.filter((o) => o.primary_location).map((o) => o.primary_location));
-    return Array.from(locs).sort().map((loc) => ({ value: loc, label: loc }));
-  }, [orgs]);
 
   const availableSpecialties = useMemo(() => {
     const specs = new Set();
@@ -119,8 +109,6 @@ export default function DirectoryConsultants() {
   const availableTrainingFocus = useMemo(() => getOptions("training_focus"), [orgs]);
   const availableLanguagesServed = useMemo(() => getOptions("languages_served"), [orgs]);
   const availableHiringStatuses = useMemo(() => getOptions("hiring_status", false), [orgs]);
-  const availableBudgetScales = useMemo(() => getOptions("budget_scale", false), [orgs]);
-  const availableTeamSizes = useMemo(() => getOptions("team_size", false), [orgs]);
   const availableOrgTypes = useMemo(() => getOptions("org_type", false), [orgs]);
 
   const geographyScopes = [
@@ -155,10 +143,6 @@ export default function DirectoryConsultants() {
     });
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
-
-  const toggleLocation = (loc) => {
-    setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
-  };
 
   const toggleSpecialty = (spec) => {
     setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]);
@@ -195,7 +179,6 @@ export default function DirectoryConsultants() {
       );
     }
 
-    if (selectedLocations.length > 0) result = result.filter((o) => selectedLocations.includes(o.primary_location));
     if (selectedSpecialties.length > 0) {
       result = result.filter((o) =>
         selectedSpecialties.some((spec) => (Array.isArray(o.tags) && o.tags.includes(spec)) || (Array.isArray(o.categories) && o.categories.includes(spec)))
@@ -219,8 +202,6 @@ export default function DirectoryConsultants() {
     if (selectedTrainingFocus.length > 0) result = result.filter((o) => selectedTrainingFocus.some((val) => Array.isArray(o.training_focus) && o.training_focus.includes(val)));
     if (selectedLanguagesServed.length > 0) result = result.filter((o) => selectedLanguagesServed.some((val) => Array.isArray(o.languages_served) && o.languages_served.includes(val)));
     if (selectedHiringStatuses.length > 0) result = result.filter((o) => selectedHiringStatuses.includes(o.hiring_status));
-    if (selectedBudgetScales.length > 0) result = result.filter((o) => selectedBudgetScales.includes(o.budget_scale));
-    if (selectedTeamSizes.length > 0) result = result.filter((o) => selectedTeamSizes.includes(o.team_size));
     if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
 
     if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
@@ -247,16 +228,15 @@ export default function DirectoryConsultants() {
     });
     return result;
   }, [
-    orgs, debouncedSearch, selectedLocations, selectedSpecialties, remoteOnly, verifiedOnly, 
+    orgs, debouncedSearch, selectedSpecialties, remoteOnly, verifiedOnly, 
     progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy,
     selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
     selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
-    selectedBudgetScales, selectedTeamSizes, selectedOrgTypes,
+    selectedOrgTypes,
     endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants
   ]);
 
   const activeFilters = [
-    selectedLocations.length > 0,
     selectedSpecialties.length > 0,
     selectedGeographyScopes.length > 0,
     selectedStates.length > 0,
@@ -275,8 +255,6 @@ export default function DirectoryConsultants() {
     selectedTrainingFocus.length > 0,
     selectedLanguagesServed.length > 0,
     selectedHiringStatuses.length > 0,
-    selectedBudgetScales.length > 0,
-    selectedTeamSizes.length > 0,
     selectedOrgTypes.length > 0,
     endorsesCandidates,
     donatesToCandidates,
@@ -293,15 +271,12 @@ export default function DirectoryConsultants() {
     setSelectedTrainingFocus([]);
     setSelectedLanguagesServed([]);
     setSelectedHiringStatuses([]);
-    setSelectedBudgetScales([]);
-    setSelectedTeamSizes([]);
     setSelectedOrgTypes([]);
     setEndorsesCandidates(false);
     setDonatesToCandidates(false);
     setMakesIndependentExpenditures(false);
     setOffersFellowships(false);
     setOffersGrants(false);
-    setSelectedLocations([]);
     setSelectedSpecialties([]);
     setSelectedGeographyScopes([]);
     setSelectedStates([]);
@@ -372,8 +347,6 @@ export default function DirectoryConsultants() {
       <div className="flex flex-col lg:flex-row gap-6">
         <FilterSidebar
           orgTypes={availableOrgTypes}
-          budgetScales={availableBudgetScales}
-          teamSizes={availableTeamSizes}
           targetConstituencies={availableTargetConstituencies}
           programTacticFocus={availableProgramTacticFocus}
           geographyRegions={availableGeographyRegions}
@@ -383,8 +356,6 @@ export default function DirectoryConsultants() {
           hiringStatuses={availableHiringStatuses}
           
           selectedOrgTypes={selectedOrgTypes}
-          selectedBudgetScales={selectedBudgetScales}
-          selectedTeamSizes={selectedTeamSizes}
           selectedTargetConstituencies={selectedTargetConstituencies}
           selectedProgramTacticFocus={selectedProgramTacticFocus}
           selectedGeographyRegions={selectedGeographyRegions}
@@ -400,8 +371,6 @@ export default function DirectoryConsultants() {
           offersGrants={offersGrants}
 
           onOrgTypeChange={toggleOrgType}
-          onBudgetScaleChange={toggleBudgetScale}
-          onTeamSizeChange={toggleTeamSize}
           onTargetConstituencyChange={toggleTargetConstituency}
           onProgramTacticFocusChange={toggleProgramTacticFocus}
           onGeographyRegionChange={toggleGeographyRegion}
@@ -416,14 +385,12 @@ export default function DirectoryConsultants() {
           onOffersFellowshipsChange={setOffersFellowships}
           onOffersGrantsChange={setOffersGrants}
 
-          locations={availableLocations}
           sizes={[]}
           specialties={availableSpecialties}
           geographyScopes={geographyScopes}
           states={statesServed}
           constituencies={constituencies}
           tactics={tactics}
-          selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
           selectedGeographyScopes={selectedGeographyScopes}
@@ -435,7 +402,6 @@ export default function DirectoryConsultants() {
           womenOwned={womenOwned}
           bipocOwned={bipocOwned}
           unionizedWorkforce={unionizedWorkforce}
-          onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onSpecialtyChange={toggleSpecialty}
           onGeographyScopeChange={toggleGeographyScope}
