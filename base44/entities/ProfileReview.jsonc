@@ -2,13 +2,14 @@
   "name": "ProfileReview",
   "type": "object",
   "properties": {
-    "reviewee_email": {
-      "type": "string",
-      "description": "Email of the member being reviewed"
+    "target_email": {
+      "type": "string"
+    },
+    "target_name": {
+      "type": "string"
     },
     "reviewer_email": {
-      "type": "string",
-      "description": "Email of the member writing the review"
+      "type": "string"
     },
     "reviewer_name": {
       "type": "string"
@@ -19,41 +20,49 @@
     "reviewer_title": {
       "type": "string"
     },
-    "rating": {
-      "type": "number",
-      "description": "Rating out of 5 stars"
-    },
-    "feedback": {
-      "type": "string",
-      "description": "Text feedback/review"
-    },
-    "endorsements": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Specific skills or traits endorsed"
-    },
     "status": {
       "type": "string",
       "enum": [
-        "pending",
-        "approved",
-        "rejected"
+        "requested",
+        "completed",
+        "declined"
       ],
-      "default": "approved"
+      "default": "completed"
+    },
+    "review_type": {
+      "type": "string",
+      "enum": [
+        "profile",
+        "resume"
+      ],
+      "default": "profile"
+    },
+    "resume_url": {
+      "type": "string"
+    },
+    "request_message": {
+      "type": "string"
+    },
+    "feedback_text": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "endorsement_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": true
     }
   },
   "required": [
-    "reviewee_email",
+    "target_email",
     "reviewer_email",
-    "rating",
-    "feedback"
-  ],
-  "rls": {
-    "read": true,
-    "create": true,
-    "update": true,
-    "delete": true
-  }
+    "status"
+  ]
 }

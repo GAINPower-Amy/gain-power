@@ -6,8 +6,8 @@ import { createPageUrl } from "../utils";
 import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare, Zap, Target, Heart } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
+import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
-import ProfileReviews from "../components/members/ProfileReviews";
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -468,10 +468,10 @@ export default function MemberProfileView() {
 
           {/* Peer Reviews Section */}
           <div className="bg-white rounded-xl border border-slate-200 p-6">
-            <ProfileReviews 
+            <ProfileReviewsSection 
               profile={profile} 
               currentUser={user} 
-              myProfile={myProfile} 
+              currentUserProfile={myProfile} 
               isOwnProfile={isOwnProfile} 
             />
           </div>
