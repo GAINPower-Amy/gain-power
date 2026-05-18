@@ -21,36 +21,29 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Network", children: [
+  { label: "Community", children: [
     { label: "Activity Feed", path: "/ActivityFeed" },
     { label: "People", path: "/People" },
     { label: "Advisors", path: "/People?tab=advisors" },
-    { label: "Organizations", path: "/Directory" },
     { label: "Events", path: "/Events" },
-    { label: "Ecosystem Map", path: "/EcosystemMap" },
-    { label: "My Network", path: "/MyConnections" },
-    { label: "Messages", path: "/Messages" }
+    { label: "Ecosystem Map", path: "/EcosystemMap" }
+  ]},
+  { label: "Directory", children: [
+    { label: "Organizations", path: "/Directory" },
+    { label: "Consultants & Vendors", path: "/DirectoryConsultants" }
   ]},
   { label: "Careers", children: [
     { label: "Find Jobs", path: "/Jobs" },
-    { label: "Post a Job", path: "/JobProducts" },
     { label: "AI Career Agent", path: "/CareerAgent" },
     { label: "Interview Simulator", path: "/InterviewSimulator" },
     { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
-  { label: "News", children: [
+  { label: "Insights & Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
-    { label: "All Newsletters", path: "/#newsletters" },
-    { label: "JobsThatAreLeft - Newsletter", path: "https://www.jobsthatareleft.org" },
-    { label: "RootsCamp - Newsletter", path: "https://www.rootscamp.com" },
-    { label: "ConsultantClass - Newsletter", path: "https://consultantclass.substack.com" },
-    { label: "Democracy and the GAINiverse Newsletter", path: "https://gainpower.substack.com" },
-    { label: "Democracy University - Newsletter", path: "https://democracyuniversity.substack.com" }
-  ]},
-  { label: "Learning", children: [
+    { label: "Newsletters", path: "/#newsletters" },
     { label: "Trainings", path: "/LearningDashboard" },
-    { label: "Awards and Programs", path: "/Awards" }
+    { label: "Awards & Programs", path: "/Awards" }
   ]},
   { label: "About", children: [
     { label: "About GAIN Power", path: "/About" },
