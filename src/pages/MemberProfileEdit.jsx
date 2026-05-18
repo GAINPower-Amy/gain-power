@@ -104,6 +104,7 @@ export default function MemberProfileEdit() {
     sms_opt_in: false,
     show_phone_to_connections: false,
     show_email_to_connections: false,
+    resume_url: "",
   });
 
   const [skillsInput, setSkillsInput] = useState("");
@@ -223,6 +224,7 @@ export default function MemberProfileEdit() {
           sms_opt_in: ep.sms_opt_in || false,
           show_phone_to_connections: ep.show_phone_to_connections || false,
           show_email_to_connections: ep.show_email_to_connections || false,
+          resume_url: ep.resume_url || "",
         });
         setSkillsInput((ep.skills || []).join(", "));
         setStep(2); // go straight to profile edit if already submitted screening
@@ -235,6 +237,33 @@ export default function MemberProfileEdit() {
     if (!file) return;
     const { file_url } = await base44.integrations.Core.UploadFile({ file });
     setProfile((p) => ({ ...p, headshot: file_url }));
+  };
+
+  const handleResumeUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      toast.error("File size must be under 5MB");
+      return;
+    }
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!allowedTypes.includes(file.type)) {
+       toast.error("Please upload a PDF or Word document");
+       return;
+    }
+    const toastId = toast.loading("Uploading resume securely...");
+    try {
+      const res = await base44.integrations.Core.UploadPrivateFile({ file });
+      if (res && res.file_uri) {
+         setProfile(p => ({ ...p, resume_url: res.file_uri }));
+         toast.success("Resume uploaded securely!", { id: toastId });
+      } else {
+         throw new Error("Invalid response");
+      }
+    } catch (err) {
+      toast.error("Failed to upload resume.", { id: toastId });
+    }
   };
 
   const handleScreeningNext = () => {
@@ -601,6 +630,26 @@ export default function MemberProfileEdit() {
                 </SelectContent>
               </Select>
             </div>
+            
+            <div>
+              <Label>Resume / CV (for 1-Click Apply)</Label>
+              <div className="mt-1 flex items-center gap-3">
+                <label className="cursor-pointer px-4 py-2 border border-[#144fd9]/30 bg-[#144fd9]/5 rounded-lg text-sm font-medium text-[#144fd9] hover:bg-[#144fd9]/10 transition-colors flex items-center gap-2">
+                  <Upload className="w-4 h-4" />
+                  {profile.resume_url ? "Replace Resume" : "Upload Resume"}
+                  <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeUpload} />
+                </label>
+                {profile.resume_url && (
+                  <span className="text-sm font-medium text-green-700 bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
+                    Resume Saved
+                  </span>
+                )}
+              </div>
+              <p className="text-xs text-black/40 mt-2">
+                Securely store your resume to apply for jobs instantly. Only shared with employers when you apply. (PDF/Word, Max 5MB).
+              </p>
+            </div>
+
             <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
               <p className="text-xs font-black tracking-widest text-black/40">AVAILABILITY</p>
               <label className="flex items-center gap-3 cursor-pointer">

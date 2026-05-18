@@ -85,7 +85,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         ...prev,
         candidate_name: prev.candidate_name || user.full_name || memberProfile?.full_name || "",
         candidate_email: prev.candidate_email || user.email || "",
-        candidate_phone: prev.candidate_phone || memberProfile?.phone_number || ""
+        candidate_phone: prev.candidate_phone || memberProfile?.phone_number || "",
+        resume_url: prev.resume_url || memberProfile?.resume_url || ""
       }));
     }
   }, [user, memberProfile]);
@@ -260,15 +261,43 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
             </Button>
           </a>
         ) : (
-          <Button 
-            className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-6"
-            onClick={() => {
-              if (!user) return base44.auth.redirectToLogin();
-              setShowApplyModal(true);
-            }}
-          >
-            Apply Internally
-          </Button>
+          <div className="flex gap-2">
+            {user && memberProfile?.resume_url ? (
+              <Button 
+                className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 font-bold shadow-sm"
+                onClick={async () => {
+                  try {
+                    await base44.entities.JobApplication.create({
+                      job_id: job.id,
+                      org_id: job.org_id,
+                      job_title: job.title,
+                      candidate_name: user.full_name || memberProfile.full_name,
+                      candidate_email: user.email,
+                      candidate_phone: memberProfile.phone_number || "",
+                      resume_url: memberProfile.resume_url,
+                      cover_letter: ""
+                    });
+                    setApplied(true);
+                    setShowApplyModal(true);
+                    toast.success("1-Click Application submitted!");
+                  } catch (err) {
+                    toast.error("Failed to submit 1-Click Application.");
+                  }
+                }}
+              >
+                ⚡ 1-Click Apply
+              </Button>
+            ) : null}
+            <Button 
+              className={user && memberProfile?.resume_url ? "bg-black text-white hover:bg-black/80 rounded-full px-6" : "bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-6"}
+              onClick={() => {
+                if (!user) return base44.auth.redirectToLogin();
+                setShowApplyModal(true);
+              }}
+            >
+              Apply Internally
+            </Button>
+          </div>
         )}
         <Button variant="outline" className="rounded-full" onClick={handleBookmark}>
           <Bookmark className={`w-4 h-4 mr-1.5 ${bookmarked ? "fill-black" : ""}`} />

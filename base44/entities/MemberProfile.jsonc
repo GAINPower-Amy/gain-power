@@ -11,6 +11,10 @@
     "headshot": {
       "type": "string"
     },
+    "resume_url": {
+      "type": "string",
+      "description": "URL to candidate's resume for 1-Click Apply"
+    },
     "share_image": {
       "type": "string",
       "description": "Social share image URL (1200x627px recommended)"
