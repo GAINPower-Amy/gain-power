@@ -680,7 +680,7 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Programs</h4>
               <div className="space-y-2">
-                <Link to="/Awards" className="block text-sm text-white/50 hover:text-white">Powerful IDEA Awards</Link>
+                <Link to="/Awards" className="block text-sm text-white/50 hover:text-white">Awards & Programs</Link>
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
