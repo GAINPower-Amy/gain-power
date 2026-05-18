@@ -7,6 +7,7 @@ import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, 
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
+import ProfileReviews from "../components/members/ProfileReviews";
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -462,6 +463,16 @@ export default function MemberProfileView() {
               currentUser={user}
               currentUserProfile={myProfile}
               isOwnProfile={isOwnProfile}
+            />
+          </div>
+
+          {/* Peer Reviews Section */}
+          <div className="bg-white rounded-xl border border-slate-200 p-6">
+            <ProfileReviews 
+              profile={profile} 
+              currentUser={user} 
+              myProfile={myProfile} 
+              isOwnProfile={isOwnProfile} 
             />
           </div>
 

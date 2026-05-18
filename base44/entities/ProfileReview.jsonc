@@ -1,0 +1,59 @@
+{
+  "name": "ProfileReview",
+  "type": "object",
+  "properties": {
+    "reviewee_email": {
+      "type": "string",
+      "description": "Email of the member being reviewed"
+    },
+    "reviewer_email": {
+      "type": "string",
+      "description": "Email of the member writing the review"
+    },
+    "reviewer_name": {
+      "type": "string"
+    },
+    "reviewer_headshot": {
+      "type": "string"
+    },
+    "reviewer_title": {
+      "type": "string"
+    },
+    "rating": {
+      "type": "number",
+      "description": "Rating out of 5 stars"
+    },
+    "feedback": {
+      "type": "string",
+      "description": "Text feedback/review"
+    },
+    "endorsements": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specific skills or traits endorsed"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "approved"
+    }
+  },
+  "required": [
+    "reviewee_email",
+    "reviewer_email",
+    "rating",
+    "feedback"
+  ],
+  "rls": {
+    "read": true,
+    "create": true,
+    "update": true,
+    "delete": true
+  }
+}
