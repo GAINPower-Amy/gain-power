@@ -173,14 +173,6 @@ export default function FilterSidebar({
         {orgTypes.length > 0 && (
           <FilterSection title="Organization Type" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
         )}
-        
-        {budgetScales.length > 0 && (
-          <FilterSection title="Budget Scale" items={budgetScales} selected={selectedBudgetScales} onToggle={onBudgetScaleChange} />
-        )}
-        
-        {teamSizes.length > 0 && (
-          <FilterSection title="Team Size" items={teamSizes} selected={selectedTeamSizes} onToggle={onTeamSizeChange} />
-        )}
 
         {sizes.length > 0 && (
           <FilterSection title="Organization Size (Legacy)" items={sizes} selected={selectedSizes} onToggle={onSizeChange} />
