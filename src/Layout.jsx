@@ -41,9 +41,16 @@ const NAV_ITEMS = [
   ]},
   { label: "Insights & Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
-    { label: "Newsletters", path: "/#newsletters" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards & Programs", path: "/Awards" }
+  ]},
+  { label: "Newsletters", children: [
+    { label: "All Newsletters", path: "/#newsletters" },
+    { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
+    { label: "RootsCamp", path: "https://www.rootscamp.com" },
+    { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
+    { label: "Democracy and the GAINiverse", path: "https://gainpower.substack.com" },
+    { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
   ]},
   { label: "About", children: [
     { label: "About GAIN Power", path: "/About" },
