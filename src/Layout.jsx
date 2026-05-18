@@ -41,7 +41,7 @@ const NAV_ITEMS = [
     { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
-  { label: "Insights & Learning", children: [
+  { label: "Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards & Programs", path: "/Awards" }
