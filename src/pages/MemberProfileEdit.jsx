@@ -111,6 +111,7 @@ export default function MemberProfileEdit() {
   const [customPoliticalSkill, setCustomPoliticalSkill] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
   const [importingLinkedIn, setImportingLinkedIn] = useState(false);
+  const [parsingResume, setParsingResume] = useState(false);
 
   const handleLinkedInImport = async () => {
     let url = screening.linkedin_url;
@@ -166,6 +167,62 @@ export default function MemberProfileEdit() {
       toast.error("Failed to import from LinkedIn. Ensure the URL is correct and public.", { id: toastId });
     }
     setImportingLinkedIn(false);
+  };
+
+  const handleResumeParseUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    
+    const MAX_SIZE = 5 * 1024 * 1024;
+    if (file.size > MAX_SIZE) {
+      toast.error("File size must be under 5MB");
+      return;
+    }
+    const allowedTypes = ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+    if (!allowedTypes.includes(file.type)) {
+       toast.error("Please upload a PDF or Word document");
+       return;
+    }
+
+    setParsingResume(true);
+    const toastId = toast.loading("Uploading and parsing resume (this uses more AI credits)...");
+    
+    try {
+      const uploadRes = await base44.integrations.Core.UploadFile({ file });
+      if (!uploadRes || !uploadRes.file_url) {
+        throw new Error("Failed to upload file");
+      }
+      
+      const parseRes = await base44.functions.invoke("parseResume", { file_url: uploadRes.file_url });
+      const data = parseRes.data?.data;
+      if (data) {
+        setProfile(p => ({
+          ...p,
+          full_name: data.full_name || p.full_name,
+          phone_number: data.phone_number || p.phone_number,
+          location: data.location || p.location,
+          current_title: data.current_title || p.current_title,
+          current_employer: data.current_employer || p.current_employer,
+          bio: data.bio || p.bio,
+          experience_level: data.experience_level || p.experience_level,
+        }));
+        
+        if (data.skills && Array.isArray(data.skills)) {
+          setSkillsInput(prev => {
+            const newSkills = data.skills.join(", ");
+            return prev ? `${prev}, ${newSkills}` : newSkills;
+          });
+        }
+        
+        toast.success("Profile auto-filled from resume successfully!", { id: toastId });
+      } else {
+        throw new Error(parseRes.data?.error || "Failed to extract data");
+      }
+    } catch (err) {
+      console.error(err);
+      toast.error(err.message || "Failed to parse resume.", { id: toastId });
+    }
+    setParsingResume(false);
   };
 
   useEffect(() => {
@@ -446,19 +503,32 @@ export default function MemberProfileEdit() {
             )}
           </div>
 
-          <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-            <div>
-              <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
-              <p className="text-sm text-black/60">Save time by automatically pulling your details from your public LinkedIn profile.</p>
+          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+            <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col items-start justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
+                <p className="text-sm text-black/60 mt-1">Save time by automatically pulling your details from your public LinkedIn profile.</p>
+              </div>
+              <Button 
+                variant="outline" 
+                onClick={handleLinkedInImport} 
+                disabled={importingLinkedIn || parsingResume}
+                className="w-full border-[#144fd9] text-[#144fd9] hover:bg-[#144fd9] hover:text-white"
+              >
+                {importingLinkedIn ? "Importing..." : "Auto-fill Profile"}
+              </Button>
             </div>
-            <Button 
-              variant="outline" 
-              onClick={handleLinkedInImport} 
-              disabled={importingLinkedIn}
-              className="shrink-0 border-[#144fd9] text-[#144fd9] hover:bg-[#144fd9] hover:text-white"
-            >
-              {importingLinkedIn ? "Importing..." : "Auto-fill Profile"}
-            </Button>
+
+            <div className="bg-[#bffa30]/10 border border-[#bffa30]/40 rounded-xl p-4 flex flex-col items-start justify-between gap-4">
+              <div>
+                <h3 className="font-semibold text-green-700">Import from Resume</h3>
+                <p className="text-sm text-black/60 mt-1">Upload your PDF or Word resume to automatically extract your skills and experience.</p>
+              </div>
+              <label className={`w-full flex items-center justify-center px-4 py-2 border border-green-600 text-green-700 rounded-md text-sm font-medium transition-colors cursor-pointer hover:bg-green-600 hover:text-white ${parsingResume || importingLinkedIn ? 'opacity-50 pointer-events-none' : ''}`}>
+                {parsingResume ? "Parsing..." : "Upload & Auto-fill"}
+                <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeParseUpload} disabled={parsingResume || importingLinkedIn} />
+              </label>
+            </div>
           </div>
 
           {/* Basic Info */}
