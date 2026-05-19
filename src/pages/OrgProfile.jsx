@@ -45,6 +45,12 @@ const ORG_TYPE_LABELS = {
   field_organizing_vendor: "Field / Organizing",
   training_coaching: "Training / Coaching",
   nonprofit_advocacy: "Nonprofit / Advocacy",
+  party_committee: "Party Committee",
+  pac_super_pac: "PAC / Super PAC",
+  voter_education_registration: "Voter Education & Registration",
+  labor_union: "Labor Union",
+  candidate_campaign: "Candidate Campaign",
+  ballot_measure: "Ballot Measure",
   other: "Other",
 };
 

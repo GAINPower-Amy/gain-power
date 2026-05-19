@@ -9,16 +9,21 @@
     "org_type": {
       "type": "string",
       "enum": [
-        "nonprofit_advocacy_501c4",
-        "foundation",
-        "union",
-        "nonprofit_education_501c3",
-        "tech_company",
-        "government_office",
-        "political_consultant",
-        "pac",
+        "political_consulting",
+        "tech_data_vendor",
+        "creative_media_vendor",
+        "legal_compliance_accounting",
+        "fundraising_vendor",
+        "field_organizing_vendor",
+        "training_coaching",
+        "nonprofit_advocacy",
         "party_committee",
-        "candidate_campaign"
+        "pac_super_pac",
+        "voter_education_registration",
+        "labor_union",
+        "candidate_campaign",
+        "ballot_measure",
+        "other"
       ],
       "description": "Organization type"
     },

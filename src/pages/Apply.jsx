@@ -205,7 +205,7 @@ export default function Apply() {
                       <div>
                         <div className="flex items-center gap-2">
                           <Building2 className="w-4 h-4 text-black/60" />
-                          <p className="font-black text-base">I'm an Employer / Vendor</p>
+                          <p className="font-black text-base">I'm an Organization / Employer</p>
                         </div>
                         <p className="text-black/60 text-xs mt-0.5 pl-6">Create an org profile and post jobs</p>
                       </div>
@@ -264,11 +264,18 @@ export default function Apply() {
                       <option value="" disabled>Select a type...</option>
                       <option value="political_consulting">Political Consulting Firm</option>
                       <option value="tech_data_vendor">Tech / Data Vendor</option>
-                      <option value="candidate_campaign">Candidate Campaign</option>
-                      <option value="nonprofit_advocacy_501c4">Nonprofit / Advocacy (501c4)</option>
-                      <option value="nonprofit_education_501c3">Nonprofit / Education (501c3)</option>
+                      <option value="creative_media_vendor">Creative / Media Vendor</option>
+                      <option value="legal_compliance_accounting">Legal / Compliance / Accounting</option>
+                      <option value="fundraising_vendor">Fundraising Vendor</option>
+                      <option value="field_organizing_vendor">Field / Organizing Vendor</option>
+                      <option value="training_coaching">Training / Coaching</option>
+                      <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
+                      <option value="party_committee">Party Committee</option>
+                      <option value="pac_super_pac">PAC / Super PAC</option>
+                      <option value="voter_education_registration">Voter Education & Registration</option>
                       <option value="labor_union">Labor Union</option>
-                      <option value="pac">PAC / Super PAC</option>
+                      <option value="candidate_campaign">Candidate Campaign</option>
+                      <option value="ballot_measure">Ballot Measure</option>
                       <option value="other">Other</option>
                     </select>
                   </div>

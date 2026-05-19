@@ -94,7 +94,12 @@ const ORG_TYPES = [
   { value: "field_organizing_vendor", label: "Field / Organizing Vendor" },
   { value: "training_coaching", label: "Training / Coaching" },
   { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy Organization" },
+  { value: "party_committee", label: "Party Committee" },
+  { value: "pac_super_pac", label: "PAC / Super PAC" },
+  { value: "voter_education_registration", label: "Voter Education & Registration" },
   { value: "labor_union", label: "Labor Union" },
+  { value: "candidate_campaign", label: "Candidate Campaign" },
+  { value: "ballot_measure", label: "Ballot Measure" },
   { value: "other", label: "Other" },
 ];
 
