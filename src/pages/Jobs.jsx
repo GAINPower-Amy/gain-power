@@ -203,23 +203,71 @@ export default function Jobs() {
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-      {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Jobs</h1>
-          <p className="text-black/50 mt-1">Career opportunities across the progressive ecosystem</p>
+      {/* Dynamic Hero Section */}
+      <div className="relative bg-black rounded-3xl overflow-hidden mb-10 border border-black/10">
+        {/* Abstract Background Gradient */}
+        <div className="absolute inset-0 opacity-80 mix-blend-screen pointer-events-none">
+          <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[140%] bg-gradient-to-tr from-[#144fd9] to-[#12ccf7] blur-[120px] rounded-full opacity-60"></div>
+          <div className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[140%] bg-gradient-to-bl from-[#bffa30] to-[#00bf63] blur-[120px] rounded-full opacity-60"></div>
         </div>
-        <div className="flex items-center gap-3">
+
+        <div className="relative z-10 px-6 py-16 md:py-24 max-w-4xl mx-auto flex flex-col items-center text-center">
+          <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight mb-4">
+            Accelerate Your Progressive Career
+          </h1>
+          <p className="text-lg md:text-xl text-white/80 font-medium mb-10 max-w-2xl">
+            Connect with campaigns and organizations. Discover roles that drive change. Build your impact.
+          </p>
+
+          {/* Centralized Search */}
+          <div className="w-full relative max-w-3xl mb-6 shadow-2xl">
+            <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-6 h-6 text-black/40" />
+            <input
+              type="text"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search for campaign jobs, advocacy roles, or progressive causes..."
+              className="w-full pl-16 pr-16 py-5 rounded-full text-lg border-0 focus:ring-4 focus:ring-[#12ccf7]/50 focus:outline-none placeholder:text-black/30 text-black shadow-inner"
+            />
+            {search ? (
+              <button onClick={() => setSearch("")} className="absolute right-6 top-1/2 -translate-y-1/2 bg-black/5 hover:bg-black/10 p-2 rounded-full transition-colors">
+                <X className="w-5 h-5 text-black/60" />
+              </button>
+            ) : (
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 bg-[#12ccf7] text-black w-10 h-10 rounded-full flex items-center justify-center pointer-events-none">
+                <Search className="w-5 h-5" />
+              </div>
+            )}
+          </div>
+
+          {/* Quick Suggestions */}
+          <div className="flex flex-col sm:flex-row items-center gap-3 justify-center text-white/80">
+            <span className="text-sm font-medium sm:mr-2">Not sure where to begin? Try:</span>
+            <div className="flex flex-wrap items-center justify-center gap-2">
+              {['Campaign Manager', 'Digital', 'Remote', 'Field Director', 'Internship'].map((tag) => (
+                <button
+                  key={tag}
+                  onClick={() => setSearch(tag)}
+                  className="px-4 py-1.5 rounded-full border border-white/20 bg-white/5 hover:bg-white/20 text-sm transition-colors"
+                >
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* Value Propositions / Actions on corners (Desktop) */}
+        <div className="hidden lg:flex absolute top-6 right-6 gap-3 z-20">
           <Button 
             variant="outline" 
-            size="sm" 
             onClick={() => setIsAlertModalOpen(true)}
-            className="gap-2 text-[#144fd9] border-[#144fd9]/20 hover:bg-[#144fd9]/5"
+            className="gap-2 bg-black/20 backdrop-blur-md text-white border-white/20 hover:bg-white/20 hover:text-white"
           >
             <Bell className="w-4 h-4" /> Create Job Alert
           </Button>
           <a href="https://careercenter.gainpower.org/employer/pricing/" target="_blank" rel="noopener noreferrer">
-            <Button size="sm" className="gap-2">
+            <Button className="gap-2 bg-[#bffa30] text-black hover:bg-[#bffa30]/90 font-bold uppercase tracking-wider border-0">
               <Briefcase className="w-4 h-4" /> Post a Job
             </Button>
           </a>
@@ -228,7 +276,7 @@ export default function Jobs() {
 
       {/* Create Profile Prompt */}
       {!user && (
-        <div className="mb-8 bg-blue-50 border border-blue-100 rounded-xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div className="mb-10 bg-blue-50 border border-blue-100 rounded-xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
             <h3 className="font-semibold text-sm text-blue-900">Apply Faster & Get Discovered</h3>
             <p className="text-xs text-blue-700 mt-1">Create your GAIN Power profile to stand out to employers and network with peers.</p>
@@ -238,25 +286,6 @@ export default function Jobs() {
           </Button>
         </div>
       )}
-
-      {/* Search Bar */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-8">
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-          <input
-            type="text"
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search jobs, organizations, locations…"
-            className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
-          />
-          {search && (
-            <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2">
-              <X className="w-4 h-4 text-black/30" />
-            </button>
-          )}
-        </div>
-      </div>
 
       {/* Main Content with Sidebar */}
       {(isLoading || internalJobs.length > 0) && (
