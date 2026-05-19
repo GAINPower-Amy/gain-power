@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 const FAQ_SECTIONS = [
   {
@@ -440,6 +441,7 @@ export default function Help() {
           </a>
         </div>
       </div>
+      <QuickAccessBar />
     </div>
   );
 }

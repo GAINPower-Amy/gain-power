@@ -1,6 +1,7 @@
 import React from "react";
 import { Globe, Users, Award, Shield } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 export default function About() {
   return (
@@ -126,6 +127,7 @@ export default function About() {
           We take your privacy seriously. Personal information is used only for platform functionality, communication, and improving our services. We never sell your data. For detailed information, contact us.
         </p>
       </div>
+      <QuickAccessBar />
     </div>
   );
 }

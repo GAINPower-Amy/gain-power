@@ -658,7 +658,6 @@ export default function Layout({ children, currentPageName }) {
 
       <AIChatWidget />
       <FeedbackWidget />
-      <QuickAccessBar />
 
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">

@@ -34,6 +34,7 @@ import ClaimOrgButton from "../components/org/ClaimOrgButton";
 import ShareButton from "../components/shared/ShareButton";
 import RequestIntroDialog from "../components/directory/RequestIntroDialog";
 import { Sparkles, MessageSquare } from "lucide-react";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -963,6 +964,7 @@ export default function OrgProfile() {
         })()}
       </div>
       <RequestIntroDialog isOpen={isIntroOpen} onClose={() => setIsIntroOpen(false)} vendor={org} user={user} />
+      <QuickAccessBar />
     </div>
   );
 }

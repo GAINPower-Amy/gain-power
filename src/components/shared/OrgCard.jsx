@@ -316,7 +316,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
       {/* Buttons for eligible org types */}
       <div className="px-5 pb-4 mt-auto flex flex-col gap-2">
-        {showDonate && org.donate_url && org.membership_plan && org.membership_plan !== "none" && (
+        {showDonate && org.donate_url && (
           <a
             href={org.donate_url}
             target="_blank"

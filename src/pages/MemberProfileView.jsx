@@ -16,6 +16,7 @@ import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
 import { toast } from "sonner";
 import { X, Send, Video } from "lucide-react";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -596,6 +597,7 @@ export default function MemberProfileView() {
           </div>
         </div>
       )}
+      <QuickAccessBar />
     </div>
   );
 }

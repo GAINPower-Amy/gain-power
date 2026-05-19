@@ -5,6 +5,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
+import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
@@ -54,6 +55,7 @@ export default function Contact() {
           </div>
         </div>
       </div>
+      <QuickAccessBar />
     </div>
   );
 }
