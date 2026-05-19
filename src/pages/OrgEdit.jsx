@@ -219,10 +219,6 @@ export default function OrgEdit() {
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
           <div>
-            <Label>Organization Name *</Label>
-            <Input value={form.org_name} onChange={(e) => updateField("org_name", e.target.value)} className="mt-1 rounded-lg" />
-          </div>
-          <div>
             <Label>Type *</Label>
             <Select value={form.org_type} onValueChange={(v) => updateField("org_type", v)}>
               <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select type" /></SelectTrigger>
@@ -230,6 +226,10 @@ export default function OrgEdit() {
                 {ORG_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
               </SelectContent>
             </Select>
+          </div>
+          <div>
+            <Label>Organization Name *</Label>
+            <Input value={form.org_name} onChange={(e) => updateField("org_name", e.target.value)} className="mt-1 rounded-lg" />
           </div>
           {(form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && (
             <div>
