@@ -206,10 +206,8 @@ export default function Jobs() {
       {/* Dynamic Hero Section */}
       <div className="relative bg-black rounded-3xl overflow-hidden mb-10 border border-black/10">
         {/* Abstract Background Gradient */}
-        <div className="absolute inset-0 opacity-80 mix-blend-screen pointer-events-none">
-          <div className="absolute -top-[20%] -left-[10%] w-[60%] h-[140%] bg-gradient-to-tr from-[#144fd9] to-[#12ccf7] blur-[120px] rounded-full opacity-60"></div>
-          <div className="absolute -bottom-[20%] -right-[10%] w-[60%] h-[140%] bg-gradient-to-bl from-[#bffa30] to-[#00bf63] blur-[120px] rounded-full opacity-60"></div>
-        </div>
+        <div className="absolute inset-0 bg-gradient-to-br from-black via-black to-[#12ccf7]/30 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-[#eb00b0]/20 pointer-events-none"></div>
 
         <div className="relative z-10 px-6 py-16 md:py-24 max-w-4xl mx-auto flex flex-col items-center text-center">
           <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight mb-4">
