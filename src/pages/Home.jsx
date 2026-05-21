@@ -62,7 +62,7 @@ export default function Home() {
               autoPlay
               muted
               playsInline
-              poster="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=2940&auto=format&fit=crop"
+              poster="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&amp;w=2940&amp;auto=format&amp;fit=crop"
               onEnded={handleVideoEnded}
               onError={handleVideoEnded}
               className="w-full h-full object-cover object-center grayscale"
@@ -120,57 +120,57 @@ export default function Home() {
             {/* RIGHT COLUMN: WIDGETS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Find Talent Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
-                <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:-translate-y-1 hover:bg-white/15 transition-all flex flex-col text-center items-center group">
+                <div className="w-12 h-12 rounded-xl bg-[#12ccf7]/20 border border-[#12ccf7]/50 text-[#12ccf7] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Users className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Talent</h3>
-                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2">Find Talent</h3>
+                <p className="text-xs text-white/70 mb-6 flex-1 font-medium px-1">
                   Search for progressive professionals.
                 </p>
-                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
+                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-[#12ccf7] text-black font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7]/90 transition-colors">
                   Browse Talent
                 </Link>
               </div>
 
               {/* Find Jobs Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
-                <div className="w-12 h-12 rounded-xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-4">
-                  <Briefcase className="w-6 h-6 text-black" />
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:-translate-y-1 hover:bg-white/15 transition-all flex flex-col text-center items-center group">
+                <div className="w-12 h-12 rounded-xl bg-[#bffa30]/20 border border-[#bffa30]/50 text-[#bffa30] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <Briefcase className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Jobs</h3>
-                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2">Find Jobs</h3>
+                <p className="text-xs text-white/70 mb-6 flex-1 font-medium px-1">
                   Explore roles across campaigns.
                 </p>
-                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-[#bffa30] text-black font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30]/90 transition-colors">
                   Browse Jobs
                 </Link>
               </div>
 
               {/* Hire Consultants Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
-                <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:-translate-y-1 hover:bg-white/15 transition-all flex flex-col text-center items-center group">
+                <div className="w-12 h-12 rounded-xl bg-[#eb00b0]/20 border border-[#eb00b0]/50 text-[#eb00b0] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Hire Consultants</h3>
-                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2">Hire Consultants</h3>
+                <p className="text-xs text-white/70 mb-6 flex-1 font-medium px-1">
                   Find consultants and services.
                 </p>
-                <Link to="/DirectoryConsultants" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                <Link to="/DirectoryConsultants" className="w-full py-2.5 px-3 rounded-lg bg-[#eb00b0] text-white font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0]/90 transition-colors">
                   Browse Services
                 </Link>
               </div>
 
               {/* Get Trained Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
-                <div className="w-12 h-12 rounded-xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-4">
+              <div className="bg-white/10 backdrop-blur-md rounded-2xl p-6 border border-white/20 hover:-translate-y-1 hover:bg-white/15 transition-all flex flex-col text-center items-center group">
+                <div className="w-12 h-12 rounded-xl bg-[#00bf63]/20 border border-[#00bf63]/50 text-[#00bf63] flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
                   <BookOpen className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Get Trained</h3>
-                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                <h3 className="text-xl font-black uppercase tracking-tight text-white mb-2">Get Trained</h3>
+                <p className="text-xs text-white/70 mb-6 flex-1 font-medium px-1">
                   Learn skills and grow your career.
                 </p>
-                <Link to="/LearningDashboard" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                <Link to="/LearningDashboard" className="w-full py-2.5 px-3 rounded-lg bg-[#00bf63] text-white font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63]/90 transition-colors">
                   Browse Trainings
                 </Link>
               </div>
@@ -319,19 +319,19 @@ export default function Home() {
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-16">
              <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
-               <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <img src="https://images.unsplash.com/photo-1577563908411-5077b6dc7624?q=80&amp;w=2940&amp;auto=format&amp;fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
                  <p className="text-white font-bold text-lg">Find your next role.</p>
                </div>
              </div>
              <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
-               <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&amp;w=2940&amp;auto=format&amp;fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
                  <p className="text-white font-bold text-lg">Connect with leaders.</p>
                </div>
              </div>
              <div className="h-48 rounded-xl overflow-hidden relative border border-white/10">
-               <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?q=80&w=2940&auto=format&fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
+               <img src="https://images.unsplash.com/photo-1551818255-e6e10975bc17?q=80&amp;w=2940&amp;auto=format&amp;fit=crop" className="w-full h-full object-cover opacity-60" alt="" />
                <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent flex items-end p-6">
                  <p className="text-white font-bold text-lg">Master new skills.</p>
                </div>
