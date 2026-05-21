@@ -254,6 +254,16 @@
       "type": "boolean",
       "default": false,
       "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later"
+    },
+    "is_honorary_leadership": {
+      "type": "boolean",
+      "default": false,
+      "description": "Tag for Elected Officials in Honorary Leadership"
+    },
+    "is_advisory_council": {
+      "type": "boolean",
+      "default": false,
+      "description": "Tag for Senior Operatives in Advisory Council"
     }
   },
   "required": [

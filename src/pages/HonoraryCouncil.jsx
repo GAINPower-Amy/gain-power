@@ -1,62 +1,35 @@
 import React from "react";
 import { Star, Briefcase } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { Link } from "react-router-dom";
 
-const ELECTED_OFFICIALS = [
-  {
-    name: "Elected Official Name",
-    title: "U.S. Senator",
-    state: "State",
-    headshot: null,
-  },
-  {
-    name: "Elected Official Name",
-    title: "U.S. Representative",
-    state: "State",
-    headshot: null,
-  },
-  {
-    name: "Elected Official Name",
-    title: "Governor",
-    state: "State",
-    headshot: null,
-  },
-];
-
-const SENIOR_OPERATIVES = [
-  {
-    name: "Senior Operative Name",
-    title: "Former Campaign Manager",
-    org: "Organization",
-    headshot: null,
-  },
-  {
-    name: "Senior Operative Name",
-    title: "Political Strategist",
-    org: "Organization",
-    headshot: null,
-  },
-  {
-    name: "Senior Operative Name",
-    title: "Senior Advisor",
-    org: "Organization",
-    headshot: null,
-  },
-];
-
-function MemberCard({ name, title, subtitle }) {
+function MemberCard({ name, title, subtitle, headshot, email }) {
   return (
-    <div className="flex flex-col items-center text-center border border-black/8 rounded-2xl p-6 hover:border-[#12ccf7]/40 transition-colors">
-      <div className="w-20 h-20 rounded-full bg-black/5 flex items-center justify-center mb-4 shrink-0">
-        <span className="text-2xl font-black text-black/15">{name[0]}</span>
+    <Link to={`/profile/${encodeURIComponent(email)}`} className="flex flex-col items-center text-center border border-black/8 rounded-2xl p-6 hover:border-[#12ccf7]/40 transition-colors bg-white">
+      <div className="w-20 h-20 rounded-full bg-black/5 flex items-center justify-center mb-4 shrink-0 overflow-hidden">
+        {headshot ? (
+          <img src={headshot} alt={name} className="w-full h-full object-cover" />
+        ) : (
+          <span className="text-2xl font-black text-black/15">{name?.[0]}</span>
+        )}
       </div>
-      <p className="font-bold text-sm">{name}</p>
+      <p className="font-bold text-sm text-black">{name}</p>
       <p className="text-xs text-black/50 mt-1">{title}</p>
       {subtitle && <p className="text-xs text-[#12ccf7] font-medium mt-0.5">{subtitle}</p>}
-    </div>
+    </Link>
   );
 }
 
 export default function HonoraryCouncil() {
+  const { data: members = [] } = useQuery({
+    queryKey: ["council-members"],
+    queryFn: () => base44.entities.MemberProfile.list(),
+  });
+
+  const honoraryLeadership = members.filter(m => m.is_honorary_leadership);
+  const advisoryCouncil = members.filter(m => m.is_advisory_council);
+
   return (
     <div className="bg-white">
       {/* Hero */}
@@ -86,14 +59,19 @@ export default function HonoraryCouncil() {
             Current and former elected officials who champion progressive infrastructure and the communities we serve.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {ELECTED_OFFICIALS.map((m, i) => (
+            {honoraryLeadership.map((m, i) => (
               <MemberCard
                 key={i}
-                name={m.name}
-                title={m.title}
-                subtitle={m.state}
+                name={m.full_name}
+                title={m.current_title}
+                subtitle={m.current_employer}
+                headshot={m.headshot}
+                email={m.user_email}
               />
             ))}
+            {honoraryLeadership.length === 0 && (
+              <p className="text-sm text-black/40 italic col-span-full">No members have been tagged for Honorary Leadership yet.</p>
+            )}
           </div>
         </section>
 
@@ -108,14 +86,19 @@ export default function HonoraryCouncil() {
             Veteran strategists, campaign managers, and movement leaders who guide our mission and amplify our impact.
           </p>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-            {SENIOR_OPERATIVES.map((m, i) => (
+            {advisoryCouncil.map((m, i) => (
               <MemberCard
                 key={i}
-                name={m.name}
-                title={m.title}
-                subtitle={m.org}
+                name={m.full_name}
+                title={m.current_title}
+                subtitle={m.current_employer}
+                headshot={m.headshot}
+                email={m.user_email}
               />
             ))}
+            {advisoryCouncil.length === 0 && (
+              <p className="text-sm text-black/40 italic col-span-full">No members have been tagged for the Advisory Council yet.</p>
+            )}
           </div>
         </section>
 

@@ -87,6 +87,8 @@ export default function AdminMembers() {
       engagement_score: member.engagement_score || 0,
       lifetime_value: member.lifetime_value || 0,
       admin_notes: member.admin_notes || "",
+      is_honorary_leadership: member.is_honorary_leadership || false,
+      is_advisory_council: member.is_advisory_council || false,
     });
     setIsEditing(true);
   };
@@ -101,7 +103,7 @@ export default function AdminMembers() {
     <div className="max-w-7xl mx-auto px-4 py-8">
       <div className="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 gap-4">
         <div>
-          <h1 className="text-3xl font-bold flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-blue-600"/> Member CRM & Analytics</h1>
+          <h1 className="text-3xl font-bold flex items-center gap-3"><ShieldCheck className="w-8 h-8 text-blue-600"/> Member CRM &amp; Analytics</h1>
           <p className="text-black/60 mt-1">Manage engagement, track financials, update internal CRM fields, and award badges.</p>
         </div>
         <Button onClick={() => setShowBadgeModal(true)} className="bg-yellow-500 text-black hover:bg-yellow-600 font-bold gap-2">
@@ -315,6 +317,27 @@ export default function AdminMembers() {
                     onChange={(e) => setEditForm({...editForm, lifetime_value: Number(e.target.value)})}
                   />
                 </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-4 p-4 border rounded-xl bg-slate-50">
+                <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editForm.is_honorary_leadership}
+                    onChange={(e) => setEditForm({...editForm, is_honorary_leadership: e.target.checked})}
+                    className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  Honorary Leadership (Elected Official)
+                </label>
+                <label className="flex items-center gap-2 text-sm font-bold text-slate-800 cursor-pointer">
+                  <input
+                    type="checkbox"
+                    checked={editForm.is_advisory_council}
+                    onChange={(e) => setEditForm({...editForm, is_advisory_council: e.target.checked})}
+                    className="w-4 h-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500"
+                  />
+                  Advisory Council (Senior Operative)
+                </label>
               </div>
 
               <div>
