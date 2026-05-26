@@ -57,6 +57,10 @@
     "location": {
       "type": "string"
     },
+    "congressional_district": {
+      "type": "string",
+      "description": "e.g. NY-14, CA-12"
+    },
     "current_title": {
       "type": "string"
     },

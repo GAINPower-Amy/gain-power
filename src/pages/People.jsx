@@ -7,6 +7,7 @@ import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
+import PeopleMap from "@/components/people/PeopleMap";
 
 const VALUES_FILTERS = [
   { key: "values_pro_democracy", label: "Pro-Democracy" },
@@ -22,6 +23,7 @@ export default function People() {
   const [myProfile, setMyProfile] = useState(undefined);
   const [search, setSearch] = useState("");
   const [locationFilter, setLocationFilter] = useState("");
+  const [districtFilter, setDistrictFilter] = useState("");
   const [skillFilter, setSkillFilter] = useState("");
   const [employerFilter, setEmployerFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]);
@@ -57,7 +59,7 @@ export default function People() {
   });
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const viewMode = searchParams.get("tab") === "advisors" ? "advisors" : "all";
+  const viewMode = searchParams.get("tab") || "all";
 
   const toggleValue = (key) => {
     setActiveValues((prev) => prev.includes(key) ? prev.filter((k) => k !== key) : [...prev, key]);
@@ -84,6 +86,10 @@ export default function People() {
       const loc = locationFilter.toLowerCase();
       result = result.filter((m) => m.location?.toLowerCase().includes(loc));
     }
+    if (districtFilter.trim()) {
+      const q = districtFilter.toLowerCase();
+      result = result.filter((m) => m.congressional_district?.toLowerCase().includes(q));
+    }
     if (skillFilter.trim()) {
       const q = skillFilter.toLowerCase();
       result = result.filter((m) => 
@@ -103,6 +109,7 @@ export default function People() {
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
+    districtFilter.trim() !== "", 
     skillFilter.trim() !== "", 
     employerFilter.trim() !== "", 
     activeValues.length > 0
@@ -110,6 +117,7 @@ export default function People() {
 
   const resetFilters = () => {
     setLocationFilter("");
+    setDistrictFilter("");
     setSkillFilter("");
     setEmployerFilter("");
     setActiveValues([]);
@@ -157,6 +165,12 @@ export default function People() {
         >
           Advisors
         </button>
+        <button
+          onClick={() => setSearchParams({ tab: "map" })}
+          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "map" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
+        >
+          Map View
+        </button>
       </div>
 
       {/* Search + Filters */}
@@ -188,13 +202,22 @@ export default function People() {
 
       {showFilters && (
         <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-4">
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <div>
               <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Location</label>
               <Input
                 value={locationFilter}
                 onChange={(e) => setLocationFilter(e.target.value)}
                 placeholder="e.g. New York, Texas..."
+                className="bg-white"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">District</label>
+              <Input
+                value={districtFilter}
+                onChange={(e) => setDistrictFilter(e.target.value)}
+                placeholder="e.g. NY-14"
                 className="bg-white"
               />
             </div>
@@ -255,6 +278,8 @@ export default function People() {
         </div>
       ) : filtered.length === 0 ? (
         <div className="text-center py-20 text-black/30">No members found.</div>
+      ) : viewMode === "map" ? (
+        <PeopleMap members={filtered} />
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((member) => {
