@@ -40,6 +40,7 @@ const NAV_ITEMS = [
     { label: "AI Career Agent", path: "/CareerAgent" },
     { label: "Interview Simulator", path: "/InterviewSimulator" },
     { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
+    { label: "AI Resume Review", path: "/ResumeReview" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
   { label: "Learning", children: [
@@ -119,7 +120,7 @@ export default function Layout({ children, currentPageName }) {
           "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
           "ThoughtLeadership", "ThoughtLeadershipDetail",
-          "DigitalMarketplace", "DigitalResourceDetail",
+          "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
           "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName)) {
