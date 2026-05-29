@@ -85,6 +85,7 @@ import SubmitProposal from './pages/SubmitProposal';
 
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
+import FunderPlan from './pages/FunderPlan';
 import AdminBadges from './pages/AdminBadges';
 import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
@@ -482,6 +483,11 @@ const AuthenticatedApp = () => {
       <Route path="/ResumeReview" element={
         <LayoutWrapper currentPageName="ResumeReview">
           <ResumeReview />
+        </LayoutWrapper>
+      } />
+      <Route path="/FunderPlan2026" element={
+        <LayoutWrapper currentPageName="FunderPlan2026">
+          <FunderPlan />
         </LayoutWrapper>
       } />
       <Route path="/Analytics" element={
