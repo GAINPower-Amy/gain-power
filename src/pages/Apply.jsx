@@ -22,7 +22,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "" });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", agreed_to_nda: false });
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -30,7 +30,7 @@ export default function Apply() {
   const [submitError, setSubmitError] = useState("");
 
   // New Org States
-  const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "" });
+  const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "", agreed_to_nda: false });
   const [orgSubmitting, setOrgSubmitting] = useState(false);
 
   const [user, setUser] = useState(null);
@@ -284,6 +284,12 @@ export default function Apply() {
                     <input type="url" value={orgForm.website} onChange={e => setOrgForm({...orgForm, website: e.target.value})} placeholder="https://..." className={INPUT} />
                   </div>
                   
+                  <div className="flex items-start gap-2 mt-4 mb-2">
+                    <input type="checkbox" id="org_nda" required checked={orgForm.agreed_to_nda} onChange={e => setOrgForm({...orgForm, agreed_to_nda: e.target.checked})} className="mt-1" />
+                    <Label htmlFor="org_nda" className="text-white/70 text-xs leading-relaxed">
+                      I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential. *
+                    </Label>
+                  </div>
                   <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
                     {orgSubmitting ? "Creating..." : isAuth ? "Create Organization →" : "Sign In to Create →"}
                   </Button>
@@ -394,6 +400,13 @@ export default function Apply() {
                     </div>
                   </div>
                   
+                  <div className="flex items-start gap-2 mt-4 mb-2">
+                    <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-1" />
+                    <Label htmlFor="nda" className="text-white/70 text-xs leading-relaxed">
+                      I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential and must not be shared. *
+                    </Label>
+                  </div>
+
                   {/* Honeypot field for bots */}
                   <div className="absolute left-[-9999px] top-[-9999px]" aria-hidden="true">
                     <Label>Leave this field empty</Label>
