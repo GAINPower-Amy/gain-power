@@ -249,7 +249,7 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         </div>
         <div className="flex-1">
           <h1 className="text-2xl md:text-3xl font-bold">{job.title}</h1>
-          <Link to={createPageUrl("OrgProfile") + `?id=${job.org_id}`} className="text-sm text-black/50 hover:text-[#144fd9]">
+          <Link to={`/org/${job.org_id}`} className="text-sm text-black/50 hover:text-[#144fd9]">
             {job.org_name}
           </Link>
           <div className="flex items-center gap-3 mt-3 flex-wrap">

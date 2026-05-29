@@ -116,6 +116,9 @@ export default function OrgProfile() {
       let orgs = [];
       if (slug && slug !== "OrgProfile") {
         orgs = await base44.entities.Organization.filter({ slug });
+        if (orgs.length === 0) {
+          orgs = await base44.entities.Organization.filter({ id: slug });
+        }
       }
       if (orgs.length === 0 && orgId) {
         orgs = await base44.entities.Organization.filter({ id: orgId });
@@ -751,7 +754,7 @@ export default function OrgProfile() {
                       )}
                       {org.progressive_clients_only && (
                         <Badge className="bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium px-3 py-1.5 w-fit">
-                          💙 Democratic & Progressive Clients Only
+                          💙 Democratic &amp; Progressive Clients Only
                         </Badge>
                       )}
                     </div>
@@ -940,7 +943,7 @@ export default function OrgProfile() {
 
               {org.pricing_narrative && (
                 <div>
-                  <h3 className="text-lg font-bold mb-4">Pricing & Engagement Model</h3>
+                  <h3 className="text-lg font-bold mb-4">Pricing &amp; Engagement Model</h3>
                   <MarkdownWithMentions text={org.pricing_narrative} className="prose prose-sm max-w-none text-black/70 leading-relaxed" />
                 </div>
               )}
