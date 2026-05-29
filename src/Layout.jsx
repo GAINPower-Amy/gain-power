@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { base44 } from "@/api/base44Client";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
@@ -574,6 +575,7 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
+              <ThemeToggle />
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="p-2 rounded-full hover:bg-black/5 transition-colors"
