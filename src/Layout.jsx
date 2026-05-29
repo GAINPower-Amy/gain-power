@@ -234,7 +234,7 @@ export default function Layout({ children, currentPageName }) {
                     <DropdownMenuContent align="end" className="w-[700px] p-0 overflow-hidden bg-white shadow-xl rounded-xl border border-black/10">
                       <div className="flex">
                         <div className="w-[35%] bg-slate-900 relative">
-                          <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=600&auto=format&fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
+                          <img src="https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&amp;w=600&amp;auto=format&amp;fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
                           <div className="absolute inset-0 bg-gradient-to-t from-[#12ccf7]/90 via-black/40 to-transparent" />
                           <div className="relative p-6 h-full flex flex-col justify-end">
                             <h3 className="text-white font-black text-xl leading-tight uppercase">Build Your Power</h3>
@@ -261,7 +261,7 @@ export default function Layout({ children, currentPageName }) {
                                 </div>
                                 <div>
                                   <h4 className="text-sm font-semibold text-black group-hover:text-[#8ec800] transition-colors">My Allies</h4>
-                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">View connections & messages</p>
+                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">View connections &amp; messages</p>
                                 </div>
                               </Link>
 
@@ -338,7 +338,7 @@ export default function Layout({ children, currentPageName }) {
                               </div>
                               <div>
                                 <h4 className="text-sm font-semibold text-black group-hover:text-amber-600 transition-colors">Procurement Projects</h4>
-                                <p className="text-xs text-black/50">Manage RFPs & consultants</p>
+                                <p className="text-xs text-black/50">Manage RFPs &amp; consultants</p>
                               </div>
                             </Link>
 
@@ -363,7 +363,7 @@ export default function Layout({ children, currentPageName }) {
                             </Link>
                             
                             <Link to="/RateSheet" className="block group">
-                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Pricing & Plans</h4>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">Pricing &amp; Plans</h4>
                               <p className="text-xs text-black/50">View packages for hiring and visibility</p>
                             </Link>
                             
@@ -417,12 +417,12 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/CandidateProfile" className="cursor-pointer flex items-center gap-2">
-                        <User className="w-4 h-4" /> My Profile & Bookmarks
+                        <User className="w-4 h-4" /> My Profile &amp; Bookmarks
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/MySessions" className="cursor-pointer flex items-center gap-2">
-                        <Calendar className="w-4 h-4" /> My Sessions & Advising
+                        <Calendar className="w-4 h-4" /> My Sessions &amp; Advising
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -437,7 +437,7 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/MyDigitalProducts" className="cursor-pointer flex items-center gap-2">
-                        <BookOpen className="w-4 h-4" /> My Tools & Resources
+                        <BookOpen className="w-4 h-4" /> My Tools &amp; Resources
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -447,7 +447,7 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/Referral" className="cursor-pointer flex items-center gap-2">
-                        <Share2 className="w-4 h-4" /> Refer & Earn
+                        <Share2 className="w-4 h-4" /> Refer &amp; Earn
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -542,7 +542,7 @@ export default function Layout({ children, currentPageName }) {
                     {isAdmin && (
                       <DropdownMenuItem asChild>
                         <Link to="/AdminDigitalResources" className="cursor-pointer flex items-center gap-2">
-                          <BookOpen className="w-4 h-4" /> Admin Tools & Resources
+                          <BookOpen className="w-4 h-4" /> Admin Tools &amp; Resources
                         </Link>
                       </DropdownMenuItem>
                     )}
@@ -563,7 +563,7 @@ export default function Layout({ children, currentPageName }) {
                     {isAdmin && (
                       <DropdownMenuItem asChild>
                         <Link to="/AdminAdvisors" className="cursor-pointer flex items-center gap-2">
-                          <Users className="w-4 h-4" /> Advisors & Moderation
+                          <Users className="w-4 h-4" /> Advisors &amp; Moderation
                         </Link>
                       </DropdownMenuItem>
                     )}
@@ -688,14 +688,14 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Programs</h4>
               <div className="space-y-2">
-                <Link to="/Awards" className="block text-sm text-white/50 hover:text-white">Awards & Programs</Link>
+                <Link to="/Awards" className="block text-sm text-white/50 hover:text-white">Awards &amp; Programs</Link>
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
               </div>
             </div>
             <div>
-              <h4 className="font-semibold text-sm mb-3">Help & Resources</h4>
+              <h4 className="font-semibold text-sm mb-3">Help &amp; Resources</h4>
               <div className="space-y-2">
                 <Link to="/GuideDetail?slug=create-member-profile" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to="/GuideDetail?slug=create-organization-profile" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
