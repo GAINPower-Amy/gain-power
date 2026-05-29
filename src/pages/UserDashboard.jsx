@@ -152,11 +152,21 @@ export default function UserDashboard() {
   const userSkills = myProfile?.skills || [];
   const recommendedJobsLLM = llmRecommendations.filter(r => r._type === 'job');
   
+  const userInterests = myProfile?.interests || [];
+  const userCareerGoals = myProfile?.career_goals || [];
+
   const recommendedJobs = allJobs.filter(j => 
     !jobBookmarks.some(b => b.job_id === j.id) &&
     (j.title.toLowerCase().includes(myProfile?.current_title?.toLowerCase() || 'xyz123') ||
-     userSkills.some(skill => j.description?.toLowerCase().includes(skill.toLowerCase())))
+     userSkills.some(skill => j.description?.toLowerCase().includes(skill.toLowerCase())) ||
+     userInterests.some(interest => j.description?.toLowerCase().includes(interest.toLowerCase()) || j.title?.toLowerCase().includes(interest.toLowerCase())) ||
+     userCareerGoals.some(goal => j.description?.toLowerCase().includes(goal.toLowerCase())))
   ).slice(0, 5);
+
+  const recommendedEvents = allEvents.filter(e =>
+    !rsvps.some(r => r.event_id === e.id) &&
+    userInterests.some(interest => e.description?.toLowerCase().includes(interest.toLowerCase()) || e.title?.toLowerCase().includes(interest.toLowerCase()))
+  ).slice(0, 4);
 
   // Fallback to recent jobs if no semantic matches
   const displayJobs = recommendedJobsLLM.length > 0 ? recommendedJobsLLM : (recommendedJobs.length > 0 ? recommendedJobs : allJobs.slice(0, 5));
@@ -177,6 +187,7 @@ export default function UserDashboard() {
   // Recommended Content
   const recommendedContent = allPosts.filter(p => 
     (p.tags || []).some(t => userSkills.includes(t)) ||
+    userInterests.some(interest => p.body?.toLowerCase().includes(interest.toLowerCase()) || p.title?.toLowerCase().includes(interest.toLowerCase())) ||
     p.category === myProfile?.experience_level
   );
   const displayContent = recommendedContent.length > 0 ? recommendedContent : allPosts.slice(0, 3);
@@ -209,6 +220,7 @@ export default function UserDashboard() {
             recommendedConnections={displayConnections}
             hiringOrgs={hiringOrgs}
             recommendedContent={displayContent}
+            recommendedEvents={recommendedEvents}
           />
         </>
       )}
@@ -240,7 +252,7 @@ export default function UserDashboard() {
             <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
           </TabsTrigger>
           <TabsTrigger value="referrals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Share2 className="w-4 h-4 mr-1.5" /> Refer & Earn
+            <Share2 className="w-4 h-4 mr-1.5" /> Refer &amp; Earn
           </TabsTrigger>
           <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Building2 className="w-4 h-4 mr-1.5" /> My Directory Pages
