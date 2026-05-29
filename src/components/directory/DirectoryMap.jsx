@@ -1,16 +1,13 @@
-import React, { useEffect } from 'react';
-import { MapContainer, TileLayer, Marker, Popup, useMap, Circle } from 'react-leaflet';
+import React, { useMemo, useState } from 'react';
+import { MapContainer, TileLayer, Marker, Popup } from 'react-leaflet';
 import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
-import { useMemo, useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
 import { createPageUrl } from '@/utils';
-import { MapPin, Building2 } from 'lucide-react';
-import { Button } from '@/components/ui/button';
+import { MapPin, Building2, User } from 'lucide-react';
 
-// Fix Leaflet icon issue in React
 delete L.Icon.Default.prototype._getIconUrl;
 L.Icon.Default.mergeOptions({
   iconRetinaUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-icon-2x.png',
@@ -18,309 +15,299 @@ L.Icon.Default.mergeOptions({
   shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.7.1/images/marker-shadow.png',
 });
 
-// A custom icon for the markers
-const customIcon = new L.Icon({
-  iconUrl: 'https://raw.githubusercontent.com/pointhi/leaflet-color-markers/master/img/marker-icon-2x-blue.png',
-  shadowUrl: 'https://cdnjs.cloudflare.com/ajax/libs/leaflet/0.7.7/images/marker-shadow.png',
-  iconSize: [25, 41],
-  iconAnchor: [12, 41],
-  popupAnchor: [1, -34],
-  shadowSize: [41, 41]
-});
+const STATE_CENTERS = {
+  "AL": [32.806671, -86.791130], "Alabama": [32.806671, -86.791130],
+  "AK": [61.370716, -152.404419], "Alaska": [61.370716, -152.404419],
+  "AZ": [33.425510, -111.928001], "Arizona": [33.425510, -111.928001],
+  "AR": [34.969704, -92.373123], "Arkansas": [34.969704, -92.373123],
+  "CA": [36.116203, -119.681564], "California": [36.116203, -119.681564],
+  "CO": [39.059811, -105.311104], "Colorado": [39.059811, -105.311104],
+  "CT": [41.597782, -72.755371], "Connecticut": [41.597782, -72.755371],
+  "DE": [39.158168, -75.524368], "Delaware": [39.158168, -75.524368],
+  "DC": [38.907192, -77.036873], "District of Columbia": [38.907192, -77.036873],
+  "FL": [27.766279, -81.686783], "Florida": [27.766279, -81.686783],
+  "GA": [32.165622, -82.900078], "Georgia": [32.165622, -82.900078],
+  "HI": [21.094318, -157.498337], "Hawaii": [21.094318, -157.498337],
+  "ID": [44.240459, -114.478828], "Idaho": [44.240459, -114.478828],
+  "IL": [40.349457, -88.986137], "Illinois": [40.349457, -88.986137],
+  "IN": [39.849426, -89.258385], "Indiana": [39.849426, -89.258385],
+  "IA": [41.602802, -93.609192], "Iowa": [41.602802, -93.609192],
+  "KS": [39.011902, -98.484246], "Kansas": [39.011902, -98.484246],
+  "KY": [37.839333, -84.270018], "Kentucky": [37.839333, -84.270018],
+  "LA": [31.169546, -91.867805], "Louisiana": [31.169546, -91.867805],
+  "ME": [44.693947, -69.381927], "Maine": [44.693947, -69.381927],
+  "MD": [39.045753, -76.641273], "Maryland": [39.045753, -76.641273],
+  "MA": [42.230171, -71.530106], "Massachusetts": [42.230171, -71.530106],
+  "MI": [43.326618, -84.536095], "Michigan": [43.326618, -84.536095],
+  "MN": [45.694454, -93.900192], "Minnesota": [45.694454, -93.900192],
+  "MS": [32.741646, -89.678696], "Mississippi": [32.741646, -89.678696],
+  "MO": [38.456085, -92.288368], "Missouri": [38.456085, -92.288368],
+  "MT": [46.921925, -110.454353], "Montana": [46.921925, -110.454353],
+  "NE": [41.125370, -98.268082], "Nebraska": [41.125370, -98.268082],
+  "NV": [38.313515, -117.055374], "Nevada": [38.313515, -117.055374],
+  "NH": [43.452492, -71.563896], "New Hampshire": [43.452492, -71.563896],
+  "NJ": [40.298904, -74.521011], "New Jersey": [40.298904, -74.521011],
+  "NM": [34.840515, -106.248482], "New Mexico": [34.840515, -106.248482],
+  "NY": [42.165726, -74.948051], "New York": [42.165726, -74.948051],
+  "NC": [35.630066, -79.806419], "North Carolina": [35.630066, -79.806419],
+  "ND": [47.528912, -99.784012], "North Dakota": [47.528912, -99.784012],
+  "OH": [40.388783, -82.764915], "Ohio": [40.388783, -82.764915],
+  "OK": [35.565342, -96.928917], "Oklahoma": [35.565342, -96.928917],
+  "OR": [44.572021, -122.070938], "Oregon": [44.572021, -122.070938],
+  "PA": [40.590752, -77.209755], "Pennsylvania": [40.590752, -77.209755],
+  "RI": [41.680893, -71.511780], "Rhode Island": [41.680893, -71.511780],
+  "SC": [33.856892, -80.945007], "South Carolina": [33.856892, -80.945007],
+  "SD": [44.299782, -99.438828], "South Dakota": [44.299782, -99.438828],
+  "TN": [35.747845, -86.692345], "Tennessee": [35.747845, -86.692345],
+  "TX": [31.054487, -97.563461], "Texas": [31.054487, -97.563461],
+  "UT": [40.150032, -111.862434], "Utah": [40.150032, -111.862434],
+  "VT": [44.045876, -72.710686], "Vermont": [44.045876, -72.710686],
+  "VA": [37.769337, -78.169968], "Virginia": [37.769337, -78.169968],
+  "WA": [47.400902, -121.490494], "Washington": [47.400902, -121.490494],
+  "WV": [38.491226, -80.945633], "West Virginia": [38.491226, -80.945633],
+  "WI": [44.268543, -89.616508], "Wisconsin": [44.268543, -89.616508],
+  "WY": [42.755966, -107.302490], "Wyoming": [42.755966, -107.302490]
+};
 
-// Component to recenter map when bounds change
-function MapBounds({ bounds }) {
-  const map = useMap();
-  useEffect(() => {
-    if (bounds && bounds.length > 0) {
-      map.fitBounds(bounds, { padding: [50, 50] });
+function getCoordinates(locationStr, index) {
+  if (!locationStr) return null;
+  const locParts = locationStr.toLowerCase().split(/[\s,]+/);
+  
+  for (const [state, coords] of Object.entries(STATE_CENTERS)) {
+    const stateLower = state.toLowerCase();
+    const isAbbr = state.length === 2 && locParts.includes(stateLower);
+    const isFull = state.length > 2 && locationStr.toLowerCase().includes(stateLower);
+    
+    if (isAbbr || isFull) {
+      const offsetLat = Math.sin(index * 123.45) * 1.5;
+      const offsetLng = Math.cos(index * 123.45) * 1.5;
+      return [coords[0] + offsetLat, coords[1] + offsetLng];
     }
-  }, [bounds, map]);
+  }
   return null;
 }
 
-export default function DirectoryMap({ organizations }) {
-  const [layerMode, setLayerMode] = useState('density');
+const CATEGORIES = {
+  CONSULTANTS: { id: 'consultants', label: 'Consultants & Firms', color: '#144fd9' }, 
+  C3: { id: 'c3', label: 'C3s / Voter Ed', color: '#00bf63' }, 
+  ADVOCACY: { id: 'advocacy', label: 'Advocacy Orgs (C4s)', color: '#eb00b0' }, 
+  PARTY: { id: 'party', label: 'Party Committees', color: '#f97316' }, 
+  CAMPAIGNS: { id: 'campaigns', label: 'Candidate Campaigns', color: '#ef4444' }, 
+  ELECTED: { id: 'elected', label: 'Elected Leaders', color: '#eab308' }, 
+};
 
-  const { data: metrics = [] } = useQuery({
-    queryKey: ["all-org-impact-metrics"],
-    queryFn: () => base44.entities.OrgImpactMetric.list(null, 1000)
+const createCustomIcon = (color) => {
+  return new L.DivIcon({
+    html: `<div style="background-color: ${color}; width: 16px; height: 16px; border-radius: 50%; border: 2px solid white; box-shadow: 0 2px 4px rgba(0,0,0,0.3);"></div>`,
+    className: 'custom-leaflet-icon',
+    iconSize: [16, 16],
+    iconAnchor: [8, 8],
+    popupAnchor: [0, -8],
   });
+};
 
-  const orgMetrics = useMemo(() => {
-    const map = {};
-    metrics.forEach(m => {
-      if (!map[m.org_id]) map[m.org_id] = 0;
-      map[m.org_id] += (Number(m.metric_value) || 0);
-    });
-    return map;
-  }, [metrics]);
+const ICONS = {
+  [CATEGORIES.CONSULTANTS.id]: createCustomIcon(CATEGORIES.CONSULTANTS.color),
+  [CATEGORIES.C3.id]: createCustomIcon(CATEGORIES.C3.color),
+  [CATEGORIES.ADVOCACY.id]: createCustomIcon(CATEGORIES.ADVOCACY.color),
+  [CATEGORIES.PARTY.id]: createCustomIcon(CATEGORIES.PARTY.color),
+  [CATEGORIES.CAMPAIGNS.id]: createCustomIcon(CATEGORIES.CAMPAIGNS.color),
+  [CATEGORIES.ELECTED.id]: createCustomIcon(CATEGORIES.ELECTED.color),
+  'other': createCustomIcon('#94a3b8')
+};
 
-  // A simple mapping from State abbreviation to rough lat/lng
-  // In a real app, you might want a geocoding service or store lat/lng on the Organization entity
-  const stateCoordinates = {
-    'AL': [32.806671, -86.791130],
-    'AK': [61.370716, -152.404419],
-    'AZ': [33.729759, -111.431221],
-    'AR': [34.969704, -92.373123],
-    'CA': [36.116203, -119.681564],
-    'CO': [39.059811, -105.311104],
-    'CT': [39.059811, -105.311104], // Approximate
-    'DE': [41.597782, -72.755371],
-    'FL': [27.766279, -81.686783],
-    'GA': [33.040619, -83.643074],
-    'HI': [21.094318, -157.498337],
-    'ID': [44.240459, -114.478828],
-    'IL': [40.349457, -88.986137],
-    'IN': [39.849426, -86.258278],
-    'IA': [39.849426, -86.258278], // Approximate
-    'KS': [42.011539, -93.210526],
-    'KY': [37.668140, -84.670067],
-    'LA': [31.169546, -91.867805],
-    'ME': [44.693947, -69.381927],
-    'MD': [39.063946, -76.802101],
-    'MA': [42.230171, -71.530106],
-    'MI': [43.326618, -84.536095],
-    'MN': [45.694454, -93.900192],
-    'MS': [32.741646, -89.678696],
-    'MO': [38.456085, -92.288368],
-    'MT': [46.921925, -110.454353],
-    'NE': [41.125370, -98.268082],
-    'NV': [38.313515, -117.055374],
-    'NH': [43.452492, -71.563896],
-    'NJ': [39.833851, -74.871826],
-    'NM': [34.307144, -106.018066],
-    'NY': [40.298904, -74.521011],
-    'NC': [35.630066, -79.806419],
-    'ND': [47.528912, -99.784012],
-    'OH': [40.388783, -82.764915],
-    'OK': [47.551493, -101.002012],
-    'OR': [44.572021, -122.070938],
-    'PA': [41.203323, -77.194527],
-    'RI': [43.740845, -71.563896],
-    'SC': [33.836082, -81.163727],
-    'SD': [44.500000, -100.000000],
-    'TN': [33.836082, -81.163727], // Approximate
-    'TX': [31.000000, -100.000000],
-    'UT': [39.320980, -111.093731],
-    'VT': [44.000000, -72.699997],
-    'VA': [37.769337, -78.169968],
-    'WA': [47.751076, -120.740135],
-    'WV': [38.491222, -80.954453],
-    'WI': [44.500000, -89.500000],
-    'WY': [43.075970, -107.290283],
-    'DC': [38.907192, -77.036873]
+function getOrgCategory(org) {
+  if (org.org_type === 'candidate_campaign') return CATEGORIES.CAMPAIGNS.id;
+  if (org.org_type === 'party_committee') return CATEGORIES.PARTY.id;
+  if (org.legal_structure === '501c3' || org.org_type === 'voter_education_registration') return CATEGORIES.C3.id;
+  if (org.legal_structure === '501c4' || org.org_type === 'nonprofit_advocacy' || org.org_type === 'pac_super_pac') return CATEGORIES.ADVOCACY.id;
+  
+  const vendorTypes = ['political_consulting', 'tech_data_vendor', 'creative_media_vendor', 'legal_compliance_accounting', 'fundraising_vendor', 'field_organizing_vendor', 'training_coaching'];
+  if (vendorTypes.includes(org.org_type) || org.legal_structure === 'for_profit') return CATEGORIES.CONSULTANTS.id;
+
+  return 'other';
+}
+
+export default function DirectoryMap({ organizations }) {
+  const [activeFilters, setActiveFilters] = useState(
+    Object.values(CATEGORIES).reduce((acc, cat) => ({ ...acc, [cat.id]: true }), {})
+  );
+
+  const toggleFilter = (id) => {
+    setActiveFilters(prev => ({ ...prev, [id]: !prev[id] }));
   };
 
-  // Process organizations and group them into state clusters
-  const stateClusters = useMemo(() => {
-    const clusters = {};
-    
-    // Initialize all states to show regions with no coverage
-    Object.keys(stateCoordinates).forEach(stateCode => {
-      clusters[stateCode] = {
-        stateCode,
-        lat: stateCoordinates[stateCode][0],
-        lng: stateCoordinates[stateCode][1],
-        orgs: [],
-        impact: 0
-      };
-    });
-    
-    organizations.forEach(org => {
-      let stateCode = null;
+  const { data: members = [] } = useQuery({
+    queryKey: ["map-elected-leaders"],
+    queryFn: () => base44.entities.MemberProfile.filter({ is_honorary_leadership: true }),
+  });
 
-      if (org.primary_location) {
-        const parts = org.primary_location.split(',');
-        if (parts.length > 1) {
-          stateCode = parts[parts.length - 1].trim().toUpperCase();
+  const markers = useMemo(() => {
+    let list = [];
+    
+    organizations.forEach((org, i) => {
+      const categoryId = getOrgCategory(org);
+      if (categoryId !== 'other' && !activeFilters[categoryId]) return;
+      if (categoryId === 'other') return; 
+
+      const locationStr = org.primary_location || (org.states_served && org.states_served[0]);
+      const coords = getCoordinates(locationStr, i);
+      
+      if (coords) {
+        list.push({
+          id: `org-${org.id}`,
+          type: 'org',
+          categoryId,
+          coords,
+          data: org,
+          title: org.org_name,
+          subtitle: org.org_type?.replace(/_/g, ' ') || '',
+          location: locationStr
+        });
+      }
+    });
+
+    if (activeFilters[CATEGORIES.ELECTED.id]) {
+      members.forEach((member, i) => {
+        const coords = getCoordinates(member.location, i + 10000);
+        if (coords) {
+          list.push({
+            id: `member-${member.id}`,
+            type: 'member',
+            categoryId: CATEGORIES.ELECTED.id,
+            coords,
+            data: member,
+            title: member.full_name,
+            subtitle: member.current_title || 'Elected Leader',
+            location: member.location
+          });
         }
-      }
-
-      if (!stateCode && org.states_served && org.states_served.length > 0) {
-        stateCode = org.states_served[0].trim().toUpperCase();
-      }
-
-      if (stateCode && clusters[stateCode]) {
-        clusters[stateCode].orgs.push(org);
-        clusters[stateCode].impact += (orgMetrics[org.id] || 0);
-      }
-    });
-    
-    return Object.values(clusters);
-  }, [organizations, orgMetrics]);
-
-  const maxCount = useMemo(() => {
-    return Math.max(...stateClusters.map(c => c.orgs.length), 1);
-  }, [stateClusters]);
-
-  const maxImpact = useMemo(() => {
-    return Math.max(...stateClusters.map(c => c.impact), 1);
-  }, [stateClusters]);
-
-  const bounds = useMemo(() => {
-    if (stateClusters.length === 0) return null;
-    const lats = stateClusters.map(c => c.lat);
-    const lngs = stateClusters.map(c => c.lng);
-    return [
-      [Math.min(...lats), Math.min(...lngs)],
-      [Math.max(...lats), Math.max(...lngs)]
-    ];
-  }, [stateClusters]);
-
-  const center = [39.8283, -98.5795]; // Center of US
-
-  if (!stateClusters || stateClusters.length === 0) {
-    return (
-      <div className="w-full h-[500px] bg-slate-100 rounded-2xl flex flex-col items-center justify-center border border-slate-200">
-        <MapPin className="w-12 h-12 text-slate-300 mb-4" />
-        <p className="text-slate-500">No geographic data available for these organizations.</p>
-        <p className="text-sm text-slate-400 mt-2">Try adjusting your filters.</p>
-      </div>
-    );
-  }
-
-  // Create a dynamic divIcon for clusters based on count
-  const createClusterIcon = (count) => {
-    if (count === 0) {
-      return new L.divIcon({
-        html: `<div class="flex items-center justify-center rounded-full bg-red-100 text-red-600 font-bold shadow-sm border border-red-200" style="width: 24px; height: 24px; font-size: 10px">0</div>`,
-        className: 'custom-cluster-icon',
-        iconSize: [24, 24],
-        iconAnchor: [12, 12],
       });
     }
 
-    const size = Math.min(60, Math.max(30, 20 + count * 2));
-    // Color intensity based on count
-    const bgClass = count > 10 ? 'bg-[#144fd9]' : count > 5 ? 'bg-[#12ccf7]' : 'bg-slate-800';
-    const textClass = count > 5 && count <= 10 ? 'text-black' : 'text-white';
-    
-    return new L.divIcon({
-      html: `<div class="flex items-center justify-center rounded-full ${bgClass} ${textClass} font-bold shadow-lg border-2 border-white" style="width: ${size}px; height: ${size}px; font-size: ${size > 40 ? '16px' : '14px'}">
-              ${count}
-            </div>`,
-      className: 'custom-cluster-icon',
-      iconSize: [size, size],
-      iconAnchor: [size / 2, size / 2],
-    });
-  };
+    return list;
+  }, [organizations, members, activeFilters]);
+
+  const center = [39.8283, -98.5795]; 
 
   return (
-    <div className="w-full h-[600px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative z-0">
-      <div className="absolute top-4 right-4 z-[400] bg-white rounded-lg shadow-md border border-slate-200 p-1 flex text-xs font-medium">
-        <button 
-          onClick={() => setLayerMode('density')} 
-          className={`px-3 py-1.5 rounded-md transition-colors ${layerMode === 'density' ? 'bg-slate-100 text-slate-900' : 'text-slate-500 hover:text-slate-700'}`}
-        >
-          Org Density
-        </button>
-        <button 
-          onClick={() => setLayerMode('impact')} 
-          className={`px-3 py-1.5 rounded-md transition-colors ${layerMode === 'impact' ? 'bg-orange-100 text-orange-700' : 'text-slate-500 hover:text-slate-700'}`}
-        >
-          Impact Heatmap
-        </button>
+    <div className="w-full h-[600px] rounded-2xl overflow-hidden border border-slate-200 shadow-sm relative z-0 flex flex-col md:flex-row">
+      <div className="w-full md:w-64 bg-white border-r border-slate-200 z-[400] relative flex flex-col shadow-lg overflow-y-auto shrink-0">
+        <div className="p-4 border-b border-slate-100">
+          <h3 className="font-bold text-sm text-slate-900">Tax Status / Org Type</h3>
+          <p className="text-xs text-slate-500 mt-1 leading-relaxed">Toggle categories to filter the map.</p>
+        </div>
+        <div className="p-3 space-y-2">
+          {Object.values(CATEGORIES).map(cat => (
+            <button
+              key={cat.id}
+              onClick={() => toggleFilter(cat.id)}
+              className={`w-full flex items-center justify-between p-2 rounded-lg text-xs font-semibold transition-colors border ${
+                activeFilters[cat.id] 
+                  ? 'bg-slate-50 border-slate-200 text-slate-900' 
+                  : 'bg-white border-transparent text-slate-400 hover:bg-slate-50'
+              }`}
+            >
+              <div className="flex items-center gap-2">
+                <div 
+                  className={`w-3 h-3 rounded-full ${!activeFilters[cat.id] ? 'opacity-30' : ''}`} 
+                  style={{ backgroundColor: cat.color }} 
+                />
+                {cat.label}
+              </div>
+              {activeFilters[cat.id] && (
+                <span className="text-[10px] bg-white border border-slate-200 px-1.5 py-0.5 rounded text-slate-500 font-medium">
+                  {markers.filter(m => m.categoryId === cat.id).length}
+                </span>
+              )}
+            </button>
+          ))}
+        </div>
       </div>
-      <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }}>
-        <TileLayer
-          attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-          url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
-        />
-        {bounds && <MapBounds bounds={bounds} />}
-        
-        {stateClusters.map(cluster => {
-          const count = cluster.orgs.length;
-          const density = count / maxCount;
-          const impact = cluster.impact;
-          const impactDensity = impact / maxImpact;
 
-          let radius, fillColor, color, fillOpacity, opacity;
+      <div className="flex-1 relative h-full min-h-[400px]">
+        <MapContainer center={center} zoom={4} style={{ height: '100%', width: '100%' }}>
+          <TileLayer
+            attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+            url="https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png"
+          />
           
-          if (layerMode === 'impact') {
-            radius = impact === 0 ? 40000 : 60000 + (impactDensity * 200000);
-            fillColor = impact === 0 ? '#94a3b8' : impactDensity > 0.7 ? '#ea580c' : impactDensity > 0.3 ? '#f97316' : '#fdba74';
-            fillOpacity = impact === 0 ? 0.1 : Math.max(0.3, impactDensity * 0.7);
-            color = impact === 0 ? '#cbd5e1' : impactDensity > 0.7 ? '#c2410c' : '#ea580c';
-            opacity = impact === 0 ? 0.3 : 0.5;
-          } else {
-            radius = count === 0 ? 40000 : 60000 + (density * 180000); 
-            fillColor = count === 0 ? '#ef4444' : density > 0.7 ? '#144fd9' : density > 0.3 ? '#12ccf7' : '#94a3b8';
-            fillOpacity = count === 0 ? 0.2 : Math.max(0.15, density * 0.6);
-            color = count === 0 ? '#b91c1c' : density > 0.7 ? '#1e3a8a' : '#0284c7';
-            opacity = count === 0 ? 0.3 : 0.4;
-          }
-
-          return (
-            <React.Fragment key={cluster.stateCode}>
-              {/* Density Layer Overlay */}
-              <Circle
-                center={[cluster.lat, cluster.lng]}
-                radius={radius}
-                pathOptions={{
-                  fillColor,
-                  fillOpacity,
-                  color,
-                  weight: 1,
-                  opacity
-                }}
-              />
-              <Marker 
-                position={[cluster.lat, cluster.lng]}
-                icon={createClusterIcon(count)}
-                zIndexOffset={count * 10} // Bring larger clusters to front
-              >
-                <Popup className="rounded-xl custom-popup">
-                  <div className="p-1 min-w-[240px] max-w-[300px]">
-                    <div className="mb-3 pb-2 border-b border-slate-100 flex flex-col gap-1">
-                      <div className="flex items-center justify-between">
-                        <h3 className="font-bold text-sm text-slate-900">{cluster.stateCode} Coverage</h3>
-                        <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${count === 0 ? 'bg-red-100 text-red-600' : 'bg-slate-100 text-slate-600'}`}>
-                          {count} org{count !== 1 ? 's' : ''}
-                        </span>
-                      </div>
-                      {impact > 0 && (
-                        <div className="text-xs font-semibold text-orange-600">
-                          {impact.toLocaleString()} Impact Reach
-                        </div>
+          {markers.map((marker) => (
+            <Marker 
+              key={marker.id}
+              position={marker.coords}
+              icon={ICONS[marker.categoryId]}
+            >
+              <Popup className="rounded-xl custom-popup">
+                <div className="p-0 min-w-[200px]">
+                  <div className="flex items-center gap-3 p-3 border-b border-slate-100">
+                    <div className="w-10 h-10 rounded-lg bg-black/5 overflow-hidden flex shrink-0 items-center justify-center border border-slate-100">
+                      {marker.type === 'org' ? (
+                        marker.data.logo ? (
+                          <img src={marker.data.logo} alt={marker.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <Building2 className="w-5 h-5 text-slate-400" />
+                        )
+                      ) : (
+                        marker.data.headshot ? (
+                          <img src={marker.data.headshot} alt={marker.title} className="w-full h-full object-cover" />
+                        ) : (
+                          <User className="w-5 h-5 text-slate-400" />
+                        )
                       )}
                     </div>
-                    
-                    {count === 0 ? (
-                      <p className="text-sm text-slate-500 italic py-2">No organizations in our database currently match your filters in this region. This doesn't mean nothing is happening here—we just haven't added them yet!</p>
-                    ) : (
-                      <div className="max-h-[250px] overflow-y-auto pr-1 space-y-3">
-                        {cluster.orgs.map(org => (
-                          <div key={org.id} className="bg-slate-50 rounded-lg p-2 border border-slate-100 hover:border-slate-200 transition-colors">
-                            <div className="flex items-center gap-3 mb-2">
-                              {org.logo ? (
-                                <img src={org.logo} alt={org.org_name} className="w-8 h-8 rounded-md object-cover border border-slate-200 shrink-0" />
-                              ) : (
-                                <div className="w-8 h-8 rounded-md bg-white flex items-center justify-center border border-slate-200 shrink-0">
-                                  <Building2 className="w-4 h-4 text-slate-400" />
-                                </div>
-                              )}
-                              <div className="min-w-0">
-                                <h4 className="font-bold text-xs leading-tight text-slate-900 truncate" title={org.org_name}>{org.org_name}</h4>
-                                <p className="text-[9px] text-slate-500 uppercase tracking-wider truncate">{org.org_type.replace(/_/g, ' ')}</p>
-                              </div>
-                            </div>
-                            <Link to={createPageUrl("OrgProfile") + "?slug=" + org.slug} className="block w-full">
-                              <Button size="sm" variant="outline" className="w-full h-7 text-[10px]">
-                                View Profile
-                              </Button>
-                            </Link>
-                          </div>
-                        ))}
-                      </div>
-                    )}
+                    <div>
+                      <h4 className="font-bold text-sm m-0 text-slate-900 leading-tight">{marker.title}</h4>
+                      <p className="text-[10px] font-medium uppercase tracking-wider mt-1 mb-0" style={{ color: Object.values(CATEGORIES).find(c => c.id === marker.categoryId)?.color }}>
+                        {Object.values(CATEGORIES).find(c => c.id === marker.categoryId)?.label}
+                      </p>
+                    </div>
                   </div>
-                </Popup>
-              </Marker>
-            </React.Fragment>
-          );
-        })}
-      </MapContainer>
+                  
+                  <div className="px-3 py-2 bg-slate-50">
+                    {marker.subtitle && (
+                      <p className="text-[11px] text-slate-600 mb-1 font-medium capitalize">
+                        {marker.subtitle}
+                      </p>
+                    )}
+                    {marker.location && (
+                      <p className="text-[10px] text-slate-500 flex items-center gap-1 m-0">
+                        <MapPin className="w-3 h-3 shrink-0" /> {marker.location}
+                      </p>
+                    )}
+                    <Link 
+                      to={marker.type === 'org' ? `/org/${marker.data.slug || marker.data.id}` : `/profile/${encodeURIComponent(marker.data.user_email)}`}
+                      className="mt-3 block text-center bg-white border border-slate-200 text-slate-900 text-[11px] py-1.5 rounded-lg font-bold hover:bg-slate-50 transition-colors shadow-sm"
+                    >
+                      View Profile
+                    </Link>
+                  </div>
+                </div>
+              </Popup>
+            </Marker>
+          ))}
+        </MapContainer>
+        
+        <div className="absolute bottom-4 right-4 z-[400] bg-white/90 backdrop-blur px-3 py-2 rounded-lg border border-slate-200 shadow-sm text-xs font-medium text-slate-600 flex items-center gap-2 pointer-events-none">
+          Showing {markers.length} matching entities
+        </div>
+      </div>
+
+      <style dangerouslySetInnerHTML={{__html: `
+        .leaflet-popup-content-wrapper {
+          border-radius: 12px;
+          padding: 0;
+          overflow: hidden;
+          box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .leaflet-popup-content {
+          margin: 0;
+        }
+        .custom-leaflet-icon {
+          background: transparent;
+          border: none;
+        }
+      `}} />
     </div>
   );
 }
