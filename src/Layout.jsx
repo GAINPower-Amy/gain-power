@@ -285,10 +285,7 @@ export default function Layout({ children, currentPageName }) {
                                 <p className="text-[10px] text-black/50 leading-tight mt-0.5">Search progressive roles</p>
                               </Link>
                               
-                              <Link to="/Events" className="block group">
-                                <h4 className="text-sm font-semibold text-black group-hover:text-[#144fd9] transition-colors">Attend Rallies</h4>
-                                <p className="text-[10px] text-black/50 leading-tight mt-0.5">RSVP to networking events</p>
-                              </Link>
+
                               
                               <Link to="/LearningDashboard" className="block group">
                                 <h4 className="text-sm font-semibold text-black group-hover:text-[#144fd9] transition-colors">Level Up Skills</h4>
