@@ -203,6 +203,29 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         image={job.share_image || job.org_logo}
         imageAlt={job.share_image_alt || job.title}
       />
+      <script type="application/ld+json">
+        {JSON.stringify({
+          "@context": "https://schema.org/",
+          "@type": "JobPosting",
+          "title": job.title,
+          "description": job.description || job.job_requirements || job.title,
+          "datePosted": job.published_at || job.created_date,
+          "validThrough": job.expires_at || moment(job.published_at || job.created_date).add(6, 'months').toISOString(),
+          "hiringOrganization": {
+            "@type": "Organization",
+            "name": job.org_name,
+            "logo": job.org_logo
+          },
+          "jobLocation": {
+            "@type": "Place",
+            "address": {
+              "@type": "PostalAddress",
+              "addressLocality": job.location_text || "Remote"
+            }
+          },
+          "jobLocationType": job.location_type === 'remote' ? 'TELECOMMUTE' : undefined
+        })}
+      </script>
       <Link to={createPageUrl("Jobs")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>
@@ -341,7 +364,7 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
       {user && (
         <div className="mt-8 bg-purple-50 border border-purple-100 p-5 rounded-2xl">
           <div className="flex items-center justify-between mb-2">
-            <h3 className="font-bold flex items-center gap-2 text-purple-900">✨ AI Profile Match & Suggestions</h3>
+            <h3 className="font-bold flex items-center gap-2 text-purple-900">✨ AI Profile Match &amp; Suggestions</h3>
             <Button 
               size="sm" 
               variant="outline" 
@@ -364,7 +387,7 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
 
       {job.tags?.length > 0 && (
         <div className="mt-8">
-          <h3 className="text-sm font-semibold mb-3">Skills & Tags</h3>
+          <h3 className="text-sm font-semibold mb-3">Skills &amp; Tags</h3>
           <div className="flex flex-wrap gap-2">
             {job.tags.map((t) => <span key={t} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{t}</span>)}
           </div>
