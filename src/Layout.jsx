@@ -711,7 +711,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
                 <Link to="/RateSheet" className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
                 <Link to="/Join" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
-                <Link to="/FunderPlan2026" className="block text-sm text-white/50 hover:text-white">Funder Plan 2026 (Private)</Link>
+                <Link to="/FunderPlan2026" className="block text-sm text-white/50 hover:text-white">Prospectus (Private)</Link>
               </div>
             </div>
           </div>

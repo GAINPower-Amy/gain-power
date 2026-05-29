@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 export default function FunderPlan() {
   return (
     <div className="min-h-screen bg-[#F8F8FA] text-black">
-      <PageMeta title="Power Up | GAIN Power 2026 Funder Plan" />
+      <PageMeta title="Power Up | GAIN Power 2026 Prospectus" />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..900&family=Geist+Mono:wght@400;600;700&display=swap');
         .font-bricolage { font-family: 'Bricolage Grotesque', sans-serif; }
@@ -19,7 +19,7 @@ export default function FunderPlan() {
       <section className="bg-black text-white pt-32 pb-24 px-6 relative overflow-hidden bg-cyber border-b-[12px] border-[#EB00B0]">
         <div className="max-w-5xl mx-auto relative z-10 text-center">
           <div className="inline-block bg-[#BFFA30] text-black font-geist font-bold px-4 py-1.5 rounded-full text-sm tracking-wider uppercase mb-8">
-            Confidential Funder Briefing
+            Confidential Prospectus
           </div>
           <h1 className="font-bricolage text-7xl md:text-9xl font-black uppercase tracking-tighter leading-none mb-6">
             Power <span className="text-[#12CCF7]">Up</span>
