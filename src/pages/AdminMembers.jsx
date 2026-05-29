@@ -74,7 +74,12 @@ export default function AdminMembers() {
   const avgEngagement = members.length > 0 ? Math.round(members.reduce((sum, m) => sum + (m.engagement_score || 0), 0) / members.length) : 0;
 
   const filteredMembers = members.filter(m => {
-    if (statusFilter !== "all" && m.crm_status !== statusFilter && (!m.crm_status && statusFilter !== 'active')) return false;
+    if (statusFilter === "pending_approval") {
+      if (m.status !== "pending_approval") return false;
+    } else if (statusFilter !== "all") {
+      if (m.crm_status !== statusFilter && (!m.crm_status && statusFilter !== 'active')) return false;
+    }
+    
     if (search && !m.full_name?.toLowerCase().includes(search.toLowerCase()) && !m.user_email?.toLowerCase().includes(search.toLowerCase())) return false;
     return true;
   });
@@ -95,6 +100,14 @@ export default function AdminMembers() {
 
   const handleSave = () => {
     updateMemberMutation.mutate({ id: selectedMember.id, data: editForm });
+  };
+
+  const handleApprove = (member) => {
+    updateMemberMutation.mutate({ id: member.id, data: { status: "approved" } });
+  };
+
+  const handleDeny = (member) => {
+    updateMemberMutation.mutate({ id: member.id, data: { status: "denied" } });
   };
 
   if (isLoading) return <div className="p-10 flex justify-center items-center"><div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div></div>;
@@ -170,7 +183,8 @@ export default function AdminMembers() {
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
             >
-              <option value="all">All CRM Statuses</option>
+              <option value="all">All Statuses</option>
+              <option value="pending_approval">Pending Approval</option>
               <option value="prospect">Prospect</option>
               <option value="active">Active</option>
               <option value="at_risk">At Risk</option>
@@ -218,6 +232,16 @@ export default function AdminMembers() {
                     `}>
                       {(member.crm_status || "active").replace('_', ' ').toUpperCase()}
                     </Badge>
+                    {member.status === 'pending_approval' && (
+                      <Badge variant="outline" className="bg-yellow-50 text-yellow-700 border-yellow-200 text-[10px]">
+                        PENDING APPROVAL
+                      </Badge>
+                    )}
+                    {member.status === 'denied' && (
+                      <Badge variant="outline" className="bg-red-50 text-red-700 border-red-200 text-[10px]">
+                        DENIED
+                      </Badge>
+                    )}
                     {member.is_beta && (
                       <Badge variant="outline" className="bg-purple-50 text-purple-700 border-purple-200 text-[10px]">
                         BETA TESTER
@@ -245,9 +269,21 @@ export default function AdminMembers() {
                   </span>
                 </TableCell>
                 <TableCell className="text-right">
-                  <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}>
-                    <Edit className="w-4 h-4 mr-2"/> CRM View
-                  </Button>
+                  <div className="flex flex-col items-end gap-1">
+                    {member.status === 'pending_approval' && (
+                      <div className="flex gap-1 mb-1">
+                        <Button variant="outline" size="sm" className="bg-green-50 hover:bg-green-100 text-green-700 border-green-200" onClick={() => handleApprove(member)}>
+                          Approve
+                        </Button>
+                        <Button variant="outline" size="sm" className="bg-red-50 hover:bg-red-100 text-red-700 border-red-200" onClick={() => handleDeny(member)}>
+                          Deny
+                        </Button>
+                      </div>
+                    )}
+                    <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}>
+                      <Edit className="w-4 h-4 mr-2"/> CRM View
+                    </Button>
+                  </div>
                 </TableCell>
               </TableRow>
             ))}
