@@ -7,22 +7,22 @@ import { toast } from 'sonner';
 
 export default function OnboardingSurveyModal({ profile, onComplete }) {
   const [isOpen, setIsOpen] = useState(false);
-  const [loading, setLoading] = useState(false);
   const [step, setStep] = useState(1);
+  const [loading, setLoading] = useState(false);
   const [formData, setFormData] = useState({
     here_to: [],
     career_goals: [],
-    career_interests: []
+    interests: []
   });
 
   useEffect(() => {
     if (profile && (!profile.here_to || profile.here_to.length === 0) && !localStorage.getItem(`survey_skipped_${profile.id}`)) {
+      setIsOpen(true);
       setFormData({
         here_to: profile.here_to || [],
         career_goals: profile.career_goals || [],
-        career_interests: profile.career_interests || []
+        interests: profile.interests || []
       });
-      setIsOpen(true);
     }
   }, [profile]);
 
@@ -37,7 +37,7 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
       await base44.entities.MemberProfile.update(profile.id, {
         here_to: formData.here_to,
         career_goals: formData.career_goals,
-        career_interests: formData.career_interests
+        interests: formData.interests
       });
       toast.success("Preferences saved!");
       setIsOpen(false);
@@ -67,21 +67,21 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
     { value: "learning_training", label: "Learning & Training" }
   ];
 
-  const goalOptions = [
-    { value: "career_transition", label: "Career Transition" },
-    { value: "leadership", label: "Moving to Leadership" },
-    { value: "freelance", label: "Start Freelancing/Consulting" },
-    { value: "upskill", label: "Learn New Skills" },
-    { value: "run_for_office", label: "Run for Office" }
+  const careerGoalOptions = [
+    { value: "entry_level", label: "Get my first job in politics" },
+    { value: "career_transition", label: "Transition into politics" },
+    { value: "leadership", label: "Move into leadership" },
+    { value: "consulting", label: "Start consulting" },
+    { value: "elected_office", label: "Run for office" }
   ];
 
   const interestOptions = [
-    { value: "organizing", label: "Field & Organizing" },
+    { value: "campaigns", label: "Campaigns & Elections" },
+    { value: "advocacy", label: "Issue Advocacy" },
     { value: "data", label: "Data & Analytics" },
-    { value: "communications", label: "Communications" },
+    { value: "communications", label: "Communications & PR" },
     { value: "fundraising", label: "Fundraising" },
-    { value: "digital", label: "Digital Strategy" },
-    { value: "policy", label: "Policy & Advocacy" }
+    { value: "tech", label: "Political Tech" }
   ];
 
   return (
@@ -90,9 +90,9 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
         <DialogHeader>
           <DialogTitle>Welcome to GAIN Power!</DialogTitle>
           <DialogDescription>
-            {step === 1 && "Let's personalize your experience. What are you looking to get out of the platform?"}
-            {step === 2 && "What are your primary career goals?"}
-            {step === 3 && "Which areas are you most interested in?"}
+            {step === 1 ? "Let's personalize your experience. What are you looking to get out of the platform?" : 
+             step === 2 ? "What are your primary career goals right now?" :
+             "What areas are you most interested in?"}
           </DialogDescription>
         </DialogHeader>
 
@@ -104,7 +104,7 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
                 {hereToOptions.map(opt => (
                   <button
                     key={opt.value}
-                    onClick={() => toggleSelection('here_to', opt.value)}
+                    onClick={() => toggleSelection("here_to", opt.value)}
                     className={`text-left px-4 py-3 rounded-xl border text-sm transition-all ${
                       formData.here_to.includes(opt.value) 
                         ? 'border-[#144fd9] bg-blue-50 text-[#144fd9] font-medium' 
@@ -117,15 +117,15 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
               </div>
             </div>
           )}
-
+          
           {step === 2 && (
             <div>
-              <Label className="mb-3 block text-sm font-semibold">My Career Goals</Label>
+              <Label className="mb-3 block text-sm font-semibold">My career goals are...</Label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                {goalOptions.map(opt => (
+                {careerGoalOptions.map(opt => (
                   <button
                     key={opt.value}
-                    onClick={() => toggleSelection('career_goals', opt.value)}
+                    onClick={() => toggleSelection("career_goals", opt.value)}
                     className={`text-left px-4 py-3 rounded-xl border text-sm transition-all ${
                       formData.career_goals.includes(opt.value) 
                         ? 'border-[#144fd9] bg-blue-50 text-[#144fd9] font-medium' 
@@ -141,14 +141,14 @@ export default function OnboardingSurveyModal({ profile, onComplete }) {
 
           {step === 3 && (
             <div>
-              <Label className="mb-3 block text-sm font-semibold">My Interests</Label>
+              <Label className="mb-3 block text-sm font-semibold">I am interested in...</Label>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {interestOptions.map(opt => (
                   <button
                     key={opt.value}
-                    onClick={() => toggleSelection('career_interests', opt.value)}
+                    onClick={() => toggleSelection("interests", opt.value)}
                     className={`text-left px-4 py-3 rounded-xl border text-sm transition-all ${
-                      formData.career_interests.includes(opt.value) 
+                      formData.interests.includes(opt.value) 
                         ? 'border-[#144fd9] bg-blue-50 text-[#144fd9] font-medium' 
                         : 'border-slate-200 hover:border-slate-300'
                     }`}
