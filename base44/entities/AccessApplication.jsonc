@@ -46,6 +46,28 @@
     "bypass_code_used": {
       "type": "string",
       "description": "Access code used to bypass, if any"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "gain_looking_for": {
+      "type": "string"
+    },
+    "gain_offering": {
+      "type": "string"
+    },
+    "experience_level": {
+      "type": "string",
+      "enum": [
+        "entry",
+        "mid",
+        "senior",
+        "director",
+        "executive"
+      ]
+    },
+    "skills_text": {
+      "type": "string"
     }
   },
   "required": [

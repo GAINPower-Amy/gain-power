@@ -22,7 +22,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "" });
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -221,7 +221,7 @@ export default function Apply() {
                           <Users className="w-4 h-4 text-black/60" />
                           <p className="font-black text-base">I'm a Professional</p>
                         </div>
-                        <p className="text-black/55 text-xs mt-0.5 pl-6">Join the waitlist to find jobs & network</p>
+                        <p className="text-black/55 text-xs mt-0.5 pl-6">Join the waitlist to find jobs &amp; network</p>
                       </div>
                       <ArrowRight className="w-5 h-5 text-black/50 group-hover:translate-x-1 transition-transform" />
                     </div>
@@ -272,7 +272,7 @@ export default function Apply() {
                       <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
                       <option value="party_committee">Party Committee</option>
                       <option value="pac_super_pac">PAC / Super PAC</option>
-                      <option value="voter_education_registration">Voter Education & Registration</option>
+                      <option value="voter_education_registration">Voter Education &amp; Registration</option>
                       <option value="labor_union">Labor Union</option>
                       <option value="candidate_campaign">Candidate Campaign</option>
                       <option value="ballot_measure">Ballot Measure</option>
@@ -351,6 +351,37 @@ export default function Apply() {
                     <Label className="text-white/50 text-xs mb-1.5 block">Why do you want to join GAIN? *</Label>
                     <textarea value={form.why_join} onChange={e => setForm({...form, why_join: e.target.value})} required rows={3} placeholder="Tell us a bit about yourself and what you're hoping to get from the community..."
                       className={INPUT + " resize-none"} />
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">LinkedIn URL or Resume Link *</Label>
+                    <input type="url" value={form.linkedin_url} onChange={e => setForm({...form, linkedin_url: e.target.value})} required placeholder="https://linkedin.com/in/..." className={INPUT} />
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">Experience Level *</Label>
+                      <select value={form.experience_level} onChange={e => setForm({...form, experience_level: e.target.value})} required className={INPUT + " appearance-none"}>
+                        <option value="" disabled>Select level...</option>
+                        <option value="entry">Entry Level</option>
+                        <option value="mid">Mid Level</option>
+                        <option value="senior">Senior Level</option>
+                        <option value="director">Director</option>
+                        <option value="executive">Executive</option>
+                      </select>
+                    </div>
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">Top Skills (comma separated) *</Label>
+                      <input value={form.skills_text} onChange={e => setForm({...form, skills_text: e.target.value})} required placeholder="Organizing, Data, etc." className={INPUT} />
+                    </div>
+                  </div>
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">What do you want to learn? *</Label>
+                      <textarea value={form.gain_looking_for} onChange={e => setForm({...form, gain_looking_for: e.target.value})} required rows={2} placeholder="What are you hoping to learn or get?" className={INPUT + " resize-none"} />
+                    </div>
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">What can you offer? *</Label>
+                      <textarea value={form.gain_offering} onChange={e => setForm({...form, gain_offering: e.target.value})} required rows={2} placeholder="What skills/advice can you offer others?" className={INPUT + " resize-none"} />
+                    </div>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>

@@ -110,6 +110,11 @@ Deno.serve(async (req) => {
                 current_employer: form.organization,
                 democracy_involvement: form.democracy_involvement,
                 screening_how_heard: form.how_heard,
+                linkedin_url: form.linkedin_url,
+                experience_level: form.experience_level,
+                gain_looking_for: form.gain_looking_for,
+                gain_offering: form.gain_offering,
+                skills: form.skills_text ? form.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
                 status: "approved",
                 crm_tags: tier === "Fast-track" ? ["domain-fast-track"] : []
             });
