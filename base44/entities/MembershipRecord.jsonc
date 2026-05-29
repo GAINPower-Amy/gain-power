@@ -1,0 +1,82 @@
+{
+  "name": "MembershipRecord",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who holds this membership"
+    },
+    "plan": {
+      "type": "string",
+      "enum": [
+        "free",
+        "individual_monthly",
+        "individual_annual"
+      ],
+      "description": "Membership plan"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "cancelled",
+        "expired",
+        "pending"
+      ],
+      "default": "active"
+    },
+    "amount_paid": {
+      "type": "number",
+      "description": "Amount paid in dollars"
+    },
+    "coupon_code": {
+      "type": "string",
+      "description": "Coupon code used if any"
+    },
+    "discount_amount": {
+      "type": "number",
+      "description": "Discount amount applied"
+    },
+    "billing_period_start": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "billing_period_end": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Admin or system notes"
+    }
+  },
+  "required": [
+    "user_email",
+    "plan"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,110 @@
+{
+  "name": "RFPResponse",
+  "type": "object",
+  "properties": {
+    "rfp_id": {
+      "type": "string",
+      "description": "Parent RFP request ID"
+    },
+    "vendor_id": {
+      "type": "string",
+      "description": "Organization ID of vendor responding"
+    },
+    "vendor_name": {
+      "type": "string",
+      "description": "Vendor organization name"
+    },
+    "vendor_email": {
+      "type": "string",
+      "description": "Contact email for this response"
+    },
+    "message": {
+      "type": "string",
+      "description": "Cover message for the proposal"
+    },
+    "proposal_files": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "size": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Uploaded proposal documents"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "viewed",
+        "accepted",
+        "declined"
+      ],
+      "default": "submitted"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "rfp_id",
+    "vendor_id",
+    "vendor_name",
+    "vendor_email",
+    "message"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "data.vendor_email": "{{user.email}}"
+        },
+        {
+          "data.rfp_id": {
+            "$in": {
+              "$query": {
+                "collection": "RFPRequest",
+                "filter": {
+                  "data.requester_email": "{{user.email}}"
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.vendor_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,99 @@
+{
+  "name": "RFPRequest",
+  "type": "object",
+  "properties": {
+    "requester_email": {
+      "type": "string",
+      "description": "User who created the request"
+    },
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_org": {
+      "type": "string",
+      "description": "Organization or campaign name"
+    },
+    "project_title": {
+      "type": "string",
+      "description": "Brief project title"
+    },
+    "project_description": {
+      "type": "string",
+      "description": "Detailed project description"
+    },
+    "budget_range": {
+      "type": "string",
+      "description": "Budget range or estimate"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Expected timeline"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Proposal submission deadline"
+    },
+    "vendor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "IDs of vendors to send RFP to"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "sent",
+        "closed"
+      ],
+      "default": "draft"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "requester_email",
+    "project_title",
+    "project_description",
+    "vendor_ids"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "data.vendor_ids": "{{user.data.org_id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

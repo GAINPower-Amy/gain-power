@@ -1,0 +1,46 @@
+{
+  "name": "SavedList",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who owns this list"
+    },
+    "list_name": {
+      "type": "string",
+      "description": "Name of the saved list"
+    },
+    "description": {
+      "type": "string",
+      "description": "Optional description of the list"
+    },
+    "org_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Array of organization IDs in this list"
+    },
+    "is_default": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this is the default/favorites list"
+    }
+  },
+  "required": [
+    "user_email",
+    "list_name"
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "data.user_email": "{{user.email}}"
+    },
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}
