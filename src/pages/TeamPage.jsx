@@ -2,7 +2,10 @@ import React from "react";
 import { Linkedin } from "lucide-react";
 
 const TEAM = [
-  { name: "Leadership Coming Soon", title: "CEO", bio: "Team information will be added here." },
+  { name: "Leadership Coming Soon", title: "CEO", bio: "Team information will be added here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },
+  { name: "Director Profile", title: "Operations", bio: "Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat." },
+  { name: "Manager Profile", title: "Community", bio: "Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur." },
+  { name: "Lead Profile", title: "Events", bio: "Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum." },
 ];
 
 export default function TeamPage() {
