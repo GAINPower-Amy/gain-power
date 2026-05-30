@@ -49,6 +49,15 @@ export default function Messages() {
     (c) => c.participant_emails?.includes(user?.email)
   );
 
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const convoId = params.get("conversation_id");
+    if (convoId && myConversations.length > 0 && !selectedConvo) {
+      const convo = myConversations.find(c => c.id === convoId);
+      if (convo) selectConvo(convo);
+    }
+  }, [myConversations.length]);
+
   const filteredConvos = myConversations.filter((c) => {
     const isArchived = c.archived_by?.includes(user?.email);
     if (showArchived !== isArchived) return false;

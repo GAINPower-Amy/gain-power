@@ -19,16 +19,23 @@ Deno.serve(async (req) => {
         const recipients = convo.participant_emails.filter((e) => e !== message.sender_email);
 
         await Promise.all(
-            recipients.map((email) =>
-                base44.asServiceRole.entities.Notification.create({
+            recipients.map(async (email) => {
+                await base44.asServiceRole.entities.Notification.create({
                     user_email: email,
                     type: 'message',
                     title: `New message from ${message.sender_name || message.sender_email}`,
                     message: message.content ? message.content.substring(0, 100) : 'You have a new message.',
                     link: `/Messages?conversation_id=${message.conversation_id}`,
                     is_read: false,
-                })
-            )
+                });
+                
+                await base44.asServiceRole.integrations.Core.SendEmail({
+                    to: email,
+                    from_name: "GAIN Power",
+                    subject: `New message from ${message.sender_name || message.sender_email}`,
+                    body: `You have received a new message from ${message.sender_name || message.sender_email} on GAIN Power.\n\nMessage preview:\n"${message.content ? message.content.substring(0, 200) : ''}..."\n\nView and reply here: https://${req.headers.get("host")}/Messages?conversation_id=${message.conversation_id}`
+                });
+            })
         );
 
         return Response.json({ ok: true, notified: recipients.length });
