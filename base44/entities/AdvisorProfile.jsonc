@@ -73,7 +73,15 @@
       ],
       "default": "pending"
     },
-    "is_founding_advisor": {
+    "is_staff": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_honorary_advisory_council": {
+      "type": "boolean",
+      "default": false
+    },
+    "is_advisory_working_group": {
       "type": "boolean",
       "default": false
     },

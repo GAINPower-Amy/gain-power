@@ -82,7 +82,9 @@ export default function AdminAdvisors() {
                       <td className="p-4">
                         <div className="flex flex-col gap-1 items-start">
                           <Badge variant="outline">{adv.advisor_type.replace('_', ' ')}</Badge>
-                          {adv.is_founding_advisor && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Founder</Badge>}
+                          {adv.is_staff && <Badge className="bg-blue-100 text-blue-800 border-none text-[10px]">Staff</Badge>}
+                          {adv.is_honorary_advisory_council && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Honorary Advisory Council</Badge>}
+                          {adv.is_advisory_working_group && <Badge className="bg-amber-100 text-amber-800 border-none text-[10px]">Advisory Working Group</Badge>}
                           {adv.is_design_partner && <Badge className="bg-indigo-100 text-indigo-800 border-none text-[10px]">Design Partner</Badge>}
                         </div>
                       </td>
@@ -103,13 +105,23 @@ export default function AdminAdvisors() {
                           </Button>
                         )}
                         
-                        <div className="mt-2 flex gap-1 justify-end">
-                          <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_founding_advisor: !adv.is_founding_advisor }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                            Toggle Founder
-                          </Button>
-                          <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_verified: !adv.is_verified }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                            Toggle Verified
-                          </Button>
+                        <div className="mt-2 flex flex-col gap-1 items-end">
+                          <div className="flex gap-1 justify-end">
+                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_staff: !adv.is_staff }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
+                              Toggle Staff
+                            </Button>
+                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_verified: !adv.is_verified }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
+                              Toggle Verified
+                            </Button>
+                          </div>
+                          <div className="flex gap-1 justify-end">
+                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_honorary_advisory_council: !adv.is_honorary_advisory_council }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
+                              Toggle Honorary Council
+                            </Button>
+                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_advisory_working_group: !adv.is_advisory_working_group }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
+                              Toggle Working Group
+                            </Button>
+                          </div>
                         </div>
                       </td>
                     </tr>
