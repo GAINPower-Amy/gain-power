@@ -280,6 +280,16 @@
       "items": {
         "type": "string"
       }
+    },
+    "boost_credits": {
+      "type": "number",
+      "default": 0,
+      "description": "Credits available for boosting content"
+    },
+    "boosted_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the boost expires"
     }
   },
   "required": [

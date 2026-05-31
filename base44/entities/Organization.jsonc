@@ -647,6 +647,16 @@
     "stripe_subscription_id": {
       "type": "string",
       "description": "Stripe active subscription ID"
+    },
+    "boost_credits": {
+      "type": "number",
+      "default": 0,
+      "description": "Credits available for boosting content"
+    },
+    "boosted_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the boost expires"
     }
   },
   "required": [

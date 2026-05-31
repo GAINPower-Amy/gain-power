@@ -50,6 +50,11 @@
     },
     "slug": {
       "type": "string"
+    },
+    "boosted_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the boost expires"
     }
   },
   "required": [
