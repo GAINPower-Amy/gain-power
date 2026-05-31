@@ -60,7 +60,7 @@ export default function Home() {
       {/* HERO SECTION */}
       <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Background Video */}
-        <div className="absolute inset-0 opacity-40">
+        <div className="absolute inset-0 opacity-60">
           {heroVideos.length > 0 && (
             <video 
               ref={videoRef}
