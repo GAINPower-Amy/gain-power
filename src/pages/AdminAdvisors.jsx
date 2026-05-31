@@ -58,7 +58,7 @@ export default function AdminAdvisors() {
         <Tabs defaultValue="advisors">
           <TabsList className="mb-6">
             <TabsTrigger value="advisors">Advisors ({advisors.length})</TabsTrigger>
-            <TabsTrigger value="validations">Validations & Notes ({validations.length})</TabsTrigger>
+            <TabsTrigger value="validations">Validations &amp; Notes ({validations.length})</TabsTrigger>
           </TabsList>
           
           <TabsContent value="advisors">
@@ -82,7 +82,7 @@ export default function AdminAdvisors() {
                       <td className="p-4">
                         <div className="flex flex-col gap-1 items-start">
                           <Badge variant="outline">{adv.advisor_type.replace('_', ' ')}</Badge>
-                          {adv.is_founding_advisor && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Founding</Badge>}
+                          {adv.is_founding_advisor && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Founder</Badge>}
                           {adv.is_design_partner && <Badge className="bg-indigo-100 text-indigo-800 border-none text-[10px]">Design Partner</Badge>}
                         </div>
                       </td>
@@ -105,7 +105,7 @@ export default function AdminAdvisors() {
                         
                         <div className="mt-2 flex gap-1 justify-end">
                           <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_founding_advisor: !adv.is_founding_advisor }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                            Toggle Founding
+                            Toggle Founder
                           </Button>
                           <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_verified: !adv.is_verified }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
                             Toggle Verified
@@ -124,7 +124,7 @@ export default function AdminAdvisors() {
               <table className="w-full text-left text-sm">
                 <thead className="bg-slate-50 border-b border-slate-200 text-slate-500 uppercase tracking-wider text-[10px]">
                   <tr>
-                    <th className="p-4">Advisor & Member</th>
+                    <th className="p-4">Advisor &amp; Member</th>
                     <th className="p-4 w-1/3">Public Endorsement</th>
                     <th className="p-4 w-1/4">Private Admin Note</th>
                     <th className="p-4 text-right">Moderation</th>
