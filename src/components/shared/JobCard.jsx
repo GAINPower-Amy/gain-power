@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, Clock, Briefcase, Building2 } from "lucide-react";
+import { MapPin, Clock, Briefcase, Building2, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import ContentSocialShare from "./ContentSocialShare";
@@ -25,11 +25,12 @@ export default function JobCard({ job }) {
   const orgSlug = job.org_name ? job.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company';
   const dateStr = job.published_at ? job.published_at.split('T')[0] : (job.created_date ? job.created_date.split('T')[0] : 'date');
   const jobLink = job.slug ? `/${orgSlug}/${dateStr}/${job.slug}` : `/JobDetail?id=${job.id}`;
+  const isBoosted = job.boosted_until && new Date(job.boosted_until) > new Date();
 
   return (
     <Link
       to={jobLink}
-      className={`group block bg-white border ${job.featured ? 'border-amber-400 bg-amber-50/30 shadow-sm' : 'border-black/8 hover:border-black/20 hover:shadow-md'} rounded-xl p-5 transition-all duration-300`}
+      className={`group block bg-white border ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : job.featured ? 'border-amber-400 bg-amber-50/30 shadow-sm' : 'border-black/8 hover:border-black/20 hover:shadow-md'} rounded-xl p-5 transition-all duration-300`}
     >
       <div className="flex gap-4">
         <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden border border-black/5">
@@ -78,7 +79,12 @@ export default function JobCard({ job }) {
           </div>
         </div>
         <div className="flex flex-col items-end gap-2 shrink-0">
-          {job.featured && (
+          {isBoosted && (
+            <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full uppercase tracking-wider flex items-center gap-1 shadow-sm">
+              <Zap className="w-3 h-3 fill-amber-500 text-amber-500" /> Boosted
+            </span>
+          )}
+          {job.featured && !isBoosted && (
             <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
               Featured
             </span>

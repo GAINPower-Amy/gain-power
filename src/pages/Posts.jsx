@@ -19,9 +19,19 @@ export default function Posts() {
 
   const filtered = useMemo(() => {
     const pagePosts = allPosts.filter(p => p.tags?.some(t => t.toLowerCase() === "posts"));
-    if (!search) return pagePosts;
-    const q = search.toLowerCase();
-    return pagePosts.filter((p) => p.title?.toLowerCase().includes(q) || p.org_name?.toLowerCase().includes(q) || p.tags?.some((t) => t.toLowerCase().includes(q)));
+    
+    let filteredResults = pagePosts;
+    if (search) {
+      const q = search.toLowerCase();
+      filteredResults = pagePosts.filter((p) => p.title?.toLowerCase().includes(q) || p.org_name?.toLowerCase().includes(q) || p.tags?.some((t) => t.toLowerCase().includes(q)));
+    }
+    
+    return filteredResults.sort((a, b) => {
+      const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
+      const bBoosted = b.boosted_until && new Date(b.boosted_until) > new Date() ? 1 : 0;
+      if (aBoosted !== bBoosted) return bBoosted - aBoosted;
+      return new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date);
+    });
   }, [allPosts, search]);
 
   return (

@@ -1,17 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { Clock, Building2 } from "lucide-react";
+import { Clock, Building2, Zap } from "lucide-react";
 import moment from "moment";
 import SaveButton from "./SaveButton";
 import ReportModal from "./ReportModal";
 
 export default function PostCard({ post }) {
   const postUrl = createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`);
+  const isBoosted = post.boosted_until && new Date(post.boosted_until) > new Date();
+  
   return (
     <Link
       to={postUrl}
-      className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300"
+      className={`group block bg-white border ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : 'border-black/8'} rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300`}
     >
       {post.featured_image && (
         <div className="h-40 overflow-hidden">
@@ -25,6 +27,7 @@ export default function PostCard({ post }) {
       <div className="p-5">
         <div className="flex items-start justify-between gap-2">
           <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-2">
+            {isBoosted && <Zap className="w-3 h-3 inline mr-1 text-amber-500 fill-amber-500" />}
             {post.title}
           </h3>
           <SaveButton

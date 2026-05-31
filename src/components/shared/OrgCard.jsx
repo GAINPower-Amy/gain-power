@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, CheckCircle2, Heart, FolderPlus, Check, Calendar } from "lucide-react";
+import { MapPin, CheckCircle2, Heart, FolderPlus, Check, Calendar, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -146,8 +146,10 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     }
   };
 
+  const isBoosted = org.boosted_until && new Date(org.boosted_until) > new Date();
+
   return (
-    <div className="group block bg-white border border-slate-200 rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative">
+    <div className={`group block bg-white border ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : 'border-slate-200'} rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative`}>
       {user && (
         <div className="absolute top-3 left-3 z-20 flex gap-2">
           <DropdownMenu>
@@ -232,9 +234,14 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 {org.membership_plan === "large" ? "Premium+" : org.membership_plan === "medium" ? "Premium" : "Member"}
               </span>
             )}
-            {org.featured && (
+            {org.featured && !isBoosted && (
               <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
                 Featured Partner
+              </span>
+            )}
+            {isBoosted && (
+              <span className="text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200 px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm flex items-center gap-1">
+                <Zap className="w-3 h-3 fill-amber-500 text-amber-500" /> Boosted
               </span>
             )}
           </div>

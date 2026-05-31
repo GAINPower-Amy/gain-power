@@ -198,7 +198,12 @@ export default function Jobs() {
         );
       }
       return true;
-    }).sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    }).sort((a, b) => {
+      const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
+      const bBoosted = b.boosted_until && new Date(b.boosted_until) > new Date() ? 1 : 0;
+      if (aBoosted !== bBoosted) return bBoosted - aBoosted;
+      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+    });
   }, [internalJobs, search, selectedLocations, selectedEmploymentTypes, selectedTags, selectedJobFunctions, selectedOrgTypes, selectedSalaries]);
 
   return (
@@ -276,7 +281,7 @@ export default function Jobs() {
       {!user && (
         <div className="mb-10 bg-blue-50 border border-blue-100 rounded-xl p-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div>
-            <h3 className="font-semibold text-sm text-blue-900">Apply Faster & Get Discovered</h3>
+            <h3 className="font-semibold text-sm text-blue-900">Apply Faster &amp; Get Discovered</h3>
             <p className="text-xs text-blue-700 mt-1">Create your GAIN Power profile to stand out to employers and network with peers.</p>
           </div>
           <Button onClick={() => base44.auth.redirectToLogin()} className="shrink-0 bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full text-xs font-bold uppercase tracking-wider px-6">

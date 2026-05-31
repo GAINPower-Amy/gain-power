@@ -284,6 +284,10 @@ export default function Directory() {
     // Premium sorting - always prioritize paid members first
     const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
     result.sort((a, b) => {
+      const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
+      const bBoosted = b.boosted_until && new Date(b.boosted_until) > new Date() ? 1 : 0;
+      if (aBoosted !== bBoosted) return bBoosted - aBoosted;
+
       const aTier = membershipOrder[a.membership_plan] || 0;
       const bTier = membershipOrder[b.membership_plan] || 0;
       if (aTier !== bTier) return bTier - aTier;
@@ -415,13 +419,13 @@ export default function Directory() {
               onClick={() => { setTab("vendors"); setOrgType("all"); }}
               className={`flex-1 md:flex-none px-6 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${tab === "vendors" ? "bg-white shadow-sm text-[#144fd9] ring-1 ring-slate-200" : "text-slate-500 hover:text-slate-900"}`}
             >
-              Consultants & Vendors
+              Consultants &amp; Vendors
             </button>
             <button
               onClick={() => { setTab("orgs"); setOrgType("all"); }}
               className={`flex-1 md:flex-none px-6 py-2.5 rounded-lg text-sm font-semibold transition-all whitespace-nowrap ${tab === "orgs" ? "bg-white shadow-sm text-[#144fd9] ring-1 ring-slate-200" : "text-slate-500 hover:text-slate-900"}`}
             >
-              Organizations & Causes
+              Organizations &amp; Causes
             </button>
           </div>
 
