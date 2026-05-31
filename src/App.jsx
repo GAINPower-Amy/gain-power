@@ -184,6 +184,16 @@ const AuthenticatedApp = () => {
           {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
         </LayoutWrapper>
       } />
+      <Route path="/user/:slug" element={
+        <LayoutWrapper currentPageName="MemberProfileView">
+          {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
+      <Route path="/member/:slug" element={
+        <LayoutWrapper currentPageName="MemberProfileView">
+          {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
       <Route path="/job/:slug" element={
         <LayoutWrapper currentPageName="JobDetail">
           {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}

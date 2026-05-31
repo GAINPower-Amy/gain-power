@@ -9,5 +9,7 @@ export const getOrgUrl = (org) => {
 
 export const getMemberUrl = (profile) => {
   if (!profile) return '/MemberProfileView';
-  return profile.slug ? `/profile/${profile.slug}` : `/profile/${profile.id}`;
+  const isPaid = profile.membership_plan === 'individual_monthly' || profile.membership_plan === 'individual_annual';
+  const prefix = isPaid ? '/member' : '/user';
+  return profile.slug ? `${prefix}/${profile.slug}` : `${prefix}/${profile.id}`;
 };

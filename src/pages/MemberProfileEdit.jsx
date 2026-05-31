@@ -106,6 +106,7 @@ export default function MemberProfileEdit() {
     show_phone_to_connections: false,
     show_email_to_connections: false,
     resume_url: "",
+    slug: "",
   });
 
   const [skillsInput, setSkillsInput] = useState("");
@@ -285,6 +286,7 @@ export default function MemberProfileEdit() {
           show_phone_to_connections: ep.show_phone_to_connections || false,
           show_email_to_connections: ep.show_email_to_connections || false,
           resume_url: ep.resume_url || "",
+          slug: ep.slug || "",
         });
         setSkillsInput((ep.skills || []).join(", "));
         setAlternateEmailsInput((ep.alternate_emails || []).join(", "));
@@ -540,6 +542,13 @@ export default function MemberProfileEdit() {
           {/* Basic Info */}
           <div className="space-y-4">
             <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
+            <div>
+              <Label>Custom Username (Slug) <span className="text-black/30 font-normal">(optional)</span></Label>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="text-sm text-black/50">gainpower.app/{profile.membership_plan === 'individual_annual' || profile.membership_plan === 'individual_monthly' ? 'member' : 'user'}/</span>
+                <Input value={profile.slug} onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })} placeholder="e.g. yourname" className="rounded-lg flex-1" />
+              </div>
+            </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
                 <Label>Full Name <span className="text-red-500">*</span></Label>
