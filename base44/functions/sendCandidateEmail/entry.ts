@@ -9,9 +9,9 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { application_id, email_type } = await req.json();
+    const { application_id, email_type, template_id } = await req.json();
 
-    if (!application_id || !email_type) {
+    if (!application_id || (!email_type && !template_id)) {
       return Response.json({ error: 'Missing required fields' }, { status: 400 });
     }
 
@@ -34,7 +34,21 @@ Deno.serve(async (req) => {
     let subject = '';
     let body = '';
 
-    if (email_type === 'acknowledgement') {
+    if (template_id) {
+      const template = await base44.asServiceRole.entities.EmailTemplate.get(template_id);
+      if (!template) {
+        return Response.json({ error: 'Template not found' }, { status: 404 });
+      }
+      subject = template.subject
+        .replace(/{{candidate_name}}/g, candidate_name)
+        .replace(/{{job_title}}/g, job_title)
+        .replace(/{{org_name}}/g, org_name);
+      
+      body = template.body
+        .replace(/{{candidate_name}}/g, candidate_name)
+        .replace(/{{job_title}}/g, job_title)
+        .replace(/{{org_name}}/g, org_name);
+    } else if (email_type === 'acknowledgement') {
       subject = `Application Received: ${job_title} at ${org_name}`;
       body = `Hi ${candidate_name},
 

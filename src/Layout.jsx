@@ -12,7 +12,7 @@ import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper, FolderOpen
+  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper, FolderOpen, Mail
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -548,6 +548,13 @@ export default function Layout({ children, currentPageName }) {
                       <DropdownMenuItem asChild>
                         <Link to="/AdminAds" className="cursor-pointer flex items-center gap-2">
                           <Star className="w-4 h-4" /> Advertisements
+                        </Link>
+                      </DropdownMenuItem>
+                    )}
+                    {isAdmin && (
+                      <DropdownMenuItem asChild>
+                        <Link to="/AdminEmailTemplates" className="cursor-pointer flex items-center gap-2">
+                          <Mail className="w-4 h-4" /> Email Templates
                         </Link>
                       </DropdownMenuItem>
                     )}

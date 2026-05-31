@@ -6,16 +6,17 @@ import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
 import { Button } from "@/components/ui/button";
 
-export default function CandidateCard({ candidate, index }) {
+export default function CandidateCard({ candidate, index, templates = [] }) {
   const [sending, setSending] = useState(false);
 
-  const handleSendEmail = async (emailType) => {
+  const handleSendEmail = async (emailType, templateId = null) => {
     setSending(true);
     const toastId = toast.loading("Sending email...");
     try {
       await base44.functions.invoke("sendCandidateEmail", {
         application_id: candidate.id,
-        email_type: emailType
+        email_type: emailType,
+        template_id: templateId
       });
       toast.success("Email sent successfully!", { id: toastId });
     } catch (e) {
@@ -46,6 +47,12 @@ export default function CandidateCard({ candidate, index }) {
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-56">
                 <div className="px-2 py-1.5 text-xs font-semibold text-black/50 uppercase tracking-wider">Automated Outreach</div>
+                {templates.map(tmpl => (
+                  <DropdownMenuItem key={tmpl.id} onClick={() => handleSendEmail(null, tmpl.id)} className="cursor-pointer text-xs">
+                    <Send className="w-3 h-3 mr-2 text-purple-500" /> {tmpl.name}
+                  </DropdownMenuItem>
+                ))}
+                {templates.length > 0 && <div className="h-px bg-black/10 my-1 mx-2" />}
                 <DropdownMenuItem onClick={() => handleSendEmail("acknowledgement")} className="cursor-pointer text-xs">
                   <Send className="w-3 h-3 mr-2" /> Send Acknowledgement
                 </DropdownMenuItem>

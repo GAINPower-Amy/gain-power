@@ -14,15 +14,19 @@ const STATUSES = [
 
 export default function KanbanBoard({ jobId, orgId }) {
   const [applications, setApplications] = useState({});
+  const [templates, setTemplates] = useState([]);
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    loadApplications();
+    loadData();
   }, [jobId]);
 
-  const loadApplications = async () => {
+  const loadData = async () => {
     setLoading(true);
-    const apps = await base44.entities.JobApplication.filter({ job_id: jobId, org_id: orgId });
+    const [apps, tmpls] = await Promise.all([
+      base44.entities.JobApplication.filter({ job_id: jobId, org_id: orgId }),
+      base44.entities.EmailTemplate.list()
+    ]);
     
     const grouped = {};
     STATUSES.forEach(s => { grouped[s.key] = []; });
@@ -33,6 +37,7 @@ export default function KanbanBoard({ jobId, orgId }) {
     });
     
     setApplications(grouped);
+    setTemplates(tmpls);
     setLoading(false);
   };
 
@@ -81,7 +86,7 @@ export default function KanbanBoard({ jobId, orgId }) {
                   style={{ minHeight: "400px" }}
                 >
                   {applications[status.key]?.map((app, idx) => (
-                    <CandidateCard key={app.id} candidate={app} index={idx} />
+                    <CandidateCard key={app.id} candidate={app} index={idx} templates={templates} />
                   ))}
                   {provided.placeholder}
                 </div>
