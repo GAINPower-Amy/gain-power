@@ -186,6 +186,7 @@ export default function MemberProfileView() {
 
   const isOwnProfile = user?.email === profile?.user_email;
   const memberOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
+  const isFounder = profile?.user_email === "amy@gainpower.org" || profile?.user_email === "amy@apcampaigns.com" || profile?.alternate_emails?.includes("amy@gainpower.org");
   const values = Object.entries(VALUES_LABELS).filter(([key]) => profile?.[key]);
 
   if (isLoading) {
@@ -232,13 +233,13 @@ export default function MemberProfileView() {
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
             {/* Cover Image Placeholder */}
             <div className="h-32 sm:h-48 bg-black relative">
-              <img src="https://images.unsplash.com/photo-1579548122080-c35fd6820ceb?q=80&w=2940&auto=format&fit=crop" alt="Cover" className="w-full h-full object-cover opacity-40 mix-blend-overlay grayscale" />
+              <img src="https://images.unsplash.com/photo-1579548122080-c35fd6820ceb?q=80&amp;w=2940&amp;auto=format&amp;fit=crop" alt="Cover" className="w-full h-full object-cover opacity-40 mix-blend-overlay grayscale" />
               <div className="absolute inset-0 bg-gradient-to-r from-[#12ccf7]/30 via-transparent to-[#eb00b0]/30"></div>
             </div>
             
             <div className="px-6 pb-6 relative">
               <div className="flex justify-between items-start mb-4">
-                <div className="w-32 h-32 rounded-full border-4 border-white bg-slate-100 overflow-hidden -mt-16 z-10 flex items-center justify-center">
+                <div className={`w-32 h-32 rounded-full border-4 ${isFounder ? 'border-[#bffa30] shadow-[0_0_15px_rgba(191,250,48,0.5)]' : 'border-white'} bg-slate-100 overflow-hidden -mt-16 z-10 flex items-center justify-center`}>
                   {profile.headshot
                     ? <img src={profile.headshot} alt={profile.full_name} className="w-full h-full object-cover" />
                     : <span className="text-4xl font-bold text-slate-300">{profile.full_name?.[0]}</span>}
@@ -267,9 +268,14 @@ export default function MemberProfileView() {
               
               {/* Info */}
               <div>
-                <div className="flex items-center gap-2 mb-1">
+                <div className="flex items-center flex-wrap gap-2 mb-1">
                   <h1 className="text-2xl font-bold">{profile.full_name}</h1>
                   {profile.pronouns && <span className="text-sm text-slate-500">({profile.pronouns})</span>}
+                  {isFounder && (
+                    <span className="bg-gradient-to-r from-[#12ccf7] to-[#eb00b0] text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md ml-2 flex items-center gap-1.5">
+                      <Zap className="w-3 h-3 text-[#bffa30]" /> Founder &amp; Creator
+                    </span>
+                  )}
                   {badges.length > 0 && (
                     <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200 ml-2">
                       {badges.length} Badge{badges.length !== 1 ? "s" : ""}
@@ -349,7 +355,7 @@ export default function MemberProfileView() {
                 {profile.gain_looking_for && (
                   <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm">
                     <p className="text-[10px] font-black uppercase tracking-widest text-[#144fd9] mb-2 flex items-center gap-1.5">
-                      <Target className="w-3 h-3" /> Seeking to build & GAIN power
+                      <Target className="w-3 h-3" /> Seeking to build &amp; GAIN power
                     </p>
                     <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gain_looking_for}</p>
                   </div>
@@ -412,11 +418,31 @@ export default function MemberProfileView() {
             </div>
           )}
 
+          {/* Founder Welcome Message */}
+          {isFounder && (
+            <div className="bg-[#1a1a1a] rounded-xl p-8 relative overflow-hidden text-white shadow-lg border border-black/20">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#12ccf7] via-[#eb00b0] to-transparent opacity-20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+              <div className="relative z-10">
+                <h2 className="text-2xl font-black mb-4 flex items-center gap-3">
+                  <span className="text-[#bffa30]">A Note from the Founder</span>
+                </h2>
+                <p className="text-white/80 leading-relaxed text-lg mb-6">
+                  "Welcome to GAIN Power! I built this platform to empower democracy and elevate the leadership of progressive professionals. Whether you're here to find your next role, hire incredible talent, or connect with fellow advocates—I'm thrilled you're part of our community. Let's build power together."
+                </p>
+                <div className="flex gap-4">
+                  <a href="mailto:amy@gainpower.org" className="inline-flex items-center gap-2 text-sm font-bold bg-[#12ccf7] text-black px-5 py-2.5 rounded-full hover:bg-white transition-colors">
+                    <Mail className="w-4 h-4" /> Email Me
+                  </a>
+                </div>
+              </div>
+            </div>
+          )}
+
           {/* Involvement Card */}
           {profile.democracy_involvement && (
             <div className="bg-white rounded-xl border border-slate-200 p-6 relative overflow-hidden">
               <div className="absolute top-0 left-0 w-1 h-full bg-[#eb00b0]"></div>
-              <h2 className="text-xl font-bold mb-4 text-[#1a1a1a]">Involvement in Democracy & Advocacy</h2>
+              <h2 className="text-xl font-bold mb-4 text-[#1a1a1a]">Involvement in Democracy &amp; Advocacy</h2>
               <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap"><TextWithMentions text={profile.democracy_involvement} /></p>
             </div>
           )}
@@ -424,7 +450,7 @@ export default function MemberProfileView() {
           {/* Experience / Pages (Using memberOrgs for this) */}
           {memberOrgs.length > 0 && (
             <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-xl font-bold mb-4">Experience & Organizations</h2>
+              <h2 className="text-xl font-bold mb-4">Experience &amp; Organizations</h2>
               <div className="space-y-6">
                 {memberOrgs.map((org, index) => (
                   <div key={org.id} className={`flex gap-4 ${index !== memberOrgs.length - 1 ? 'border-b border-slate-100 pb-6' : ''}`}>
