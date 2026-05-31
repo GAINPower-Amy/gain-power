@@ -409,117 +409,145 @@ export default function Layout({ children, currentPageName }) {
                       <ChevronDown className="w-3 h-3 opacity-50" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="min-w-[200px]">
-                    <DropdownMenuLabel className="text-xs font-bold uppercase tracking-wider text-black/50">My Account</DropdownMenuLabel>
-                    <DropdownMenuItem asChild>
-                      <Link to="/UserDashboard" className="cursor-pointer flex items-center gap-2">
-                        <User className="w-4 h-4" /> My Dashboard
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/CandidateProfile" className="cursor-pointer flex items-center gap-2">
-                        <User className="w-4 h-4" /> Profile &amp; Bookmarks
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/MySessions" className="cursor-pointer flex items-center gap-2">
-                        <Calendar className="w-4 h-4" /> Sessions &amp; Advising
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/MyConnections" className="cursor-pointer flex items-center gap-2">
-                        <Users className="w-4 h-4" /> My Network
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/MembershipManagement" className="cursor-pointer flex items-center gap-2">
-                        <Crown className="w-4 h-4" /> Membership
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/MyDigitalProducts" className="cursor-pointer flex items-center gap-2">
-                        <BookOpen className="w-4 h-4" /> Tools &amp; Resources
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/MyTickets" className="cursor-pointer flex items-center gap-2">
-                        <Ticket className="w-4 h-4" /> My Tickets
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/Referral" className="cursor-pointer flex items-center gap-2">
-                        <Share2 className="w-4 h-4" /> Refer &amp; Earn
-                      </Link>
-                    </DropdownMenuItem>
-                    <DropdownMenuItem asChild>
-                      <Link to="/UserSettings" className="cursor-pointer flex items-center gap-2">
-                        <Settings className="w-4 h-4" /> Settings
-                      </Link>
-                    </DropdownMenuItem>
-                    
-                    {isAdmin && (
-                      <>
-                        <DropdownMenuSeparator />
-                        <DropdownMenuLabel className="text-xs font-bold uppercase tracking-wider text-black/50">Admin Center</DropdownMenuLabel>
-                        
-                        <DropdownMenuItem asChild>
-                          <Link to="/AdminDashboard" className="cursor-pointer flex items-center gap-2">
-                            <Settings className="w-4 h-4" /> Admin Dashboard
+                  <DropdownMenuContent align="end" className="w-[700px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
+                    <div className="grid grid-cols-2 gap-8">
+                      <div>
+                        <h3 className="font-bold text-sm text-black mb-4">My Account</h3>
+                        <div className="space-y-4">
+                          <Link to="/UserDashboard" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition-colors">
+                              <User className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors">My Dashboard</h4>
+                              <p className="text-xs text-black/50">Overview of your activity</p>
+                            </div>
                           </Link>
-                        </DropdownMenuItem>
+                          
+                          <Link to="/CandidateProfile" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
+                              <Bookmark className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Profile &amp; Bookmarks</h4>
+                              <p className="text-xs text-black/50">Manage your saved items</p>
+                            </div>
+                          </Link>
 
-                        <DropdownMenuSub>
-                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
-                            <Users className="w-4 h-4" /> CRM &amp; Users
-                          </DropdownMenuSubTrigger>
-                          <DropdownMenuPortal>
-                            <DropdownMenuSubContent>
-                              <DropdownMenuItem asChild><Link to="/AdminMembers" className="cursor-pointer">Member CRM</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminOrgs" className="cursor-pointer">Org CRM</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminOrgEnricher" className="cursor-pointer text-purple-600 font-medium"><Sparkles className="w-4 h-4 mr-2" /> AI Org Builder</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
-                            </DropdownMenuSubContent>
-                          </DropdownMenuPortal>
-                        </DropdownMenuSub>
+                          <Link to="/MyConnections" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-amber-50 text-amber-600 rounded-lg group-hover:bg-amber-100 transition-colors">
+                              <Users className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-amber-600 transition-colors">My Network</h4>
+                              <p className="text-xs text-black/50">View your connections</p>
+                            </div>
+                          </Link>
 
-                        <DropdownMenuSub>
-                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
-                            <Newspaper className="w-4 h-4" /> Content &amp; Site
-                          </DropdownMenuSubTrigger>
-                          <DropdownMenuPortal>
-                            <DropdownMenuSubContent>
-                              <DropdownMenuItem asChild><Link to="/AdminHomepage" className="cursor-pointer">Front Page Curation</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminDigitalResources" className="cursor-pointer">Tools &amp; Resources</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminAds" className="cursor-pointer">Advertisements</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminBadges" className="cursor-pointer">Badges</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminPolls" className="cursor-pointer">Polls</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminEmailTemplates" className="cursor-pointer">Email Templates</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminEcosystemGaps" className="cursor-pointer">Ecosystem Gaps</Link></DropdownMenuItem>
-                            </DropdownMenuSubContent>
-                          </DropdownMenuPortal>
-                        </DropdownMenuSub>
+                          <Link to="/MySessions" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-purple-50 text-purple-600 rounded-lg group-hover:bg-purple-100 transition-colors">
+                              <Calendar className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-purple-600 transition-colors">Sessions &amp; Advising</h4>
+                              <p className="text-xs text-black/50">Manage your mentorship</p>
+                            </div>
+                          </Link>
+                          
+                          <Link to="/MyDigitalProducts" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-pink-50 text-pink-600 rounded-lg group-hover:bg-pink-100 transition-colors">
+                              <BookOpen className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-pink-600 transition-colors">Tools &amp; Resources</h4>
+                              <p className="text-xs text-black/50">Your digital products</p>
+                            </div>
+                          </Link>
+                        </div>
+                      </div>
 
-                        <DropdownMenuSub>
-                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
-                            <Shield className="w-4 h-4" /> System &amp; Security
-                          </DropdownMenuSubTrigger>
-                          <DropdownMenuPortal>
-                            <DropdownMenuSubContent>
-                              <DropdownMenuItem asChild><Link to="/AdminAccessCodes" className="cursor-pointer">Access Control</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminDomainAllowlist" className="cursor-pointer">Domain Allowlist</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminSpamLog" className="cursor-pointer">Spam Log</Link></DropdownMenuItem>
-                              <DropdownMenuItem asChild><Link to="/AdminFeedback" className="cursor-pointer">Feedback &amp; Reports</Link></DropdownMenuItem>
-                            </DropdownMenuSubContent>
-                          </DropdownMenuPortal>
-                        </DropdownMenuSub>
-                      </>
-                    )}
+                      <div className="border-l border-black/5 pl-8">
+                        <h3 className="font-bold text-sm text-black mb-4">Settings &amp; More</h3>
+                        <div className="space-y-4">
+                          <Link to="/MembershipManagement" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Crown className="w-4 h-4" /> Membership</h4>
+                          </Link>
+                          
+                          <Link to="/MyTickets" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Ticket className="w-4 h-4" /> My Tickets</h4>
+                          </Link>
+                          
+                          <Link to="/Referral" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Share2 className="w-4 h-4" /> Refer &amp; Earn</h4>
+                          </Link>
 
-                    <DropdownMenuSeparator />
-                    <DropdownMenuItem onClick={() => base44.auth.logout()} className="cursor-pointer flex items-center gap-2 text-red-500">
-                      <LogOut className="w-4 h-4" /> Sign Out
-                    </DropdownMenuItem>
+                          <Link to="/UserSettings" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Settings className="w-4 h-4" /> Settings</h4>
+                          </Link>
+
+                          {isAdmin && (
+                            <div className="pt-4 border-t border-black/5 mt-4">
+                              <h3 className="font-bold text-sm text-black mb-4 flex items-center gap-2"><Shield className="w-4 h-4" /> Admin Center</h3>
+                              <div className="space-y-3">
+                                <Link to="/AdminDashboard" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Admin Dashboard</Link>
+                                
+                                <DropdownMenuSub>
+                                  <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">
+                                    CRM &amp; Users
+                                  </DropdownMenuSubTrigger>
+                                  <DropdownMenuPortal>
+                                    <DropdownMenuSubContent>
+                                      <DropdownMenuItem asChild><Link to="/AdminMembers" className="cursor-pointer">Member CRM</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminOrgs" className="cursor-pointer">Org CRM</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminOrgEnricher" className="cursor-pointer text-purple-600 font-medium"><Sparkles className="w-4 h-4 mr-2" /> AI Org Builder</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
+                                    </DropdownMenuSubContent>
+                                  </DropdownMenuPortal>
+                                </DropdownMenuSub>
+
+                                <DropdownMenuSub>
+                                  <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">
+                                    Content &amp; Site
+                                  </DropdownMenuSubTrigger>
+                                  <DropdownMenuPortal>
+                                    <DropdownMenuSubContent>
+                                      <DropdownMenuItem asChild><Link to="/AdminHomepage" className="cursor-pointer">Front Page Curation</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminDigitalResources" className="cursor-pointer">Tools &amp; Resources</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminAds" className="cursor-pointer">Advertisements</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminBadges" className="cursor-pointer">Badges</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminPolls" className="cursor-pointer">Polls</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminEmailTemplates" className="cursor-pointer">Email Templates</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminEcosystemGaps" className="cursor-pointer">Ecosystem Gaps</Link></DropdownMenuItem>
+                                    </DropdownMenuSubContent>
+                                  </DropdownMenuPortal>
+                                </DropdownMenuSub>
+
+                                <DropdownMenuSub>
+                                  <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">
+                                    System &amp; Security
+                                  </DropdownMenuSubTrigger>
+                                  <DropdownMenuPortal>
+                                    <DropdownMenuSubContent>
+                                      <DropdownMenuItem asChild><Link to="/AdminAccessCodes" className="cursor-pointer">Access Control</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminDomainAllowlist" className="cursor-pointer">Domain Allowlist</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminSpamLog" className="cursor-pointer">Spam Log</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminFeedback" className="cursor-pointer">Feedback &amp; Reports</Link></DropdownMenuItem>
+                                    </DropdownMenuSubContent>
+                                  </DropdownMenuPortal>
+                                </DropdownMenuSub>
+                              </div>
+                            </div>
+                          )}
+
+                          <div className="pt-4 border-t border-black/5">
+                            <button onClick={() => base44.auth.logout()} className="text-sm font-semibold text-red-500 hover:text-red-600 flex items-center gap-1 transition-colors">
+                              <LogOut className="w-4 h-4" /> Sign Out
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
