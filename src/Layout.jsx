@@ -393,6 +393,7 @@ export default function Layout({ children, currentPageName }) {
 
             {/* Right Side */}
             <div className="flex items-center gap-2">
+              <ThemeToggle />
               <Link to="/Join" className="hidden lg:flex items-center justify-center px-5 py-2 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider rounded-full hover:bg-[#12ccf7]/90 transition-colors">
                 Join
               </Link>
@@ -562,7 +563,6 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <ThemeToggle />
               <button
                 onClick={() => setSearchOpen(!searchOpen)}
                 className="p-2 rounded-full hover:bg-black/5 transition-colors"
