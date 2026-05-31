@@ -2,13 +2,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
-import { Briefcase, Building2, User, CheckCircle2, ArrowRight } from "lucide-react";
+import { Briefcase, Building2, User, CheckCircle2, ArrowRight, Check, Minus } from "lucide-react";
 
 export default function RateSheet() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="text-center mb-16">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">2026 Commercial Offerings & Rate Sheet</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">2026 Commercial Offerings &amp; Rate Sheet</h1>
         <p className="text-black/50 mt-3 max-w-xl mx-auto">
           Review our current pricing for memberships, job board products, and organizational features.
         </p>
@@ -45,7 +45,7 @@ export default function RateSheet() {
                 <li className="flex gap-2 text-sm items-center"><CheckCircle2 className="w-4 h-4 text-green-500" /> Featured placement</li>
                 <li className="flex gap-2 text-sm items-center"><CheckCircle2 className="w-4 h-4 text-green-500" /> Newsletter feature (31K+)</li>
                 <li className="flex gap-2 text-sm items-center"><CheckCircle2 className="w-4 h-4 text-green-500" /> Social promotion (50K+)</li>
-                <li className="flex gap-2 text-sm items-center"><CheckCircle2 className="w-4 h-4 text-green-500" /> Shared on Substack & Google Group</li>
+                <li className="flex gap-2 text-sm items-center"><CheckCircle2 className="w-4 h-4 text-green-500" /> Shared on Substack &amp; Google Group</li>
               </ul>
             </div>
           </div>
@@ -87,6 +87,45 @@ export default function RateSheet() {
             </div>
           </div>
 
+          {/* Feature Comparison Table */}
+          <div className="mb-8 overflow-x-auto border border-black/10 rounded-2xl shadow-sm">
+            <table className="w-full text-sm text-left border-collapse min-w-[600px]">
+              <thead className="bg-slate-50">
+                <tr className="border-b border-black/10">
+                  <th className="py-4 px-6 font-bold text-black/60 w-2/5">Features &amp; Benefits</th>
+                  <th className="py-4 px-6 font-bold text-center">Tier 1</th>
+                  <th className="py-4 px-6 font-bold text-center">Tier 2</th>
+                  <th className="py-4 px-6 font-bold text-center">Tier 3</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/5 bg-white">
+                {[
+                  { name: "Directory Placement", t1: "Standard", t2: "Premium", t3: "Maximum Exposure" },
+                  { name: "Portfolio Builder", t1: true, t2: true, t3: true },
+                  { name: "Client Testimonials", t1: true, t2: true, t3: true },
+                  { name: "Direct Lead Messaging", t1: true, t2: true, t3: true },
+                  { name: "Included Job Postings", t1: "2 / year", t2: "10 / year", t3: "Unlimited" },
+                  { name: "Newsletter Highlights", t1: false, t2: "1 / year", t3: "4 / year" },
+                  { name: "Social Media Promotion", t1: false, t2: true, t3: "Priority Campaigns" },
+                  { name: "Dedicated Account Manager", t1: false, t2: false, t3: true },
+                ].map((feature, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="py-4 px-6 font-medium text-black/80">{feature.name}</td>
+                    <td className="py-4 px-6 text-center">
+                      {typeof feature.t1 === "boolean" ? (feature.t1 ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />) : <span className="text-black/70 font-medium whitespace-nowrap">{feature.t1}</span>}
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      {typeof feature.t2 === "boolean" ? (feature.t2 ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />) : <span className="text-black/70 font-medium whitespace-nowrap">{feature.t2}</span>}
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      {typeof feature.t3 === "boolean" ? (feature.t3 ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />) : <span className="text-black/70 font-medium whitespace-nowrap">{feature.t3}</span>}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
           <div className="flex justify-end border-t border-black/5 pt-6">
             <Link to={createPageUrl("OrgDashboard")}>
               <Button variant="outline" className="rounded-full gap-2">Manage Org Membership <ArrowRight className="w-4 h-4" /></Button>
@@ -113,7 +152,7 @@ export default function RateSheet() {
               <ul className="space-y-2 mb-6 text-sm text-black/70">
                 <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Member-only resources</li>
                 <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Community networking</li>
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Newsletter & updates</li>
+                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Newsletter &amp; updates</li>
               </ul>
             </div>
             <div className="border border-black/10 rounded-2xl p-6">
