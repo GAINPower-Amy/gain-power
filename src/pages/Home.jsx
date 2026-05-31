@@ -16,13 +16,14 @@ export default function Home() {
 
   // Initialize with a random video on load
   useEffect(() => {
-    setCurrentVideoIndex(Math.floor(Math.random() * 2)); // 2 is the length of heroVideos
+    setCurrentVideoIndex(Math.floor(Math.random() * 3)); // 3 is the length of heroVideos
   }, []);
   const videoRef = useRef(null);
 
   const heroVideos = [
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/1289b8cae_IMG_15231.mov",
-    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov"
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/934510043_IMG_6154.mov"
   ];
 
   const handleVideoEnded = () => {
