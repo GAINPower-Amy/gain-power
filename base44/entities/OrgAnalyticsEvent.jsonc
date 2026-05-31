@@ -11,11 +11,17 @@
         "view",
         "website_click",
         "donate_click",
-        "apply_click"
+        "apply_click",
+        "job_view",
+        "job_apply_click"
       ]
     },
     "user_email": {
       "type": "string"
+    },
+    "target_id": {
+      "type": "string",
+      "description": "ID of the specific job, post, or event"
     }
   },
   "required": [
