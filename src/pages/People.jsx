@@ -9,6 +9,7 @@ import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
 import PeopleMap from "@/components/people/PeopleMap";
+import DirectoryOnboardingWizard from "../components/directory/DirectoryOnboardingWizard";
 
 const VALUES_FILTERS = [
   { key: "values_pro_democracy", label: "Pro-Democracy" },
@@ -139,6 +140,12 @@ export default function People() {
         </Link>
       </div>
     );
+  }
+
+  const completionData = myProfile ? calculateProfileCompletion(myProfile) : { score: 0, missing: [] };
+
+  if (user && myProfile && completionData.score < 100 && user?.role !== 'admin') {
+    return <DirectoryOnboardingWizard profile={myProfile} completionData={completionData} onComplete={() => window.location.reload()} />;
   }
 
   return (
