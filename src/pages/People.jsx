@@ -288,7 +288,7 @@ export default function People() {
             const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
             const isFounder = member.user_email === "amy@gainpower.org" || member.user_email === "amy@apcampaigns.com" || member.alternate_emails?.includes("amy@gainpower.org");
             return (
-            <Link key={member.id} to={`/profile/${encodeURIComponent(member.user_email)}`}>
+            <Link key={member.id} to={member.slug ? `/profile/${member.slug}` : `/profile/${member.id}`}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
                   <div className="relative shrink-0">

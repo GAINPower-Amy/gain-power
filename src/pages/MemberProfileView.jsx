@@ -65,13 +65,17 @@ export default function MemberProfileView() {
   const { data: profile, isLoading } = useQuery({
     queryKey: ["member-profile", slug, profileId],
     queryFn: async () => {
-      // Try slug first (user_email), fallback to id
       let r = [];
       if (slug && slug !== "MemberProfileView") {
-        r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
+        r = await base44.entities.MemberProfile.filter({ slug: slug, status: "approved" });
+        if (r.length === 0 && slug.includes('@')) {
+           r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
+        }
       }
-      if (r.length === 0 && profileId) {
-        r = await base44.entities.MemberProfile.filter({ id: profileId, status: "approved" });
+      if (r.length === 0 && (profileId || slug)) {
+        try {
+          r = await base44.entities.MemberProfile.filter({ id: profileId || slug, status: "approved" });
+        } catch(e) {}
       }
       return r[0];
     },

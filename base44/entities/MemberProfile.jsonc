@@ -12,6 +12,10 @@
       },
       "description": "Other email addresses associated with this member"
     },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug for the profile"
+    },
     "full_name": {
       "type": "string"
     },
