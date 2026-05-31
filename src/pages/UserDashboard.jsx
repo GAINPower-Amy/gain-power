@@ -18,12 +18,17 @@ import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import MyLists from "../components/dashboard/MyLists";
 import NextStepsWidget from "../components/dashboard/NextStepsWidget";
+import { MessageSquare } from "lucide-react";
+import ConversationList from "../components/messages/ConversationList";
+import { useNavigate } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 
 export default function UserDashboard() {
   const urlParams = new URLSearchParams(window.location.search);
   const defaultTab = urlParams.get("tab") || "follows";
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
+  const navigate = useNavigate();
 
   useEffect(() => {
     (async () => {
@@ -97,6 +102,26 @@ export default function UserDashboard() {
     },
     enabled: !!user,
   });
+
+  const queryClient = useQueryClient();
+  const { data: allConversations = [] } = useQuery({
+    queryKey: ["user-conversations", user?.email],
+    queryFn: () => base44.entities.Conversation.filter({}),
+    enabled: !!user,
+    refetchInterval: 15000,
+  });
+
+  useEffect(() => {
+    if (!user) return;
+    const unsub = base44.entities.Message.subscribe(() => {
+      queryClient.invalidateQueries({ queryKey: ["user-conversations", user.email] });
+    });
+    return () => unsub();
+  }, [user]);
+  
+  const myConversations = allConversations.filter(
+    (c) => c.participant_emails?.includes(user?.email) && !c.archived_by?.includes(user?.email)
+  ).sort((a, b) => new Date(b.last_message_at || b.created_date) - new Date(a.last_message_at || a.created_date));
 
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["all-orgs-for-dash"],
@@ -236,6 +261,9 @@ export default function UserDashboard() {
           <TabsTrigger value="lists" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <FolderOpen className="w-4 h-4 mr-1.5" /> My Lists
           </TabsTrigger>
+          <TabsTrigger value="inbox" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <MessageSquare className="w-4 h-4 mr-1.5" /> Inbox ({myConversations.length})
+          </TabsTrigger>
           <TabsTrigger value="follows" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Heart className="w-4 h-4 mr-1.5" /> Following ({followedOrgs.length})
           </TabsTrigger>
@@ -275,6 +303,37 @@ export default function UserDashboard() {
 
         <TabsContent value="lists" className="py-6">
           <MyLists userEmail={user.email} />
+        </TabsContent>
+
+        <TabsContent value="inbox" className="py-6">
+          <div className="bg-white border border-black/10 rounded-xl overflow-hidden">
+            <div className="p-4 border-b border-black/10 flex items-center justify-between">
+              <div>
+                <h3 className="font-bold text-lg">Recent Messages</h3>
+                <p className="text-sm text-black/50">Your active conversations</p>
+              </div>
+              <Button onClick={() => navigate('/Messages')} variant="outline" size="sm">
+                View All Messages
+              </Button>
+            </div>
+            <div className="max-h-[400px] overflow-y-auto">
+              <ConversationList
+                conversations={myConversations.slice(0, 5)}
+                selectedId={null}
+                onSelect={(convo) => navigate(`/Messages?conversation_id=${convo.id}`)}
+                currentUserEmail={user.email}
+                unreadMap={{}} // Minimal version for dashboard
+                showArchived={false}
+                onToggleArchive={() => {}} // Disabled in mini-view
+              />
+              {myConversations.length === 0 && (
+                <div className="p-8 text-center text-black/40">
+                  <MessageSquare className="w-12 h-12 mx-auto mb-3 opacity-20" />
+                  <p>No messages yet. Reach out to someone to start networking!</p>
+                </div>
+              )}
+            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="follows" className="py-6">
