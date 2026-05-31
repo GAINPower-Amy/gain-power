@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Search, MapPin, SlidersHorizontal, X } from "lucide-react";
+import { Search, MapPin, SlidersHorizontal, X, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
@@ -286,12 +286,13 @@ export default function People() {
             const isMe = user && user.email === member.user_email;
             const completion = isMe ? calculateProfileCompletion(member).score : null;
             const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
+            const isFounder = member.user_email === "amy@gainpower.org" || member.user_email === "amy@apcampaigns.com" || member.alternate_emails?.includes("amy@gainpower.org");
             return (
             <Link key={member.id} to={`/profile/${encodeURIComponent(member.user_email)}`}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
                   <div className="relative shrink-0">
-                    <div className="w-12 h-12 rounded-full bg-black/5 overflow-hidden flex items-center justify-center relative z-10 border-2 border-white">
+                    <div className={`w-12 h-12 rounded-full bg-black/5 overflow-hidden flex items-center justify-center relative z-10 border-2 ${isFounder ? 'border-[#bffa30] shadow-[0_0_10px_rgba(191,250,48,0.5)]' : 'border-white'}`}>
                       {member.headshot
                         ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
                         : <span className="text-lg font-bold text-black/15">{member.full_name?.[0]}</span>}
@@ -306,6 +307,11 @@ export default function People() {
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
                       <p className="font-semibold text-sm truncate">{member.full_name}</p>
+                      {isFounder && (
+                        <span className="bg-gradient-to-r from-[#12ccf7] to-[#eb00b0] text-white text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full shadow-sm flex items-center gap-1 shrink-0">
+                          <Zap className="w-2.5 h-2.5 text-[#bffa30]" /> Founder
+                        </span>
+                      )}
                       {memberBadges.length > 0 && (
                         <span className="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-full border border-amber-200">
                           {memberBadges.length} 🏅
