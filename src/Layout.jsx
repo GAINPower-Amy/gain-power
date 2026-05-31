@@ -409,10 +409,19 @@ export default function Layout({ children, currentPageName }) {
                       <ChevronDown className="w-3 h-3 opacity-50" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="w-[700px] p-6 bg-white shadow-xl rounded-xl border border-black/10">
-                    <div className="grid grid-cols-2 gap-8">
-                      <div>
-                        <h3 className="font-bold text-sm text-black mb-4">My Account</h3>
+                  <DropdownMenuContent align="end" className="w-[750px] p-0 overflow-hidden bg-white shadow-xl rounded-xl border border-black/10">
+                    <div className="flex">
+                      <div className="w-[30%] bg-slate-900 relative hidden sm:block">
+                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&amp;w=600&amp;auto=format&amp;fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
+                        <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/90 via-black/40 to-transparent" />
+                        <div className="relative p-6 h-full flex flex-col justify-end">
+                          <h3 className="text-white font-black text-xl leading-tight uppercase">Your Workspace</h3>
+                          <p className="text-white/90 font-medium text-xs mt-2">Manage your profile, network, and settings.</p>
+                        </div>
+                      </div>
+                      <div className="w-full sm:w-[70%] p-6 grid grid-cols-2 gap-6">
+                        <div>
+                          <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">My Account</h3>
                         <div className="space-y-4">
                           <Link to="/UserDashboard" className="flex items-start gap-3 group">
                             <div className="p-2 bg-blue-50 text-blue-600 rounded-lg group-hover:bg-blue-100 transition-colors">
@@ -466,8 +475,8 @@ export default function Layout({ children, currentPageName }) {
                         </div>
                       </div>
 
-                      <div className="border-l border-black/5 pl-8">
-                        <h3 className="font-bold text-sm text-black mb-4">Settings &amp; More</h3>
+                      <div className="border-l border-black/5 pl-6">
+                        <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">Settings &amp; More</h3>
                         <div className="space-y-4">
                           <Link to="/MembershipManagement" className="block group">
                             <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Crown className="w-4 h-4" /> Membership</h4>
@@ -548,6 +557,7 @@ export default function Layout({ children, currentPageName }) {
                         </div>
                       </div>
                     </div>
+                  </div>
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
