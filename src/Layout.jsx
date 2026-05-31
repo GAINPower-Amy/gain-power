@@ -506,9 +506,10 @@ export default function Layout({ children, currentPageName }) {
                                   </DropdownMenuSubTrigger>
                                   <DropdownMenuPortal>
                                     <DropdownMenuSubContent>
+                                      <DropdownMenuItem asChild><Link to="/AdminOrgEnricher" className="cursor-pointer text-purple-600 font-bold bg-purple-50"><Sparkles className="w-4 h-4 mr-2" /> AI Org Builder</Link></DropdownMenuItem>
+                                      <DropdownMenuSeparator />
                                       <DropdownMenuItem asChild><Link to="/AdminMembers" className="cursor-pointer">Member CRM</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminOrgs" className="cursor-pointer">Org CRM</Link></DropdownMenuItem>
-                                      <DropdownMenuItem asChild><Link to="/AdminOrgEnricher" className="cursor-pointer text-purple-600 font-medium"><Sparkles className="w-4 h-4 mr-2" /> AI Org Builder</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
                                     </DropdownMenuSubContent>
