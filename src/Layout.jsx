@@ -274,7 +274,7 @@ export default function Layout({ children, currentPageName }) {
                                 </div>
                                 <div>
                                   <h4 className="text-sm font-semibold text-black group-hover:text-[#eb00b0] transition-colors">Coaching</h4>
-                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">Manage mentorship sessions</p>
+                                  <p className="text-[10px] text-black/50 leading-tight mt-0.5">Manage career advising sessions</p>
                                 </div>
                               </Link>
                             </div>
@@ -460,7 +460,7 @@ export default function Layout({ children, currentPageName }) {
                             </div>
                             <div>
                               <h4 className="text-sm font-semibold text-black group-hover:text-purple-600 transition-colors">Sessions &amp; Advising</h4>
-                              <p className="text-xs text-black/50">Manage your mentorship</p>
+                              <p className="text-xs text-black/50">Manage your career advising</p>
                             </div>
                           </Link>
                           

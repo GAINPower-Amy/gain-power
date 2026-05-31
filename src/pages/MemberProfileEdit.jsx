@@ -46,7 +46,7 @@ const HERE_TO_OPTIONS = [
   { value: "hiring_talent", label: "Hire Talent" },
   { value: "new_clients", label: "Find New Clients" },
   { value: "networking", label: "Network & Connect" },
-  { value: "mentorship", label: "Mentor or Be Mentored" },
+  { value: "mentorship", label: "Give or Receive Career Advice" },
   { value: "learning_training", label: "Learn & Grow" },
   { value: "local_organizing", label: "Organize Locally" },
   { value: "issue_collaboration", label: "Collaborate on Issues" },
@@ -811,7 +811,7 @@ export default function MemberProfileEdit() {
                 <Textarea
                   value={profile.gain_offering}
                   onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
-                  placeholder="e.g. I can mentor junior organizers in field operations or help people navigate VAN..."
+                  placeholder="e.g. I can advise junior organizers in field operations or help people navigate VAN..."
                   rows={3}
                   className="mt-2 rounded-lg bg-transparent"
                 />
@@ -822,7 +822,7 @@ export default function MemberProfileEdit() {
                 <Textarea
                   value={profile.gained_from_gain_power}
                   onChange={(e) => setProfile({ ...profile, gained_from_gain_power: e.target.value })}
-                  placeholder="e.g. I found my last job here and met an incredible mentor through an office hours session..."
+                  placeholder="e.g. I found my last job here and met an incredible career advisor through an office hours session..."
                   rows={3}
                   className="mt-2 rounded-lg bg-transparent"
                 />

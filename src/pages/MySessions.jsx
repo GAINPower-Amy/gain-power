@@ -142,7 +142,7 @@ export default function MySessions() {
                               {session.status.replace("_", " ")}
                             </Badge>
                             <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">
-                              {isAdvisor ? "You are the Advisor" : "You are the Mentee"}
+                              {isAdvisor ? "You are the Advisor" : "You are the Advisee"}
                             </span>
                           </div>
                           <h3 className="text-xl font-bold text-slate-900">Session with {otherPerson}</h3>
@@ -157,7 +157,7 @@ export default function MySessions() {
                       
                       {session.session_notes && (
                         <div className="bg-blue-50 border border-blue-100 p-4 rounded-xl text-sm mt-4">
-                          <strong className="block text-blue-900 mb-1 flex items-center gap-2"><Check className="w-4 h-4" /> Follow-up & Next Steps:</strong>
+                          <strong className="block text-blue-900 mb-1 flex items-center gap-2"><Check className="w-4 h-4" /> Follow-up &amp; Next Steps:</strong>
                           <p className="text-blue-800 whitespace-pre-wrap">{session.session_notes}</p>
                         </div>
                       )}
@@ -168,7 +168,7 @@ export default function MySessions() {
                       {isAdvisor && session.status === "requested" && (
                         <>
                           <Button onClick={() => updateStatusMutation.mutate({ id: session.id, status: "confirmed" })} size="sm" className="w-full bg-green-600 hover:bg-green-700 text-white">
-                            <Check className="w-4 h-4 mr-2" /> Accept & Confirm
+                            <Check className="w-4 h-4 mr-2" /> Accept &amp; Confirm
                           </Button>
                           <Button onClick={() => updateStatusMutation.mutate({ id: session.id, status: "cancelled" })} size="sm" variant="outline" className="w-full text-red-600 hover:bg-red-50">
                             <X className="w-4 h-4 mr-2" /> Decline
@@ -189,7 +189,7 @@ export default function MySessions() {
                       )}
                       
                       <Button variant="ghost" size="sm" className="w-full" onClick={() => window.location.href = `mailto:${otherEmail}`}>
-                        <MessageSquare className="w-4 h-4 mr-2" /> Email {isAdvisor ? "Mentee" : "Advisor"}
+                        <MessageSquare className="w-4 h-4 mr-2" /> Email {isAdvisor ? "Advisee" : "Advisor"}
                       </Button>
                     </div>
                   </div>
@@ -222,7 +222,7 @@ export default function MySessions() {
                   <SelectItem value="Fundraising">Fundraising</SelectItem>
                   <SelectItem value="Communications">Communications</SelectItem>
                   <SelectItem value="Leadership">Leadership</SelectItem>
-                  <SelectItem value="Data & Analytics">Data & Analytics</SelectItem>
+                  <SelectItem value="Data & Analytics">Data &amp; Analytics</SelectItem>
                 </SelectContent>
               </Select>
             </div>

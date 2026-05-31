@@ -32,7 +32,7 @@ const HERE_TO_CONFIG = {
   hiring_talent: { label: "Hire Talent", color: "#22b370" },
   new_clients: { label: "Find Clients", color: "#eb00b0" },
   networking: { label: "Network", color: "#bffa30" },
-  mentorship: { label: "Mentorship", color: "#48f1d0" },
+  mentorship: { label: "Career Advice", color: "#48f1d0" },
   learning_training: { label: "Learn & Grow", color: "#144fd9" },
   local_organizing: { label: "Organize Locally", color: "#ffaffc" },
   issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
