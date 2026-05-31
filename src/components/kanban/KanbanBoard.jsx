@@ -52,8 +52,19 @@ export default function KanbanBoard({ jobId, orgId }) {
 
     // Optimistic update
     const updated = { ...applications };
-    updated[source.droppableId].splice(source.index, 1);
-    updated[destination.droppableId].splice(destination.index, 0, app);
+    
+    // Deep clone the affected arrays to avoid mutating React state directly
+    if (source.droppableId === destination.droppableId) {
+      updated[source.droppableId] = [...applications[source.droppableId]];
+      updated[source.droppableId].splice(source.index, 1);
+      updated[destination.droppableId].splice(destination.index, 0, app);
+    } else {
+      updated[source.droppableId] = [...applications[source.droppableId]];
+      updated[destination.droppableId] = [...applications[destination.droppableId]];
+      updated[source.droppableId].splice(source.index, 1);
+      updated[destination.droppableId].splice(destination.index, 0, app);
+    }
+    
     setApplications(updated);
 
     // Persist

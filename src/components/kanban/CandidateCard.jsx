@@ -92,8 +92,9 @@ export default function CandidateCard({ candidate, index, templates = [] }) {
 
           <div className="flex items-center gap-3 text-xs text-black/40">
             {candidate.candidate_phone && (
-              <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1" title={candidate.candidate_phone}>
                 <Phone className="w-3 h-3" />
+                <span className="truncate max-w-[90px]">{candidate.candidate_phone}</span>
               </div>
             )}
             {candidate.resume_url && (

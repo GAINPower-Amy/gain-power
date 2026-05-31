@@ -27,9 +27,13 @@ Deno.serve(async (req) => {
     }
 
     const candidate_email = app.candidate_email;
-    const candidate_name = app.candidate_name.split(' ')[0]; // Use first name
-    const job_title = app.job_title;
-    const org_name = org.org_name;
+    if (!candidate_email) {
+      return Response.json({ error: 'Candidate email not found' }, { status: 400 });
+    }
+
+    const candidate_name = (app.candidate_name || 'Candidate').split(' ')[0]; // Use first name
+    const job_title = app.job_title || 'the position';
+    const org_name = org.org_name || 'our organization';
 
     let subject = '';
     let body = '';
@@ -39,15 +43,17 @@ Deno.serve(async (req) => {
       if (!template) {
         return Response.json({ error: 'Template not found' }, { status: 404 });
       }
+      
+      // Use functions for replacement to avoid issues with special characters like $ in names
       subject = template.subject
-        .replace(/{{candidate_name}}/g, candidate_name)
-        .replace(/{{job_title}}/g, job_title)
-        .replace(/{{org_name}}/g, org_name);
+        .replace(/{{candidate_name}}/g, () => candidate_name)
+        .replace(/{{job_title}}/g, () => job_title)
+        .replace(/{{org_name}}/g, () => org_name);
       
       body = template.body
-        .replace(/{{candidate_name}}/g, candidate_name)
-        .replace(/{{job_title}}/g, job_title)
-        .replace(/{{org_name}}/g, org_name);
+        .replace(/{{candidate_name}}/g, () => candidate_name)
+        .replace(/{{job_title}}/g, () => job_title)
+        .replace(/{{org_name}}/g, () => org_name);
     } else if (email_type === 'acknowledgement') {
       subject = `Application Received: ${job_title} at ${org_name}`;
       body = `Hi ${candidate_name},
