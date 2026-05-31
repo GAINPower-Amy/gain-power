@@ -17,7 +17,9 @@ import {
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
-  DropdownMenuSeparator, DropdownMenuTrigger
+  DropdownMenuSeparator, DropdownMenuTrigger,
+  DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuPortal,
+  DropdownMenuSubContent, DropdownMenuLabel
 } from "@/components/ui/dropdown-menu";
 
 import { Grid } from "lucide-react";
@@ -407,7 +409,8 @@ export default function Layout({ children, currentPageName }) {
                       <ChevronDown className="w-3 h-3 opacity-50" />
                     </button>
                   </DropdownMenuTrigger>
-                  <DropdownMenuContent align="end" className="min-w-[180px]">
+                  <DropdownMenuContent align="end" className="min-w-[200px]">
+                    <DropdownMenuLabel className="text-xs font-bold uppercase tracking-wider text-black/50">My Account</DropdownMenuLabel>
                     <DropdownMenuItem asChild>
                       <Link to="/UserDashboard" className="cursor-pointer flex items-center gap-2">
                         <User className="w-4 h-4" /> My Dashboard
@@ -415,12 +418,12 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/CandidateProfile" className="cursor-pointer flex items-center gap-2">
-                        <User className="w-4 h-4" /> My Profile &amp; Bookmarks
+                        <User className="w-4 h-4" /> Profile &amp; Bookmarks
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/MySessions" className="cursor-pointer flex items-center gap-2">
-                        <Calendar className="w-4 h-4" /> My Sessions &amp; Advising
+                        <Calendar className="w-4 h-4" /> Sessions &amp; Advising
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -435,7 +438,7 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
                       <Link to="/MyDigitalProducts" className="cursor-pointer flex items-center gap-2">
-                        <BookOpen className="w-4 h-4" /> My Tools &amp; Resources
+                        <BookOpen className="w-4 h-4" /> Tools &amp; Resources
                       </Link>
                     </DropdownMenuItem>
                     <DropdownMenuItem asChild>
@@ -453,131 +456,64 @@ export default function Layout({ children, currentPageName }) {
                         <Settings className="w-4 h-4" /> Settings
                       </Link>
                     </DropdownMenuItem>
+                    
                     {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminDashboard" className="cursor-pointer flex items-center gap-2">
-                          <Settings className="w-4 h-4" /> Admin
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminHomepage" className="cursor-pointer flex items-center gap-2">
-                          <Newspaper className="w-4 h-4" /> Front Page Curation
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminAccessCodes" className="cursor-pointer flex items-center gap-2">
-                          <Key className="w-4 h-4" /> Access Control
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminApplications" className="cursor-pointer flex items-center gap-2">
-                          <FileText className="w-4 h-4" /> Applications
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminMembers" className="cursor-pointer flex items-center gap-2">
-                          <Users className="w-4 h-4" /> Member CRM
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
-                          <Award className="w-4 h-4" /> Badges Admin
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminDomainAllowlist" className="cursor-pointer flex items-center gap-2">
-                          <Globe className="w-4 h-4" /> Domain Allowlist
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminSpamLog" className="cursor-pointer flex items-center gap-2">
-                          <Shield className="w-4 h-4" /> Spam Log
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminOrgs" className="cursor-pointer flex items-center gap-2">
-                          <Building2 className="w-4 h-4" /> Org CRM
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminOrgEnricher" className="cursor-pointer flex items-center gap-2">
-                          <Sparkles className="w-4 h-4 text-purple-500" /> AI Org Builder
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminEcosystemGaps" className="cursor-pointer flex items-center gap-2">
-                          <BarChart2 className="w-4 h-4" /> Ecosystem Gaps
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminPolls" className="cursor-pointer flex items-center gap-2">
-                          <BarChart2 className="w-4 h-4" /> Polls
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminFeedback" className="cursor-pointer flex items-center gap-2">
-                          <MessageSquarePlus className="w-4 h-4" /> Feedback
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminDigitalResources" className="cursor-pointer flex items-center gap-2">
-                          <BookOpen className="w-4 h-4" /> Admin Tools &amp; Resources
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminAds" className="cursor-pointer flex items-center gap-2">
-                          <Star className="w-4 h-4" /> Advertisements
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminEmailTemplates" className="cursor-pointer flex items-center gap-2">
-                          <Mail className="w-4 h-4" /> Email Templates
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminBadges" className="cursor-pointer flex items-center gap-2">
-                          <Award className="w-4 h-4" /> Badges
-                        </Link>
-                      </DropdownMenuItem>
-                    )}
-                    {isAdmin && (
-                      <DropdownMenuItem asChild>
-                        <Link to="/AdminAdvisors" className="cursor-pointer flex items-center gap-2">
-                          <Users className="w-4 h-4" /> Advisors &amp; Moderation
-                        </Link>
-                      </DropdownMenuItem>
+                      <>
+                        <DropdownMenuSeparator />
+                        <DropdownMenuLabel className="text-xs font-bold uppercase tracking-wider text-black/50">Admin Center</DropdownMenuLabel>
+                        
+                        <DropdownMenuItem asChild>
+                          <Link to="/AdminDashboard" className="cursor-pointer flex items-center gap-2">
+                            <Settings className="w-4 h-4" /> Admin Dashboard
+                          </Link>
+                        </DropdownMenuItem>
+
+                        <DropdownMenuSub>
+                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
+                            <Users className="w-4 h-4" /> CRM &amp; Users
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                              <DropdownMenuItem asChild><Link to="/AdminMembers" className="cursor-pointer">Member CRM</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminOrgs" className="cursor-pointer">Org CRM</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminOrgEnricher" className="cursor-pointer text-purple-600 font-medium"><Sparkles className="w-4 h-4 mr-2" /> AI Org Builder</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuPortal>
+                        </DropdownMenuSub>
+
+                        <DropdownMenuSub>
+                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
+                            <Newspaper className="w-4 h-4" /> Content &amp; Site
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                              <DropdownMenuItem asChild><Link to="/AdminHomepage" className="cursor-pointer">Front Page Curation</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminDigitalResources" className="cursor-pointer">Tools &amp; Resources</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminAds" className="cursor-pointer">Advertisements</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminBadges" className="cursor-pointer">Badges</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminPolls" className="cursor-pointer">Polls</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminEmailTemplates" className="cursor-pointer">Email Templates</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminEcosystemGaps" className="cursor-pointer">Ecosystem Gaps</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuPortal>
+                        </DropdownMenuSub>
+
+                        <DropdownMenuSub>
+                          <DropdownMenuSubTrigger className="flex items-center gap-2 cursor-pointer">
+                            <Shield className="w-4 h-4" /> System &amp; Security
+                          </DropdownMenuSubTrigger>
+                          <DropdownMenuPortal>
+                            <DropdownMenuSubContent>
+                              <DropdownMenuItem asChild><Link to="/AdminAccessCodes" className="cursor-pointer">Access Control</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminDomainAllowlist" className="cursor-pointer">Domain Allowlist</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminSpamLog" className="cursor-pointer">Spam Log</Link></DropdownMenuItem>
+                              <DropdownMenuItem asChild><Link to="/AdminFeedback" className="cursor-pointer">Feedback &amp; Reports</Link></DropdownMenuItem>
+                            </DropdownMenuSubContent>
+                          </DropdownMenuPortal>
+                        </DropdownMenuSub>
+                      </>
                     )}
 
                     <DropdownMenuSeparator />
