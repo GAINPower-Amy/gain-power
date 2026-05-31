@@ -5,6 +5,13 @@
     "user_email": {
       "type": "string"
     },
+    "alternate_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Other email addresses associated with this member"
+    },
     "full_name": {
       "type": "string"
     },

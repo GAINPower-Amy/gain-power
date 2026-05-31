@@ -101,6 +101,7 @@ export default function MemberProfileEdit() {
     values_racial_justice: false,
     values_gender_equity: false,
     phone_number: "",
+    alternate_emails: [],
     sms_opt_in: false,
     show_phone_to_connections: false,
     show_email_to_connections: false,
@@ -108,6 +109,7 @@ export default function MemberProfileEdit() {
   });
 
   const [skillsInput, setSkillsInput] = useState("");
+  const [alternateEmailsInput, setAlternateEmailsInput] = useState("");
   const [customPoliticalSkill, setCustomPoliticalSkill] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
   const [importingLinkedIn, setImportingLinkedIn] = useState(false);
@@ -278,12 +280,14 @@ export default function MemberProfileEdit() {
           values_racial_justice: ep.values_racial_justice || false,
           values_gender_equity: ep.values_gender_equity || false,
           phone_number: ep.phone_number || "",
+          alternate_emails: ep.alternate_emails || [],
           sms_opt_in: ep.sms_opt_in || false,
           show_phone_to_connections: ep.show_phone_to_connections || false,
           show_email_to_connections: ep.show_email_to_connections || false,
           resume_url: ep.resume_url || "",
         });
         setSkillsInput((ep.skills || []).join(", "));
+        setAlternateEmailsInput((ep.alternate_emails || []).join(", "));
         setStep(2); // go straight to profile edit if already submitted screening
       }
     })();
@@ -345,12 +349,14 @@ export default function MemberProfileEdit() {
 
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
+    const alternate_emails = alternateEmailsInput.split(",").map((e) => e.trim()).filter(Boolean);
     const betaCoupon = localStorage.getItem("gainpower_beta_coupon");
     const isBeta = betaCoupon === "FREE2026" || betaCoupon === "DEMOCRACYFREE";
     const data = {
       ...profile,
       ...screening,
       skills,
+      alternate_emails,
       user_email: user.email,
       ...(isBeta ? { is_beta: true } : {})
     };
@@ -581,11 +587,16 @@ export default function MemberProfileEdit() {
                 <Input value={profile.phone_number} onChange={(e) => setProfile({ ...profile, phone_number: e.target.value })} placeholder="e.g. (555) 123-4567" className="mt-1 rounded-lg" />
               </div>
             </div>
+            <div>
+              <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+              <Input value={alternateEmailsInput} onChange={(e) => setAlternateEmailsInput(e.target.value)} placeholder="e.g. amy@gainpower.org, amy@apcampaigns.com" className="mt-1 rounded-lg" />
+              <p className="text-xs text-black/40 mt-1">If you use multiple emails professionally, list them here to be recognizable in our system.</p>
+            </div>
           </div>
 
           {/* Privacy */}
           <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Privacy & Contact Info</h2>
+            <h2 className="font-semibold border-b border-black/10 pb-2">Privacy &amp; Contact Info</h2>
             <p className="text-xs text-black/50">Your contact info is never public. You can choose to share it with members you have accepted as connections.</p>
             <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
               <label className="flex items-center gap-3 cursor-pointer">

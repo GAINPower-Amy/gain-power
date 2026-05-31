@@ -26,6 +26,7 @@ export default function CandidateProfile() {
     video_pitch_url: '',
     location: '',
     current_title: '',
+    alternate_emails: '',
     experience_level: '',
     open_to_work: false,
     open_to_hiring: false,
@@ -54,6 +55,7 @@ export default function CandidateProfile() {
           video_pitch_url: profiles[0].video_pitch_url || '',
           location: profiles[0].location || '',
           current_title: profiles[0].current_title || '',
+          alternate_emails: (profiles[0].alternate_emails || []).join(', '),
           experience_level: profiles[0].experience_level || '',
           open_to_work: profiles[0].open_to_work || false,
           open_to_hiring: profiles[0].open_to_hiring || false,
@@ -104,12 +106,17 @@ export default function CandidateProfile() {
     e.preventDefault();
     setSaving(true);
     try {
+      const dataToSave = {
+        ...formData,
+        alternate_emails: formData.alternate_emails ? formData.alternate_emails.split(',').map(e => e.trim()).filter(Boolean) : []
+      };
+      
       if (profile) {
-        await base44.entities.MemberProfile.update(profile.id, formData);
+        await base44.entities.MemberProfile.update(profile.id, dataToSave);
       } else {
         const newProfile = await base44.entities.MemberProfile.create({
           user_email: user.email,
-          ...formData
+          ...dataToSave
         });
         setProfile(newProfile);
       }
@@ -138,7 +145,7 @@ export default function CandidateProfile() {
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">My Profile & Bookmarks</h1>
+        <h1 className="text-3xl font-bold">My Profile &amp; Bookmarks</h1>
         <p className="text-slate-500 mt-2">Update your profile information and view your saved jobs.</p>
         
         {(!profile || !profile.bio || !profile.current_title) && (
@@ -175,6 +182,15 @@ export default function CandidateProfile() {
                     value={formData.phone_number} 
                     onChange={e => setFormData({...formData, phone_number: e.target.value})} 
                   />
+                </div>
+                <div className="space-y-2">
+                  <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+                  <Input 
+                    value={formData.alternate_emails} 
+                    onChange={e => setFormData({...formData, alternate_emails: e.target.value})} 
+                    placeholder="e.g. amy@gainpower.org, amy@apcampaigns.com"
+                  />
+                  <p className="text-xs text-black/40 mt-1">If you use multiple emails professionally, list them here to be recognizable in our system.</p>
                 </div>
                 <div className="space-y-2">
                   <Label>Current Title</Label>
