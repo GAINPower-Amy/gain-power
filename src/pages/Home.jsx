@@ -13,11 +13,18 @@ import NewsletterFeed from '@/components/home/NewsletterFeed';
 export default function Home() {
   const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+
+  // Initialize with a random video on load
+  useEffect(() => {
+    setCurrentVideoIndex(Math.floor(Math.random() * 4)); // 4 is the length of heroVideos
+  }, []);
   const videoRef = useRef(null);
 
   const heroVideos = [
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/1289b8cae_IMG_15231.mov",
     "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6a6b13fcd_NoKingsBostonclip.mov",
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/34660473c_generated_video.mp4",
+    "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/6c28736f4_generated_video.mp4"
   ];
 
   const handleVideoEnded = () => {
