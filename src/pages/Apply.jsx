@@ -89,6 +89,22 @@ export default function Apply() {
     }
     setOrgSubmitting(true);
     try {
+      if (orgForm.website) {
+        const existingUrl = await base44.entities.Organization.filter({ website: orgForm.website });
+        if (existingUrl.length > 0) {
+          alert("An organization with this website already exists.");
+          setOrgSubmitting(false);
+          return;
+        }
+      }
+
+      const existingName = await base44.entities.Organization.filter({ org_name: orgForm.org_name });
+      if (existingName.length > 0) {
+        alert("An organization with this name already exists.");
+        setOrgSubmitting(false);
+        return;
+      }
+
       const newOrg = await base44.entities.Organization.create({
         ...orgForm,
         contact_email: user.email,

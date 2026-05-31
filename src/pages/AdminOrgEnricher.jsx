@@ -64,6 +64,23 @@ export default function AdminOrgEnricher() {
 
         setIsSaving(true);
         try {
+            // Prevent duplicates
+            if (orgData.website) {
+                const existingUrl = await base44.entities.Organization.filter({ website: orgData.website });
+                if (existingUrl.length > 0) {
+                    toast({ title: "Duplicate Website", description: "An organization with this website already exists.", variant: "destructive" });
+                    setIsSaving(false);
+                    return;
+                }
+            }
+            
+            const existingName = await base44.entities.Organization.filter({ org_name: orgData.org_name });
+            if (existingName.length > 0) {
+                toast({ title: "Duplicate Name", description: "An organization with this exact name already exists.", variant: "destructive" });
+                setIsSaving(false);
+                return;
+            }
+
             // Check if slug needed, but backend often handles it or we can pass a basic one
             const newOrg = await base44.entities.Organization.create({
                 ...orgData,

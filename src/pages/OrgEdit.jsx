@@ -164,6 +164,15 @@ export default function OrgEdit() {
     if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
     setSaving(true);
 
+    if (form.website) {
+      const existingUrl = await base44.entities.Organization.filter({ website: form.website });
+      if (existingUrl.some(org => org.id !== orgId)) {
+        toast.error("An organization with this website already exists.");
+        setSaving(false);
+        return;
+      }
+    }
+
     const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = selectedServices;
     const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
@@ -338,9 +347,9 @@ export default function OrgEdit() {
           </div>
         </div>
 
-        {/* Location & Contact */}
+        {/* Location &amp; Contact */}
         <div className="space-y-4">
-          <h2 className="font-semibold border-b border-black/10 pb-2">Location & Contact</h2>
+          <h2 className="font-semibold border-b border-black/10 pb-2">Location &amp; Contact</h2>
           <Input placeholder="Website URL" value={form.website} onChange={(e) => updateField("website", e.target.value)} className="rounded-lg" />
           <Input placeholder="Donation Page URL (Premium only)" value={form.donate_url || ""} onChange={(e) => updateField("donate_url", e.target.value)} className="rounded-lg" />
           <Input placeholder="Schedule Call / Demo Link (Premium only, e.g. Calendly)" value={form.scheduling_link || ""} onChange={(e) => updateField("scheduling_link", e.target.value)} className="rounded-lg" />
@@ -361,9 +370,9 @@ export default function OrgEdit() {
           <Input placeholder="YouTube URL" value={form.social_youtube} onChange={(e) => updateField("social_youtube", e.target.value)} className="rounded-lg" />
         </div>
 
-        {/* Tags & Categories */}
+        {/* Tags &amp; Categories */}
         <div className="space-y-4">
-          <h2 className="font-semibold border-b border-black/10 pb-2">Tags & Categories</h2>
+          <h2 className="font-semibold border-b border-black/10 pb-2">Tags &amp; Categories</h2>
           <div>
             <Label>Categories (comma-separated)</Label>
             <Input value={catsInput} onChange={(e) => setCatsInput(e.target.value)} placeholder="e.g. Digital, Polling, Direct Mail" className="mt-1 rounded-lg" />
@@ -396,9 +405,9 @@ export default function OrgEdit() {
           )}
         </div>
 
-        {/* Geography & Communities */}
+        {/* Geography &amp; Communities */}
         <div className="space-y-4">
-          <h2 className="font-semibold border-b border-black/10 pb-2">Geography & Communities Served</h2>
+          <h2 className="font-semibold border-b border-black/10 pb-2">Geography &amp; Communities Served</h2>
           
           <div>
             <Label>Geographic Scope</Label>
@@ -475,7 +484,7 @@ export default function OrgEdit() {
             </div>
 
             <div>
-              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Program & Tactic Focus</h2>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Program &amp; Tactic Focus</h2>
               <p className="text-xs text-black/40 mb-2">Select the tactics your organization utilizes.</p>
               <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
                 {PROGRAM_TACTIC_FOCUS_LIST.map((tactic) => {
@@ -502,7 +511,7 @@ export default function OrgEdit() {
         {VENDOR_ORG_TYPES.has(form.org_type) && (
           <div className="space-y-6">
             <div>
-              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Democratic & Progressive Only</h2>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Democratic &amp; Progressive Only</h2>
               <label className="flex items-center gap-2 text-sm bg-blue-50/50 p-3 rounded-xl border border-blue-100">
                 <Checkbox checked={form.progressive_clients_only} onCheckedChange={(v) => updateField("progressive_clients_only", v)} /> 
                 <span className="font-medium text-blue-900">We work exclusively with Democratic and progressive clients</span>
@@ -534,10 +543,10 @@ export default function OrgEdit() {
           </div>
         )}
 
-        {/* Pricing & Rates (Vendors) */}
+        {/* Pricing &amp; Rates (Vendors) */}
         {VENDOR_ORG_TYPES.has(form.org_type) && (
           <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Pricing & Rates</h2>
+            <h2 className="font-semibold border-b border-black/10 pb-2">Pricing &amp; Rates</h2>
             <p className="text-xs text-black/40">Share how you charge for products and services. You can write a narrative description or upload a rate sheet.</p>
             
             <div>
@@ -588,7 +597,7 @@ export default function OrgEdit() {
               { id: "events", label: "Events" },
               { id: "jobs", label: "Jobs" },
               { id: "social", label: "Social" },
-              { id: "pricing", label: "Pricing & Rates" },
+              { id: "pricing", label: "Pricing &amp; Rates" },
             ].map((tab) => (
               <label key={tab.id} className="flex items-center gap-2 text-sm">
                 <Checkbox 
