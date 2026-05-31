@@ -234,117 +234,90 @@ export default function MemberProfileView() {
         {/* Left Column (Main Content) */}
         <div className="space-y-4">
           {/* Intro Card */}
-          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative">
-            {/* Cover Image Placeholder */}
-            <div className="h-32 sm:h-48 bg-black relative">
-              <img src="https://images.unsplash.com/photo-1579548122080-c35fd6820ceb?q=80&amp;w=2940&amp;auto=format&amp;fit=crop" alt="Cover" className="w-full h-full object-cover opacity-40 mix-blend-overlay grayscale" />
-              <div className="absolute inset-0 bg-gradient-to-r from-[#12ccf7]/30 via-transparent to-[#eb00b0]/30"></div>
+          <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative mb-6">
+            {/* Cover Image */}
+            <div className="h-32 sm:h-40 bg-black relative">
+              <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/009dafb71_generated_image.png" alt="Cover" className="w-full h-full object-cover" />
             </div>
             
             <div className="px-6 pb-6 relative">
-              <div className="flex justify-between items-start mb-4">
-                <div className={`w-32 h-32 rounded-full border-4 ${isFounder ? 'border-[#bffa30] shadow-[0_0_15px_rgba(191,250,48,0.5)]' : 'border-white'} bg-slate-100 overflow-hidden -mt-16 z-10 flex items-center justify-center`}>
+              <div className="flex flex-col sm:flex-row gap-6 items-start">
+                <div className={`w-32 h-32 sm:w-48 sm:h-48 rounded-full border-[6px] border-white bg-slate-300 overflow-hidden -mt-16 sm:-mt-24 z-10 flex items-center justify-center shrink-0`}>
                   {profile.headshot
                     ? <img src={profile.headshot} alt={profile.full_name} className="w-full h-full object-cover" />
-                    : <span className="text-4xl font-bold text-slate-300">{profile.full_name?.[0]}</span>}
+                    : <span className="text-5xl font-bold text-white">{profile.full_name?.[0]}</span>}
                 </div>
                 
-                {/* Actions */}
-                <div className="flex gap-2 mt-4">
-                  {isOwnProfile ? (
-                    <Link to={createPageUrl("MemberProfileEdit")}>
-                      <Button variant="outline" className="rounded-full font-semibold border-black/20 text-black hover:bg-black/5 hover:border-black/40"><Edit className="w-4 h-4 mr-1.5" /> Edit profile</Button>
-                    </Link>
-                  ) : (
-                    <>
-                      <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} className="bg-black text-white hover:bg-black/80" />
-                      <Button variant="outline" className="rounded-full font-semibold border-[#eb00b0] text-[#eb00b0] hover:bg-[#eb00b0]/10" onClick={() => setShowMessageModal(true)}>
-                        Message
-                      </Button>
-                      <Button variant={isFollowing ? "outline" : "default"} className={`rounded-full font-semibold ${!isFollowing ? "bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black" : "border-black/20 text-black hover:bg-black/5"}`} onClick={handleFollow}>
-                        {isFollowing ? <><UserCheck className="w-4 h-4 mr-1.5" /> Following</> : <><UserPlus className="w-4 h-4 mr-1.5" /> Follow</>}
-                      </Button>
-                    </>
-                  )}
-                  <ShareButton className="rounded-full ml-1" title={profile.full_name} url={`${window.location.origin}/functions/socialShare?type=member&id=${profile.id}`} />
-                </div>
-              </div>
-              
-              {/* Info */}
-              <div>
-                <div className="flex items-center flex-wrap gap-2 mb-1">
-                  <h1 className="text-2xl font-bold">{profile.full_name}</h1>
-                  {profile.pronouns && <span className="text-sm text-slate-500">({profile.pronouns})</span>}
+                <div className="flex-1 pt-2 sm:pt-4">
+                  <div className="flex items-center flex-wrap gap-2 mb-1">
+                    <h1 className="text-3xl font-bold text-slate-900">{profile.full_name}</h1>
+                    {profile.pronouns && <span className="text-xl text-slate-700">({profile.pronouns})</span>}
+                  </div>
+                  
                   {isFounder && (
-                    <span className="bg-gradient-to-r from-[#12ccf7] to-[#eb00b0] text-white text-xs font-black uppercase tracking-widest px-3 py-1 rounded-full shadow-md ml-2 flex items-center gap-1.5">
-                      <Zap className="w-3 h-3 text-[#bffa30]" /> Founder &amp; Creator
-                    </span>
+                    <p className="text-slate-800 text-lg mb-0.5">
+                      Founder &amp; Creator
+                    </p>
                   )}
-                  {badges.length > 0 && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-2 py-0.5 rounded-full border border-amber-200 ml-2">
-                      {badges.length} Badge{badges.length !== 1 ? "s" : ""}
-                    </span>
-                  )}
-                </div>
-                
-                {profile.current_title && (
-                  <p className="text-slate-900 text-base mb-2 max-w-xl">
-                    {profile.current_title}{profile.current_employer ? ` at ${profile.current_employer}` : ""}
-                  </p>
-                )}
-                
-                {profile.location && (
-                  <p className="text-sm text-slate-500 mb-3">
-                    {profile.location} <span className="mx-1">·</span> <span className="text-[#144fd9] font-semibold cursor-pointer hover:underline">Contact info</span>
-                  </p>
-                )}
 
-                {/* Contact info reveals */}
-                <div className="flex flex-wrap gap-x-4 gap-y-2 mb-4">
-                  {(isOwnProfile || (isConnection && profile.show_email_to_connections)) && (
-                    <a href={`mailto:${profile.user_email}`} className="text-sm text-slate-600 hover:text-[#144fd9] flex items-center gap-1.5">
-                      <Mail className="w-4 h-4" /> {profile.user_email}
-                    </a>
+                  {badges.length > 0 && (
+                    <p className="text-slate-800 text-lg mb-0.5">
+                      {badges.length} Badge{badges.length !== 1 ? "s" : ""}
+                    </p>
                   )}
-                  {profile.phone_number && (isOwnProfile || (isConnection && profile.show_phone_to_connections)) && (
-                    <a href={`tel:${profile.phone_number}`} className="text-sm text-slate-600 hover:text-[#144fd9] flex items-center gap-1.5">
-                      <Phone className="w-4 h-4" /> {profile.phone_number}
-                    </a>
+                  
+                  {profile.current_title && (
+                    <p className="text-slate-800 text-lg mb-0.5">
+                      {profile.current_title}{profile.current_employer ? ` at ${profile.current_employer}` : ""}
+                    </p>
                   )}
-                </div>
-                
-                <div className="flex items-center gap-2 text-sm text-[#144fd9] font-semibold">
-                  <span>{connections.length > 500 ? '500+' : connections.length} connections</span>
-                </div>
-              </div>
-            </div>
-            
-            {/* Open to... section (like LinkedIn) */}
-            {profile.here_to?.length > 0 && (
-              <div className="px-6 pb-6">
-                <div className="bg-slate-50 rounded-lg p-4 border border-slate-200">
-                  <p className="font-semibold text-sm text-slate-900 mb-3">Open to</p>
-                  <div className="flex flex-wrap gap-2">
-                    {profile.here_to.map((item) => {
-                      const config = HERE_TO_CONFIG[item] || { label: item, color: "#000" };
-                      return (
-                        <span
-                          key={item}
-                          className="text-xs font-medium px-2.5 py-1 rounded border"
-                          style={{
-                            backgroundColor: config.color + "15",
-                            borderColor: config.color + "30",
-                            color: config.color,
-                          }}
-                        >
-                          {config.label}
-                        </span>
-                      );
-                    })}
+                  
+                  <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-base text-slate-800 mt-1 mb-6">
+                    {profile.location && (
+                      <span>{profile.location} <span className="mx-1">·</span> <span className="text-[#144fd9] font-bold cursor-pointer hover:underline">Contact info</span></span>
+                    )}
+
+                    {(isOwnProfile || (isConnection && profile.show_email_to_connections)) && profile.user_email && (
+                      <span>{profile.user_email}</span>
+                    )}
+                    
+                    {profile.phone_number && (isOwnProfile || (isConnection && profile.show_phone_to_connections)) && (
+                      <span>{profile.phone_number}</span>
+                    )}
+                    
+                    <span>
+                      {connections.length > 500 ? '500+' : connections.length} connections
+                    </span>
+
+                    {profile.here_to?.length > 0 && (
+                      <span>
+                        <span className="mx-1">·</span> Open to {profile.here_to.length}
+                      </span>
+                    )}
+                  </div>
+
+                  {/* Actions */}
+                  <div className="flex flex-wrap gap-3">
+                    {isOwnProfile ? (
+                      <Link to={createPageUrl("MemberProfileEdit")}>
+                        <Button variant="outline" className="rounded-full font-semibold border-2 border-[#144fd9] text-[#144fd9] bg-white hover:bg-[#144fd9]/10 h-10 px-6 text-sm">Edit profile</Button>
+                      </Link>
+                    ) : (
+                      <>
+                        <ConnectionButton currentUser={user} currentUserProfile={myProfile} targetProfile={profile} className="rounded-full font-semibold border-2 border-[#144fd9] text-[#144fd9] bg-white hover:bg-[#144fd9]/10 h-10 px-6 text-sm" variant="outline" />
+                        <Button variant="outline" className="rounded-full font-semibold border-2 border-[#144fd9] text-[#144fd9] bg-white hover:bg-[#144fd9]/10 h-10 px-6 text-sm" onClick={() => setShowMessageModal(true)}>
+                          Message
+                        </Button>
+                        <Button variant={isFollowing ? "outline" : "default"} className={`rounded-full font-semibold h-10 px-6 text-sm ${!isFollowing ? "bg-[#144fd9] hover:bg-[#144fd9]/90 text-white" : "border-2 border-[#144fd9] text-[#144fd9] bg-white hover:bg-[#144fd9]/10"}`} onClick={handleFollow}>
+                          {isFollowing ? "Following" : "Follow"}
+                        </Button>
+                      </>
+                    )}
+                    <ShareButton className="rounded-full font-semibold border-2 border-[#144fd9] text-[#144fd9] bg-white hover:bg-[#144fd9]/10 h-10 px-6 text-sm" variant="outline" title={profile.full_name} url={`${window.location.origin}/functions/socialShare?type=member&id=${profile.id}`} />
                   </div>
                 </div>
               </div>
-            )}
+            </div>
           </div>
 
           {/* The GAIN Exchange - Unique GAIN Section */}
