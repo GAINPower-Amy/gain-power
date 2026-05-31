@@ -39,6 +39,7 @@ import PendingApproval from './pages/PendingApproval';
 import AdminAccessCodes from './pages/AdminAccessCodes';
 import AdminMembers from './pages/AdminMembers';
 import AdminOrgs from './pages/AdminOrgs';
+import AdminOrgEnricher from './pages/AdminOrgEnricher';
 import Referral from './pages/Referral';
 import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
@@ -343,6 +344,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminOrgs" element={
         <LayoutWrapper currentPageName="AdminOrgs">
           <AdminOrgs />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminOrgEnricher" element={
+        <LayoutWrapper currentPageName="AdminOrgEnricher">
+          <AdminOrgEnricher />
         </LayoutWrapper>
       } />
       <Route path="/Referral" element={
