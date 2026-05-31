@@ -242,10 +242,28 @@ export default function MemberProfileView() {
             
             <div className="px-6 pb-6 relative">
               <div className="flex flex-col sm:flex-row gap-6 items-start">
-                <div className={`w-32 h-32 sm:w-48 sm:h-48 rounded-full border-[6px] border-white bg-slate-300 overflow-hidden -mt-16 sm:-mt-24 z-10 flex items-center justify-center shrink-0`}>
-                  {profile.headshot
-                    ? <img src={profile.headshot} alt={profile.full_name} className="w-full h-full object-cover" />
-                    : <span className="text-5xl font-bold text-white">{profile.full_name?.[0]}</span>}
+                <div className="relative shrink-0 -mt-16 sm:-mt-24 z-10 mb-2">
+                  <div className={`w-32 h-32 sm:w-48 sm:h-48 rounded-full border-[6px] border-white bg-slate-300 overflow-hidden flex items-center justify-center`}>
+                    {profile.headshot
+                      ? <img src={profile.headshot} alt={profile.full_name} className="w-full h-full object-cover" />
+                      : <span className="text-5xl font-bold text-white">{profile.full_name?.[0]}</span>}
+                  </div>
+                  {(() => {
+                    const isWork = profile.open_to_work || profile.here_to?.includes("job_opportunities");
+                    const isHiring = profile.open_to_hiring || profile.here_to?.includes("hiring_talent");
+                    const isNetworking = profile.here_to?.includes("networking");
+                    
+                    if (isWork) return (
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Open to Work</div>
+                    );
+                    if (isHiring) return (
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#eb00b0] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Hiring</div>
+                    );
+                    if (isNetworking) return (
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Networking</div>
+                    );
+                    return null;
+                  })()}
                 </div>
                 
                 <div className="flex-1 pt-2 sm:pt-4">

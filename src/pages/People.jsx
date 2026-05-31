@@ -292,7 +292,7 @@ export default function People() {
             <Link key={member.id} to={getMemberUrl(member)}>
               <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
                 <div className="flex gap-3 items-start">
-                  <div className="relative shrink-0">
+                  <div className="relative shrink-0 mb-1">
                     <div className={`w-12 h-12 rounded-full bg-black/5 overflow-hidden flex items-center justify-center relative z-10 border-2 ${isFounder ? 'border-[#bffa30] shadow-[0_0_10px_rgba(191,250,48,0.5)]' : 'border-white'}`}>
                       {member.headshot
                         ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
@@ -304,6 +304,22 @@ export default function People() {
                         <circle cx="24" cy="24" r="22" fill="none" stroke="#144fd9" strokeWidth="2" strokeDasharray="138" strokeDashoffset={138 - (138 * completion) / 100} className="transition-all duration-1000" />
                       </svg>
                     )}
+                    {(() => {
+                      const isWork = member.open_to_work || member.here_to?.includes("job_opportunities");
+                      const isHiring = member.open_to_hiring || member.here_to?.includes("hiring_talent");
+                      const isNetworking = member.here_to?.includes("networking");
+                      
+                      if (isWork) return (
+                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Open to Work</div>
+                      );
+                      if (isHiring) return (
+                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#eb00b0] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Hiring</div>
+                      );
+                      if (isNetworking) return (
+                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Networking</div>
+                      );
+                      return null;
+                    })()}
                   </div>
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-1.5 flex-wrap">
