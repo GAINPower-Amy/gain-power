@@ -46,6 +46,17 @@ Deno.serve(async (req) => {
             return Response.json({ success: false, duplicate: true, message: "An application for this email is already pending." });
         }
 
+        if (form.linkedin_url) {
+            const existingLinkedin = await base44.asServiceRole.entities.MemberProfile.filter({ linkedin_url: form.linkedin_url });
+            if (existingLinkedin.length > 0) {
+                return Response.json({ success: false, duplicate: true, message: "This LinkedIn URL is already associated with a member account." });
+            }
+            const existingLinkedinApps = await base44.asServiceRole.entities.AccessApplication.filter({ linkedin_url: form.linkedin_url });
+            if (existingLinkedinApps.length > 0) {
+                return Response.json({ success: false, duplicate: true, message: "An application with this LinkedIn URL is already pending." });
+            }
+        }
+
         let status = "pending";
         let tier = "Standard";
         let bypass_code_used = "";
