@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { BarChart2, ArrowLeft, Users, MousePointerClick, Eye, TrendingUp, Building2 } from "lucide-react";
+import { BarChart2, ArrowLeft, Users, MousePointerClick, Eye, TrendingUp, Building2, Briefcase } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, AreaChart, Area, BarChart, Bar, Legend } from "recharts";
 import moment from "moment";
@@ -40,6 +40,18 @@ export default function OrgAnalytics() {
     enabled: !!orgId,
   });
 
+  const { data: orgJobs = [] } = useQuery({
+    queryKey: ["org-jobs-analytics", orgId],
+    queryFn: () => base44.entities.Job.filter({ org_id: orgId }),
+    enabled: !!orgId,
+  });
+
+  const { data: jobApplications = [] } = useQuery({
+    queryKey: ["org-job-apps-analytics", orgId],
+    queryFn: () => base44.entities.JobApplication.filter({ org_id: orgId }),
+    enabled: !!orgId,
+  });
+
   if (!org) return <div className="p-20 text-center text-black/50">Loading analytics...</div>;
 
   // Process data for charts
@@ -62,6 +74,20 @@ export default function OrgAnalytics() {
   const totalClicks = events.filter(e => ["website_click", "donate_click", "apply_click"].includes(e.event_type)).length;
   const totalFollowers = follows.filter(f => f.type === "follow").length;
 
+  const totalJobViews = events.filter(e => e.event_type === "job_view").length;
+  const totalJobClicks = events.filter(e => e.event_type === "job_apply_click").length;
+  const jobCtr = totalJobViews > 0 ? ((totalJobClicks / totalJobViews) * 100).toFixed(1) : 0;
+  const totalApplications = jobApplications.length;
+
+  // Process demographic insights from applicants
+  const appLocations = jobApplications.reduce((acc, app) => {
+    // Basic extraction if location is provided in candidate data (mocking based on standard fields)
+    const loc = app.location || "Unknown";
+    acc[loc] = (acc[loc] || 0) + 1;
+    return acc;
+  }, {});
+  const topLocations = Object.entries(appLocations).sort((a,b) => b[1] - a[1]).slice(0, 5);
+
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-6">
@@ -79,7 +105,7 @@ export default function OrgAnalytics() {
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+      <div className="grid grid-cols-1 md:grid-cols-4 gap-6 mb-10">
         <div className="border border-black/8 rounded-2xl p-6 bg-white shadow-sm">
           <div className="flex items-center gap-3 mb-2">
             <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center text-blue-600">
@@ -109,12 +135,51 @@ export default function OrgAnalytics() {
           </div>
           <p className="text-3xl font-bold">{totalFollowers}</p>
         </div>
+
+        <div className="border border-black/8 rounded-2xl p-6 bg-white shadow-sm">
+          <div className="flex items-center gap-3 mb-2">
+            <div className="w-10 h-10 rounded-full bg-amber-50 flex items-center justify-center text-amber-600">
+              <Briefcase className="w-5 h-5" />
+            </div>
+            <h3 className="text-sm font-semibold text-black/60 uppercase tracking-wider">Total Applications</h3>
+          </div>
+          <p className="text-3xl font-bold">{totalApplications}</p>
+        </div>
+      </div>
+
+      <div className="mb-8">
+        <h2 className="text-xl font-bold mb-4">Job Performance</h2>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <div className="border border-black/8 rounded-2xl p-6 bg-white shadow-sm flex flex-col justify-center items-center text-center">
+            <p className="text-sm text-black/50 uppercase tracking-wider mb-2">Total Job Views</p>
+            <p className="text-4xl font-black text-slate-900">{totalJobViews}</p>
+          </div>
+          <div className="border border-black/8 rounded-2xl p-6 bg-white shadow-sm flex flex-col justify-center items-center text-center">
+            <p className="text-sm text-black/50 uppercase tracking-wider mb-2">Apply Click-Through Rate</p>
+            <p className="text-4xl font-black text-emerald-600">{jobCtr}%</p>
+            <p className="text-xs text-black/40 mt-1">Based on {totalJobClicks} apply clicks</p>
+          </div>
+        </div>
+        
+        {topLocations.length > 0 && (
+          <div className="mt-6 border border-black/8 rounded-2xl p-6 bg-white shadow-sm">
+            <h3 className="text-lg font-bold mb-4">Applicant Demographics (Locations)</h3>
+            <div className="space-y-3">
+              {topLocations.map(([loc, count]) => (
+                <div key={loc} className="flex items-center justify-between">
+                  <span className="text-sm text-slate-700">{loc}</span>
+                  <span className="text-sm font-semibold">{count} applicant{count !== 1 ? 's' : ''}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
       </div>
 
       <div className="space-y-8">
         <div className="border border-black/8 rounded-2xl p-6 bg-white shadow-sm">
           <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-            <Eye className="w-5 h-5 text-blue-600" /> Profile Visits & Clicks (Last 30 Days)
+            <Eye className="w-5 h-5 text-blue-600" /> Profile Visits &amp; Clicks (Last 30 Days)
           </h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">

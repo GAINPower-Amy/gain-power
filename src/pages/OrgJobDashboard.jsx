@@ -180,7 +180,7 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
       )}
 
       {/* Stats Row */}
-      <div id="job-stats-section" className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+      <div id="job-stats-section" className="grid grid-cols-2 sm:grid-cols-5 gap-4 mb-8">
         <div className="bg-white border border-black/10 rounded-2xl p-5">
           <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Active Jobs</p>
           <p className="text-3xl font-bold">{publishedJobs.length}</p>
@@ -206,6 +206,16 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
               </button>
             )}
           </div>
+        </div>
+        <div className="bg-white border border-black/10 rounded-2xl p-5 flex flex-col items-start justify-center">
+          <Button 
+            variant="outline" 
+            size="sm" 
+            onClick={() => navigate(`/OrgAnalytics?org_id=${orgId}`)} 
+            className="w-full gap-2 border-[#144fd9]/20 text-[#144fd9] hover:bg-[#144fd9]/5"
+          >
+            <TrendingUp className="w-4 h-4" /> View Analytics
+          </Button>
         </div>
       </div>
 
