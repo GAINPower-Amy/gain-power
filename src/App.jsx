@@ -93,6 +93,7 @@ import AdminSpamLog from './pages/AdminSpamLog';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import AdminHomepage from './pages/AdminHomepage';
 import UserSettings from './pages/UserSettings';
+import MyCredits from './pages/MyCredits';
 import CandidateProfile from './pages/CandidateProfile';
 import OfficeHours from './pages/OfficeHours';
 import AdvisorDetail from './pages/AdvisorDetail';
@@ -564,6 +565,11 @@ const AuthenticatedApp = () => {
       <Route path="/UserSettings" element={
         <LayoutWrapper currentPageName="UserSettings">
           <UserSettings />
+        </LayoutWrapper>
+      } />
+      <Route path="/MyCredits" element={
+        <LayoutWrapper currentPageName="MyCredits">
+          <MyCredits />
         </LayoutWrapper>
       } />
       <Route path="/CandidateProfile" element={

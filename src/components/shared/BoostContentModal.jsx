@@ -61,6 +61,14 @@ export default function BoostContentModal({
                 boosted_until: startDate.toISOString()
             });
 
+            // Log transaction
+            await base44.entities.CreditTransaction.create({
+                user_email: profile.user_email,
+                amount: cost,
+                transaction_type: 'usage',
+                description: `Boosted ${entityType} (${title}) for ${days} days`
+            });
+
             toast.success(`Successfully boosted for ${days} days!`);
             
             // Invalidate queries
@@ -141,9 +149,12 @@ export default function BoostContentModal({
                     </div>
 
                     {(profile?.boost_credits || 0) < 50 && (
-                        <div className="bg-red-50 text-red-800 p-3 rounded-lg flex items-center gap-2 text-sm">
-                            <AlertCircle className="w-4 h-4 shrink-0" />
-                            <p>You don't have enough credits. Please purchase more credits from your settings.</p>
+                        <div className="bg-red-50 text-red-800 p-3 rounded-lg flex items-start gap-2 text-sm">
+                            <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                            <div>
+                                <p>You don't have enough credits.</p>
+                                <a href="/MyCredits" className="font-bold underline text-red-900 mt-1 inline-block">Purchase more credits here</a>
+                            </div>
                         </div>
                     )}
                 </div>

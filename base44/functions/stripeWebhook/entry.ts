@@ -137,6 +137,27 @@ Deno.serve(async (req) => {
         });
 
         console.log(`Order created: ${order.id}`);
+      } else if (session.metadata?.type === 'buy_credits') {
+        const { user_email, credits } = session.metadata;
+        const creditsNum = parseInt(credits, 10);
+        
+        // Find MemberProfile
+        const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ user_email });
+        if (profiles.length > 0) {
+          const profile = profiles[0];
+          await base44.asServiceRole.entities.MemberProfile.update(profile.id, {
+            boost_credits: (profile.boost_credits || 0) + creditsNum
+          });
+          
+          await base44.asServiceRole.entities.CreditTransaction.create({
+            user_email: user_email,
+            amount: creditsNum,
+            transaction_type: 'purchase',
+            description: `Purchased ${creditsNum} Boost Credits`,
+            stripe_session_id: session.id
+          });
+          console.log(`Added ${creditsNum} credits to ${user_email}`);
+        }
       }
     }
 
