@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
-import ReferralWidget from "../components/dashboard/ReferralWidget";
+
 import OnboardingSurveyModal from "../components/dashboard/OnboardingSurveyModal";
 import JobAlertsTab from "../components/dashboard/JobAlertsTab";
 import ImpactDashboardTab from "../components/dashboard/ImpactDashboardTab";
@@ -363,18 +363,17 @@ export default function UserDashboard() {
         <TabsContent value="referrals" className="py-6">
           <div className="bg-black/5 border border-black/10 rounded-xl p-4 mb-6 flex items-center justify-between">
             <div>
-              <h3 className="font-bold text-sm">Top Recruiters Leaderboard</h3>
-              <p className="text-xs text-black/50 mt-1">See the movement builders bringing people to GAIN Power.</p>
+              <h3 className="font-bold text-sm">Referral Hub</h3>
+              <p className="text-xs text-black/50 mt-1">Track your points, invite friends, and redeem for Boost Credits.</p>
             </div>
-            <Link to="/ReferralLeaderboard">
-              <Button size="sm" className="bg-black text-[#bffa30] hover:bg-black/90 rounded-full text-xs font-bold uppercase tracking-wider">
-                View Leaderboard
-              </Button>
-            </Link>
+            <div className="flex gap-2">
+              <Link to="/Referral">
+                <Button size="sm" className="bg-black text-[#bffa30] hover:bg-black/90 rounded-full text-xs font-bold uppercase tracking-wider">
+                  Go to Hub
+                </Button>
+              </Link>
+            </div>
           </div>
-          <ReferralWidget user={user} profile={myProfile} onProfileUpdate={() => {
-            base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
-          }} />
         </TabsContent>
 
         <TabsContent value="my-pages" className="py-6">
