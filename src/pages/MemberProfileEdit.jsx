@@ -149,6 +149,12 @@ export default function MemberProfileEdit() {
       const data = typeof res === "string" ? JSON.parse(res) : res;
       
       if (data) {
+        if (!data.full_name && !data.current_title && !data.bio && !data.current_employer) {
+          toast.error("LinkedIn blocked our AI from reading your profile. Please download your profile as a PDF from LinkedIn and use the 'Import from Resume' option instead.", { id: toastId, duration: 8000 });
+          setImportingLinkedIn(false);
+          return;
+        }
+
         setProfile(p => ({
           ...p,
           full_name: data.full_name || p.full_name,
