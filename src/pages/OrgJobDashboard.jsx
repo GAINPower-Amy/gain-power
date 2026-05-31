@@ -6,9 +6,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import {
   Briefcase, Edit2, Plus, Calendar, AlertCircle, CheckCircle,
-  Clock, Users, CreditCard, Eye, ChevronRight, TrendingUp, Star
+  Clock, Users, CreditCard, Eye, ChevronRight, TrendingUp, Star, Columns
 } from 'lucide-react';
 import Walkthrough from '@/components/shared/Walkthrough';
+import KanbanBoard from '@/components/kanban/KanbanBoard';
 
 const STATUS_CONFIG = {
   draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-600 border-gray-200' },
@@ -23,6 +24,7 @@ export default function OrgJobDashboard() {
   const [filterStatus, setFilterStatus] = useState('all');
   const [aiInsights, setAiInsights] = useState("");
   const [loadingInsights, setLoadingInsights] = useState(false);
+  const [expandedPipelineJobId, setExpandedPipelineJobId] = useState(null);
 
   const { data: userOrgs, isLoading: userLoading } = useQuery({
     queryKey: ['userOrgs-jobdash'],
@@ -336,18 +338,28 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
 
                   {/* Application count */}
                   <div className="flex items-center gap-3 shrink-0">
-                    <Link
-                      to={`/JobApplications?org_id=${orgId}&job_id=${job.id}`}
-                      className="flex flex-col items-center bg-black/[0.03] hover:bg-black/[0.07] rounded-xl px-4 py-2.5 transition-colors group"
-                    >
-                      <span className="flex items-center gap-1 text-xl font-bold">
-                        {appCount}
-                        {newCount > 0 && (
-                          <span className="text-xs font-bold text-white bg-[#144fd9] rounded-full px-1.5 py-0.5 ml-1">{newCount} new</span>
-                        )}
-                      </span>
-                      <span className="text-[10px] text-black/40 group-hover:text-black/60">Applications</span>
-                    </Link>
+                    <div className="flex flex-col gap-2">
+                      <Link
+                        to={`/JobApplications?org_id=${orgId}&job_id=${job.id}`}
+                        className="flex flex-col items-center bg-black/[0.03] hover:bg-black/[0.07] rounded-xl px-4 py-2.5 transition-colors group"
+                      >
+                        <span className="flex items-center gap-1 text-xl font-bold">
+                          {appCount}
+                          {newCount > 0 && (
+                            <span className="text-xs font-bold text-white bg-[#144fd9] rounded-full px-1.5 py-0.5 ml-1">{newCount} new</span>
+                          )}
+                        </span>
+                        <span className="text-[10px] text-black/40 group-hover:text-black/60">Applications</span>
+                      </Link>
+                      <Button
+                        size="sm"
+                        variant={expandedPipelineJobId === job.id ? "default" : "secondary"}
+                        className="w-full text-xs h-7"
+                        onClick={() => setExpandedPipelineJobId(expandedPipelineJobId === job.id ? null : job.id)}
+                      >
+                        <Columns className="w-3 h-3 mr-1" /> Pipeline
+                      </Button>
+                    </div>
 
                     <div className="flex flex-col gap-1.5">
                       {!job.featured && (
@@ -366,6 +378,12 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
                     </div>
                   </div>
                 </div>
+                {expandedPipelineJobId === job.id && (
+                  <div className="mt-5 pt-5 border-t border-black/10">
+                    <h4 className="text-sm font-semibold mb-4 text-black">Application Pipeline</h4>
+                    <KanbanBoard jobId={job.id} orgId={orgId} />
+                  </div>
+                )}
               </div>
             );
           })}
