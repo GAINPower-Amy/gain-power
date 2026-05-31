@@ -521,16 +521,15 @@ export default function MemberProfileEdit() {
             <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col items-start justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
-                <p className="text-sm text-black/60 mt-1">Save time by automatically pulling your details from your public LinkedIn profile.</p>
+                <p className="text-sm text-black/60 mt-1">
+                  LinkedIn blocks direct imports, but you can still auto-fill your profile:
+                </p>
+                <ol className="text-sm text-black/60 mt-2 list-decimal pl-4 space-y-1">
+                  <li>Go to your LinkedIn profile.</li>
+                  <li>Click <strong>More</strong>, then select <strong>Save to PDF</strong>.</li>
+                  <li>Upload the downloaded PDF using the <strong>Import from Resume</strong> button.</li>
+                </ol>
               </div>
-              <Button 
-                variant="outline" 
-                onClick={handleLinkedInImport} 
-                disabled={importingLinkedIn || parsingResume}
-                className="w-full border-[#144fd9] text-[#144fd9] hover:bg-[#144fd9] hover:text-white"
-              >
-                {importingLinkedIn ? "Importing..." : "Auto-fill Profile"}
-              </Button>
             </div>
 
             <div className="bg-[#bffa30]/10 border border-[#bffa30]/40 rounded-xl p-4 flex flex-col items-start justify-between gap-4">
@@ -538,9 +537,9 @@ export default function MemberProfileEdit() {
                 <h3 className="font-semibold text-green-700">Import from Resume</h3>
                 <p className="text-sm text-black/60 mt-1">Upload your PDF or Word resume to automatically extract your skills and experience.</p>
               </div>
-              <label className={`w-full flex items-center justify-center px-4 py-2 border border-green-600 text-green-700 rounded-md text-sm font-medium transition-colors cursor-pointer hover:bg-green-600 hover:text-white ${parsingResume || importingLinkedIn ? 'opacity-50 pointer-events-none' : ''}`}>
+              <label className={`w-full flex items-center justify-center px-4 py-2 border border-green-600 text-green-700 rounded-md text-sm font-medium transition-colors cursor-pointer hover:bg-green-600 hover:text-white ${parsingResume ? 'opacity-50 pointer-events-none' : ''}`}>
                 {parsingResume ? "Parsing..." : "Upload & Auto-fill"}
-                <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeParseUpload} disabled={parsingResume || importingLinkedIn} />
+                <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeParseUpload} disabled={parsingResume} />
               </label>
             </div>
           </div>
