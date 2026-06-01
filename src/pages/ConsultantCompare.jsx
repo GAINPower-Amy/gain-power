@@ -108,9 +108,9 @@ export default function ConsultantCompare() {
               <ArrowLeft className="w-4 h-4" />
               Back to Directory
             </Link>
-            <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Compare Vendors</h1>
+            <h1 className="text-3xl md:text-4xl font-black text-slate-900 tracking-tight">Compare Consultants</h1>
             <p className="text-slate-500 mt-3 text-lg">
-              Comparing {orgs.length} consultant{orgs.length !== 1 ? "s" : ""} side-by-side
+              Comparing {orgs.length} consultant{orgs.length !== 1 ? "s" : ""} side-by-side to help you make an informed hiring decision
             </p>
           </div>
           <div className="shrink-0 flex gap-3">
@@ -198,7 +198,7 @@ export default function ConsultantCompare() {
 
               {/* Specialties / Services */}
               <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Services & Specialties</td>
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Services &amp; Specialties</td>
                 {orgs.map(org => (
                   <td key={org.id} className="p-6 border-b border-slate-200 align-top">
                     {org.tags?.length > 0 ? (
@@ -238,7 +238,7 @@ export default function ConsultantCompare() {
               
               {/* Union & Diversity Status */}
               <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Union & Diversity</td>
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Union &amp; Diversity</td>
                 {orgs.map(org => {
                   const items = [];
                   if (org.women_owned) items.push({ label: "Women-Owned", color: "text-[#eb00b0]" });
@@ -373,7 +373,7 @@ export default function ConsultantCompare() {
 
               {/* Links */}
               <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="p-6 border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Links & Contact</td>
+                <td className="p-6 border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 sticky left-0 z-10 backdrop-blur-sm">Links &amp; Contact</td>
                 {orgs.map(org => (
                   <td key={org.id} className="p-6">
                     <div className="space-y-3">

@@ -1,0 +1,83 @@
+{
+  "name": "TrainingRequest",
+  "type": "object",
+  "properties": {
+    "requester_name": {
+      "type": "string"
+    },
+    "requester_email": {
+      "type": "string"
+    },
+    "topic": {
+      "type": "string",
+      "description": "What skill or topic they want training on"
+    },
+    "description": {
+      "type": "string",
+      "description": "More detail about what they want to learn"
+    },
+    "format_preference": {
+      "type": "string",
+      "enum": [
+        "webinar",
+        "workshop",
+        "course",
+        "in_person",
+        "any"
+      ],
+      "description": "Preferred training format"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "strategy",
+        "tech",
+        "fundraising",
+        "field",
+        "creative",
+        "hiring",
+        "research",
+        "general"
+      ]
+    },
+    "urgency": {
+      "type": "string",
+      "enum": [
+        "asap",
+        "this_quarter",
+        "this_year",
+        "no_rush"
+      ],
+      "default": "this_quarter"
+    },
+    "program_type": {
+      "type": "string",
+      "enum": [
+        "training",
+        "mentorship",
+        "workshop",
+        "certification",
+        "other"
+      ],
+      "description": "Type of program requested"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "under_review",
+        "planned",
+        "declined"
+      ],
+      "default": "new"
+    },
+    "admin_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "requester_name",
+    "requester_email",
+    "topic"
+  ]
+}

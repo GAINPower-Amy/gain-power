@@ -1,0 +1,77 @@
+{
+  "name": "RFP",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Project title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed project description"
+    },
+    "budget_range": {
+      "type": "string",
+      "description": "Budget range for the project"
+    },
+    "timeline": {
+      "type": "string",
+      "description": "Expected project timeline"
+    },
+    "deadline": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Proposal submission deadline"
+    },
+    "target_services": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Services/tags to target consultants"
+    },
+    "target_org_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Organization types to target"
+    },
+    "requirements": {
+      "type": "string",
+      "description": "Specific requirements or qualifications"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "organization_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "active",
+        "closed",
+        "awarded"
+      ],
+      "default": "draft"
+    },
+    "broadcast_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of vendors notified"
+    },
+    "proposal_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "title",
+    "description"
+  ]
+}

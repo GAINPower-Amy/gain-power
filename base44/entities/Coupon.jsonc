@@ -1,0 +1,67 @@
+{
+  "name": "Coupon",
+  "type": "object",
+  "properties": {
+    "code": {
+      "type": "string",
+      "description": "Coupon code (e.g., BETA2026)"
+    },
+    "discount_type": {
+      "type": "string",
+      "enum": [
+        "percentage",
+        "fixed_amount",
+        "free"
+      ],
+      "description": "Type of discount"
+    },
+    "discount_value": {
+      "type": "number",
+      "description": "Percentage (0-100) or fixed dollar amount"
+    },
+    "applies_to": {
+      "type": "string",
+      "enum": [
+        "individual_monthly",
+        "individual_annual",
+        "org_small",
+        "org_medium",
+        "org_large",
+        "all"
+      ],
+      "default": "all",
+      "description": "Which membership type this coupon applies to"
+    },
+    "max_uses": {
+      "type": "number",
+      "description": "Maximum number of times this coupon can be used"
+    },
+    "current_uses": {
+      "type": "number",
+      "default": 0,
+      "description": "How many times this coupon has been used"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Expiration date/time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "expired",
+        "disabled"
+      ],
+      "default": "active"
+    },
+    "description": {
+      "type": "string",
+      "description": "Internal description (e.g., 'Beta user promotion')"
+    }
+  },
+  "required": [
+    "code",
+    "discount_type"
+  ]
+}

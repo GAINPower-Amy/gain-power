@@ -1,0 +1,45 @@
+{
+  "name": "MemberPost",
+  "type": "object",
+  "properties": {
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_headshot": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string"
+    },
+    "featured_image": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending_approval",
+        "published",
+        "denied",
+        "archived"
+      ],
+      "default": "pending_approval"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "author_email",
+    "body"
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "CouponRedemption",
+  "type": "object",
+  "properties": {
+    "coupon_id": {
+      "type": "string",
+      "description": "ID of the coupon used"
+    },
+    "coupon_code": {
+      "type": "string",
+      "description": "Coupon code for reference"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "User who redeemed the coupon"
+    },
+    "membership_type": {
+      "type": "string",
+      "description": "Type of membership purchased"
+    },
+    "original_price": {
+      "type": "number"
+    },
+    "discount_amount": {
+      "type": "number"
+    },
+    "final_price": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "coupon_id",
+    "coupon_code",
+    "user_email"
+  ]
+}

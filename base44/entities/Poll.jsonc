@@ -1,0 +1,52 @@
+{
+  "name": "Poll",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string",
+      "description": "The poll question"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of answer options"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "guide",
+        "training",
+        "general"
+      ],
+      "description": "What this poll is attached to"
+    },
+    "content_id": {
+      "type": "string",
+      "description": "ID of the guide or training"
+    },
+    "content_title": {
+      "type": "string",
+      "description": "Title of the linked content (for display)"
+    },
+    "allow_multiple": {
+      "type": "boolean",
+      "default": false,
+      "description": "Allow multiple selections"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "closed"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "question",
+    "options",
+    "content_type"
+  ]
+}

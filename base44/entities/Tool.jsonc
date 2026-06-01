@@ -1,0 +1,64 @@
+{
+  "name": "Tool",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "url": {
+      "type": "string"
+    },
+    "logo": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "CRM",
+        "fundraising",
+        "digital_ads",
+        "email",
+        "texting",
+        "field",
+        "research",
+        "compliance",
+        "creative",
+        "other"
+      ]
+    },
+    "cost_model": {
+      "type": "string",
+      "enum": [
+        "free",
+        "freemium",
+        "paid",
+        "custom"
+      ]
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "name",
+    "description"
+  ]
+}

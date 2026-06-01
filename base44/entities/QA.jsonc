@@ -1,0 +1,56 @@
+{
+  "name": "QA",
+  "type": "object",
+  "properties": {
+    "question": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string",
+      "description": "Optional additional context for the question"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "hiring",
+        "consulting",
+        "tech",
+        "creative",
+        "fundraising",
+        "field",
+        "research",
+        "strategy",
+        "general"
+      ]
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "answered",
+        "closed"
+      ],
+      "default": "open"
+    },
+    "answer_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "question",
+    "author_email"
+  ]
+}

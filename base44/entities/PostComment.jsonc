@@ -1,0 +1,37 @@
+{
+  "name": "PostComment",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string",
+      "description": "ID of the parent post (MemberPost or Post)"
+    },
+    "post_type": {
+      "type": "string",
+      "enum": [
+        "member_post",
+        "org_post"
+      ],
+      "description": "Which entity type the post belongs to"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "author_headshot": {
+      "type": "string"
+    },
+    "body": {
+      "type": "string",
+      "description": "Comment text"
+    }
+  },
+  "required": [
+    "post_id",
+    "post_type",
+    "author_email",
+    "body"
+  ]
+}

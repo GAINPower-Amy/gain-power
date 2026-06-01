@@ -1,0 +1,67 @@
+{
+  "name": "Review",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization being endorsed"
+    },
+    "reviewer_email": {
+      "type": "string"
+    },
+    "reviewer_name": {
+      "type": "string"
+    },
+    "reviewer_org": {
+      "type": "string",
+      "description": "Reviewer's organization/campaign"
+    },
+    "title": {
+      "type": "string",
+      "description": "Endorsement headline"
+    },
+    "review_text": {
+      "type": "string",
+      "description": "Written endorsement"
+    },
+    "project_type": {
+      "type": "string",
+      "description": "Type of project worked on"
+    },
+    "project_date": {
+      "type": "string",
+      "description": "When the project was completed"
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Admin verified this is a real project"
+    },
+    "helpful_count": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "removed"
+      ],
+      "default": "pending"
+    },
+    "response_text": {
+      "type": "string",
+      "description": "Organization's response to endorsement"
+    },
+    "response_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "org_id",
+    "reviewer_email",
+    "review_text"
+  ]
+}

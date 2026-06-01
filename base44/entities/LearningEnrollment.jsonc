@@ -1,0 +1,59 @@
+{
+  "name": "LearningEnrollment",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User's email"
+    },
+    "program_name": {
+      "type": "string",
+      "description": "Program name (e.g., RootsCamp, Leadership Bootcamp)"
+    },
+    "program_type": {
+      "type": "string",
+      "enum": [
+        "rootscamp",
+        "training",
+        "course",
+        "workshop"
+      ],
+      "description": "Type of program"
+    },
+    "enrolled_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "progress_percentage": {
+      "type": "number",
+      "default": 0,
+      "description": "Completion percentage (0-100)"
+    },
+    "modules_completed": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "List of completed module IDs"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "in_progress",
+        "completed",
+        "paused"
+      ],
+      "default": "in_progress"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the program was completed"
+    }
+  },
+  "required": [
+    "user_email",
+    "program_name",
+    "program_type"
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "name": "MemberSpotlight",
+  "type": "object",
+  "properties": {
+    "submitter_name": {
+      "type": "string"
+    },
+    "submitter_email": {
+      "type": "string"
+    },
+    "submitter_title": {
+      "type": "string"
+    },
+    "submitter_headshot": {
+      "type": "string"
+    },
+    "story_type": {
+      "type": "string",
+      "enum": [
+        "found_a_job",
+        "won_a_campaign",
+        "used_a_resource",
+        "used_a_training",
+        "other"
+      ],
+      "description": "What kind of success story this is"
+    },
+    "headline": {
+      "type": "string",
+      "description": "Short punchy headline for the spotlight"
+    },
+    "story": {
+      "type": "string",
+      "description": "The full story (2-4 paragraphs)"
+    },
+    "outcome": {
+      "type": "string",
+      "description": "Key result or outcome achieved"
+    },
+    "related_org": {
+      "type": "string",
+      "description": "Organization or campaign involved"
+    },
+    "related_resource": {
+      "type": "string",
+      "description": "Resource or training that helped"
+    },
+    "quote": {
+      "type": "string",
+      "description": "A short pull quote from the member"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "default": "pending"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "submitter_name",
+    "submitter_email",
+    "story_type",
+    "headline",
+    "story"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "name": "OrgFollow",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "user_email": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "follow",
+        "bookmark"
+      ],
+      "default": "follow"
+    }
+  },
+  "required": [
+    "org_id",
+    "user_email"
+  ]
+}

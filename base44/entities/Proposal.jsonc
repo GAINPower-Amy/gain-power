@@ -1,0 +1,73 @@
+{
+  "name": "Proposal",
+  "type": "object",
+  "properties": {
+    "rfp_id": {
+      "type": "string"
+    },
+    "vendor_org_id": {
+      "type": "string"
+    },
+    "vendor_org_name": {
+      "type": "string"
+    },
+    "vendor_email": {
+      "type": "string"
+    },
+    "vendor_contact_name": {
+      "type": "string"
+    },
+    "cover_letter": {
+      "type": "string",
+      "description": "Introduction and approach"
+    },
+    "proposed_timeline": {
+      "type": "string"
+    },
+    "proposed_budget": {
+      "type": "string"
+    },
+    "team_description": {
+      "type": "string",
+      "description": "Team members and qualifications"
+    },
+    "relevant_experience": {
+      "type": "string",
+      "description": "Past work and case studies"
+    },
+    "approach": {
+      "type": "string",
+      "description": "Proposed approach and methodology"
+    },
+    "attachments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "submitted",
+        "under_review",
+        "shortlisted",
+        "declined",
+        "awarded"
+      ],
+      "default": "submitted"
+    }
+  },
+  "required": [
+    "rfp_id",
+    "vendor_org_id",
+    "cover_letter"
+  ]
+}

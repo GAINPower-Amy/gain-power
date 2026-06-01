@@ -1,0 +1,35 @@
+{
+  "name": "SkillEndorsement",
+  "type": "object",
+  "properties": {
+    "endorsed_user_email": {
+      "type": "string",
+      "description": "Email of the member being endorsed"
+    },
+    "endorser_email": {
+      "type": "string",
+      "description": "Email of the member giving the endorsement"
+    },
+    "endorser_name": {
+      "type": "string",
+      "description": "Display name of the endorser"
+    },
+    "endorser_headshot": {
+      "type": "string",
+      "description": "Profile photo URL of the endorser"
+    },
+    "skill": {
+      "type": "string",
+      "description": "The specific skill being endorsed"
+    },
+    "note": {
+      "type": "string",
+      "description": "Optional short note about why they're endorsing this skill"
+    }
+  },
+  "required": [
+    "endorsed_user_email",
+    "endorser_email",
+    "skill"
+  ]
+}

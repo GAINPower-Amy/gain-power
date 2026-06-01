@@ -1,0 +1,24 @@
+{
+  "name": "PollVote",
+  "type": "object",
+  "properties": {
+    "poll_id": {
+      "type": "string"
+    },
+    "voter_email": {
+      "type": "string"
+    },
+    "selected_options": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "The option(s) the user selected"
+    }
+  },
+  "required": [
+    "poll_id",
+    "voter_email",
+    "selected_options"
+  ]
+}

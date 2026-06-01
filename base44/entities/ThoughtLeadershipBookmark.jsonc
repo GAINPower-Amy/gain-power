@@ -1,0 +1,22 @@
+{
+  "name": "ThoughtLeadershipBookmark",
+  "type": "object",
+  "properties": {
+    "article_id": {
+      "type": "string",
+      "description": "ThoughtLeadership post ID"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "User who bookmarked"
+    },
+    "bookmarked_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "article_id",
+    "user_email"
+  ]
+}
