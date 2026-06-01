@@ -61,7 +61,8 @@ const NAV_ITEMS = [
   { label: "About", children: [
     { label: "About GAIN Power", path: "/About" },
     { label: "Help Center", path: "/Help" },
-    { label: "Contact Us", path: "/Contact" }
+    { label: "Contact Us", path: "/Contact" },
+    { label: "Pitch Deck", path: "/deck" }
   ]}
 ];
 
