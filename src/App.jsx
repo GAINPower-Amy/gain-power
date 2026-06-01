@@ -630,6 +630,11 @@ const AuthenticatedApp = () => {
           <Deck />
         </LayoutWrapper>
       } />
+      <Route path="/Deck" element={
+        <LayoutWrapper currentPageName="Deck">
+          <Deck />
+        </LayoutWrapper>
+      } />
       <Route path="*" element={<PageNotFound />} />
     </Routes>
   );

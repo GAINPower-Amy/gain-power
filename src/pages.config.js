@@ -84,6 +84,7 @@ import MemberPerks from './pages/MemberPerks';
 import ConsultantCompare from './pages/ConsultantCompare';
 import RFPCreate from './pages/RFPCreate';
 import RFPDetail from './pages/RFPDetail';
+import Deck from './pages/Deck';
 
 import __Layout from './Layout.jsx';
 
@@ -126,7 +127,7 @@ export const PAGES = {
     "ConsultantCompare": ConsultantCompare,
     "RFPCreate": RFPCreate,
     "RFPDetail": RFPDetail,
-
+    "Deck": Deck,
 }
 
 export const pagesConfig = {

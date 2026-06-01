@@ -94,7 +94,7 @@ export default function Layout({ children, currentPageName }) {
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
           "ThoughtLeadership", "ThoughtLeadershipDetail",
           "DigitalMarketplace", "DigitalResourceDetail",
-          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery"
+          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
@@ -124,7 +124,7 @@ export default function Layout({ children, currentPageName }) {
           "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
           "ThoughtLeadership", "ThoughtLeadershipDetail",
           "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
-          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery"
+          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName)) {
           base44.auth.redirectToLogin(window.location.href);
