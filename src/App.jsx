@@ -102,6 +102,7 @@ import AdvisorDetail from './pages/AdvisorDetail';
 import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
+import Deck from './pages/Deck';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -622,6 +623,11 @@ const AuthenticatedApp = () => {
       <Route path="/EcosystemMap" element={
         <LayoutWrapper currentPageName="EcosystemMap">
           <EcosystemMap />
+        </LayoutWrapper>
+      } />
+      <Route path="/deck" element={
+        <LayoutWrapper currentPageName="Deck">
+          <Deck />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
