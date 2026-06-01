@@ -51,7 +51,6 @@ export default function DirectoryConsultants() {
   const [selectedOrgTypes, setSelectedOrgTypes] = useState([]);
   
   const [offersFellowships, setOffersFellowships] = useState(false);
-  const [offersGrants, setOffersGrants] = useState(false);
 
   const toggleTargetConstituency = (val) => setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleProgramTacticFocus = (val) => setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
@@ -202,7 +201,6 @@ export default function DirectoryConsultants() {
     if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
 
     if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
-    if (offersGrants) result = result.filter((o) => o.offers_grants);
 
     // Premium sorting - always prioritize paid members first
     const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
@@ -227,7 +225,7 @@ export default function DirectoryConsultants() {
     selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions,
     selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses,
     selectedOrgTypes,
-    offersFellowships, offersGrants
+    offersFellowships
   ]);
 
   const activeFilters = [
@@ -251,7 +249,6 @@ export default function DirectoryConsultants() {
     selectedHiringStatuses.length > 0,
     selectedOrgTypes.length > 0,
     offersFellowships,
-    offersGrants,
   ].filter(Boolean).length;
 
   const resetFilters = () => {
@@ -264,7 +261,6 @@ export default function DirectoryConsultants() {
     setSelectedHiringStatuses([]);
     setSelectedOrgTypes([]);
     setOffersFellowships(false);
-    setOffersGrants(false);
     setSelectedSpecialties([]);
     setSelectedGeographyScopes([]);
     setSelectedStates([]);
@@ -378,7 +374,6 @@ export default function DirectoryConsultants() {
 
           showPoliticalFilters={false}
           offersFellowships={offersFellowships}
-          offersGrants={offersGrants}
 
           onOrgTypeChange={toggleOrgType}
           onTargetConstituencyChange={toggleTargetConstituency}
@@ -391,7 +386,6 @@ export default function DirectoryConsultants() {
           
 
           onOffersFellowshipsChange={setOffersFellowships}
-          onOffersGrantsChange={setOffersGrants}
 
           sizes={[]}
           specialties={availableSpecialties}
