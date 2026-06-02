@@ -583,13 +583,8 @@ export default function Layout({ children, currentPageName }) {
         {/* Mobile Menu */}
         {mobileOpen && (
           <div className="lg:hidden border-t border-black/10 bg-white">
-            <div className="p-4 border-b border-black/10 space-y-3">
-              <Link to="/MobileJobDiscover" onClick={() => setMobileOpen(false)} className="block">
-                <Button variant="outline" className="w-full border-2 border-black text-black hover:bg-black/5 rounded-full h-10 text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2">
-                  <span className="text-lg leading-none">🔥</span> Swipe Jobs
-                </Button>
-              </Link>
-              <Link to="/JobProducts" onClick={() => setMobileOpen(false)} className="block">
+            <div className="p-4 border-b border-black/10">
+              <Link to="/JobProducts" onClick={() => setMobileOpen(false)}>
                 <Button className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-10 text-sm font-bold uppercase tracking-wider">
                   Post a Job
                 </Button>

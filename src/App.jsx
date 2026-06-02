@@ -84,7 +84,6 @@ import ProjectDashboard from './pages/ProjectDashboard';
 import AdminApplications from './pages/AdminApplications';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
-import MobileJobDiscover from './pages/MobileJobDiscover';
 
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
@@ -538,11 +537,6 @@ const AuthenticatedApp = () => {
       <Route path="/SubmitProposal" element={
         <LayoutWrapper currentPageName="SubmitProposal">
           <SubmitProposal />
-        </LayoutWrapper>
-      } />
-      <Route path="/MobileJobDiscover" element={
-        <LayoutWrapper currentPageName="MobileJobDiscover">
-          <MobileJobDiscover />
         </LayoutWrapper>
       } />
 
