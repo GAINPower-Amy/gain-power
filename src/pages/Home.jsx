@@ -9,8 +9,36 @@ import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
 import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
+import Walkthrough from '@/components/shared/Walkthrough';
 
 export default function Home() {
+  const homeTourSteps = [
+    {
+      target: '#tour-search',
+      title: 'Global Search',
+      content: 'Search for anything across the GAIN Power platform - organizations, jobs, and services.'
+    },
+    {
+      target: '#tour-talent',
+      title: 'Find Talent',
+      content: 'Browse the directory for progressive professionals and build your network.'
+    },
+    {
+      target: '#tour-jobs',
+      title: 'Find Jobs',
+      content: 'Explore career opportunities across campaigns and progressive organizations.'
+    },
+    {
+      target: '#tour-consultants',
+      title: 'Hire Consultants',
+      content: 'Discover vetted vendors and services to help you win.'
+    },
+    {
+      target: '#tour-training',
+      title: 'Get Trained',
+      content: 'Access learning materials and grow your skills to advance your career.'
+    }
+  ];
   const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
 
@@ -55,6 +83,7 @@ export default function Home() {
 
   return (
     <div className="bg-white min-h-screen">
+      <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />
       <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
 
       {/* HERO SECTION */}
@@ -107,7 +136,7 @@ export default function Home() {
                 </Link>
               </div>
               
-              <form onSubmit={handleSearch} className="flex items-center max-w-xl bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">
+              <form id="tour-search" onSubmit={handleSearch} className="flex items-center max-w-xl bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">
                 <div className="flex-1 flex items-center pl-4">
                   <Search className="w-5 h-5 text-white/40 mr-3 shrink-0" />
                   <input 
@@ -126,7 +155,7 @@ export default function Home() {
             {/* RIGHT COLUMN: WIDGETS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Find Talent Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-talent" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Users className="w-6 h-6" />
                 </div>
@@ -140,7 +169,7 @@ export default function Home() {
               </div>
 
               {/* Find Jobs Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-jobs" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Briefcase className="w-6 h-6 text-black" />
                 </div>
@@ -154,7 +183,7 @@ export default function Home() {
               </div>
 
               {/* Hire Consultants Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-consultants" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
@@ -168,7 +197,7 @@ export default function Home() {
               </div>
 
               {/* Get Trained Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-training" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-4">
                   <BookOpen className="w-6 h-6" />
                 </div>
