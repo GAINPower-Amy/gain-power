@@ -6,15 +6,15 @@ Deno.serve(async (req) => {
         const base44 = createClientFromRequest(req);
         
         // TODO: Replace this placeholder URL with the dedicated XML/RSS feed URL provided by YM Careers support
-        const FEED_URL = "https://careercenter.gainpower.org/rss/all.xml"; // Placeholder
+        const FEED_URL = "https://careercenter.gainpower.org/distrib/jobs/html.cfm?code=c5LrZCGpvCM0FzxiupOTq8UOMXTDI9Gm";
         
         const response = await fetch(FEED_URL);
         if (!response.ok) {
             throw new Error(`Failed to fetch career center feed: ${response.statusText}`);
         }
         
-        const xml = await response.text();
-        const $ = cheerio.load(xml, { xmlMode: true });
+        const html = await response.text();
+        const $ = cheerio.load(html);
         
         // Get existing career center jobs to avoid duplicates
         const existingJobs = await base44.asServiceRole.entities.Job.filter({ source: "career_center" });
@@ -22,30 +22,36 @@ Deno.serve(async (req) => {
         
         const jobsToInsert = [];
         
-        $('item').each((i, el) => {
-            const title = $(el).find('title').text().trim();
-            const link = $(el).find('link').text().trim();
-            const description = $(el).find('description').text().trim();
-            const pubDate = $(el).find('pubDate').text().trim();
+        $('.jt_job').each((i, el) => {
+            const titleEl = $(el).find('.jt_job_position a');
+            const title = titleEl.text().trim();
+            const link = titleEl.attr('href')?.trim();
             
-            // Generate a unique ID from the link
-            const externalIdMatch = link.match(/jobId=([^&]+)/i) || link.match(/\/([0-9]+)$/i);
+            const locationText = $(el).find('.jt_job_location').text().trim();
+            const orgName = $(el).find('.jt_job_company').text().trim();
+            
+            if (!title || !link) return;
+            
+            // Extract a unique ID from the link (e.g. /84541481/)
+            const externalIdMatch = link.match(/\/([0-9]+)\/?$/i);
             const externalId = externalIdMatch ? externalIdMatch[1] : link;
             
             if (existingExternalIds.has(externalId)) return;
             
+            const locationType = locationText.toLowerCase().includes('remote') ? 'remote' : 'on_site';
+            
             jobsToInsert.push({
                 title,
-                org_name: "GAIN Power Career Center",
+                org_name: orgName || "GAIN Power Career Center",
                 employment_type: "full_time",
-                location_type: "on_site", // Default, could parse from description if available
-                location_text: "Various",
+                location_type: locationType,
+                location_text: locationText || "Various",
                 external_url: link,
                 source: "career_center",
                 external_id: externalId,
                 status: "published",
-                published_at: pubDate ? new Date(pubDate).toISOString() : new Date().toISOString(),
-                description: description || `To read the full job description and apply, please visit: ${link}`
+                published_at: new Date().toISOString(),
+                description: `To read the full job description and apply, please visit: ${link}`
             });
         });
         
