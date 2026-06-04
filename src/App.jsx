@@ -105,6 +105,7 @@ import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
 import Deck from './pages/Deck';
+import RecruiterDashboard from './pages/RecruiterDashboard';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -645,6 +646,11 @@ const AuthenticatedApp = () => {
       <Route path="/Deck" element={
         <LayoutWrapper currentPageName="Deck">
           <Deck />
+        </LayoutWrapper>
+      } />
+      <Route path="/RecruiterDashboard" element={
+        <LayoutWrapper currentPageName="RecruiterDashboard">
+          <RecruiterDashboard />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />
