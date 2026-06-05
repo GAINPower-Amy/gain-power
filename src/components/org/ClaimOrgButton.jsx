@@ -42,38 +42,37 @@ export default function ClaimOrgButton({ org, user }) {
 
   const handleClaim = async () => {
     setErrorMsg("");
-    let domainMatched = false;
-    let fallbackReview = false;
 
     if (!org.website) {
-        fallbackReview = true;
-    } else {
-        try {
-            let urlStr = org.website;
-            if (!urlStr.startsWith('http')) urlStr = 'https://' + urlStr;
-            const orgUrl = new URL(urlStr);
-            let orgDomain = orgUrl.hostname.toLowerCase();
-            if (orgDomain.startsWith('www.')) orgDomain = orgDomain.substring(4);
-            
-            const emailDomain = emailInput.split('@')[1]?.toLowerCase();
-            
-            if (orgDomain !== emailDomain) {
-                setErrorMsg(`Please use your work email address at ${orgDomain} to claim this profile. If you need help, contact us.`);
-                return;
-            }
-            domainMatched = true;
-        } catch (e) {
-            fallbackReview = true;
+        setErrorMsg("This organization doesn't have a website listed, so we cannot verify your email domain. Please contact us.");
+        return;
+    }
+
+    try {
+        let urlStr = org.website;
+        if (!urlStr.startsWith('http')) urlStr = 'https://' + urlStr;
+        const orgUrl = new URL(urlStr);
+        let orgDomain = orgUrl.hostname.toLowerCase();
+        if (orgDomain.startsWith('www.')) orgDomain = orgDomain.substring(4);
+        
+        const emailDomain = emailInput.split('@')[1]?.toLowerCase();
+        
+        if (orgDomain !== emailDomain) {
+            setErrorMsg(`Please use your work email address at ${orgDomain} to claim this profile.`);
+            return;
         }
+    } catch (e) {
+        setErrorMsg("We couldn't verify the organization's website. Please contact us to claim.");
+        return;
     }
 
     setLoading(true);
     await base44.entities.Organization.update(org.id, {
       claim_status: "pending",
       claimed_by_email: emailInput,
-      crm_tags: domainMatched ? [...(org.crm_tags || []), "domain-verified"] : org.crm_tags
+      crm_tags: [...(org.crm_tags || []), "domain-verified"]
     });
-    toast.success("Claim submitted! " + (fallbackReview ? "An admin will manually review your claim." : "Domain verified. An admin will do a final confirmation."));
+    toast.success("Claim submitted! Domain verified. An admin will do a final confirmation.");
     setOpen(false);
     setLoading(false);
   };
