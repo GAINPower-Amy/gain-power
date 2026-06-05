@@ -1,0 +1,11 @@
+{
+  "type": "slack",
+  "scopes": [
+    "channels:history",
+    "groups:history",
+    "channels:read",
+    "groups:read",
+    "users:read.email",
+    "users:read"
+  ]
+}
