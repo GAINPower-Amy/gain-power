@@ -1,0 +1,24 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const { accessToken } = await base44.asServiceRole.connectors.getConnection("slack");
+
+    // Fetch channels
+    const response = await fetch('https://slack.com/api/conversations.list?types=public_channel,private_channel&limit=1000', {
+      headers: { 'Authorization': `Bearer ${accessToken}` }
+    });
+    const data = await response.json();
+    
+    if (!data.ok) {
+      return Response.json({ error: data.error }, { status: 400 });
+    }
+
+    return Response.json({ 
+      channelNames: data.channels.map(c => c.name)
+    });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+});
