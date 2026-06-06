@@ -6,7 +6,7 @@ import { createPageUrl } from "../utils";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { Eye, Edit, Check, X, Star } from "lucide-react";
+import { Eye, Edit, Check, X, Star, AlertTriangle } from "lucide-react";
 import { toast } from "sonner";
 import moment from "moment";
 
@@ -76,10 +76,21 @@ export default function AdminJobs() {
             </TableRow>
           </TableHeader>
           <TableBody>
-            {jobs.map((j) => (
-              <TableRow key={j.id}>
+            {jobs.map((j) => {
+              const daysOld = j.published_at ? moment().diff(moment(j.published_at), 'days') : moment().diff(moment(j.created_date), 'days');
+              const needsReview = j.status === 'published' && daysOld >= 30;
+              
+              return (
+              <TableRow key={j.id} className={needsReview ? "bg-amber-50/30" : ""}>
                 <TableCell>
-                  <div className="font-medium">{j.title}</div>
+                  <div className="font-medium flex items-center gap-2">
+                    {j.title}
+                    {needsReview && (
+                      <span className="inline-flex items-center gap-1 bg-amber-100 text-amber-700 text-[10px] px-2 py-0.5 rounded-full font-bold">
+                        <AlertTriangle className="w-3 h-3" /> &gt; 30 Days Old
+                      </span>
+                    )}
+                  </div>
                   {j.internal_job_name && <div className="text-xs text-black/40">Internal: {j.internal_job_name}</div>}
                 </TableCell>
                 <TableCell>{j.org_name || "-"}</TableCell>
@@ -114,7 +125,7 @@ export default function AdminJobs() {
                   </Link>
                 </TableCell>
               </TableRow>
-            ))}
+            )})}
             {jobs.length === 0 && !isLoading && (
               <TableRow>
                 <TableCell colSpan={6} className="text-center py-10 text-black/50">No jobs found.</TableCell>
