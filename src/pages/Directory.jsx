@@ -3,8 +3,9 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Search, X, Building2, Scale, Map as MapIcon, List, Lock } from "lucide-react";
+import { Search, X, Building2, Scale, Map as MapIcon, List, Lock, Flame } from "lucide-react";
 import DirectoryMap from "../components/directory/DirectoryMap";
+import DirectoryAdminHeatmap from "../components/directory/DirectoryAdminHeatmap";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -429,19 +430,27 @@ export default function Directory() {
             </button>
           </div>
 
-          <div className="flex items-center bg-slate-50 p-1 rounded-xl">
+          <div className="flex items-center bg-slate-50 p-1 rounded-xl overflow-x-auto">
             <button
               onClick={() => setViewMode("list")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${viewMode === "list" ? "bg-white shadow-sm text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${viewMode === "list" ? "bg-white shadow-sm text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
             >
               <List className="w-4 h-4" /> List
             </button>
             <button
               onClick={() => setViewMode("map")}
-              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all ${viewMode === "map" ? "bg-white shadow-sm text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
+              className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${viewMode === "map" ? "bg-white shadow-sm text-slate-900" : "text-slate-500 hover:text-slate-900"}`}
             >
               <MapIcon className="w-4 h-4" /> Map
             </button>
+            {user?.role === "admin" && (
+              <button
+                onClick={() => setViewMode("heatmap")}
+                className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium transition-all whitespace-nowrap ${viewMode === "heatmap" ? "bg-white shadow-sm text-orange-600 ring-1 ring-orange-200" : "text-slate-500 hover:text-orange-600"}`}
+              >
+                <Flame className="w-4 h-4" /> Coverage Heatmap
+              </button>
+            )}
           </div>
 
           <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-1 md:max-w-md">
@@ -625,6 +634,8 @@ export default function Directory() {
             </div>
           ) : viewMode === "map" ? (
             <DirectoryMap organizations={filtered} />
+          ) : viewMode === "heatmap" && user?.role === "admin" ? (
+            <DirectoryAdminHeatmap organizations={filtered} />
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {filtered.slice(0, 3).map((org) => (
