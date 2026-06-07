@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap, PlayCircle } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 
 import OnboardingSurveyModal from "../components/dashboard/OnboardingSurveyModal";
@@ -583,6 +583,17 @@ export default function UserDashboard() {
         </TabsContent>
 
       </Tabs>
+
+      {/* Floating Tour Button */}
+      <button
+        onClick={() => {
+          localStorage.removeItem("tour_completed_home_page_tour_v1");
+          navigate("/");
+        }}
+        className="fixed bottom-6 left-6 z-50 bg-black text-white px-5 py-3 rounded-full font-bold shadow-[4px_4px_0px_0px_rgba(18,204,247,1)] hover:-translate-y-1 hover:shadow-[6px_6px_0px_0px_rgba(18,204,247,1)] transition-all flex items-center gap-2"
+      >
+        <PlayCircle className="w-5 h-5 text-[#12ccf7]" /> Take a Tour
+      </button>
     </div>
   );
 }
