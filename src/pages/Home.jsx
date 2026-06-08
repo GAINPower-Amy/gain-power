@@ -124,7 +124,7 @@ export default function Home() {
               </h1>
               
               <p className="text-lg text-white/80 leading-relaxed mb-8 font-medium">
-                The professional network and hiring platform for Democratic and Progressive democracy professionals, organizations, campaigns, unions, and firms.
+                GAIN Power connects progressive campaign staff, organizers, nonprofit leaders, and activists — one community to find opportunities, share knowledge, and build the movement.
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
