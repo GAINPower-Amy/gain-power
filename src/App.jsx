@@ -88,6 +88,7 @@ import MobileJobDiscover from './pages/MobileJobDiscover';
 import AddToHomeScreen from './pages/AddToHomeScreen';
 
 import LinkedInAgent from './pages/LinkedInAgent';
+import AdminDashboard from './pages/AdminDashboard';
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
 import FunderPlan from './pages/FunderPlan';
@@ -558,6 +559,12 @@ const AuthenticatedApp = () => {
       <Route path="/LinkedInAgent" element={
         <LayoutWrapper currentPageName="LinkedInAgent">
           <LinkedInAgent />
+        </LayoutWrapper>
+      } />
+
+      <Route path="/AdminDashboard" element={
+        <LayoutWrapper currentPageName="AdminDashboard">
+          <AdminDashboard />
         </LayoutWrapper>
       } />
 
