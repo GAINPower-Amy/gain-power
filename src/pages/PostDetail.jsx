@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
 import ReactMarkdown from "react-markdown";
@@ -13,8 +13,9 @@ import CommentsThread from "../components/feed/CommentsThread";
 import ShareButton from "../components/shared/ShareButton";
 
 export default function PostDetail() {
+  const { id: paramId } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const postId = urlParams.get("id");
+  const postId = paramId || urlParams.get("id");
   const postSlug = urlParams.get("slug");
   const [currentUser, setCurrentUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
@@ -30,8 +31,12 @@ export default function PostDetail() {
   const { data: post, isLoading } = useQuery({
     queryKey: ["post", postId || postSlug],
     queryFn: async () => {
-      const filter = postSlug ? { slug: postSlug } : { id: postId };
-      const r = await base44.entities.Post.filter(filter);
+      const filter = postSlug ? { slug: postSlug } : null;
+      let r = filter ? await base44.entities.Post.filter(filter) : [];
+      if (!r.length && postId) {
+        r = await base44.entities.Post.filter({ slug: postId });
+        if (!r.length) r = await base44.entities.Post.filter({ id: postId });
+      }
       return r[0];
     },
     enabled: !!(postId || postSlug),

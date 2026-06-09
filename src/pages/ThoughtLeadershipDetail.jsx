@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -25,9 +25,11 @@ export default function ThoughtLeadershipDetail() {
   const [user, setUser] = useState(null);
   const [isBookmarked, setIsBookmarked] = useState(false);
   const navigate = useNavigate();
+  const { id: paramId } = useParams();
 
   const urlParams = new URLSearchParams(window.location.search);
-  const articleId = urlParams.get("id");
+  const urlId = urlParams.get("id");
+  const articleIdParam = paramId || urlId;
 
   useEffect(() => {
     (async () => {
@@ -40,13 +42,17 @@ export default function ThoughtLeadershipDetail() {
   }, []);
 
   const { data: article, isLoading } = useQuery({
-    queryKey: ["thought-leadership-detail", articleId],
+    queryKey: ["thought-leadership-detail", articleIdParam],
     queryFn: async () => {
-      if (!articleId) return null;
-      return await base44.entities.ThoughtLeadership.read(articleId);
+      if (!articleIdParam) return null;
+      const res = await base44.entities.ThoughtLeadership.filter({ slug: articleIdParam });
+      if (res.length) return res[0];
+      return await base44.entities.ThoughtLeadership.read(articleIdParam);
     },
-    enabled: !!articleId,
+    enabled: !!articleIdParam,
   });
+  
+  const articleId = article?.id || articleIdParam;
 
   const { data: bookmarks = [] } = useQuery({
     queryKey: ["bookmarks", user?.email, articleId],

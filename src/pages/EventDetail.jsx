@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import PageMeta from "../components/shared/PageMeta";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users, Ticket, CheckCircle2, Download } from "lucide-react";
 import AttendeeList from "../components/events/AttendeeList";
@@ -14,8 +14,10 @@ import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
 
 export default function EventDetail() {
+  const { id: paramId, slug: paramSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const eventId = urlParams.get("id");
+  const queryId = urlParams.get("id");
+  const eventIdParam = paramSlug || paramId || queryId;
   const [user, setUser] = useState(null);
   const [myOrgs, setMyOrgs] = useState([]);
   const [rsvpStatus, setRsvpStatus] = useState(null);
@@ -34,10 +36,17 @@ export default function EventDetail() {
   }, []);
 
   const { data: event, isLoading } = useQuery({
-    queryKey: ["event", eventId],
-    queryFn: async () => { const r = await base44.entities.Event.filter({ id: eventId }); return r[0]; },
-    enabled: !!eventId,
+    queryKey: ["event", eventIdParam],
+    queryFn: async () => { 
+      if (!eventIdParam) return null;
+      let r = await base44.entities.Event.filter({ slug: eventIdParam }); 
+      if (!r.length) r = await base44.entities.Event.filter({ id: eventIdParam });
+      return r[0]; 
+    },
+    enabled: !!eventIdParam,
   });
+
+  const eventId = event?.id || eventIdParam;
 
   const { data: rsvps = [] } = useQuery({
     queryKey: ["event-rsvp", eventId, user?.email],

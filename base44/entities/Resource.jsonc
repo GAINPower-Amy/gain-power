@@ -1,0 +1,235 @@
+{
+  "name": "Resource",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Resource title \u2014 user-provided, never generated"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "training_course",
+        "report_research",
+        "toolkit_template",
+        "podcast_media",
+        "portfolio_case_study"
+      ],
+      "description": "Resource content type"
+    },
+    "description": {
+      "type": "string",
+      "description": "Short description (max 300 chars) \u2014 user-written only, never auto-generated. If empty, display nothing."
+    },
+    "external_url": {
+      "type": "string",
+      "description": "Required external link \u2014 always opens in new tab. We link out, never embed or host content."
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Optional thumbnail image URL"
+    },
+    "cost": {
+      "type": "string",
+      "enum": [
+        "free",
+        "paid",
+        "sliding_scale",
+        "not_specified"
+      ],
+      "default": "not_specified",
+      "description": "Cost model for this resource"
+    },
+    "issue_tags": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "voting_rights",
+          "reproductive_freedom",
+          "climate_action",
+          "racial_justice",
+          "immigration",
+          "labor_workers_rights",
+          "housing",
+          "healthcare",
+          "lgbtq_rights",
+          "democracy_reform",
+          "campaign_finance",
+          "criminal_justice",
+          "education",
+          "economic_justice",
+          "gun_violence_prevention",
+          "foreign_policy",
+          "other"
+        ]
+      },
+      "description": "Issue area tags \u2014 same taxonomy as org issue_focus and job tags"
+    },
+    "org_id": {
+      "type": "string",
+      "description": "ID of the associated Organization \u2014 required"
+    },
+    "org_name": {
+      "type": "string",
+      "description": "Cached org name for display without join"
+    },
+    "org_logo": {
+      "type": "string",
+      "description": "Cached org logo URL for display"
+    },
+    "published_date": {
+      "type": "string",
+      "format": "date",
+      "description": "When the resource was published or last updated"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published",
+        "archived"
+      ],
+      "default": "draft",
+      "description": "Only published resources appear in directory and on org profiles"
+    },
+    "submitter_email": {
+      "type": "string",
+      "description": "Email of the user who submitted this resource"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false,
+      "description": "Featured resources appear at the top of the Resources browse section"
+    }
+  },
+  "required": [
+    "title",
+    "type",
+    "external_url",
+    "org_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    },
+                    {
+                      "data.org_role": "editor"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    },
+                    {
+                      "data.org_role": "editor"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useNavigate, useParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -23,8 +23,10 @@ const STATUS_OPTIONS = [
 export default function ProcurementProjectDetail() {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
+  const { id: paramId } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const projectId = urlParams.get("id");
+  const queryId = urlParams.get("id");
+  const projectId = paramId || queryId;
 
   const [notesDialogOpen, setNotesDialogOpen] = useState(false);
   const [editingVendor, setEditingVendor] = useState(null);

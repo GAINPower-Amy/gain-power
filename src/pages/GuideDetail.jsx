@@ -1,5 +1,5 @@
 import React from "react";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -21,12 +21,13 @@ const CATEGORY_COLORS = {
 };
 
 export default function GuideDetail() {
+  const { id: paramId } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const id = urlParams.get("id");
+  const id = paramId || urlParams.get("id");
 
   const { data: guide, isLoading } = useQuery({
     queryKey: ["guide", id],
-    queryFn: () => base44.entities.Guide.filter({ id }),
+    queryFn: () => base44.entities.Guide.filter({ slug: id }).then(res => res.length ? res : base44.entities.Guide.filter({ id })),
     select: (data) => data[0],
     enabled: !!id,
   });

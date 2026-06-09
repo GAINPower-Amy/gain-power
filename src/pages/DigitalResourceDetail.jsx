@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { ArrowLeft, Download, ShoppingCart, CheckCircle2, Lock, Circle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
@@ -10,8 +10,10 @@ import PollWidget from "../components/resources/PollWidget";
 import PageMeta from "../components/shared/PageMeta";
 
 export default function DigitalResourceDetail() {
+  const { id: paramId } = useParams();
   const params = new URLSearchParams(window.location.search);
-  const resourceId = params.get("id");
+  const queryId = params.get("id");
+  const resourceIdParam = paramId || queryId;
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
 
@@ -20,10 +22,20 @@ export default function DigitalResourceDetail() {
   }, []);
 
   const { data: resource, isLoading } = useQuery({
-    queryKey: ["resource", resourceId],
-    queryFn: () => base44.entities.DigitalResource.get(resourceId),
-    enabled: !!resourceId
+    queryKey: ["resource", resourceIdParam],
+    queryFn: async () => {
+      if (!resourceIdParam) return null;
+      try {
+        const res = await base44.entities.DigitalResource.get(resourceIdParam);
+        return res;
+      } catch (e) {
+        return null;
+      }
+    },
+    enabled: !!resourceIdParam
   });
+  
+  const resourceId = resource?.id || resourceIdParam;
 
   const { data: purchases = [], refetch: refetchPurchases } = useQuery({
     queryKey: ["purchases", resourceId, user?.email],

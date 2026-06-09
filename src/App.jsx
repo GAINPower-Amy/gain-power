@@ -176,6 +176,11 @@ const AuthenticatedApp = () => {
           <ThoughtLeadershipDetail />
         </LayoutWrapper>
       } />
+      <Route path="/article/:id" element={
+        <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
+          <ThoughtLeadershipDetail />
+        </LayoutWrapper>
+      } />
       <Route path="/LearningDashboard" element={
         <LayoutWrapper currentPageName="LearningDashboard">
           <LearningDashboard />
@@ -212,6 +217,11 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/:orgSlug/events/:dateStr/:slug" element={
+        <LayoutWrapper currentPageName="EventDetail">
+          {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
+      <Route path="/event/:id" element={
         <LayoutWrapper currentPageName="EventDetail">
           {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
         </LayoutWrapper>
@@ -399,6 +409,11 @@ const AuthenticatedApp = () => {
           <AdminGuides />
         </LayoutWrapper>
       } />
+      <Route path="/guide/:id" element={
+        <LayoutWrapper currentPageName="GuideDetail">
+          {Pages.GuideDetail ? <Pages.GuideDetail /> : <div>Loading...</div>}
+        </LayoutWrapper>
+      } />
       <Route path="/AdminPosts" element={
         <LayoutWrapper currentPageName="AdminPosts">
           <AdminPosts />
@@ -425,6 +440,11 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/DigitalResourceDetail" element={
+        <LayoutWrapper currentPageName="DigitalResourceDetail">
+          <DigitalResourceDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/resource/:id" element={
         <LayoutWrapper currentPageName="DigitalResourceDetail">
           <DigitalResourceDetail />
         </LayoutWrapper>
@@ -481,6 +501,11 @@ const AuthenticatedApp = () => {
         </LayoutWrapper>
       } />
       <Route path="/ProcurementProjectDetail" element={
+        <LayoutWrapper currentPageName="ProcurementProjectDetail">
+          <ProcurementProjectDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/project/:id" element={
         <LayoutWrapper currentPageName="ProcurementProjectDetail">
           <ProcurementProjectDetail />
         </LayoutWrapper>
