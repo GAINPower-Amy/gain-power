@@ -7,6 +7,7 @@ import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar, Za
 import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
+import SpotlightsSection from '@/components/home/SpotlightsSection';
 import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
 import Walkthrough from '@/components/shared/Walkthrough';
@@ -219,6 +220,9 @@ export default function Home() {
 
       {/* FEATURED ORGANIZATIONS */}
       <FeaturedOrganizationsCarousel />
+
+      {/* MEMBER SPOTLIGHTS */}
+      <SpotlightsSection />
 
       {/* JOBS & EVENTS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">

@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
@@ -19,10 +19,20 @@ export default function SpotlightsSection() {
     queryFn: () => base44.entities.MemberSpotlight.filter({ status: "approved" }, "-created_date", 6),
   });
 
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (spotlights.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prev) => (prev + 1) % spotlights.length);
+    }, 6000);
+    return () => clearInterval(interval);
+  }, [spotlights.length]);
+
   if (spotlights.length === 0) return null;
 
-  const featured = spotlights[0];
-  const rest = spotlights.slice(1, 4);
+  const featured = spotlights[currentIndex];
+  const rest = spotlights.filter((s, i) => i !== currentIndex).slice(0, 3);
 
   const typeInfo = (t) => TYPE_LABELS[t] || TYPE_LABELS.other;
 
