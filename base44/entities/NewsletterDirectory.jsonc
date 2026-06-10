@@ -1,0 +1,62 @@
+{
+  "name": "NewsletterDirectory",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "The name of the newsletter"
+    },
+    "description": {
+      "type": "string",
+      "description": "A short summary of what the newsletter is about"
+    },
+    "url": {
+      "type": "string",
+      "description": "The link to subscribe (e.g. Substack URL)"
+    },
+    "author": {
+      "type": "string",
+      "description": "The author or organization running it"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "internal",
+        "community"
+      ],
+      "default": "community",
+      "description": "'internal' for GAIN Power official, 'community' for external favorites"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Optional image/logo URL for the newsletter card"
+    },
+    "is_featured": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "title",
+    "url",
+    "category"
+  ],
+  "rls": {
+    "read": true,
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
