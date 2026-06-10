@@ -52,7 +52,6 @@ const NAV_ITEMS = [
   ]},
   { label: "Newsletters", children: [
     { label: "GAIN Power newsletter", path: "https://gainpower.substack.com" },
-    { label: "All Newsletters", path: "/#newsletters" },
     { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
     { label: "RootsCamp", path: "https://www.rootscamp.com" },
     { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
