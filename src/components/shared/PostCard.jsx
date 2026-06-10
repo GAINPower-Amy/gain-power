@@ -7,7 +7,7 @@ import SaveButton from "./SaveButton";
 import ReportModal from "./ReportModal";
 
 export default function PostCard({ post }) {
-  const postUrl = createPageUrl("PostDetail") + (post.slug ? `?slug=${post.slug}` : `?id=${post.id}`);
+  const postUrl = `/post/${post.slug || post.id}`;
   const isBoosted = post.boosted_until && new Date(post.boosted_until) > new Date();
   
   return (

@@ -45,7 +45,7 @@ export default function ThoughtLeadershipFeed() {
         {articles.map((article) => (
           <Link
             key={article.id}
-            to={createPageUrl("ThoughtLeadershipDetail") + `?id=${article.id}`}
+            to={`/article/${article.slug || article.id}`}
             className="group border border-black/10 rounded-lg overflow-hidden hover:border-[#12ccf7]/40 transition-all hover:shadow-lg"
           >
             {article.featured_image && (

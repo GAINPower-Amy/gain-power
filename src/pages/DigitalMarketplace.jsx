@@ -65,7 +65,7 @@ export default function DigitalMarketplace() {
         ) : (
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredResources.map(resource => (
-              <Link key={resource.id} to={`/DigitalResourceDetail?id=${resource.id}`} className="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
+              <Link key={resource.id} to={`/resource/${resource.id}`} className="bg-white border rounded-2xl overflow-hidden hover:shadow-lg transition-shadow group flex flex-col">
                 <div className="aspect-video bg-slate-100 flex items-center justify-center relative overflow-hidden">
                   {resource.cover_image ? (
                     <img src={resource.cover_image} alt={resource.title} className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" />

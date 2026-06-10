@@ -22,7 +22,7 @@ export default function EventCard({ event }) {
 
   const orgSlug = event.org_name ? event.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
   const dateStr = startDate ? startDate.format('YYYY-MM-DD') : 'date';
-  const eventLink = event.slug ? `/${orgSlug}/events/${dateStr}/${event.slug}` : `/EventDetail?id=${event.id}`;
+  const eventLink = `/event/${event.slug || event.id}`;
 
   useEffect(() => {
     base44.auth.me().then(async (me) => {

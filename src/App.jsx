@@ -10,6 +10,7 @@ import { ThemeProvider } from "next-themes";
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
+import PostDetail from './pages/PostDetail';
 import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
@@ -417,6 +418,11 @@ const AuthenticatedApp = () => {
       <Route path="/AdminPosts" element={
         <LayoutWrapper currentPageName="AdminPosts">
           <AdminPosts />
+        </LayoutWrapper>
+      } />
+      <Route path="/post/:id" element={
+        <LayoutWrapper currentPageName="PostDetail">
+          {Pages.PostDetail ? <Pages.PostDetail /> : <PostDetail />}
         </LayoutWrapper>
       } />
       <Route path="/AdminJobs" element={

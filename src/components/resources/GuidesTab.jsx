@@ -90,7 +90,7 @@ function GuideCard({ guide, featured }) {
   const colorClass = CATEGORY_COLORS[guide.category] || "bg-black/5 text-black/60";
   return (
     <Link
-      to={createPageUrl("GuideDetail") + `?id=${guide.id}`}
+      to={`/guide/${guide.slug || guide.id}`}
       className={`group flex flex-col rounded-xl border overflow-hidden transition-all duration-200 hover:shadow-md ${
         featured ? "border-black/10 bg-white hover:border-[#12ccf7]/40" : "border-black/8 bg-white hover:border-black/20"
       }`}
@@ -119,7 +119,7 @@ function GuideCard({ guide, featured }) {
             contentId={guide.id}
             title={guide.title}
             image={guide.featured_image}
-            link={createPageUrl("GuideDetail") + `?id=${guide.id}`}
+            link={`/guide/${guide.slug || guide.id}`}
             meta={guide.read_time_minutes ? `${guide.read_time_minutes} min read` : "Guide"}
             className="bg-white/80 backdrop-blur-md shadow-sm"
           />

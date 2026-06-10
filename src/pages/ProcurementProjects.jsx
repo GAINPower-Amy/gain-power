@@ -163,7 +163,7 @@ export default function ProcurementProjects() {
               const vendorCount = projectVendors[project.id] || 0;
               
               return (
-                <Link key={project.id} to={`/ProcurementProjectDetail?id=${project.id}`} className="block group">
+                <Link key={project.id} to={`/project/${project.id}`} className="block group">
                   <div className="bg-white p-6 rounded-2xl border border-slate-200 hover:border-[#144fd9] hover:shadow-lg transition-all h-full flex flex-col">
                     <div className="flex justify-between items-start mb-4">
                       <div className="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-md">
