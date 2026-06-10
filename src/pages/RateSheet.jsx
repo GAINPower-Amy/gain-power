@@ -177,30 +177,42 @@ export default function RateSheet() {
               </thead>
               <tbody className="divide-y divide-black/5 bg-white">
                 {[
+                  { category: "Profile & Visibility" },
                   { name: "Public Member Profile & Resume", f: true, p: true, pro: true },
-                  { name: "Browse Jobs & Directory", f: true, p: true, pro: true },
+                  { name: "Verified Professional Badge", f: false, p: false, pro: true },
+                  { name: "Priority Recruiter Search Placement", f: false, p: false, pro: true },
+                  { category: "Directory Access" },
+                  { name: "Browse Organizations & Campaigns", f: true, p: true, pro: true },
+                  { name: "View Member Profiles", f: true, p: true, pro: true },
+                  { name: "Advanced Search Filters", f: false, p: true, pro: true },
+                  { name: "View Contact Information", f: false, p: true, pro: true },
+                  { name: "See Who Viewed Your Profile", f: false, p: false, pro: true },
+                  { category: "Networking Features" },
                   { name: "Weekly Newsletters", f: true, p: true, pro: true },
                   { name: "Direct Messaging & Connections", f: false, p: true, pro: true },
                   { name: "AI Career Matchmaker", f: false, p: true, pro: true },
-                  { name: "RSVP to Virtual Events", f: false, p: true, pro: true },
                   { name: "Earn & Give Skill Endorsements", f: false, p: true, pro: true },
-                  { name: "Priority Recruiter Search Placement", f: false, p: false, pro: true },
+                  { name: "RSVP to Virtual Events & Trainings", f: false, p: true, pro: true },
                   { name: "Free VIP Access to In-Person Events", f: false, p: false, pro: true },
-                  { name: "Verified Professional Badge", f: false, p: false, pro: true },
-                  { name: "Profile View Analytics", f: false, p: false, pro: true },
                 ].map((feature, idx) => (
-                  <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
-                    <td className="py-4 px-6 font-medium text-black/80">{feature.name}</td>
-                    <td className="py-4 px-6 text-center">
-                      {feature.f ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
-                    </td>
-                    <td className="py-4 px-6 text-center">
-                      {feature.p ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
-                    </td>
-                    <td className="py-4 px-6 text-center">
-                      {feature.pro ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
-                    </td>
-                  </tr>
+                  feature.category ? (
+                    <tr key={idx} className="bg-slate-100/50">
+                      <td colSpan={4} className="py-3 px-6 font-bold text-black/70 text-xs uppercase tracking-wider">{feature.category}</td>
+                    </tr>
+                  ) : (
+                    <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                      <td className="py-4 px-6 font-medium text-black/80">{feature.name}</td>
+                      <td className="py-4 px-6 text-center">
+                        {feature.f ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                      </td>
+                      <td className="py-4 px-6 text-center">
+                        {feature.p ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                      </td>
+                      <td className="py-4 px-6 text-center">
+                        {feature.pro ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                      </td>
+                    </tr>
+                  )
                 ))}
               </tbody>
             </table>
