@@ -117,6 +117,27 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: analyticsEvents = [] } = useQuery({
+    queryKey: ["admin-analytics-events"],
+    queryFn: () => base44.entities.OrgAnalyticsEvent.list("-created_date", 2000),
+    enabled: !!user,
+  });
+
+  const engagementStats = useMemo(() => {
+    const dirViews = analyticsEvents.filter(e => e.event_type === "view" || e.event_type === "website_click");
+    const uniqueDirUsers = new Set(dirViews.map(e => e.user_email).filter(Boolean)).size;
+
+    const jobViews = analyticsEvents.filter(e => e.event_type === "job_view" || e.event_type === "job_apply_click");
+    const uniqueJobUsers = new Set(jobViews.map(e => e.user_email).filter(Boolean)).size;
+
+    return {
+      totalDirViews: dirViews.length,
+      uniqueDirUsers,
+      totalJobViews: jobViews.length,
+      uniqueJobUsers,
+    };
+  }, [analyticsEvents]);
+
   const chartData = useMemo(() => {
     if (!applications.length && !eventRsvps.length && !jobApplications.length) return [];
     
@@ -381,6 +402,9 @@ export default function AdminDashboard() {
           </TabsTrigger>
           <TabsTrigger value="reports" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             Reports ({reports.length})
+          </TabsTrigger>
+          <TabsTrigger value="engagement" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            Engagement
           </TabsTrigger>
         </TabsList>
 
@@ -720,6 +744,43 @@ export default function AdminDashboard() {
               ))}
             </div>
           )}
+        </TabsContent>
+
+        <TabsContent value="engagement" className="py-6">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="border border-black/8 rounded-xl p-6 bg-white shadow-sm">
+              <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-[#144fd9]" /> 
+                Directory Engagement
+              </h3>
+              <div className="space-y-6">
+                <div>
+                  <p className="text-4xl font-black text-[#144fd9]">{engagementStats.uniqueDirUsers}</p>
+                  <p className="text-sm font-semibold text-black/60 uppercase tracking-wider mt-1">Unique Members Exploring Orgs</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-black/80">{engagementStats.totalDirViews}</p>
+                  <p className="text-xs font-semibold text-black/50 uppercase tracking-wider">Total Profile & Website Clicks</p>
+                </div>
+              </div>
+            </div>
+            <div className="border border-black/8 rounded-xl p-6 bg-white shadow-sm">
+              <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
+                <Briefcase className="w-5 h-5 text-[#00bf63]" /> 
+                Job Board Engagement
+              </h3>
+              <div className="space-y-6">
+                <div>
+                  <p className="text-4xl font-black text-[#00bf63]">{engagementStats.uniqueJobUsers}</p>
+                  <p className="text-sm font-semibold text-black/60 uppercase tracking-wider mt-1">Unique Members Viewing Jobs</p>
+                </div>
+                <div>
+                  <p className="text-2xl font-bold text-black/80">{engagementStats.totalJobViews}</p>
+                  <p className="text-xs font-semibold text-black/50 uppercase tracking-wider">Total Job Views & Apply Clicks</p>
+                </div>
+              </div>
+            </div>
+          </div>
         </TabsContent>
 
         <TabsContent value="reports" className="py-6">
