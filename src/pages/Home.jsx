@@ -183,6 +183,20 @@ export default function Home() {
                 </Link>
               </div>
 
+              {/* Find Tool / Intelligence Card */}
+              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+                <div className="w-12 h-12 rounded-xl bg-[#9d4edd] border-2 border-black text-white flex items-center justify-center mb-4">
+                  <Zap className="w-6 h-6" />
+                </div>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Tool</h3>
+                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
+                  Discover intelligence and resources.
+                </p>
+                <Link to="/DigitalMarketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#9d4edd] hover:text-white transition-colors">
+                  Browse Tools
+                </Link>
+              </div>
+
               {/* Hire Consultants Card */}
               <div id="tour-consultants" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
