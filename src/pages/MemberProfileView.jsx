@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare, Zap, Target, Heart } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
@@ -39,8 +39,9 @@ const HERE_TO_CONFIG = {
 };
 
 export default function MemberProfileView() {
+  const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = decodeURIComponent(window.location.pathname.split("/").pop());
+  const slug = routeSlug || decodeURIComponent(window.location.pathname.split("/").pop());
   const profileId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
@@ -449,11 +450,11 @@ export default function MemberProfileView() {
               <div className="space-y-6">
                 {memberOrgs.map((org, index) => (
                   <div key={org.id} className={`flex gap-4 ${index !== memberOrgs.length - 1 ? 'border-b border-slate-100 pb-6' : ''}`}>
-                    <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="w-12 h-12 shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
+                    <Link to={`/org/${org.slug || org.id}`} className="w-12 h-12 shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
                       {org.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <span className="font-bold text-slate-400">{org.org_name?.[0]}</span>}
                     </Link>
                     <div>
-                      <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="font-bold text-base hover:text-[#144fd9] hover:underline">{org.org_name}</Link>
+                      <Link to={`/org/${org.slug || org.id}`} className="font-bold text-base hover:text-[#144fd9] hover:underline">{org.org_name}</Link>
                       <p className="text-sm text-slate-600">{org.org_type?.replace(/_/g, ' ')}</p>
                     </div>
                   </div>

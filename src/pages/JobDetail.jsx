@@ -28,7 +28,7 @@ export default function JobDetail() {
   const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
   const jobId = urlParams.get("id");
-  const jobSlug = routeSlug || urlParams.get("slug");
+  const jobSlug = routeSlug || urlParams.get("slug") || jobId;
   const [user, setUser] = useState(null);
   const [bookmarked, setBookmarked] = useState(false);
   const [showApplyModal, setShowApplyModal] = useState(false);

@@ -23,8 +23,7 @@ const LOCATION_LABELS = {
 
 export default function JobCard({ job }) {
   const orgSlug = job.org_name ? job.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company';
-  const dateStr = job.published_at ? job.published_at.split('T')[0] : (job.created_date ? job.created_date.split('T')[0] : 'date');
-  const jobLink = job.slug ? `/${orgSlug}/${dateStr}/${job.slug}` : `/JobDetail?id=${job.id}`;
+  const jobLink = `/job/${job.slug || job.id}`;
   const isBoosted = job.boosted_until && new Date(job.boosted_until) > new Date();
 
   return (

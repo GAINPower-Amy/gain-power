@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
+import { getMemberUrl } from "../../utils/profileUrls";
 import { Sparkles, RefreshCw, Building2, Briefcase, CheckCircle2, MapPin, ArrowRight, Users } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -298,7 +299,7 @@ Rules:
                 {matches.connections.map(({ member, reason, matchScore, sharedSkills }) => (
                   <Link
                     key={member.id}
-                    to={`/member/${member.user_email}`}
+                    to={getMemberUrl(member)}
                     className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#00bf63]/30 hover:shadow-md transition-all bg-white"
                   >
                     <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
@@ -350,7 +351,7 @@ Rules:
                 {matches.jobs.map(({ job, reason }) => (
                   <Link
                     key={job.id}
-                    to={`/JobDetail?id=${job.id}`}
+                    to={`/job/${job.slug || job.id}`}
                     className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#eb00b0]/30 hover:shadow-md transition-all bg-white"
                   >
                     <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">

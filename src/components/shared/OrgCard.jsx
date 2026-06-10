@@ -220,7 +220,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
         </div>
       )}
 
-      <Link to={org.slug ? `/org/${org.slug}` : `/org/${org.id}`} className="block">
+      <Link to={`/org/${org.slug || org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
           {org.cover_image ? (

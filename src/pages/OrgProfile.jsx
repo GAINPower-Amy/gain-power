@@ -13,7 +13,8 @@ import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ReactMarkdown from "react-markdown";
-import { Link } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
+import { getMemberUrl } from "../utils/profileUrls";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
 import VideoInput from "../components/shared/VideoInput";
@@ -93,8 +94,9 @@ const AVAILABILITY_CONFIG = {
 };
 
 export default function OrgProfile() {
+  const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
-  const slug = decodeURIComponent(window.location.pathname.split("/").pop());
+  const slug = routeSlug || decodeURIComponent(window.location.pathname.split("/").pop());
   const orgId = urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [isFollowed, setIsFollowed] = useState(false);
@@ -822,7 +824,7 @@ export default function OrgProfile() {
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Linked Member Profiles */}
                 {allTeamProfiles.map((mp) => (
-                  <Link key={mp.id} to={`/member/${mp.user_email}`} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
+                  <Link key={mp.id} to={getMemberUrl(mp)} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
                     {mentionedMembers.some(m => m.id === mp.id) && !employeeProfiles.some(m => m.id === mp.id) && (
                       <div className="absolute top-3 right-3">
                         <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Mentioned Org</Badge>

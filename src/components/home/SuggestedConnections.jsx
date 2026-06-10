@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { Users, ArrowRight, MapPin } from "lucide-react";
 import ConnectionButton from "../members/ConnectionButton";
 import { createPageUrl } from "../../utils";
+import { getMemberUrl } from "../../utils/profileUrls";
 
 export default function SuggestedConnections() {
   const [user, setUser] = useState(null);
@@ -81,7 +82,7 @@ export default function SuggestedConnections() {
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {recommendedConnections.map(member => (
           <div key={member.id} className="bg-white border border-black/10 rounded-2xl p-5 hover:border-black/20 transition-colors flex flex-col items-center text-center">
-            <Link to={createPageUrl("MemberProfileView") + `?id=${member.id}`}>
+            <Link to={getMemberUrl(member)}>
               <div className="w-20 h-20 rounded-full border border-black/10 overflow-hidden mb-4 bg-black/5 flex items-center justify-center">
                 {member.headshot ? (
                   <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
@@ -93,7 +94,7 @@ export default function SuggestedConnections() {
               </div>
             </Link>
             
-            <Link to={createPageUrl("MemberProfileView") + `?id=${member.id}`} className="font-bold text-base hover:underline line-clamp-1">
+            <Link to={getMemberUrl(member)} className="font-bold text-base hover:underline line-clamp-1">
               {member.full_name}
             </Link>
             
