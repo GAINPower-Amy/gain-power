@@ -55,7 +55,7 @@ const NAV_ITEMS = [
     { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
     { label: "RootsCamp", path: "https://www.rootscamp.com" },
     { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
-    { label: "Democracy and the GAINiverse", path: "https://gainpower.substack.com" },
+    { label: "GAIN Power newsletter", path: "https://gainpower.substack.com" },
     { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
   ]},
   { label: "About", children: [
