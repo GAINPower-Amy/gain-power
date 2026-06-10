@@ -145,25 +145,65 @@ export default function RateSheet() {
             </div>
           </div>
           
-          <div className="grid md:grid-cols-2 gap-6 mb-8">
+          <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="border border-black/10 rounded-2xl p-6">
+              <h3 className="font-bold text-lg">Free</h3>
+              <p className="text-3xl font-black mt-2 mb-4">$0</p>
+              <p className="text-sm text-black/60 mb-6">Basic access to build your profile and browse opportunities across the network.</p>
+            </div>
+            <div className="border border-blue-500 rounded-2xl p-6 shadow-md relative">
+              <div className="absolute top-0 right-6 -translate-y-1/2 bg-blue-500 text-white px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider">Most Popular</div>
               <h3 className="font-bold text-lg">Premium</h3>
               <p className="text-3xl font-black mt-2 mb-4">$89.99 <span className="text-sm font-medium text-black/40">/ year</span></p>
-              <ul className="space-y-2 mb-6 text-sm text-black/70">
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Member-only resources</li>
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Community networking</li>
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Newsletter &amp; updates</li>
-              </ul>
+              <p className="text-sm text-black/60 mb-6">Full networking access, direct messaging, and advanced career tools.</p>
             </div>
-            <div className="border border-black/10 rounded-2xl p-6">
+            <div className="border border-black rounded-2xl p-6 bg-slate-50">
               <h3 className="font-bold text-lg">Professional</h3>
               <p className="text-3xl font-black mt-2 mb-4">$249.99 <span className="text-sm font-medium text-black/40">/ year</span></p>
-              <ul className="space-y-2 mb-6 text-sm text-black/70">
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> All Premium features</li>
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Early access to events</li>
-                <li className="flex gap-2 items-center"><CheckCircle2 className="w-4 h-4 text-purple-500" /> Advanced career tools</li>
-              </ul>
+              <p className="text-sm text-black/60 mb-6">Maximum visibility, VIP event access, and priority placement in recruiter searches.</p>
             </div>
+          </div>
+
+          {/* Individual Feature Comparison Table */}
+          <div className="mb-8 overflow-x-auto border border-black/10 rounded-2xl shadow-sm">
+            <table className="w-full text-sm text-left border-collapse min-w-[600px]">
+              <thead className="bg-slate-50">
+                <tr className="border-b border-black/10">
+                  <th className="py-4 px-6 font-bold text-black/60 w-2/5">Features &amp; Benefits</th>
+                  <th className="py-4 px-6 font-bold text-center">Free</th>
+                  <th className="py-4 px-6 font-bold text-center text-blue-600">Premium</th>
+                  <th className="py-4 px-6 font-bold text-center">Professional</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-black/5 bg-white">
+                {[
+                  { name: "Public Member Profile & Resume", f: true, p: true, pro: true },
+                  { name: "Browse Jobs & Directory", f: true, p: true, pro: true },
+                  { name: "Weekly Newsletters", f: true, p: true, pro: true },
+                  { name: "Direct Messaging & Connections", f: false, p: true, pro: true },
+                  { name: "AI Career Matchmaker", f: false, p: true, pro: true },
+                  { name: "RSVP to Virtual Events", f: false, p: true, pro: true },
+                  { name: "Earn & Give Skill Endorsements", f: false, p: true, pro: true },
+                  { name: "Priority Recruiter Search Placement", f: false, p: false, pro: true },
+                  { name: "Free VIP Access to In-Person Events", f: false, p: false, pro: true },
+                  { name: "Verified Professional Badge", f: false, p: false, pro: true },
+                  { name: "Profile View Analytics", f: false, p: false, pro: true },
+                ].map((feature, idx) => (
+                  <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
+                    <td className="py-4 px-6 font-medium text-black/80">{feature.name}</td>
+                    <td className="py-4 px-6 text-center">
+                      {feature.f ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      {feature.p ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                    </td>
+                    <td className="py-4 px-6 text-center">
+                      {feature.pro ? <Check className="w-5 h-5 text-green-500 mx-auto" /> : <Minus className="w-5 h-5 text-black/20 mx-auto" />}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
 
           <div className="flex justify-end border-t border-black/5 pt-6">

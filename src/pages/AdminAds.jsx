@@ -60,7 +60,7 @@ export default function AdminAds() {
           <h1 className="text-3xl font-bold">Advertisement Management</h1>
           <p className="text-black/50 text-sm mt-1">Manage banner ads and sponsorships</p>
         </div>
-        <Button onClick={() => setEditingAd({ title: "", image_url: "", link_url: "", placement: "activity_feed", is_active: true, weight: 1 })}>
+        <Button onClick={() => setEditingAd({ title: "", partner_name: "", image_url: "", link_url: "", placement: "activity_feed", is_active: true, weight: 1 })}>
           <Plus className="w-4 h-4 mr-2" /> New Ad
         </Button>
       </div>
@@ -78,6 +78,14 @@ export default function AdminAds() {
               />
             </div>
             <div>
+              <label className="text-xs font-semibold text-black/60 mb-1 block">Partner / Sponsor Name</label>
+              <Input 
+                value={editingAd.partner_name || ""} 
+                onChange={e => setEditingAd({...editingAd, partner_name: e.target.value})} 
+                placeholder="e.g. Acme Corp"
+              />
+            </div>
+            <div className="md:col-span-2">
               <label className="text-xs font-semibold text-black/60 mb-1 block">Placement</label>
               <Select value={editingAd.placement} onValueChange={v => setEditingAd({...editingAd, placement: v})}>
                 <SelectTrigger>
@@ -158,17 +166,22 @@ export default function AdminAds() {
                     <img src={ad.image_url || 'https://placehold.co/100x50/eee/999?text=No+Image'} alt="" className="w-16 h-10 object-cover rounded" />
                     <div>
                       <p className="font-semibold">{ad.title}</p>
+                      {ad.partner_name && <p className="text-[10px] text-black/50 mb-1">Partner: {ad.partner_name}</p>}
                       <a href={ad.link_url} target="_blank" rel="noreferrer" className="text-[10px] text-[#144fd9] hover:underline flex items-center gap-1">
                         <LinkIcon className="w-3 h-3" /> Preview Link
                       </a>
                     </div>
                   </div>
                 </td>
-                <td className="p-4 text-xs font-mono bg-black/5 rounded mx-4 my-3 inline-block px-2 py-1 mt-4">
-                  {ad.placement}
+                <td className="p-4">
+                  <span className="text-xs font-mono bg-black/5 rounded px-2 py-1">
+                    {ad.placement}
+                  </span>
                 </td>
                 <td className="p-4">
-                  <p className="text-xs"><span className="font-semibold">{ad.clicks || 0}</span> Clicks</p>
+                  <p className="text-xs mb-1"><span className="font-semibold">{ad.impressions || 0}</span> Views</p>
+                  <p className="text-xs mb-1"><span className="font-semibold">{ad.clicks || 0}</span> Clicks</p>
+                  <p className="text-[10px] text-black/50">CTR: {ad.impressions ? ((ad.clicks || 0) / ad.impressions * 100).toFixed(1) : 0}%</p>
                 </td>
                 <td className="p-4">
                   <button 

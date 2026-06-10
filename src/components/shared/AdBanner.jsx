@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 
@@ -9,24 +9,32 @@ export default function AdBanner({ placement, className = "" }) {
     staleTime: 60000,
   });
 
-  if (ads.length === 0) return null;
-
-  // Pick a random ad from the active ones based on their weight
-  let ad = ads[0];
-  if (ads.length > 1) {
-    const totalWeight = ads.reduce((sum, item) => sum + (item.weight || 1), 0);
-    let random = Math.random() * totalWeight;
-    for (const item of ads) {
-      random -= (item.weight || 1);
-      if (random <= 0) {
-        ad = item;
-        break;
+  const ad = React.useMemo(() => {
+    if (ads.length === 0) return null;
+    let selected = ads[0];
+    if (ads.length > 1) {
+      const totalWeight = ads.reduce((sum, item) => sum + (item.weight || 1), 0);
+      let random = Math.random() * totalWeight;
+      for (const item of ads) {
+        random -= (item.weight || 1);
+        if (random <= 0) {
+          selected = item;
+          break;
+        }
       }
     }
-  }
+    return selected;
+  }, [ads]);
+
+  useEffect(() => {
+    if (ad && ad.id) {
+      base44.entities.Advertisement.update(ad.id, { impressions: (ad.impressions || 0) + 1 }).catch(() => {});
+    }
+  }, [ad?.id]);
+
+  if (!ad) return null;
 
   const handleClick = () => {
-    // In a real scenario we might track clicks in the DB here via a quick API call
     base44.entities.Advertisement.update(ad.id, { clicks: (ad.clicks || 0) + 1 }).catch(() => {});
     window.open(ad.link_url, "_blank", "noopener,noreferrer");
   };

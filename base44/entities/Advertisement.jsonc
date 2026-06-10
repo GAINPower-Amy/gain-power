@@ -6,6 +6,10 @@
       "type": "string",
       "description": "Internal name for the ad campaign"
     },
+    "partner_name": {
+      "type": "string",
+      "description": "Name of the partner organization"
+    },
     "image_url": {
       "type": "string",
       "description": "The banner image URL"
