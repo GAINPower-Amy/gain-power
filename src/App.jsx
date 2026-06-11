@@ -113,6 +113,7 @@ import EcosystemMap from './pages/EcosystemMap';
 import Deck from './pages/Deck';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
+import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -710,6 +711,11 @@ const AuthenticatedApp = () => {
       <Route path="/Deck" element={
         <LayoutWrapper currentPageName="Deck">
           <Deck />
+        </LayoutWrapper>
+      } />
+      <Route path="/AdminOrgCompleteness" element={
+        <LayoutWrapper currentPageName="AdminOrgCompleteness">
+          <AdminOrgCompleteness />
         </LayoutWrapper>
       } />
       <Route path="/EditProfile" element={
