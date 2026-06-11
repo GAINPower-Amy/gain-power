@@ -229,6 +229,43 @@ export default function Home() {
         </div>
       </section>
 
+      {/* NARRATIVE SECTION */}
+      <section className="py-20 border-b border-black/8">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.25em] text-black/30 mb-3">What is GAIN Power?</p>
+              <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight leading-tight mb-6">
+                The operating system for the progressive movement.
+              </h2>
+              <p className="text-base text-black/70 leading-relaxed mb-5">
+                GAIN Power is a membership network built for the people doing the work of democracy — campaign staffers, nonprofit leaders, political consultants, organizers, and advocates across the progressive ecosystem.
+              </p>
+              <p className="text-base text-black/70 leading-relaxed mb-8">
+                Every election cycle, hard-won expertise scatters. Vendor relationships don't carry over. Institutional knowledge evaporates. GAIN Power exists to break that cycle — creating a persistent, trusted home where the movement connects, learns, and grows stronger together.
+              </p>
+              <Link to="/Apply" className="inline-flex items-center gap-2 bg-black text-white px-7 py-3 rounded-full font-bold text-xs uppercase tracking-wider hover:bg-black/80 transition-colors">
+                Join the Network <ArrowRight className="w-4 h-4" />
+              </Link>
+            </div>
+            <div className="grid grid-cols-2 gap-4">
+              {[
+                { color: '#12ccf7', emoji: '🤝', title: 'Connect', desc: 'Find vetted professionals, build your network, and discover values-aligned organizations.' },
+                { color: '#bffa30', emoji: '💼', title: 'Find Work', desc: 'Browse jobs at campaigns, nonprofits, and progressive organizations across the country.' },
+                { color: '#eb00b0', emoji: '🏢', title: 'Find Vendors', desc: 'Search a curated directory of consultants, vendors, and service providers who share your values.' },
+                { color: '#00bf63', emoji: '📚', title: 'Learn & Grow', desc: 'Access trainings, thought leadership, and career tools built for political professionals.' },
+              ].map(item => (
+                <div key={item.title} className="border border-black/8 rounded-2xl p-5 hover:shadow-md transition-shadow">
+                  <div className="text-2xl mb-3">{item.emoji}</div>
+                  <h3 className="font-black text-base uppercase tracking-tight mb-1.5" style={{ color: item.color === '#bffa30' ? '#7a9a00' : item.color }}>{item.title}</h3>
+                  <p className="text-xs text-black/60 leading-relaxed">{item.desc}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* FEATURED STRIP */}
       <FeaturedStrip />
 
