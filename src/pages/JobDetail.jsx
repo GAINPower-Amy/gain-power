@@ -101,9 +101,16 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
   const { data: job, isLoading } = useQuery({
     queryKey: ["job", jobId || jobSlug],
     queryFn: async () => {
-      const filter = jobSlug ? { slug: jobSlug } : { id: jobId };
-      const r = await base44.entities.Job.filter(filter);
-      return r[0];
+      const identifier = jobId || jobSlug;
+      // Try by slug first
+      if (identifier) {
+        const bySlug = await base44.entities.Job.filter({ slug: identifier });
+        if (bySlug[0]) return bySlug[0];
+        // Fall back to id lookup
+        const byId = await base44.entities.Job.filter({ id: identifier });
+        if (byId[0]) return byId[0];
+      }
+      return null;
     },
     enabled: !!(jobId || jobSlug),
   });
