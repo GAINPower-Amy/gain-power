@@ -37,7 +37,14 @@ export default function People() {
       if (!auth) return base44.auth.redirectToLogin();
       const me = await base44.auth.me();
       setUser(me);
-      const mp = await base44.entities.MemberProfile.filter({ user_email: me.email, status: "approved" });
+      // Check by primary email first, then by alternate_emails
+      let mp = await base44.entities.MemberProfile.filter({ user_email: me.email, status: "approved" });
+      if (!mp[0]) {
+        // Try finding profile where this email is listed as an alternate email
+        const allProfiles = await base44.entities.MemberProfile.filter({ status: "approved" });
+        const match = allProfiles.find(p => p.alternate_emails?.includes(me.email));
+        if (match) mp = [match];
+      }
       setMyProfile(mp[0] || null);
     })();
   }, []);
@@ -291,7 +298,7 @@ export default function People() {
       ) : (
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
           {filtered.map((member) => {
-            const isMe = user && user.email === member.user_email;
+            const isMe = user && (user.email === member.user_email || member.alternate_emails?.includes(user.email));
             const completion = isMe ? calculateProfileCompletion(member).score : null;
             const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
             const isFounder = member.user_email === "amy@gainpower.org" || member.user_email === "amy@apcampaigns.com" || member.alternate_emails?.includes("amy@gainpower.org");
