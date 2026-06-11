@@ -36,6 +36,8 @@ export default function AdminOrgEnricher() {
                     social_linkedin: res.data.data.social_linkedin || "",
                     social_twitter: res.data.data.social_twitter || "",
                     founding_year: res.data.data.founding_year || "",
+                    logo: res.data.data.logo_url || "",
+                    cover_image: res.data.data.cover_image_url || "",
                     status: "approved" // Default to approved since admin is creating it
                 });
                 toast({
@@ -163,6 +165,23 @@ export default function AdminOrgEnricher() {
                                     <option value="pac_super_pac">PAC / Super PAC</option>
                                     <option value="other">Other</option>
                                 </select>
+                            </div>
+
+                            <div className="space-y-2">
+                                <Label>Logo URL</Label>
+                                <Input 
+                                    value={orgData.logo} 
+                                    onChange={e => setOrgData({...orgData, logo: e.target.value})} 
+                                    placeholder="https://..."
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label>Cover Image URL</Label>
+                                <Input 
+                                    value={orgData.cover_image} 
+                                    onChange={e => setOrgData({...orgData, cover_image: e.target.value})} 
+                                    placeholder="https://..."
+                                />
                             </div>
 
                             <div className="space-y-2 col-span-2">

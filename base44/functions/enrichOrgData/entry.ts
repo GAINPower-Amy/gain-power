@@ -26,6 +26,8 @@ Deno.serve(async (req) => {
         - Twitter/X profile URL
         - Founding year
         - Organization type (guess from: political_consulting, nonprofit_advocacy, pac_super_pac, labor_union, candidate_campaign, ballot_measure, other)
+        - Logo image URL (find a high quality logo URL from their website, LinkedIn, or social media pages)
+        - Cover image URL (find a high quality header/cover image URL from their LinkedIn, Twitter, or Facebook page)
         
         If you cannot find a specific piece of information, leave it empty or null.`;
 
@@ -44,7 +46,9 @@ Deno.serve(async (req) => {
                     social_linkedin: { type: "string" },
                     social_twitter: { type: "string" },
                     founding_year: { type: "string" },
-                    org_type: { type: "string" }
+                    org_type: { type: "string" },
+                    logo_url: { type: "string" },
+                    cover_image_url: { type: "string" }
                 },
                 required: ["org_name"]
             }
