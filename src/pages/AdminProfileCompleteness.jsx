@@ -157,7 +157,7 @@ export default function AdminProfileCompleteness() {
                   {filteredMembers.filter(m => m.gapCount > 0).map(member => (
                     <tr key={member.id} className="hover:bg-slate-50/50">
                       <td className="px-6 py-4">
-                        <div className="font-medium text-slate-900">{member.full_name}</div>
+                        <Link to={`/profile/${member.slug}`} target="_blank" className="font-medium text-slate-900 hover:text-blue-600 hover:underline">{member.full_name}</Link>
                         <div className="text-xs text-slate-500 mt-0.5 capitalize">{member.status.replace('_', ' ')}</div>
                       </td>
                       <td className="px-6 py-4 text-slate-600">

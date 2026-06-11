@@ -194,7 +194,7 @@ export default function AdminOrgCompleteness() {
                             </div>
                           )}
                           <div>
-                            <div className="font-medium text-slate-900">{org.org_name}</div>
+                            <Link to={`/org/${org.slug || org.id}`} target="_blank" className="font-medium text-slate-900 hover:text-blue-600 hover:underline">{org.org_name}</Link>
                             <div className="text-xs text-slate-500 mt-0.5 capitalize">{org.org_type?.replace(/_/g, ' ')}</div>
                           </div>
                         </div>
