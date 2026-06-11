@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -8,6 +8,22 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
   const [showNote, setShowNote] = useState(false);
   const [note, setNote] = useState("");
   const queryClient = useQueryClient();
+  const popupRef = useRef(null);
+
+  useEffect(() => {
+    if (!showNote) return;
+    const handleClickOutside = (e) => {
+      if (popupRef.current && !popupRef.current.contains(e.target)) {
+        setShowNote(false);
+      }
+    };
+    // Delay to avoid the button click that opened it from immediately closing it
+    const timer = setTimeout(() => document.addEventListener("mousedown", handleClickOutside), 100);
+    return () => {
+      clearTimeout(timer);
+      document.removeEventListener("mousedown", handleClickOutside);
+    };
+  }, [showNote]);
 
   const { data: connections = [] } = useQuery({
     queryKey: ["connection", currentUser?.email, targetProfile?.user_email],
@@ -59,7 +75,7 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
     return (
       <div className="relative">
         {showNote ? (
-          <div className="absolute right-0 top-0 z-10 bg-white border border-black/10 rounded-2xl shadow-xl p-4 w-72">
+          <div ref={popupRef} className="absolute right-0 top-full mt-2 z-50 bg-white border border-black/10 rounded-2xl shadow-xl p-4 w-72">
             <p className="text-sm font-semibold mb-2">Add a note (optional)</p>
             <textarea
               className="w-full text-sm border border-black/10 rounded-lg p-2 resize-none focus:outline-none focus:ring-1 focus:ring-black"
