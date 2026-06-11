@@ -200,7 +200,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-4 bg-black/5 rounded w-1/3" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!job) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><Briefcase className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Job not found.</p></div>;
 
-  const applyUrl = job.external_url || job.how_to_apply;
+  // Only use external_url as the apply button link, not how_to_apply text
+  const applyUrl = job.external_url;
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
