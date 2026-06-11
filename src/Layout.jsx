@@ -47,6 +47,7 @@ const NAV_ITEMS = [
   ]},
   { label: "Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
+    { label: "Video Hub & Masterclasses", path: "/VideoHub" },
     { label: "Trainings", path: "/LearningDashboard" },
     { label: "Awards & Programs", path: "/Awards" }
   ]},

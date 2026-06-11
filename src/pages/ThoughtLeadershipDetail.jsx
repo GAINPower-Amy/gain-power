@@ -9,6 +9,7 @@ import PageMeta from "../components/shared/PageMeta";
 import ShareButton from "../components/shared/ShareButton";
 import AdBanner from "../components/shared/AdBanner";
 import ReactMarkdown from "react-markdown";
+import VideoPlayer from "../components/shared/VideoPlayer";
 
 const CATEGORIES = [
   { value: "organizing", label: "Organizing" },
@@ -205,8 +206,12 @@ export default function ThoughtLeadershipDetail() {
           </div>
         </div>
 
-        {/* ── FEATURED IMAGE ── */}
-        {article.featured_image ? (
+        {/* ── VIDEO / FEATURED IMAGE ── */}
+        {article.video_url ? (
+          <div className="max-w-4xl mx-auto px-4 sm:px-6 mb-12">
+            <VideoPlayer url={article.video_url} />
+          </div>
+        ) : article.featured_image ? (
           <div className="w-full h-96 bg-black/5 overflow-hidden mb-8">
             <img src={article.featured_image} alt={article.title} className="w-full h-full object-cover" />
           </div>

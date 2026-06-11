@@ -18,6 +18,7 @@ import { getMemberUrl } from "../utils/profileUrls";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
 import VideoInput from "../components/shared/VideoInput";
+import VideoPlayer from "../components/shared/VideoPlayer";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";
 import MemberPostCard from "../components/feed/MemberPostCard";
@@ -637,9 +638,7 @@ export default function OrgProfile() {
                 {org.culture_video_url && (
                   <div className="mb-6">
                     <h3 className="text-base font-semibold mb-3 text-black">Meet the Team / Culture</h3>
-                    <div className="rounded-2xl overflow-hidden bg-slate-100 border border-slate-200">
-                      <VideoInput url={org.culture_video_url} readOnly={true} />
-                    </div>
+                    <VideoPlayer url={org.culture_video_url} />
                   </div>
                 )}
                 {org.about && (

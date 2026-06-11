@@ -46,6 +46,10 @@
       "type": "string",
       "description": "Alt text and image description for the share image"
     },
+    "video_url": {
+      "type": "string",
+      "description": "Embedded video URL for YouTube/Vimeo/mp4"
+    },
     "category": {
       "type": "string",
       "enum": [

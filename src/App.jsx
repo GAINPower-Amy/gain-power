@@ -10,6 +10,7 @@ import { ThemeProvider } from "next-themes";
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
+import VideoHub from './pages/VideoHub';
 import PostDetail from './pages/PostDetail';
 import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
@@ -176,6 +177,11 @@ const AuthenticatedApp = () => {
       <Route path="/ThoughtLeadershipDetail" element={
         <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
           <ThoughtLeadershipDetail />
+        </LayoutWrapper>
+      } />
+      <Route path="/VideoHub" element={
+        <LayoutWrapper currentPageName="VideoHub">
+          <VideoHub />
         </LayoutWrapper>
       } />
       <Route path="/article/:id" element={
