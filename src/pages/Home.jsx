@@ -12,6 +12,8 @@ import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
 import Walkthrough from '@/components/shared/Walkthrough';
 import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
+import ForYouSection from '@/components/home/ForYouSection';
+import SuggestedConnections from '@/components/home/SuggestedConnections';
 
 export default function Home() {
   const homeTourSteps = [
@@ -293,6 +295,10 @@ export default function Home() {
 
       {/* FEATURED STRIP */}
       <FeaturedStrip />
+
+      {/* PERSONALIZED SECTIONS (visible only to logged-in members with profiles) */}
+      <ForYouSection />
+      <SuggestedConnections />
 
       {/* FEATURED ORGANIZATIONS */}
       <FeaturedOrganizationsCarousel />
