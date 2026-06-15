@@ -15,6 +15,7 @@ import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
 import ForYouSection from '@/components/home/ForYouSection';
 import SuggestedConnections from '@/components/home/SuggestedConnections';
 import PlatformStats from '@/components/home/PlatformStats';
+import TrendingOrgs from '@/components/home/TrendingOrgs';
 
 export default function Home() {
   const homeTourSteps = [
@@ -263,6 +264,9 @@ export default function Home() {
       {/* FEATURED STRIP */}
       <FeaturedStrip />
 
+      {/* TRENDING ORGANIZATIONS */}
+      <TrendingOrgs />
+
       {/* PERSONALIZED SECTIONS (visible only to logged-in members with profiles) */}
       <ForYouSection />
       <SuggestedConnections />
@@ -377,7 +381,7 @@ export default function Home() {
                 Get access to high-impact jobs, tools, and training. Join our network of progressive professionals.
               </p>
               <div className="flex flex-wrap gap-4">
-                <Link to="/Resources" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#a5e020] transition-colors">
+                <Link to="/DigitalMarketplace" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#a5e020] transition-colors">
                   View All Resources
                 </Link>
                 <Link to="/LearningDashboard" className="bg-white/10 text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/20 transition-colors border border-white/20">

@@ -36,6 +36,7 @@ import ClaimOrgButton from "../components/org/ClaimOrgButton";
 import ShareButton from "../components/shared/ShareButton";
 import RequestIntroDialog from "../components/directory/RequestIntroDialog";
 import ActivitySignals from "../components/directory/ActivitySignals";
+import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
@@ -774,11 +775,23 @@ export default function OrgProfile() {
                       <h4 className="font-semibold text-sm text-amber-900">Upgrade Your Listing</h4>
                     </div>
                     <p className="text-xs text-amber-700 mb-3">Get "Featured" status, priority placement, and unlock premium profile tabs to attract more clients.</p>
-                    <Link to="/MembershipManagement">
+                    <Link to="/OrgMembershipUpgrade">
                       <Button size="sm" className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
                         Upgrade Now
                       </Button>
                     </Link>
+                  </div>
+                )}
+
+                {/* Upsell for non-members viewing a premium org */}
+                {!isOrgMember && isPaidOrg(org) && (
+                  <div className="mt-6">
+                    <PremiumUpsell
+                      trigger="Premium organization"
+                      title="Unlock full contact and portfolio access"
+                      description="Upgrade to see detailed contact info, full portfolio, and request introductions to this org."
+                      cta="Upgrade to Premium"
+                    />
                   </div>
                 )}
                 

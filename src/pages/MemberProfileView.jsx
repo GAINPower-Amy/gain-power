@@ -17,6 +17,7 @@ import VideoInput from "../components/shared/VideoInput";
 import { toast } from "sonner";
 import { X, Send, Video } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
+import PremiumUpsell from "@/components/shared/PremiumUpsell";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -507,6 +508,16 @@ export default function MemberProfileView() {
 
         {/* Right Column (Sidebar) */}
         <div className="space-y-4">
+          {/* Upgrade to Premium — only if not own profile and user is free */}
+          {!isOwnProfile && (myProfile?.membership_plan === 'free' || !myProfile?.membership_plan) && (
+            <PremiumUpsell
+              trigger="Viewing profiles"
+              title="Upgrade to connect and message directly"
+              description="Premium members can send unlimited messages, see who's viewed their profile, and get priority introductions."
+              cta="View Plans"
+            />
+          )}
+
           {/* Social Links Card */}
           <div className="bg-white rounded-xl border border-slate-200 p-6">
             <h2 className="text-base font-bold mb-4">Social Links</h2>
