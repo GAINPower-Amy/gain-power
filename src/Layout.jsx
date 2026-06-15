@@ -699,7 +699,7 @@ export default function Layout({ children, currentPageName }) {
               <h4 className="font-semibold text-sm mb-3">Help &amp; Resources</h4>
               <div className="space-y-2">
                 <Link to="/GuideDetail?slug=create-member-profile" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
-                <Link to="/GuideDetail?slug=create-organization-profile" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
+                <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
                 <Link to="/GuideDetail?slug=post-job-opening" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
                 <Link to="/GuideDetail?slug=find-vendors-directory" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
                 <Link to="/GuideDetail?slug=networking-guide" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
