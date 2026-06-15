@@ -13,7 +13,10 @@ export default function AdminOrgEnricher() {
     const [searchQuery, setSearchQuery] = useState("");
     const [isSearching, setIsSearching] = useState(false);
     const [isSaving, setIsSaving] = useState(false);
+    const [isInviting, setIsInviting] = useState(false);
+    const [inviteSent, setInviteSent] = useState(false);
     const [orgData, setOrgData] = useState(null);
+    const [createdOrg, setCreatedOrg] = useState(null);
     const { toast } = useToast();
     const navigate = useNavigate();
 
@@ -38,6 +41,7 @@ export default function AdminOrgEnricher() {
                     founding_year: res.data.data.founding_year || "",
                     logo: res.data.data.logo_url || "",
                     cover_image: res.data.data.cover_image_url || "",
+                    contact_email: res.data.data.contact_email || "",
                     status: "approved" // Default to approved since admin is creating it
                 });
                 toast({
@@ -89,12 +93,12 @@ export default function AdminOrgEnricher() {
                 slug: orgData.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '')
             });
             
+            setCreatedOrg(newOrg);
+            setOrgData(null);
             toast({
                 title: "Organization Created!",
                 description: `${newOrg.org_name} has been added to the directory.`,
             });
-            
-            navigate(`/org/${newOrg.slug}`);
         } catch (error) {
             toast({
                 title: "Error saving organization",
@@ -105,6 +109,81 @@ export default function AdminOrgEnricher() {
             setIsSaving(false);
         }
     };
+
+    const handleInvite = async () => {
+        if (!createdOrg) return;
+        setIsInviting(true);
+        try {
+            const res = await base44.functions.invoke('inviteOrgManager', { org_id: createdOrg.id });
+            if (res.data?.success) {
+                setInviteSent(true);
+                toast({ title: "Invite Sent!", description: `Email sent to ${res.data.sent_to}` });
+            } else {
+                toast({ title: "Error", description: res.data?.error || "Failed to send invite", variant: "destructive" });
+            }
+        } catch (error) {
+            toast({ title: "Error sending invite", description: error.message, variant: "destructive" });
+        } finally {
+            setIsInviting(false);
+        }
+    };
+
+    if (createdOrg) {
+        return (
+            <div className="max-w-4xl mx-auto p-6 space-y-8">
+                <div>
+                    <h1 className="text-3xl font-bold tracking-tight">AI Organization Builder</h1>
+                    <p className="text-muted-foreground mt-2">
+                        Enter an organization's name or website. Our AI will search the web to gather their mission, location, and social links to automatically draft a profile.
+                    </p>
+                </div>
+
+                <Card className="border-[#00bf63]/40 shadow-md">
+                    <CardHeader className="bg-[#00bf63]/5 border-b border-[#00bf63]/20">
+                        <CardTitle className="text-xl flex items-center gap-2">
+                            <span className="w-8 h-8 bg-[#00bf63] text-white rounded-full flex items-center justify-center text-sm">✓</span>
+                            Organization Created
+                        </CardTitle>
+                        <CardDescription>{createdOrg.org_name} is now live in the directory.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-6 pt-6">
+                        <div className="flex gap-4">
+                            <Button onClick={() => navigate(`/org/${createdOrg.slug}`)} className="gap-2">
+                                <Building2 className="w-4 h-4" /> View Profile
+                            </Button>
+                            <Button variant="outline" onClick={() => navigate(`/OrgEdit?id=${createdOrg.id}`)} className="gap-2">
+                                Edit Details
+                            </Button>
+                        </div>
+
+                        {createdOrg.contact_email && (
+                            <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
+                                <h3 className="font-semibold text-blue-900 mb-2">Invite Someone to Manage This Page</h3>
+                                <p className="text-sm text-blue-700 mb-4">
+                                    Send an email to <strong>{createdOrg.contact_email}</strong> letting them know GAIN Power created their profile and inviting them to claim and manage it.
+                                </p>
+                                {inviteSent ? (
+                                    <div className="flex items-center gap-2 text-[#00bf63] font-medium text-sm">
+                                        <span className="w-5 h-5 bg-[#00bf63] text-white rounded-full flex items-center justify-center text-xs">✓</span>
+                                        Invite sent successfully!
+                                    </div>
+                                ) : (
+                                    <Button onClick={handleInvite} disabled={isInviting} className="bg-blue-600 hover:bg-blue-700 text-white gap-2">
+                                        {isInviting ? <Loader2 className="w-4 h-4 animate-spin" /> : <Sparkles className="w-4 h-4" />}
+                                        {isInviting ? "Sending..." : "Send Invite Email"}
+                                    </Button>
+                                )}
+                            </div>
+                        )}
+
+                        <div className="flex gap-2">
+                            <Button variant="ghost" onClick={() => { setCreatedOrg(null); setInviteSent(false); }}>Create Another Organization</Button>
+                        </div>
+                    </CardContent>
+                </Card>
+            </div>
+        );
+    }
 
     return (
         <div className="max-w-4xl mx-auto p-6 space-y-8">
@@ -206,6 +285,15 @@ export default function AdminOrgEnricher() {
                                 <Input 
                                     value={orgData.website} 
                                     onChange={e => setOrgData({...orgData, website: e.target.value})} 
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label>Contact Email (for invite)</Label>
+                                <Input 
+                                    type="email"
+                                    value={orgData.contact_email || ""} 
+                                    onChange={e => setOrgData({...orgData, contact_email: e.target.value})} 
+                                    placeholder="info@domain.org"
                                 />
                             </div>
                             <div className="space-y-2">
