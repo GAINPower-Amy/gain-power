@@ -21,7 +21,7 @@ export default function Home() {
     },
     {
       target: '#tour-talent',
-      title: 'Find Talent',
+      title: 'Find Talent & Members',
       content: 'Browse the directory for progressive professionals and build your network.'
     },
     {
@@ -155,14 +155,14 @@ export default function Home() {
 
             {/* RIGHT COLUMN: WIDGETS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {/* Find Talent Card */}
+              {/* Find Talent & Members Card */}
               <div id="tour-talent" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Users className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Talent</h3>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Talent & Members</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
-                  Search for progressive professionals.
+                  Search and connect with progressive professionals.
                 </p>
                 <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
                   Browse Talent
@@ -180,20 +180,6 @@ export default function Home() {
                 </p>
                 <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
                   Browse Jobs
-                </Link>
-              </div>
-
-              {/* Search Members Card */}
-              <div className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
-                <div className="w-12 h-12 rounded-xl bg-[#9d4edd] border-2 border-black text-white flex items-center justify-center mb-4">
-                  <Search className="w-6 h-6" />
-                </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Search Members</h3>
-                <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
-                  Find and connect with members.
-                </p>
-                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#9d4edd] hover:text-white transition-colors">
-                  Search Members
                 </Link>
               </div>
 
