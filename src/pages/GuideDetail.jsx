@@ -50,7 +50,7 @@ export default function GuideDetail() {
       <div className="max-w-3xl mx-auto px-4 py-20 text-center text-black/40">
         <BookOpen className="w-10 h-10 mx-auto mb-3 opacity-30" />
         <p className="font-semibold">Guide not found.</p>
-        <Link to={createPageUrl("Resources")} className="mt-4 inline-block text-sm text-[#144fd9] hover:underline">
+        <Link to="/DigitalMarketplace" className="mt-4 inline-block text-sm text-[#144fd9] hover:underline">
           ← Back to Resources
         </Link>
       </div>
@@ -69,7 +69,7 @@ export default function GuideDetail() {
       {/* Back nav */}
       <div className="max-w-3xl mx-auto px-4 sm:px-6 pt-8">
         <Link
-          to={createPageUrl("Resources")}
+          to="/DigitalMarketplace"
           className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/40 hover:text-black transition-colors"
         >
           <ArrowLeft className="w-3 h-3" /> Back to Resources

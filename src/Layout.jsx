@@ -103,7 +103,7 @@ export default function Layout({ children, currentPageName }) {
           // Check for bypass code in localStorage
           const bypassCode = localStorage.getItem("gainpower_bypass_code");
           if (!bypassCode) {
-            const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
+            const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email }, null, 1);
             const profile = profiles[0];
             
             if (!profile && currentPageName !== "Apply") {
@@ -698,11 +698,11 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Help &amp; Resources</h4>
               <div className="space-y-2">
-                <Link to="/GuideDetail?slug=create-member-profile" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
+                <Link to="/Apply" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
-                <Link to="/GuideDetail?slug=post-job-opening" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
-                <Link to="/GuideDetail?slug=find-vendors-directory" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
-                <Link to="/GuideDetail?slug=networking-guide" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
+                <Link to="/JobProducts" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
+                <Link to="/DirectoryConsultants" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
+                <Link to="/People" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
             </div>

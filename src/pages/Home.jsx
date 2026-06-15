@@ -86,7 +86,7 @@ export default function Home() {
       const user = await base44.auth.me();
       if (!user) return;
 
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email });
+      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
       const profile = profiles[0];
 
       // Show onboarding if no profile or profile is missing key info
