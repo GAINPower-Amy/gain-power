@@ -114,6 +114,7 @@ import Deck from './pages/Deck';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
+import Pricing from './pages/Pricing';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -726,6 +727,11 @@ const AuthenticatedApp = () => {
       <Route path="/RecruiterDashboard" element={
         <LayoutWrapper currentPageName="RecruiterDashboard">
           <RecruiterDashboard />
+        </LayoutWrapper>
+      } />
+      <Route path="/Pricing" element={
+        <LayoutWrapper currentPageName="Pricing">
+          <Pricing />
         </LayoutWrapper>
       } />
       <Route path="*" element={<PageNotFound />} />

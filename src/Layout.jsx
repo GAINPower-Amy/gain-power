@@ -8,6 +8,8 @@ import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import NotificationBell from "@/components/shared/NotificationBell";
+import GlobalSearch from "@/components/search/GlobalSearch";
+import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
 import {
   Search, Menu, X, ChevronDown, User, Building2, Bookmark,
@@ -569,12 +571,7 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuContent>
                 </DropdownMenu>
               )}
-              <button
-                onClick={() => setSearchOpen(!searchOpen)}
-                className="p-2 rounded-full hover:bg-black/5 transition-colors"
-              >
-                <Search className="w-5 h-5" />
-              </button>
+              <GlobalSearch />
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
                 className="lg:hidden p-2 rounded-full hover:bg-black/5 transition-colors"
@@ -651,7 +648,7 @@ export default function Layout({ children, currentPageName }) {
       </header>
 
       {/* Main Content */}
-      <main>
+      <main className="pb-14 lg:pb-0">
         {isCheckingAuth && currentPageName !== "Home" ? (
           <div className="flex items-center justify-center min-h-[50vh]">
             <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
@@ -663,6 +660,7 @@ export default function Layout({ children, currentPageName }) {
 
       <AIChatWidget />
       <FeedbackWidget />
+      <MobileBottomNav />
 
       {/* Footer */}
       <footer className="border-t border-black/10 bg-black text-white mt-20">
@@ -714,6 +712,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/About" className="block text-sm text-white/50 hover:text-white">About</Link>
                 <Link to="/WhyListYourOrg" className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
                 <Link to="/Contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
+                <Link to="/Pricing" className="block text-sm text-white/50 hover:text-white">Pricing</Link>
                 <Link to="/RateSheet" className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
                 <Link to="/Join" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
                 <Link to="/FunderPlan2026" className="block text-sm text-white/50 hover:text-white">Prospectus (Private)</Link>

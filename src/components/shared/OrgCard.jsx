@@ -8,6 +8,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import RatingDisplay from "../reviews/RatingDisplay";
 import RequestIntroDialog from "../directory/RequestIntroDialog";
+import ActivitySignals from "../directory/ActivitySignals";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -278,6 +279,11 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 {org.unionized_workforce && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Unionized</span>}
               </div>
             )}
+
+            {/* Activity signals */}
+            <div className="mt-2.5">
+              <ActivitySignals orgId={org.id} />
+            </div>
 
             {reviews.length > 0 && (
               <div className="mt-2">
