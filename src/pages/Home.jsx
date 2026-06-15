@@ -11,6 +11,7 @@ import SpotlightsSection from '@/components/home/SpotlightsSection';
 import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
 import Walkthrough from '@/components/shared/Walkthrough';
+import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
 
 export default function Home() {
   const homeTourSteps = [
@@ -42,6 +43,9 @@ export default function Home() {
   ];
   const navigate = useNavigate();
   const [currentVideoIndex, setCurrentVideoIndex] = useState(0);
+  const [showOnboarding, setShowOnboarding] = useState(false);
+  const [onboardingUser, setOnboardingUser] = useState(null);
+  const [onboardingProfile, setOnboardingProfile] = useState(null);
 
   // Initialize with a random video on load
   useEffect(() => {
@@ -65,6 +69,32 @@ export default function Home() {
       videoRef.current.play().catch(e => console.log("Video play error:", e));
     }
   }, [currentVideoIndex]);
+
+  // Check if onboarding should show for authenticated users
+  useEffect(() => {
+    (async () => {
+      const onboardingDone = localStorage.getItem('gainpower_onboarding_complete');
+      if (onboardingDone) return;
+
+      const isAuth = await base44.auth.isAuthenticated();
+      if (!isAuth) return;
+
+      const user = await base44.auth.me();
+      if (!user) return;
+
+      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email });
+      const profile = profiles[0];
+
+      // Show onboarding if no profile or profile is missing key info
+      if (!profile || !profile.experience_level || !profile.skills?.length || !profile.here_to?.length) {
+        setOnboardingUser(user);
+        setOnboardingProfile(profile || null);
+        setShowOnboarding(true);
+      } else {
+        localStorage.setItem('gainpower_onboarding_complete', 'true');
+      }
+    })();
+  }, []);
   
   const { data: jobs = [] } = useQuery({
     queryKey: ['home_jobs'],
@@ -86,6 +116,15 @@ export default function Home() {
     <div className="bg-white min-h-screen">
       <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />
       <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
+
+      {/* Onboarding Wizard */}
+      {showOnboarding && (
+        <OnboardingWizard
+          user={onboardingUser}
+          memberProfile={onboardingProfile}
+          onComplete={() => setShowOnboarding(false)}
+        />
+      )}
 
       {/* HERO SECTION */}
       <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
