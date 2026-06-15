@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+// useQuery removed — using direct useEffect fetch instead
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Upload, Save, Check } from "lucide-react";
@@ -106,8 +106,8 @@ const ORG_TYPES = [
 export default function OrgEdit() {
   const urlParams = new URLSearchParams(window.location.search);
   const rawId = urlParams.get("id");
-  // Strip stray angle brackets that may have been wrapped around a slug
-  const orgId = rawId ? rawId.replace(/^<+|>+$/g, "") : null;
+  // Strip stray wrapping characters (angle brackets, quotes, etc.) and whitespace
+  const orgId = rawId ? rawId.replace(/^[<>"'`\s]+|[<>"'`\s]+$/g, "").trim() : null;
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -135,16 +135,38 @@ export default function OrgEdit() {
     })();
   }, []);
 
-  const { data: existingOrg, isLoading: orgLoading } = useQuery({
-    queryKey: ["edit-org", orgId],
-    queryFn: async () => {
-      // Try by id first, then fall back to slug lookup
-      let r = await base44.entities.Organization.filter({ id: orgId });
-      if (r.length === 0) r = await base44.entities.Organization.filter({ slug: orgId });
-      return r[0] || null;
-    },
-    enabled: !!orgId,
-  });
+  // Determine if orgId looks like a UUID (for direct lookup) or a slug
+  const looksLikeUuid = orgId && /^[a-f0-9]{24,32}$/i.test(orgId);
+
+  const [existingOrg, setExistingOrg] = useState(null);
+  const [orgLoading, setOrgLoading] = useState(!!orgId);
+
+  useEffect(() => {
+    if (!orgId) { setOrgLoading(false); return; }
+    let cancelled = false;
+    setOrgLoading(true);
+    (async () => {
+      let r = [];
+      if (looksLikeUuid) {
+        r = await base44.entities.Organization.filter({ id: orgId });
+      } else {
+        // Slug-based: try slug, then org_name, then as UUID fallback
+        r = await base44.entities.Organization.filter({ slug: orgId });
+        if (r.length === 0) r = await base44.entities.Organization.filter({ org_name: { $regex: `^${orgId.replace(/-/g, ' ')}$`, $options: "i" } });
+        if (r.length === 0) r = await base44.entities.Organization.filter({ id: orgId });
+        // If found by slug, redirect to UUID URL for reliable editing
+        if (r.length > 0 && r[0].id !== orgId) {
+          navigate(`/OrgEdit?id=${r[0].id}`, { replace: true });
+          return;
+        }
+      }
+      if (!cancelled) {
+        setExistingOrg(r[0] || null);
+        setOrgLoading(false);
+      }
+    })();
+    return () => { cancelled = true; };
+  }, [orgId]);
 
   useEffect(() => {
     if (existingOrg) {
@@ -216,7 +238,14 @@ export default function OrgEdit() {
 
   const updateField = (field, value) => setForm({ ...form, [field]: value });
 
-  if (!user) return null;
+  // Show loading spinner while auth is checking
+  if (!user) {
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
+      </div>
+    );
+  }
 
   // Show loading spinner while fetching the org
   if (orgId && orgLoading) {
