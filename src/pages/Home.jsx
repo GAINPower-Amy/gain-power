@@ -14,6 +14,7 @@ import Walkthrough from '@/components/shared/Walkthrough';
 import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
 import ForYouSection from '@/components/home/ForYouSection';
 import SuggestedConnections from '@/components/home/SuggestedConnections';
+import PlatformStats from '@/components/home/PlatformStats';
 
 export default function Home() {
   const homeTourSteps = [
@@ -255,6 +256,9 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* PLATFORM STATS */}
+      <PlatformStats />
 
       {/* FEATURED STRIP */}
       <FeaturedStrip />

@@ -35,6 +35,7 @@ import ReviewForm from "../components/reviews/ReviewForm";
 import ClaimOrgButton from "../components/org/ClaimOrgButton";
 import ShareButton from "../components/shared/ShareButton";
 import RequestIntroDialog from "../components/directory/RequestIntroDialog";
+import ActivitySignals from "../components/directory/ActivitySignals";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
@@ -451,6 +452,9 @@ export default function OrgProfile() {
                   {org.remote_only && (
                     <span className="text-xs text-[#00bf63] font-medium">Remote</span>
                   )}
+                </div>
+                <div className="mt-3">
+                  <ActivitySignals orgId={orgId} />
                 </div>
                 {reviews.length > 0 && (
                   <div className="mt-3">

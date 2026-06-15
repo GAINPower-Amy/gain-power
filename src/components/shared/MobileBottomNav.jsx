@@ -14,37 +14,54 @@ const NAV_ITEMS = [
 export default function MobileBottomNav() {
   const location = useLocation();
   const [isAuth, setIsAuth] = useState(false);
+  const [unreadCount, setUnreadCount] = useState(0);
 
   useEffect(() => {
     base44.auth.isAuthenticated().then(setIsAuth);
   }, []);
 
-  // Only show on mobile
-  if (!isAuth) return null;
+  // Poll unread messages periodically
+  useEffect(() => {
+    if (!isAuth) return;
+    const fetchUnread = () => {
+      base44.entities.Conversation.filter({ unread_count: { $gt: 0 } })
+        .then(convs => {
+          const total = convs.reduce((sum, c) => sum + (c.unread_count || 0), 0);
+          setUnreadCount(total);
+        })
+        .catch(() => {});
+    };
+    fetchUnread();
+    const interval = setInterval(fetchUnread, 30000); // poll every 30s
+    return () => clearInterval(interval);
+  }, [isAuth]);
 
-  const filteredItems = NAV_ITEMS.filter(item => {
-    if (item.path === '/Messages' && !isAuth) return false;
-    return true;
-  });
+  if (!isAuth) return null;
 
   return (
     <nav className="lg:hidden fixed bottom-0 left-0 right-0 z-50 bg-white border-t border-black/10 safe-area-bottom">
       <div className="flex items-center justify-around h-14">
-        {filteredItems.map((item) => {
+        {NAV_ITEMS.map((item) => {
           const isActive = location.pathname === item.path || 
             (item.path !== '/' && location.pathname.startsWith(item.path));
           const Icon = item.icon;
+          const showBadge = item.path === '/Messages' && unreadCount > 0;
 
           return (
             <Link
               key={item.path}
               to={item.path}
-              className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 min-w-0 transition-colors ${
+              className={`flex flex-col items-center justify-center gap-0.5 px-3 py-1.5 min-w-0 transition-colors relative ${
                 isActive ? 'text-black' : 'text-black/40'
               }`}
             >
-              <Icon className={`w-5 h-5 ${isActive ? '' : ''}`} />
-              <span className={`text-[10px] font-semibold ${isActive ? 'text-black' : 'text-black/40'}`}>
+              <Icon className="w-5 h-5" />
+              {showBadge && (
+                <span className="absolute top-0.5 right-0.5 min-w-[18px] h-[18px] bg-[#eb00b0] text-white text-[10px] font-bold rounded-full flex items-center justify-center px-1">
+                  {unreadCount > 99 ? '99+' : unreadCount}
+                </span>
+              )}
+              <span className="text-[10px] font-semibold">
                 {item.label}
               </span>
             </Link>
