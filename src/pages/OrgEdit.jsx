@@ -105,7 +105,9 @@ const ORG_TYPES = [
 
 export default function OrgEdit() {
   const urlParams = new URLSearchParams(window.location.search);
-  const orgId = urlParams.get("id");
+  const rawId = urlParams.get("id");
+  // Strip stray angle brackets that may have been wrapped around a slug
+  const orgId = rawId ? rawId.replace(/^<+|>+$/g, "") : null;
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -133,9 +135,14 @@ export default function OrgEdit() {
     })();
   }, []);
 
-  const { data: existingOrg } = useQuery({
+  const { data: existingOrg, isLoading: orgLoading } = useQuery({
     queryKey: ["edit-org", orgId],
-    queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
+    queryFn: async () => {
+      // Try by id first, then fall back to slug lookup
+      let r = await base44.entities.Organization.filter({ id: orgId });
+      if (r.length === 0) r = await base44.entities.Organization.filter({ slug: orgId });
+      return r[0] || null;
+    },
     enabled: !!orgId,
   });
 
@@ -211,13 +218,35 @@ export default function OrgEdit() {
 
   if (!user) return null;
 
+  // Show loading spinner while fetching the org
+  if (orgId && orgLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[60vh]">
+        <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
+      </div>
+    );
+  }
+
+  // Org not found after loading completed
+  if (orgId && !orgLoading && !existingOrg) {
+    return (
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-20 text-center">
+        <h1 className="text-2xl font-bold mb-4">Organization Not Found</h1>
+        <p className="text-black/60 mb-6">We couldn't find an organization with that ID or slug. It may have been deleted or the URL may be incorrect.</p>
+        <Link to={createPageUrl("OrgDashboard")} className="text-[#144fd9] hover:underline font-medium">
+          Back to Dashboard
+        </Link>
+      </div>
+    );
+  }
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back
       </Link>
 
-      <h1 className="text-2xl font-bold mb-8">{orgId ? "Edit Organization" : "New Organization"}</h1>
+      <h1 className="text-2xl font-bold mb-8">{orgId && existingOrg ? "Edit Organization" : "New Organization"}</h1>
 
       <div className="bg-blue-50 text-blue-800 p-4 rounded-xl text-sm mb-6">
         <strong>Note:</strong> All information provided in this form is based on public information (similar to what you might put on your website, LinkedIn, or Facebook page) and will be displayed publicly on your organization's profile.
