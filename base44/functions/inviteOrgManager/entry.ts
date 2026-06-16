@@ -36,23 +36,22 @@ Deno.serve(async (req) => {
 
     await base44.integrations.Core.SendEmail({
       to: contactEmail,
-      subject: `GAIN Power added ${org.org_name} — want to manage your page?`,
+      subject: `${org.org_name} has been added to GAIN Power — claim your profile`,
       body: `Hi there,
 
-GAIN Power has created a directory profile for **${org.org_name}** on our progressive network.
+GAIN Power has added **${org.org_name}** to our network of progressive organizations and vendors. Your directory profile is now live and visible to thousands of campaigns, nonprofits, and advocacy professionals.
 
-Your organization's page is live here:
-${orgUrl}
+View your page: ${orgUrl}
 
-We'd love for someone from your team to claim and manage this page. You can:
-- Update your mission, services, and team
-- Post jobs and events
-- Share updates with the progressive community
-- Track views and engagement
+Claiming your profile lets you:
+• Update your services, team, and contact info
+• Post jobs and events
+• Share updates with the community
+• Track views, clicks, and inquiries
 
-To claim your page, sign up at GAIN Power with your ${org.website ? org.website.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0] : 'work'} email address and visit your Org Dashboard.
+To claim this page, create a GAIN Power account with your ${org.website ? org.website.replace(/^https?:\/\//, '').replace(/^www\./, '').split('/')[0] : 'work'} email address, then visit your Org Dashboard — you'll see ${org.org_name} ready for you to manage.
 
-Questions? Reply to this email and we'll help.
+Questions? Just reply to this email.
 
 — The GAIN Power Team`
     });
