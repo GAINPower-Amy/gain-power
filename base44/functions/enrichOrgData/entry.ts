@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
         const response = await base44.asServiceRole.integrations.Core.InvokeLLM({
             prompt: prompt,
             add_context_from_internet: true,
-            model: "gemini_3_1_pro", // Need a model that supports web search for high quality
+            model: "gemini_3_flash",
             response_json_schema: {
                 type: "object",
                 properties: {
