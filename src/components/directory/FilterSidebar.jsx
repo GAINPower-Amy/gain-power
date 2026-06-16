@@ -133,7 +133,7 @@ export default function FilterSidebar({
   const displayedStates = showAllStates ? states : states.slice(0, 8);
 
   return (
-    <div className="w-full lg:w-64 space-y-4">
+    <div className="w-full lg:w-64 shrink-0 space-y-4">
       {/* Filter Header */}
       <div className="flex items-center justify-between">
         <h3 className="text-sm font-bold uppercase tracking-wider text-black">Filters</h3>
@@ -234,12 +234,14 @@ export default function FilterSidebar({
 
         {/* Location Filter */}
         {locations.length > 0 && (
-          <FilterSection title="Location" items={displayedLocations} selected={selectedLocations} onToggle={onLocationChange} />
-        )}
-        {locations.length > 5 && !showAllLocations && (
-          <button onClick={() => setShowAllLocations(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors">
-            Show {locations.length - 5} more locations...
-          </button>
+          <>
+            <FilterSection title="Location" items={displayedLocations} selected={selectedLocations} onToggle={onLocationChange} />
+            {locations.length > 5 && !showAllLocations && (
+              <button onClick={() => setShowAllLocations(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors">
+                Show {locations.length - 5} more locations...
+              </button>
+            )}
+          </>
         )}
 
         {/* States Served */}
