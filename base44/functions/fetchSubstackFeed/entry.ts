@@ -78,6 +78,9 @@ async function parseFeed(feed, limit = 3) {
 
 Deno.serve(async (req) => {
   try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     const body = await req.json().catch(() => ({}));
     const limit = body.limit || 3;
     const feedKey = body.feed || null; // optional: fetch just one feed

@@ -19,7 +19,15 @@ async function searchFiles(dir, query) {
 }
 
 Deno.serve(async (req) => {
-  const payload = await req.json();
-  const files = await searchFiles('./src', payload.query || 'data-collection-item-id');
-  return Response.json({ files });
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+    const payload = await req.json();
+    const files = await searchFiles('./src', payload.query || 'data-collection-item-id');
+    return Response.json({ files });
+  } catch (error) {
+    return Response.json({ error: error.message }, { status: 500 });
+  }
 });
