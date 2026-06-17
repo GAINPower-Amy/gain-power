@@ -64,13 +64,13 @@
     "recommendation"
   ],
   "rls": {
-    "read": {
+    "create": {
       "$or": [
         {
           "data.interviewer_email": "{{user.email}}"
         },
         {
-          "id": {
+          "data.org_id": {
             "$in": {
               "$query": {
                 "collection": "OrgMembership",
@@ -97,8 +97,68 @@
         }
       ]
     },
-    "create": {
-      "user_condition": {}
+    "read": {
+      "$or": [
+        {
+          "data.interviewer_email": "{{user.email}}"
+        },
+        {
+          "data.job_application_id": {
+            "$in": {
+              "$query": {
+                "collection": "JobApplication",
+                "filter": {
+                  "data.candidate_email": "{{user.email}}"
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.interviewer_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     }
   }
 }

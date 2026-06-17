@@ -71,7 +71,36 @@
     "read": {
       "data.status": "approved"
     },
-    "update": null,
+    "update": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "delete": {
       "user_condition": {
         "role": "admin"

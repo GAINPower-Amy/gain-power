@@ -54,8 +54,29 @@
     "amount_cents"
   ],
   "rls": {
-    "create": null,
-    "read": null,
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "update": {
       "user_condition": {
         "role": "admin"

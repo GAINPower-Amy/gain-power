@@ -69,7 +69,17 @@
           "data.requester_email": "{{user.email}}"
         },
         {
-          "data.vendor_ids": "{{user.data.org_id}}"
+          "data.vendor_ids": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
         },
         {
           "user_condition": {
