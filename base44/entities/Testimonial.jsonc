@@ -45,5 +45,13 @@
     "org_id",
     "quote",
     "author_name"
-  ]
+  ],
+  "rls": {
+    "create": null,
+    "read": {
+      "data.status": "published"
+    },
+    "update": null,
+    "delete": null
+  }
 }

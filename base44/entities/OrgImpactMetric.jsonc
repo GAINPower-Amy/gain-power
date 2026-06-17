@@ -25,9 +25,9 @@
     "metric_value"
   ],
   "rls": {
+    "create": null,
     "read": true,
-    "create": true,
-    "update": true,
-    "delete": true
+    "update": null,
+    "delete": null
   }
 }

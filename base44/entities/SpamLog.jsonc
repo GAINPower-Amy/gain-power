@@ -19,5 +19,15 @@
   "required": [
     "ip_address",
     "type"
-  ]
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
 }

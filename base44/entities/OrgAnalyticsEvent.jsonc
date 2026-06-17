@@ -27,5 +27,15 @@
   "required": [
     "org_id",
     "event_type"
-  ]
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
 }

@@ -53,5 +53,43 @@
     "advisor_email",
     "member_email",
     "skill_category"
-  ]
+  ],
+  "rls": {
+    "create": {
+      "data.advisor_email": "{{user.email}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.member_email": "{{user.email}}"
+        },
+        {
+          "data.admin_moderation_status": "approved",
+          "data.is_approved_by_member": true
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.member_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }

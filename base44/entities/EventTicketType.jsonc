@@ -37,5 +37,11 @@
   "required": [
     "event_id",
     "name"
-  ]
+  ],
+  "rls": {
+    "create": null,
+    "read": true,
+    "update": null,
+    "delete": null
+  }
 }

@@ -32,9 +32,9 @@
     "vendor_org_id"
   ],
   "rls": {
-    "read": true,
-    "create": true,
-    "update": true,
-    "delete": true
+    "create": null,
+    "read": null,
+    "update": null,
+    "delete": null
   }
 }
