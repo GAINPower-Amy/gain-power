@@ -69,5 +69,50 @@
     "rfp_id",
     "vendor_org_id",
     "cover_letter"
-  ]
+  ],
+  "rls": {
+    "create": true,
+    "read": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.vendor_email": "{{user.email}}"
+        },
+        {
+          "data.rfp_id": {
+            "$in": {
+              "$query": {
+                "collection": "RFP",
+                "filter": {
+                  "created_by": "{{user.email}}"
+                },
+                "field": "id"
+              }
+            }
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "data.vendor_email": "{{user.email}}"
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
 }
