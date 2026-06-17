@@ -1,10 +1,11 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { MessageSquare } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 
 export default function MessageNotificationBell({ user }) {
   const [unreadCount, setUnreadCount] = useState(0);
+  const timerRef = useRef(null);
 
   useEffect(() => {
     if (!user?.email) return;
@@ -27,10 +28,18 @@ export default function MessageNotificationBell({ user }) {
       setUnreadCount(unread.length);
     };
 
+    const debouncedFetch = () => {
+      clearTimeout(timerRef.current);
+      timerRef.current = setTimeout(fetchUnread, 2000);
+    };
+
     fetchUnread();
 
-    const unsub = base44.entities.Message.subscribe(() => fetchUnread());
-    return () => unsub();
+    const unsub = base44.entities.Message.subscribe(() => debouncedFetch());
+    return () => {
+      unsub();
+      clearTimeout(timerRef.current);
+    };
   }, [user?.email]);
 
   return (
