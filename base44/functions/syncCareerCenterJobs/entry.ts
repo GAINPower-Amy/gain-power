@@ -4,6 +4,9 @@ import * as cheerio from 'npm:cheerio';
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
+        const user = await base44.auth.me();
+        if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+        if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
         
         // TODO: Replace this placeholder URL with the dedicated XML/RSS feed URL provided by YM Careers support
         const FEED_URL = "https://careercenter.gainpower.org/distrib/jobs/html.cfm?code=c5LrZCGpvCM0FzxiupOTq8UOMXTDI9Gm";

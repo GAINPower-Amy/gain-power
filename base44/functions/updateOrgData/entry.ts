@@ -5,6 +5,9 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
     
     // Fetch and extract the text from the docx file
     const res = await fetch("https://media.base44.com/files/public/698df6f8e4033c78a98bc691/99e60b6be_GAIN_Directory_Spec.docx");
