@@ -2,6 +2,11 @@
   "name": "Connection",
   "type": "object",
   "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000
+    },
     "requester_email": {
       "type": "string",
       "description": "Email of the person who sent the request"

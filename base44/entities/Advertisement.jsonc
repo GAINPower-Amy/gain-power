@@ -2,6 +2,11 @@
   "name": "Advertisement",
   "type": "object",
   "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000
+    },
     "title": {
       "type": "string",
       "description": "Internal name for the ad campaign"

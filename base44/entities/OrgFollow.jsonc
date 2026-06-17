@@ -2,24 +2,21 @@
   "name": "OrgFollow",
   "type": "object",
   "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000
+    },
+    "follower_email": {
+      "type": "string"
+    },
     "org_id": {
       "type": "string"
-    },
-    "user_email": {
-      "type": "string"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "follow",
-        "bookmark"
-      ],
-      "default": "follow"
     }
   },
   "required": [
-    "org_id",
-    "user_email"
+    "follower_email",
+    "org_id"
   ],
   "rls": {
     "create": {

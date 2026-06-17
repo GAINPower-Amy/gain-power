@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Mail, Star, TrendingUp } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 
-export default function Newsletters() {
+export default function NewsletterHub() {
   const { data: newsletters = [], isLoading } = useQuery({
     queryKey: ["newsletters"],
     queryFn: () => base44.entities.NewsletterDirectory.list()

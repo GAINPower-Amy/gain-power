@@ -2,6 +2,11 @@
   "name": "CouponRedemption",
   "type": "object",
   "properties": {
+    "description": {
+      "type": "string",
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000
+    },
     "coupon_id": {
       "type": "string",
       "description": "ID of the coupon used"

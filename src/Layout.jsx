@@ -54,7 +54,7 @@ const NAV_ITEMS = [
     { label: "Awards & Programs", path: "/Awards" }
   ]},
   { label: "Newsletters", children: [
-    { label: "Newsletter Hub", path: "/Newsletters" },
+    { label: "Newsletter Hub", path: "/NewsletterHub" },
     { label: "GAIN Power newsletter", path: "https://gainpower.substack.com" },
     { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
     { label: "RootsCamp", path: "https://www.rootscamp.com" },
