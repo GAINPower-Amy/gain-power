@@ -415,6 +415,39 @@ export default function MemberProfileView() {
             </div>
           )}
 
+          {/* Expertise & Interest Tags */}
+          {(profile.expertise_tags?.length > 0 || profile.interest_tags?.length > 0) && (
+            <div className="bg-white rounded-xl border border-slate-200 p-6">
+              <h2 className="text-xl font-bold mb-5">Expertise &amp; Interests</h2>
+              <div className="space-y-5">
+                {profile.expertise_tags?.length > 0 && (
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#144fd9] mb-3">Areas of Expertise</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {profile.expertise_tags.map(tag => (
+                        <Badge key={tag} className="bg-[#144fd9]/10 text-[#144fd9] border border-[#144fd9]/20 text-xs font-semibold px-2.5 py-1 rounded-full">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+                {profile.interest_tags?.length > 0 && (
+                  <div>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#eb00b0] mb-3">Areas of Interest &amp; Advocacy</h3>
+                    <div className="flex flex-wrap gap-1.5">
+                      {profile.interest_tags.map(tag => (
+                        <Badge key={tag} className="bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-semibold px-2.5 py-1 rounded-full">
+                          {tag}
+                        </Badge>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
+
           {/* Founder Welcome Message */}
           {isFounder && (
             <div className="bg-[#1a1a1a] rounded-xl p-8 relative overflow-hidden text-white shadow-lg border border-black/20">

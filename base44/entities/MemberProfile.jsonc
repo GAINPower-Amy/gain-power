@@ -120,6 +120,20 @@
         "type": "string"
       }
     },
+    "expertise_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Areas of expertise (predefined + custom tags)"
+    },
+    "interest_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Areas of interest and advocacy (predefined + custom tags)"
+    },
     "experience_level": {
       "type": "string",
       "enum": [

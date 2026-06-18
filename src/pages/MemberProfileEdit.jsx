@@ -41,6 +41,27 @@ const POLITICAL_SKILLS = [
   "Web Development", "Polling / Research", "Constituency Organizing", "Debate Prep", "Canvassing",
 ];
 
+const EXPERTISE_TAGS = [
+  "Field Organizing", "Digital Strategy", "Fundraising", "Communications & Messaging",
+  "Data & Analytics", "Policy & Research", "Campaign Management", "Volunteer Coordination",
+  "Media Relations", "Coalition Building", "GOTV", "Voter File / VAN",
+  "Digital Advertising", "Email Marketing", "Social Media Strategy", "Paid Media",
+  "Graphic Design", "Video Production", "Web Development", "Grant Writing",
+  "Event Production", "Compliance & FEC", "Polling", "Direct Mail",
+  "Phone Banking", "Canvassing", "Opposition Research", "Lobbying",
+  "Candidate Training", "Leadership Development", "Community Organizing",
+];
+
+const INTEREST_TAGS = [
+  "Voting Rights", "Reproductive Freedom", "Climate Action", "Racial Justice",
+  "Immigration", "Labor & Workers' Rights", "Housing", "Healthcare",
+  "LGBTQ+ Rights", "Democracy Reform", "Campaign Finance", "Criminal Justice Reform",
+  "Education", "Economic Justice", "Gun Violence Prevention", "Foreign Policy",
+  "Disability Rights", "Environmental Justice", "Food Security", "Transportation",
+  "Digital Rights & Privacy", "Veterans' Issues", "Youth Engagement", "Rural Communities",
+  "Urban Policy", "Faith & Politics", "Media & Journalism", "Election Protection",
+];
+
 const HERE_TO_OPTIONS = [
   { value: "job_opportunities", label: "Find Job Opportunities" },
   { value: "hiring_talent", label: "Hire Talent" },
@@ -87,6 +108,8 @@ export default function MemberProfileEdit() {
     website_url: "",
     skills: [],
     political_skills: [],
+    expertise_tags: [],
+    interest_tags: [],
     experience_level: "",
     open_to_work: false,
     open_to_hiring: false,
@@ -112,6 +135,8 @@ export default function MemberProfileEdit() {
   const [skillsInput, setSkillsInput] = useState("");
   const [alternateEmailsInput, setAlternateEmailsInput] = useState("");
   const [customPoliticalSkill, setCustomPoliticalSkill] = useState("");
+  const [customExpertiseTag, setCustomExpertiseTag] = useState("");
+  const [customInterestTag, setCustomInterestTag] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
   const [importingLinkedIn, setImportingLinkedIn] = useState(false);
   const [parsingResume, setParsingResume] = useState(false);
@@ -273,6 +298,8 @@ export default function MemberProfileEdit() {
           website_url: ep.website_url || "",
           skills: ep.skills || [],
           political_skills: ep.political_skills || [],
+          expertise_tags: ep.expertise_tags || [],
+          interest_tags: ep.interest_tags || [],
           experience_level: ep.experience_level || "",
           open_to_work: ep.open_to_work || false,
           open_to_hiring: ep.open_to_hiring || false,
@@ -712,6 +739,120 @@ export default function MemberProfileEdit() {
                 </Button>
               </div>
             </div>
+            {/* Expertise Tags */}
+            <div>
+              <Label>Areas of Expertise <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {EXPERTISE_TAGS.map(tag => {
+                  const active = profile.expertise_tags?.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => {
+                        const updated = active
+                          ? profile.expertise_tags.filter(t => t !== tag)
+                          : [...(profile.expertise_tags || []), tag];
+                        setProfile({ ...profile, expertise_tags: updated });
+                      }}
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                        active ? "bg-[#144fd9] text-white border-[#144fd9]" : "bg-white text-[#144fd9]/70 border-[#144fd9]/30 hover:border-[#144fd9]/60"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex gap-2 mt-3">
+                <Input 
+                  value={customExpertiseTag} 
+                  onChange={(e) => setCustomExpertiseTag(e.target.value)} 
+                  placeholder="Add a custom expertise..." 
+                  className="rounded-lg text-sm max-w-xs" 
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (customExpertiseTag.trim() && !profile.expertise_tags?.includes(customExpertiseTag.trim())) {
+                        setProfile({ ...profile, expertise_tags: [...(profile.expertise_tags || []), customExpertiseTag.trim()] });
+                        setCustomExpertiseTag("");
+                      }
+                    }
+                  }}
+                />
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    if (customExpertiseTag.trim() && !profile.expertise_tags?.includes(customExpertiseTag.trim())) {
+                      setProfile({ ...profile, expertise_tags: [...(profile.expertise_tags || []), customExpertiseTag.trim()] });
+                      setCustomExpertiseTag("");
+                    }
+                  }}
+                >
+                  Add
+                </Button>
+              </div>
+            </div>
+
+            {/* Interest Tags */}
+            <div>
+              <Label>Areas of Interest & Advocacy <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+              <div className="flex flex-wrap gap-1.5 mt-2">
+                {INTEREST_TAGS.map(tag => {
+                  const active = profile.interest_tags?.includes(tag);
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => {
+                        const updated = active
+                          ? profile.interest_tags.filter(t => t !== tag)
+                          : [...(profile.interest_tags || []), tag];
+                        setProfile({ ...profile, interest_tags: updated });
+                      }}
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                        active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"
+                      }`}
+                    >
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="flex gap-2 mt-3">
+                <Input 
+                  value={customInterestTag} 
+                  onChange={(e) => setCustomInterestTag(e.target.value)} 
+                  placeholder="Add a custom interest..." 
+                  className="rounded-lg text-sm max-w-xs" 
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      if (customInterestTag.trim() && !profile.interest_tags?.includes(customInterestTag.trim())) {
+                        setProfile({ ...profile, interest_tags: [...(profile.interest_tags || []), customInterestTag.trim()] });
+                        setCustomInterestTag("");
+                      }
+                    }
+                  }}
+                />
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  onClick={() => {
+                    if (customInterestTag.trim() && !profile.interest_tags?.includes(customInterestTag.trim())) {
+                      setProfile({ ...profile, interest_tags: [...(profile.interest_tags || []), customInterestTag.trim()] });
+                      setCustomInterestTag("");
+                    }
+                  }}
+                >
+                  Add
+                </Button>
+              </div>
+            </div>
+
             <div>
               <Label>Other Skills <span className="text-black/30 font-normal">(comma-separated)</span></Label>
               <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Public Speaking, Project Management" className="mt-1 rounded-lg" />
