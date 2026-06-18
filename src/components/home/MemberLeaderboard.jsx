@@ -41,17 +41,13 @@ export default function MemberLeaderboard() {
 
   if (isLoading && !profiles.length) return null;
 
-  // Score each member
   const scored = profiles.map(p => {
     const postCount = memberPosts.filter(mp => mp.author_email === p.user_email).length;
     const nomCount = nominations.filter(
       n => (n.nominee_email === p.user_email || n.nominator_email === p.user_email) && n.status === "approved"
     ).length;
 
-    // Activity freshness bonus (max 5 points for active this week)
     const activeBonus = p.last_active_date ? Math.max(0, 5 - Math.floor(daysAgo(p.last_active_date) / 7)) : 0;
-
-    // Tag completeness bonus (up to 3)
     const tagBonus = Math.min(3, Math.floor(((p.expertise_tags?.length || 0) + (p.interest_tags?.length || 0)) / 3));
 
     const score = (postCount * 3) + (nomCount * 5) + activeBonus + tagBonus;
@@ -69,11 +65,11 @@ export default function MemberLeaderboard() {
 
   if (scored.length === 0) return null;
 
-  const rankStyles = {
-    0: { bg: "bg-amber-50", border: "border-amber-200", icon: Crown, iconColor: "text-amber-500", rank: "🥇" },
-    1: { bg: "bg-slate-50", border: "border-slate-200", icon: Medal, iconColor: "text-slate-400", rank: "🥈" },
-    2: { bg: "bg-orange-50", border: "border-orange-200", icon: Medal, iconColor: "text-orange-500", rank: "🥉" },
-  };
+  const rankStyles = [
+    { bg: "bg-amber-50 border-amber-200", icon: Crown, iconColor: "text-amber-500", emoji: "🥇" },
+    { bg: "bg-slate-50 border-slate-200", icon: Medal, iconColor: "text-slate-400", emoji: "🥈" },
+    { bg: "bg-orange-50 border-orange-200", icon: Medal, iconColor: "text-orange-500", emoji: "🥉" },
+  ];
 
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
@@ -99,10 +95,10 @@ export default function MemberLeaderboard() {
             <Link
               key={m.id}
               to={`/member/${m.user_email}`}
-              className={`${style.bg} ${style.border} border-2 rounded-2xl p-4 sm:p-5 hover:shadow-lg transition-shadow group text-center flex flex-col items-center`}
+              className={`${style.bg} border-2 rounded-2xl p-4 sm:p-5 hover:shadow-lg transition-shadow group text-center flex flex-col items-center`}
             >
-              <span className="text-2xl mb-2">{style.rank}</span>
-              <div className={`w-14 h-14 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] p-0.5 mb-3`}>
+              <span className="text-2xl mb-2">{style.emoji}</span>
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] p-0.5 mb-3">
                 <div className="w-full h-full rounded-full bg-white overflow-hidden">
                   {m.headshot ? (
                     <img src={m.headshot} alt={m.full_name} className="w-full h-full object-cover" />
@@ -131,9 +127,6 @@ export default function MemberLeaderboard() {
                   </span>
                 )}
               </div>
-              <p className="text-[10px] font-black tracking-tighter mt-2 px-2 py-0.5 rounded-full bg-black text-white">
-                {m.score} pts
-              </p>
             </Link>
           );
         })}
@@ -143,13 +136,12 @@ export default function MemberLeaderboard() {
       {scored.length > 3 && (
         <div className="bg-white rounded-2xl border-2 border-black overflow-hidden">
           <div className="divide-y divide-black/5">
-            {scored.slice(3).map((m, idx) => (
+            {scored.slice(3).map((m) => (
               <Link
                 key={m.id}
                 to={`/member/${m.user_email}`}
                 className="flex items-center gap-4 px-5 py-3 hover:bg-black/[0.02] transition-colors group"
               >
-                <span className="w-8 text-center text-sm font-black text-black/20">{idx + 4}</span>
                 <div className="w-10 h-10 rounded-full bg-black/5 overflow-hidden shrink-0">
                   {m.headshot ? (
                     <img src={m.headshot} alt={m.full_name} className="w-full h-full object-cover" />
@@ -177,22 +169,11 @@ export default function MemberLeaderboard() {
                     </span>
                   )}
                 </div>
-                <span className="text-xs font-black text-black/20 w-12 text-right">{m.score} pts</span>
               </Link>
             ))}
           </div>
         </div>
       )}
-
-      {/* Scoring legend */}
-      <div className="flex justify-center gap-4 mt-4">
-        <span className="text-[10px] font-medium text-black/20">
-          <MessageSquare className="w-2.5 h-2.5 inline mr-1" />Post = 3pts
-        </span>
-        <span className="text-[10px] font-medium text-black/20">
-          <AwardIcon className="w-2.5 h-2.5 inline mr-1" />Nomination = 5pts
-        </span>
-      </div>
     </section>
   );
 }

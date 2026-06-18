@@ -113,9 +113,12 @@ export default function Home() {
     })();
   }, []);
   
-  const { data: jobs = [] } = useQuery({
+  const { data: jobs = [], isLoading: jobsLoading } = useQuery({
     queryKey: ['home_jobs'],
-    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-published_at', 4),
+    queryFn: async () => {
+      const results = await base44.entities.Job.filter({ status: 'published' }, '-published_at', 20);
+      return results.slice(0, 4);
+    },
   });
 
   const { data: events = [] } = useQuery({
@@ -315,31 +318,48 @@ export default function Home() {
               </Link>
             </div>
             <div className="space-y-4">
-              {jobs.map(job => (
-                <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/10 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
-                  <div className="w-12 h-12 rounded-lg bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0 overflow-hidden">
-                    {job.org_logo ? (
-                      <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
-                    ) : (
-                      <Briefcase className="w-6 h-6 text-slate-400" />
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <h3 className="font-bold text-base text-slate-900 line-clamp-1">{job.title}</h3>
-                    <p className="text-sm text-slate-700 font-medium">{job.org_name}</p>
-                    <p className="text-xs text-slate-500 mt-1">{job.location_text}</p>
-                  </div>
-                  {job.featured && (
-                    <span className="text-[10px] font-bold uppercase tracking-wider bg-[#12ccf7] text-black border-2 border-black px-2 py-1 rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
-                      Featured
-                    </span>
+              {jobsLoading ? (
+                <>
+                  {[1, 2, 3].map(i => (
+                    <div key={i} className="flex items-start gap-4 p-4 rounded-xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] bg-white animate-pulse">
+                      <div className="w-12 h-12 rounded-lg bg-black/5 shrink-0" />
+                      <div className="flex-1 space-y-2">
+                        <div className="h-4 bg-black/5 rounded w-3/4" />
+                        <div className="h-3 bg-black/5 rounded w-1/2" />
+                        <div className="h-3 bg-black/5 rounded w-1/3" />
+                      </div>
+                    </div>
+                  ))}
+                </>
+              ) : (
+                <>
+                  {jobs.map(job => (
+                    <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/10 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
+                      <div className="w-12 h-12 rounded-lg bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0 overflow-hidden">
+                        {job.org_logo ? (
+                          <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
+                        ) : (
+                          <Briefcase className="w-6 h-6 text-slate-400" />
+                        )}
+                      </div>
+                      <div className="flex-1">
+                        <h3 className="font-bold text-base text-slate-900 line-clamp-1">{job.title}</h3>
+                        <p className="text-sm text-slate-700 font-medium">{job.org_name}</p>
+                        <p className="text-xs text-slate-500 mt-1">{job.location_text}</p>
+                      </div>
+                      {job.featured && (
+                        <span className="text-[10px] font-bold uppercase tracking-wider bg-[#12ccf7] text-black border-2 border-black px-2 py-1 rounded shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]">
+                          Featured
+                        </span>
+                      )}
+                    </Link>
+                  ))}
+                  {!jobsLoading && jobs.length === 0 && (
+                    <div className="text-slate-500 text-sm py-8 text-center border-2 border-dashed border-slate-300 rounded-xl">
+                      No jobs currently available.
+                    </div>
                   )}
-                </Link>
-              ))}
-              {jobs.length === 0 && (
-                <div className="text-slate-500 text-sm py-8 text-center border-2 border-dashed border-slate-300 rounded-xl">
-                  No jobs currently available.
-                </div>
+                </>
               )}
             </div>
           </div>
