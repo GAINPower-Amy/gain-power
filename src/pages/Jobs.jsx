@@ -119,9 +119,10 @@ export default function Jobs() {
     base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
-  const { data: internalJobs = [], isLoading } = useQuery({
+  const { data: internalJobs = [], isLoading, isError } = useQuery({
     queryKey: ["internal-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 100),
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 100),
+    staleTime: 30000,
   });
 
   const allTags = useMemo(() => {
@@ -289,86 +290,84 @@ export default function Jobs() {
       )}
 
       {/* Main Content with Sidebar */}
-      {(isLoading || internalJobs.length > 0) && (
-        <div className="flex flex-col lg:flex-row gap-6 mb-12">
-          <JobFilterSidebar 
-            locations={locationOptions}
-            employmentTypes={employmentTypeOptions}
-            tags={allTags}
-            jobFunctions={allJobFunctions}
-            orgTypes={allOrgTypes}
-            salaries={salaryOptions}
-            selectedLocations={selectedLocations}
-            selectedEmploymentTypes={selectedEmploymentTypes}
-            selectedTags={selectedTags}
-            selectedJobFunctions={selectedJobFunctions}
-            selectedOrgTypes={selectedOrgTypes}
-            selectedSalaries={selectedSalaries}
-            onLocationChange={toggleLocation}
-            onEmploymentTypeChange={toggleEmploymentType}
-            onTagChange={toggleTag}
-            onJobFunctionChange={toggleJobFunction}
-            onOrgTypeChange={toggleOrgType}
-            onSalaryChange={toggleSalary}
-            onReset={resetFilters}
-            activeFiltersCount={activeFiltersCount}
-          />
-          
-          <div className="flex-1">
-            <div className="flex items-center justify-between mb-4">
-              <p className="text-xs text-black/40">{filtered.length} job{filtered.length !== 1 ? "s" : ""}</p>
-            </div>
-
-            {/* Need a vendor CTA */}
-            <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div>
-                <h3 className="font-semibold text-sm text-slate-900">Need help instead of hiring staff?</h3>
-                <p className="text-xs text-slate-500 mt-1">Find top progressive consultants, agencies, and tech vendors.</p>
-              </div>
-              <Link to={createPageUrl("DirectoryConsultants")} className="shrink-0">
-                <Button variant="outline" className="border-[#eb00b0]/20 text-[#eb00b0] hover:bg-[#eb00b0]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
-                  Browse Services
-                </Button>
-              </Link>
-            </div>
-
-            {isLoading ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
-              </div>
-            ) : filtered.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {filtered.slice(0, 3).map(job => <JobCard key={job.id} job={job} />)}
-                {!user && filtered.length > 3 && (
-                  <div className="relative col-span-full mt-4">
-                    <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl p-6 text-center border border-black/10">
-                      <div className="w-14 h-14 bg-[#bffa30] text-[#8ec800] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
-                        <Lock className="w-6 h-6" />
-                      </div>
-                      <h3 className="text-2xl font-bold mb-2">Unlock the Job Board</h3>
-                      <p className="text-sm text-black/70 mb-6 max-w-sm mx-auto">
-                        Create a free account to access hundreds of open roles in the progressive movement.
-                      </p>
-                      <Button onClick={() => base44.auth.redirectToLogin()} className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-2 text-sm font-bold uppercase tracking-wider">
-                        Create Profile
-                      </Button>
-                    </div>
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 opacity-30 select-none pointer-events-none">
-                      {filtered.slice(3, 6).map(job => <JobCard key={job.id} job={job} />)}
-                    </div>
-                  </div>
-                )}
-                {user && filtered.slice(3).map(job => <JobCard key={job.id} job={job} />)}
-              </div>
-            ) : (
-              <div className="text-center py-20 border border-black/10 rounded-2xl">
-                <Briefcase className="w-12 h-12 text-black/10 mx-auto" />
-                <p className="mt-4 text-black/40">No jobs found matching your filters.</p>
-              </div>
-            )}
+      <div className="flex flex-col lg:flex-row gap-6 mb-12">
+        <JobFilterSidebar 
+          locations={locationOptions}
+          employmentTypes={employmentTypeOptions}
+          tags={allTags}
+          jobFunctions={allJobFunctions}
+          orgTypes={allOrgTypes}
+          salaries={salaryOptions}
+          selectedLocations={selectedLocations}
+          selectedEmploymentTypes={selectedEmploymentTypes}
+          selectedTags={selectedTags}
+          selectedJobFunctions={selectedJobFunctions}
+          selectedOrgTypes={selectedOrgTypes}
+          selectedSalaries={selectedSalaries}
+          onLocationChange={toggleLocation}
+          onEmploymentTypeChange={toggleEmploymentType}
+          onTagChange={toggleTag}
+          onJobFunctionChange={toggleJobFunction}
+          onOrgTypeChange={toggleOrgType}
+          onSalaryChange={toggleSalary}
+          onReset={resetFilters}
+          activeFiltersCount={activeFiltersCount}
+        />
+        
+        <div className="flex-1">
+          <div className="flex items-center justify-between mb-4">
+            <p className="text-xs text-black/40">{isLoading ? "Loading..." : `${filtered.length} job${filtered.length !== 1 ? "s" : ""}`}</p>
           </div>
+
+          {/* Need a vendor CTA */}
+          <div className="mb-6 bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div>
+              <h3 className="font-semibold text-sm text-slate-900">Need help instead of hiring staff?</h3>
+              <p className="text-xs text-slate-500 mt-1">Find top progressive consultants, agencies, and tech vendors.</p>
+            </div>
+            <Link to={createPageUrl("DirectoryConsultants")} className="shrink-0">
+              <Button variant="outline" className="border-[#eb00b0]/20 text-[#eb00b0] hover:bg-[#eb00b0]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+                Browse Services
+              </Button>
+            </Link>
+          </div>
+
+          {isLoading ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {Array.from({ length: 6 }).map((_, i) => <div key={i} className="h-44 bg-black/5 rounded-2xl animate-pulse" />)}
+            </div>
+          ) : filtered.length > 0 ? (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+              {filtered.slice(0, 3).map(job => <JobCard key={job.id} job={job} />)}
+              {!user && filtered.length > 3 && (
+                <div className="relative col-span-full mt-4">
+                  <div className="absolute inset-0 bg-white/60 backdrop-blur-sm z-10 flex flex-col items-center justify-center rounded-2xl p-6 text-center border border-black/10">
+                    <div className="w-14 h-14 bg-[#bffa30] text-[#8ec800] rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
+                      <Lock className="w-6 h-6" />
+                    </div>
+                    <h3 className="text-2xl font-bold mb-2">Unlock the Job Board</h3>
+                    <p className="text-sm text-black/70 mb-6 max-w-sm mx-auto">
+                      Create a free account to access hundreds of open roles in the progressive movement.
+                    </p>
+                    <Button onClick={() => base44.auth.redirectToLogin()} className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-2 text-sm font-bold uppercase tracking-wider">
+                      Create Profile
+                    </Button>
+                  </div>
+                  <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 opacity-30 select-none pointer-events-none">
+                    {filtered.slice(3, 6).map(job => <JobCard key={job.id} job={job} />)}
+                  </div>
+                </div>
+              )}
+              {user && filtered.slice(3).map(job => <JobCard key={job.id} job={job} />)}
+            </div>
+          ) : (
+            <div className="text-center py-20 border border-black/10 rounded-2xl">
+              <Briefcase className="w-12 h-12 text-black/10 mx-auto" />
+              <p className="mt-4 text-black/40">No jobs found matching your filters.</p>
+            </div>
+          )}
         </div>
-      )}
+      </div>
 
       <JobAlertModal 
         isOpen={isAlertModalOpen}

@@ -113,12 +113,13 @@ export default function Home() {
     })();
   }, []);
   
-  const { data: jobs = [], isLoading: jobsLoading } = useQuery({
+  const { data: jobs = [], isLoading: jobsLoading, isError: jobsError } = useQuery({
     queryKey: ['home_jobs'],
     queryFn: async () => {
-      const results = await base44.entities.Job.filter({ status: 'published' }, '-published_at', 20);
+      const results = await base44.entities.Job.filter({ status: 'published' }, '-created_date', 20);
       return results.slice(0, 4);
     },
+    staleTime: 30000,
   });
 
   const { data: events = [] } = useQuery({
@@ -356,7 +357,7 @@ export default function Home() {
                   ))}
                   {!jobsLoading && jobs.length === 0 && (
                     <div className="text-slate-500 text-sm py-8 text-center border-2 border-dashed border-slate-300 rounded-xl">
-                      No jobs currently available.
+                      {jobsError ? "Unable to load jobs right now. Please refresh." : "No jobs currently available."}
                     </div>
                   )}
                 </>

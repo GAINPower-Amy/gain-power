@@ -91,6 +91,7 @@ export default function AdminDashboard() {
     queryKey: ["admin-jobs"],
     queryFn: () => base44.entities.Job.list("-created_date", 200),
     enabled: !!user,
+    staleTime: 30000,
   });
 
   const { data: allEvents = [] } = useQuery({

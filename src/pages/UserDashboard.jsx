@@ -131,8 +131,9 @@ export default function UserDashboard() {
 
   const { data: allJobs = [] } = useQuery({
     queryKey: ["all-jobs-for-dash"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 500),
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 500),
     enabled: !!user,
+    staleTime: 30000,
   });
 
   const { data: allEvents = [] } = useQuery({
