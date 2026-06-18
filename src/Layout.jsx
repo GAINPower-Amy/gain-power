@@ -51,7 +51,8 @@ const NAV_ITEMS = [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Video Hub & Masterclasses", path: "/VideoHub" },
     { label: "Trainings", path: "/LearningDashboard" },
-    { label: "Awards & Programs", path: "/Awards" }
+    { label: "Awards & Programs", path: "/Awards" },
+    { label: "Resources Hub", path: "/Resources" }
   ]},
   { label: "Newsletters", children: [
     { label: "Democracy Activists News", path: "/DemocracyActivistsNews" },

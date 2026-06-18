@@ -117,6 +117,7 @@ import EcosystemMap from './pages/EcosystemMap';
 import Deck from './pages/Deck';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
+import Resources from './pages/Resources';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import Pricing from './pages/Pricing';
 
@@ -729,6 +730,11 @@ const AuthenticatedApp = () => {
         <Route path="/Pricing" element={
           <LayoutWrapper currentPageName="Pricing">
             <Pricing />
+          </LayoutWrapper>
+        } />
+        <Route path="/Resources" element={
+          <LayoutWrapper currentPageName="Resources">
+            <Resources />
           </LayoutWrapper>
         } />
         <Route path="*" element={<PageNotFound />} />
