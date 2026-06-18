@@ -1,5 +1,7 @@
-import React, { useState, useEffect, useMemo } from "react";
+import React, { useState, useEffect, useMemo, useRef } from "react";
 import RecommendedForYou from "../components/feed/RecommendedForYou";
+import QuickPostComposer from "../components/feed/QuickPostComposer";
+import DailyPrompt from "../components/feed/DailyPrompt";
 import AdBanner from "../components/shared/AdBanner";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -173,6 +175,8 @@ export default function ActivityFeed() {
   const [user, setUser] = useState(null);
   const [filter, setFilter] = useState("all");
   const [rsvpedIds, setRsvpedIds] = useState(new Set());
+  const [prefillText, setPrefillText] = useState("");
+  const composerRef = useRef(null);
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -377,6 +381,27 @@ export default function ActivityFeed() {
           </div>
         </div>
       </div>
+
+      {/* Quick Post Composer */}
+      <div ref={composerRef} className="mb-4">
+        <QuickPostComposer
+          user={user}
+          prefillText={prefillText}
+          onPostCreated={() => {
+            setPrefillText("");
+            queryClient.invalidateQueries({ queryKey: ["activity-mposts"] });
+          }}
+        />
+      </div>
+
+      {/* Daily Prompt */}
+      <DailyPrompt
+        className="mb-6"
+        onUsePrompt={(text) => {
+          setPrefillText(text);
+          setTimeout(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+        }}
+      />
 
       {/* Filter bar */}
       <div className="flex gap-0 flex-wrap mb-8 border-b border-black/8 pb-1">

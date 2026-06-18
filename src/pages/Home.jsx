@@ -16,6 +16,8 @@ import ForYouSection from '@/components/home/ForYouSection';
 import SuggestedConnections from '@/components/home/SuggestedConnections';
 import PlatformStats from '@/components/home/PlatformStats';
 import TrendingOrgs from '@/components/home/TrendingOrgs';
+import ContributeActionBar from '@/components/home/ContributeActionBar';
+import TrendingConversations from '@/components/home/TrendingConversations';
 
 export default function Home() {
   const homeTourSteps = [
@@ -50,6 +52,7 @@ export default function Home() {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [onboardingUser, setOnboardingUser] = useState(null);
   const [onboardingProfile, setOnboardingProfile] = useState(null);
+  const [isAuth, setIsAuth] = useState(false);
 
   // Initialize with a random video on load
   useEffect(() => {
@@ -74,14 +77,22 @@ export default function Home() {
     }
   }, [currentVideoIndex]);
 
+  // Check auth status
+  useEffect(() => {
+    (async () => {
+      const auth = await base44.auth.isAuthenticated();
+      setIsAuth(auth);
+    })();
+  }, []);
+
   // Check if onboarding should show for authenticated users
   useEffect(() => {
     (async () => {
       const onboardingDone = localStorage.getItem('gainpower_onboarding_complete');
       if (onboardingDone) return;
 
-      const isAuth = await base44.auth.isAuthenticated();
-      if (!isAuth) return;
+      const authCheck = await base44.auth.isAuthenticated();
+      if (!authCheck) return;
 
       const user = await base44.auth.me();
       if (!user) return;
@@ -258,6 +269,9 @@ export default function Home() {
         </div>
       </section>
 
+      {/* CONTRIBUTE ACTION BAR (logged-in users only) */}
+      {isAuth && <ContributeActionBar />}
+
       {/* PLATFORM STATS */}
       <PlatformStats />
 
@@ -276,6 +290,9 @@ export default function Home() {
 
       {/* MEMBER SPOTLIGHTS */}
       <SpotlightsSection />
+
+      {/* TRENDING CONVERSATIONS */}
+      <TrendingConversations />
 
       {/* JOBS & EVENTS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
