@@ -19,6 +19,7 @@ import TrendingOrgs from '@/components/home/TrendingOrgs';
 import ContributeActionBar from '@/components/home/ContributeActionBar';
 import TrendingConversations from '@/components/home/TrendingConversations';
 import MemberSpotlightCarousel from '@/components/home/MemberSpotlightCarousel';
+import MemberLeaderboard from '@/components/home/MemberLeaderboard';
 
 export default function Home() {
   const homeTourSteps = [
@@ -297,6 +298,9 @@ export default function Home() {
 
       {/* TRENDING CONVERSATIONS */}
       <TrendingConversations />
+
+      {/* MEMBER LEADERBOARD */}
+      <MemberLeaderboard />
 
       {/* JOBS & EVENTS */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
