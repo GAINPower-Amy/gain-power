@@ -92,7 +92,7 @@ import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
 import MobileJobDiscover from './pages/MobileJobDiscover';
 import AddToHomeScreen from './pages/AddToHomeScreen';
-import ProgressiveNewsletters from './pages/ProgressiveNewsletters';
+import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -593,9 +593,9 @@ const AuthenticatedApp = () => {
             <AddToHomeScreen />
           </LayoutWrapper>
         } />
-        <Route path="/ProgressiveNewsletters" element={
-          <LayoutWrapper currentPageName="ProgressiveNewsletters">
-            <ProgressiveNewsletters />
+        <Route path="/DemocracyActivistsNews" element={
+          <LayoutWrapper currentPageName="DemocracyActivistsNews">
+            <DemocracyActivistsNews />
           </LayoutWrapper>
         } />
 

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { ExternalLink, Mail, Star, TrendingUp } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 
-export default function ProgressiveNewsletters() {
+export default function DemocracyActivistsNews() {
   const { data: newsletters = [], isLoading } = useQuery({
     queryKey: ["newsletters"],
     queryFn: () => base44.entities.NewsletterDirectory.list()
@@ -15,14 +15,14 @@ export default function ProgressiveNewsletters() {
 
   return (
     <>
-      <PageMeta title="Progressive Newsletters" description="Discover top newsletters from GAIN Power and the pro-democracy community." />
+      <PageMeta title="Democracy Activists News" description="Discover top newsletters from GAIN Power and the pro-democracy community." />
       <div className="min-h-screen bg-white">
         {/* HERO */}
         <section className="bg-gradient-to-b from-black to-slate-900 text-white py-20">
           <div className="max-w-6xl mx-auto px-4 sm:px-6 text-center">
             <Mail className="w-12 h-12 text-[#12ccf7] mx-auto mb-6" />
             <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight mb-6">
-              Progressive Newsletters
+              Democracy Activists News
             </h1>
             <p className="text-xl text-white/70 max-w-2xl mx-auto">
               Your curated directory of the best pro-democracy, campaigning, and political tech newsletters.
