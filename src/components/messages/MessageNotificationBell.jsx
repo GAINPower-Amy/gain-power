@@ -5,40 +5,52 @@ import { base44 } from "@/api/base44Client";
 
 export default function MessageNotificationBell({ user }) {
   const [unreadCount, setUnreadCount] = useState(0);
-  const timerRef = useRef(null);
+  const debounceRef = useRef(null);
+  const pollingRef = useRef(null);
+  const fetchingRef = useRef(false);
 
   useEffect(() => {
     if (!user?.email) return;
 
     const fetchUnread = async () => {
-      const convos = await base44.entities.Conversation.filter({});
-      const myConvos = convos.filter(
-        (c) => c.participant_emails?.includes(user.email) && !c.archived_by?.includes(user.email)
-      );
-      if (myConvos.length === 0) { setUnreadCount(0); return; }
+      if (fetchingRef.current) return;
+      fetchingRef.current = true;
+      try {
+        const convos = await base44.entities.Conversation.filter({});
+        const myConvos = convos.filter(
+          (c) => c.participant_emails?.includes(user.email) && !c.archived_by?.includes(user.email)
+        );
+        if (myConvos.length === 0) { setUnreadCount(0); return; }
 
-      const allMessages = await Promise.all(
-        myConvos.map((c) =>
-          base44.entities.Message.filter({ conversation_id: c.id }).catch(() => [])
-        )
-      );
-      const unread = allMessages.flat().filter(
-        (m) => m.sender_email !== user.email && !m.read_by?.includes(user.email)
-      );
-      setUnreadCount(unread.length);
+        const allMessages = await Promise.all(
+          myConvos.map((c) =>
+            base44.entities.Message.filter({ conversation_id: c.id }).catch(() => [])
+          )
+        );
+        const unread = allMessages.flat().filter(
+          (m) => m.sender_email !== user.email && !m.read_by?.includes(user.email)
+        );
+        setUnreadCount(unread.length);
+      } catch (e) {
+        // silently ignore rate-limit errors
+      } finally {
+        fetchingRef.current = false;
+      }
     };
 
     const debouncedFetch = () => {
-      clearTimeout(timerRef.current);
-      timerRef.current = setTimeout(fetchUnread, 2000);
+      clearTimeout(debounceRef.current);
+      debounceRef.current = setTimeout(fetchUnread, 5000);
     };
 
     fetchUnread();
+    pollingRef.current = setInterval(fetchUnread, 30000);
 
     const unsub = base44.entities.Message.subscribe(() => debouncedFetch());
     return () => {
       unsub();
-      clearTimeout(timerRef.current);
+      clearTimeout(debounceRef.current);
+      clearInterval(pollingRef.current);
     };
   }, [user?.email]);
 
