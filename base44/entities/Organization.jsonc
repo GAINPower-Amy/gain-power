@@ -668,7 +668,70 @@
     "read": {
       "data.status": "approved"
     },
-    "update": null,
-    "delete": null
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.claimed_by_email": "{{user.email}}"
+        },
+        {
+          "data.id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "$or": [
+                    {
+                      "data.org_role": "owner"
+                    },
+                    {
+                      "data.org_role": "admin"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.claimed_by_email": "{{user.email}}"
+        },
+        {
+          "data.id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": "owner"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
   }
 }

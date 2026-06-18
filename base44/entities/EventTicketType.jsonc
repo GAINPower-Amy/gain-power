@@ -39,9 +39,153 @@
     "name"
   ],
   "rls": {
-    "create": null,
+    "create": {
+      "$or": [
+        {
+          "data.event_id": {
+            "$in": {
+              "$query": {
+                "collection": "Event",
+                "filter": {
+                  "$or": [
+                    {
+                      "data.org_id": {
+                        "$in": {
+                          "$query": {
+                            "collection": "OrgMembership",
+                            "filter": {
+                              "data.user_email": "{{user.email}}",
+                              "$or": [
+                                {
+                                  "data.org_role": "owner"
+                                },
+                                {
+                                  "data.org_role": "admin"
+                                }
+                              ]
+                            }
+                          },
+                          "field": "data.org_id"
+                        }
+                      }
+                    },
+                    {
+                      "user_condition": {
+                        "role": "admin"
+                      }
+                    }
+                  ]
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "read": true,
-    "update": null,
-    "delete": null
+    "update": {
+      "$or": [
+        {
+          "data.event_id": {
+            "$in": {
+              "$query": {
+                "collection": "Event",
+                "filter": {
+                  "$or": [
+                    {
+                      "data.org_id": {
+                        "$in": {
+                          "$query": {
+                            "collection": "OrgMembership",
+                            "filter": {
+                              "data.user_email": "{{user.email}}",
+                              "$or": [
+                                {
+                                  "data.org_role": "owner"
+                                },
+                                {
+                                  "data.org_role": "admin"
+                                }
+                              ]
+                            }
+                          },
+                          "field": "data.org_id"
+                        }
+                      }
+                    },
+                    {
+                      "user_condition": {
+                        "role": "admin"
+                      }
+                    }
+                  ]
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.event_id": {
+            "$in": {
+              "$query": {
+                "collection": "Event",
+                "filter": {
+                  "$or": [
+                    {
+                      "data.org_id": {
+                        "$in": {
+                          "$query": {
+                            "collection": "OrgMembership",
+                            "filter": {
+                              "data.user_email": "{{user.email}}",
+                              "$or": [
+                                {
+                                  "data.org_role": "owner"
+                                },
+                                {
+                                  "data.org_role": "admin"
+                                }
+                              ]
+                            }
+                          },
+                          "field": "data.org_id"
+                        }
+                      }
+                    },
+                    {
+                      "user_condition": {
+                        "role": "admin"
+                      }
+                    }
+                  ]
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
   }
 }
