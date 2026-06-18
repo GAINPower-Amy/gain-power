@@ -90,9 +90,7 @@
     "user_email"
   ],
   "rls": {
-    "create": {
-      "created_by_id": "{{user.id}}"
-    },
+    "create": true,
     "read": {
       "user_condition": {
         "role": "admin"
