@@ -129,9 +129,8 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   : <>{children}</>;
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, authError, navigateToLogin } = useAuth();
+  const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
 
-  // Show loading spinner while checking app public settings or auth
   if (isLoadingPublicSettings || isLoadingAuth) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
@@ -140,605 +139,600 @@ const AuthenticatedApp = () => {
     );
   }
 
-  // Handle authentication errors
-  if (authError) {
-    if (authError.type === 'user_not_registered') {
-      return <UserNotRegisteredError />;
-    } else if (authError.type === 'auth_required') {
-      // Redirect to login automatically
-      navigateToLogin();
-      return null;
-    }
-  }
-
-  // Render the main app
   return (
     <Routes>
-      <Route path="/" element={
-        <LayoutWrapper currentPageName={mainPageKey}>
-          <MainPage />
-        </LayoutWrapper>
-      } />
-      {Object.entries(Pages).map(([path, Page]) => (
-        <Route
-          key={path}
-          path={`/${path}`}
-          element={
-            <LayoutWrapper currentPageName={path}>
-              <Page />
-            </LayoutWrapper>
-          }
-        />
-      ))}
+      <Route path="/login" element={<Login />} />
+      <Route path="/register" element={<Register />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
 
-      <Route path="/Programs/RootsCamp" element={
-        <LayoutWrapper currentPageName="ProgramRootsCamp">
-          {Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/ThoughtLeadership" element={
-        <LayoutWrapper currentPageName="ThoughtLeadership">
-          <ThoughtLeadership />
-        </LayoutWrapper>
-      } />
-      <Route path="/ThoughtLeadershipDetail" element={
-        <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
-          <ThoughtLeadershipDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/VideoHub" element={
-        <LayoutWrapper currentPageName="VideoHub">
-          <VideoHub />
-        </LayoutWrapper>
-      } />
-      <Route path="/article/:id" element={
-        <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
-          <ThoughtLeadershipDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/LearningDashboard" element={
-        <LayoutWrapper currentPageName="LearningDashboard">
-          <LearningDashboard />
-        </LayoutWrapper>
-      } />
-      <Route path="/org/:slug" element={
-        <LayoutWrapper currentPageName="OrgProfile">
-          {Pages.OrgProfile ? <Pages.OrgProfile /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/profile/:slug" element={
-        <LayoutWrapper currentPageName="MemberProfileView">
-          {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/user/:slug" element={
-        <LayoutWrapper currentPageName="MemberProfileView">
-          {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/member/:slug" element={
-        <LayoutWrapper currentPageName="MemberProfileView">
-          {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/job/:slug" element={
-        <LayoutWrapper currentPageName="JobDetail">
-          {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/:orgSlug/:dateStr/:slug" element={
-        <LayoutWrapper currentPageName="JobDetail">
-          {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/:orgSlug/events/:dateStr/:slug" element={
-        <LayoutWrapper currentPageName="EventDetail">
-          {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/event/:id" element={
-        <LayoutWrapper currentPageName="EventDetail">
-          {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/Directory" element={
-        <LayoutWrapper currentPageName="Directory">
-          <Directory />
-        </LayoutWrapper>
-      } />
-      <Route path="/DirectoryCampaigns" element={
-        <LayoutWrapper currentPageName="DirectoryCampaigns">
-          <DirectoryCampaigns />
-        </LayoutWrapper>
-      } />
-      <Route path="/DirectoryNonprofits" element={
-        <LayoutWrapper currentPageName="DirectoryNonprofits">
-          <DirectoryNonprofits />
-        </LayoutWrapper>
-      } />
-      <Route path="/DirectoryConsultants" element={
-        <LayoutWrapper currentPageName="DirectoryConsultants">
-          <DirectoryConsultants />
-        </LayoutWrapper>
-      } />
-      <Route path="/ConsultantCompare" element={
-        <LayoutWrapper currentPageName="ConsultantCompare">
-          <ConsultantCompare />
-        </LayoutWrapper>
-      } />
-      <Route path="/RateSheet" element={
-        <LayoutWrapper currentPageName="RateSheet">
-          <RateSheet />
-        </LayoutWrapper>
-      } />
-      <Route path="/WhyListYourOrg" element={
-        <LayoutWrapper currentPageName="WhyListYourOrg">
-          <WhyListYourOrg />
-        </LayoutWrapper>
-      } />
-      <Route path="/VendorDashboard" element={
-        <LayoutWrapper currentPageName="VendorDashboard">
-          <VendorDashboard />
-        </LayoutWrapper>
-      } />
-      <Route path="/Messages" element={
-        <LayoutWrapper currentPageName="Messages">
-          <Messages />
-        </LayoutWrapper>
-      } />
-      <Route path="/MembershipManagement" element={
-        <LayoutWrapper currentPageName="MembershipManagement">
-          <MembershipManagement />
-        </LayoutWrapper>
-      } />
-      <Route path="/MyConnections" element={
-        <LayoutWrapper currentPageName="MyConnections">
-          <MyConnections />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitResource" element={
-        <LayoutWrapper currentPageName="SubmitResource">
-          <SubmitResource />
-        </LayoutWrapper>
-      } />
-      <Route path="/RequestTraining" element={
-        <LayoutWrapper currentPageName="RequestTraining">
-          <RequestTraining />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitSpotlight" element={
-        <LayoutWrapper currentPageName="SubmitSpotlight">
-          <SubmitSpotlight />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminPolls" element={
-        <LayoutWrapper currentPageName="AdminPolls">
-          <AdminPolls />
-        </LayoutWrapper>
-      } />
-      <Route path="/Awards" element={
-        <LayoutWrapper currentPageName="Awards">
-          <Awards />
-        </LayoutWrapper>
-      } />
-      <Route path="/AwardNominate" element={
-        <LayoutWrapper currentPageName="AwardNominate">
-          <AwardNominate />
-        </LayoutWrapper>
-      } />
-      <Route path="/AwardVote" element={
-        <LayoutWrapper currentPageName="AwardVote">
-          <AwardVote />
-        </LayoutWrapper>
-      } />
-      <Route path="/AwardWinners" element={
-        <LayoutWrapper currentPageName="AwardWinners">
-          <AwardWinners />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminAwards" element={
-        <LayoutWrapper currentPageName="AdminAwards">
-          <AdminAwards />
-        </LayoutWrapper>
-      } />
-      <Route path="/Help" element={
-        <LayoutWrapper currentPageName="Help">
-          <Help />
-        </LayoutWrapper>
-      } />
-      <Route path="/MyTickets" element={
-        <LayoutWrapper currentPageName="MyTickets">
-          <MyTickets />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminFeedback" element={
-        <LayoutWrapper currentPageName="AdminFeedback">
-          <AdminFeedback />
-        </LayoutWrapper>
-      } />
-      <Route path="/ActivityFeed" element={
-        <LayoutWrapper currentPageName="ActivityFeed">
-          <ActivityFeed />
-        </LayoutWrapper>
-      } />
-      <Route path="/SkillMarketplace" element={
-        <LayoutWrapper currentPageName="SkillMarketplace">
-          <SkillMarketplace />
-        </LayoutWrapper>
-      } />
-      <Route path="/Recommendations" element={
-        <LayoutWrapper currentPageName="Recommendations">
-          <Recommendations />
-        </LayoutWrapper>
-      } />
-      <Route path="/Apply" element={<Apply />} />
-      <Route path="/PendingApproval" element={<PendingApproval />} />
-      <Route path="/AdminAccessCodes" element={
-        <LayoutWrapper currentPageName="AdminAccessCodes">
-          <AdminAccessCodes />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminMembers" element={
-        <LayoutWrapper currentPageName="AdminMembers">
-          <AdminMembers />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminOrgs" element={
-        <LayoutWrapper currentPageName="AdminOrgs">
-          <AdminOrgs />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminOrgEnricher" element={
-        <LayoutWrapper currentPageName="AdminOrgEnricher">
-          <AdminOrgEnricher />
-        </LayoutWrapper>
-      } />
-      <Route path="/Referral" element={
-        <LayoutWrapper currentPageName="Referral">
-          <Referral />
-        </LayoutWrapper>
-      } />
-      <Route path="/JobProducts" element={
-        <LayoutWrapper currentPageName="JobProducts">
-          <JobProducts />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminJobProducts" element={
-        <LayoutWrapper currentPageName="AdminJobProducts">
-          <AdminJobProducts />
-        </LayoutWrapper>
-      } />
-      <Route path="/CheckoutPage" element={<CheckoutPage />} />
-      <Route path="/CheckoutSuccess" element={<CheckoutSuccess />} />
-      <Route path="/OrgJobDashboard" element={<OrgJobDashboard />} />
-      <Route path="/OrgMembershipUpgrade" element={
-        <LayoutWrapper currentPageName="OrgMembershipUpgrade">
-          <OrgMembershipUpgrade />
-        </LayoutWrapper>
-      } />
-      <Route path="/JobApplications" element={<JobApplications />} />
-      <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
-      <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
-      <Route path="/AdminGuides" element={
-        <LayoutWrapper currentPageName="AdminGuides">
-          <AdminGuides />
-        </LayoutWrapper>
-      } />
-      <Route path="/guide/:id" element={
-        <LayoutWrapper currentPageName="GuideDetail">
-          {Pages.GuideDetail ? <Pages.GuideDetail /> : <div>Loading...</div>}
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminPosts" element={
-        <LayoutWrapper currentPageName="AdminPosts">
-          <AdminPosts />
-        </LayoutWrapper>
-      } />
-      <Route path="/post/:id" element={
-        <LayoutWrapper currentPageName="PostDetail">
-          {Pages.PostDetail ? <Pages.PostDetail /> : <PostDetail />}
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminJobs" element={
-        <LayoutWrapper currentPageName="AdminJobs">
-          <AdminJobs />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminEmailTemplates" element={
-        <LayoutWrapper currentPageName="AdminEmailTemplates">
-          <AdminEmailTemplates />
-        </LayoutWrapper>
-      } />
-      <Route path="/Posts" element={
-        <LayoutWrapper currentPageName="Posts">
-          <Posts />
-        </LayoutWrapper>
-      } />
-      <Route path="/DigitalMarketplace" element={
-        <LayoutWrapper currentPageName="DigitalMarketplace">
-          <DigitalMarketplace />
-        </LayoutWrapper>
-      } />
-      <Route path="/DigitalResourceDetail" element={
-        <LayoutWrapper currentPageName="DigitalResourceDetail">
-          <DigitalResourceDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/resource/:id" element={
-        <LayoutWrapper currentPageName="DigitalResourceDetail">
-          <DigitalResourceDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitDigitalResource" element={
-        <LayoutWrapper currentPageName="SubmitDigitalResource">
-          <SubmitDigitalResource />
-        </LayoutWrapper>
-      } />
-      <Route path="/MyDigitalProducts" element={
-        <LayoutWrapper currentPageName="MyDigitalProducts">
-          <MyDigitalProducts />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminDigitalResources" element={
-        <LayoutWrapper currentPageName="AdminDigitalResources">
-          <AdminDigitalResources />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminTestimonials" element={
-        <LayoutWrapper currentPageName="AdminTestimonials">
-          <AdminTestimonials />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitTestimonial" element={
-        <LayoutWrapper currentPageName="SubmitTestimonial">
-          <SubmitTestimonial />
-        </LayoutWrapper>
-      } />
-      <Route path="/CookiePolicy" element={
-        <LayoutWrapper currentPageName="CookiePolicy">
-          <CookiePolicy />
-        </LayoutWrapper>
-      } />
-      <Route path="/WinnersGallery" element={
-        <LayoutWrapper currentPageName="WinnersGallery">
-          <WinnersGallery />
-        </LayoutWrapper>
-      } />
-      <Route path="/EventCheckoutSuccess" element={<EventCheckoutSuccess />} />
-      <Route path="/OrgEventTickets" element={
-        <LayoutWrapper currentPageName="OrgEventTickets">
-          <OrgEventTickets />
-        </LayoutWrapper>
-      } />
-      <Route path="/OrgAnalytics" element={
-        <LayoutWrapper currentPageName="OrgAnalytics">
-          <OrgAnalytics />
-        </LayoutWrapper>
-      } />
-      <Route path="/ProcurementProjects" element={
-        <LayoutWrapper currentPageName="ProcurementProjects">
-          <ProcurementProjects />
-        </LayoutWrapper>
-      } />
-      <Route path="/ProcurementProjectDetail" element={
-        <LayoutWrapper currentPageName="ProcurementProjectDetail">
-          <ProcurementProjectDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/project/:id" element={
-        <LayoutWrapper currentPageName="ProcurementProjectDetail">
-          <ProcurementProjectDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/PersonalizedFeed" element={
-        <LayoutWrapper currentPageName="PersonalizedFeed">
-          <PersonalizedFeed />
-        </LayoutWrapper>
-      } />
-      <Route path="/CareerAgent" element={
-        <LayoutWrapper currentPageName="CareerAgent">
-          <CareerAgent />
-        </LayoutWrapper>
-      } />
-      <Route path="/CareerPath" element={
-        <LayoutWrapper currentPageName="CareerPath">
-          <CareerPath />
-        </LayoutWrapper>
-      } />
-      <Route path="/InterviewSimulator" element={
-        <LayoutWrapper currentPageName="InterviewSimulator">
-          <InterviewSimulator />
-        </LayoutWrapper>
-      } />
-      <Route path="/SalaryBenchmarking" element={
-        <LayoutWrapper currentPageName="SalaryBenchmarking">
-          <SalaryBenchmarking />
-        </LayoutWrapper>
-      } />
-      <Route path="/ResumeReview" element={
-        <LayoutWrapper currentPageName="ResumeReview">
-          <ResumeReview />
-        </LayoutWrapper>
-      } />
-      <Route path="/FunderPlan2026" element={
-        <LayoutWrapper currentPageName="FunderPlan2026">
-          <FunderPlan />
-        </LayoutWrapper>
-      } />
-      <Route path="/Analytics" element={
-        <LayoutWrapper currentPageName="Analytics">
-          <Analytics />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminAds" element={
-        <LayoutWrapper currentPageName="AdminAds">
-          <AdminAds />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminApplications" element={
-        <LayoutWrapper currentPageName="AdminApplications">
-          <AdminApplications />
-        </LayoutWrapper>
-      } />
-      <Route path="/OrgInvoices" element={
-        <LayoutWrapper currentPageName="OrgInvoices">
-          <OrgInvoices />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitProposal" element={
-        <LayoutWrapper currentPageName="SubmitProposal">
-          <SubmitProposal />
-        </LayoutWrapper>
-      } />
-      <Route path="/MobileJobDiscover" element={
-        <LayoutWrapper currentPageName="MobileJobDiscover">
-          <MobileJobDiscover />
-        </LayoutWrapper>
-      } />
-      <Route path="/AddToHomeScreen" element={
-        <LayoutWrapper currentPageName="AddToHomeScreen">
-          <AddToHomeScreen />
-        </LayoutWrapper>
-      } />
-      <Route path="/ProgressiveNewsletters" element={
-        <LayoutWrapper currentPageName="ProgressiveNewsletters">
-          <ProgressiveNewsletters />
-        </LayoutWrapper>
-      } />
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
+        <Route path="/" element={
+          <LayoutWrapper currentPageName={mainPageKey}>
+            <MainPage />
+          </LayoutWrapper>
+        } />
+        {Object.entries(Pages).map(([path, Page]) => (
+          <Route
+            key={path}
+            path={`/${path}`}
+            element={
+              <LayoutWrapper currentPageName={path}>
+                <Page />
+              </LayoutWrapper>
+            }
+          />
+        ))}
 
-      <Route path="/LinkedInAgent" element={
-        <LayoutWrapper currentPageName="LinkedInAgent">
-          <LinkedInAgent />
-        </LayoutWrapper>
-      } />
+        <Route path="/Programs/RootsCamp" element={
+          <LayoutWrapper currentPageName="ProgramRootsCamp">
+            {Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/ThoughtLeadership" element={
+          <LayoutWrapper currentPageName="ThoughtLeadership">
+            <ThoughtLeadership />
+          </LayoutWrapper>
+        } />
+        <Route path="/ThoughtLeadershipDetail" element={
+          <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
+            <ThoughtLeadershipDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/VideoHub" element={
+          <LayoutWrapper currentPageName="VideoHub">
+            <VideoHub />
+          </LayoutWrapper>
+        } />
+        <Route path="/article/:id" element={
+          <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
+            <ThoughtLeadershipDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/LearningDashboard" element={
+          <LayoutWrapper currentPageName="LearningDashboard">
+            <LearningDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/org/:slug" element={
+          <LayoutWrapper currentPageName="OrgProfile">
+            {Pages.OrgProfile ? <Pages.OrgProfile /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/profile/:slug" element={
+          <LayoutWrapper currentPageName="MemberProfileView">
+            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/user/:slug" element={
+          <LayoutWrapper currentPageName="MemberProfileView">
+            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/member/:slug" element={
+          <LayoutWrapper currentPageName="MemberProfileView">
+            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/job/:slug" element={
+          <LayoutWrapper currentPageName="JobDetail">
+            {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/:orgSlug/:dateStr/:slug" element={
+          <LayoutWrapper currentPageName="JobDetail">
+            {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/:orgSlug/events/:dateStr/:slug" element={
+          <LayoutWrapper currentPageName="EventDetail">
+            {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/event/:id" element={
+          <LayoutWrapper currentPageName="EventDetail">
+            {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/Directory" element={
+          <LayoutWrapper currentPageName="Directory">
+            <Directory />
+          </LayoutWrapper>
+        } />
+        <Route path="/DirectoryCampaigns" element={
+          <LayoutWrapper currentPageName="DirectoryCampaigns">
+            <DirectoryCampaigns />
+          </LayoutWrapper>
+        } />
+        <Route path="/DirectoryNonprofits" element={
+          <LayoutWrapper currentPageName="DirectoryNonprofits">
+            <DirectoryNonprofits />
+          </LayoutWrapper>
+        } />
+        <Route path="/DirectoryConsultants" element={
+          <LayoutWrapper currentPageName="DirectoryConsultants">
+            <DirectoryConsultants />
+          </LayoutWrapper>
+        } />
+        <Route path="/ConsultantCompare" element={
+          <LayoutWrapper currentPageName="ConsultantCompare">
+            <ConsultantCompare />
+          </LayoutWrapper>
+        } />
+        <Route path="/RateSheet" element={
+          <LayoutWrapper currentPageName="RateSheet">
+            <RateSheet />
+          </LayoutWrapper>
+        } />
+        <Route path="/WhyListYourOrg" element={
+          <LayoutWrapper currentPageName="WhyListYourOrg">
+            <WhyListYourOrg />
+          </LayoutWrapper>
+        } />
+        <Route path="/VendorDashboard" element={
+          <LayoutWrapper currentPageName="VendorDashboard">
+            <VendorDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/Messages" element={
+          <LayoutWrapper currentPageName="Messages">
+            <Messages />
+          </LayoutWrapper>
+        } />
+        <Route path="/MembershipManagement" element={
+          <LayoutWrapper currentPageName="MembershipManagement">
+            <MembershipManagement />
+          </LayoutWrapper>
+        } />
+        <Route path="/MyConnections" element={
+          <LayoutWrapper currentPageName="MyConnections">
+            <MyConnections />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitResource" element={
+          <LayoutWrapper currentPageName="SubmitResource">
+            <SubmitResource />
+          </LayoutWrapper>
+        } />
+        <Route path="/RequestTraining" element={
+          <LayoutWrapper currentPageName="RequestTraining">
+            <RequestTraining />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitSpotlight" element={
+          <LayoutWrapper currentPageName="SubmitSpotlight">
+            <SubmitSpotlight />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminPolls" element={
+          <LayoutWrapper currentPageName="AdminPolls">
+            <AdminPolls />
+          </LayoutWrapper>
+        } />
+        <Route path="/Awards" element={
+          <LayoutWrapper currentPageName="Awards">
+            <Awards />
+          </LayoutWrapper>
+        } />
+        <Route path="/AwardNominate" element={
+          <LayoutWrapper currentPageName="AwardNominate">
+            <AwardNominate />
+          </LayoutWrapper>
+        } />
+        <Route path="/AwardVote" element={
+          <LayoutWrapper currentPageName="AwardVote">
+            <AwardVote />
+          </LayoutWrapper>
+        } />
+        <Route path="/AwardWinners" element={
+          <LayoutWrapper currentPageName="AwardWinners">
+            <AwardWinners />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminAwards" element={
+          <LayoutWrapper currentPageName="AdminAwards">
+            <AdminAwards />
+          </LayoutWrapper>
+        } />
+        <Route path="/Help" element={
+          <LayoutWrapper currentPageName="Help">
+            <Help />
+          </LayoutWrapper>
+        } />
+        <Route path="/MyTickets" element={
+          <LayoutWrapper currentPageName="MyTickets">
+            <MyTickets />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminFeedback" element={
+          <LayoutWrapper currentPageName="AdminFeedback">
+            <AdminFeedback />
+          </LayoutWrapper>
+        } />
+        <Route path="/ActivityFeed" element={
+          <LayoutWrapper currentPageName="ActivityFeed">
+            <ActivityFeed />
+          </LayoutWrapper>
+        } />
+        <Route path="/SkillMarketplace" element={
+          <LayoutWrapper currentPageName="SkillMarketplace">
+            <SkillMarketplace />
+          </LayoutWrapper>
+        } />
+        <Route path="/Recommendations" element={
+          <LayoutWrapper currentPageName="Recommendations">
+            <Recommendations />
+          </LayoutWrapper>
+        } />
+        <Route path="/Apply" element={<Apply />} />
+        <Route path="/PendingApproval" element={<PendingApproval />} />
+        <Route path="/AdminAccessCodes" element={
+          <LayoutWrapper currentPageName="AdminAccessCodes">
+            <AdminAccessCodes />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminMembers" element={
+          <LayoutWrapper currentPageName="AdminMembers">
+            <AdminMembers />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminOrgs" element={
+          <LayoutWrapper currentPageName="AdminOrgs">
+            <AdminOrgs />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminOrgEnricher" element={
+          <LayoutWrapper currentPageName="AdminOrgEnricher">
+            <AdminOrgEnricher />
+          </LayoutWrapper>
+        } />
+        <Route path="/Referral" element={
+          <LayoutWrapper currentPageName="Referral">
+            <Referral />
+          </LayoutWrapper>
+        } />
+        <Route path="/JobProducts" element={
+          <LayoutWrapper currentPageName="JobProducts">
+            <JobProducts />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminJobProducts" element={
+          <LayoutWrapper currentPageName="AdminJobProducts">
+            <AdminJobProducts />
+          </LayoutWrapper>
+        } />
+        <Route path="/CheckoutPage" element={<CheckoutPage />} />
+        <Route path="/CheckoutSuccess" element={<CheckoutSuccess />} />
+        <Route path="/OrgJobDashboard" element={<OrgJobDashboard />} />
+        <Route path="/OrgMembershipUpgrade" element={
+          <LayoutWrapper currentPageName="OrgMembershipUpgrade">
+            <OrgMembershipUpgrade />
+          </LayoutWrapper>
+        } />
+        <Route path="/JobApplications" element={<JobApplications />} />
+        <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
+        <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
+        <Route path="/AdminGuides" element={
+          <LayoutWrapper currentPageName="AdminGuides">
+            <AdminGuides />
+          </LayoutWrapper>
+        } />
+        <Route path="/guide/:id" element={
+          <LayoutWrapper currentPageName="GuideDetail">
+            {Pages.GuideDetail ? <Pages.GuideDetail /> : <div>Loading...</div>}
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminPosts" element={
+          <LayoutWrapper currentPageName="AdminPosts">
+            <AdminPosts />
+          </LayoutWrapper>
+        } />
+        <Route path="/post/:id" element={
+          <LayoutWrapper currentPageName="PostDetail">
+            {Pages.PostDetail ? <Pages.PostDetail /> : <PostDetail />}
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminJobs" element={
+          <LayoutWrapper currentPageName="AdminJobs">
+            <AdminJobs />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminEmailTemplates" element={
+          <LayoutWrapper currentPageName="AdminEmailTemplates">
+            <AdminEmailTemplates />
+          </LayoutWrapper>
+        } />
+        <Route path="/Posts" element={
+          <LayoutWrapper currentPageName="Posts">
+            <Posts />
+          </LayoutWrapper>
+        } />
+        <Route path="/DigitalMarketplace" element={
+          <LayoutWrapper currentPageName="DigitalMarketplace">
+            <DigitalMarketplace />
+          </LayoutWrapper>
+        } />
+        <Route path="/DigitalResourceDetail" element={
+          <LayoutWrapper currentPageName="DigitalResourceDetail">
+            <DigitalResourceDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/resource/:id" element={
+          <LayoutWrapper currentPageName="DigitalResourceDetail">
+            <DigitalResourceDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitDigitalResource" element={
+          <LayoutWrapper currentPageName="SubmitDigitalResource">
+            <SubmitDigitalResource />
+          </LayoutWrapper>
+        } />
+        <Route path="/MyDigitalProducts" element={
+          <LayoutWrapper currentPageName="MyDigitalProducts">
+            <MyDigitalProducts />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminDigitalResources" element={
+          <LayoutWrapper currentPageName="AdminDigitalResources">
+            <AdminDigitalResources />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminTestimonials" element={
+          <LayoutWrapper currentPageName="AdminTestimonials">
+            <AdminTestimonials />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitTestimonial" element={
+          <LayoutWrapper currentPageName="SubmitTestimonial">
+            <SubmitTestimonial />
+          </LayoutWrapper>
+        } />
+        <Route path="/CookiePolicy" element={
+          <LayoutWrapper currentPageName="CookiePolicy">
+            <CookiePolicy />
+          </LayoutWrapper>
+        } />
+        <Route path="/WinnersGallery" element={
+          <LayoutWrapper currentPageName="WinnersGallery">
+            <WinnersGallery />
+          </LayoutWrapper>
+        } />
+        <Route path="/EventCheckoutSuccess" element={<EventCheckoutSuccess />} />
+        <Route path="/OrgEventTickets" element={
+          <LayoutWrapper currentPageName="OrgEventTickets">
+            <OrgEventTickets />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgAnalytics" element={
+          <LayoutWrapper currentPageName="OrgAnalytics">
+            <OrgAnalytics />
+          </LayoutWrapper>
+        } />
+        <Route path="/ProcurementProjects" element={
+          <LayoutWrapper currentPageName="ProcurementProjects">
+            <ProcurementProjects />
+          </LayoutWrapper>
+        } />
+        <Route path="/ProcurementProjectDetail" element={
+          <LayoutWrapper currentPageName="ProcurementProjectDetail">
+            <ProcurementProjectDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/project/:id" element={
+          <LayoutWrapper currentPageName="ProcurementProjectDetail">
+            <ProcurementProjectDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/PersonalizedFeed" element={
+          <LayoutWrapper currentPageName="PersonalizedFeed">
+            <PersonalizedFeed />
+          </LayoutWrapper>
+        } />
+        <Route path="/CareerAgent" element={
+          <LayoutWrapper currentPageName="CareerAgent">
+            <CareerAgent />
+          </LayoutWrapper>
+        } />
+        <Route path="/CareerPath" element={
+          <LayoutWrapper currentPageName="CareerPath">
+            <CareerPath />
+          </LayoutWrapper>
+        } />
+        <Route path="/InterviewSimulator" element={
+          <LayoutWrapper currentPageName="InterviewSimulator">
+            <InterviewSimulator />
+          </LayoutWrapper>
+        } />
+        <Route path="/SalaryBenchmarking" element={
+          <LayoutWrapper currentPageName="SalaryBenchmarking">
+            <SalaryBenchmarking />
+          </LayoutWrapper>
+        } />
+        <Route path="/ResumeReview" element={
+          <LayoutWrapper currentPageName="ResumeReview">
+            <ResumeReview />
+          </LayoutWrapper>
+        } />
+        <Route path="/FunderPlan2026" element={
+          <LayoutWrapper currentPageName="FunderPlan2026">
+            <FunderPlan />
+          </LayoutWrapper>
+        } />
+        <Route path="/Analytics" element={
+          <LayoutWrapper currentPageName="Analytics">
+            <Analytics />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminAds" element={
+          <LayoutWrapper currentPageName="AdminAds">
+            <AdminAds />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminApplications" element={
+          <LayoutWrapper currentPageName="AdminApplications">
+            <AdminApplications />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgInvoices" element={
+          <LayoutWrapper currentPageName="OrgInvoices">
+            <OrgInvoices />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitProposal" element={
+          <LayoutWrapper currentPageName="SubmitProposal">
+            <SubmitProposal />
+          </LayoutWrapper>
+        } />
+        <Route path="/MobileJobDiscover" element={
+          <LayoutWrapper currentPageName="MobileJobDiscover">
+            <MobileJobDiscover />
+          </LayoutWrapper>
+        } />
+        <Route path="/AddToHomeScreen" element={
+          <LayoutWrapper currentPageName="AddToHomeScreen">
+            <AddToHomeScreen />
+          </LayoutWrapper>
+        } />
+        <Route path="/ProgressiveNewsletters" element={
+          <LayoutWrapper currentPageName="ProgressiveNewsletters">
+            <ProgressiveNewsletters />
+          </LayoutWrapper>
+        } />
 
-      <Route path="/AdminDashboard" element={
-        <LayoutWrapper currentPageName="AdminDashboard">
-          <AdminDashboard />
-        </LayoutWrapper>
-      } />
+        <Route path="/LinkedInAgent" element={
+          <LayoutWrapper currentPageName="LinkedInAgent">
+            <LinkedInAgent />
+          </LayoutWrapper>
+        } />
 
-      <Route path="/AdminJobOrders" element={
-        <LayoutWrapper currentPageName="AdminJobOrders">
-          <AdminJobOrders />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminBadges" element={
-        <LayoutWrapper currentPageName="AdminBadges">
-          <AdminBadges />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminAdvisors" element={
-        <LayoutWrapper currentPageName="AdminAdvisors">
-          <AdminAdvisors />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminDomainAllowlist" element={
-        <LayoutWrapper currentPageName="AdminDomainAllowlist">
-          <AdminDomainAllowlist />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminSpamLog" element={
-        <LayoutWrapper currentPageName="AdminSpamLog">
-          <AdminSpamLog />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminEcosystemGaps" element={
-        <LayoutWrapper currentPageName="AdminEcosystemGaps">
-          <AdminEcosystemGaps />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminProfileCompleteness" element={
-        <LayoutWrapper currentPageName="AdminProfileCompleteness">
-          <AdminProfileCompleteness />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminHomepage" element={
-        <LayoutWrapper currentPageName="AdminHomepage">
-          <AdminHomepage />
-        </LayoutWrapper>
-      } />
-      <Route path="/SubmitFeedback" element={
-        <LayoutWrapper currentPageName="SubmitFeedback">
-          <SubmitFeedback />
-        </LayoutWrapper>
-      } />
-      <Route path="/ProjectDashboard" element={
-        <LayoutWrapper currentPageName="ProjectDashboard">
-          <ProjectDashboard />
-        </LayoutWrapper>
-      } />
-      <Route path="/UserSettings" element={
-        <LayoutWrapper currentPageName="UserSettings">
-          <UserSettings />
-        </LayoutWrapper>
-      } />
-      <Route path="/MyCredits" element={
-        <LayoutWrapper currentPageName="MyCredits">
-          <MyCredits />
-        </LayoutWrapper>
-      } />
-      <Route path="/CandidateProfile" element={
-        <LayoutWrapper currentPageName="CandidateProfile">
-          <CandidateProfile />
-        </LayoutWrapper>
-      } />
-      <Route path="/OfficeHours" element={
-        <LayoutWrapper currentPageName="OfficeHours">
-          <OfficeHours />
-        </LayoutWrapper>
-      } />
-      <Route path="/advisor/:id" element={
-        <LayoutWrapper currentPageName="AdvisorDetail">
-          <AdvisorDetail />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdvisorOnboarding" element={
-        <LayoutWrapper currentPageName="AdvisorOnboarding">
-          <AdvisorOnboarding />
-        </LayoutWrapper>
-      } />
-      <Route path="/MySessions" element={
-        <LayoutWrapper currentPageName="MySessions">
-          <MySessions />
-        </LayoutWrapper>
-      } />
-      <Route path="/EcosystemMap" element={
-        <LayoutWrapper currentPageName="EcosystemMap">
-          <EcosystemMap />
-        </LayoutWrapper>
-      } />
-      <Route path="/deck" element={
-        <LayoutWrapper currentPageName="Deck">
-          <Deck />
-        </LayoutWrapper>
-      } />
-      <Route path="/Deck" element={
-        <LayoutWrapper currentPageName="Deck">
-          <Deck />
-        </LayoutWrapper>
-      } />
-      <Route path="/AdminOrgCompleteness" element={
-        <LayoutWrapper currentPageName="AdminOrgCompleteness">
-          <AdminOrgCompleteness />
-        </LayoutWrapper>
-      } />
-      <Route path="/EditProfile" element={
-        <LayoutWrapper currentPageName="EditProfile">
-          <EditProfile />
-        </LayoutWrapper>
-      } />
-      <Route path="/RecruiterDashboard" element={
-        <LayoutWrapper currentPageName="RecruiterDashboard">
-          <RecruiterDashboard />
-        </LayoutWrapper>
-      } />
-      <Route path="/Pricing" element={
-        <LayoutWrapper currentPageName="Pricing">
-          <Pricing />
-        </LayoutWrapper>
-      } />
-      <Route path="*" element={<PageNotFound />} />
+        <Route path="/AdminDashboard" element={
+          <LayoutWrapper currentPageName="AdminDashboard">
+            <AdminDashboard />
+          </LayoutWrapper>
+        } />
+
+        <Route path="/AdminJobOrders" element={
+          <LayoutWrapper currentPageName="AdminJobOrders">
+            <AdminJobOrders />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminBadges" element={
+          <LayoutWrapper currentPageName="AdminBadges">
+            <AdminBadges />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminAdvisors" element={
+          <LayoutWrapper currentPageName="AdminAdvisors">
+            <AdminAdvisors />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminDomainAllowlist" element={
+          <LayoutWrapper currentPageName="AdminDomainAllowlist">
+            <AdminDomainAllowlist />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminSpamLog" element={
+          <LayoutWrapper currentPageName="AdminSpamLog">
+            <AdminSpamLog />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminEcosystemGaps" element={
+          <LayoutWrapper currentPageName="AdminEcosystemGaps">
+            <AdminEcosystemGaps />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminProfileCompleteness" element={
+          <LayoutWrapper currentPageName="AdminProfileCompleteness">
+            <AdminProfileCompleteness />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminHomepage" element={
+          <LayoutWrapper currentPageName="AdminHomepage">
+            <AdminHomepage />
+          </LayoutWrapper>
+        } />
+        <Route path="/SubmitFeedback" element={
+          <LayoutWrapper currentPageName="SubmitFeedback">
+            <SubmitFeedback />
+          </LayoutWrapper>
+        } />
+        <Route path="/ProjectDashboard" element={
+          <LayoutWrapper currentPageName="ProjectDashboard">
+            <ProjectDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/UserSettings" element={
+          <LayoutWrapper currentPageName="UserSettings">
+            <UserSettings />
+          </LayoutWrapper>
+        } />
+        <Route path="/MyCredits" element={
+          <LayoutWrapper currentPageName="MyCredits">
+            <MyCredits />
+          </LayoutWrapper>
+        } />
+        <Route path="/CandidateProfile" element={
+          <LayoutWrapper currentPageName="CandidateProfile">
+            <CandidateProfile />
+          </LayoutWrapper>
+        } />
+        <Route path="/OfficeHours" element={
+          <LayoutWrapper currentPageName="OfficeHours">
+            <OfficeHours />
+          </LayoutWrapper>
+        } />
+        <Route path="/advisor/:id" element={
+          <LayoutWrapper currentPageName="AdvisorDetail">
+            <AdvisorDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdvisorOnboarding" element={
+          <LayoutWrapper currentPageName="AdvisorOnboarding">
+            <AdvisorOnboarding />
+          </LayoutWrapper>
+        } />
+        <Route path="/MySessions" element={
+          <LayoutWrapper currentPageName="MySessions">
+            <MySessions />
+          </LayoutWrapper>
+        } />
+        <Route path="/EcosystemMap" element={
+          <LayoutWrapper currentPageName="EcosystemMap">
+            <EcosystemMap />
+          </LayoutWrapper>
+        } />
+        <Route path="/deck" element={
+          <LayoutWrapper currentPageName="Deck">
+            <Deck />
+          </LayoutWrapper>
+        } />
+        <Route path="/Deck" element={
+          <LayoutWrapper currentPageName="Deck">
+            <Deck />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminOrgCompleteness" element={
+          <LayoutWrapper currentPageName="AdminOrgCompleteness">
+            <AdminOrgCompleteness />
+          </LayoutWrapper>
+        } />
+        <Route path="/EditProfile" element={
+          <LayoutWrapper currentPageName="EditProfile">
+            <EditProfile />
+          </LayoutWrapper>
+        } />
+        <Route path="/RecruiterDashboard" element={
+          <LayoutWrapper currentPageName="RecruiterDashboard">
+            <RecruiterDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/Pricing" element={
+          <LayoutWrapper currentPageName="Pricing">
+            <Pricing />
+          </LayoutWrapper>
+        } />
+        <Route path="*" element={<PageNotFound />} />
+      </Route>
     </Routes>
   );
 };
