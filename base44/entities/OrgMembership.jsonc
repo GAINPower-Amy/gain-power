@@ -32,93 +32,9 @@
     "user_email"
   ],
   "rls": {
-    "create": {
-      "data.org_id": {
-        "$in": {
-          "$query": {
-            "collection": "OrgMembership",
-            "filter": {
-              "data.user_email": "{{user.email}}",
-              "$or": [
-                {
-                  "data.org_role": "owner"
-                },
-                {
-                  "data.org_role": "admin"
-                }
-              ]
-            }
-          },
-          "field": "data.org_id"
-        }
-      }
-    },
+    "create": null,
     "read": null,
-    "update": {
-      "$or": [
-        {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "data.user_email": "{{user.email}}",
-                  "$or": [
-                    {
-                      "data.org_role": "owner"
-                    },
-                    {
-                      "data.org_role": "admin"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
-        },
-        {
-          "data.user_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    },
-    "delete": {
-      "$or": [
-        {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "data.user_email": "{{user.email}}",
-                  "$or": [
-                    {
-                      "data.org_role": "owner"
-                    },
-                    {
-                      "data.org_role": "admin"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
-        },
-        {
-          "data.user_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
-    }
+    "update": null,
+    "delete": null
   }
 }
