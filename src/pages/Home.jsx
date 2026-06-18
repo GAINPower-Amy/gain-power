@@ -18,6 +18,7 @@ import PlatformStats from '@/components/home/PlatformStats';
 import TrendingOrgs from '@/components/home/TrendingOrgs';
 import ContributeActionBar from '@/components/home/ContributeActionBar';
 import TrendingConversations from '@/components/home/TrendingConversations';
+import MemberSpotlightCarousel from '@/components/home/MemberSpotlightCarousel';
 
 export default function Home() {
   const homeTourSteps = [
@@ -288,7 +289,10 @@ export default function Home() {
       {/* FEATURED ORGANIZATIONS */}
       <FeaturedOrganizationsCarousel />
 
-      {/* MEMBER SPOTLIGHTS */}
+      {/* MEMBER SPOTLIGHT CAROUSEL (expertise + contributions) */}
+      <MemberSpotlightCarousel />
+
+      {/* MEMBER SPOTLIGHTS (success stories) */}
       <SpotlightsSection />
 
       {/* TRENDING CONVERSATIONS */}
