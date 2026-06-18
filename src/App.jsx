@@ -88,7 +88,7 @@ import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
 import MobileJobDiscover from './pages/MobileJobDiscover';
 import AddToHomeScreen from './pages/AddToHomeScreen';
-import NewsletterHub from './pages/NewsletterHub';
+import ProgressiveNewsletters from './pages/ProgressiveNewsletters';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -596,9 +596,9 @@ const AuthenticatedApp = () => {
           <AddToHomeScreen />
         </LayoutWrapper>
       } />
-      <Route path="/NewsletterHub" element={
-        <LayoutWrapper currentPageName="NewsletterHub">
-          <NewsletterHub />
+      <Route path="/ProgressiveNewsletters" element={
+        <LayoutWrapper currentPageName="ProgressiveNewsletters">
+          <ProgressiveNewsletters />
         </LayoutWrapper>
       } />
 
