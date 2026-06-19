@@ -57,26 +57,47 @@ Deno.serve(async (req) => {
             }
         }
 
-        // Auto-approve all waitlist applicants
-        let status = "approved";
-        let tier = "Waitlist";
+        let status = "pending";
+        let tier = "Standard";
         let bypass_code_used = "";
         let domain_triggered = "";
 
-        // Still process access codes for tracking
+        // Tier 1: AccessCode or Referral
+        let codeValid = false;
         if (form.referred_by) {
             const code = form.referred_by.trim().toUpperCase();
+            // Check AccessCode
             const accessCodes = await base44.asServiceRole.entities.AccessCode.filter({ code, is_active: true });
             if (accessCodes.length > 0) {
                 const ac = accessCodes[0];
                 if (!ac.max_uses || ac.used_count < ac.max_uses) {
                     await base44.asServiceRole.entities.AccessCode.update(ac.id, { used_count: (ac.used_count || 0) + 1 });
+                    codeValid = true;
                     bypass_code_used = code;
                 }
             } else {
+                // Check Referral
                 const referrers = await base44.asServiceRole.entities.MemberProfile.filter({ referral_code: code });
                 if (referrers.length > 0) {
+                    codeValid = true;
                     bypass_code_used = code;
+                }
+            }
+        }
+
+        if (codeValid) {
+            status = "approved";
+            tier = "Instant";
+        } else {
+            // Tier 2: Email domain check
+            const domain = form.email.split('@')[1]?.toLowerCase();
+            if (domain) {
+                const allowlist = await base44.asServiceRole.entities.DomainAllowlist.list();
+                const allowedDomains = allowlist.map(a => a.domain.toLowerCase());
+                if (allowedDomains.includes(domain) || domain.endsWith(".org")) {
+                    status = "approved";
+                    tier = "Fast-track";
+                    domain_triggered = domain;
                 }
             }
         }
@@ -90,32 +111,34 @@ Deno.serve(async (req) => {
             client_ip: ip
         });
 
-        // Auto-approve: create MemberProfile for everyone
-        await base44.asServiceRole.entities.MemberProfile.create({
-            user_email: form.email,
-            full_name: form.full_name,
-            phone_number: form.phone_number,
-            current_role: form.current_role,
-            current_employer: form.organization,
-            democracy_involvement: form.democracy_involvement,
-            screening_how_heard: form.how_heard,
-            linkedin_url: form.linkedin_url,
-            experience_level: form.experience_level,
-            gain_looking_for: form.gain_looking_for,
-            gain_offering: form.gain_offering,
-            skills: form.skills_text ? form.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
-            status: "approved",
-            crm_tags: ["waitlist"]
-        });
+        if (status === "approved") {
+            // Create MemberProfile
+            await base44.asServiceRole.entities.MemberProfile.create({
+                user_email: form.email,
+                full_name: form.full_name,
+                phone_number: form.phone_number,
+                current_role: form.current_role,
+                current_employer: form.organization,
+                democracy_involvement: form.democracy_involvement,
+                screening_how_heard: form.how_heard,
+                linkedin_url: form.linkedin_url,
+                experience_level: form.experience_level,
+                gain_looking_for: form.gain_looking_for,
+                gain_offering: form.gain_offering,
+                skills: form.skills_text ? form.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
+                status: "approved",
+                crm_tags: tier === "Fast-track" ? ["domain-fast-track"] : []
+            });
 
-        // Welcome badge
-        await base44.asServiceRole.entities.Badge.create({
-            user_email: form.email,
-            badge_name: "Welcome to the Movement",
-            category: "community_contribution",
-            description: "Joined GAIN Power network",
-            earned_at: new Date().toISOString()
-        });
+            // Welcome badge
+            await base44.asServiceRole.entities.Badge.create({
+                user_email: form.email,
+                badge_name: "Welcome to the Movement",
+                category: "community_contribution",
+                description: "Joined GAIN Power network",
+                earned_at: new Date().toISOString()
+            });
+        }
 
         return Response.json({ success: true, status, tier });
     } catch (error) {

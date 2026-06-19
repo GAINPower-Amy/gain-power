@@ -45,7 +45,7 @@ export default function Waitlist() {
   };
 
   const canProceedStep0 = form.full_name && form.email && form.phone_number && form.experience_level;
-  const canProceedStep1 = form.most_excited && form.biggest_frustration && form.platform_wish && form.agreed_to_nda && form.agreed_to_code_of_conduct;
+  const canProceedStep1 = form.most_excited && form.biggest_frustration && form.platform_wish;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
