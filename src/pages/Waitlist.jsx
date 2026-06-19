@@ -1,23 +1,10 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { CheckCircle2, ArrowRight, ArrowLeft, Star, Users, Briefcase, BookOpen, Zap, TrendingUp, Globe, MessageCircle, Target, GraduationCap, Award, Megaphone, Building2, Calendar, Lightbulb } from "lucide-react";
+import { CheckCircle2, ArrowRight, ArrowLeft, Star, Users, Briefcase, BookOpen, TrendingUp, GraduationCap, Award, Megaphone, Building2, Calendar, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 
 const STEPS = ["Your Info", "Your Feedback", "Done"];
-
-const FEATURES = [
-  { key: "job_board", icon: Briefcase, label: "Job Board", desc: "Find campaign & advocacy roles" },
-  { key: "directory", icon: Globe, label: "Org Directory", desc: "Discover consultants & vendors" },
-  { key: "networking", icon: Users, label: "Networking", desc: "Connect with peers & mentors" },
-  { key: "training", icon: BookOpen, label: "Training Library", desc: "Courses, playbooks & replays" },
-  { key: "events", icon: Calendar, label: "Events", desc: "Virtual & in-person gatherings" },
-  { key: "career_tools", icon: TrendingUp, label: "Career Tools", desc: "Resume review, salary data, AI agent" },
-  { key: "community", icon: MessageCircle, label: "Community Hub", desc: "Discussions, posts & activity feed" },
-  { key: "marketplace", icon: Target, label: "Services Marketplace", desc: "Find & hire progressive vendors" },
-  { key: "certifications", icon: Award, label: "Certifications", desc: "Earn recognized credentials" },
-  { key: "org_marketing", icon: Megaphone, label: "Marketing Orgs", desc: "Promote your organization" },
-];
 
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
 const RADIO_SELECTED = "border-[#bffa30] bg-[#bffa30]/10";
@@ -239,231 +226,229 @@ export default function Waitlist() {
                 <button onClick={() => setStep(0)} className="text-white/35 text-xs mb-6 hover:text-white transition-colors flex items-center gap-1">
                   <ArrowLeft className="w-3 h-3" /> Back
                 </button>
-                <h2 className="text-2xl font-black mb-1">Shape the platform</h2>
-                <p className="text-white/40 text-sm mb-6">Your honest feedback determines what we build first.</p>
+                <h2 className="text-2xl font-black mb-1">Help us build what you need</h2>
+                <p className="text-white/40 text-sm mb-6">This survey tells us what to prioritize before launch. Be honest — there are no wrong answers.</p>
 
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  {/* --- Professional Development Priorities --- */}
+                <form onSubmit={handleSubmit} className="space-y-7">
+
+                  {/* 1. Professional Development Priorities */}
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">
-                      <Lightbulb className="w-3.5 h-3.5 inline mr-1.5 text-[#bffa30]" />
-                      What matters most for your professional growth? <span className="text-white/30 font-normal">(select all that apply)</span>
+                    <Label className="text-white/75 text-sm font-bold mb-3 block">
+                      <Lightbulb className="w-4 h-4 inline mr-2 text-[#bffa30]" />
+                      What matters most for your career right now?
                     </Label>
-                    <div className="grid grid-cols-2 gap-1.5">
+                    <p className="text-white/30 text-xs mb-3">Pick the areas you care about most.</p>
+                    <div className="grid grid-cols-2 gap-2">
                       {[
-                        { key: "finding_jobs", label: "Finding Jobs", icon: Briefcase },
-                        { key: "career_advancement", label: "Career Advancement", icon: TrendingUp },
-                        { key: "skills_training", label: "Skills Training", icon: BookOpen },
-                        { key: "certifications", label: "Certifications", icon: Award },
-                        { key: "networking_mentors", label: "Networking & Mentors", icon: Users },
-                        { key: "events_conferences", label: "Events & Conferences", icon: Calendar },
-                        { key: "thought_leadership", label: "Thought Leadership", icon: Megaphone },
-                        { key: "building_team", label: "Building My Team", icon: Building2 },
-                        { key: "marketing_org", label: "Marketing My Org", icon: Globe },
-                        { key: "learning_development", label: "Learning & Development", icon: GraduationCap },
+                        { key: "finding_jobs", label: "Finding a job", icon: Briefcase },
+                        { key: "hiring_talent", label: "Hiring talent", icon: Users },
+                        { key: "career_growth", label: "Career growth & promotions", icon: TrendingUp },
+                        { key: "skills_training", label: "Learning new skills", icon: BookOpen },
+                        { key: "certifications", label: "Earning certifications", icon: Award },
+                        { key: "networking", label: "Building my network", icon: Users },
+                        { key: "mentorship", label: "Finding mentors or being one", icon: GraduationCap },
+                        { key: "events", label: "Attending events & conferences", icon: Calendar },
+                        { key: "thought_leadership", label: "Publishing & thought leadership", icon: Megaphone },
+                        { key: "marketing_org", label: "Marketing my organization", icon: Building2 },
                       ].map(({ key, label, icon: Icon }) => (
                         <button
                           key={key}
                           type="button"
                           onClick={() => toggleArray("pro_dev_interests", key)}
-                          className={`text-left px-3 py-2.5 rounded-lg border text-xs transition-all ${
+                          className={`flex items-center gap-2 px-3 py-3 rounded-lg border text-left transition-all ${
                             form.pro_dev_interests.includes(key) ? RADIO_SELECTED : RADIO_DEFAULT
                           }`}
                         >
-                          <Icon className={`w-3 h-3 inline mr-1.5 ${form.pro_dev_interests.includes(key) ? "text-[#bffa30]" : "text-white/30"}`} />
-                          <span className={form.pro_dev_interests.includes(key) ? "text-white font-semibold" : "text-white/50"}>{label}</span>
+                          <Icon className={`w-3.5 h-3.5 shrink-0 ${form.pro_dev_interests.includes(key) ? "text-[#bffa30]" : "text-white/30"}`} />
+                          <span className={`text-xs ${form.pro_dev_interests.includes(key) ? "text-white font-semibold" : "text-white/55"}`}>{label}</span>
                         </button>
                       ))}
                     </div>
                   </div>
 
-                  {/* --- Job Search --- */}
+                  {/* 2. Jobs */}
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">Are you actively looking for a new job or opportunity?</Label>
-                    <div className="flex gap-2">
-                      {["yes_active", "yes_casual", "not_looking", "hiring"].map(val => (
+                    <Label className="text-white/75 text-sm font-bold mb-3 block">
+                      <Briefcase className="w-4 h-4 inline mr-2 text-[#bffa30]" />
+                      Jobs &amp; hiring
+                    </Label>
+                    <p className="text-white/30 text-xs mb-3">What's your current situation?</p>
+                    <div className="grid grid-cols-2 gap-2">
+                      {[
+                        { key: "yes_active", label: "I'm actively job searching" },
+                        { key: "yes_casual", label: "I'm casually browsing" },
+                        { key: "not_looking", label: "I'm not looking right now" },
+                        { key: "hiring", label: "I'm hiring for my team/org" },
+                      ].map(({ key, label }) => (
                         <button
-                          key={val}
+                          key={key}
                           type="button"
-                          onClick={() => setForm({...form, job_search_active: form.job_search_active === val ? "" : val})}
-                          className={`flex-1 px-3 py-2 rounded-lg border text-xs font-medium transition-all ${
-                            form.job_search_active === val ? RADIO_SELECTED + " text-white" : `${RADIO_DEFAULT} text-white/50`
+                          onClick={() => setForm({...form, job_search_active: form.job_search_active === key ? "" : key})}
+                          className={`px-3 py-3 rounded-lg border text-xs text-left transition-all ${
+                            form.job_search_active === key ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
-                        >
-                          {{ yes_active: "Yes, actively", yes_casual: "Casually browsing", not_looking: "Not looking", hiring: "I'm hiring!" }[val]}
-                        </button>
+                        >{label}</button>
                       ))}
                     </div>
                   </div>
 
-                  {/* --- Training Interests --- */}
+                  {/* 3. Training & Certifications */}
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">What training topics interest you? <span className="text-white/30 font-normal">(select all that apply)</span></Label>
+                    <Label className="text-white/75 text-sm font-bold mb-3 block">
+                      <BookOpen className="w-4 h-4 inline mr-2 text-[#bffa30]" />
+                      Training &amp; certifications
+                    </Label>
+                    <p className="text-white/30 text-xs mb-3">What would you actually invest time in?</p>
                     <div className="grid grid-cols-2 gap-1.5">
                       {[
-                        "Campaign Management", "Digital Advertising", "Fundraising", "Field Organizing",
-                        "Data & Analytics", "Communications & PR", "Policy & Research", "Leadership & Management",
-                        "Coalition Building", "Voter Contact Tech"
+                        "Campaign Management", "Digital Ads & Paid Media", "Fundraising & Development",
+                        "Field & Community Organizing", "Data, Analytics & Polling", "Communications & Media Relations",
+                        "Policy, Research & Writing", "Leadership & Management", "Coalition & Partnership Building",
+                        "AI & Emerging Tech for Politics", "Voter Contact & GOTV Tech"
                       ].map(topic => (
                         <button
                           key={topic}
                           type="button"
                           onClick={() => toggleArray("training_interests", topic)}
-                          className={`text-left px-3 py-2 rounded-lg border text-xs transition-all ${
-                            form.training_interests.includes(topic) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/50`
+                          className={`px-3 py-2.5 rounded-lg border text-xs text-left transition-all ${
+                            form.training_interests.includes(topic) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
                         >{topic}</button>
                       ))}
                     </div>
-                  </div>
-
-                  {/* --- Certification Interests --- */}
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">Would you be interested in earning certifications?</Label>
+                    <p className="text-white/30 text-xs mt-3 mb-2">Would you want certifications for any of these?</p>
                     <div className="flex flex-wrap gap-1.5">
                       {[
-                        "Digital Campaigning Cert", "Fundraising Cert", "Field Organizing Cert",
-                        "Data Analytics Cert", "Leadership Cert", "Not interested in certs"
+                        "Digital Campaigning", "Fundraising", "Field Organizing",
+                        "Data Analytics", "Leadership & Management", "Not interested in certifications"
                       ].map(cert => (
                         <button
                           key={cert}
                           type="button"
                           onClick={() => toggleArray("cert_interests", cert)}
                           className={`px-3 py-2 rounded-lg border text-xs transition-all ${
-                            form.cert_interests.includes(cert) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/50`
+                            form.cert_interests.includes(cert) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
                         >{cert}</button>
                       ))}
                     </div>
                   </div>
 
-                  {/* --- Event Types --- */}
+                  {/* 4. Events & Networking */}
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">What types of events would you attend?</Label>
-                    <div className="flex flex-wrap gap-1.5">
+                    <Label className="text-white/75 text-sm font-bold mb-3 block">
+                      <Calendar className="w-4 h-4 inline mr-2 text-[#bffa30]" />
+                      Events &amp; networking
+                    </Label>
+                    <p className="text-white/30 text-xs mb-3">What kind of events would you show up for?</p>
+                    <div className="flex flex-wrap gap-1.5 mb-3">
                       {[
-                        "Virtual workshops", "In-person meetups", "Happy hours / socials",
-                        "Panels & talks", "Career fairs", "Hackathons", "Conferences"
+                        "Virtual workshops & trainings", "In-person local meetups", "Happy hours & social mixers",
+                        "Expert panels & talks", "Career & job fairs", "Hackathons & sprints", "Annual conference"
                       ].map(ev => (
                         <button
                           key={ev}
                           type="button"
                           onClick={() => toggleArray("event_types", ev)}
                           className={`px-3 py-2 rounded-lg border text-xs transition-all ${
-                            form.event_types.includes(ev) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/50`
+                            form.event_types.includes(ev) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
                         >{ev}</button>
                       ))}
                     </div>
-                  </div>
-
-                  {/* --- Networking Goals --- */}
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">What are your networking goals? <span className="text-white/30 font-normal">(select all that apply)</span></Label>
+                    <p className="text-white/30 text-xs mb-2">What do you want from networking here?</p>
                     <div className="flex flex-wrap gap-1.5">
                       {[
-                        "Find a mentor", "Be a mentor", "Find collaborators", "Meet peers in my field",
-                        "Connect with orgs/vendors", "Find clients or gigs", "Build my reputation"
+                        "Find a mentor", "Be a mentor to others", "Find collaborators & co-founders",
+                        "Meet peers in my field", "Connect with organizations & vendors",
+                        "Find consulting clients or gigs", "Build my professional reputation"
                       ].map(goal => (
                         <button
                           key={goal}
                           type="button"
                           onClick={() => toggleArray("networking_goals", goal)}
                           className={`px-3 py-2 rounded-lg border text-xs transition-all ${
-                            form.networking_goals.includes(goal) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/50`
+                            form.networking_goals.includes(goal) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
                         >{goal}</button>
                       ))}
                     </div>
                   </div>
 
-                  {/* --- Org Marketing Needs --- */}
+                  {/* 5. Organization Marketing */}
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">If you run an organization, what marketing or visibility support do you need?</Label>
+                    <Label className="text-white/75 text-sm font-bold mb-3 block">
+                      <Building2 className="w-4 h-4 inline mr-2 text-[#bffa30]" />
+                      Marketing your organization
+                    </Label>
+                    <p className="text-white/30 text-xs mb-3">If you run or work for an org, what visibility do you need?</p>
                     <div className="flex flex-wrap gap-1.5">
                       {[
-                        "Hiring / job postings", "Vendor discovery", "Brand visibility",
-                        "Thought leadership content", "Client referrals", "Sponsorship opportunities",
-                        "I don't run an org"
+                        "Post job openings to attract talent", "Get listed in the vendor/consultant directory",
+                        "Increase brand awareness & visibility", "Publish thought leadership & case studies",
+                        "Get client referrals & inbound leads", "Sponsor events or content",
+                        "Find vendors & service providers", "I don't run or represent an organization"
                       ].map(need => (
                         <button
                           key={need}
                           type="button"
                           onClick={() => toggleArray("org_marketing_needs", need)}
                           className={`px-3 py-2 rounded-lg border text-xs transition-all ${
-                            form.org_marketing_needs.includes(need) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/50`
+                            form.org_marketing_needs.includes(need) ? RADIO_SELECTED + " text-white font-semibold" : `${RADIO_DEFAULT} text-white/55`
                           }`}
                         >{need}</button>
                       ))}
                     </div>
                   </div>
 
-                  {/* --- Features --- */}
+                  {/* 6. Open-ended */}
+                  <div className="pt-2 border-t border-white/5">
+                    <Label className="text-white/75 text-sm font-bold mb-1.5 block">What excites you MOST about a platform like GAIN Power? *</Label>
+                    <textarea value={form.most_excited} onChange={e => setForm({...form, most_excited: e.target.value})} rows={2}
+                      placeholder="e.g. A single place to find progressive jobs, vendors, and community — instead of five different tools..."
+                      className={INPUT + " resize-none"} />
+                  </div>
+
                   <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-2 block">Which features would you actually use? <span className="text-white/30 font-normal">(select all that apply)</span></Label>
-                    <div className="grid grid-cols-2 gap-1.5">
-                      {FEATURES.map(({ key, icon: Icon, label, desc }) => (
-                        <button
-                          key={key}
-                          type="button"
-                          onClick={() => toggleArray("feature_priorities", key)}
-                          className={`text-left p-2.5 rounded-xl border transition-all ${
-                            form.feature_priorities.includes(key) ? RADIO_SELECTED : RADIO_DEFAULT
-                          }`}
-                        >
-                          <div className="flex items-center gap-1.5 mb-0.5">
-                            <Icon className={`w-3 h-3 ${form.feature_priorities.includes(key) ? "text-[#bffa30]" : "text-white/30"}`} />
-                            <span className={`text-xs font-semibold ${form.feature_priorities.includes(key) ? "text-white" : "text-white/50"}`}>{label}</span>
-                          </div>
-                          <p className="text-[10px] text-white/30 pl-4.5">{desc}</p>
-                        </button>
-                      ))}
+                    <Label className="text-white/75 text-sm font-bold mb-1.5 block">What's missing from the tools you use today? *</Label>
+                    <textarea value={form.biggest_frustration} onChange={e => setForm({...form, biggest_frustration: e.target.value})} rows={2}
+                      placeholder="e.g. I can't find qualified diverse vendors, or job boards don't filter by values alignment..."
+                      className={INPUT + " resize-none"} />
+                  </div>
+
+                  <div>
+                    <Label className="text-white/75 text-sm font-bold mb-1.5 block">Anything else you want us to know?</Label>
+                    <textarea value={form.platform_wish} onChange={e => setForm({...form, platform_wish: e.target.value})} rows={2}
+                      placeholder="Feature ideas, questions, feedback — whatever's on your mind."
+                      className={INPUT + " resize-none"} />
+                  </div>
+
+                  <div>
+                    <Label className="text-white/75 text-sm font-bold mb-1.5 block">What can you contribute to this community?</Label>
+                    <textarea value={form.gain_offering} onChange={e => setForm({...form, gain_offering: e.target.value})} rows={2}
+                      placeholder="e.g. I've run digital programs for 3 Senate races and can mentor junior staffers..."
+                      className={INPUT + " resize-none"} />
+                  </div>
+
+                  <div className="space-y-3 pt-2">
+                    <div className="flex items-start gap-2.5">
+                      <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-0.5 shrink-0 accent-[#bffa30]" />
+                      <Label htmlFor="nda" className="text-white/60 text-xs leading-relaxed cursor-pointer">
+                        I agree to the <span className="text-white font-semibold">Non-Disclosure Agreement</span>. I understand GAIN Power is a private beta and the information shared is confidential. *
+                      </Label>
                     </div>
-                  </div>
-
-                  {/* --- Open-Ended --- */}
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-1.5 block">What capability excites you MOST about GAIN Power? *</Label>
-                    <textarea value={form.most_excited} onChange={e => setForm({...form, most_excited: e.target.value})} rows={2} placeholder="e.g. Finally having a centralized directory of vetted progressive vendors..."
-                      className={INPUT + " resize-none"} />
-                  </div>
-
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-1.5 block">What's your biggest frustration with existing platforms in this space? *</Label>
-                    <textarea value={form.biggest_frustration} onChange={e => setForm({...form, biggest_frustration: e.target.value})} rows={2} placeholder="e.g. Everything is too fragmented, I have to use 5 different tools..."
-                      className={INPUT + " resize-none"} />
-                  </div>
-
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-1.5 block">If you could wave a magic wand — what's one thing this platform would do for you?</Label>
-                    <textarea value={form.platform_wish} onChange={e => setForm({...form, platform_wish: e.target.value})} rows={2} placeholder="e.g. Automatically match me with campaign jobs that fit my skills..."
-                      className={INPUT + " resize-none"} />
-                  </div>
-
-                  <div>
-                    <Label className="text-white/70 text-sm font-semibold mb-1.5 block">What skills or knowledge can you offer to other members?</Label>
-                    <textarea value={form.gain_offering} onChange={e => setForm({...form, gain_offering: e.target.value})} rows={2} placeholder="e.g. I've run digital ads for 3 Senate races and can mentor others..."
-                      className={INPUT + " resize-none"} />
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-1 shrink-0" />
-                    <Label htmlFor="nda" className="text-white/70 text-xs leading-relaxed">
-                      I agree to the <span className="text-white font-semibold">Non-Disclosure Agreement (NDA)</span>. I understand this is a private beta and the information within is confidential. *
-                    </Label>
-                  </div>
-
-                  <div className="flex items-start gap-2">
-                    <input type="checkbox" id="coc" required checked={form.agreed_to_code_of_conduct} onChange={e => setForm({...form, agreed_to_code_of_conduct: e.target.checked})} className="mt-1 shrink-0" />
-                    <Label htmlFor="coc" className="text-white/70 text-xs leading-relaxed">
-                      I agree to the <span className="text-white font-semibold">Code of Conduct</span>. I will treat all members with respect, contribute to a harassment-free environment, and uphold the values of the progressive community. *
-                    </Label>
+                    <div className="flex items-start gap-2.5">
+                      <input type="checkbox" id="coc" required checked={form.agreed_to_code_of_conduct} onChange={e => setForm({...form, agreed_to_code_of_conduct: e.target.checked})} className="mt-0.5 shrink-0 accent-[#bffa30]" />
+                      <Label htmlFor="coc" className="text-white/60 text-xs leading-relaxed cursor-pointer">
+                        I agree to the <span className="text-white font-semibold">Code of Conduct</span>. I'll treat all members with respect and help build a harassment-free, inclusive community. *
+                      </Label>
+                    </div>
                   </div>
 
                   {submitError && <p className="text-red-400 text-xs text-center font-medium">{submitError}</p>}
 
-                  <Button type="submit" disabled={submitting || !canProceedStep1} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3 text-sm disabled:opacity-30">
-                    {submitting ? "Submitting…" : "Join the Waitlist →"}
+                  <Button type="submit" disabled={submitting || !canProceedStep1} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3.5 text-sm disabled:opacity-30">
+                    {submitting ? "Submitting…" : "Submit & Join the Waitlist"}
                   </Button>
                 </form>
               </div>
