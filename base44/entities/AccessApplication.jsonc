@@ -77,6 +77,10 @@
     "agreed_to_nda": {
       "type": "boolean",
       "default": false
+    },
+    "agreed_to_code_of_conduct": {
+      "type": "boolean",
+      "default": false
     }
   },
   "required": [

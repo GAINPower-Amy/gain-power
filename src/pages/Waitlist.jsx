@@ -31,7 +31,8 @@ export default function Waitlist() {
     experience_level: "", linkedin_url: "", democracy_involvement: "", how_heard: "",
     why_join: "", gain_looking_for: "", gain_offering: "", skills_text: "",
     feature_priorities: [], most_excited: "", biggest_frustration: "", platform_wish: "",
-    agreed_to_nda: false
+    agreed_to_nda: false,
+    agreed_to_code_of_conduct: false
   });
 
   const toggleFeature = (key) => {
@@ -44,7 +45,7 @@ export default function Waitlist() {
   };
 
   const canProceedStep0 = form.full_name && form.email && form.phone_number && form.experience_level;
-  const canProceedStep1 = form.most_excited && form.biggest_frustration && form.platform_wish;
+  const canProceedStep1 = form.most_excited && form.biggest_frustration && form.platform_wish && form.agreed_to_nda && form.agreed_to_code_of_conduct;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -275,9 +276,16 @@ export default function Waitlist() {
                   </div>
 
                   <div className="flex items-start gap-2">
-                    <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-1" />
+                    <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-1 shrink-0" />
                     <Label htmlFor="nda" className="text-white/70 text-xs leading-relaxed">
-                      I agree to the Non-Disclosure Agreement (NDA). I understand this is a private beta and the information within is confidential. *
+                      I agree to the <span className="text-white font-semibold">Non-Disclosure Agreement (NDA)</span>. I understand this is a private beta and the information within is confidential. *
+                    </Label>
+                  </div>
+
+                  <div className="flex items-start gap-2">
+                    <input type="checkbox" id="coc" required checked={form.agreed_to_code_of_conduct} onChange={e => setForm({...form, agreed_to_code_of_conduct: e.target.checked})} className="mt-1 shrink-0" />
+                    <Label htmlFor="coc" className="text-white/70 text-xs leading-relaxed">
+                      I agree to the <span className="text-white font-semibold">Code of Conduct</span>. I will treat all members with respect, contribute to a harassment-free environment, and uphold the values of the progressive community. *
                     </Label>
                   </div>
 
