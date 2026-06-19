@@ -15,6 +15,37 @@ Deno.serve(async (req) => {
         const status = action === 'approve' ? 'approved' : 'denied';
         const application = await base44.asServiceRole.entities.AccessApplication.update(applicationId, { status });
 
+        // Create MemberProfile when admin approves
+        if (action === 'approve') {
+            const existingMembers = await base44.asServiceRole.entities.MemberProfile.filter({ user_email: application.email });
+            if (existingMembers.length === 0) {
+                await base44.asServiceRole.entities.MemberProfile.create({
+                    user_email: application.email,
+                    full_name: application.full_name,
+                    phone_number: application.phone_number,
+                    current_role: application.current_role,
+                    current_employer: application.organization,
+                    democracy_involvement: application.democracy_involvement,
+                    screening_how_heard: application.how_heard,
+                    linkedin_url: application.linkedin_url,
+                    experience_level: application.experience_level,
+                    gain_looking_for: application.gain_looking_for,
+                    gain_offering: application.gain_offering,
+                    skills: application.skills_text ? application.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
+                    status: "approved",
+                    crm_tags: application.tier === "Fast-track" ? ["domain-fast-track"] : []
+                });
+
+                await base44.asServiceRole.entities.Badge.create({
+                    user_email: application.email,
+                    badge_name: "Welcome to the Movement",
+                    category: "community_contribution",
+                    description: "Joined GAIN Power network",
+                    earned_at: new Date().toISOString()
+                });
+            }
+        }
+
         // Process referral if approved
         if (action === 'approve' && application.referred_by) {
             const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ referral_code: application.referred_by });

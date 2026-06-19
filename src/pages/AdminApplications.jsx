@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X, FileText } from "lucide-react";
+import { Check, X, FileText, Shield, ClipboardCheck, AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -89,6 +89,7 @@ export default function AdminApplications() {
                 <tr>
                   <th className="px-6 py-4 font-medium">Applicant</th>
                   <th className="px-6 py-4 font-medium">Role & Org</th>
+                  <th className="px-6 py-4 font-medium">Agreements</th>
                   <th className="px-6 py-4 font-medium max-w-xs">Why Join</th>
                   <th className="px-6 py-4 font-medium">Source / Referral</th>
                   <th className="px-6 py-4 font-medium text-right">Actions</th>
@@ -107,6 +108,28 @@ export default function AdminApplications() {
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.current_role || "-"}</div>
                       <div className="text-slate-500">{app.organization || "-"}</div>
+                    </td>
+                    <td className="px-6 py-4 align-top">
+                      <div className="flex flex-col gap-1.5">
+                        {app.agreed_to_nda ? (
+                          <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 px-2 py-1 rounded-md">
+                            <ClipboardCheck className="w-3 h-3" /> NDA Signed
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1.5 text-xs text-red-600 bg-red-50 px-2 py-1 rounded-md">
+                            <AlertTriangle className="w-3 h-3" /> NDA Missing
+                          </div>
+                        )}
+                        {app.agreed_to_code_of_conduct ? (
+                          <div className="flex items-center gap-1.5 text-xs text-green-700 bg-green-50 px-2 py-1 rounded-md">
+                            <Shield className="w-3 h-3" /> CoC Signed
+                          </div>
+                        ) : (
+                          <div className="flex items-center gap-1.5 text-xs text-red-600 bg-red-50 px-2 py-1 rounded-md">
+                            <AlertTriangle className="w-3 h-3" /> CoC Missing
+                          </div>
+                        )}
+                      </div>
                     </td>
                     <td className="px-6 py-4 align-top max-w-xs">
                       <p className="text-slate-600 line-clamp-3" title={app.why_join}>

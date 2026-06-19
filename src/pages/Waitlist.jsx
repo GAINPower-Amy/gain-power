@@ -82,10 +82,10 @@ export default function Waitlist() {
         <div className="w-16 h-16 rounded-full bg-[#bffa30]/10 flex items-center justify-center mx-auto mb-5">
           <CheckCircle2 className="w-8 h-8 text-[#bffa30]" />
         </div>
-        <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">YOU'RE ON THE LIST</p>
-        <h2 className="text-3xl font-black text-white mb-3">Thanks for your feedback!</h2>
+        <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">APPLICATION SUBMITTED</p>
+        <h2 className="text-3xl font-black text-white mb-3">Thanks for applying!</h2>
         <p className="text-white/50 text-sm leading-relaxed mb-8">
-          You're on the waitlist and your input will directly shape what we build. We'll email you when your spot is ready.
+          Your application is under review. Our team will verify your NDA and Code of Conduct agreements before granting access. You'll hear from us via email.
         </p>
         <p className="text-white/25 text-xs">In the meantime, keep doing the work that matters.</p>
       </div>
