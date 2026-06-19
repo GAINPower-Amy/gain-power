@@ -62,6 +62,22 @@ const INTEREST_TAGS = [
   "Urban Policy", "Faith & Politics", "Media & Journalism", "Election Protection",
 ];
 
+const INDUSTRY_OPTIONS = [
+  { value: "political_campaigns", label: "Political Campaigns" },
+  { value: "advocacy_nonprofit", label: "Advocacy & Nonprofit" },
+  { value: "government", label: "Government" },
+  { value: "political_tech_data", label: "Political Tech / Data" },
+  { value: "communications_media", label: "Communications & Media" },
+  { value: "fundraising_development", label: "Fundraising & Development" },
+  { value: "organizing_field", label: "Organizing & Field" },
+  { value: "policy_research", label: "Policy & Research" },
+  { value: "legal_compliance", label: "Legal & Compliance" },
+  { value: "creative_design", label: "Creative & Design" },
+  { value: "consulting", label: "Consulting" },
+  { value: "labor_unions", label: "Labor Unions" },
+  { value: "other", label: "Other" },
+];
+
 const HERE_TO_OPTIONS = [
   { value: "job_opportunities", label: "Find Job Opportunities" },
   { value: "hiring_talent", label: "Hire Talent" },
@@ -111,6 +127,7 @@ export default function MemberProfileEdit() {
     expertise_tags: [],
     interest_tags: [],
     experience_level: "",
+    industry: "",
     open_to_work: false,
     open_to_hiring: false,
     here_to: [],
@@ -301,6 +318,7 @@ export default function MemberProfileEdit() {
           expertise_tags: ep.expertise_tags || [],
           interest_tags: ep.interest_tags || [],
           experience_level: ep.experience_level || "",
+          industry: ep.industry || "",
           open_to_work: ep.open_to_work || false,
           open_to_hiring: ep.open_to_hiring || false,
           here_to: ep.here_to || [],
@@ -863,6 +881,15 @@ export default function MemberProfileEdit() {
                 <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your level" /></SelectTrigger>
                 <SelectContent>
                   {EXPERIENCE_LEVELS.map(l => <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <Label>Industry <span className="text-black/30 font-normal">(for better searchability)</span></Label>
+              <Select value={profile.industry || ""} onValueChange={(v) => setProfile({ ...profile, industry: v })}>
+                <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your industry" /></SelectTrigger>
+                <SelectContent>
+                  {INDUSTRY_OPTIONS.map(io => <SelectItem key={io.value} value={io.value}>{io.label}</SelectItem>)}
                 </SelectContent>
               </Select>
             </div>

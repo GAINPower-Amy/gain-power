@@ -78,6 +78,25 @@
     "current_employer": {
       "type": "string"
     },
+    "industry": {
+      "type": "string",
+      "enum": [
+        "political_campaigns",
+        "advocacy_nonprofit",
+        "government",
+        "political_tech_data",
+        "communications_media",
+        "fundraising_development",
+        "organizing_field",
+        "policy_research",
+        "legal_compliance",
+        "creative_design",
+        "consulting",
+        "labor_unions",
+        "other"
+      ],
+      "description": "Industry category for directory searchability"
+    },
     "linkedin_url": {
       "type": "string"
     },

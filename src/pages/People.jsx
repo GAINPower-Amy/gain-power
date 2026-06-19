@@ -11,6 +11,22 @@ import { calculateProfileCompletion } from "../utils/profileCompletion";
 import PeopleMap from "@/components/people/PeopleMap";
 import DirectoryOnboardingWizard from "../components/directory/DirectoryOnboardingWizard";
 
+const INDUSTRY_LABELS = {
+  political_campaigns: "Political Campaigns",
+  advocacy_nonprofit: "Advocacy & Nonprofit",
+  government: "Government",
+  political_tech_data: "Political Tech / Data",
+  communications_media: "Communications & Media",
+  fundraising_development: "Fundraising & Development",
+  organizing_field: "Organizing & Field",
+  policy_research: "Policy & Research",
+  legal_compliance: "Legal & Compliance",
+  creative_design: "Creative & Design",
+  consulting: "Consulting",
+  labor_unions: "Labor Unions",
+  other: "Other",
+};
+
 const VALUES_FILTERS = [
   { key: "values_pro_democracy", label: "Pro-Democracy" },
   { key: "values_reproductive_freedom", label: "Reproductive Freedom" },
@@ -28,6 +44,7 @@ export default function People() {
   const [districtFilter, setDistrictFilter] = useState("");
   const [skillFilter, setSkillFilter] = useState("");
   const [employerFilter, setEmployerFilter] = useState("");
+  const [industryFilter, setIndustryFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -88,7 +105,9 @@ export default function People() {
         m.current_employer?.toLowerCase().includes(q) ||
         m.location?.toLowerCase().includes(q) ||
         m.skills?.some((s) => s.toLowerCase().includes(q)) ||
-      m.political_skills?.some((s) => s.toLowerCase().includes(q))
+        m.political_skills?.some((s) => s.toLowerCase().includes(q)) ||
+        m.expertise_tags?.some((s) => s.toLowerCase().includes(q)) ||
+        m.interest_tags?.some((s) => s.toLowerCase().includes(q))
       );
     }
     if (locationFilter.trim()) {
@@ -110,17 +129,21 @@ export default function People() {
       const q = employerFilter.toLowerCase();
       result = result.filter((m) => m.current_employer?.toLowerCase().includes(q));
     }
+    if (industryFilter) {
+      result = result.filter((m) => m.industry === industryFilter);
+    }
     if (activeValues.length > 0) {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, skillFilter, employerFilter, activeValues, viewMode, advisors]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, activeValues, viewMode, advisors]);
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
     districtFilter.trim() !== "", 
     skillFilter.trim() !== "", 
-    employerFilter.trim() !== "", 
+    employerFilter.trim() !== "",
+    industryFilter !== "",
     activeValues.length > 0
   ].filter(Boolean).length;
 
@@ -129,6 +152,7 @@ export default function People() {
     setDistrictFilter("");
     setSkillFilter("");
     setEmployerFilter("");
+    setIndustryFilter("");
     setActiveValues([]);
   };
 
@@ -195,7 +219,7 @@ export default function People() {
           <Input
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, title, skills, or location..."
+            placeholder="Search by name, title, skills, expertise, industry..."
             className="pl-11 rounded-full bg-black/[0.02] border-black/10 focus:border-black/30"
           />
         </div>
@@ -253,6 +277,19 @@ export default function People() {
                 placeholder="e.g. DNC, ACLU..."
                 className="bg-white"
               />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider block mb-2">Industry</label>
+              <select
+                value={industryFilter}
+                onChange={(e) => setIndustryFilter(e.target.value)}
+                className="w-full bg-white border border-black/10 rounded-lg px-3 py-2.5 text-sm focus:outline-none focus:border-black/30"
+              >
+                <option value="">All Industries</option>
+                {Object.entries(INDUSTRY_LABELS).map(([value, label]) => (
+                  <option key={value} value={value}>{label}</option>
+                ))}
+              </select>
             </div>
           </div>
           <div>
@@ -362,12 +399,25 @@ export default function People() {
                     )}
                   </div>
                 </div>
+                {member.industry && (
+                  <span className="inline-block mt-2 text-[10px] font-medium bg-[#144fd9]/10 text-[#144fd9] px-2 py-0.5 rounded-full">
+                    {INDUSTRY_LABELS[member.industry] || member.industry}
+                  </span>
+                )}
                 {member.skills?.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-3">
+                  <div className="flex flex-wrap gap-1 mt-2">
                     {member.skills.slice(0, 3).map((s) => (
                       <span key={s} className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full">{s}</span>
                     ))}
                     {member.skills.length > 3 && <span className="text-[10px] text-black/30">+{member.skills.length - 3}</span>}
+                  </div>
+                )}
+                {member.expertise_tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1 mt-1.5">
+                    {member.expertise_tags.slice(0, 2).map((t) => (
+                      <span key={t} className="text-[10px] bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-0.5 rounded-full">{t}</span>
+                    ))}
+                    {member.expertise_tags.length > 2 && <span className="text-[10px] text-black/30">+{member.expertise_tags.length - 2}</span>}
                   </div>
                 )}
                 {activeValues.length > 0 && (
