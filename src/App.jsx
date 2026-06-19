@@ -118,6 +118,7 @@ import Deck from './pages/Deck';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
 import Resources from './pages/Resources';
+import Waitlist from './pages/Waitlist';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import Pricing from './pages/Pricing';
 
@@ -366,6 +367,7 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/Apply" element={<Apply />} />
+        <Route path="/Waitlist" element={<Waitlist />} />
         <Route path="/PendingApproval" element={<PendingApproval />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
