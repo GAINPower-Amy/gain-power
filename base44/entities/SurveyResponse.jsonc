@@ -1,0 +1,60 @@
+{
+  "name": "SurveyResponse",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string"
+    },
+    "full_name": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "role": {
+      "type": "string"
+    },
+    "content_ratings": {
+      "type": "object",
+      "description": "Ratings for different content areas"
+    },
+    "favorite_content": {
+      "type": "string"
+    },
+    "content_gaps": {
+      "type": "string"
+    },
+    "program_awareness": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "program_interest": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "platform_improvements": {
+      "type": "string"
+    },
+    "would_recommend": {
+      "type": "string"
+    },
+    "general_feedback": {
+      "type": "string"
+    }
+  },
+  "required": [],
+  "rls": {
+    "create": true,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}
