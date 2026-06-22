@@ -101,13 +101,36 @@ export default function DirectoryNonprofits() {
     return Array.from(cons).sort().map((c) => ({ value: c, label: c }));
   }, [orgs]);
 
-  const tactics = useMemo(() => {
-    const tac = new Set();
-    orgs.forEach((o) => {
-      if (Array.isArray(o.tactics_programs)) o.tactics_programs.forEach((t) => tac.add(t));
-    });
-    return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
-  }, [orgs]);
+  const tactics = [
+    { value: "Consumer Education", label: "Consumer Education" },
+    { value: "Volunteer Recruitment", label: "Volunteer Recruitment" },
+    { value: "Content Creation", label: "Content Creation" },
+    { value: "Indirect Voter Registration", label: "Indirect Voter Registration" },
+    { value: "Direct Voter Registration", label: "Direct Voter Registration" },
+    { value: "Rural Doors", label: "Rural Doors" },
+    { value: "Cold Texting", label: "Cold Texting" },
+    { value: "Warm List Texting", label: "Warm List Texting" },
+    { value: "Relational Texting", label: "Relational Texting" },
+    { value: "Warm Email Campaigns", label: "Warm Email Campaigns" },
+    { value: "Personalized Postcards", label: "Personalized Postcards" },
+    { value: "Postering, Leaflets, Lit Drops", label: "Postering, Leaflets, Lit Drops" },
+    { value: "Social Media Campaigns", label: "Social Media Campaigns" },
+    { value: "Influencer Programs", label: "Influencer Programs" },
+    { value: "Tabling and On-Site or Hot Spot Canvassing", label: "Tabling and On-Site or Hot Spot Canvassing" },
+    { value: "Organizing Events", label: "Organizing Events" },
+    { value: "Digital Ads", label: "Digital Ads" },
+    { value: "Federal Policy Advocacy", label: "Federal Policy Advocacy" },
+    { value: "State Policy Advocacy", label: "State Policy Advocacy" },
+    { value: "Local Policy Advocacy", label: "Local Policy Advocacy" },
+    { value: "Paid Canvassing", label: "Paid Canvassing" },
+    { value: "Phone Banking", label: "Phone Banking" },
+    { value: "Coalition Building", label: "Coalition Building" },
+    { value: "Community Organizing", label: "Community Organizing" },
+    { value: "Research & Polling", label: "Research & Polling" },
+    { value: "Earned Media / PR", label: "Earned Media / PR" },
+    { value: "Direct Mail", label: "Direct Mail" },
+    { value: "Legal & Litigation", label: "Legal & Litigation" },
+  ];
 
   const availableIssueFocus = useMemo(() => {
     const issues = new Set();

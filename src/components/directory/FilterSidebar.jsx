@@ -196,7 +196,7 @@ export default function FilterSidebar({
           <FilterSection title="How They Work" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
         )}
         {tactics.length > 0 && (
-          <FilterSection title="Tactics & Programs (Legacy)" items={tactics} selected={selectedTactics} onToggle={onTacticChange} />
+          <FilterSection title="Engagement Tactics" items={tactics} selected={selectedTactics} onToggle={onTacticChange} />
         )}
 
         {/* Geography */}
