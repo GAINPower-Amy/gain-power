@@ -53,14 +53,14 @@ export default function DirectoryConsultants() {
   
   const [offersFellowships, setOffersFellowships] = useState(false);
 
-  const toggleTargetConstituency = (val) => setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleProgramTacticFocus = (val) => setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleGeographyRegion = (val) => setSelectedGeographyRegions((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleOrgValue = (val) => setSelectedOrgValues((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleTrainingFocus = (val) => setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleLanguageServed = (val) => setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleHiringStatus = (val) => setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
-  const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
+  const toggleTargetConstituency = (val) => { setShowResults(true); setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleProgramTacticFocus = (val) => { setShowResults(true); setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleGeographyRegion = (val) => { setShowResults(true); setSelectedGeographyRegions((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleOrgValue = (val) => { setShowResults(true); setSelectedOrgValues((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleTrainingFocus = (val) => { setShowResults(true); setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleLanguageServed = (val) => { setShowResults(true); setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleHiringStatus = (val) => { setShowResults(true); setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleOrgType = (val) => { setShowResults(true); setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
   const [showResults, setShowResults] = useState(false);
@@ -142,25 +142,11 @@ export default function DirectoryConsultants() {
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
 
-  const toggleSpecialty = (spec) => {
-    setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]);
-  };
-
-  const toggleGeographyScope = (scope) => {
-    setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]);
-  };
-
-  const toggleState = (state) => {
-    setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]);
-  };
-
-  const toggleConstituency = (con) => {
-    setSelectedConstituencies((prev) => prev.includes(con) ? prev.filter((c) => c !== con) : [...prev, con]);
-  };
-
-  const toggleTactic = (tac) => {
-    setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]);
-  };
+  const toggleSpecialty = (spec) => { setShowResults(true); setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]); };
+  const toggleGeographyScope = (scope) => { setShowResults(true); setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]); };
+  const toggleState = (state) => { setShowResults(true); setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]); };
+  const toggleConstituency = (con) => { setShowResults(true); setSelectedConstituencies((prev) => prev.includes(con) ? prev.filter((c) => c !== con) : [...prev, con]); };
+  const toggleTactic = (tac) => { setShowResults(true); setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]); };
 
   const filtered = useMemo(() => {
     let result = [...orgs];
