@@ -274,6 +274,11 @@ export default function AdminDashboard() {
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
   const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length + pendingClaims.length;
 
+  const activeMembers = allMembers.filter((m) => m.status === "approved").length;
+  const last30Days = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
+  const recentJobApps = jobApplications.filter((a) => new Date(a.created_date) >= last30Days).length;
+  const recentEventRsvps = eventRsvps.filter((r) => new Date(r.created_date) >= last30Days).length;
+
   const handleApproveClaim = async (org) => {
     await base44.entities.Organization.update(org.id, { claim_status: "approved", is_verified: true });
     if (org.claimed_by_email) {
@@ -319,6 +324,34 @@ export default function AdminDashboard() {
       <div className="flex items-center gap-3 mb-8">
         <Shield className="w-6 h-6" />
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Admin Dashboard</h1>
+      </div>
+
+      {/* Key Metrics — Members, Job Apps, Event RSVPs */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="border-2 border-black rounded-xl p-5 bg-[#12ccf7]/5">
+          <div className="flex items-center gap-2 mb-1">
+            <Users className="w-5 h-5 text-[#12ccf7]" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Active Members</p>
+          </div>
+          <p className="text-4xl font-black text-black">{activeMembers.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{allMembers.length} total · {pendingMembers.length} pending review</p>
+        </div>
+        <div className="border-2 border-black rounded-xl p-5 bg-[#bffa30]/10">
+          <div className="flex items-center gap-2 mb-1">
+            <Briefcase className="w-5 h-5 text-black/60" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Job Applications</p>
+          </div>
+          <p className="text-4xl font-black text-black">{recentJobApps.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{jobApplications.length} all time · last 30 days</p>
+        </div>
+        <div className="border-2 border-black rounded-xl p-5 bg-[#eb00b0]/5">
+          <div className="flex items-center gap-2 mb-1">
+            <Calendar className="w-5 h-5 text-[#eb00b0]" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Event Registrations</p>
+          </div>
+          <p className="text-4xl font-black text-black">{recentEventRsvps.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{eventRsvps.length} all time · last 30 days</p>
+        </div>
       </div>
 
       {/* Stats */}
