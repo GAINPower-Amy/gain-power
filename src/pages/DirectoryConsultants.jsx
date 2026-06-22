@@ -107,7 +107,16 @@ export default function DirectoryConsultants() {
   const availableTrainingFocus = useMemo(() => getOptions("training_focus"), [orgs]);
   const availableLanguagesServed = useMemo(() => getOptions("languages_served"), [orgs]);
   const availableHiringStatuses = useMemo(() => getOptions("hiring_status", false), [orgs]);
-  const availableOrgTypes = useMemo(() => getOptions("org_type", false), [orgs]);
+  const availableOrgTypes = [
+    { value: "political_consulting", label: "Political Consulting" },
+    { value: "tech_data_vendor", label: "Technology & Data" },
+    { value: "creative_media_vendor", label: "Creative & Media" },
+    { value: "fundraising_vendor", label: "Fundraising" },
+    { value: "field_organizing_vendor", label: "Field & Organizing" },
+    { value: "legal_compliance_accounting", label: "Legal, Compliance & Finance" },
+    { value: "training_coaching", label: "Training & Coaching" },
+    { value: "other", label: "Other Services" },
+  ];
 
   const geographyScopes = [
     { value: "national", label: "National" },

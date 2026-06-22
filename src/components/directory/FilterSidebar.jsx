@@ -169,9 +169,9 @@ export default function FilterSidebar({
           </button>
         )}
 
-        {/* Top Level Filters */}
+        {/* Category (matches landing grid) */}
         {orgTypes.length > 0 && (
-          <FilterSection title="Organization Type" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
+          <FilterSection title="Category" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
         )}
 
         {sizes.length > 0 && (
