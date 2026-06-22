@@ -258,7 +258,7 @@ export default function FilterSidebar({
 
         {/* Specialty/Services Filter */}
         {specialties.length > 0 && (
-          <FilterSection title="Specialty" items={specialties.slice(0, 8)} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
+          <FilterSection title="Specialty / Service" items={specialties} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
         )}
 
         {/* Boolean Toggles */}

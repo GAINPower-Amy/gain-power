@@ -82,14 +82,45 @@ export default function DirectoryConsultants() {
     }, "-created_date", 300),
   });
 
-  const availableSpecialties = useMemo(() => {
-    const specs = new Set();
-    orgs.forEach((o) => {
-      if (Array.isArray(o.tags)) o.tags.forEach((t) => specs.add(t));
-      if (Array.isArray(o.categories)) o.categories.forEach((c) => specs.add(c));
-    });
-    return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
-  }, [orgs]);
+  const availableSpecialties = [
+    { value: "Coaching", label: "Coaching" },
+    { value: "Communications", label: "Communications" },
+    { value: "Content Creation", label: "Content Creation" },
+    { value: "Data", label: "Data" },
+    { value: "Digital Advertising", label: "Digital Advertising" },
+    { value: "Digital Buying", label: "Digital Buying" },
+    { value: "Digital Fundraising", label: "Digital Fundraising" },
+    { value: "Digital Organizing", label: "Digital Organizing" },
+    { value: "Donor Advisor", label: "Donor Advisor" },
+    { value: "Email Acquisition", label: "Email Acquisition" },
+    { value: "Events", label: "Events" },
+    { value: "Field", label: "Field" },
+    { value: "General Consulting", label: "General Consulting" },
+    { value: "Government Relations and Advocacy", label: "Government Relations and Advocacy" },
+    { value: "Graphic Design", label: "Graphic Design" },
+    { value: "Influencer", label: "Influencer" },
+    { value: "IT", label: "IT" },
+    { value: "Major Donor Fundraising", label: "Major Donor Fundraising" },
+    { value: "Media Buying", label: "Media Buying" },
+    { value: "Merchandise", label: "Merchandise" },
+    { value: "Operations", label: "Operations" },
+    { value: "Organization Development", label: "Organization Development" },
+    { value: "Organizing Platform", label: "Organizing Platform" },
+    { value: "PAC Fundraising", label: "PAC Fundraising" },
+    { value: "Persuasion Mail", label: "Persuasion Mail" },
+    { value: "Phones", label: "Phones" },
+    { value: "Polling", label: "Polling" },
+    { value: "Progressive Media", label: "Progressive Media" },
+    { value: "Research", label: "Research" },
+    { value: "Socially Responsible Business", label: "Socially Responsible Business" },
+    { value: "Staffing", label: "Staffing" },
+    { value: "Television", label: "Television" },
+    { value: "Texting", label: "Texting" },
+    { value: "Tools & Technology", label: "Tools & Technology" },
+    { value: "Videography", label: "Videography" },
+    { value: "Voiceover", label: "Voiceover" },
+    { value: "Website", label: "Website" },
+  ];
 
   const getOptions = (key, isArray = true) => {
     const items = new Set();
