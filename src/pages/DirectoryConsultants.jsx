@@ -3,13 +3,14 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Search, X, Building2, Scale } from "lucide-react";
+import { Search, X, Building2, Scale, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
+import ConsultantCategoryGrid from "../components/directory/ConsultantCategoryGrid";
 
 export default function DirectoryConsultants() {
   const navigate = useNavigate();
@@ -62,6 +63,7 @@ export default function DirectoryConsultants() {
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
+  const [showResults, setShowResults] = useState(false);
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["consultants"],
@@ -286,6 +288,15 @@ export default function DirectoryConsultants() {
 
   const selectedVendors = orgs.filter((org) => compareList.includes(org.id));
 
+  const handleSelectCategory = (orgType) => {
+    resetFilters();
+    if (orgType) toggleOrgType(orgType);
+    setShowResults(true);
+  };
+
+  // Show category landing if no active filters, no search, and user hasn't browsed yet
+  const isLandingView = !showResults && !debouncedSearch && activeFilters === 0;
+
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       {/* Hero Section */}
@@ -329,7 +340,7 @@ export default function DirectoryConsultants() {
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
             placeholder="Search by firm, service, tool, issue, or location..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
@@ -339,20 +350,35 @@ export default function DirectoryConsultants() {
             </button>
           )}
         </div>
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-40 rounded-xl border-black/10">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="featured">Featured First</SelectItem>
-            <SelectItem value="newest">Newest</SelectItem>
-            <SelectItem value="name">Name A-Z</SelectItem>
-          </SelectContent>
-        </Select>
       </div>
 
+      {/* Category Landing Grid */}
+      {isLandingView && <ConsultantCategoryGrid onSelectCategory={handleSelectCategory} />}
+
+      {/* Back to categories */}
+      {!isLandingView && (
+        <div className="flex items-center justify-between mb-6">
+          <button
+            onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
+            className="flex items-center gap-1.5 text-sm text-black/50 hover:text-black transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to categories
+          </button>
+          <Select value={sortBy} onValueChange={setSortBy}>
+            <SelectTrigger className="w-40 rounded-xl border-black/10">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="featured">Featured First</SelectItem>
+              <SelectItem value="newest">Newest</SelectItem>
+              <SelectItem value="name">Name A-Z</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
       {/* Main Content with Sidebar */}
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className={`flex flex-col lg:flex-row gap-6 ${isLandingView ? "hidden" : ""}`}>
         <FilterSidebar
           orgTypes={availableOrgTypes}
           targetConstituencies={availableTargetConstituencies}
