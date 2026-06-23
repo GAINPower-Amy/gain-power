@@ -329,9 +329,33 @@ export default function AdminDashboard() {
       {/* Key Metrics — Members, Job Apps, Event RSVPs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
         <div className="border-2 border-black rounded-xl p-5 bg-[#12ccf7]/5">
-          <div className="flex items-center gap-2 mb-1">
-            <Users className="w-5 h-5 text-[#12ccf7]" />
-            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Active Members</p>
+          <div className="flex items-center justify-between mb-1">
+            <div className="flex items-center gap-2">
+              <Users className="w-5 h-5 text-[#12ccf7]" />
+              <p className="text-xs font-bold uppercase tracking-wider text-black/40">Active Members</p>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="rounded-full text-xs h-7 px-3 border-black/20 hover:bg-black/5"
+              onClick={() => exportCSV(
+                allMembers.filter(m => m.status === "approved").map(m => ({
+                  full_name: m.full_name || "",
+                  email: m.user_email || "",
+                  current_title: m.current_title || "",
+                  current_employer: m.current_employer || "",
+                  location: m.location || "",
+                  experience_level: m.experience_level || "",
+                  industry: m.industry || "",
+                  linkedin_url: m.linkedin_url || "",
+                  membership_plan: m.membership_plan || "free",
+                  joined_date: m.created_date ? new Date(m.created_date).toLocaleDateString() : "",
+                })),
+                `active-members-${new Date().toISOString().slice(0,10)}`
+              )}
+            >
+              <Download className="w-3 h-3 mr-1" /> Export
+            </Button>
           </div>
           <p className="text-4xl font-black text-black">{activeMembers.toLocaleString()}</p>
           <p className="text-xs text-black/40 mt-1">{allMembers.length} total · {pendingMembers.length} pending review</p>
