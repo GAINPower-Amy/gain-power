@@ -1,13 +1,14 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Building2 } from "lucide-react";
+import { Search, X, Building2, ArrowLeft } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
+import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid";
 
 export default function DirectoryNonprofits() {
   useEffect(() => {
@@ -16,6 +17,15 @@ export default function DirectoryNonprofits() {
 
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("q") || "");
+  const [showResults, setShowResults] = useState(!!urlParams.get("q"));
+  const [selectedOrgTypeFilter, setSelectedOrgTypeFilter] = useState(null);
+  const isLandingView = !showResults && !search;
+
+  const handleSelectCategory = (orgType) => {
+    setSelectedOrgTypeFilter(orgType);
+    setShowResults(true);
+  };
+
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedSpecialties, setSelectedSpecialties] = useState([]);
   const [selectedGeographyScopes, setSelectedGeographyScopes] = useState([]);
@@ -207,6 +217,7 @@ export default function DirectoryNonprofits() {
       );
     }
 
+    if (selectedOrgTypeFilter) result = result.filter((o) => o.org_type === selectedOrgTypeFilter);
     if (selectedLocations.length > 0) result = result.filter((o) => selectedLocations.includes(o.primary_location));
     if (selectedSpecialties.length > 0) {
       result = result.filter((o) =>
@@ -317,6 +328,8 @@ export default function DirectoryNonprofits() {
     setSelectedTactics([]);
     setSelectedLegalStructures([]);
     setSelectedIssueFocus([]);
+    setSelectedOrgTypeFilter(null);
+    setShowResults(false);
   };
 
   return (
@@ -331,14 +344,14 @@ export default function DirectoryNonprofits() {
         </Link>
       </div>
 
-      {/* Search + Sort */}
+      {/* Search */}
       <div className="flex flex-col sm:flex-row gap-3 mb-8">
         <div className="relative flex-1">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
           <input
             type="text"
             value={search}
-            onChange={(e) => setSearch(e.target.value)}
+            onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
             placeholder="Search nonprofits and advocacy organizations..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
@@ -348,20 +361,35 @@ export default function DirectoryNonprofits() {
             </button>
           )}
         </div>
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-40 rounded-xl border-black/10">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="featured">Featured First</SelectItem>
-            <SelectItem value="newest">Newest</SelectItem>
-            <SelectItem value="name">Name A-Z</SelectItem>
-          </SelectContent>
-        </Select>
       </div>
 
+      {/* Category Landing Grid */}
+      {isLandingView && <NonprofitCategoryGrid onSelectCategory={handleSelectCategory} />}
+
+      {/* Back to categories + sort */}
+      {!isLandingView && (
+        <div className="flex items-center justify-between mb-6">
+          <button
+            onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
+            className="flex items-center gap-1.5 text-sm text-black/50 hover:text-black transition-colors"
+          >
+            <ArrowLeft className="w-4 h-4" /> Back to categories
+          </button>
+          <Select value={sortBy} onValueChange={setSortBy}>
+            <SelectTrigger className="w-40 rounded-xl border-black/10">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              <SelectItem value="featured">Featured First</SelectItem>
+              <SelectItem value="newest">Newest</SelectItem>
+              <SelectItem value="name">Name A-Z</SelectItem>
+            </SelectContent>
+          </Select>
+        </div>
+      )}
+
       {/* Main Content with Sidebar */}
-      <div className="flex flex-col lg:flex-row gap-6">
+      <div className={`flex flex-col lg:flex-row gap-6 ${isLandingView ? "hidden" : ""}`}>
         <FilterSidebar
           orgTypes={availableOrgTypes}
           budgetScales={availableBudgetScales}
