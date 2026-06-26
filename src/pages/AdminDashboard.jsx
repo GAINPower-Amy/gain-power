@@ -139,6 +139,39 @@ export default function AdminDashboard() {
     };
   }, [analyticsEvents]);
 
+  const consultantCategoryViews = useMemo(() => {
+    const CONSULTANT_TYPES = [
+      "political_consulting",
+      "tech_data_vendor",
+      "creative_media_vendor",
+      "legal_compliance_accounting",
+      "fundraising_vendor",
+      "field_organizing_vendor",
+      "training_coaching",
+    ];
+    const LABELS = {
+      political_consulting: "Political Consulting",
+      tech_data_vendor: "Tech & Data",
+      creative_media_vendor: "Creative & Media",
+      legal_compliance_accounting: "Legal & Compliance",
+      fundraising_vendor: "Fundraising",
+      field_organizing_vendor: "Field & Organizing",
+      training_coaching: "Training & Coaching",
+    };
+    const orgTypeMap = new Map(allOrgs.map(o => [o.id, o.org_type]));
+    const counts = {};
+    CONSULTANT_TYPES.forEach(t => { counts[t] = 0; });
+    analyticsEvents
+      .filter(e => e.event_type === "view" && e.org_id)
+      .forEach(e => {
+        const t = orgTypeMap.get(e.org_id);
+        if (t && counts[t] !== undefined) counts[t]++;
+      });
+    return CONSULTANT_TYPES
+      .map(t => ({ category: LABELS[t], views: counts[t] }))
+      .sort((a, b) => b.views - a.views);
+  }, [analyticsEvents, allOrgs]);
+
   const chartData = useMemo(() => {
     if (!applications.length && !eventRsvps.length && !jobApplications.length) return [];
     
@@ -805,6 +838,26 @@ export default function AdminDashboard() {
         </TabsContent>
 
         <TabsContent value="engagement" className="py-6">
+          {consultantCategoryViews.some(c => c.views > 0) && (
+            <div className="border border-black/8 rounded-xl p-6 mb-6 bg-white shadow-sm">
+              <h3 className="text-lg font-bold mb-1 flex items-center gap-2">
+                <Building2 className="w-5 h-5 text-[#144fd9]" />
+                Consultant Category Views
+              </h3>
+              <p className="text-xs text-black/40 mb-6">Profile views from members, broken down by consultant/vendor category</p>
+              <div className="h-80 w-full">
+                <ResponsiveContainer width="100%" height="100%">
+                  <BarChart data={consultantCategoryViews} layout="vertical" margin={{ left: 20, right: 20 }}>
+                    <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e5e7eb" />
+                    <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} allowDecimals={false} />
+                    <YAxis type="category" dataKey="category" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#374151' }} width={140} />
+                    <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                    <Bar dataKey="views" name="Profile Views" fill="#144fd9" radius={[0, 4, 4, 0]} maxBarSize={36} />
+                  </BarChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+          )}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div className="border border-black/8 rounded-xl p-6 bg-white shadow-sm">
               <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
