@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Building2, ArrowLeft } from "lucide-react";
+import { Search, X, Building2, ArrowLeft, Landmark } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -334,14 +334,38 @@ export default function DirectoryNonprofits() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
-        <div>
-          <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Nonprofits & Advocacy</h1>
-          <p className="text-black/50 mt-2">Nonprofits, PACs, party committees, and advocacy organizations defending democracy</p>
+      {/* Hero Section */}
+      <div className="relative bg-slate-900 rounded-3xl overflow-hidden mb-12 p-8 md:p-12 lg:p-16 shadow-2xl">
+        <div className="absolute inset-0">
+          <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=2070&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover opacity-20 mix-blend-overlay" />
+          <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent" />
         </div>
-        <Link to={createPageUrl("WhyListYourOrg")}>
-          <Button className="bg-black text-white shrink-0 hover:bg-black/80">Add Your Page</Button>
-        </Link>
+
+        <div className="relative z-10 max-w-3xl">
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
+            <Landmark className="w-4 h-4 text-[#12ccf7]" />
+            Nonprofits, PACs & Party Committees
+          </div>
+
+          <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
+            Find the right <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">organizations</span> for your movement.
+          </h1>
+
+          <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
+            Discover nonprofits, PACs, party committees, advocacy groups, and labor unions defending democracy and fighting for progressive values.
+          </p>
+
+          <div className="flex flex-col sm:flex-row gap-4">
+            <Link to={createPageUrl("WhyListYourOrg")}>
+              <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto shadow-[0_0_20px_rgba(18,204,247,0.3)]">
+                List Your Organization
+              </Button>
+            </Link>
+            <Button onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
+              Browse Directory
+            </Button>
+          </div>
+        </div>
       </div>
 
       {/* Search */}
