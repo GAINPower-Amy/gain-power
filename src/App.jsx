@@ -137,7 +137,7 @@ const PUBLIC_PATHS = new Set([
   '/join', '/jobs', '/events', '/directory', '/directoryconsultants',
   '/directorynonprofits', '/awards', '/awardwinners', '/about', '/contact',
   '/honorarycouncil', '/thoughtleadership', '/democracyactivistsnews',
-  '/cookiepolicy', '/help', '/deck', '/ecosystemmap',
+  '/cookiepolicy', '/help', '/deck', '/ecosystemmap', '/register',
 ]);
 
 const AuthenticatedApp = () => {
