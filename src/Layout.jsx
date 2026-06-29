@@ -534,6 +534,7 @@ export default function Layout({ children, currentPageName }) {
                                       <DropdownMenuItem asChild><Link to="/LinkedInAgent" className="cursor-pointer text-blue-600 font-bold bg-blue-50">LinkedIn Auto-Poster</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminHomepage" className="cursor-pointer">Front Page Curation</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminDigitalResources" className="cursor-pointer">Tools &amp; Resources</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminContentTemplates" className="cursor-pointer">Content Templates</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminAds" className="cursor-pointer">Advertisements</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminBadges" className="cursor-pointer">Badges</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminPolls" className="cursor-pointer">Polls</Link></DropdownMenuItem>

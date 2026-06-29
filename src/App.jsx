@@ -121,6 +121,7 @@ import Resources from './pages/Resources';
 import Waitlist from './pages/Waitlist';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import Pricing from './pages/Pricing';
+import AdminContentTemplates from './pages/AdminContentTemplates';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -737,6 +738,11 @@ const AuthenticatedApp = () => {
         <Route path="/Resources" element={
           <LayoutWrapper currentPageName="Resources">
             <Resources />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminContentTemplates" element={
+          <LayoutWrapper currentPageName="AdminContentTemplates">
+            <AdminContentTemplates />
           </LayoutWrapper>
         } />
         <Route path="*" element={<PageNotFound />} />
