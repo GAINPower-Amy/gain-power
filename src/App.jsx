@@ -3,7 +3,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
@@ -131,10 +131,22 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
+const PUBLIC_PAGE_KEYS = new Set(['About', 'Contact', 'Directory', 'Events', 'HonoraryCouncil', 'Jobs', 'Join', 'Deck']);
+
+const PUBLIC_PATHS = new Set([
+  '/join', '/jobs', '/events', '/directory', '/directoryconsultants',
+  '/directorynonprofits', '/awards', '/awardwinners', '/about', '/contact',
+  '/honorarycouncil', '/thoughtleadership', '/democracyactivistsnews',
+  '/cookiepolicy', '/help', '/deck', '/ecosystemmap',
+]);
+
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
+  const location = useLocation();
 
-  if (isLoadingPublicSettings || isLoadingAuth) {
+  // Only show the auth loading gate for non-public routes
+  const isPublicPath = PUBLIC_PATHS.has(location.pathname.toLowerCase());
+  if (!isPublicPath && (isLoadingPublicSettings || isLoadingAuth)) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
         <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
@@ -149,13 +161,41 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
 
+      {/* Public routes — accessible without authentication */}
+      {['About', 'Contact', 'Directory', 'Events', 'HonoraryCouncil', 'Jobs', 'Join', 'Deck'].map((pageKey) => {
+        const Page = Pages[pageKey];
+        if (!Page) return null;
+        return (
+          <Route
+            key={`public-${pageKey}`}
+            path={`/${pageKey}`}
+            element={
+              <LayoutWrapper currentPageName={pageKey}>
+                <Page />
+              </LayoutWrapper>
+            }
+          />
+        );
+      })}
+      <Route path="/DirectoryConsultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
+      <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
+      <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
+      <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
+      <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
+      <Route path="/CookiePolicy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
+      <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
+      <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
+
+      {/* Protected routes — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/" element={
           <LayoutWrapper currentPageName={mainPageKey}>
             <MainPage />
           </LayoutWrapper>
         } />
-        {Object.entries(Pages).map(([path, Page]) => (
+        {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path)).map(([path, Page]) => (
           <Route
             key={path}
             path={`/${path}`}
