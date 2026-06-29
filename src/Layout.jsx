@@ -99,7 +99,7 @@ export default function Layout({ children, currentPageName }) {
           "ThoughtLeadership", "ThoughtLeadershipDetail",
           "DigitalMarketplace", "DigitalResourceDetail",
           "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "CookiePolicy", "Pricing", "Waitlist"
+          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
           // Check for bypass code in localStorage
@@ -130,7 +130,7 @@ export default function Layout({ children, currentPageName }) {
           "ThoughtLeadership", "ThoughtLeadershipDetail",
           "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
           "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "CookiePolicy", "Pricing", "Waitlist"
+          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
         ];
         if (!PUBLIC_PAGES.includes(currentPageName)) {
           base44.auth.redirectToLogin(window.location.href);

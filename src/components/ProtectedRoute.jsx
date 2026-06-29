@@ -1,6 +1,26 @@
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+
+const PUBLIC_PATHS = new Set([
+  '/join',
+  '/jobs',
+  '/events',
+  '/directory',
+  '/directoryconsultants',
+  '/directorynonprofits',
+  '/awards',
+  '/awardwinners',
+  '/about',
+  '/contact',
+  '/honorarycouncil',
+  '/thoughtleadership',
+  '/democracyactivistsnews',
+  '/cookiepolicy',
+  '/help',
+  '/deck',
+  '/ecosystemmap',
+]);
 
 const DefaultFallback = () => (
   <div className="fixed inset-0 flex items-center justify-center">
@@ -10,6 +30,12 @@ const DefaultFallback = () => (
 
 export default function ProtectedRoute({ fallback = <DefaultFallback />, unauthenticatedElement }) {
   const { isAuthenticated, isLoadingAuth, authError } = useAuth();
+  const location = useLocation();
+
+  // Public pages render without authentication
+  if (PUBLIC_PATHS.has(location.pathname.toLowerCase())) {
+    return <Outlet />;
+  }
 
   if (isLoadingAuth) {
     return fallback;
