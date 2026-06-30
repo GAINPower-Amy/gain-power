@@ -12,6 +12,7 @@ import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import JobCategoryViewsChart from "@/components/dashboard/JobCategoryViewsChart";
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -446,6 +447,8 @@ export default function AdminDashboard() {
           </div>
         </div>
       )}
+
+      <JobCategoryViewsChart />
 
       <Tabs defaultValue="approvals">
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
