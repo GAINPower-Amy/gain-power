@@ -7,6 +7,7 @@ import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, Chevr
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
+import PhotoUploadPrompt from "../components/org/PhotoUploadPrompt";
 import OrgNextStepsWidget from "../components/dashboard/OrgNextStepsWidget";
 
 const STATUS_COLORS = {
@@ -142,6 +143,7 @@ export default function OrgDashboard() {
                     </Button>
                   </Link>
                 </div>
+                <PhotoUploadPrompt org={org} />
                 <MembershipCredits org={org} />
               </div>
             );
