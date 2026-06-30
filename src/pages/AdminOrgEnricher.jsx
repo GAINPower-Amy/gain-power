@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
-import { Loader2, Search, Building2, Globe, MapPin, Sparkles } from "lucide-react";
+import { Loader2, Search, Building2, Globe, MapPin, Sparkles, ImagePlus, Upload, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function AdminOrgEnricher() {
@@ -17,6 +17,8 @@ export default function AdminOrgEnricher() {
     const [inviteSent, setInviteSent] = useState(false);
     const [orgData, setOrgData] = useState(null);
     const [createdOrg, setCreatedOrg] = useState(null);
+    const [isUploadingLogo, setIsUploadingLogo] = useState(false);
+    const [isUploadingCover, setIsUploadingCover] = useState(false);
     const { toast } = useToast();
     const navigate = useNavigate();
 
@@ -128,6 +130,22 @@ export default function AdminOrgEnricher() {
         }
     };
 
+    const handleUploadImage = async (type, file) => {
+        if (!file || !createdOrg) return;
+        const setter = type === "logo" ? setIsUploadingLogo : setIsUploadingCover;
+        setter(true);
+        try {
+            const { file_url } = await base44.integrations.Core.UploadFile({ file });
+            await base44.entities.Organization.update(createdOrg.id, { [type]: file_url });
+            setCreatedOrg({ ...createdOrg, [type]: file_url });
+            toast({ title: type === "logo" ? "Logo added" : "Cover image added" });
+        } catch (error) {
+            toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+        } finally {
+            setter(false);
+        }
+    };
+
     if (createdOrg) {
         return (
             <div className="max-w-4xl mx-auto p-6 space-y-8">
@@ -155,6 +173,59 @@ export default function AdminOrgEnricher() {
                                 Edit Details
                             </Button>
                         </div>
+
+                        {(!createdOrg.logo || !createdOrg.cover_image) && (
+                            <div className="bg-amber-50 border border-amber-200 rounded-xl p-6">
+                                <h3 className="font-semibold text-amber-900 mb-2 flex items-center gap-2">
+                                    <ImagePlus className="w-5 h-5" /> Add Photos to Make This Profile Shine
+                                </h3>
+                                <p className="text-sm text-amber-700 mb-4">
+                                    Profiles with a logo and cover image look much more professional in the directory. Upload them now — it only takes a moment.
+                                </p>
+                                <div className="grid grid-cols-2 gap-4">
+                                    <div className="space-y-2">
+                                        <Label className="text-amber-900">Logo</Label>
+                                        {createdOrg.logo ? (
+                                            <div className="flex items-center gap-2 text-[#00bf63] text-sm font-medium">
+                                                <CheckCircle2 className="w-4 h-4" /> Logo uploaded
+                                            </div>
+                                        ) : (
+                                            <label className="flex items-center justify-center gap-2 cursor-pointer border-2 border-dashed border-amber-300 rounded-lg py-4 px-3 hover:bg-amber-100 transition-colors text-sm font-medium text-amber-800">
+                                                {isUploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                                                {isUploadingLogo ? "Uploading..." : "Upload Logo"}
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    className="hidden"
+                                                    onChange={(e) => handleUploadImage("logo", e.target.files?.[0])}
+                                                    disabled={isUploadingLogo || isUploadingCover}
+                                                />
+                                            </label>
+                                        )}
+                                    </div>
+                                    <div className="space-y-2">
+                                        <Label className="text-amber-900">Cover Image</Label>
+                                        {createdOrg.cover_image ? (
+                                            <div className="flex items-center gap-2 text-[#00bf63] text-sm font-medium">
+                                                <CheckCircle2 className="w-4 h-4" /> Cover uploaded
+                                            </div>
+                                        ) : (
+                                            <label className="flex items-center justify-center gap-2 cursor-pointer border-2 border-dashed border-amber-300 rounded-lg py-4 px-3 hover:bg-amber-100 transition-colors text-sm font-medium text-amber-800">
+                                                {isUploadingCover ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                                                {isUploadingCover ? "Uploading..." : "Upload Cover"}
+                                                <input
+                                                    type="file"
+                                                    accept="image/*"
+                                                    className="hidden"
+                                                    onChange={(e) => handleUploadImage("cover_image", e.target.files?.[0])}
+                                                    disabled={isUploadingLogo || isUploadingCover}
+                                                />
+                                            </label>
+                                        )}
+                                    </div>
+                                </div>
+                            </div>
+                        )}
 
                         {createdOrg.contact_email && (
                             <div className="bg-blue-50 border border-blue-200 rounded-xl p-6">
