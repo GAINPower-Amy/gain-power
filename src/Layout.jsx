@@ -2,6 +2,7 @@ import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
 import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import AIChatWidget from "@/components/shared/AIChatWidget";
@@ -71,75 +72,70 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout({ children, currentPageName }) {
-  const [user, setUser] = useState(null);
-  const [isAuth, setIsAuth] = useState(false);
-  const [isCheckingAuth, setIsCheckingAuth] = useState(true);
+  const { user, isAuthenticated: isAuth } = useAuth();
+  const [isCheckingProfile, setIsCheckingProfile] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
   const searchRef = useRef(null);
 
+  const PUBLIC_PAGES = [
+    "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
+    "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
+    "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
+    "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
+    "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
+    "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
+    "ThoughtLeadership", "ThoughtLeadershipDetail",
+    "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
+    "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
+    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
+  ];
+
   useEffect(() => {
-    (async () => {
-      setIsCheckingAuth(true);
-      const authenticated = await base44.auth.isAuthenticated();
-      setIsAuth(authenticated);
-      if (authenticated) {
-        const me = await base44.auth.me();
-        setUser(me);
-        // Gate: check if user has an approved MemberProfile
-        const PUBLIC_PAGES = [
-          "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
-          "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
-          "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
-          "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
-          "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
-          "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
-          "ThoughtLeadership", "ThoughtLeadershipDetail",
-          "DigitalMarketplace", "DigitalResourceDetail",
-          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
-        ];
-        if (!PUBLIC_PAGES.includes(currentPageName) && me.role !== 'admin') {
-          // Check for bypass code in localStorage
-          const bypassCode = localStorage.getItem("gainpower_bypass_code");
-          if (!bypassCode) {
-            const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email }, null, 1);
-            const profile = profiles[0];
-            
-            if (!profile && currentPageName !== "Apply") {
-              navigate("/Apply");
-              setIsCheckingAuth(false);
-              return;
-            } else if (profile && profile.status === "pending_approval" && currentPageName !== "PendingApproval") {
-              navigate("/PendingApproval");
-              setIsCheckingAuth(false);
-              return;
-            }
-          }
-        }
-      } else {
-        const PUBLIC_PAGES = [
-          "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
-          "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
-          "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
-          "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
-          "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
-          "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
-          "ThoughtLeadership", "ThoughtLeadershipDetail",
-          "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
-          "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-          "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
-        ];
-        if (!PUBLIC_PAGES.includes(currentPageName)) {
-          base44.auth.redirectToLogin(window.location.href);
-          return; // Stop checking/rendering
-        }
+    // Not authenticated — redirect if on a protected page
+    if (!isAuth || !user) {
+      if (!isAuth && !PUBLIC_PAGES.includes(currentPageName)) {
+        base44.auth.redirectToLogin(window.location.href);
+        return;
       }
-      setIsCheckingAuth(false);
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    // Authenticated — skip profile gate for admins and public pages
+    if (user.role === 'admin' || PUBLIC_PAGES.includes(currentPageName)) {
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    // Check for bypass code
+    const bypassCode = localStorage.getItem("gainpower_bypass_code");
+    if (bypassCode) {
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
+        const profile = profiles[0];
+        if (cancelled) return;
+        if (!profile && currentPageName !== "Apply") {
+          navigate("/Apply");
+        } else if (profile && profile.status === "pending_approval" && currentPageName !== "PendingApproval") {
+          navigate("/PendingApproval");
+        }
+      } catch (e) {
+        // ignore profile check errors
+      }
+      if (!cancelled) setIsCheckingProfile(false);
     })();
-  }, [currentPageName]);
+
+    return () => { cancelled = true; };
+  }, [currentPageName, isAuth, user, navigate]);
 
   useEffect(() => {
     if (searchOpen && searchRef.current) searchRef.current.focus();
@@ -653,7 +649,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Main Content */}
       <main className="pb-14 lg:pb-0">
-        {isCheckingAuth && currentPageName !== "Home" ? (
+        {isCheckingProfile && currentPageName !== "Home" ? (
           <div className="flex items-center justify-center min-h-[50vh]">
             <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
           </div>
