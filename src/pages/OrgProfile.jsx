@@ -78,6 +78,8 @@ const LEGAL_STRUCTURE_LABELS = {
   "other": "Other",
 };
 
+const DEFAULT_COVER = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop";
+
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
   values_reproductive_freedom: "Reproductive Freedom",
@@ -403,9 +405,7 @@ export default function OrgProfile() {
       />
       {/* Cover */}
       <div className="h-48 md:h-64 bg-black/5 relative">
-        {org.cover_image && (
-          <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
-        )}
+        <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover" />
         {paid && (
           <div className="absolute top-4 right-4 bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
             <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" /> Premium Member

@@ -36,6 +36,8 @@ const ORG_TYPE_LABELS = {
   other: "Other",
 };
 
+const DEFAULT_COVER = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop";
+
 export default function OrgCard({ org, showDonate = false, onTagClick }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
@@ -224,11 +226,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
       <Link to={`/org/${org.slug || org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
-          {org.cover_image ? (
-            <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full bg-gradient-to-br from-black/5 to-black/10" />
-          )}
+          <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover" />
           <div className="absolute top-3 right-3 flex gap-2">
             {org.membership_plan && org.membership_plan !== "none" && (
               <span className="text-[10px] font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
