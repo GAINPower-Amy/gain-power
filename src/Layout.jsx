@@ -642,6 +642,46 @@ export default function Layout({ children, currentPageName }) {
                   </Link>
                 )
               )}
+
+              {isAuth && (
+                <>
+                  <div className="pt-3 border-t border-black/5">
+                    <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Individuals</p>
+                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Update Profile</Link>
+                    <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Allies</Link>
+                    <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Coaching</Link>
+                    <Link to="/Jobs" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find a Campaign</Link>
+                    <Link to="/LearningDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Level Up Skills</Link>
+                  </div>
+                  <div>
+                    <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
+                    <Link to="/DirectoryConsultants" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
+                    <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
+                    <Link to="/ProcurementProjects" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Procurement Projects</Link>
+                    <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Manage Organization</Link>
+                    <Link to="/JobProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Post a Job</Link>
+                    <Link to="/RateSheet" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Pricing &amp; Plans</Link>
+                    <Link to="/WhyListYourOrg" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Why Join GAIN?</Link>
+                    <Link to="/Apply?intent=org" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Create an Organization Page</Link>
+                  </div>
+                  <div className="pt-3 border-t border-black/5">
+                    <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">My Account</p>
+                    <Link to="/UserDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Dashboard</Link>
+                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Profile &amp; Bookmarks</Link>
+                    <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Network</Link>
+                    <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Sessions &amp; Advising</Link>
+                    <Link to="/MyDigitalProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Tools &amp; Resources</Link>
+                    <Link to="/MembershipManagement" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Membership</Link>
+                    <Link to="/MyTickets" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Tickets</Link>
+                    <Link to="/Referral" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Refer &amp; Earn</Link>
+                    <Link to="/UserSettings" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Settings</Link>
+                    {isAdmin && (
+                      <Link to="/AdminDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-blue-600 font-semibold hover:bg-black/5 rounded-lg pl-6">Admin Dashboard</Link>
+                    )}
+                    <button onClick={() => base44.auth.logout()} className="block w-full text-left px-3 py-2 text-sm text-red-500 font-semibold hover:bg-black/5 rounded-lg pl-6">Sign Out</button>
+                  </div>
+                </>
+              )}
             </nav>
           </div>
         )}
