@@ -5,23 +5,27 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
+import { useAuthAction } from "@/hooks/useAuthAction";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
+  const requireAuth = useAuthAction();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setSending(true);
-    await base44.integrations.Core.SendEmail({
-      to: "info@gainpower.org",
-      subject: `Contact Form: ${form.name}`,
-      body: `From: ${form.name} (${form.email})\n\n${form.message}`,
+    requireAuth(async () => {
+      setSending(true);
+      await base44.integrations.Core.SendEmail({
+        to: "info@gainpower.org",
+        subject: `Contact Form: ${form.name}`,
+        body: `From: ${form.name} (${form.email})\n\n${form.message}`,
+      });
+      toast.success("Message sent! We'll get back to you soon.");
+      setForm({ name: "", email: "", message: "" });
+      setSending(false);
     });
-    toast.success("Message sent! We'll get back to you soon.");
-    setForm({ name: "", email: "", message: "" });
-    setSending(false);
   };
 
   return (

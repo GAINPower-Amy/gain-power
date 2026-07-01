@@ -135,9 +135,11 @@ const PUBLIC_PAGE_KEYS = new Set(['About', 'Contact', 'Directory', 'Events', 'Ho
 
 const PUBLIC_PATHS = new Set([
   '/join', '/jobs', '/events', '/directory', '/directoryconsultants',
-  '/directorynonprofits', '/awards', '/awardwinners', '/about', '/contact',
-  '/honorarycouncil', '/thoughtleadership', '/democracyactivistsnews',
-  '/cookiepolicy', '/help', '/deck', '/ecosystemmap', '/register',
+  '/directory/nonprofits', '/directorynonprofits', '/awards', '/award-winners',
+  '/awardwinners', '/about', '/contact', '/honorary-council', '/honorarycouncil',
+  '/thought-leadership', '/thoughtleadership', '/democracy-activists-news',
+  '/democracyactivistsnews', '/cookie-policy', '/cookiepolicy', '/help', '/deck',
+  '/ecosystem-map', '/ecosystemmap', '/register',
 ]);
 
 const AuthenticatedApp = () => {
@@ -188,6 +190,16 @@ const AuthenticatedApp = () => {
       <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
       <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
 
+      {/* Dash-case public aliases */}
+      <Route path="/directory/consultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
+      <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
+      <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
+      <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
+      <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
+      <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
+      <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
+
       {/* Protected routes — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/" element={
@@ -210,11 +222,6 @@ const AuthenticatedApp = () => {
         <Route path="/Programs/RootsCamp" element={
           <LayoutWrapper currentPageName="ProgramRootsCamp">
             {Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/ThoughtLeadership" element={
-          <LayoutWrapper currentPageName="ThoughtLeadership">
-            <ThoughtLeadership />
           </LayoutWrapper>
         } />
         <Route path="/ThoughtLeadershipDetail" element={
@@ -277,24 +284,9 @@ const AuthenticatedApp = () => {
             {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
-        <Route path="/Directory" element={
-          <LayoutWrapper currentPageName="Directory">
-            <Directory />
-          </LayoutWrapper>
-        } />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
-          </LayoutWrapper>
-        } />
-        <Route path="/DirectoryNonprofits" element={
-          <LayoutWrapper currentPageName="DirectoryNonprofits">
-            <DirectoryNonprofits />
-          </LayoutWrapper>
-        } />
-        <Route path="/DirectoryConsultants" element={
-          <LayoutWrapper currentPageName="DirectoryConsultants">
-            <DirectoryConsultants />
           </LayoutWrapper>
         } />
         <Route path="/ConsultantCompare" element={
@@ -352,11 +344,6 @@ const AuthenticatedApp = () => {
             <AdminPolls />
           </LayoutWrapper>
         } />
-        <Route path="/Awards" element={
-          <LayoutWrapper currentPageName="Awards">
-            <Awards />
-          </LayoutWrapper>
-        } />
         <Route path="/AwardNominate" element={
           <LayoutWrapper currentPageName="AwardNominate">
             <AwardNominate />
@@ -367,19 +354,9 @@ const AuthenticatedApp = () => {
             <AwardVote />
           </LayoutWrapper>
         } />
-        <Route path="/AwardWinners" element={
-          <LayoutWrapper currentPageName="AwardWinners">
-            <AwardWinners />
-          </LayoutWrapper>
-        } />
         <Route path="/AdminAwards" element={
           <LayoutWrapper currentPageName="AdminAwards">
             <AdminAwards />
-          </LayoutWrapper>
-        } />
-        <Route path="/Help" element={
-          <LayoutWrapper currentPageName="Help">
-            <Help />
           </LayoutWrapper>
         } />
         <Route path="/MyTickets" element={
@@ -531,11 +508,6 @@ const AuthenticatedApp = () => {
             <SubmitTestimonial />
           </LayoutWrapper>
         } />
-        <Route path="/CookiePolicy" element={
-          <LayoutWrapper currentPageName="CookiePolicy">
-            <CookiePolicy />
-          </LayoutWrapper>
-        } />
         <Route path="/WinnersGallery" element={
           <LayoutWrapper currentPageName="WinnersGallery">
             <WinnersGallery />
@@ -637,12 +609,6 @@ const AuthenticatedApp = () => {
             <AddToHomeScreen />
           </LayoutWrapper>
         } />
-        <Route path="/DemocracyActivistsNews" element={
-          <LayoutWrapper currentPageName="DemocracyActivistsNews">
-            <DemocracyActivistsNews />
-          </LayoutWrapper>
-        } />
-
         <Route path="/LinkedInAgent" element={
           <LayoutWrapper currentPageName="LinkedInAgent">
             <LinkedInAgent />
@@ -738,21 +704,6 @@ const AuthenticatedApp = () => {
         <Route path="/MySessions" element={
           <LayoutWrapper currentPageName="MySessions">
             <MySessions />
-          </LayoutWrapper>
-        } />
-        <Route path="/EcosystemMap" element={
-          <LayoutWrapper currentPageName="EcosystemMap">
-            <EcosystemMap />
-          </LayoutWrapper>
-        } />
-        <Route path="/deck" element={
-          <LayoutWrapper currentPageName="Deck">
-            <Deck />
-          </LayoutWrapper>
-        } />
-        <Route path="/Deck" element={
-          <LayoutWrapper currentPageName="Deck">
-            <Deck />
           </LayoutWrapper>
         } />
         <Route path="/AdminOrgCompleteness" element={

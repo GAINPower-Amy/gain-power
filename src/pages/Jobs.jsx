@@ -5,6 +5,7 @@ import { Briefcase, MapPin, Building2, ExternalLink, Search, Lock } from "lucide
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
+import { useAuthAction } from "@/hooks/useAuthAction";
 import { createPageUrl } from "../utils";
 
 import JobAlertModal from "../components/jobs/JobAlertModal";
@@ -96,6 +97,7 @@ export default function Jobs() {
   const [selectedSalaries, setSelectedSalaries] = useState([]);
   const [isAlertModalOpen, setIsAlertModalOpen] = useState(false);
   const [user, setUser] = useState(null);
+  const requireAuth = useAuthAction();
 
   const toggleLocation = (val) => setSelectedLocations((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
   const toggleEmploymentType = (val) => setSelectedEmploymentTypes((p) => p.includes(val) ? p.filter((x) => x !== val) : [...p, val]);
@@ -263,7 +265,7 @@ export default function Jobs() {
         <div className="hidden lg:flex absolute top-6 right-6 gap-3 z-20">
           <Button 
             variant="outline" 
-            onClick={() => setIsAlertModalOpen(true)}
+            onClick={() => requireAuth(() => setIsAlertModalOpen(true))}
             className="gap-2 bg-black/20 backdrop-blur-md text-white border-white/20 hover:bg-white/20 hover:text-white"
           >
             <Bell className="w-4 h-4" /> Create Job Alert

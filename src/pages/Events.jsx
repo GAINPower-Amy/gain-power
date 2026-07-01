@@ -1,4 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Search, SlidersHorizontal, X, Calendar, List } from "lucide-react";
@@ -8,10 +8,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import EventCard from "../components/shared/EventCard";
 
 export default function Events() {
-  useEffect(() => {
-    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
-  }, []);
-
   const [viewMode, setViewMode] = useState("list");
   const [search, setSearch] = useState("");
   const [locType, setLocType] = useState("all");
