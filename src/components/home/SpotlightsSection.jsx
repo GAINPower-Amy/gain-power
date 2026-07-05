@@ -44,7 +44,7 @@ export default function SpotlightsSection() {
           <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Member Spotlights</h2>
         </div>
         <Link
-          to={createPageUrl("SubmitSpotlight")}
+          to="/shareyourstory"
           className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
         >
           Share Your Story <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
@@ -117,7 +117,7 @@ export default function SpotlightsSection() {
           ))}
 
           {/* CTA */}
-          <Link to={createPageUrl("SubmitSpotlight")} className="flex items-center justify-center gap-2 border-2 border-dashed border-black/15 rounded-xl p-4 text-xs font-bold uppercase tracking-wider text-black/30 hover:border-[#eb00b0]/40 hover:text-[#eb00b0] transition-colors">
+          <Link to="/shareyourstory" className="flex items-center justify-center gap-2 border-2 border-dashed border-black/15 rounded-xl p-4 text-xs font-bold uppercase tracking-wider text-black/30 hover:border-[#eb00b0]/40 hover:text-[#eb00b0] transition-colors">
             <Star className="w-4 h-4" /> Share Your Story
           </Link>
         </div>

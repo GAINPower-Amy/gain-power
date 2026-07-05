@@ -8,6 +8,7 @@ import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
 import SpotlightsSection from '@/components/home/SpotlightsSection';
+import ShareStoryCTA from '@/components/home/ShareStoryCTA';
 import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
 import Walkthrough from '@/components/shared/Walkthrough';
@@ -299,6 +300,9 @@ export default function Home() {
 
       {/* MEMBER SPOTLIGHTS (success stories) */}
       <SpotlightsSection />
+
+      {/* PERSISTENT CTA — always visible */}
+      <ShareStoryCTA />
 
       {/* TRENDING CONVERSATIONS */}
       <TrendingConversations />

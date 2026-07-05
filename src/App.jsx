@@ -339,6 +339,11 @@ const AuthenticatedApp = () => {
             <SubmitSpotlight />
           </LayoutWrapper>
         } />
+        <Route path="/shareyourstory" element={
+          <LayoutWrapper currentPageName="SubmitSpotlight">
+            <SubmitSpotlight />
+          </LayoutWrapper>
+        } />
         <Route path="/AdminPolls" element={
           <LayoutWrapper currentPageName="AdminPolls">
             <AdminPolls />
