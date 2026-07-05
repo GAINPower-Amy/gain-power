@@ -47,9 +47,6 @@
           "data.endorsed_user_email": "{{user.email}}"
         },
         {
-          "data.status": "approved"
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
@@ -57,9 +54,16 @@
       ]
     },
     "update": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.endorsed_user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "delete": {
       "user_condition": {

@@ -3,7 +3,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { job_id, org_id } = await req.json();
+    const { job_id, org_id, event_type } = await req.json();
     if (!job_id) return Response.json({ error: 'Missing job_id' }, { status: 400 });
 
     // Capture user email if authenticated (logged-out views still count)
@@ -17,7 +17,7 @@ Deno.serve(async (req) => {
 
     await base44.asServiceRole.entities.OrgAnalyticsEvent.create({
       org_id: org_id || null,
-      event_type: 'job_view',
+      event_type: event_type || 'job_view',
       target_id: job_id,
       user_email,
     });

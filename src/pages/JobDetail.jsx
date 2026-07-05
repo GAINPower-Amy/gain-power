@@ -293,11 +293,17 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
 
       <div className="flex gap-3 mb-8">
         {applyUrl ? (
-          <a href={applyUrl.includes("@") ? `mailto:${applyUrl}` : applyUrl} target="_blank" rel="noopener noreferrer">
-            <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
-              <ExternalLink className="w-4 h-4 mr-2" /> Apply Now
-            </Button>
-          </a>
+          <Button
+            className="bg-black text-white hover:bg-black/80 rounded-full px-6"
+            onClick={() => {
+              if (!user) return base44.auth.redirectToLogin(window.location.href);
+              base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id, event_type: 'job_apply_click' }).catch(() => {});
+              const dest = applyUrl.includes("@") ? `mailto:${applyUrl}` : applyUrl;
+              window.open(dest, "_blank", "noopener,noreferrer");
+            }}
+          >
+            <ExternalLink className="w-4 h-4 mr-2" /> Apply Now
+          </Button>
         ) : (
           <div className="flex gap-2">
             {user && memberProfile?.resume_url ? (
