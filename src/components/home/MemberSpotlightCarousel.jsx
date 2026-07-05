@@ -2,7 +2,7 @@ import React, { useState, useEffect, useCallback } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { ChevronLeft, ChevronRight, MessageSquare, Award, Clock, Sparkles, Pause, Play } from "lucide-react";
+import { ChevronLeft, ChevronRight, MessageSquare, Clock, Sparkles, Pause, Play } from "lucide-react";
 
 function timeSince(date) {
   const diff = Date.now() - new Date(date).getTime();
@@ -41,27 +41,14 @@ export default function MemberSpotlightCarousel() {
     staleTime: 60000,
   });
 
-  const { data: nominations = [] } = useQuery({
-    queryKey: ["member-spotlight-nominations"],
-    queryFn: () => base44.entities.AwardNomination.filter(
-      { status: "approved" },
-      "-created_date",
-      50
-    ),
-    staleTime: 60000,
-  });
-
   const getMemberActivity = useCallback((email) => {
     const posts = memberPosts.filter(p => p.author_email === email).length;
-    const noms = nominations.filter(n =>
-      (n.nominee_email === email || n.nominator_email === email) && n.status === "approved"
-    ).length;
-    return { posts, nominations: noms };
-  }, [memberPosts, nominations]);
+    return { posts };
+  }, [memberPosts]);
 
   const activeProfiles = profiles.filter(p => {
     const activity = getMemberActivity(p.user_email);
-    return activity.posts > 0 || activity.nominations > 0;
+    return activity.posts > 0;
   });
 
   useEffect(() => {
@@ -167,12 +154,7 @@ export default function MemberSpotlightCarousel() {
                     {activity.posts} post{activity.posts !== 1 ? "s" : ""}
                   </div>
                 )}
-                {activity.nominations > 0 && (
-                  <div className="flex items-center gap-1.5 text-xs font-semibold text-black/50 bg-black/5 rounded-full px-3 py-1.5">
-                    <Award className="w-3 h-3 text-[#f59e0b]" />
-                    {activity.nominations} nom{nominations !== 1 ? "s" : ""}
-                  </div>
-                )}
+
                 {member.last_active_date && (
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-black/50 bg-black/5 rounded-full px-3 py-1.5">
                     <Clock className="w-3 h-3 text-[#bffa30]" />
@@ -230,7 +212,7 @@ export default function MemberSpotlightCarousel() {
             {/* Recent Contributions */}
             <div>
               <h4 className="text-[10px] font-black uppercase tracking-widest text-black/30 mb-3">Recent Contributions</h4>
-              {activity.posts === 0 && activity.nominations === 0 ? (
+              {activity.posts === 0 ? (
                 <p className="text-sm text-black/30 italic">No recent public contributions yet.</p>
               ) : (
                 <div className="space-y-2">
@@ -250,22 +232,7 @@ export default function MemberSpotlightCarousel() {
                       </div>
                     </Link>
                   )}
-                  {activity.nominations > 0 && (
-                    <Link
-                      to="/Awards"
-                      className="flex items-center gap-3 p-3 rounded-lg bg-black/[0.02] hover:bg-[#f59e0b]/5 transition-colors group"
-                    >
-                      <div className="w-8 h-8 rounded-lg bg-[#f59e0b]/10 flex items-center justify-center shrink-0">
-                        <Award className="w-4 h-4 text-[#f59e0b]" />
-                      </div>
-                      <div>
-                        <p className="text-sm font-semibold text-black group-hover:text-[#f59e0b] transition-colors">
-                          {activity.nominations} award nomination{activity.nominations !== 1 ? "s" : ""}
-                        </p>
-                        <p className="text-[11px] text-black/30">Participated in awards</p>
-                      </div>
-                    </Link>
-                  )}
+
                 </div>
               )}
             </div>

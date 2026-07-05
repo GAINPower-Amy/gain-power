@@ -59,7 +59,6 @@ const NAV_ITEMS = [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Video Hub & Masterclasses", path: "/VideoHub" },
     { label: "Trainings", path: "/LearningDashboard" },
-    { label: "Awards & Programs", path: "/Awards" },
     { label: "Resources Hub", path: "/Resources" }
   ]},
   { label: "Newsletters", children: [
@@ -742,7 +741,6 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Programs</h4>
               <div className="space-y-2">
-                <Link to="/Awards" className="block text-sm text-white/50 hover:text-white">Awards &amp; Programs</Link>
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>

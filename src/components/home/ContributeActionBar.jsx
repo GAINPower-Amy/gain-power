@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { MessageSquarePlus, Upload, Award } from "lucide-react";
+import { MessageSquarePlus, Upload } from "lucide-react";
 
 export default function ContributeActionBar() {
   return (
@@ -10,7 +10,7 @@ export default function ContributeActionBar() {
           <div className="w-2 h-2 rounded-full bg-[#eb00b0] animate-pulse" />
           <h2 className="text-sm font-black uppercase tracking-widest text-black/50">Contribute to our Democracy Professionals Community</h2>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <Link
             to="/ActivityFeed"
             className="flex items-center gap-3 p-4 rounded-xl bg-[#12ccf7]/10 border border-[#12ccf7]/20 hover:bg-[#12ccf7]/20 hover:border-[#12ccf7]/40 transition-all group"
@@ -35,18 +35,7 @@ export default function ContributeActionBar() {
               <p className="text-[11px] text-black/40 leading-tight mt-0.5">Share a tool, template, or guide with the community</p>
             </div>
           </Link>
-          <Link
-            to="/AwardNominate"
-            className="flex items-center gap-3 p-4 rounded-xl bg-[#eb00b0]/10 border border-[#eb00b0]/20 hover:bg-[#eb00b0]/20 hover:border-[#eb00b0]/40 transition-all group"
-          >
-            <div className="w-10 h-10 rounded-lg bg-[#eb00b0] flex items-center justify-center shrink-0">
-              <Award className="w-5 h-5 text-white" />
-            </div>
-            <div>
-              <h3 className="text-sm font-bold text-black group-hover:text-black/80">Nominate a Peer</h3>
-              <p className="text-[11px] text-black/40 leading-tight mt-0.5">Recognize someone doing great work in the movement</p>
-            </div>
-          </Link>
+
         </div>
       </div>
     </section>

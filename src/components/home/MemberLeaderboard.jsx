@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Crown, Medal, MessageSquare, Award as AwardIcon, TrendingUp } from "lucide-react";
+import { Crown, Medal, MessageSquare, TrendingUp } from "lucide-react";
 
 function daysAgo(date) {
   return Math.floor((Date.now() - new Date(date).getTime()) / 86400000);
@@ -29,33 +29,19 @@ export default function MemberLeaderboard() {
     staleTime: 90000,
   });
 
-  const { data: nominations = [] } = useQuery({
-    queryKey: ["member-leaderboard-nominations"],
-    queryFn: () => base44.entities.AwardNomination.filter(
-      { status: "approved" },
-      "-created_date",
-      80
-    ),
-    staleTime: 90000,
-  });
-
   if (isLoading && !profiles.length) return null;
 
   const scored = profiles.map(p => {
     const postCount = memberPosts.filter(mp => mp.author_email === p.user_email).length;
-    const nomCount = nominations.filter(
-      n => (n.nominee_email === p.user_email || n.nominator_email === p.user_email) && n.status === "approved"
-    ).length;
 
     const activeBonus = p.last_active_date ? Math.max(0, 5 - Math.floor(daysAgo(p.last_active_date) / 7)) : 0;
     const tagBonus = Math.min(3, Math.floor(((p.expertise_tags?.length || 0) + (p.interest_tags?.length || 0)) / 3));
 
-    const score = (postCount * 3) + (nomCount * 5) + activeBonus + tagBonus;
+    const score = (postCount * 3) + activeBonus + tagBonus;
 
     return {
       ...p,
       postCount,
-      nomCount,
       score,
     };
   })
@@ -82,7 +68,7 @@ export default function MemberLeaderboard() {
           </div>
         </div>
         <p className="text-[10px] font-bold uppercase tracking-wider text-black/20 mb-1 hidden sm:block">
-          Posts &amp; Nominations
+          Community Activity
         </p>
       </div>
 
@@ -121,11 +107,7 @@ export default function MemberLeaderboard() {
                     <MessageSquare className="w-3 h-3" /> {m.postCount}
                   </span>
                 )}
-                {m.nomCount > 0 && (
-                  <span className="flex items-center gap-1 text-[10px] font-semibold text-black/40">
-                    <AwardIcon className="w-3 h-3" /> {m.nomCount}
-                  </span>
-                )}
+
               </div>
             </Link>
           );
@@ -163,11 +145,7 @@ export default function MemberLeaderboard() {
                       <MessageSquare className="w-3 h-3" /> {m.postCount}
                     </span>
                   )}
-                  {m.nomCount > 0 && (
-                    <span className="flex items-center gap-1">
-                      <AwardIcon className="w-3 h-3" /> {m.nomCount}
-                    </span>
-                  )}
+
                 </div>
               </Link>
             ))}
