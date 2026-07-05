@@ -21,6 +21,7 @@ import ContributeActionBar from '@/components/home/ContributeActionBar';
 import TrendingConversations from '@/components/home/TrendingConversations';
 import MemberSpotlightCarousel from '@/components/home/MemberSpotlightCarousel';
 import MemberLeaderboard from '@/components/home/MemberLeaderboard';
+import MarketplaceTeaser from '@/components/home/MarketplaceTeaser';
 
 export default function Home() {
   const homeTourSteps = [
@@ -284,6 +285,9 @@ export default function Home() {
 
       {/* FEATURED STRIP */}
       <FeaturedStrip />
+
+      {/* MARKETPLACE TEASER */}
+      <MarketplaceTeaser />
 
       {/* TRENDING ORGANIZATIONS */}
       <TrendingOrgs />

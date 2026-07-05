@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { Home, Search, Briefcase, MessageSquare, User } from 'lucide-react';
+import { Home, Search, Briefcase, MessageSquare, User, Store } from 'lucide-react';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: Home },
   { path: '/Directory', label: 'Explore', icon: Search },
+  { path: '/GigMarketplace', label: 'Gigs', icon: Store },
   { path: '/Jobs', label: 'Jobs', icon: Briefcase },
-  { path: '/Messages', label: 'Messages', icon: MessageSquare },
   { path: '/CandidateProfile', label: 'Profile', icon: User },
 ];
 
