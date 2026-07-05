@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight } from 'lucide-react';
 
-const WELCOME_VIDEO_URL = "https://media.base44.com/videos/public/698df6f8e4033c78a98bc691/9c76b9c75_Welcome_Intro.mp4";
 const STORAGE_KEY = 'gainpower_welcome_video_seen';
 
 export default function WelcomeVideoModal() {
@@ -46,17 +45,7 @@ export default function WelcomeVideoModal() {
               <X className="w-4 h-4" />
             </button>
 
-            <div className="aspect-video bg-black">
-              <video
-                src={WELCOME_VIDEO_URL}
-                autoPlay
-                controls
-                playsInline
-                className="w-full h-full object-cover"
-              />
-            </div>
-
-            <div className="p-6 sm:p-8 text-center">
+            <div className="px-6 sm:px-10 pt-10 pb-8 text-center">
               <h2 className="text-white text-2xl font-black uppercase tracking-tight">
                 Welcome to GAIN Power
               </h2>
