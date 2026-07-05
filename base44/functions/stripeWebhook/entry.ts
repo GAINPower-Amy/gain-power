@@ -180,6 +180,32 @@ Deno.serve(async (req) => {
           console.log(`Added ${creditsNum} credits to ${user_email}`);
           await sendReceipt(user_email, `Payment Receipt: ${creditsNum} Boost Credits`, `${creditsNum} Boost Credits`, session.amount_total, session.id, [], `Thank you for your purchase! Your boost credits are now available.`);
         }
+      } else if (session.metadata?.type === 'gig_order') {
+        const { gig_id, gig_title, gig_slug, buyer_email, buyer_name, seller_email, seller_name, package_name, package_price, delivery_days, commission_rate, commission_amount, seller_payout, requirements } = session.metadata;
+
+        await base44.asServiceRole.entities.GigOrder.create({
+          gig_id, gig_title, gig_slug, buyer_email, buyer_name, seller_email, seller_name,
+          package_name,
+          package_price: parseFloat(package_price) || 0,
+          delivery_days: parseInt(delivery_days) || 7,
+          commission_rate: parseFloat(commission_rate) || 0.10,
+          commission_amount: parseFloat(commission_amount) || 0,
+          seller_payout: parseFloat(seller_payout) || 0,
+          total_price: (parseFloat(package_price) || 0) + (parseFloat(commission_amount) || 0),
+          requirements,
+          status: 'in_progress',
+          stripe_session_id: session.id
+        });
+
+        const gigForCount = await base44.asServiceRole.entities.Gig.get(gig_id);
+        if (gigForCount) {
+          await base44.asServiceRole.entities.Gig.update(gig_id, {
+            order_count: (gigForCount.order_count || 0) + 1
+          });
+        }
+
+        console.log(`Gig order created: ${gig_title} for ${buyer_email} from ${seller_email}`);
+        await sendReceipt(buyer_email, `Payment Receipt: ${gig_title}`, gig_title, session.amount_total, session.id, [{ label: 'Seller', value: seller_name }, { label: 'Package', value: package_name }], `Thank you for your order! Your gig is now in progress. The seller has been notified.`);
       }
     }
 

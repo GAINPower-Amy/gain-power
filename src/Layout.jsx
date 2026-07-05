@@ -49,6 +49,12 @@ const NAV_ITEMS = [
     { label: "AI Resume Review", path: "/ResumeReview" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
+  { label: "Marketplace", children: [
+    { label: "Browse Gigs", path: "/GigMarketplace" },
+    { label: "Sell on GAIN", path: "/GigCreate" },
+    { label: "My Orders", path: "/MyGigOrders" },
+    { label: "Manage Gigs", path: "/GigManage" }
+  ]},
   { label: "Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
     { label: "Video Hub & Masterclasses", path: "/VideoHub" },
@@ -92,7 +98,8 @@ export default function Layout({ children, currentPageName }) {
     "ThoughtLeadership", "ThoughtLeadershipDetail",
     "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
     "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory"
+    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory",
+    "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders"
   ];
 
   useEffect(() => {
@@ -654,6 +661,8 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Coaching</Link>
                     <Link to="/Jobs" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find a Campaign</Link>
                     <Link to="/LearningDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Level Up Skills</Link>
+                    <Link to="/GigMarketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Freelance Marketplace</Link>
+                    <Link to="/GigCreate" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Sell on GAIN</Link>
                   </div>
                   <div>
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
@@ -727,6 +736,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
                 <Link to="/Events" className="block text-sm text-white/50 hover:text-white">Events</Link>
                 <Link to="/Posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
+                <Link to="/GigMarketplace" className="block text-sm text-white/50 hover:text-white">Freelance Marketplace</Link>
               </div>
             </div>
             <div>

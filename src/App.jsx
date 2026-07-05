@@ -123,6 +123,11 @@ import Waitlist from './pages/Waitlist';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
+import GigMarketplace from './pages/GigMarketplace';
+import GigDetail from './pages/GigDetail';
+import GigCreate from './pages/GigCreate';
+import GigManage from './pages/GigManage';
+import MyGigOrders from './pages/MyGigOrders';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -741,6 +746,31 @@ const AuthenticatedApp = () => {
         <Route path="/AdminContentTemplates" element={
           <LayoutWrapper currentPageName="AdminContentTemplates">
             <AdminContentTemplates />
+          </LayoutWrapper>
+        } />
+        <Route path="/GigMarketplace" element={
+          <LayoutWrapper currentPageName="GigMarketplace">
+            <GigMarketplace />
+          </LayoutWrapper>
+        } />
+        <Route path="/gig/:slug" element={
+          <LayoutWrapper currentPageName="GigDetail">
+            <GigDetail />
+          </LayoutWrapper>
+        } />
+        <Route path="/GigCreate" element={
+          <LayoutWrapper currentPageName="GigCreate">
+            <GigCreate />
+          </LayoutWrapper>
+        } />
+        <Route path="/GigManage" element={
+          <LayoutWrapper currentPageName="GigManage">
+            <GigManage />
+          </LayoutWrapper>
+        } />
+        <Route path="/MyGigOrders" element={
+          <LayoutWrapper currentPageName="MyGigOrders">
+            <MyGigOrders />
           </LayoutWrapper>
         } />
         <Route path="*" element={<PageNotFound />} />
