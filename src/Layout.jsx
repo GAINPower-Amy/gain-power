@@ -7,6 +7,7 @@ import MessageNotificationBell from "@/components/messages/MessageNotificationBe
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
+import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import NotificationBell from "@/components/shared/NotificationBell";
 import GlobalSearch from "@/components/search/GlobalSearch";
@@ -64,6 +65,7 @@ const NAV_ITEMS = [
     { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
   ]},
   { label: "About", children: [
+    { label: "Our Story", path: "/our-story" },
     { label: "About GAIN Power", path: "/About" },
     { label: "Help Center", path: "/Help" },
     { label: "Contact Us", path: "/Contact" },
@@ -90,7 +92,7 @@ export default function Layout({ children, currentPageName }) {
     "ThoughtLeadership", "ThoughtLeadershipDetail",
     "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
     "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist"
+    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory"
   ];
 
   useEffect(() => {
@@ -700,6 +702,7 @@ export default function Layout({ children, currentPageName }) {
 
       <AIChatWidget />
       <FeedbackWidget />
+      <WelcomeVideoModal />
       <MobileBottomNav />
 
       {/* Footer */}

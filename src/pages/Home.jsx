@@ -508,6 +508,23 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      {/* OUR STORY TEASER */}
+      <section className="relative bg-black text-white py-24 overflow-hidden">
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#144fd9]/10 to-[#eb00b0]/20" />
+        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
+          <p className="text-[#12ccf7] text-xs font-bold tracking-[0.3em] uppercase mb-6">Why GAIN Power Exists</p>
+          <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-6">
+            We power the people who power democracy.
+          </h2>
+          <p className="text-white/60 text-lg mb-10 max-w-xl mx-auto">
+            The story behind a leadership network built for everyone who refuses to sit this out.
+          </p>
+          <Link to="/our-story" className="inline-flex items-center gap-2 bg-white text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/90 transition-colors">
+            Experience Our Story <ArrowRight className="w-4 h-4" />
+          </Link>
+        </div>
+      </section>
     </div>
   );
 }

@@ -115,6 +115,7 @@ import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
 import Deck from './pages/Deck';
+import OurStory from './pages/OurStory';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
 import Resources from './pages/Resources';
@@ -139,7 +140,7 @@ const PUBLIC_PATHS = new Set([
   '/awardwinners', '/about', '/contact', '/honorary-council', '/honorarycouncil',
   '/thought-leadership', '/thoughtleadership', '/democracy-activists-news',
   '/democracyactivistsnews', '/cookie-policy', '/cookiepolicy', '/help', '/deck',
-  '/ecosystem-map', '/ecosystemmap', '/register',
+  '/ecosystem-map', '/ecosystemmap', '/register', '/our-story',
 ]);
 
 const AuthenticatedApp = () => {
@@ -189,6 +190,7 @@ const AuthenticatedApp = () => {
       <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
       <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
       <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
+      <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
 
       {/* Dash-case public aliases */}
       <Route path="/directory/consultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
