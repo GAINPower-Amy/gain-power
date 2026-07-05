@@ -30,7 +30,22 @@ Deno.serve(async (req) => {
     } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       const base44 = createClientFromRequest(req);
-      
+
+      const sendReceipt = async (email, subject, itemName, amountCents, transactionId, extraFields = [], intro = 'Thank you for your payment!') => {
+        if (!email) { console.log('Receipt skipped — no email'); return; }
+        const formattedAmount = `$${(amountCents / 100).toFixed(2)}`;
+        const extraRows = extraFields.map(f =>
+          `<div class="receipt-item"><span><strong>${f.label}:</strong></span><span>${f.value}</span></div>`
+        ).join('');
+        const emailBody = `<!DOCTYPE html>
+<html>
+<head><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#000;color:#fff;padding:20px;border-radius:8px 8px 0 0}.content{border:1px solid #ddd;border-top:none;padding:30px}.receipt-item{display:flex;justify-content:space-between;margin:15px 0}.total{border-top:2px solid #ddd;padding-top:15px;margin-top:20px;font-weight:bold;font-size:18px}.footer{color:#666;font-size:12px;margin-top:30px}</style></head>
+<body><div class="container"><div class="header"><h1 style="margin:0">Payment Receipt</h1><p style="margin:5px 0 0 0;font-size:14px;opacity:0.9">GAIN Power</p></div><div class="content"><p>${intro}</p><div style="background:#f5f5f5;padding:20px;border-radius:6px;margin:20px 0"><div class="receipt-item"><span><strong>Item:</strong></span><span>${itemName}</span></div>${extraRows}<div class="receipt-item"><span><strong>Transaction ID:</strong></span><span style="font-family:monospace;font-size:12px">${transactionId}</span></div><div class="total" style="display:flex;justify-content:space-between"><span>Total</span><span>${formattedAmount}</span></div></div><div class="footer"><p>Questions? Contact us at support@gainpower.org</p><p>&copy; 2026 GAIN Power. All rights reserved.</p></div></div></div></body>
+</html>`;
+        await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject, body: emailBody, from_name: 'GAIN Power' });
+      };
+      const customerEmail = session.customer_details?.email || session.customer_email;
+
       if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
         
@@ -58,6 +73,8 @@ Deno.serve(async (req) => {
           ...benefits
         });
         console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
+        const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+        await sendReceipt(customerEmail, `Payment Receipt: Organization Membership - ${tierLabel} Tier`, `Organization Membership - ${tierLabel} Tier (Monthly Subscription)`, session.amount_total, session.id, [{ label: 'Plan', value: `${tierLabel} Tier` }, { label: 'Billing', value: 'Monthly' }], `Thank you for upgrading to the ${tierLabel} Tier! Your organization is now live on GAIN Power.`);
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
         const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);
@@ -72,6 +89,7 @@ Deno.serve(async (req) => {
           stripe_session_id: session.id
         });
         console.log(`Digital resource ${resource_id} purchased by ${buyer_email}`);
+        await sendReceipt(buyer_email, `Payment Receipt: ${resource.title}`, resource.title, session.amount_total, session.id, [{ label: 'Creator', value: creator_email }], `Thank you for your purchase! Your digital resource is now available.`);
       } else if (session.metadata?.type === 'event_ticket') {
         const { event_id, ticket_type_id, ticket_type_name, ticket_price, buyer_email, buyer_name } = session.metadata;
         const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
@@ -115,6 +133,8 @@ Deno.serve(async (req) => {
           });
         }
         console.log(`Ticket for event ${event_id} purchased by ${buyer_email}`);
+        const eventForReceipt = await base44.asServiceRole.entities.Event.get(event_id);
+        await sendReceipt(buyer_email, `Payment Receipt: Event Ticket`, `Ticket: ${ticket_type_name} - ${eventForReceipt?.title || 'Event'}`, session.amount_total, session.id, [{ label: 'Event', value: eventForReceipt?.title || 'Event' }, { label: 'Ticket Type', value: ticket_type_name }, { label: 'Confirmation Code', value: confCode }], `Thank you for your purchase! Your event ticket is confirmed.`);
       } else if (session.metadata?.type === 'feature_job') {
         const { job_id } = session.metadata;
         if (job_id) {
@@ -122,6 +142,7 @@ Deno.serve(async (req) => {
             featured: true
           });
           console.log(`Job ${job_id} featured`);
+          await sendReceipt(customerEmail, `Payment Receipt: Feature Job Listing`, 'Feature Job Listing', session.amount_total, session.id, [], `Thank you for your payment! Your job is now featured on GAIN Power.`);
         }
       } else if (session.metadata?.type === 'job_order') {
         const { org_id, product_id } = session.metadata;
@@ -157,6 +178,7 @@ Deno.serve(async (req) => {
             stripe_session_id: session.id
           });
           console.log(`Added ${creditsNum} credits to ${user_email}`);
+          await sendReceipt(user_email, `Payment Receipt: ${creditsNum} Boost Credits`, `${creditsNum} Boost Credits`, session.amount_total, session.id, [], `Thank you for your purchase! Your boost credits are now available.`);
         }
       }
     }
