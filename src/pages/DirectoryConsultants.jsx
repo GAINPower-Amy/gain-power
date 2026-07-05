@@ -360,7 +360,7 @@ export default function DirectoryConsultants() {
               </Button>
             </Link>
             <Button onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
-              Browse Directory
+              Browse Network
             </Button>
           </div>
         </div>

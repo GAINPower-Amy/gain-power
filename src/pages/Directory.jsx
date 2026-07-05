@@ -658,7 +658,7 @@ export default function Directory() {
                     <div className="w-14 h-14 bg-[#144fd9] text-white rounded-full flex items-center justify-center mx-auto mb-4 shadow-lg">
                       <Lock className="w-6 h-6" />
                     </div>
-                    <h3 className="text-2xl font-bold mb-2">Unlock the Full Directory</h3>
+                    <h3 className="text-2xl font-bold mb-2">Unlock the Full Organization Network</h3>
                     <p className="text-sm text-black/70 mb-6 max-w-sm mx-auto">
                       Join the GAIN Power network for free to explore thousands of progressive organizations and consultants.
                     </p>

@@ -35,7 +35,7 @@ const NAV_ITEMS = [
     { label: "Events", path: "/Events" },
     { label: "Ecosystem Map", path: "/EcosystemMap" }
   ]},
-  { label: "Directory", children: [
+  { label: "Organization Network", children: [
     { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
     { label: "Nonprofits, PACs, and Party Committees", path: "/DirectoryNonprofits" },
     { label: "Candidate Campaigns", path: "/DirectoryCampaigns" }
@@ -720,7 +720,7 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Explore</h4>
               <div className="space-y-2">
-                <Link to="/DirectoryConsultants" className="block text-sm text-white/50 hover:text-white">Directory</Link>
+                <Link to="/DirectoryConsultants" className="block text-sm text-white/50 hover:text-white">Organization Network</Link>
                 <Link to="/Jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
                 <Link to="/Events" className="block text-sm text-white/50 hover:text-white">Events</Link>
                 <Link to="/Posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
