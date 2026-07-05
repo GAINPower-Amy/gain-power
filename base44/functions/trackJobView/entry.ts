@@ -16,7 +16,7 @@ Deno.serve(async (req) => {
     }
 
     await base44.asServiceRole.entities.OrgAnalyticsEvent.create({
-      org_id: org_id || null,
+      org_id: org_id || '',
       event_type: event_type || 'job_view',
       target_id: job_id,
       user_email,
