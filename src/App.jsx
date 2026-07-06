@@ -137,7 +137,7 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PAGE_KEYS = new Set(['About', 'Contact', 'Directory', 'Events', 'HonoraryCouncil', 'Jobs', 'Join', 'Deck']);
+const PUBLIC_PAGE_KEYS = new Set(['About', 'Contact', 'Directory', 'Events', 'HonoraryCouncil', 'Jobs', 'Join', 'Deck', 'Posts', 'People', 'ProgramCareerFairs', 'ProgramMPX', 'ProgramRootsCamp']);
 
 const PUBLIC_PATHS = new Set([
   '/join', '/jobs', '/events', '/directory', '/directoryconsultants',
@@ -146,6 +146,10 @@ const PUBLIC_PATHS = new Set([
   '/thought-leadership', '/thoughtleadership', '/democracy-activists-news',
   '/democracyactivistsnews', '/cookie-policy', '/cookiepolicy', '/help', '/deck',
   '/ecosystem-map', '/ecosystemmap', '/register', '/our-story',
+  '/posts', '/people', '/rootscamp', '/programs/rootscamp',
+  '/programcareerfairs', '/career-fairs', '/programmpx', '/employer-services',
+  '/pricing', '/rate-sheet', '/ratesheet', '/networking-guide',
+  '/whylistyourorg', '/why-list-your-org', '/directory/consultants',
 ]);
 
 const AuthenticatedApp = () => {
@@ -207,6 +211,24 @@ const AuthenticatedApp = () => {
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
       <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
 
+      {/* Public content pages — viewable without login (actions within remain gated) */}
+      <Route path="/Posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
+      <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
+      <Route path="/People" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/networking-guide" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/Programs/RootsCamp" element={<LayoutWrapper currentPageName="ProgramRootsCamp">{Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/rootscamp" element={<LayoutWrapper currentPageName="ProgramRootsCamp">{Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/ProgramCareerFairs" element={<LayoutWrapper currentPageName="ProgramCareerFairs">{Pages.ProgramCareerFairs ? <Pages.ProgramCareerFairs /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/career-fairs" element={<LayoutWrapper currentPageName="ProgramCareerFairs">{Pages.ProgramCareerFairs ? <Pages.ProgramCareerFairs /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/ProgramMPX" element={<LayoutWrapper currentPageName="ProgramMPX">{Pages.ProgramMPX ? <Pages.ProgramMPX /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/employer-services" element={<LayoutWrapper currentPageName="ProgramMPX">{Pages.ProgramMPX ? <Pages.ProgramMPX /> : <div>Loading...</div>}</LayoutWrapper>} />
+      <Route path="/Pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
+      <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
+      <Route path="/RateSheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
+      <Route path="/rate-sheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
+      <Route path="/WhyListYourOrg" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
+      <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
+
       {/* Protected routes — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/login" replace />} />}>
         <Route path="/" element={
@@ -226,11 +248,6 @@ const AuthenticatedApp = () => {
           />
         ))}
 
-        <Route path="/Programs/RootsCamp" element={
-          <LayoutWrapper currentPageName="ProgramRootsCamp">
-            {Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
         <Route path="/ThoughtLeadershipDetail" element={
           <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
             <ThoughtLeadershipDetail />
@@ -299,16 +316,6 @@ const AuthenticatedApp = () => {
         <Route path="/ConsultantCompare" element={
           <LayoutWrapper currentPageName="ConsultantCompare">
             <ConsultantCompare />
-          </LayoutWrapper>
-        } />
-        <Route path="/RateSheet" element={
-          <LayoutWrapper currentPageName="RateSheet">
-            <RateSheet />
-          </LayoutWrapper>
-        } />
-        <Route path="/WhyListYourOrg" element={
-          <LayoutWrapper currentPageName="WhyListYourOrg">
-            <WhyListYourOrg />
           </LayoutWrapper>
         } />
         <Route path="/VendorDashboard" element={
@@ -731,11 +738,6 @@ const AuthenticatedApp = () => {
         <Route path="/RecruiterDashboard" element={
           <LayoutWrapper currentPageName="RecruiterDashboard">
             <RecruiterDashboard />
-          </LayoutWrapper>
-        } />
-        <Route path="/Pricing" element={
-          <LayoutWrapper currentPageName="Pricing">
-            <Pricing />
           </LayoutWrapper>
         } />
         <Route path="/Resources" element={

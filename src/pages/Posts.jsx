@@ -5,10 +5,6 @@ import { Search, X, FileText } from "lucide-react";
 import PostCard from "../components/shared/PostCard";
 
 export default function Posts() {
-  useEffect(() => {
-    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
-  }, []);
-
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("tag") || "");
 

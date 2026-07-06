@@ -51,7 +51,7 @@ export default function People() {
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
-      if (!auth) return base44.auth.redirectToLogin();
+      if (!auth) return;
       const me = await base44.auth.me();
       setUser(me);
       // Check by primary email first, then by alternate_emails
@@ -69,19 +69,19 @@ export default function People() {
   const { data: members = [], isLoading } = useQuery({
     queryKey: ["approved-members"],
     queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 200),
-    enabled: !!user,
+    enabled: true,
   });
 
   const { data: allBadges = [] } = useQuery({
     queryKey: ["all-badges"],
     queryFn: () => base44.entities.Badge.list(),
-    enabled: !!user,
+    enabled: true,
   });
 
   const { data: advisors = [] } = useQuery({
     queryKey: ["approved-advisors"],
     queryFn: () => base44.entities.AdvisorProfile.filter({ status: "approved" }, "-created_date", 500),
-    enabled: !!user,
+    enabled: true,
   });
 
   const [searchParams, setSearchParams] = useSearchParams();
