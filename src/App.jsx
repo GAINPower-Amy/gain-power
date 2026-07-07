@@ -128,6 +128,7 @@ import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
 import MyGigOrders from './pages/MyGigOrders';
+import EventCreate from './pages/EventCreate';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -773,6 +774,11 @@ const AuthenticatedApp = () => {
         <Route path="/MyGigOrders" element={
           <LayoutWrapper currentPageName="MyGigOrders">
             <MyGigOrders />
+          </LayoutWrapper>
+        } />
+        <Route path="/EventCreate" element={
+          <LayoutWrapper currentPageName="EventCreate">
+            <EventCreate />
           </LayoutWrapper>
         } />
         <Route path="*" element={<PageNotFound />} />

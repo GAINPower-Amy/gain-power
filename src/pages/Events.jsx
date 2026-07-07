@@ -1,13 +1,17 @@
 import React, { useState, useMemo } from "react";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, SlidersHorizontal, X, Calendar, List } from "lucide-react";
+import { useAuth } from "@/lib/AuthContext";
+import { Search, SlidersHorizontal, X, Calendar, List, Plus } from "lucide-react";
 import CalendarView from "../components/events/CalendarView";
+import PendingEventsSection from "@/components/events/PendingEventsSection";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import EventCard from "../components/shared/EventCard";
 
 export default function Events() {
+  const { user } = useAuth();
   const [viewMode, setViewMode] = useState("list");
   const [search, setSearch] = useState("");
   const [locType, setLocType] = useState("all");
@@ -36,11 +40,22 @@ export default function Events() {
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Events</h1>
           <p className="text-black/50 mt-2">Conferences, meetups, trainings, and more</p>
         </div>
-        <div className="flex gap-1 border border-black/10 rounded-xl p-1">
-          <button onClick={() => setViewMode("list")} className={`p-2 rounded-lg transition-colors ${viewMode === "list" ? "bg-black text-white" : "text-black/40 hover:text-black"}`}><List className="w-4 h-4" /></button>
-          <button onClick={() => setViewMode("calendar")} className={`p-2 rounded-lg transition-colors ${viewMode === "calendar" ? "bg-black text-white" : "text-black/40 hover:text-black"}`}><Calendar className="w-4 h-4" /></button>
+        <div className="flex items-center gap-3">
+          {user && (
+            <Link to="/EventCreate">
+              <Button className="bg-[#12ccf7] hover:bg-[#12ccf7]/90 text-black font-bold">
+                <Plus className="w-4 h-4 mr-1" /> Create Event
+              </Button>
+            </Link>
+          )}
+          <div className="flex gap-1 border border-black/10 rounded-xl p-1">
+            <button onClick={() => setViewMode("list")} className={`p-2 rounded-lg transition-colors ${viewMode === "list" ? "bg-black text-white" : "text-black/40 hover:text-black"}`}><List className="w-4 h-4" /></button>
+            <button onClick={() => setViewMode("calendar")} className={`p-2 rounded-lg transition-colors ${viewMode === "calendar" ? "bg-black text-white" : "text-black/40 hover:text-black"}`}><Calendar className="w-4 h-4" /></button>
+          </div>
         </div>
       </div>
+
+      {user && <PendingEventsSection />}
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1">
