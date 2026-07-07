@@ -86,6 +86,16 @@
           "user_condition": {
             "role": "admin"
           }
+        },
+        {
+          "$and": [
+            {
+              "data.is_public": true
+            },
+            {
+              "data.status": "completed"
+            }
+          ]
         }
       ]
     },
