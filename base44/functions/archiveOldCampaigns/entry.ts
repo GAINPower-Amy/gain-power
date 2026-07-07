@@ -6,7 +6,7 @@ Deno.serve(async (req) => {
         
         // This is an admin/system function, ensure it's either an admin or an automated run
         const user = await base44.auth.me();
-        if (user && user.role !== 'admin') {
+        if (!user || user.role !== 'admin') {
             return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
         }
 
