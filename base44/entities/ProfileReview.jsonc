@@ -30,9 +30,12 @@
       "enum": [
         "requested",
         "completed",
-        "declined"
+        "approved",
+        "declined",
+        "rejected"
       ],
-      "default": "completed"
+      "default": "completed",
+      "description": "requested = review requested; completed = submitted, awaiting recipient approval; approved = recipient approved, now public; declined = reviewer declined; rejected = recipient rejected"
     },
     "review_type": {
       "type": "string",
@@ -93,7 +96,7 @@
               "data.is_public": true
             },
             {
-              "data.status": "completed"
+              "data.status": "approved"
             }
           ]
         }
