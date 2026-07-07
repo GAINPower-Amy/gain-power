@@ -15,10 +15,10 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
   const [showReviewModal, setShowReviewModal] = useState(false);
   const [showRequestModal, setShowRequestModal] = useState(false);
   
-  // Completed reviews about THIS profile
+  // Approved recommendations shown publicly on this profile
   const { data: reviews = [] } = useQuery({
     queryKey: ["profile-reviews", profile?.user_email],
-    queryFn: () => base44.entities.ProfileReview.filter({ target_email: profile?.user_email, status: "completed" }, "-created_date"),
+    queryFn: () => base44.entities.ProfileReview.filter({ target_email: profile?.user_email, status: "approved" }, "-created_date"),
     enabled: !!profile?.user_email
   });
 
@@ -29,6 +29,34 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
     queryFn: () => base44.entities.ProfileReview.filter({ reviewer_email: currentUser?.email, status: "requested" }, "-created_date"),
     enabled: !!currentUser?.email && isOwnProfile
   });
+
+  // Recommendations submitted to THIS user, awaiting their approval
+  const { data: pendingApproval = [] } = useQuery({
+    queryKey: ["profile-reviews-pending-approval", currentUser?.email],
+    queryFn: () => base44.entities.ProfileReview.filter({ target_email: currentUser?.email, status: "completed" }, "-created_date"),
+    enabled: !!currentUser?.email && isOwnProfile
+  });
+
+  const handleApproveReview = async (id) => {
+    try {
+      await base44.entities.ProfileReview.update(id, { status: "approved" });
+      toast.success("Recommendation approved — now visible on your profile!");
+      queryClient.invalidateQueries({ queryKey: ["profile-reviews-pending-approval"] });
+      queryClient.invalidateQueries({ queryKey: ["profile-reviews"] });
+    } catch (e) {
+      toast.error("Failed to approve.");
+    }
+  };
+
+  const handleDeclineReview = async (id) => {
+    try {
+      await base44.entities.ProfileReview.update(id, { status: "rejected" });
+      toast.success("Recommendation declined.");
+      queryClient.invalidateQueries({ queryKey: ["profile-reviews-pending-approval"] });
+    } catch (e) {
+      toast.error("Failed to decline.");
+    }
+  };
 
   // State for Review Form
   const [reviewForm, setReviewForm] = useState({
@@ -83,7 +111,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
           reviewer_headshot: currentUserProfile?.headshot || "",
           reviewer_title: currentUserProfile?.current_title || "",
         });
-        toast.success("Review submitted!");
+        toast.success("Recommendation submitted! It will appear on their profile once they approve it.");
         queryClient.invalidateQueries({ queryKey: ["profile-review-requests"] });
       } else {
         // Direct review of THIS profile
@@ -100,7 +128,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
           rating: reviewForm.rating,
           endorsement_tags: tags,
         });
-        toast.success("Review submitted!");
+        toast.success("Recommendation submitted! It will appear on their profile once they approve it.");
         queryClient.invalidateQueries({ queryKey: ["profile-reviews"] });
       }
       setShowReviewModal(false);
@@ -114,14 +142,14 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
   return (
     <div className="space-y-6">
       <div className="flex items-center justify-between">
-        <h2 className="text-xl font-bold">Peer Reviews & Feedback</h2>
+        <h2 className="text-xl font-bold">Recommendations</h2>
         {!isOwnProfile && currentUser && (
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" size="sm" onClick={() => setShowRequestModal(true)}>
-              Request Review from {profile.full_name.split(" ")[0]}
+              Request Recommendation
             </Button>
             <Button size="sm" onClick={() => { setReviewTarget(null); setShowReviewModal(true); }}>
-              Write a Review
+              Write a Recommendation
             </Button>
           </div>
         )}
@@ -153,9 +181,57 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
         </div>
       )}
 
+      {isOwnProfile && pendingApproval.length > 0 && (
+        <div className="bg-emerald-50 border border-emerald-200 rounded-xl p-4 mb-6">
+          <h3 className="font-semibold text-emerald-900 mb-3 flex items-center gap-2">
+            <MessageSquarePlus className="w-4 h-4" /> Recommendations Awaiting Your Approval
+          </h3>
+          <div className="space-y-3">
+            {pendingApproval.map(req => (
+              <div key={req.id} className="bg-white rounded-lg p-4 border border-emerald-100">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className="w-9 h-9 rounded-full overflow-hidden bg-slate-200 shrink-0">
+                    {req.reviewer_headshot ? (
+                      <img src={req.reviewer_headshot} alt={req.reviewer_name} className="w-full h-full object-cover" />
+                    ) : (
+                      <div className="w-full h-full flex items-center justify-center font-bold text-slate-400 text-sm">
+                        {req.reviewer_name?.[0]}
+                      </div>
+                    )}
+                  </div>
+                  <div>
+                    <p className="font-medium text-sm text-slate-900">{req.reviewer_name}</p>
+                    <p className="text-xs text-slate-500">{req.reviewer_title}</p>
+                  </div>
+                </div>
+                {req.rating > 0 && (
+                  <div className="flex text-yellow-400 mb-2">
+                    {Array.from({ length: 5 }).map((_, i) => (
+                      <Star key={i} className={`w-3.5 h-3.5 ${i < req.rating ? "fill-current" : "text-slate-300"}`} />
+                    ))}
+                  </div>
+                )}
+                <p className="text-sm text-slate-700 whitespace-pre-wrap mb-3">"{req.feedback_text}"</p>
+                {req.endorsement_tags?.length > 0 && (
+                  <div className="flex flex-wrap gap-1.5 mb-3">
+                    {req.endorsement_tags.map(tag => (
+                      <Badge key={tag} variant="secondary" className="bg-blue-50 text-blue-700 border border-blue-100">{tag}</Badge>
+                    ))}
+                  </div>
+                )}
+                <div className="flex gap-2">
+                  <Button size="sm" onClick={() => handleApproveReview(req.id)} className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white">Approve &amp; Publish</Button>
+                  <Button size="sm" variant="outline" onClick={() => handleDeclineReview(req.id)}>Decline</Button>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      )}
+
       <div className="space-y-4">
         {reviews.length === 0 ? (
-          <p className="text-slate-500 text-sm">No reviews yet.</p>
+          <p className="text-slate-500 text-sm">No recommendations yet.</p>
         ) : (
           reviews.map(review => (
             <div key={review.id} className="bg-slate-50 rounded-xl p-5 border border-slate-100">
