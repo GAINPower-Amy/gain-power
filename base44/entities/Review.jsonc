@@ -7,14 +7,30 @@
       "description": "Optional description, up to 1000 characters",
       "maxLength": 1000
     },
+    "target_type": {
+      "type": "string",
+      "enum": [
+        "organization",
+        "technology_product"
+      ],
+      "default": "organization",
+      "description": "What type of entity is being reviewed"
+    },
     "org_id": {
       "type": "string",
-      "description": "Organization being endorsed"
+      "description": "Organization being reviewed (set when target_type = organization)"
+    },
+    "tech_product_id": {
+      "type": "string",
+      "description": "Technology product being reviewed (set when target_type = technology_product)"
     },
     "reviewer_email": {
       "type": "string"
     },
     "reviewer_name": {
+      "type": "string"
+    },
+    "reviewer_headshot": {
       "type": "string"
     },
     "reviewer_org": {
@@ -23,11 +39,11 @@
     },
     "title": {
       "type": "string",
-      "description": "Endorsement headline"
+      "description": "Review headline"
     },
     "review_text": {
       "type": "string",
-      "description": "Written endorsement"
+      "description": "Written review"
     },
     "project_type": {
       "type": "string",
@@ -37,10 +53,61 @@
       "type": "string",
       "description": "When the project was completed"
     },
+    "rating_overall": {
+      "type": "number",
+      "description": "Overall rating 1-5",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_quality": {
+      "type": "number",
+      "description": "Quality of Work (consulting firms)",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_responsiveness": {
+      "type": "number",
+      "description": "Responsiveness (consulting firms)",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_value": {
+      "type": "number",
+      "description": "Value for Money (shared across types)",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_functionality": {
+      "type": "number",
+      "description": "Functionality (technology products)",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_ease_of_use": {
+      "type": "number",
+      "description": "Ease of Use (technology products)",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "rating_support": {
+      "type": "number",
+      "description": "Customer Service / Support",
+      "minimum": 1,
+      "maximum": 5
+    },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "neutral",
+        "negative"
+      ],
+      "description": "Auto-derived from review text, manually overridable"
+    },
     "is_verified": {
       "type": "boolean",
       "default": false,
-      "description": "Admin verified this is a real project"
+      "description": "Admin verified this is a real project/experience"
     },
     "helpful_count": {
       "type": "number",
@@ -57,7 +124,7 @@
     },
     "response_text": {
       "type": "string",
-      "description": "Organization's response to endorsement"
+      "description": "Vendor's public response to the review"
     },
     "response_date": {
       "type": "string",
@@ -65,7 +132,6 @@
     }
   },
   "required": [
-    "org_id",
     "reviewer_email",
     "review_text"
   ],
@@ -74,30 +140,24 @@
       "created_by_id": "{{user.id}}"
     },
     "read": {
-      "data.status": "approved"
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "data.user_email": "{{user.email}}",
-                  "$or": [
-                    {
-                      "data.org_role": "owner"
-                    },
-                    {
-                      "data.org_role": "admin"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -107,9 +167,16 @@
       ]
     },
     "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     }
   }
 }
