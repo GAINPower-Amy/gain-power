@@ -203,7 +203,7 @@ const AuthenticatedApp = () => {
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
 
       {/* Dash-case public aliases */}
-      <Route path="/directory/consultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
+      <Route path="/directory/consultants" element={<Navigate to="/DirectoryConsultants" replace />} />
       <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
       <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
       <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
