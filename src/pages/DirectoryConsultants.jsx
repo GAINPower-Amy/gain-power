@@ -1,9 +1,9 @@
-import React, { useState, useMemo, useEffect } from "react";
+import React, { useState, useMemo, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate, Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
-import { Search, X, Building2, Scale, ArrowLeft } from "lucide-react";
+import { Search, X, Building2, Scale } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -53,17 +53,17 @@ export default function DirectoryConsultants() {
   
   const [offersFellowships, setOffersFellowships] = useState(false);
 
-  const toggleTargetConstituency = (val) => { setShowResults(true); setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleProgramTacticFocus = (val) => { setShowResults(true); setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleGeographyRegion = (val) => { setShowResults(true); setSelectedGeographyRegions((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleOrgValue = (val) => { setShowResults(true); setSelectedOrgValues((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleTrainingFocus = (val) => { setShowResults(true); setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleLanguageServed = (val) => { setShowResults(true); setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleHiringStatus = (val) => { setShowResults(true); setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
-  const toggleOrgType = (val) => { setShowResults(true); setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleTargetConstituency = (val) => { setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleProgramTacticFocus = (val) => { setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleGeographyRegion = (val) => { setSelectedGeographyRegions((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleOrgValue = (val) => { setSelectedOrgValues((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleTrainingFocus = (val) => { setSelectedTrainingFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleLanguageServed = (val) => { setSelectedLanguagesServed((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleHiringStatus = (val) => { setSelectedHiringStatuses((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
+  const toggleOrgType = (val) => { setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]); };
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
-  const [showResults, setShowResults] = useState(false);
+  const resultsRef = useRef(null);
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["consultants"],
@@ -189,11 +189,11 @@ export default function DirectoryConsultants() {
     return Array.from(tac).sort().map((t) => ({ value: t, label: t }));
   }, [orgs]);
 
-  const toggleSpecialty = (spec) => { setShowResults(true); setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]); };
-  const toggleGeographyScope = (scope) => { setShowResults(true); setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]); };
-  const toggleState = (state) => { setShowResults(true); setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]); };
-  const toggleConstituency = (con) => { setShowResults(true); setSelectedConstituencies((prev) => prev.includes(con) ? prev.filter((c) => c !== con) : [...prev, con]); };
-  const toggleTactic = (tac) => { setShowResults(true); setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]); };
+  const toggleSpecialty = (spec) => { setSelectedSpecialties((prev) => prev.includes(spec) ? prev.filter((s) => s !== spec) : [...prev, spec]); };
+  const toggleGeographyScope = (scope) => { setSelectedGeographyScopes((prev) => prev.includes(scope) ? prev.filter((s) => s !== scope) : [...prev, scope]); };
+  const toggleState = (state) => { setSelectedStates((prev) => prev.includes(state) ? prev.filter((s) => s !== state) : [...prev, state]); };
+  const toggleConstituency = (con) => { setSelectedConstituencies((prev) => prev.includes(con) ? prev.filter((c) => c !== con) : [...prev, con]); };
+  const toggleTactic = (tac) => { setSelectedTactics((prev) => prev.includes(tac) ? prev.filter((t) => t !== tac) : [...prev, tac]); };
 
   const filtered = useMemo(() => {
     let result = [...orgs];
@@ -324,11 +324,10 @@ export default function DirectoryConsultants() {
   const handleSelectCategory = (orgType) => {
     resetFilters();
     if (orgType) toggleOrgType(orgType);
-    setShowResults(true);
+    setTimeout(() => {
+      resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+    }, 100);
   };
-
-  // Show category landing if no active filters, no search, and user hasn't browsed yet
-  const isLandingView = !showResults && !debouncedSearch && activeFilters === 0;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
@@ -373,7 +372,7 @@ export default function DirectoryConsultants() {
           <input
             type="text"
             value={search}
-            onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
+            onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by firm, service, tool, issue, or location..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
@@ -385,33 +384,25 @@ export default function DirectoryConsultants() {
         </div>
       </div>
 
-      {/* Category Landing Grid */}
-      {isLandingView && <ConsultantCategoryGrid onSelectCategory={handleSelectCategory} />}
+      {/* Category Grid */}
+      <ConsultantCategoryGrid onSelectCategory={handleSelectCategory} />
 
-      {/* Back to categories */}
-      {!isLandingView && (
-        <div className="flex items-center justify-between mb-6">
-          <button
-            onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
-            className="flex items-center gap-1.5 text-sm text-black/50 hover:text-black transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to categories
-          </button>
-          <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-40 rounded-xl border-black/10">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent>
-              <SelectItem value="featured">Featured First</SelectItem>
-              <SelectItem value="newest">Newest</SelectItem>
-              <SelectItem value="name">Name A-Z</SelectItem>
-            </SelectContent>
-          </Select>
-        </div>
-      )}
+      {/* Sort */}
+      <div className="flex items-center justify-end mb-6 mt-10">
+        <Select value={sortBy} onValueChange={setSortBy}>
+          <SelectTrigger className="w-40 rounded-xl border-black/10">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="featured">Featured First</SelectItem>
+            <SelectItem value="newest">Newest</SelectItem>
+            <SelectItem value="name">Name A-Z</SelectItem>
+          </SelectContent>
+        </Select>
+      </div>
 
       {/* Main Content with Sidebar */}
-      <div className={`flex flex-col lg:flex-row gap-6 ${isLandingView ? "hidden" : ""}`}>
+      <div ref={resultsRef} className="flex flex-col lg:flex-row gap-6 scroll-mt-24">
         <FilterSidebar
           orgTypes={availableOrgTypes}
           targetConstituencies={availableTargetConstituencies}
