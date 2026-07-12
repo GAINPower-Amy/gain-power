@@ -124,6 +124,7 @@ import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import GigMarketplace from './pages/GigMarketplace';
+import ServicesHub from './pages/ServicesHub';
 import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
@@ -151,6 +152,7 @@ const PUBLIC_PATHS = new Set([
   '/programcareerfairs', '/career-fairs', '/programmpx', '/employer-services',
   '/pricing', '/rate-sheet', '/ratesheet', '/networking-guide',
   '/whylistyourorg', '/why-list-your-org', '/directory/consultants',
+  '/serviceshub',
 ]);
 
 const AuthenticatedApp = () => {
@@ -191,6 +193,8 @@ const AuthenticatedApp = () => {
         );
       })}
       <Route path="/DirectoryConsultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
+      <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
+      <Route path="/GigMarketplace" element={<Navigate to="/ServicesHub" replace />} />
       <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
       <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
       <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
@@ -751,11 +755,7 @@ const AuthenticatedApp = () => {
             <AdminContentTemplates />
           </LayoutWrapper>
         } />
-        <Route path="/GigMarketplace" element={
-          <LayoutWrapper currentPageName="GigMarketplace">
-            <GigMarketplace />
-          </LayoutWrapper>
-        } />
+        {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">
             <GigDetail />

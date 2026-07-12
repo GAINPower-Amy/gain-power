@@ -39,6 +39,7 @@ import ActivitySignals from "../components/directory/ActivitySignals";
 import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
+import OrgGigsTab from "@/components/org/OrgGigsTab";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -558,6 +559,7 @@ export default function OrgProfile() {
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
+            { value: "gigs", label: "Services", icon: Sparkles },
             { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
           ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
@@ -939,6 +941,10 @@ export default function OrgProfile() {
                 {jobs.map((j) => <JobCard key={j.id} job={j} />)}
               </div>
             )}
+          </TabsContent>
+
+          <TabsContent value="gigs" className="py-8">
+            <OrgGigsTab memberEmails={memberEmails} claimedByEmail={org.claimed_by_email} isOrgMember={isOrgMember} orgName={org.org_name} />
           </TabsContent>
 
           <TabsContent value="social">
