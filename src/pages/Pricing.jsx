@@ -221,6 +221,13 @@ export default function Pricing() {
             </div>
           ))}
         </div>
+        {tab === 'organizations' && (
+          <div className="text-center mt-8">
+            <p className="inline-block bg-[#bffa30]/20 border border-[#bffa30] rounded-full px-4 py-2 text-xs font-medium text-black/70">
+              💰 Pay annually and save 2 months — Small $990/yr · Medium $2,490/yr · Large $4,990/yr
+            </p>
+          </div>
+        )}
       </section>
 
       {/* Why Upgrade */}

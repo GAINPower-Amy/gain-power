@@ -9,7 +9,7 @@ import { toast } from "sonner";
 
 const TIERS = [
   { 
-    id: "small", name: "Small", priceLabel: "$99/mo", price: 990, seats: "Up to 3 admins",
+    id: "small", name: "Small", priceLabel: "$99/mo", annualLabel: "$990/yr", price: 990, seats: "Up to 3 admins",
     features: [
       "Everything in Free",
       "Full public profile",
@@ -21,7 +21,7 @@ const TIERS = [
     ] 
   },
   { 
-    id: "medium", name: "Medium", priceLabel: "$249/mo", price: 2490, seats: "Up to 10 admins",
+    id: "medium", name: "Medium", priceLabel: "$249/mo", annualLabel: "$2,490/yr", price: 2490, seats: "Up to 10 admins",
     features: [
       "Everything in Small",
       "Featured directory placement",
@@ -34,7 +34,7 @@ const TIERS = [
     ] 
   },
   { 
-    id: "large", name: "Large", priceLabel: "$499/mo", price: 4990, seats: "Up to 25 admins",
+    id: "large", name: "Large", priceLabel: "$499/mo", annualLabel: "$4,990/yr", price: 4990, seats: "Up to 25 admins",
     features: [
       "Everything in Medium",
       "Premium featured placement",
@@ -56,6 +56,7 @@ export default function OrgMembershipUpgrade() {
   const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(false);
   const [portalLoading, setPortalLoading] = useState(false);
+  const [billingCycle, setBillingCycle] = useState('monthly');
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -100,7 +101,7 @@ export default function OrgMembershipUpgrade() {
   const handleCheckout = async (tier) => {
     setLoading(true);
     try {
-      const res = await base44.functions.invoke("stripeOrgCheckout", { orgId, tier });
+      const res = await base44.functions.invoke("stripeOrgCheckout", { orgId, tier, billing_cycle: billingCycle });
       if (res.data.url) {
         window.location.href = res.data.url;
       } else if (res.data.error) {
@@ -163,6 +164,24 @@ export default function OrgMembershipUpgrade() {
         )}
       </div>
 
+      <div className="flex justify-center mb-8">
+        <div className="inline-flex items-center bg-black/5 rounded-full p-1">
+          <button
+            onClick={() => setBillingCycle('monthly')}
+            className={`px-5 py-2 rounded-full text-sm font-bold transition-all ${billingCycle === 'monthly' ? 'bg-white text-black shadow-sm' : 'text-black/50'}`}
+          >
+            Monthly
+          </button>
+          <button
+            onClick={() => setBillingCycle('annual')}
+            className={`px-5 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2 ${billingCycle === 'annual' ? 'bg-white text-black shadow-sm' : 'text-black/50'}`}
+          >
+            Annual
+            <span className="text-[10px] font-bold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase">Save 2 Months</span>
+          </button>
+        </div>
+      </div>
+
       <div className="grid md:grid-cols-3 gap-6">
         {TIERS.map(tier => (
           <div key={tier.id} className={`border rounded-2xl p-6 flex flex-col transition-colors bg-white ${tier.id === 'medium' ? 'border-black shadow-lg' : 'border-black/10 hover:border-black/30'}`}>
@@ -172,7 +191,8 @@ export default function OrgMembershipUpgrade() {
             <h3 className="text-lg font-bold">{tier.name}</h3>
             <p className="text-xs text-black/50 mt-1">{tier.seats}</p>
             <div className="my-6">
-              <span className="text-3xl font-black">{tier.priceLabel}</span>
+              <span className="text-3xl font-black">{billingCycle === 'annual' ? tier.annualLabel : tier.priceLabel}</span>
+              {billingCycle === 'annual' && <p className="text-xs text-green-600 font-semibold mt-1">Save 2 months vs. monthly</p>}
             </div>
             <ul className="space-y-3 mb-8 flex-1">
               {tier.features.map((f, i) => (

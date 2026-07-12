@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { orgId, tier } = await req.json();
+    const { orgId, tier, billing_cycle = 'monthly' } = await req.json();
     if (!orgId || !tier) return Response.json({ error: 'Missing params' }, { status: 400 });
 
     // Validate if user is org owner/admin or platform admin
@@ -18,9 +18,16 @@ Deno.serve(async (req) => {
     const isPlatformAdmin = user.role === 'admin';
     if (!isOrgAdmin && !isPlatformAdmin) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
-    const amounts = { small: 100000, medium: 250000, large: 500000 };
-    const amount = amounts[tier];
-    if (!amount) return Response.json({ error: 'Invalid tier' }, { status: 400 });
+    // Annual billing = 2 months free (monthly × 10)
+    const prices = {
+      small: { monthly: 9900, annual: 99000 },
+      medium: { monthly: 24900, annual: 249000 },
+      large: { monthly: 49900, annual: 499000 }
+    };
+    const tierPrices = prices[tier];
+    if (!tierPrices) return Response.json({ error: 'Invalid tier' }, { status: 400 });
+    const amount = billing_cycle === 'annual' ? tierPrices.annual : tierPrices.monthly;
+    const interval = billing_cycle === 'annual' ? 'year' : 'month';
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -31,7 +38,7 @@ Deno.serve(async (req) => {
             name: `Organization Membership - ${tier.charAt(0).toUpperCase() + tier.slice(1)} Tier`,
           },
           unit_amount: amount,
-          recurring: { interval: 'month' },
+          recurring: { interval: interval },
         },
         quantity: 1,
       }],
@@ -44,14 +51,16 @@ Deno.serve(async (req) => {
           base44_app_id: Deno.env.get('BASE44_APP_ID'),
           type: 'org_membership',
           org_id: orgId,
-          tier: tier
+          tier: tier,
+          billing_cycle: billing_cycle
         }
       },
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
         type: 'org_membership',
         org_id: orgId,
-        tier: tier
+        tier: tier,
+        billing_cycle: billing_cycle
       }
     });
 

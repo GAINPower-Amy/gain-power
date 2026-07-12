@@ -65,8 +65,13 @@ export default function RateSheet() {
             </div>
             <div>
               <h2 className="text-2xl font-bold">Organization Premium Memberships</h2>
-              <p className="text-black/50 text-sm">Enhance your directory listing and unlock premium tools.</p>
+              <p className="text-black/50 text-sm">Enhance your directory listing and unlock premium tools. Pay annually and save 2 months.</p>
             </div>
+          </div>
+          
+          <div className="mb-6 inline-flex items-center gap-2 bg-[#bffa30]/20 border border-[#bffa30] rounded-full px-4 py-2">
+            <span className="text-xs font-bold text-black">💰 Annual Billing:</span>
+            <span className="text-xs text-black/70">Small $990/yr · Medium $2,490/yr · Large $4,990/yr (save 2 months vs. monthly)</span>
           </div>
           
           <div className="grid md:grid-cols-3 gap-6 mb-8">
