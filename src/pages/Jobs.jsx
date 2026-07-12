@@ -195,7 +195,9 @@ export default function Jobs() {
         return (
           j.title?.toLowerCase().includes(q) ||
           j.org_name?.toLowerCase().includes(q) ||
-          j.location_text?.toLowerCase().includes(q)
+          j.location_text?.toLowerCase().includes(q) ||
+          j.job_function?.toLowerCase().includes(q) ||
+          (j.tags && j.tags.some(t => t.toLowerCase().includes(q)))
         );
       }
       return true;
