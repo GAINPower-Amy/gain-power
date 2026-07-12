@@ -10,6 +10,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { ArrowLeft, CalendarPlus } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
+import ShareImageTips from "@/components/shared/ShareImageTips";
 
 export default function EventCreate() {
   const navigate = useNavigate();
@@ -159,6 +160,7 @@ export default function EventCreate() {
           </div>
           <div>
             <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Featured Image URL</Label>
+            <ShareImageTips variant="cover" />
             <Input value={form.featured_image} onChange={(e) => handleChange("featured_image", e.target.value)} placeholder="https://..." className="mt-2" />
           </div>
         </div>

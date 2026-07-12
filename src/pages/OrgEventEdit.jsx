@@ -12,6 +12,7 @@ import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
 import moment from "moment";
+import ShareImageTips from "@/components/shared/ShareImageTips";
 
 export default function OrgEventEdit() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -142,6 +143,7 @@ export default function OrgEventEdit() {
               </label>
             </div>
           </div>
+          <ShareImageTips variant="share" />
           <div><Label>Total Capacity <span className="text-black/30 font-normal">(optional)</span></Label><Input type="number" value={form.capacity} onChange={(e) => setForm({ ...form, capacity: e.target.value })} placeholder="Unlimited" className="mt-1 rounded-lg w-40" /></div>
           <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="canceled">Canceled</SelectItem></SelectContent></Select></div>
           <div className="flex gap-2">

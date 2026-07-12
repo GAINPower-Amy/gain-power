@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Upload, Save, Check } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
+import ShareImageTips from "@/components/shared/ShareImageTips";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -381,6 +382,7 @@ export default function OrgEdit() {
             </div>
             <div>
               <Label>Cover Image</Label>
+              <ShareImageTips variant="cover" size="1500×500px" />
               {form.cover_image && <img src={form.cover_image} className="w-full h-20 rounded-xl object-cover mt-2 mb-2" />}
               <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "cover_image")} className="mt-1" />
               <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
@@ -390,6 +392,7 @@ export default function OrgEdit() {
           </div>
           <div>
             <Label>Social Share Image</Label>
+            <ShareImageTips variant="share" />
             {form.share_image && <img src={form.share_image} className="w-48 h-24 rounded-xl object-cover mt-2 mb-2" />}
             <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" />
             <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
