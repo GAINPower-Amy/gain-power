@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Plus, Edit, Trash2, Eye, Save, Lock, X } from "lucide-react";
+import { ArrowLeft, Plus, Edit, Trash2, Eye, Save, Lock, X, ImagePlus, Lightbulb } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -227,6 +227,42 @@ export default function OrgJobEdit() {
               <Label>Video URL</Label>
               <Input value={form.video_url} onChange={(e) => setForm({ ...form, video_url: e.target.value })} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1" />
               <p className="text-xs text-black/40 mt-1">Embed a video to talk about the role, the team, and the mission.</p>
+            </div>
+            <div>
+              <Label className="flex items-center gap-2"><ImagePlus className="w-4 h-4" /> Social Share Image {form.product_selection === "featured" && <span className="text-[10px] font-bold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase">Recommended for Featured</span>}</Label>
+              <p className="text-xs text-black/40 mt-1 mb-3">This image appears when your job is shared on LinkedIn, Twitter, and other social platforms. Recommended size: 1200×627px.</p>
+              <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-4">
+                <p className="text-xs font-bold text-amber-800 flex items-center gap-1.5 mb-2"><Lightbulb className="w-3.5 h-3.5" /> Tips for a great share image</p>
+                <ul className="text-xs text-amber-700 space-y-1.5 ml-1">
+                  <li>• Think of it like a book cover — it should feel like the role, not explain it.</li>
+                  <li>• <strong>Don't use words or text</strong> on the image; the title and description appear alongside it.</li>
+                  <li>• Use a high-quality photo or illustration that reflects your mission and team.</li>
+                  <li>• Avoid logos alone — people engage more with human faces and authentic imagery.</li>
+                  <li>• Keep the center clear; platforms crop edges differently.</li>
+                </ul>
+              </div>
+              {form.share_image && (
+                <div className="mb-3 relative">
+                  <img src={form.share_image} alt="Share image preview" className="w-full max-w-md rounded-lg border border-black/10" />
+                  <Button variant="ghost" size="icon" className="absolute top-2 right-2 bg-white/80 hover:bg-white text-red-500" onClick={() => setForm({ ...form, share_image: "", share_image_alt: "" })}><X className="w-4 h-4" /></Button>
+                </div>
+              )}
+              <div className="flex items-center gap-3">
+                <label className="cursor-pointer px-3 py-2 border rounded-lg text-sm hover:bg-black/5 inline-flex items-center gap-2">
+                  <ImagePlus className="w-4 h-4" />
+                  {uploadingImage ? "Uploading..." : "Upload Share Image"}
+                  <input type="file" accept="image/*" className="hidden" onChange={(e) => handleImageUpload(e, "share_image")} disabled={uploadingImage} />
+                </label>
+                {form.share_image && (
+                  <Button variant="ghost" size="sm" className="text-xs text-black/40" onClick={() => setForm({ ...form, share_image: "" })}>Remove</Button>
+                )}
+              </div>
+              {form.share_image && (
+                <div className="mt-3">
+                  <Label>Alt text / image description</Label>
+                  <Input value={form.share_image_alt} onChange={(e) => setForm({ ...form, share_image_alt: e.target.value })} placeholder="Describe the image for accessibility and screen readers" className="mt-1" />
+                </div>
+              )}
             </div>
             <div>
               <Label>Job Description *</Label>
