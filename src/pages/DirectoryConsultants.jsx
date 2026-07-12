@@ -384,23 +384,6 @@ export default function DirectoryConsultants() {
         </div>
       </div>
 
-      {/* Category Grid */}
-      <ConsultantCategoryGrid onSelectCategory={handleSelectCategory} />
-
-      {/* Sort */}
-      <div className="flex items-center justify-end mb-6 mt-10">
-        <Select value={sortBy} onValueChange={setSortBy}>
-          <SelectTrigger className="w-40 rounded-xl border-black/10">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            <SelectItem value="featured">Featured First</SelectItem>
-            <SelectItem value="newest">Newest</SelectItem>
-            <SelectItem value="name">Name A-Z</SelectItem>
-          </SelectContent>
-        </Select>
-      </div>
-
       {/* Main Content with Sidebar */}
       <div ref={resultsRef} className="flex flex-col lg:flex-row gap-6 scroll-mt-24">
         <FilterSidebar
@@ -470,14 +453,28 @@ export default function DirectoryConsultants() {
         />
 
         {/* Results */}
-        <div className="flex-1">
-          <div className="flex items-center justify-between mb-4">
+        <div className="flex-1 min-w-0">
+          {/* Category Grid */}
+          <ConsultantCategoryGrid onSelectCategory={handleSelectCategory} />
+
+          {/* Sort */}
+          <div className="flex items-center justify-between mb-4 mt-8">
             <p className="text-xs text-black/40">{filtered.length} consultant{filtered.length !== 1 ? "s" : ""}/vendor{filtered.length !== 1 ? "s" : ""}</p>
             {compareList.length > 0 && (
               <p className="text-xs text-[#144fd9] font-medium">
                 {compareList.length} selected for comparison
               </p>
             )}
+            <Select value={sortBy} onValueChange={setSortBy}>
+              <SelectTrigger className="w-40 rounded-xl border-black/10">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                <SelectItem value="featured">Featured First</SelectItem>
+                <SelectItem value="newest">Newest</SelectItem>
+                <SelectItem value="name">Name A-Z</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Hiring CTA */}
