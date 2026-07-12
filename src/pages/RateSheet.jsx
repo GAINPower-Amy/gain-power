@@ -71,19 +71,23 @@ export default function RateSheet() {
           
           <div className="grid md:grid-cols-3 gap-6 mb-8">
             <div className="border border-black/10 rounded-2xl p-6">
-              <h3 className="font-bold text-lg">Premium Tier 1</h3>
-              <p className="text-3xl font-black mt-2 mb-4">$1,000 <span className="text-sm font-medium text-black/40">/ year</span></p>
-              <p className="text-sm text-black/60 mb-6">Small organization premium membership. Includes portfolio builder, testimonials, and direct lead messaging.</p>
+              <h3 className="font-bold text-lg">Small</h3>
+              <p className="text-xs text-black/50 mt-1">Up to 3 admins</p>
+              <p className="text-3xl font-black mt-2 mb-4">$99 <span className="text-sm font-medium text-black/40">/ month</span></p>
+              <p className="text-sm text-black/60 mb-6">For growing campaigns and nonprofits. Full profile, team page, and job postings.</p>
+            </div>
+            <div className="border-2 border-black rounded-2xl p-6 bg-white shadow-md relative">
+              <div className="absolute top-0 right-6 -translate-y-1/2 bg-black text-white px-3 py-1 text-xs font-bold rounded-full uppercase tracking-wider">Most Popular</div>
+              <h3 className="font-bold text-lg">Medium</h3>
+              <p className="text-xs text-black/50 mt-1">Up to 10 admins</p>
+              <p className="text-3xl font-black mt-2 mb-4">$249 <span className="text-sm font-medium text-black/40">/ month</span></p>
+              <p className="text-sm text-black/60 mb-6">For established organizations. Featured placement, direct lead messaging, and portfolio.</p>
             </div>
             <div className="border border-black/10 rounded-2xl p-6">
-              <h3 className="font-bold text-lg">Premium Tier 2</h3>
-              <p className="text-3xl font-black mt-2 mb-4">$2,500 <span className="text-sm font-medium text-black/40">/ year</span></p>
-              <p className="text-sm text-black/60 mb-6">Medium organization premium membership. Expanded reach and premium directory placement.</p>
-            </div>
-            <div className="border border-black/10 rounded-2xl p-6">
-              <h3 className="font-bold text-lg">Premium Tier 3</h3>
-              <p className="text-3xl font-black mt-2 mb-4">$5,000 <span className="text-sm font-medium text-black/40">/ year</span></p>
-              <p className="text-sm text-black/60 mb-6">Large organization premium membership. Maximum exposure and comprehensive tools.</p>
+              <h3 className="font-bold text-lg">Large</h3>
+              <p className="text-xs text-black/50 mt-1">Up to 25 admins</p>
+              <p className="text-3xl font-black mt-2 mb-4">$499 <span className="text-sm font-medium text-black/40">/ month</span></p>
+              <p className="text-sm text-black/60 mb-6">For national organizations and PACs. Maximum exposure and comprehensive tools.</p>
             </div>
           </div>
 
@@ -93,21 +97,28 @@ export default function RateSheet() {
               <thead className="bg-slate-50">
                 <tr className="border-b border-black/10">
                   <th className="py-4 px-6 font-bold text-black/60 w-2/5">Features &amp; Benefits</th>
-                  <th className="py-4 px-6 font-bold text-center">Tier 1</th>
-                  <th className="py-4 px-6 font-bold text-center">Tier 2</th>
-                  <th className="py-4 px-6 font-bold text-center">Tier 3</th>
+                  <th className="py-4 px-6 font-bold text-center">Small</th>
+                  <th className="py-4 px-6 font-bold text-center">Medium</th>
+                  <th className="py-4 px-6 font-bold text-center">Large</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-black/5 bg-white">
                 {[
-                  { name: "Directory Placement", t1: "Standard", t2: "Premium", t3: "Maximum Exposure" },
-                  { name: "Portfolio Builder", t1: true, t2: true, t3: true },
-                  { name: "Client Testimonials", t1: true, t2: true, t3: true },
-                  { name: "Direct Lead Messaging", t1: true, t2: true, t3: true },
-                  { name: "Included Job Postings", t1: "2 / year", t2: "10 / year", t3: "Unlimited" },
-                  { name: "Newsletter Highlights", t1: false, t2: "1 / year", t3: "4 / year" },
-                  { name: "Social Media Promotion", t1: false, t2: true, t3: "Priority Campaigns" },
+                  { name: "Public Profile", t1: "Full", t2: "Full", t3: "Full" },
+                  { name: "Team Page", t1: "Up to 5", t2: "Up to 5", t3: "Unlimited" },
+                  { name: "Job Posts", t1: "2 / month", t2: "5 / month", t3: "12 / month" },
+                  { name: "Award Nomination Credits", t1: "1", t2: "2", t3: "5" },
+                  { name: "Award Nomination Discount", t1: false, t2: "50% off", t3: "50% off" },
+                  { name: "Receive RFP Requests", t1: true, t2: true, t3: true },
+                  { name: "Donation Button", t1: true, t2: true, t3: true },
+                  { name: "Directory Placement", t1: "Standard", t2: "Featured", t3: "Premium" },
+                  { name: "Direct Lead Messaging", t1: false, t2: true, t3: true },
+                  { name: "Case Studies & Portfolio", t1: false, t2: true, t3: true },
+                  { name: "Client Testimonials", t1: false, t2: true, t3: true },
+                  { name: "VCF Booth Credit", t1: false, t2: false, t3: "1" },
+                  { name: "GAIN Spider Access", t1: false, t2: false, t3: true },
                   { name: "Dedicated Account Manager", t1: false, t2: false, t3: true },
+                  { name: "Priority Phone Support", t1: false, t2: false, t3: true },
                 ].map((feature, idx) => (
                   <tr key={idx} className="hover:bg-slate-50/50 transition-colors">
                     <td className="py-4 px-6 font-medium text-black/80">{feature.name}</td>
