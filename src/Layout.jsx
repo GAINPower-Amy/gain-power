@@ -198,11 +198,7 @@ export default function Layout({ children, currentPageName }) {
                 item.children ? (
                   <DropdownMenu key={item.label}>
                     <DropdownMenuTrigger asChild>
-                      <button className={`px-3 py-2 text-sm font-medium flex items-center gap-1 transition-colors ${
-                        item.label === "Careers" ? "bg-[#bffa30] text-black rounded-lg px-4 hover:bg-[#bffa30]/80 shadow-sm" :
-                        item.label === "Directory" ? "bg-[#12ccf7] text-black rounded-lg px-4 hover:bg-[#12ccf7]/80 shadow-sm" :
-                        "text-black/70 hover:text-black"
-                      }`}>
+                      <button className="px-3 py-2 text-sm font-medium flex items-center gap-1 transition-all duration-200 rounded-lg text-black/70 hover:bg-[#bffa30] hover:text-black hover:shadow-sm data-[state=open]:bg-[#bffa30] data-[state=open]:text-black">
                         {item.label}
                         <ChevronDown className="w-3 h-3" />
                       </button>
