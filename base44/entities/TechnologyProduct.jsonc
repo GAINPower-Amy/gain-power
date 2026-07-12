@@ -1,0 +1,250 @@
+{
+  "name": "TechnologyProduct",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Product name"
+    },
+    "slug": {
+      "type": "string",
+      "description": "URL-friendly slug"
+    },
+    "logo": {
+      "type": "string",
+      "description": "Product logo image URL"
+    },
+    "cover_image": {
+      "type": "string",
+      "description": "Cover image URL"
+    },
+    "vendor_org_id": {
+      "type": "string",
+      "description": "ID of the Organization that sells/maintains this product (if applicable)"
+    },
+    "vendor_name": {
+      "type": "string",
+      "description": "Name of the vendor company"
+    },
+    "tagline": {
+      "type": "string",
+      "description": "Short one-line description (max 150 chars)"
+    },
+    "description": {
+      "type": "string",
+      "description": "Full product description"
+    },
+    "website": {
+      "type": "string",
+      "description": "Product website URL"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "crm_voter_data",
+        "fundraising_platform",
+        "email_communications",
+        "digital_advertising",
+        "field_organizing",
+        "data_analytics",
+        "social_media_management",
+        "texting_sms",
+        "website_builder",
+        "compliance_reporting",
+        "phone_systems",
+        "event_management",
+        "volunteer_management",
+        "content_creation",
+        "security_it",
+        "other"
+      ],
+      "description": "Primary product category"
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Key features and capabilities"
+    },
+    "integrations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Tools/platforms this product integrates with (e.g. VAN, ActBlue, Mailchimp)"
+    },
+    "deployment_type": {
+      "type": "string",
+      "enum": [
+        "cloud",
+        "on_prem",
+        "hybrid"
+      ],
+      "default": "cloud",
+      "description": "How the product is deployed"
+    },
+    "pricing_models": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "flat_subscription",
+          "per_seat",
+          "tiered_plans",
+          "usage_based",
+          "one_time_license",
+          "custom_quote"
+        ]
+      },
+      "description": "How the product is priced"
+    },
+    "pricing_starting_at": {
+      "type": "number",
+      "description": "Starting price (for public display)"
+    },
+    "pricing_unit": {
+      "type": "string",
+      "description": "Pricing unit, e.g. '/month', '/seat/month', '/year'"
+    },
+    "pricing_transparent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Is pricing listed publicly on the profile?"
+    },
+    "pricing_summary": {
+      "type": "string",
+      "description": "One-sentence summary of pricing approach (required to publish)"
+    },
+    "requires_annual_contract": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this product require an annual contract?"
+    },
+    "minimum_commitment": {
+      "type": "string",
+      "description": "Minimum commitment (e.g. '5 seats', '3 months', 'None')"
+    },
+    "free_trial_available": {
+      "type": "boolean",
+      "default": false,
+      "description": "Does this product offer a free trial?"
+    },
+    "demo_available": {
+      "type": "boolean",
+      "default": true,
+      "description": "Can users request a demo?"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Product screenshot URLs"
+    },
+    "video_url": {
+      "type": "string",
+      "description": "Demo or promotional video URL"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "denied",
+        "suspended"
+      ],
+      "default": "pending_approval",
+      "description": "Admin approval status \u2014 public submissions default to pending_approval"
+    },
+    "featured": {
+      "type": "boolean",
+      "default": false
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0
+    },
+    "rating_avg": {
+      "type": "number",
+      "default": 0
+    },
+    "rating_count": {
+      "type": "number",
+      "default": 0
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "submitter_email": {
+      "type": "string",
+      "description": "Email of the user who submitted this product"
+    },
+    "submitter_name": {
+      "type": "string",
+      "description": "Name of the user who submitted this product"
+    },
+    "admin_notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "category",
+    "description"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.submitter_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.submitter_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
