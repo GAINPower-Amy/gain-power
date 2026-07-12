@@ -50,13 +50,12 @@
     "team_size": {
       "type": "string",
       "enum": [
-        "1-10",
-        "11-50",
-        "51-200",
-        "201-500",
-        "500+"
+        "solo",
+        "small",
+        "medium",
+        "large"
       ],
-      "description": "Approximate team size / employee count"
+      "description": "Team size at peak of election cycle (solo=1, small=2-10, medium=11-25, large=26+)"
     },
     "budget_scale": {
       "type": "string",
@@ -110,7 +109,14 @@
     },
     "primary_location": {
       "type": "string",
-      "description": "City/State/Country"
+      "description": "City/State/Country of headquarters"
+    },
+    "staff_locations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "US states where the organization has offices or staff based"
     },
     "remote_only": {
       "type": "boolean",
@@ -265,11 +271,58 @@
     },
     "women_owned": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Majority women-owned"
     },
-    "bipoc_owned": {
+    "black_owned": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Majority Black-owned"
+    },
+    "latino_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority Latino/Hispanic-owned"
+    },
+    "aapi_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority Asian American/Pacific Islander-owned"
+    },
+    "indigenous_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority Indigenous/Native-owned"
+    },
+    "lgbtq_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority LGBTQ+-owned"
+    },
+    "veteran_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority veteran-owned"
+    },
+    "disability_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority owned by people with disabilities"
+    },
+    "immigrant_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority immigrant-owned"
+    },
+    "worker_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Worker-owned co-op"
+    },
+    "majority_minority_owned": {
+      "type": "boolean",
+      "default": false,
+      "description": "Majority-minority / mixed-race ownership"
     },
     "unionized_workforce": {
       "type": "boolean",
@@ -380,6 +433,29 @@
     "rate_sheet_url": {
       "type": "string",
       "description": "URL to the uploaded rate sheet document"
+    },
+    "pricing_models": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "retainer",
+          "commission_percentage",
+          "hourly",
+          "fixed_project",
+          "custom_proposal"
+        ]
+      },
+      "description": "How the organization charges for services"
+    },
+    "pricing_transparent": {
+      "type": "boolean",
+      "default": false,
+      "description": "Is pricing listed publicly on the profile?"
+    },
+    "pricing_summary": {
+      "type": "string",
+      "description": "One-sentence summary of pricing approach (required to publish)"
     },
     "open_to_selling_online": {
       "type": "boolean",
@@ -677,27 +753,6 @@
           "data.claimed_by_email": "{{user.email}}"
         },
         {
-          "data.id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "data.user_email": "{{user.email}}",
-                  "$or": [
-                    {
-                      "data.org_role": "owner"
-                    },
-                    {
-                      "data.org_role": "admin"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
@@ -711,20 +766,6 @@
         },
         {
           "data.claimed_by_email": "{{user.email}}"
-        },
-        {
-          "data.id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "data.user_email": "{{user.email}}",
-                  "data.org_role": "owner"
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
         },
         {
           "user_condition": {
