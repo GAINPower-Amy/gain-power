@@ -177,7 +177,7 @@ export default function OrgMembershipUpgrade() {
             className={`px-5 py-2 rounded-full text-sm font-bold transition-all flex items-center gap-2 ${billingCycle === 'annual' ? 'bg-white text-black shadow-sm' : 'text-black/50'}`}
           >
             Annual
-            <span className="text-[10px] font-bold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase">Save 2 Months</span>
+            <span className="text-[10px] font-bold bg-[#bffa30] text-black px-2 py-0.5 rounded-full uppercase">Save 17%</span>
           </button>
         </div>
       </div>
@@ -192,7 +192,7 @@ export default function OrgMembershipUpgrade() {
             <p className="text-xs text-black/50 mt-1">{tier.seats}</p>
             <div className="my-6">
               <span className="text-3xl font-black">{billingCycle === 'annual' ? tier.annualLabel : tier.priceLabel}</span>
-              {billingCycle === 'annual' && <p className="text-xs text-green-600 font-semibold mt-1">Save 2 months vs. monthly</p>}
+              {billingCycle === 'annual' && <p className="text-xs text-green-600 font-semibold mt-1">Save 17% — 2 months free vs. monthly</p>}
             </div>
             <ul className="space-y-3 mb-8 flex-1">
               {tier.features.map((f, i) => (
