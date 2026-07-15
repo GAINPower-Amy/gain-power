@@ -130,6 +130,10 @@ import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
 import MyGigOrders from './pages/MyGigOrders';
 import EventCreate from './pages/EventCreate';
+import JobsHub from './pages/JobsHub';
+import ConsultantsHub from './pages/ConsultantsHub';
+import OrgsHub from './pages/OrgsHub';
+import CommunityHub from './pages/CommunityHub';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -153,6 +157,7 @@ const PUBLIC_PATHS = new Set([
   '/pricing', '/rate-sheet', '/ratesheet', '/networking-guide',
   '/whylistyourorg', '/why-list-your-org', '/directory/consultants',
   '/serviceshub',
+  '/jobshub', '/consultantshub', '/orgshub', '/communityhub',
 ]);
 
 const AuthenticatedApp = () => {
@@ -194,6 +199,10 @@ const AuthenticatedApp = () => {
       })}
       <Route path="/DirectoryConsultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
       <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
+      <Route path="/JobsHub" element={<LayoutWrapper currentPageName="JobsHub"><JobsHub /></LayoutWrapper>} />
+      <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
+      <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
+      <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
       <Route path="/GigMarketplace" element={<Navigate to="/ServicesHub" replace />} />
       <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
       <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />

@@ -29,19 +29,8 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Community", children: [
-    { label: "Activity Feed", path: "/ActivityFeed" },
-    { label: "People", path: "/People" },
-    { label: "Advisors", path: "/People?tab=advisors" },
-    { label: "Events", path: "/Events" },
-    { label: "Ecosystem Map", path: "/EcosystemMap" }
-  ]},
-  { label: "Pages", children: [
-    { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
-    { label: "Nonprofits, PACs, and Party Committees", path: "/DirectoryNonprofits" },
-    { label: "Candidate Campaigns", path: "/DirectoryCampaigns" }
-  ]},
-  { label: "Careers", children: [
+  { label: "Jobs", children: [
+    { label: "Browse All Jobs", path: "/JobsHub" },
     { label: "Find Jobs", path: "/Jobs" },
     { label: "AI Career Agent", path: "/CareerAgent" },
     { label: "Interview Simulator", path: "/InterviewSimulator" },
@@ -49,11 +38,27 @@ const NAV_ITEMS = [
     { label: "AI Resume Review", path: "/ResumeReview" },
     { label: "Career Path", path: "/CareerPath" }
   ]},
-  { label: "Services", children: [
+  { label: "Consultants", children: [
+    { label: "Consultant Hub", path: "/ConsultantsHub" },
+    { label: "Browse Consultants & Vendors", path: "/DirectoryConsultants" },
     { label: "Browse Services", path: "/ServicesHub" },
     { label: "Sell on GAIN", path: "/GigCreate" },
     { label: "My Orders", path: "/MyGigOrders" },
     { label: "Manage Gigs", path: "/GigManage" }
+  ]},
+  { label: "Organizations", children: [
+    { label: "Organization Hub", path: "/OrgsHub" },
+    { label: "Nonprofits, PACs & Party Committees", path: "/DirectoryNonprofits" },
+    { label: "Candidate Campaigns", path: "/DirectoryCampaigns" },
+    { label: "Why List Your Org", path: "/WhyListYourOrg" }
+  ]},
+  { label: "Community", children: [
+    { label: "Community Hub", path: "/CommunityHub" },
+    { label: "Activity Feed", path: "/ActivityFeed" },
+    { label: "People", path: "/People" },
+    { label: "Advisors", path: "/People?tab=advisors" },
+    { label: "Events", path: "/Events" },
+    { label: "Ecosystem Map", path: "/EcosystemMap" }
   ]},
   { label: "Learning", children: [
     { label: "Thought Leadership", path: "/ThoughtLeadership" },
@@ -98,7 +103,8 @@ export default function Layout({ children, currentPageName }) {
     "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
     "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
     "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory",
-    "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders", "ServicesHub"
+    "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders", "ServicesHub",
+    "JobsHub", "ConsultantsHub", "OrgsHub", "CommunityHub"
   ];
 
   useEffect(() => {
