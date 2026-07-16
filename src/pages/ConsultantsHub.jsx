@@ -25,7 +25,7 @@ export default function ConsultantsHub() {
   return (
     <div>
       {/* Hero */}
-      <section className="relative overflow-hidden bg-gradient-to-br from-[#bffa30] via-[#bffa30] to-[#00bf63] text-black">
+      <section className="relative overflow-hidden bg-gradient-to-br from-[#12ccf7] via-[#12ccf7] to-[#144fd9] text-black">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1556761175-b413da4baf72?w=1200&auto=format&fit=crop')", backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
           <div className="max-w-3xl">
@@ -48,10 +48,10 @@ export default function ConsultantsHub() {
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-4">
           {categories.map((cat) => (
-            <Link key={cat.label} to={`/DirectoryConsultants?org_type=${cat.filter}`} className="group p-5 bg-white border border-black/10 rounded-2xl hover:border-[#bffa30] hover:shadow-lg transition-all">
+            <Link key={cat.label} to={`/DirectoryConsultants?org_type=${cat.filter}`} className="group p-5 bg-white border border-black/10 rounded-2xl hover:border-[#12ccf7] hover:shadow-lg transition-all">
               <div className="text-3xl mb-3">{cat.icon}</div>
-              <h3 className="font-bold text-sm text-black group-hover:text-[#8ec800] transition-colors">{cat.label}</h3>
-              <ArrowUpRight className="w-4 h-4 text-black/30 group-hover:text-[#8ec800] transition-colors mt-2" />
+              <h3 className="font-bold text-sm text-black group-hover:text-[#12ccf7] transition-colors">{cat.label}</h3>
+              <ArrowUpRight className="w-4 h-4 text-black/30 group-hover:text-[#12ccf7] transition-colors mt-2" />
             </Link>
           ))}
         </div>
@@ -74,9 +74,9 @@ export default function ConsultantsHub() {
           ) : featuredOrgs.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
               {featuredOrgs.map((org) => (
-                <Link key={org.id} to={`/org/${org.slug || org.id}`} className="group block p-5 bg-white border border-black/10 rounded-2xl hover:border-[#bffa30] hover:shadow-lg transition-all">
+                <Link key={org.id} to={`/org/${org.slug || org.id}`} className="group block p-5 bg-white border border-black/10 rounded-2xl hover:border-[#12ccf7] hover:shadow-lg transition-all">
                   <div className="flex items-start gap-3 mb-3">
-                    {org.logo ? <img src={org.logo} alt="" className="w-12 h-12 rounded-xl object-cover" /> : <div className="w-12 h-12 rounded-xl bg-[#bffa30]/20 flex items-center justify-center"><Building2 className="w-6 h-6 text-[#8ec800]" /></div>}
+                    {org.logo ? <img src={org.logo} alt="" className="w-12 h-12 rounded-xl object-cover" /> : <div className="w-12 h-12 rounded-xl bg-[#12ccf7]/10 flex items-center justify-center"><Building2 className="w-6 h-6 text-[#12ccf7]" /></div>}
                     <div className="flex-1 min-w-0">
                       <h3 className="font-bold text-sm text-black group-hover:text-[#8ec800] transition-colors line-clamp-1">{org.org_name}</h3>
                       {org.tagline && <p className="text-xs text-black/50 line-clamp-2 mt-0.5">{org.tagline}</p>}
@@ -92,7 +92,7 @@ export default function ConsultantsHub() {
           ) : (
             <div className="text-center py-12 text-black/40">
               <Building2 className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>No featured consultants right now. <Link to="/DirectoryConsultants" className="text-[#8ec800] font-semibold">Browse all →</Link></p>
+              <p>No featured consultants right now. <Link to="/DirectoryConsultants" className="text-[#12ccf7] font-semibold">Browse all →</Link></p>
             </div>
           )}
         </div>
@@ -102,12 +102,12 @@ export default function ConsultantsHub() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="grid md:grid-cols-2 gap-6">
           <Link to="/ServicesHub" className="group relative overflow-hidden bg-gradient-to-br from-slate-900 to-black rounded-3xl p-8 text-white hover:shadow-2xl transition-all">
-            <LayoutGrid className="w-10 h-10 text-[#bffa30] mb-4" />
+            <LayoutGrid className="w-10 h-10 text-[#12ccf7] mb-4" />
             <h3 className="text-xl font-black uppercase mb-2">Services Marketplace</h3>
             <p className="text-white/70 text-sm mb-4">Buy ready-made services — graphic design, copywriting, video editing, and more. Fast turnaround, transparent pricing.</p>
-            <span className="text-sm font-semibold text-[#bffa30] flex items-center gap-1">Browse Services <ArrowRight className="w-4 h-4" /></span>
+            <span className="text-sm font-semibold text-[#bffa30] flex items-center gap-1">Browse Services <ArrowRight className="w-4 h-4 text-[#12ccf7] group-hover:text-[#12ccf7]" /></span>
           </Link>
-          <Link to="/GigCreate" className="group relative overflow-hidden bg-gradient-to-br from-[#bffa30] to-[#00bf63] rounded-3xl p-8 text-black hover:shadow-2xl transition-all">
+          <Link to="/GigCreate" className="group relative overflow-hidden bg-gradient-to-br from-[#12ccf7] to-[#144fd9] rounded-3xl p-8 text-white hover:shadow-2xl transition-all">
             <ShoppingCart className="w-10 h-10 text-black mb-4" />
             <h3 className="text-xl font-black uppercase mb-2">Sell on GAIN</h3>
             <p className="text-black/70 text-sm mb-4">Offer your services to the progressive community. Set your prices, manage orders, and get paid.</p>
