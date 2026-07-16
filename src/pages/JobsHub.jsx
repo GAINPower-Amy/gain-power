@@ -40,7 +40,7 @@ export default function JobsHub() {
           <div className="max-w-3xl">
             <span className="inline-block px-4 py-1.5 bg-black/10 backdrop-blur-sm rounded-full text-xs font-bold uppercase tracking-wider mb-6">Job Board</span>
             <h1 className="text-4xl sm:text-6xl font-black uppercase leading-none mb-6">Find Your Next Professional Home</h1>
-            <p className="text-lg sm:text-xl text-black/80 mb-8 max-w-2xl">The largest job board for progressive, Democratic, and pro-democracy professionals. Browse roles across campaigns, nonprofits, advocacy, and government.</p>
+            <p className="text-lg sm:text-xl text-black/80 mb-8 max-w-2xl">The largest job board for progressive, Democratic, and pro-democracy professionals. Browse roles across campaigns, nonprofits, advocacy, consulting firms, and government.</p>
             <form onSubmit={handleSearch} className="flex gap-2 max-w-xl">
               <div className="relative flex-1">
                 <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" />
