@@ -29,8 +29,8 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Jobs", children: [
-    { label: "Browse All Jobs", path: "/JobsHub" },
+  { label: "Careers", children: [
+    { label: "Career Hub", path: "/CareersHub" },
     { label: "Find Jobs", path: "/Jobs" },
     { label: "AI Career Agent", path: "/CareerAgent" },
     { label: "Interview Simulator", path: "/InterviewSimulator" },
@@ -104,7 +104,7 @@ export default function Layout({ children, currentPageName }) {
     "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
     "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory",
     "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders", "ServicesHub",
-    "JobsHub", "ConsultantsHub", "OrgsHub", "CommunityHub"
+    "CareersHub", "ConsultantsHub", "OrgsHub", "CommunityHub"
   ];
 
   useEffect(() => {

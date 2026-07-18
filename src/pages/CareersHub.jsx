@@ -8,12 +8,12 @@ import {
   DollarSign, MessageCircle, TrendingUp, Smartphone, Sparkles
 } from 'lucide-react';
 
-export default function JobsHub() {
+export default function CareersHub() {
   const navigate = useNavigate();
   const [searchQuery, setSearchQuery] = useState('');
 
   const { data: featuredJobs = [], isLoading } = useQuery({
-    queryKey: ['jobsHubFeatured'],
+    queryKey: ['careersHubFeatured'],
     queryFn: () => base44.entities.Job.filter({ status: 'published', featured: true }, '-published_at', 6)
   });
 
@@ -38,7 +38,7 @@ export default function JobsHub() {
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: "url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d?w=1200&auto=format&fit=crop')", backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20 sm:py-28">
           <div className="max-w-3xl">
-            <span className="inline-block px-4 py-1.5 bg-black/10 backdrop-blur-sm rounded-full text-xs font-bold uppercase tracking-wider mb-6">Job Board</span>
+            <span className="inline-block px-4 py-1.5 bg-black/10 backdrop-blur-sm rounded-full text-xs font-bold uppercase tracking-wider mb-6">Career Hub</span>
             <h1 className="text-4xl sm:text-6xl font-black uppercase leading-none mb-6">Find Your Next Professional Home</h1>
             <p className="text-lg sm:text-xl text-black/80 mb-8 max-w-2xl">The largest job board for progressive, Democratic, and pro-democracy professionals. Browse roles across campaigns, nonprofits, advocacy, consulting firms, and government.</p>
             <form onSubmit={handleSearch} className="flex gap-2 max-w-xl">

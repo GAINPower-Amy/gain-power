@@ -130,7 +130,7 @@ import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
 import MyGigOrders from './pages/MyGigOrders';
 import EventCreate from './pages/EventCreate';
-import JobsHub from './pages/JobsHub';
+import CareersHub from './pages/CareersHub';
 import ConsultantsHub from './pages/ConsultantsHub';
 import OrgsHub from './pages/OrgsHub';
 import CommunityHub from './pages/CommunityHub';
@@ -157,7 +157,7 @@ const PUBLIC_PATHS = new Set([
   '/pricing', '/rate-sheet', '/ratesheet', '/networking-guide',
   '/whylistyourorg', '/why-list-your-org', '/directory/consultants',
   '/serviceshub',
-  '/jobshub', '/consultantshub', '/orgshub', '/communityhub',
+  '/careershub', '/consultantshub', '/orgshub', '/communityhub',
 ]);
 
 const AuthenticatedApp = () => {
@@ -199,7 +199,7 @@ const AuthenticatedApp = () => {
       })}
       <Route path="/DirectoryConsultants" element={<LayoutWrapper currentPageName="DirectoryConsultants"><DirectoryConsultants /></LayoutWrapper>} />
       <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
-      <Route path="/JobsHub" element={<LayoutWrapper currentPageName="JobsHub"><JobsHub /></LayoutWrapper>} />
+      <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
       <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
       <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
       <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
