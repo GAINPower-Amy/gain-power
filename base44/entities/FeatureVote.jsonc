@@ -1,0 +1,43 @@
+{
+  "name": "FeatureVote",
+  "type": "object",
+  "properties": {
+    "request_id": {
+      "type": "string",
+      "description": "ID of the FeatureRequest this vote belongs to"
+    },
+    "voter_email": {
+      "type": "string"
+    },
+    "voter_name": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "request_id",
+    "voter_email"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

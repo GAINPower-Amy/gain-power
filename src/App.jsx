@@ -134,6 +134,7 @@ import CareersHub from './pages/CareersHub';
 import ConsultantsHub from './pages/ConsultantsHub';
 import OrgsHub from './pages/OrgsHub';
 import CommunityHub from './pages/CommunityHub';
+import Roadmap from './pages/Roadmap';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -157,7 +158,7 @@ const PUBLIC_PATHS = new Set([
   '/pricing', '/rate-sheet', '/ratesheet', '/networking-guide',
   '/whylistyourorg', '/why-list-your-org', '/directory/consultants',
   '/serviceshub',
-  '/careershub', '/consultantshub', '/orgshub', '/communityhub',
+  '/careershub', '/consultantshub', '/orgshub', '/communityhub', '/roadmap',
 ]);
 
 const AuthenticatedApp = () => {
@@ -203,6 +204,8 @@ const AuthenticatedApp = () => {
       <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
       <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
       <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
+      <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
+      <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
       <Route path="/GigMarketplace" element={<Navigate to="/ServicesHub" replace />} />
       <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
       <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />

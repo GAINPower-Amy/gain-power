@@ -77,6 +77,7 @@ const NAV_ITEMS = [
   { label: "About", children: [
     { label: "Our Story", path: "/our-story" },
     { label: "About GAIN Power", path: "/About" },
+    { label: "Roadmap & Feature Requests", path: "/Roadmap" },
     { label: "Help Center", path: "/Help" },
     { label: "Contact Us", path: "/Contact" },
     { label: "Pitch Deck", path: "/deck" }
@@ -104,7 +105,7 @@ export default function Layout({ children, currentPageName }) {
     "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
     "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory",
     "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders", "ServicesHub",
-    "CareersHub", "ConsultantsHub", "OrgsHub", "CommunityHub"
+    "CareersHub", "ConsultantsHub", "OrgsHub", "CommunityHub", "Roadmap"
   ];
 
   useEffect(() => {

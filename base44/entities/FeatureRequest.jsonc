@@ -1,0 +1,97 @@
+{
+  "name": "FeatureRequest",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Short title of the feature request"
+    },
+    "description": {
+      "type": "string",
+      "description": "Detailed description of what the member wants and why"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "jobs",
+        "directories",
+        "community",
+        "learning",
+        "events",
+        "mpx",
+        "profile",
+        "messaging",
+        "other"
+      ],
+      "default": "other",
+      "description": "Which area of the platform this relates to"
+    },
+    "author_email": {
+      "type": "string"
+    },
+    "author_name": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "idea",
+        "reviewing",
+        "planned",
+        "in_progress",
+        "shipped",
+        "declined"
+      ],
+      "default": "idea",
+      "description": "Admin-set status for the roadmap"
+    },
+    "vote_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Denormalized count of upvotes for sorting"
+    },
+    "admin_notes": {
+      "type": "string",
+      "description": "Internal notes for the team"
+    },
+    "admin_response": {
+      "type": "string",
+      "description": "Public response shown to the community"
+    }
+  },
+  "required": [
+    "title",
+    "author_email",
+    "category"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": true,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
