@@ -62,7 +62,7 @@ export default function Login() {
             <span className="bg-gradient-to-r from-[#12ccf7] to-[#bffa30] bg-clip-text text-transparent">Together.</span>
           </h1>
           <p className="text-white/70 text-lg mt-5 leading-relaxed">
-            The leadership network for progressive organizers, campaigners, and changemakers.
+            Build Community, Protect and Promote Democracy
           </p>
 
           {/* Feature bullets */}
