@@ -38,11 +38,14 @@ export default function Login() {
     <div className="min-h-screen grid lg:grid-cols-2 bg-white">
       {/* Full-bleed branded hero */}
       <div className="relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-slate-950">
-        {/* Background gradient mesh */}
-        <div className="absolute inset-0 bg-gradient-to-br from-[#144fd9] via-[#0a1a4a] to-[#0d0d2b]" />
-        <div className="absolute -top-24 -left-24 w-96 h-96 bg-[#12ccf7] rounded-full blur-[120px] opacity-30" />
-        <div className="absolute top-1/3 -right-24 w-96 h-96 bg-[#eb00b0] rounded-full blur-[120px] opacity-25" />
-        <div className="absolute bottom-0 left-1/4 w-96 h-96 bg-[#bffa30] rounded-full blur-[120px] opacity-20" />
+        {/* Screened-back photo background */}
+        <img
+          src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/fe007cf59_chuckamyjasminereynabluepowerfulidea.png"
+          alt=""
+          className="absolute inset-0 w-full h-full object-cover"
+        />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1a4a]/85 via-[#0d0d2b]/80 to-[#0d0d2b]/90" />
+        <div className="absolute inset-0 bg-black/40" />
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-3">
