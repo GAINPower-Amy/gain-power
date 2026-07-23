@@ -135,6 +135,7 @@ import ConsultantsHub from './pages/ConsultantsHub';
 import OrgsHub from './pages/OrgsHub';
 import CommunityHub from './pages/CommunityHub';
 import Roadmap from './pages/Roadmap';
+import Prospectus from './pages/Prospectus';
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -206,6 +207,8 @@ const AuthenticatedApp = () => {
       <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
       <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
       <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
+      <Route path="/Prospectus" element={<Prospectus />} />
+      <Route path="/prospectus" element={<Prospectus />} />
       <Route path="/GigMarketplace" element={<Navigate to="/ServicesHub" replace />} />
       <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
       <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
