@@ -40,7 +40,7 @@ export default function Login() {
       <div className="relative hidden lg:flex flex-col justify-between p-12 overflow-hidden bg-slate-950">
         {/* Screened-back photo background */}
         <img
-          src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/0c77b954a_Newchuckamyjasminereynabluepowerfulidea.png"
+          src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/d58dbd3f0_Bluechuckamyjasminereynapowerfulidea.png"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
