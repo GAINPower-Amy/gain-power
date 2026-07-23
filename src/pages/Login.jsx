@@ -43,10 +43,8 @@ export default function Login() {
           src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/fe007cf59_chuckamyjasminereynabluepowerfulidea.png"
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
-          style={{ filter: "grayscale(0.85) contrast(1.05) brightness(0.8)" }}
         />
-        <div className="absolute inset-0 bg-[#0a1a4a]/55" />
-        <div className="absolute inset-0 bg-gradient-to-r from-[#0a1a4a]/60 via-transparent to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/30 to-black/50" />
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-3">
