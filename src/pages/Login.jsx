@@ -69,7 +69,7 @@ export default function Login() {
           <div className="mt-10 space-y-4">
             {[
               { icon: Users, color: "#12ccf7", text: "Connect with 10,000+ pro-democracy professionals" },
-              { icon: Zap, color: "#bffa30", text: "Find jobs, gigs, and funding opportunities" },
+              { icon: Zap, color: "#bffa30", text: "Find jobs, marketing, and networking opportunities" },
               { icon: Sparkles, color: "#eb00b0", text: "Access trainings, mentorship, and resources" },
             ].map((f, i) => (
               <div key={i} className="flex items-center gap-3">
