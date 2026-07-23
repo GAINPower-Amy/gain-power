@@ -9,9 +9,32 @@ import {
 import { Button } from "@/components/ui/button";
 
 export default function Prospectus() {
+  const handleDownload = () => {
+    window.print();
+  };
+
   return (
     <div className="min-h-screen bg-white text-black">
       <PageMeta title="GAIN Power — Fundraising Prospectus" />
+
+      {/* Download button — triggers Save as PDF */}
+      <button
+        onClick={handleDownload}
+        className="fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-black text-white px-5 py-3 rounded-full shadow-2xl hover:bg-[#144FD9] transition-colors text-sm font-bold uppercase tracking-wider print:hidden"
+      >
+        <FileText className="w-4 h-4" /> Download PDF
+      </button>
+
+      <style>{`
+        @media print {
+          body { background: white !important; }
+          .print\\:hidden { display: none !important; }
+          a[href]:after { content: ""; }
+          * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+          section { break-inside: avoid; }
+          .fixed { position: static !important; }
+        }
+      `}</style>
 
       {/* ============ COVER ============ */}
       <section className="bg-black text-white relative overflow-hidden">
