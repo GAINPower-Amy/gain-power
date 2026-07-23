@@ -44,8 +44,8 @@ export default function Login() {
           alt=""
           className="absolute inset-0 w-full h-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-[#0a1a4a]/85 via-[#0d0d2b]/80 to-[#0d0d2b]/90" />
-        <div className="absolute inset-0 bg-black/40" />
+        <div className="absolute inset-0 bg-black/45" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/50 via-transparent to-black/30" />
 
         {/* Logo */}
         <div className="relative z-10 flex items-center gap-3">
