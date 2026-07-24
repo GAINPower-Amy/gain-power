@@ -94,25 +94,14 @@ export default function Layout({ children, currentPageName }) {
   const searchRef = useRef(null);
 
   const PUBLIC_PAGES = [
-    "Home", "About", "Directory", "DirectoryConsultants", "DirectoryCampaigns", "DirectoryNonprofits",
-    "Jobs", "Events", "Posts", "PostDetail", "EventDetail", "JobDetail", 
-    "GuideDetail", "Join", "People", "MemberProfileView", "OrgProfile", 
-    "ProgramIdea", "ProgramRootsCamp", "ProgramCareerFairs", "ProgramMPX", 
-    "Help", "TeamPage", "HonoraryCouncil", "RateSheet", "Contact", 
-    "WhyListYourOrg", "ConsultantCompare", "Apply", "PendingApproval",
-    "ThoughtLeadership", "ThoughtLeadershipDetail",
-    "DigitalMarketplace", "DigitalResourceDetail", "ResumeReview",
-    "Awards", "AwardWinners", "AwardNominate", "AwardVote", "WinnersGallery", "Deck",
-    "VideoHub", "ProgressiveNewsletters", "EcosystemMap", "DemocracyActivistsNews", "CookiePolicy", "Pricing", "Waitlist", "OurStory",
-    "GigMarketplace", "GigDetail", "GigCreate", "GigManage", "MyGigOrders", "ServicesHub",
-    "CareersHub", "ConsultantsHub", "OrgsHub", "CommunityHub", "Roadmap"
+    "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword"
   ];
 
   useEffect(() => {
-    // Not authenticated — redirect if on a protected page
+    // Not authenticated — redirect to waitlist
     if (!isAuth || !user) {
       if (!isAuth && !PUBLIC_PAGES.includes(currentPageName)) {
-        base44.auth.redirectToLogin(window.location.href);
+        window.location.href = '/waitlist';
         return;
       }
       setIsCheckingProfile(false);
@@ -138,10 +127,26 @@ export default function Layout({ children, currentPageName }) {
         const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
         const profile = profiles[0];
         if (cancelled) return;
-        if (!profile && currentPageName !== "Apply") {
-          navigate("/Apply");
-        } else if (profile && profile.status === "pending_approval" && currentPageName !== "PendingApproval") {
+        if (profile && profile.status === "approved") {
+          setIsCheckingProfile(false);
+          return;
+        }
+        if (profile && profile.status === "pending_approval" && currentPageName !== "PendingApproval") {
           navigate("/PendingApproval");
+          return;
+        }
+        // No approved profile — check if they have an approved access application
+        const apps = await base44.entities.AccessApplication.filter({ email: user.email }, null, 5);
+        const approvedApp = apps.find(a => a.status === "approved");
+        if (approvedApp && !profile && currentPageName !== "Apply") {
+          navigate("/Apply");
+          return;
+        }
+        // No approved application → gate at PendingApproval
+        if (currentPageName !== "PendingApproval" && currentPageName !== "Apply") {
+          navigate("/PendingApproval");
+        } else {
+          setIsCheckingProfile(false);
         }
       } catch (e) {
         // ignore profile check errors
