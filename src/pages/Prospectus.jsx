@@ -4,7 +4,7 @@ import {
   Users, Briefcase, Building2, Heart, Target, TrendingUp,
   Network, GraduationCap, Award, Shield, Sparkles, MessageSquare,
   FileText, Globe, CheckCircle2, DollarSign, BarChart3, ArrowRight,
-  Mail, Phone, MapPin, Lightbulb, Handshake
+  Mail, Phone, MapPin, Lightbulb, Handshake, Compass, Newspaper, Layout
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -105,6 +105,8 @@ export default function Prospectus() {
           <a href="#impact" className="hover:underline">Impact</a>
           <span className="text-black/30">·</span>
           <a href="#market" className="hover:underline">Market</a>
+          <span className="text-black/30">·</span>
+          <a href="#hubs" className="hover:underline">Hubs</a>
           <span className="text-black/30">·</span>
           <a href="#revenue" className="hover:underline">Revenue</a>
           <span className="text-black/30">·</span>
@@ -244,6 +246,163 @@ export default function Prospectus() {
                 <p className="text-sm text-black/60 leading-relaxed">{item.desc}</p>
               </div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ============ HOW THE PLATFORM IS ORGANIZED: HUBS ============ */}
+      <section id="hubs" className="py-20 px-6 max-w-6xl mx-auto">
+        <div className="text-center mb-14">
+          <p className="text-[#12CCF7] font-bold text-sm uppercase tracking-widest mb-3">How It's Organized</p>
+          <h2 className="text-4xl md:text-5xl font-black leading-tight">Six hubs. <span className="text-[#12CCF7]">One home.</span></h2>
+          <p className="text-lg text-black/60 max-w-3xl mx-auto mt-6 leading-relaxed">
+            The platform is organized into intuitive hubs — each a destination in its own right,
+            together forming a unified experience. Members navigate by what they need: find work,
+            hire talent, discover vendors, learn, connect, or stay informed.
+          </p>
+        </div>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Careers Hub */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#144FD9]/20 hover:border-[#144FD9] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#144FD9]/10 rounded-lg"><Briefcase className="w-6 h-6 text-[#144FD9]" /></div>
+              <h3 className="font-black text-xl">Careers Hub</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">The jobs and career engine — where members find roles, advance careers, and where organizations source talent.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Find Jobs — campaign, nonprofit & political tech roles</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> AI Career Agent — personalized guidance & matching</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Interview Simulator — practice with AI feedback</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Salary Benchmarking — know your worth</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> AI Resume Review — optimized for political roles</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Career Path — visualize your trajectory</li>
+            </ul>
+          </div>
+
+          {/* Consultants Hub */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#12CCF7]/20 hover:border-[#12CCF7] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#12CCF7]/10 rounded-lg"><Handshake className="w-6 h-6 text-[#12CCF7]" /></div>
+              <h3 className="font-black text-xl">Consultants Hub</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">The vendor and services marketplace — where consultants list offerings and organizations procure vetted talent.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Browse Consultants & Vendors — searchable directory</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Browse Services — packages with pricing & delivery</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Sell on GAIN — list your services as a consultant</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Manage Gigs — seller dashboard & order tracking</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> My Orders — buyer & seller order management</li>
+            </ul>
+          </div>
+
+          {/* Organizations Hub */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#EB00B0]/20 hover:border-[#EB00B0] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#EB00B0]/10 rounded-lg"><Building2 className="w-6 h-6 text-[#EB00B0]" /></div>
+              <h3 className="font-black text-xl">Organizations Hub</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">The organization directory and management center — where groups build profiles, post jobs, and get found.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Nonprofits, PACs & Party Committees directory</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Candidate Campaigns directory</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Org profiles with reviews, ratings & verification</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Employer dashboard — post jobs, track applicants</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Procurement & RFP management tools</li>
+            </ul>
+          </div>
+
+          {/* Community Hub */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#BFFA30] hover:border-[#BFFA30] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#BFFA30]/20 rounded-lg"><Users className="w-6 h-6 text-[#8EC800]" /></div>
+              <h3 className="font-black text-xl">Community Hub</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">The social heart of the network — where members connect, share, attend events, and build relationships.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#8EC800] shrink-0 mt-0.5" /> Activity Feed — posts, updates & discussions</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#8EC800] shrink-0 mt-0.5" /> People — searchable member directory</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#8EC800] shrink-0 mt-0.5" /> Advisors — connect with experienced mentors</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#8EC800] shrink-0 mt-0.5" /> Events — networking, training & fundraisers</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#8EC800] shrink-0 mt-0.5" /> Ecosystem Map — visual network of the movement</li>
+            </ul>
+          </div>
+
+          {/* Learning Hub */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#144FD9]/20 hover:border-[#144FD9] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#144FD9]/10 rounded-lg"><GraduationCap className="w-6 h-6 text-[#144FD9]" /></div>
+              <h3 className="font-black text-xl">Learning Hub</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">The knowledge center — where movement expertise is captured, shared, and turned into permanent capacity.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Thought Leadership — articles & case studies</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Video Hub & Masterclasses — expert-led deep dives</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Trainings — courses, webinars & certifications</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#144FD9] shrink-0 mt-0.5" /> Resources Hub — guides, tools, tips & Q&amp;A</li>
+            </ul>
+          </div>
+
+          {/* Newsletters */}
+          <div className="bg-white p-8 rounded-2xl border-2 border-[#EB00B0]/20 hover:border-[#EB00B0] transition-colors">
+            <div className="flex items-center gap-3 mb-4">
+              <div className="p-2.5 bg-[#EB00B0]/10 rounded-lg"><Newspaper className="w-6 h-6 text-[#EB00B0]" /></div>
+              <h3 className="font-black text-xl">Newsletters & Media</h3>
+            </div>
+            <p className="text-black/60 leading-relaxed mb-4">A growing family of newsletters that extend GAIN Power's reach beyond the platform — into inboxes across the movement.</p>
+            <ul className="space-y-2 text-sm text-black/70">
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> GAIN Power newsletter</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> JobsThatAreLeft — the movement's job digest</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> RootsCamp — community & organizing</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> ConsultantClass — for political consultants</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Democracy University — civic education</li>
+              <li className="flex items-start gap-2"><ArrowRight className="w-4 h-4 text-[#EB00B0] shrink-0 mt-0.5" /> Democracy Activists News</li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Navigation & member experience */}
+        <div className="mt-12 bg-black text-white rounded-3xl p-10 md:p-14 grid grid-cols-1 md:grid-cols-2 gap-10 items-center">
+          <div>
+            <div className="flex items-center gap-3 mb-4">
+              <Compass className="w-8 h-8 text-[#BFFA30]" />
+              <p className="text-[#BFFA30] font-bold text-sm uppercase tracking-widest">Navigation & Member Experience</p>
+            </div>
+            <h3 className="font-black text-3xl mb-4 leading-tight">Built for how the movement actually works</h3>
+            <p className="text-white/70 leading-relaxed mb-6">
+              Every member gets a personalized dashboard. Top-level navigation guides users by intent —
+              "For Individuals" surfaces profile, networking, coaching, and jobs; "For Organizations"
+              surfaces hiring, procurement, and org management. A global search spans the entire platform:
+              people, organizations, jobs, services, events, and content — all in one query.
+            </p>
+            <ul className="space-y-3 text-sm text-white/80">
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Personalized home feed based on role, interests & activity</li>
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Member profiles with skills, values, headshots & video pitches</li>
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Messaging, connections & advising sessions</li>
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Mobile-first design with bottom nav & swipe-to-discover jobs</li>
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> AI chat assistant available on every page</li>
+              <li className="flex items-start gap-2"><Layout className="w-4 h-4 text-[#12CCF7] shrink-0 mt-0.5" /> Referrals, badges & engagement rewards</li>
+            </ul>
+          </div>
+          <div className="bg-white/5 border border-white/10 rounded-2xl p-8">
+            <p className="text-white/50 text-xs uppercase tracking-widest font-bold mb-4">Content Types on the Platform</p>
+            <div className="grid grid-cols-2 gap-3">
+              {[
+                "Member Profiles", "Organization Profiles", "Job Listings", "Service Packages",
+                "Events", "Articles & Case Studies", "Videos & Masterclasses", "Trainings & Courses",
+                "Reviews & Ratings", "Posts & Discussions", "Awards & Winners", "Ecosystem Map",
+              ].map((t, i) => (
+                <div key={i} className="bg-white/5 rounded-lg px-3 py-2 text-xs font-medium text-white/80 border border-white/5">{t}</div>
+              ))}
+            </div>
+            <div className="mt-6 pt-6 border-t border-white/10">
+              <p className="text-white/50 text-xs uppercase tracking-widest font-bold mb-3">Programs & Flagship Initiatives</p>
+              <div className="flex flex-wrap gap-2">
+                {["RootsCamp", "Career Fairs", "Employer Services (MPX)", "Democracy University", "Awards Programs"].map((p, i) => (
+                  <span key={i} className="bg-[#BFFA30]/20 text-[#BFFA30] text-xs font-bold px-3 py-1 rounded-full">{p}</span>
+                ))}
+              </div>
+            </div>
           </div>
         </div>
       </section>
