@@ -26,6 +26,17 @@
       "default": "other",
       "description": "Which area of the platform this relates to"
     },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium",
+      "description": "Priority level for tracking and planning"
+    },
     "author_email": {
       "type": "string"
     },

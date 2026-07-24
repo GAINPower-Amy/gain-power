@@ -24,6 +24,13 @@ const CATEGORY_LABELS = {
   other: 'Other'
 };
 
+const PRIORITY_CONFIG = {
+  low: { label: 'Low', className: 'bg-black/5 text-black/50' },
+  medium: { label: 'Medium', className: 'bg-blue-100 text-blue-600' },
+  high: { label: 'High', className: 'bg-orange-100 text-orange-600' },
+  urgent: { label: 'Urgent', className: 'bg-red-100 text-red-600' }
+};
+
 export default function FeatureRequestCard({ request, user, voted, onVoteToggled, isAdmin }) {
   const [voting, setVoting] = useState(false);
   const status = STATUS_CONFIG[request.status] || STATUS_CONFIG.idea;
@@ -89,6 +96,11 @@ export default function FeatureRequestCard({ request, user, voted, onVoteToggled
           {request.category && (
             <span className="text-[10px] font-semibold uppercase tracking-wider text-black/40 px-2 py-0.5 rounded-full bg-black/5">
               {CATEGORY_LABELS[request.category] || request.category}
+            </span>
+          )}
+          {request.priority && PRIORITY_CONFIG[request.priority] && (
+            <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${PRIORITY_CONFIG[request.priority].className}`}>
+              {PRIORITY_CONFIG[request.priority].label}
             </span>
           )}
         </div>

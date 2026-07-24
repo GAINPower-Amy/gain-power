@@ -26,6 +26,7 @@ export default function FeatureRequestForm({ user, onSubmitted }) {
   const [title, setTitle] = useState('');
   const [description, setDescription] = useState('');
   const [category, setCategory] = useState('other');
+  const [priority, setPriority] = useState('medium');
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState('');
 
@@ -42,12 +43,14 @@ export default function FeatureRequestForm({ user, onSubmitted }) {
         title: title.trim(),
         description: description.trim(),
         category,
+        priority,
         author_email: user.email,
         author_name: user.full_name || user.email
       });
       setTitle('');
       setDescription('');
       setCategory('other');
+      setPriority('medium');
       setOpen(false);
       onSubmitted?.();
     } catch (err) {
@@ -96,6 +99,18 @@ export default function FeatureRequestForm({ user, onSubmitted }) {
               {CATEGORIES.map((c) => (
                 <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
               ))}
+            </SelectContent>
+          </Select>
+        </div>
+        <div>
+          <Label htmlFor="fr-priority">Priority</Label>
+          <Select value={priority} onValueChange={setPriority}>
+            <SelectTrigger className="mt-1"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="low">Low</SelectItem>
+              <SelectItem value="medium">Medium</SelectItem>
+              <SelectItem value="high">High</SelectItem>
+              <SelectItem value="urgent">Urgent</SelectItem>
             </SelectContent>
           </Select>
         </div>

@@ -4,7 +4,8 @@ import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
 import FeatureRequestForm from '@/components/roadmap/FeatureRequestForm';
 import FeatureRequestCard from '@/components/roadmap/FeatureRequestCard';
-import { Lightbulb, Loader2, LogIn } from 'lucide-react';
+import FeatureRequestTable from '@/components/roadmap/FeatureRequestTable';
+import { Lightbulb, Loader2, LogIn, LayoutGrid, Table2 } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue
@@ -25,6 +26,7 @@ export default function Roadmap() {
   const [user, setUser] = useState(null);
   const [statusFilter, setStatusFilter] = useState('all');
   const [sortBy, setSortBy] = useState('top');
+  const [view, setView] = useState('cards');
 
   useEffect(() => {
     (async () => {
@@ -133,6 +135,22 @@ export default function Roadmap() {
             )}
           </div>
           <div className="flex items-center gap-2">
+            <div className="flex items-center gap-1 bg-black/5 rounded-full p-1">
+              <button
+                onClick={() => setView('cards')}
+                className={`p-1.5 rounded-full transition-colors ${view === 'cards' ? 'bg-white shadow-sm' : 'text-black/50'}`}
+                title="Card view"
+              >
+                <LayoutGrid className="w-4 h-4" />
+              </button>
+              <button
+                onClick={() => setView('table')}
+                className={`p-1.5 rounded-full transition-colors ${view === 'table' ? 'bg-white shadow-sm' : 'text-black/50'}`}
+                title="Table view"
+              >
+                <Table2 className="w-4 h-4" />
+              </button>
+            </div>
             <Select value={statusFilter} onValueChange={setStatusFilter}>
               <SelectTrigger className="w-[140px] rounded-full"><SelectValue /></SelectTrigger>
               <SelectContent>
@@ -161,17 +179,26 @@ export default function Roadmap() {
             <p className="text-black/50 font-medium">No requests yet. Be the first to suggest something!</p>
           </div>
         ) : (
-          <div className="space-y-4">
-            {filtered.map((req) => (
-              <FeatureRequestCard
-                key={req.id}
-                request={req}
-                user={user}
-                voted={votedRequestIds.has(req.id)}
-                onVoteToggled={refresh}
-              />
-            ))}
-          </div>
+          view === 'table' ? (
+            <FeatureRequestTable
+              requests={filtered}
+              user={user}
+              votedIds={votedRequestIds}
+              onVoteToggled={refresh}
+            />
+          ) : (
+            <div className="space-y-4">
+              {filtered.map((req) => (
+                <FeatureRequestCard
+                  key={req.id}
+                  request={req}
+                  user={user}
+                  voted={votedRequestIds.has(req.id)}
+                  onVoteToggled={refresh}
+                />
+              ))}
+            </div>
+          )
         )}
       </section>
     </div>
