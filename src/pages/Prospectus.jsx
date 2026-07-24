@@ -407,6 +407,61 @@ export default function Prospectus() {
         </div>
       </section>
 
+      {/* ============ PROGRAM PILLARS ============ */}
+      <section className="py-20 px-6 bg-[#F8F8FA] border-y border-black/5">
+        <div className="max-w-6xl mx-auto">
+          <div className="text-center mb-14">
+            <p className="text-[#144FD9] font-bold text-sm uppercase tracking-widest mb-3">Program Pillars</p>
+            <h2 className="text-4xl md:text-5xl font-black leading-tight">Six pillars hold up <span className="text-[#144FD9]">the movement</span></h2>
+            <p className="text-lg text-black/60 max-w-3xl mx-auto mt-6 leading-relaxed">
+              Every hub on the platform maps to one of our six program pillars — the strategic
+              categories that organize how GAIN Power serves the pro-democracy ecosystem. Together,
+              they form a complete, connected infrastructure.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[
+              { icon: Shield, pillar: "A Code", title: "Values & Standards", desc: "Our shared code of conduct and pro-democracy values — the principles every member and organization agrees to uphold. Verification, diversity markers, and values alignment keep the network trusted.", connects: "Underpins every hub — profiles, orgs, vendors & content all carry values badges.", color: "text-[#144FD9]" },
+              { icon: Briefcase, pillar: "Careers", title: "Jobs & Talent", desc: "The talent pipeline pillar — connecting members to roles and organizations to talent across campaigns, nonprofits, PACs, and political tech.", connects: "Careers Hub · Organization Hub (employer tools) · AI Career Agent", color: "text-[#12CCF7]" },
+              { icon: Globe, pillar: "Convening", title: "Events & Gatherings", desc: "Bringing the movement together — in person and virtually. Networking, trainings, fundraisers, rallies, panels, career fairs, and flagship gatherings like RootsCamp.", connects: "Community Hub (Events) · Career Fairs · RootsCamp", color: "text-[#EB00B0]" },
+              { icon: Users, pillar: "Community", title: "People & Organizations", desc: "The relational core — member profiles, organization directories, connections, messaging, advising, and the social fabric that makes the network sticky.", connects: "Community Hub · Organizations Hub · Member Profiles", color: "text-[#8EC800]" },
+              { icon: FileText, pillar: "Content & Communications", title: "Knowledge & Media", desc: "Capturing and spreading hard-won knowledge — thought leadership, case studies, video masterclasses, trainings, newsletters, and the stories that shape the movement.", connects: "Learning Hub · Newsletters & Media · Thought Leadership", color: "text-[#144FD9]" },
+              { icon: Handshake, pillar: "Coordination & Collaboration", title: "Procurement & Partnerships", desc: "The connective tissue for doing work together — RFPs, proposals, vendor procurement, service marketplaces, and tools that help organizations find and work with trusted partners.", connects: "Consultants Hub · Procurement & RFPs · Services Marketplace", color: "text-[#BFFA30]" },
+            ].map((item, i) => (
+              <div key={i} className="bg-white p-8 rounded-2xl border border-black/5 hover:shadow-lg transition-shadow flex flex-col">
+                <div className="flex items-center gap-3 mb-4">
+                  <div className="p-2.5 bg-black/5 rounded-lg">
+                    <item.icon className={`w-6 h-6 ${item.color}`} />
+                  </div>
+                  <div>
+                    <p className={`font-black text-xs uppercase tracking-widest ${item.color}`}>{item.pillar}</p>
+                    <h3 className="font-bold text-lg leading-tight">{item.title}</h3>
+                  </div>
+                </div>
+                <p className="text-sm text-black/60 leading-relaxed mb-4">{item.desc}</p>
+                <div className="mt-auto pt-4 border-t border-black/5">
+                  <p className="text-xs font-bold uppercase tracking-wider text-black/40 mb-1">Connects to</p>
+                  <p className="text-xs text-black/70 leading-relaxed">{item.connects}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div className="mt-12 bg-gradient-to-r from-[#144FD9] to-black rounded-3xl p-10 text-white text-center">
+            <p className="text-[#BFFA30] font-bold text-sm uppercase tracking-widest mb-3">How It All Connects</p>
+            <p className="text-lg text-white/80 leading-relaxed max-w-3xl mx-auto">
+              A member discovers a job <span className="text-[#12CCF7] font-semibold">(Careers)</span>, joins the
+              community <span className="text-[#8EC800] font-semibold">(Community)</span>, learns a new skill{" "}
+              <span className="text-[#144FD9] font-semibold">(Content)</span>, attends a gathering{" "}
+              <span className="text-[#EB00B0] font-semibold">(Convening)</span>, procures a vetted vendor{" "}
+              <span className="text-[#BFFA30] font-semibold">(Coordination)</span> — all within a network bound by
+              shared values <span className="text-white font-semibold">(A Code)</span>. That is the GAIN Power flywheel.
+            </p>
+          </div>
+        </div>
+      </section>
+
       {/* ============ WHO WE SERVE ============ */}
       <section className="py-20 px-6 max-w-6xl mx-auto">
         <div className="text-center mb-14">
