@@ -396,7 +396,6 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/Apply" element={<Apply />} />
-        <Route path="/Waitlist" element={<Waitlist />} />
         <Route path="/PendingApproval" element={<PendingApproval />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
