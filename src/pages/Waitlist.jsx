@@ -5,7 +5,6 @@ import { ArrowRight } from "lucide-react";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
-import WaitlistSocialProof from "@/components/waitlist/WaitlistSocialProof";
 
 export default function Waitlist() {
   return (
@@ -23,7 +22,6 @@ export default function Waitlist() {
       <WaitlistHero />
       <WaitlistFeatures />
       <WaitlistPreview />
-      <WaitlistSocialProof />
 
       {/* Final CTA */}
       <section className="bg-black py-24 px-4">

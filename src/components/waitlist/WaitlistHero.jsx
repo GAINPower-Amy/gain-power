@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
-import { ArrowRight, CheckCircle2, Loader2, Users, Building2, MapPin } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
 
@@ -139,28 +139,6 @@ export default function WaitlistHero() {
           </form>
         </motion.div>
 
-        {/* Stats bar */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ duration: 0.5, delay: 0.3 }}
-          className="flex items-center justify-center gap-8 mt-12"
-        >
-          <div className="text-center">
-            <div className="flex items-center gap-1.5 text-[#bffa30]"><Users className="w-4 h-4" /><span className="text-2xl font-black text-white">1,200+</span></div>
-            <span className="text-white/30 text-[10px] uppercase tracking-wider">On the waitlist</span>
-          </div>
-          <div className="w-px h-8 bg-white/10" />
-          <div className="text-center">
-            <div className="flex items-center gap-1.5 text-[#12ccf7]"><Building2 className="w-4 h-4" /><span className="text-2xl font-black text-white">300+</span></div>
-            <span className="text-white/30 text-[10px] uppercase tracking-wider">Organizations</span>
-          </div>
-          <div className="w-px h-8 bg-white/10" />
-          <div className="text-center">
-            <div className="flex items-center gap-1.5 text-[#eb00b0]"><MapPin className="w-4 h-4" /><span className="text-2xl font-black text-white">40+</span></div>
-            <span className="text-white/30 text-[10px] uppercase tracking-wider">States</span>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
