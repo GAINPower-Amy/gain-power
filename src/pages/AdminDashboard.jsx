@@ -125,6 +125,28 @@ export default function AdminDashboard() {
     enabled: !!user,
   });
 
+  const { data: skillEndorsements = [] } = useQuery({
+    queryKey: ["admin-skill-endorsements"],
+    queryFn: () => base44.entities.SkillEndorsement.list("-created_date", 2000),
+    enabled: !!user,
+  });
+
+  const topEndorsedSkills = useMemo(() => {
+    const counts = {};
+    skillEndorsements.forEach((e) => {
+      const skill = (e.skill || "").trim();
+      if (!skill) return;
+      counts[skill] = (counts[skill] || 0) + 1;
+    });
+    return Object.entries(counts)
+      .map(([skill, endorsements]) => {
+        const label = skill.length > 28 ? skill.slice(0, 25) + "…" : skill;
+        return { skill: label, fullSkill: skill, endorsements };
+      })
+      .sort((a, b) => b.endorsements - a.endorsements)
+      .slice(0, 15);
+  }, [skillEndorsements]);
+
   const engagementStats = useMemo(() => {
     const dirViews = analyticsEvents.filter(e => e.event_type === "view" || e.event_type === "website_click");
     const uniqueDirUsers = new Set(dirViews.map(e => e.user_email).filter(Boolean)).size;
@@ -449,6 +471,33 @@ export default function AdminDashboard() {
       )}
 
       <JobCategoryViewsChart />
+
+      {topEndorsedSkills.length > 0 && (
+        <div className="border border-black/8 rounded-xl p-6 mb-8 bg-white">
+          <h2 className="text-lg font-bold mb-1 flex items-center gap-2">
+            <Star className="w-5 h-5 text-[#bffa30]" />
+            Most Endorsed Skills
+          </h2>
+          <p className="text-xs text-black/40 mb-6">
+            Top {topEndorsedSkills.length} professional areas by endorsement count across {skillEndorsements.length} total endorsements
+          </p>
+          <div className="h-96 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={topEndorsedSkills} layout="vertical" margin={{ left: 20, right: 30 }}>
+                <CartesianGrid strokeDasharray="3 3" horizontal={false} stroke="#e5e7eb" />
+                <XAxis type="number" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} allowDecimals={false} />
+                <YAxis type="category" dataKey="skill" axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#374151' }} width={150} />
+                <Tooltip
+                  cursor={{ fill: '#f3f4f6' }}
+                  contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
+                  formatter={(value, _name, props) => [`${value} endorsements`, props.payload.fullSkill]}
+                />
+                <Bar dataKey="endorsements" name="Endorsements" fill="#bffa30" radius={[0, 4, 4, 0]} maxBarSize={32} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
 
       <Tabs defaultValue="approvals">
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
