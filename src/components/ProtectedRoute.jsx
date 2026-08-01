@@ -1,6 +1,7 @@
 import { Outlet, useLocation } from 'react-router-dom';
 import { useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
+import BannedScreen from '@/pages/BannedScreen';
 
 const PUBLIC_PATHS = new Set([
   '/join',
@@ -29,7 +30,7 @@ const DefaultFallback = () => (
 );
 
 export default function ProtectedRoute({ fallback = <DefaultFallback />, unauthenticatedElement }) {
-  const { isAuthenticated, isLoadingAuth, authError } = useAuth();
+  const { user, isAuthenticated, isLoadingAuth, authError } = useAuth();
   const location = useLocation();
 
   // Public pages render without authentication
@@ -50,6 +51,10 @@ export default function ProtectedRoute({ fallback = <DefaultFallback />, unauthe
 
   if (!isAuthenticated) {
     return unauthenticatedElement;
+  }
+
+  if (user?.is_banned) {
+    return <BannedScreen />;
   }
 
   return <Outlet />;

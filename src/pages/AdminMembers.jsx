@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle, Award } from "lucide-react";
+import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle, Award, Ban, ShieldOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -25,6 +25,49 @@ export default function AdminMembers() {
     queryKey: ["admin-badges"],
     queryFn: () => base44.entities.Badge.list(),
   });
+
+  const { data: users = [] } = useQuery({
+    queryKey: ["admin-users"],
+    queryFn: () => base44.entities.User.list(),
+  });
+
+  const usersByEmail = users.reduce((acc, u) => {
+    if (u.email) acc[u.email.toLowerCase()] = u;
+    return acc;
+  }, {});
+
+  const banMutation = useMutation({
+    mutationFn: async ({ userId, reason }) => {
+      await base44.entities.User.update(userId, {
+        is_banned: true,
+        ban_reason: reason,
+        banned_at: new Date().toISOString(),
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-users"]);
+      toast.success("User blocked");
+      setBanModal(null);
+    },
+    onError: (e) => toast.error("Failed to block user: " + e.message),
+  });
+
+  const unbanMutation = useMutation({
+    mutationFn: async (userId) => {
+      await base44.entities.User.update(userId, {
+        is_banned: false,
+        ban_reason: "",
+        banned_at: "",
+      });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries(["admin-users"]);
+      toast.success("User unblocked");
+    },
+    onError: (e) => toast.error("Failed to unblock user: " + e.message),
+  });
+
+  const [banModal, setBanModal] = useState(null); // { member, user }
 
   const awardBadgeMutation = useMutation({
     mutationFn: async ({ user_email, badge_name, badge_icon, description, category }) => {
@@ -247,6 +290,11 @@ export default function AdminMembers() {
                         BETA TESTER
                       </Badge>
                     )}
+                    {usersByEmail[member.user_email?.toLowerCase()]?.is_banned && (
+                      <Badge variant="outline" className="bg-red-600 text-white border-red-700 text-[10px]">
+                        BLOCKED
+                      </Badge>
+                    )}
                   </div>
                 </TableCell>
                 <TableCell>
@@ -279,6 +327,26 @@ export default function AdminMembers() {
                           Deny
                         </Button>
                       </div>
+                    )}
+                    {usersByEmail[member.user_email?.toLowerCase()]?.is_banned ? (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border-emerald-200 mb-1"
+                        disabled={unbanMutation.isPending}
+                        onClick={() => unbanMutation.mutate(usersByEmail[member.user_email.toLowerCase()].id)}
+                      >
+                        <ShieldOff className="w-4 h-4 mr-2"/> Unblock
+                      </Button>
+                    ) : (
+                      <Button
+                        variant="outline"
+                        size="sm"
+                        className="bg-red-50 hover:bg-red-100 text-red-700 border-red-200 mb-1"
+                        onClick={() => setBanModal({ member, user: usersByEmail[member.user_email?.toLowerCase()] })}
+                      >
+                        <Ban className="w-4 h-4 mr-2"/> Block
+                      </Button>
                     )}
                     <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}>
                       <Edit className="w-4 h-4 mr-2"/> CRM View
@@ -475,6 +543,64 @@ export default function AdminMembers() {
                 }}
               >
                 Award Badge
+              </Button>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Block/Ban User Modal */}
+      {banModal && (
+        <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl w-full max-w-lg shadow-2xl overflow-hidden">
+            <div className="p-6 border-b flex justify-between items-center bg-red-50">
+              <h2 className="text-xl font-bold flex items-center gap-2 text-red-700">
+                <Ban className="w-5 h-5" /> Block User Access
+              </h2>
+              <button onClick={() => setBanModal(null)} className="p-2 hover:bg-black/10 rounded-full">
+                <X className="w-5 h-5"/>
+              </button>
+            </div>
+            <div className="p-6 space-y-4">
+              <div className="bg-slate-50 p-4 rounded-xl border border-slate-200">
+                <div className="font-bold">{banModal.member.full_name}</div>
+                <div className="text-sm text-black/50">{banModal.member.user_email}</div>
+              </div>
+              {!banModal.user ? (
+                <div className="flex items-start gap-2 p-3 bg-amber-50 border border-amber-200 rounded-xl text-sm text-amber-800">
+                  <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span>
+                    This member has no linked user account yet. They may not have registered/logged in.
+                    Blocking will take effect once their account exists.
+                  </span>
+                </div>
+              ) : (
+                <div className="flex items-start gap-2 p-3 bg-red-50 border border-red-200 rounded-xl text-sm text-red-800">
+                  <AlertCircle className="w-4 h-4 mt-0.5 shrink-0" />
+                  <span>
+                    Blocking will immediately prevent this user from accessing GAIN Power. They will see a
+                    "suspended" screen on their next visit until you unblock them.
+                  </span>
+                </div>
+              )}
+              <div>
+                <label className="block text-xs font-bold uppercase text-black/50 mb-1">Reason (shown to the user)</label>
+                <textarea
+                  className="w-full border rounded-lg px-3 py-2 text-sm min-h-[80px]"
+                  placeholder="e.g. Violation of community code of conduct"
+                  value={banModal.reason || ""}
+                  onChange={(e) => setBanModal({ ...banModal, reason: e.target.value })}
+                />
+              </div>
+            </div>
+            <div className="p-4 border-t bg-black/5 flex justify-end gap-3">
+              <Button variant="outline" onClick={() => setBanModal(null)}>Cancel</Button>
+              <Button
+                className="bg-red-600 text-white hover:bg-red-700 font-bold gap-2"
+                disabled={!banModal.user || banMutation.isPending}
+                onClick={() => banMutation.mutate({ userId: banModal.user.id, reason: banModal.reason || "" })}
+              >
+                <Ban className="w-4 h-4" /> {banMutation.isPending ? "Blocking..." : "Block User"}
               </Button>
             </div>
           </div>
