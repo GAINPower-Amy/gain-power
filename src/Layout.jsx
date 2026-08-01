@@ -114,13 +114,6 @@ export default function Layout({ children, currentPageName }) {
       return;
     }
 
-    // Check for bypass code
-    const bypassCode = localStorage.getItem("gainpower_bypass_code");
-    if (bypassCode) {
-      setIsCheckingProfile(false);
-      return;
-    }
-
     let cancelled = false;
     (async () => {
       try {
