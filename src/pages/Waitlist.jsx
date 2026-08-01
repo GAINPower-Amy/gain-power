@@ -13,12 +13,18 @@ export default function Waitlist() {
 
   useEffect(() => {
     (async () => {
+      // A stored access code skips the geo gate (named exceptions).
+      if (localStorage.getItem("gainpower_bypass_code")) {
+        setGeoStatus("allowed");
+        return;
+      }
       try {
         const res = await fetch("https://ipwho.is/");
         const data = await res.json();
         if (data && data.country_code) {
           setCountryCode(data.country_code);
-          setGeoStatus(data.country_code === "US" ? "allowed" : "blocked");
+          // Allowed regions: United States and Rwanda (staff exceptions).
+          setGeoStatus(["US", "RW"].includes(data.country_code) ? "allowed" : "blocked");
         } else {
           setGeoStatus("allowed"); // fail open if lookup returns no country
         }
@@ -37,7 +43,7 @@ export default function Waitlist() {
   }
 
   if (geoStatus === "blocked") {
-    return <GeoBlockedScreen countryCode={countryCode} />;
+    return <GeoBlockedScreen countryCode={countryCode} onBypass={() => setGeoStatus("allowed")} />;
   }
 
   return (

@@ -57,24 +57,12 @@ Deno.serve(async (req) => {
             }
         }
 
-        // US-only access: reject signups from outside the United States
-        if (ip && ip !== "unknown") {
-            try {
-                const geoRes = await fetch(`https://ipwho.is/${ip}`);
-                const geo = await geoRes.json();
-                if (geo && geo.success !== false && geo.country_code && geo.country_code !== "US") {
-                    return Response.json({ success: false, geo_blocked: true, message: "GAIN Power is currently only available in the United States." });
-                }
-            } catch {
-                // geo lookup failed — fail open so legitimate US users aren't blocked
-            }
-        }
-
         let tier = "Standard";
         let bypass_code_used = "";
         let domain_triggered = "";
+        let used_admin_access_code = false;
 
-        // Tier classification (for admin context, all apps go to pending for manual review)
+        // Resolve bypass / referral code first (a valid admin access code also skips the geo gate)
         if (form.referred_by) {
             const code = form.referred_by.trim().toUpperCase();
             const accessCodes = await base44.asServiceRole.entities.AccessCode.filter({ code, is_active: true });
@@ -84,6 +72,7 @@ Deno.serve(async (req) => {
                     await base44.asServiceRole.entities.AccessCode.update(ac.id, { used_count: (ac.used_count || 0) + 1 });
                     tier = "Instant";
                     bypass_code_used = code;
+                    used_admin_access_code = true;
                 }
             } else {
                 const referrers = await base44.asServiceRole.entities.MemberProfile.filter({ referral_code: code });
@@ -91,6 +80,20 @@ Deno.serve(async (req) => {
                     tier = "Instant";
                     bypass_code_used = code;
                 }
+            }
+        }
+
+        // Geo gate: restrict to the US and Rwanda, unless a valid admin access code was used
+        const ALLOWED_COUNTRIES = ["US", "RW"];
+        if (!used_admin_access_code && ip && ip !== "unknown") {
+            try {
+                const geoRes = await fetch(`https://ipwho.is/${ip}`);
+                const geo = await geoRes.json();
+                if (geo && geo.success !== false && geo.country_code && !ALLOWED_COUNTRIES.includes(geo.country_code)) {
+                    return Response.json({ success: false, geo_blocked: true, message: "GAIN Power is currently only available in the United States." });
+                }
+            } catch {
+                // geo lookup failed — fail open so legitimate users aren't blocked
             }
         }
 
