@@ -7,7 +7,6 @@ import { Label } from "@/components/ui/label";
 import { UserPlus, Mail, Lock, Loader2 } from "lucide-react";
 import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
 import AuthLayout from "@/components/AuthLayout";
-import GoogleIcon from "@/components/GoogleIcon";
 import { toast } from "@/components/ui/use-toast";
 
 export default function Register() {
@@ -18,6 +17,7 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [showOtp, setShowOtp] = useState(false);
   const [otpCode, setOtpCode] = useState("");
+  const [accessCode, setAccessCode] = useState("");
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -32,6 +32,12 @@ export default function Register() {
     }
     setLoading(true);
     try {
+      // Registration is by approval only — verify eligibility before creating an account
+      const eligibility = await base44.functions.invoke("checkRegistrationEligibility", { email, access_code: accessCode });
+      if (!eligibility?.eligible) {
+        setError(eligibility?.reason || "Registration is by approval only.");
+        return;
+      }
       await base44.auth.register({ email, password });
       setShowOtp(true);
     } catch (err) {
@@ -68,10 +74,6 @@ export default function Register() {
     } catch (err) {
       setError(err.message || "Failed to resend code");
     }
-  };
-
-  const handleGoogle = () => {
-    base44.auth.loginWithProvider("google", "/");
   };
 
   if (showOtp) {
@@ -142,22 +144,10 @@ export default function Register() {
         </>
       }
     >
-      <Button
-        variant="outline"
-        className="w-full h-12 text-sm font-medium mb-6"
-        onClick={handleGoogle}
-      >
-        <GoogleIcon className="w-5 h-5 mr-2" />
-        Continue with Google
-      </Button>
-
-      <div className="relative mb-6">
-        <div className="absolute inset-0 flex items-center">
-          <div className="w-full border-t border-border" />
-        </div>
-        <div className="relative flex justify-center text-xs uppercase">
-          <span className="bg-card px-3 text-muted-foreground">or</span>
-        </div>
+      <div className="mb-6 p-3 rounded-lg bg-muted text-sm text-muted-foreground">
+        Registration is by approval only. Enter your access code below, or{" "}
+        <Link to="/waitlist" className="text-primary font-medium hover:underline">join the waitlist</Link>{" "}
+        to request access.
       </div>
 
       {error && (
@@ -215,6 +205,20 @@ export default function Register() {
               onChange={(e) => setConfirmPassword(e.target.value)}
               className="pl-10 h-12"
               required
+            />
+          </div>
+        </div>
+        <div className="space-y-2">
+          <Label htmlFor="access_code">Access code <span className="text-muted-foreground font-normal">(required unless your application was approved)</span></Label>
+          <div className="relative">
+            <Lock className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" aria-hidden="true" />
+            <Input
+              id="access_code"
+              type="text"
+              placeholder="Enter your access code"
+              value={accessCode}
+              onChange={(e) => setAccessCode(e.target.value)}
+              className="pl-10 h-12"
             />
           </div>
         </div>
