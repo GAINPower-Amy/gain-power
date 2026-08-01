@@ -57,6 +57,19 @@ Deno.serve(async (req) => {
             }
         }
 
+        // US-only access: reject signups from outside the United States
+        if (ip && ip !== "unknown") {
+            try {
+                const geoRes = await fetch(`https://ipwho.is/${ip}`);
+                const geo = await geoRes.json();
+                if (geo && geo.success !== false && geo.country_code && geo.country_code !== "US") {
+                    return Response.json({ success: false, geo_blocked: true, message: "GAIN Power is currently only available in the United States." });
+                }
+            } catch {
+                // geo lookup failed — fail open so legitimate US users aren't blocked
+            }
+        }
+
         let tier = "Standard";
         let bypass_code_used = "";
         let domain_triggered = "";

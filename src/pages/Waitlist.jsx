@@ -1,12 +1,45 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
+import GeoBlockedScreen from "@/components/waitlist/GeoBlockedScreen";
 
 export default function Waitlist() {
+  const [geoStatus, setGeoStatus] = useState("checking"); // checking | allowed | blocked
+  const [countryCode, setCountryCode] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      try {
+        const res = await fetch("https://ipwho.is/");
+        const data = await res.json();
+        if (data && data.country_code) {
+          setCountryCode(data.country_code);
+          setGeoStatus(data.country_code === "US" ? "allowed" : "blocked");
+        } else {
+          setGeoStatus("allowed"); // fail open if lookup returns no country
+        }
+      } catch {
+        setGeoStatus("allowed"); // fail open on network error
+      }
+    })();
+  }, []);
+
+  if (geoStatus === "checking") {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (geoStatus === "blocked") {
+    return <GeoBlockedScreen countryCode={countryCode} />;
+  }
+
   return (
     <div className="min-h-screen bg-black">
       {/* Login link — fixed top right */}
