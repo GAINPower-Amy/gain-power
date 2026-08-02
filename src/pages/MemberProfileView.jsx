@@ -213,8 +213,8 @@ export default function MemberProfileView() {
     );
   }
 
-  // Gate: myProfile must be approved to view others
-  if (!isOwnProfile && myProfile?.status !== "approved") {
+  // Gate: myProfile must be approved to view others (admins always bypass)
+  if (!isOwnProfile && user?.role !== 'admin' && myProfile?.status !== "approved") {
     return (
       <div className="max-w-3xl mx-auto px-4 py-20 text-center">
         <p className="text-black/40 font-medium">Your profile must be approved to view member profiles.</p>

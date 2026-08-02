@@ -300,6 +300,11 @@ const AuthenticatedApp = () => {
             {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
+        <Route path="/DirectoryConsultants" element={
+          <LayoutWrapper currentPageName="DirectoryConsultants">
+            <DirectoryConsultants />
+          </LayoutWrapper>
+        } />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
