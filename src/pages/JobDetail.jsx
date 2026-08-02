@@ -91,13 +91,6 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
     }
   }, [user, memberProfile]);
 
-  // Record a job view for analytics (fire-and-forget)
-  useEffect(() => {
-    if (job?.id) {
-      base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id }).catch(() => {});
-    }
-  }, [job?.id]);
-
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
@@ -121,6 +114,13 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
     },
     enabled: !!(jobId || jobSlug),
   });
+
+  // Record a job view for analytics (fire-and-forget)
+  useEffect(() => {
+    if (job?.id) {
+      base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id }).catch(() => {});
+    }
+  }, [job?.id]);
 
   const { data: bookmarks = [] } = useQuery({
     queryKey: ["job-bookmark", job?.id, user?.email],
