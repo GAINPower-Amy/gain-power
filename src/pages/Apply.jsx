@@ -108,7 +108,7 @@ export default function Apply() {
       const newOrg = await base44.entities.Organization.create({
         ...orgForm,
         contact_email: user.email,
-        status: "approved", // auto-approve for seamless onboarding
+        status: "pending_approval", // requires admin review before going public
       });
       await base44.entities.OrgMembership.create({
         org_id: newOrg.id,
