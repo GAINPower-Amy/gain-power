@@ -272,11 +272,11 @@ export default function Jobs() {
           >
             <Bell className="w-4 h-4" /> Create Job Alert
           </Button>
-          <a href="https://careercenter.gainpower.org/employer/pricing/" target="_blank" rel="noopener noreferrer">
+          <Link to="/JobProducts">
             <Button className="gap-2 bg-[#bffa30] text-black hover:bg-[#bffa30]/90 font-bold uppercase tracking-wider border-0">
               <Briefcase className="w-4 h-4" /> Post a Job
             </Button>
-          </a>
+          </Link>
         </div>
       </div>
 
