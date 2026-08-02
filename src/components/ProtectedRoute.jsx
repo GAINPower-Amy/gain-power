@@ -3,25 +3,11 @@ import { useAuth } from '@/lib/AuthContext';
 import UserNotRegisteredError from '@/components/UserNotRegisteredError';
 import BannedScreen from '@/pages/BannedScreen';
 
-const PUBLIC_PATHS = new Set([
-  '/join',
-  '/jobs',
-  '/events',
-  '/directory',
-  '/directoryconsultants',
-  '/directorynonprofits',
-  '/awards',
-  '/awardwinners',
-  '/about',
-  '/contact',
-  '/honorarycouncil',
-  '/thoughtleadership',
-  '/democracyactivistsnews',
-  '/cookiepolicy',
-  '/help',
-  '/deck',
-  '/ecosystemmap',
-]);
+// No functional page is public. Only the explicit public routes in App.jsx
+// (/waitlist, /login, /register, /forgot-password, /reset-password) render
+// without authentication — everything ProtectedRoute wraps now requires an
+// authenticated, approved member.
+const PUBLIC_PATHS = new Set([]);
 
 const DefaultFallback = () => (
   <div className="fixed inset-0 flex items-center justify-center">
