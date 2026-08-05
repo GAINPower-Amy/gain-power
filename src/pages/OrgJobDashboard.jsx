@@ -33,7 +33,7 @@ export default function OrgJobDashboard() {
       if (!me) { navigate('/'); return null; }
 
       const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-      if (memberships.length === 0) { navigate('/'); return null; }
+      if (memberships.length === 0) { return []; }
 
       const orgs = await Promise.all(
         memberships.map(m => base44.entities.Organization.filter({ id: m.org_id }))
@@ -120,7 +120,11 @@ Provide a short, 3-bullet insight on optimal posting times, candidate engagement
     return (
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-20 text-center">
         <AlertCircle className="w-12 h-12 text-black/20 mx-auto mb-4" />
-        <p className="text-black/50">You don't belong to any organizations.</p>
+        <h2 className="text-xl font-bold mb-2">No Organization Found</h2>
+        <p className="text-black/60 mb-6">You need an approved organization profile before you can post a job.</p>
+        <Link to="/Apply?intent=org" className="inline-flex items-center justify-center h-10 px-6 rounded-full bg-black text-white text-sm font-medium hover:bg-black/80 transition-colors">
+          Create Organization Profile
+        </Link>
       </div>
     );
   }
