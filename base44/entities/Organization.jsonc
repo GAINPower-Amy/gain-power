@@ -733,6 +733,54 @@
       "type": "string",
       "format": "date-time",
       "description": "When the boost expires"
+    },
+    "careers_feed_url": {
+      "type": "string",
+      "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)"
+    },
+    "careers_feed_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "greenhouse",
+        "lever",
+        "rippling",
+        "ym_careers",
+        "workable",
+        "custom_html"
+      ],
+      "default": "none",
+      "description": "ATS provider / feed format used to parse the careers feed"
+    },
+    "careers_feed_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "default": "none",
+      "description": "Approval status of the careers feed submission"
+    },
+    "careers_feed_submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the org last submitted the feed for approval"
+    },
+    "careers_feed_last_sync_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the feed was last synced"
+    },
+    "careers_feed_last_error": {
+      "type": "string",
+      "description": "Last sync error or admin rejection reason, if any"
+    },
+    "careers_feed_job_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of jobs attributable to this feed at last sync"
     }
   },
   "required": [

@@ -1,0 +1,201 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import * as cheerio from 'npm:cheerio';
+
+const PAID_PLANS = ['small', 'medium', 'large'];
+
+// ---- Feed parsers ---------------------------------------------------------
+// Each returns an array of normalized jobs:
+// { title, external_url, external_id, location_text, description, employment_type }
+
+function parseGreenhouse(text) {
+  const data = JSON.parse(text);
+  return (data.jobs || []).map(j => ({
+    title: j.title || 'Untitled',
+    external_url: j.absolute_url,
+    external_id: String(j.id),
+    location_text: j.location?.name || '',
+    description: `Department: ${(j.departments || []).map(d => d.name).filter(Boolean).join(', ') || 'N/A'}\n\nApply: ${j.absolute_url || ''}`,
+    employment_type: 'full_time'
+  })).filter(j => j.external_url);
+}
+
+function parseLever(text) {
+  const data = JSON.parse(text);
+  return (Array.isArray(data) ? data : []).map(p => ({
+    title: p.text || 'Untitled',
+    external_url: p.applyUrl || p.url || (p.id ? `https://jobs.lever.co/${p.id}` : ''),
+    external_id: String(p.id || p.text),
+    location_text: p.categories?.location || '',
+    description: p.descriptionPlain || p.description || `Apply: ${p.applyUrl || p.url || ''}`,
+    employment_type: (p.categories?.commitment || '').toLowerCase().includes('part') ? 'part_time' : 'full_time'
+  })).filter(j => j.external_url);
+}
+
+// Handles Rippling, YM Careers, Workable, and generic careers pages.
+function parseHtml(text, feedUrl) {
+  const $ = cheerio.load(text);
+  const out = [];
+
+  // YM Careers style (.jt_job)
+  $('.jt_job').each((i, el) => {
+    const titleEl = $(el).find('.jt_job_position a');
+    const title = titleEl.text().trim();
+    const link = titleEl.attr('href')?.trim();
+    if (!title || !link) return;
+    const m = link.match(/\/([0-9]+)\/?$/i);
+    out.push({
+      title,
+      external_url: link,
+      external_id: m ? m[1] : link,
+      location_text: $(el).find('.jt_job_location').text().trim(),
+      description: `Company: ${$(el).find('.jt_job_company').text().trim()}\n\nApply: ${link}`,
+      employment_type: 'full_time'
+    });
+  });
+  if (out.length) return out;
+
+  // Generic / Rippling style: links containing /jobs/
+  const seen = new Set();
+  $('a[href*="/jobs/"]').each((i, el) => {
+    const href = $(el).attr('href');
+    if (!href) return;
+    const title = $(el).text().trim();
+    if (!title || title.toLowerCase() === 'view job' || title.length < 3) return;
+    const full = href.startsWith('http') ? href : new URL(href, feedUrl).href;
+    const m = full.match(/([a-f0-9-]{20,})/i) || full.match(/\/([0-9]+)\/?$/i);
+    const id = m ? m[1] : full;
+    if (seen.has(id)) return;
+    seen.add(id);
+    const wrap = $(el).closest('div').parent();
+    const p = wrap.find('p');
+    let location_text = '';
+    if (p.length >= 2) location_text = $(p[1]).text().trim();
+    else if (p.length === 1) location_text = $(p[0]).text().trim();
+    out.push({
+      title,
+      external_url: full,
+      external_id: id,
+      location_text,
+      description: `Apply: ${full}`,
+      employment_type: 'full_time'
+    });
+  });
+  return out;
+}
+
+function parseFeed(type, text, url) {
+  switch (type) {
+    case 'greenhouse': return parseGreenhouse(text);
+    case 'lever': return parseLever(text);
+    case 'rippling':
+    case 'ym_careers':
+    case 'workable':
+    case 'custom_html':
+    default:
+      return parseHtml(text, url);
+  }
+}
+
+async function fetchFeed(url) {
+  const res = await fetch(url, {
+    headers: {
+      'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
+      'Accept': 'text/html,application/json'
+    }
+  });
+  if (!res.ok) throw new Error(`Feed fetch failed: ${res.status} ${res.statusText}`);
+  return await res.text();
+}
+
+// ---- Handler --------------------------------------------------------------
+
+export default async function(req) {
+  try {
+    const base44 = createClientFromRequest(req);
+
+    // Allow admin-triggered runs and scheduled (no-user) runs; block everyone else.
+    let user = null;
+    try { user = await base44.auth.me(); } catch {}
+    if (user && user.role !== 'admin') {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    let body = {};
+    try { body = await req.json(); } catch {}
+    const singleOrgId = body.org_id || null;
+
+    let orgs;
+    if (singleOrgId) {
+      const org = await base44.asServiceRole.entities.Organization.get(singleOrgId);
+      orgs = [org];
+    } else {
+      // Scheduled run: only paid-tier orgs with an approved feed.
+      const all = await base44.asServiceRole.entities.Organization.filter(
+        { careers_feed_status: 'approved' }, '-created_date', 500
+      );
+      orgs = all.filter(o =>
+        PAID_PLANS.includes(o.membership_plan) &&
+        o.careers_feed_url &&
+        o.careers_feed_type && o.careers_feed_type !== 'none'
+      );
+    }
+
+    const results = [];
+    for (const org of orgs) {
+      if (!org.careers_feed_url || !org.careers_feed_type || org.careers_feed_type === 'none') {
+        results.push({ org: org.org_name, skipped: true });
+        continue;
+      }
+      try {
+        const text = await fetchFeed(org.careers_feed_url);
+        const parsed = parseFeed(org.careers_feed_type, text, org.careers_feed_url);
+
+        const existing = await base44.asServiceRole.entities.Job.filter(
+          { org_id: org.id, source: 'career_center' }, null, 500
+        );
+        const existingIds = new Set(existing.map(j => j.external_id));
+        const toInsert = parsed
+          .filter(j => j.external_id && !existingIds.has(j.external_id))
+          .map(j => ({
+            title: j.title,
+            org_id: org.id,
+            org_name: org.org_name,
+            org_logo: org.logo || undefined,
+            external_url: j.external_url,
+            external_id: j.external_id,
+            location_text: j.location_text || undefined,
+            location_type: (j.location_text || '').toLowerCase().includes('remote') ? 'remote' : 'on_site',
+            employment_type: j.employment_type || 'full_time',
+            description: j.description,
+            source: 'career_center',
+            status: 'published',
+            published_at: new Date().toISOString(),
+            expires_at: new Date(Date.now() + 60 * 86400000).toISOString()
+          }));
+
+        let added = 0;
+        if (toInsert.length) {
+          await base44.asServiceRole.entities.Job.bulkCreate(toInsert);
+          added = toInsert.length;
+        }
+        await base44.asServiceRole.entities.Organization.update(org.id, {
+          careers_feed_last_sync_at: new Date().toISOString(),
+          careers_feed_last_error: '',
+          careers_feed_job_count: existing.length + added
+        });
+        results.push({ org: org.org_name, found: parsed.length, added });
+      } catch (e) {
+        await base44.asServiceRole.entities.Organization.update(org.id, {
+          careers_feed_last_sync_at: new Date().toISOString(),
+          careers_feed_last_error: String(e.message || e).slice(0, 500)
+        }).catch(() => {});
+        results.push({ org: org.org_name, error: String(e.message || e) });
+      }
+    }
+
+    return Response.json({ success: true, results });
+  } catch (error) {
+    console.error('syncOrgJobs error', error);
+    return Response.json({ error: error.message }, { status: 500 });
+  }
+}

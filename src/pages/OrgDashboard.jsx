@@ -7,6 +7,7 @@ import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, Chevr
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
+import OrgCareersFeedCard from "@/components/org/OrgCareersFeedCard";
 import PhotoUploadPrompt from "../components/org/PhotoUploadPrompt";
 import OrgNextStepsWidget from "../components/dashboard/OrgNextStepsWidget";
 
@@ -145,6 +146,7 @@ export default function OrgDashboard() {
                 </div>
                 <PhotoUploadPrompt org={org} />
                 <MembershipCredits org={org} />
+                <OrgCareersFeedCard org={org} />
               </div>
             );
           })}

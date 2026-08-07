@@ -63,6 +63,7 @@ import InterviewFeedback from './pages/InterviewFeedback';
 import AdminGuides from './pages/AdminGuides';
 import AdminPosts from './pages/AdminPosts';
 import AdminJobs from './pages/AdminJobs';
+import AdminOrgFeeds from './pages/AdminOrgFeeds';
 import AdminEmailTemplates from './pages/AdminEmailTemplates';
 import DigitalMarketplace from './pages/DigitalMarketplace';
 import DigitalResourceDetail from './pages/DigitalResourceDetail';
@@ -471,6 +472,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminJobs" element={
           <LayoutWrapper currentPageName="AdminJobs">
             <AdminJobs />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminOrgFeeds" element={
+          <LayoutWrapper currentPageName="AdminOrgFeeds">
+            <AdminOrgFeeds />
           </LayoutWrapper>
         } />
         <Route path="/AdminEmailTemplates" element={
