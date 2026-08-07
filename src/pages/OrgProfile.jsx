@@ -218,9 +218,9 @@ export default function OrgProfile() {
   });
 
   const { data: jobs = [] } = useQuery({
-    queryKey: ["org-jobs", orgId],
-    queryFn: () => base44.entities.Job.filter({ org_id: orgId, status: "published" }, "-published_at", 20),
-    enabled: !!orgId,
+    queryKey: ["org-jobs", org?.id],
+    queryFn: () => base44.entities.Job.filter({ org_id: org?.id, status: "published" }, "-published_at", 20),
+    enabled: !!org?.id,
   });
 
   const { data: follows = [] } = useQuery({
