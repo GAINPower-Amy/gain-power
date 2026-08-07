@@ -8,7 +8,6 @@ export default function CheckoutSuccess() {
   const [searchParams] = useSearchParams();
   const [product, setProduct] = useState('');
   const navigate = useNavigate();
-  const orgId = searchParams.get('org_id');
 
   useEffect(() => {
     const product_name = searchParams.get('product');
@@ -64,29 +63,14 @@ export default function CheckoutSuccess() {
 
           {/* CTA Buttons */}
           <div className="space-y-3">
-            {orgId ? (
-              <Link to={`/OrgJobEdit?org_id=${orgId}`} className="block">
-                <Button className="w-full gap-2">
-                  Create Your Job Listing
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            ) : (
-              <Link to="/OrgJobDashboard" className="block">
-                <Button className="w-full gap-2">
-                  Go to Employer Dashboard
-                  <ArrowRight className="w-4 h-4" />
-                </Button>
-              </Link>
-            )}
             <Link to="/JobProducts" className="block">
-              <Button variant="outline" className="w-full gap-2">
-                Buy More Credits
+              <Button className="w-full gap-2">
+                Post Another Job
                 <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
             <Link to="/" className="block">
-              <Button variant="ghost" className="w-full gap-2">
+              <Button variant="outline" className="w-full gap-2">
                 <Home className="w-4 h-4" />
                 Back to Home
               </Button>

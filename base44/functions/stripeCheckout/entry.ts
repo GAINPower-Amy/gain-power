@@ -9,11 +9,6 @@ const ANNUAL_PRICES = {
   'prod_UE3Z0iALdza4XM': { amount: 449000, name: 'Annual Featured Job Subscription' },
 };
 
-const PRODUCT_LABELS = {
-  'prod_UE3Zp9fABFCoPX': '30-Day Job Posting',
-  'prod_UE3Z0iALdza4XM': 'Featured Job',
-};
-
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -40,8 +35,8 @@ Deno.serve(async (req) => {
           quantity: 1,
         }],
         mode: 'subscription',
-        success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?org_id=${orgId}&product=${encodeURIComponent(PRODUCT_LABELS[productId] || 'Job Posting')}&session_id={CHECKOUT_SESSION_ID}`,
-        cancel_url: `${Deno.env.get('BASE44_APP_URL')}/JobProducts`,
+        success_url: `${Deno.env.get('BASE44_APP_URL')}/job-checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+        cancel_url: `${Deno.env.get('BASE44_APP_URL')}/job-products`,
         customer_email: user.email,
         subscription_data: {
           metadata: {
@@ -71,8 +66,8 @@ Deno.serve(async (req) => {
       payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
       mode: 'payment',
-      success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?org_id=${orgId}&product=${encodeURIComponent(PRODUCT_LABELS[productId] || 'Job Posting')}&session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${Deno.env.get('BASE44_APP_URL')}/JobProducts`,
+      success_url: `${Deno.env.get('BASE44_APP_URL')}/job-checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${Deno.env.get('BASE44_APP_URL')}/job-products`,
       customer_email: user.email,
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
