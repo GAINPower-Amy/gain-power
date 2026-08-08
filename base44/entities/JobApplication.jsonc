@@ -131,9 +131,6 @@
     "update": {
       "$or": [
         {
-          "data.candidate_email": "{{user.email}}"
-        },
-        {
           "data.org_id": {
             "$in": {
               "$query": {
