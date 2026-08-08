@@ -1,0 +1,81 @@
+{
+  "name": "GAINAuditEvent",
+  "type": "object",
+  "properties": {
+    "gain_id": {
+      "type": "string"
+    },
+    "subject_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "actor_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "app_key": {
+      "type": "string"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "identity_created",
+        "consent_granted",
+        "consent_updated",
+        "consent_revoked",
+        "app_linked",
+        "app_unlinked",
+        "profile_shared",
+        "login",
+        "security_event"
+      ]
+    },
+    "scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "subject_email",
+    "event_type",
+    "occurred_at"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.subject_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
