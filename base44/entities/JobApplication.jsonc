@@ -45,13 +45,133 @@
     },
     "notes": {
       "type": "string",
-      "description": "Internal notes about the candidate"
+      "description": "Internal notes about the candidate",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "rating": {
       "type": "number",
       "minimum": 0,
       "maximum": 5,
-      "description": "Hiring team rating (0-5 stars)"
+      "description": "Hiring team rating (0-5 stars)",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "rejected_reason": {
       "type": "string",
@@ -63,25 +183,265 @@
     },
     "ai_score": {
       "type": "number",
-      "description": "AI-generated fit score (0-100)"
+      "description": "AI-generated fit score (0-100)",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "ai_skills": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Key skills extracted by AI"
+      "description": "Key skills extracted by AI",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "ai_summary": {
       "type": "string",
-      "description": "AI-generated fit summary"
+      "description": "AI-generated fit summary",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "ai_red_flags": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Potential red flags identified by AI"
+      "description": "Potential red flags identified by AI",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "required": [
