@@ -239,12 +239,12 @@ export default function MemberProfileEdit() {
     const toastId = toast.loading("Uploading and parsing resume (this uses more AI credits)...");
     
     try {
-      const uploadRes = await base44.integrations.Core.UploadFile({ file });
-      if (!uploadRes || !uploadRes.file_url) {
+      const uploadRes = await base44.integrations.Core.UploadPrivateFile({ file });
+      if (!uploadRes || !uploadRes.file_uri) {
         throw new Error("Failed to upload file");
       }
       
-      const parseRes = await base44.functions.invoke("parseResume", { file_url: uploadRes.file_url });
+      const parseRes = await base44.functions.invoke("parseResume", { file_uri: uploadRes.file_uri });
       const data = parseRes.data?.data;
       if (data) {
         setProfile(p => ({
