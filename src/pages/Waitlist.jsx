@@ -48,13 +48,13 @@ export default function Waitlist() {
 
   return (
     <div className="min-h-screen bg-black">
-      {/* Login link — fixed top right */}
+      {/* Approved-member login — fixed top right */}
       <div className="fixed top-4 right-4 z-50">
         <Link
           to="/login"
           className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-white/70 text-xs font-semibold hover:bg-white/10 hover:text-white transition-colors backdrop-blur-sm"
         >
-          Log in
+          Approved members: Log in
         </Link>
       </div>
 
