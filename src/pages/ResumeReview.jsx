@@ -43,16 +43,17 @@ export default function ResumeReview() {
     setFeedback("");
     
     try {
-      // 1. Upload the file
-      const uploadRes = await base44.integrations.Core.UploadFile({ file });
-      if (!uploadRes || !uploadRes.file_url) throw new Error("Upload failed");
+      // 1. Store the resume privately. The backend creates a short-lived
+      // signed URL only for the duration of the analysis.
+      const uploadRes = await base44.integrations.Core.UploadPrivateFile({ file });
+      if (!uploadRes || !uploadRes.file_uri) throw new Error("Upload failed");
 
       // 2. Call our backend function
       setUploading(false);
       setAnalyzing(true);
       
       const analysisRes = await base44.functions.invoke("analyzeResumeFeedback", {
-          file_url: uploadRes.file_url,
+          file_uri: uploadRes.file_uri,
           goals: memberProfile.career_goals || [],
           interests: memberProfile.interests || []
       });
