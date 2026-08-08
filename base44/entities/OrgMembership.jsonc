@@ -20,7 +20,32 @@
         "admin",
         "editor"
       ],
-      "default": "editor"
+      "default": "editor",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "data.org_id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": "owner"
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "is_public_team_member": {
       "type": "boolean",
