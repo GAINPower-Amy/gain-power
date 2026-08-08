@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Mail, Lock, Loader2, Sparkles, Users, Zap } from "lucide-react";
+import { Mail, Lock, Loader2, Sparkles, Users, Zap, ShieldCheck } from "lucide-react";
 import GoogleIcon from "@/components/GoogleIcon";
 
 const LOGO_ICON_BLACK = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png";
@@ -28,6 +28,10 @@ export default function Login() {
     } finally {
       setLoading(false);
     }
+  };
+
+  const handleGAINID = () => {
+    base44.auth.loginWithProvider("sso", "/");
   };
 
   const handleGoogle = () => {
@@ -105,6 +109,14 @@ export default function Login() {
             <h2 className="text-3xl font-black tracking-tight text-black">Welcome back</h2>
             <p className="text-black/50 mt-2">Log in to your account</p>
           </div>
+
+          <Button
+            className="w-full h-12 text-sm font-bold mb-3 rounded-xl bg-[#144fd9] hover:bg-[#103fb0] text-white"
+            onClick={handleGAINID}
+          >
+            <ShieldCheck className="w-5 h-5 mr-2" />
+            Continue with GAIN ID
+          </Button>
 
           <Button
             variant="outline"
