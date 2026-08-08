@@ -10,14 +10,19 @@ Deno.serve(async (req) => {
         }
         
         const payload = await req.json();
-        const { file_url } = payload;
+        const { file_uri } = payload;
         
-        if (!file_url) {
-            return Response.json({ error: 'file_url is required' }, { status: 400 });
+        if (!file_uri || !file_uri.startsWith("private/")) {
+            return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
+
+        const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
+            file_uri,
+            expires_in: 600
+        });
         
         const res = await base44.integrations.Core.ExtractDataFromUploadedFile({
-            file_url: file_url,
+            file_url: signed_url,
             json_schema: {
                 type: "object",
                 properties: {
