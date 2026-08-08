@@ -44,6 +44,25 @@ Deno.serve(async (req) => {
       });
     }
 
+    const identityLinks = await base44.asServiceRole.entities.GAINIdentityLink.filter({
+      linked_email: email,
+      app_key: "gain-power",
+      status: "active",
+    });
+
+    for (const link of identityLinks) {
+      const linkedUsers = await base44.asServiceRole.entities.User.filter({
+        email: String(link.user_email || "").trim().toLowerCase(),
+      });
+      const linkedUser = linkedUsers.find((user) => !user.is_banned);
+      if (linkedUser) {
+        return Response.json({
+          allowed: true,
+          reason: linkedUser.role === "admin" ? "linked_administrator" : "linked_authorized_user",
+        });
+      }
+    }
+
     const applications = await base44.asServiceRole.entities.AccessApplication.filter({ email });
     if (applications.some((application) => application.status === "approved")) {
       return Response.json({ allowed: true, reason: "approved_application" });
