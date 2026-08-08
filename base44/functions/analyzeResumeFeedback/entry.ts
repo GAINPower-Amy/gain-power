@@ -10,11 +10,16 @@ Deno.serve(async (req) => {
         }
         
         const payload = await req.json();
-        const { file_url, goals = [], interests = [] } = payload;
+        const { file_uri, goals = [], interests = [] } = payload;
         
-        if (!file_url) {
-            return Response.json({ error: 'file_url is required' }, { status: 400 });
+        if (!file_uri || !file_uri.startsWith("private/")) {
+            return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
+
+        const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
+            file_uri,
+            expires_in: 600
+        });
         
         const prompt = `You are an expert career coach and resume reviewer.
 The user has provided their resume as a file attachment.
@@ -29,7 +34,7 @@ Format your response as markdown.`;
         const res = await base44.integrations.Core.InvokeLLM({
             prompt: prompt,
             model: "automatic",
-            file_urls: [file_url]
+            file_urls: [signed_url]
         });
         
         return Response.json({ feedback: res });
