@@ -81,10 +81,9 @@ export default function InterviewScheduler() {
     // Update JobApplication status to interviewing
     await base44.entities.JobApplication.update(selectedApp.id, { status: "interviewing" });
 
-    // Send email via automation
+    // Send email from the authenticated backend using the stored interview record
     await base44.functions.invoke("sendInterviewEmail", {
-      event: { type: "create", entity_name: "Interview" },
-      data: interview
+      interview_id: interview.id,
     });
 
     setLoading(false);
