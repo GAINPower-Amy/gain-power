@@ -3,7 +3,26 @@
   "type": "object",
   "properties": {
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "alternate_emails": {
       "type": "array",
@@ -302,12 +321,50 @@
     },
     "referral_code": {
       "type": "string",
-      "description": "Unique code for this member's referral link"
+      "description": "Unique code for this member's referral link",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "referral_points": {
       "type": "number",
       "default": 0,
-      "description": "Points earned from successful referrals"
+      "description": "Points earned from successful referrals",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "values_pro_democracy": {
       "type": "boolean",
@@ -427,7 +484,26 @@
         "approved",
         "denied"
       ],
-      "default": "pending_approval"
+      "default": "pending_approval",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "admin_notes": {
       "type": "string",
@@ -631,17 +707,45 @@
     "is_beta": {
       "type": "boolean",
       "default": false,
-      "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later"
+      "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "is_honorary_leadership": {
       "type": "boolean",
       "default": false,
-      "description": "Tag for Elected Officials in Honorary Leadership"
+      "description": "Tag for Elected Officials in Honorary Leadership",
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "is_advisory_council": {
       "type": "boolean",
       "default": false,
-      "description": "Tag for Senior Operatives in Advisory Council"
+      "description": "Tag for Senior Operatives in Advisory Council",
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "career_goals": {
       "type": "array",
@@ -658,12 +762,50 @@
     "boost_credits": {
       "type": "number",
       "default": 0,
-      "description": "Credits available for boosting content"
+      "description": "Credits available for boosting content",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "boosted_until": {
       "type": "string",
       "format": "date-time",
-      "description": "When the boost expires"
+      "description": "When the boost expires",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -672,7 +814,18 @@
     "phone_number"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
