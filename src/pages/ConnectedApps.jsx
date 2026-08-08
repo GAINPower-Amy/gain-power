@@ -70,7 +70,7 @@ export default function ConnectedApps() {
     setError("");
     try {
       const scopes = action === "grant"
-        ? [...selectedScopes, ...(app.partisan_warning_required && partisanAcknowledged ? ["partisan_participation"] : [])]
+        ? [...selectedScopes, ...(app.partisan_consent_required && partisanAcknowledged ? ["partisan_participation"] : [])]
         : [];
       await base44.functions.invoke("manageGAINConsent", { app_key: app.app_key, scopes, action });
       setReviewing("");
@@ -127,9 +127,9 @@ export default function ConnectedApps() {
                     <span className={`text-xs font-bold px-2.5 py-1 rounded-full h-fit ${connected ? "bg-green-100 text-green-800" : "bg-black/5 text-black/55"}`}>{connected ? "Connected" : "Not connected"}</span>
                   </div>
                   <p className="text-sm text-black/60 mt-4">{app.description}</p>
-                  {app.partisan_warning_required && (
+                  {app.partisan_consent_required && (
                     <div className="flex gap-2 mt-4 p-3 rounded-lg bg-amber-50 text-amber-900 text-xs">
-                      <AlertTriangle className="w-4 h-4 shrink-0" /> This is a partisan application. Connecting it requires separate, explicit consent.
+                      <AlertTriangle className="w-4 h-4 shrink-0" /> This is a Democratic partisan application. Connecting it uses separate, explicit consent so you control what information is shared.
                     </div>
                   )}
                   <ul className="mt-4 space-y-1.5 text-sm text-black/65">
@@ -152,21 +152,21 @@ export default function ConnectedApps() {
                           </label>
                         ))}
                       </div>
-                      {app.partisan_warning_required && (
+                      {app.partisan_consent_required && (
                         <label className="flex items-start gap-3 mt-4 p-3 rounded-lg bg-amber-50 text-amber-950 text-xs cursor-pointer">
                           <Checkbox
                             checked={partisanAcknowledged}
                             onCheckedChange={(checked) => setPartisanAcknowledged(checked === true)}
                             aria-label="Acknowledge partisan application"
                           />
-                          <span>I understand this is a partisan application and explicitly consent to connecting my GAIN ID.</span>
+                          <span>I understand Democrats.app is a Democratic partisan engagement platform and explicitly consent to connecting my GAIN ID.</span>
                         </label>
                       )}
                       <div className="flex gap-2 mt-4">
                         <Button variant="outline" className="flex-1" onClick={() => setReviewing("")}>Cancel</Button>
                         <Button
                           className="flex-1"
-                          disabled={working === app.app_key || selectedScopes.length === 0 || (app.partisan_warning_required && !partisanAcknowledged)}
+                          disabled={working === app.app_key || selectedScopes.length === 0 || (app.partisan_consent_required && !partisanAcknowledged)}
                           onClick={() => updateConsent(app, "grant")}
                         >
                           {working === app.app_key ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
