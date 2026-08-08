@@ -55,13 +55,16 @@ export default function InterviewFeedback() {
     const me = await base44.auth.me();
     setUser(me);
 
-    // Get scheduled interviews (not yet completed)
+    // Restrict the feedback workspace to interviews owned by organizations
+    // where the current user is an authorized hiring-team member.
+    const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
+    const authorizedOrgIds = new Set(memberships.map((membership) => membership.org_id));
     const allInterviews = await base44.entities.Interview.filter(
       { status: "scheduled" },
       "-scheduled_date",
       50
     );
-    setInterviews(allInterviews);
+    setInterviews(allInterviews.filter((interview) => authorizedOrgIds.has(interview.org_id)));
   };
 
   const handleSubmit = async () => {
@@ -75,6 +78,7 @@ export default function InterviewFeedback() {
     await base44.entities.InterviewFeedback.create({
       interview_id: selectedInterview.id,
       job_application_id: selectedInterview.job_application_id,
+      org_id: selectedInterview.org_id,
       candidate_name: selectedInterview.candidate_name,
       position: selectedInterview.job_title || "Position",
       interviewer_email: user.email,
