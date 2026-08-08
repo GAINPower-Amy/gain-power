@@ -77,9 +77,6 @@
     "create": {
       "$or": [
         {
-          "data.interviewer_email": "{{user.email}}"
-        },
-        {
           "data.org_id": {
             "$in": {
               "$query": {
