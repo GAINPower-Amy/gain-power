@@ -2,7 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ShieldCheck, Link2, LockKeyhole, History, Loader2, AlertTriangle } from "lucide-react";
+import { ShieldCheck, Link2, LockKeyhole, History, Loader2, Info } from "lucide-react";
 
 const SCOPE_LABELS = {
   basic_identity: "Name and verified account",
@@ -129,7 +129,7 @@ export default function ConnectedApps() {
                   <p className="text-sm text-black/60 mt-4">{app.description}</p>
                   {app.partisan_consent_required && (
                     <div className="flex gap-2 mt-4 p-3 rounded-lg bg-amber-50 text-amber-900 text-xs">
-                      <AlertTriangle className="w-4 h-4 shrink-0" /> This is a Democratic partisan application. Connecting it uses separate, explicit consent so you control what information is shared.
+                      <Info className="w-4 h-4 shrink-0" /> This is a Democratic partisan application. Connecting it uses separate, explicit consent so you control what information is shared.
                     </div>
                   )}
                   <ul className="mt-4 space-y-1.5 text-sm text-black/65">
