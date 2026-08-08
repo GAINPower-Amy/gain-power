@@ -403,15 +403,12 @@ export default function MemberProfileEdit() {
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
     const alternate_emails = alternateEmailsInput.split(",").map((e) => e.trim()).filter(Boolean);
-    const betaCoupon = localStorage.getItem("gainpower_beta_coupon");
-    const isBeta = betaCoupon === "FREE2026" || betaCoupon === "DEMOCRACYFREE";
     const data = {
       ...profile,
       ...screening,
       skills,
       alternate_emails,
-      user_email: user.email,
-      ...(isBeta ? { is_beta: true } : {})
+      user_email: user.email
     };
 
     if (existingProfile) {
