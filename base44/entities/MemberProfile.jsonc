@@ -18,9 +18,16 @@
           ]
         },
         "write": {
-          "user_condition": {
-            "role": "admin"
-          }
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
         }
       }
     },
@@ -542,16 +549,9 @@
           ]
         },
         "write": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
+          "user_condition": {
+            "role": "admin"
+          }
         }
       }
     },
@@ -572,16 +572,9 @@
           ]
         },
         "write": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
+          "user_condition": {
+            "role": "admin"
+          }
         }
       }
     },
