@@ -1,0 +1,81 @@
+{
+  "name": "GAINConnectedApp",
+  "type": "object",
+  "properties": {
+    "app_key": {
+      "type": "string",
+      "description": "Stable unique application key"
+    },
+    "app_name": {
+      "type": "string"
+    },
+    "base44_app_id": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "professional",
+        "nonpartisan_education",
+        "partisan_engagement",
+        "event",
+        "internal"
+      ]
+    },
+    "legal_owner": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "allowed_scopes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pilot",
+        "active",
+        "paused",
+        "retired"
+      ],
+      "default": "draft"
+    },
+    "privacy_policy_url": {
+      "type": "string",
+      "format": "uri"
+    },
+    "partisan_warning_required": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "app_key",
+    "app_name",
+    "category",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
