@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import { ShieldCheck, Link2, LockKeyhole, History, Loader2, AlertTriangle } from "lucide-react";
 
 const SCOPE_LABELS = {
@@ -21,6 +22,9 @@ export default function ConnectedApps() {
   const [audit, setAudit] = useState([]);
   const [loading, setLoading] = useState(true);
   const [working, setWorking] = useState("");
+  const [reviewing, setReviewing] = useState("");
+  const [selectedScopes, setSelectedScopes] = useState([]);
+  const [partisanAcknowledged, setPartisanAcknowledged] = useState(false);
   const [error, setError] = useState("");
 
   const load = async () => {
@@ -50,19 +54,31 @@ export default function ConnectedApps() {
     [consents]
   );
 
+  const beginReview = (app) => {
+    const existing = consentByApp[app.app_key];
+    setSelectedScopes((existing?.status === "granted" ? existing.scopes : [])?.filter((scope) => scope !== "partisan_participation") || []);
+    setPartisanAcknowledged(existing?.scopes?.includes("partisan_participation") || false);
+    setReviewing(app.app_key);
+  };
+
+  const toggleScope = (scope, checked) => {
+    setSelectedScopes((current) => checked ? [...new Set([...current, scope])] : current.filter((item) => item !== scope));
+  };
+
   const updateConsent = async (app, action) => {
     setWorking(app.app_key);
     setError("");
     try {
-      const scopes = action === "grant" ? (app.allowed_scopes || []) : [];
-      await base44.functions.invoke("manageGAINConsent", {
-        app_key: app.app_key,
-        scopes,
-        action,
-      });
+      const scopes = action === "grant"
+        ? [...selectedScopes, ...(app.partisan_warning_required && partisanAcknowledged ? ["partisan_participation"] : [])]
+        : [];
+      await base44.functions.invoke("manageGAINConsent", { app_key: app.app_key, scopes, action });
+      setReviewing("");
+      setSelectedScopes([]);
+      setPartisanAcknowledged(false);
       await load();
     } catch (e) {
-      setError(e?.message || "Could not update this connection.");
+      setError(e?.response?.data?.error || e?.message || "Could not update this connection.");
     } finally {
       setWorking("");
     }
@@ -117,17 +133,59 @@ export default function ConnectedApps() {
                     </div>
                   )}
                   <ul className="mt-4 space-y-1.5 text-sm text-black/65">
-                    {(app.allowed_scopes || []).map((scope) => <li key={scope}>• {SCOPE_LABELS[scope] || scope}</li>)}
+                    {(app.allowed_scopes || []).filter((scope) => scope !== "partisan_participation").map((scope) => <li key={scope}>• {SCOPE_LABELS[scope] || scope}</li>)}
                   </ul>
-                  <Button
-                    className="w-full mt-5"
-                    variant={connected ? "outline" : "default"}
-                    disabled={working === app.app_key}
-                    onClick={() => updateConsent(app, connected ? "revoke" : "grant")}
-                  >
-                    {working === app.app_key ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-                    {connected ? "Disconnect app" : "Review and connect"}
-                  </Button>
+
+                  {reviewing === app.app_key && !connected && (
+                    <div className="mt-5 rounded-xl border border-[#144fd9]/20 bg-[#144fd9]/5 p-4">
+                      <h4 className="font-bold text-sm">Choose what to share</h4>
+                      <p className="text-xs text-black/55 mt-1">Nothing is shared until you confirm. You can disconnect later.</p>
+                      <div className="mt-4 space-y-3">
+                        {(app.allowed_scopes || []).filter((scope) => scope !== "partisan_participation").map((scope) => (
+                          <label key={scope} className="flex items-start gap-3 text-sm cursor-pointer">
+                            <Checkbox
+                              checked={selectedScopes.includes(scope)}
+                              onCheckedChange={(checked) => toggleScope(scope, checked === true)}
+                              aria-label={SCOPE_LABELS[scope] || scope}
+                            />
+                            <span>{SCOPE_LABELS[scope] || scope}</span>
+                          </label>
+                        ))}
+                      </div>
+                      {app.partisan_warning_required && (
+                        <label className="flex items-start gap-3 mt-4 p-3 rounded-lg bg-amber-50 text-amber-950 text-xs cursor-pointer">
+                          <Checkbox
+                            checked={partisanAcknowledged}
+                            onCheckedChange={(checked) => setPartisanAcknowledged(checked === true)}
+                            aria-label="Acknowledge partisan application"
+                          />
+                          <span>I understand this is a partisan application and explicitly consent to connecting my GAIN ID.</span>
+                        </label>
+                      )}
+                      <div className="flex gap-2 mt-4">
+                        <Button variant="outline" className="flex-1" onClick={() => setReviewing("")}>Cancel</Button>
+                        <Button
+                          className="flex-1"
+                          disabled={working === app.app_key || selectedScopes.length === 0 || (app.partisan_warning_required && !partisanAcknowledged)}
+                          onClick={() => updateConsent(app, "grant")}
+                        >
+                          {working === app.app_key ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                          Confirm connection
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+
+                  {connected ? (
+                    <Button className="w-full mt-5" variant="outline" disabled={working === app.app_key} onClick={() => updateConsent(app, "revoke")}>
+                      {working === app.app_key ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
+                      Disconnect app
+                    </Button>
+                  ) : reviewing !== app.app_key ? (
+                    <Button className="w-full mt-5" disabled={working === app.app_key} onClick={() => beginReview(app)}>
+                      Review permissions
+                    </Button>
+                  ) : null}
                 </article>
               );
             })}
