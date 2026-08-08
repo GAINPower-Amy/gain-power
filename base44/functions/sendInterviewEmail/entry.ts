@@ -3,60 +3,83 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data } = await req.json();
+    const user = await base44.auth.me();
 
-    if (event.type === 'create' && event.entity_name === 'Interview') {
-      const interview = data;
+    if (!user) {
+      return Response.json({ error: 'Authentication required' }, { status: 401 });
+    }
 
-      // Only send if not already sent
-      if (interview.email_sent) {
-        return Response.json({ success: true, skipped: true });
-      }
+    const { interview_id } = await req.json();
+    if (!interview_id || typeof interview_id !== 'string') {
+      return Response.json({ error: 'interview_id is required' }, { status: 400 });
+    }
 
-      const scheduledDate = new Date(interview.scheduled_date);
-      const formattedDate = scheduledDate.toLocaleDateString('en-US', {
-        weekday: 'long',
-        year: 'numeric',
-        month: 'long',
-        day: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-        timeZone: 'America/New_York'
-      });
+    const interview = await base44.asServiceRole.entities.Interview.get(interview_id);
+    if (!interview) {
+      return Response.json({ error: 'Interview not found' }, { status: 404 });
+    }
 
-      let meetingInfo = '';
-      if (interview.meeting_link) {
-        meetingInfo = `\n\nMeeting Link: ${interview.meeting_link}`;
-      }
+    const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
+      org_id: interview.org_id,
+      user_email: user.email,
+    });
+    const canManage = user.role === 'admin' || memberships.some(
+      (membership) => ['owner', 'admin', 'editor'].includes(membership.org_role)
+    );
 
-      const emailBody = `Hi ${interview.candidate_name},
+    if (!canManage) {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    if (interview.email_sent) {
+      return Response.json({ success: true, skipped: true });
+    }
+
+    const scheduledDate = new Date(interview.scheduled_date);
+    if (Number.isNaN(scheduledDate.getTime())) {
+      return Response.json({ error: 'Interview has an invalid scheduled date' }, { status: 400 });
+    }
+
+    const formattedDate = scheduledDate.toLocaleDateString('en-US', {
+      weekday: 'long',
+      year: 'numeric',
+      month: 'long',
+      day: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      timeZone: 'America/New_York',
+    });
+
+    const meetingInfo = interview.meeting_link
+      ? `\n\nMeeting Link: ${interview.meeting_link}`
+      : '';
+
+    const emailBody = `Hi ${interview.candidate_name || 'there'},
 
 We're excited to invite you to an interview for the position!
 
 Interview Details:
 - Date & Time: ${formattedDate} ET
 ${meetingInfo}
-${interview.notes ? `\nNotes: ${interview.notes}` : ''}
 
 Please let us know if you have any questions.
 
 Best regards,
 GAIN Power Recruitment Team`;
 
-      const result = await base44.integrations.Core.SendEmail({
-        to: interview.candidate_email,
-        subject: 'Interview Invitation',
-        body: emailBody,
-      });
+    await base44.integrations.Core.SendEmail({
+      to: interview.candidate_email,
+      subject: 'Interview Invitation',
+      body: emailBody,
+    });
 
-      // Mark email as sent
-      await base44.asServiceRole.entities.Interview.update(interview.id, { email_sent: true });
+    await base44.asServiceRole.entities.Interview.update(interview.id, {
+      email_sent: true,
+    });
 
-      return Response.json({ success: true, sent: true });
-    }
-
-    return Response.json({ success: true });
+    return Response.json({ success: true, sent: true });
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    console.error('sendInterviewEmail error:', error);
+    return Response.json({ error: 'Unable to send interview email' }, { status: 500 });
   }
 });
