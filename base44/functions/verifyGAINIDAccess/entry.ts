@@ -46,11 +46,13 @@ Deno.serve(async (req) => {
 
     const identityLinks = await base44.asServiceRole.entities.GAINIdentityLink.filter({
       linked_email: email,
-      app_key: "gain-power",
-      status: "active",
     });
 
-    for (const link of identityLinks) {
+    const activeLinks = identityLinks.filter((link) =>
+      link.status === "active" && link.app_key === "gain-power"
+    );
+
+    for (const link of activeLinks) {
       const linkedUsers = await base44.asServiceRole.entities.User.filter({
         email: String(link.user_email || "").trim().toLowerCase(),
       });
