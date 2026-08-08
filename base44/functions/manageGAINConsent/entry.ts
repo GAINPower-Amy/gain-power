@@ -30,7 +30,7 @@ Deno.serve(async (req) => {
     if (requested.some((scope) => !allowed.has(scope))) {
       return Response.json({ error: 'One or more permissions are not allowed for this app' }, { status: 400 });
     }
-    if (app.partisan_warning_required && action === 'grant' && !requested.includes('partisan_participation')) {
+    if (app.partisan_consent_required && action === 'grant' && !requested.includes('partisan_participation')) {
       return Response.json({ error: 'Partisan consent acknowledgement is required' }, { status: 400 });
     }
 
