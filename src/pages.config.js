@@ -50,6 +50,7 @@
 import About from './pages/About';
 import AdminDashboard from './pages/AdminDashboard';
 import Contact from './pages/Contact';
+import ConnectedApps from './pages/ConnectedApps';
 import Directory from './pages/Directory';
 import EventDetail from './pages/EventDetail';
 import Events from './pages/Events';
@@ -93,6 +94,7 @@ export const PAGES = {
     "About": About,
     "AdminDashboard": AdminDashboard,
     "Contact": Contact,
+    "ConnectedApps": ConnectedApps,
     "Directory": Directory,
     "EventDetail": EventDetail,
     "Events": Events,
