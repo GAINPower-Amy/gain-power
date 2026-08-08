@@ -26,7 +26,7 @@ export default function InterviewScheduler() {
     const me = await base44.auth.me();
     const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
     const orgIds = memberships.map(m => m.org_id);
-    const orgsData = await base44.asServiceRole.entities.Organization.filter({
+    const orgsData = await base44.entities.Organization.filter({
       id: { $in: orgIds }
     });
     setOrgs(orgsData);
