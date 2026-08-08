@@ -195,7 +195,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
         job_id: job.id,
         org_id: job.org_id,
         job_title: job.title,
-        ...applyForm
+        ...applyForm,
+        candidate_email: user.email,
       });
       setApplied(true);
       toast.success("Application submitted successfully!");
