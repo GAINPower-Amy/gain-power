@@ -1,0 +1,83 @@
+{
+  "name": "GAINIdentity",
+  "type": "object",
+  "properties": {
+    "gain_id": {
+      "type": "string",
+      "description": "Immutable public identifier for the GAIN identity"
+    },
+    "user_email": {
+      "type": "string",
+      "format": "email",
+      "description": "Authenticated account email"
+    },
+    "display_name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "suspended",
+        "deleted"
+      ],
+      "default": "active"
+    },
+    "identity_version": {
+      "type": "integer",
+      "default": 1
+    },
+    "last_login_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "terms_version": {
+      "type": "string"
+    },
+    "privacy_version": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "gain_id",
+    "user_email",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
