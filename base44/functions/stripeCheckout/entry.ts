@@ -35,7 +35,7 @@ Deno.serve(async (req) => {
           quantity: 1,
         }],
         mode: 'subscription',
-        success_url: `${Deno.env.get('BASE44_APP_URL')}/job-checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+        success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
         cancel_url: `${Deno.env.get('BASE44_APP_URL')}/job-products`,
         customer_email: user.email,
         subscription_data: {
@@ -66,7 +66,7 @@ Deno.serve(async (req) => {
       payment_method_types: ['card'],
       line_items: [{ price: priceId, quantity: 1 }],
       mode: 'payment',
-      success_url: `${Deno.env.get('BASE44_APP_URL')}/job-checkout-success?session_id={CHECKOUT_SESSION_ID}`,
+      success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
       cancel_url: `${Deno.env.get('BASE44_APP_URL')}/job-products`,
       customer_email: user.email,
       metadata: {
