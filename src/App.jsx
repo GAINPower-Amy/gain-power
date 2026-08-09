@@ -146,18 +146,39 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
-const PUBLIC_PAGE_KEYS = new Set([]);
+const PUBLIC_PAGE_KEYS = new Set([
+  "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
+  "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
+  "MemberProfileView", "JobDetail", "Events", "EventDetail", "About",
+  "Contact", "OurStory", "Pricing", "WhyListYourOrg"
+]);
 
 const PUBLIC_PATHS = new Set([
-  '/waitlist', '/login', '/register', '/forgot-password', '/reset-password'
+  '/', '/waitlist', '/login', '/register', '/forgot-password', '/reset-password',
+  '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
+  '/thought-leadership', '/posts', '/events', '/about', '/contact',
+  '/our-story', '/pricing', '/why-list-your-org'
 ]);
+
+const isPublicRoute = (pathname) => {
+  const path = pathname.toLowerCase();
+  return PUBLIC_PATHS.has(path)
+    || path.startsWith('/org/')
+    || path.startsWith('/profile/')
+    || path.startsWith('/user/')
+    || path.startsWith('/member/')
+    || path.startsWith('/job/')
+    || path.startsWith('/article/')
+    || path.startsWith('/post/')
+    || path.startsWith('/event/');
+};
 
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
   const location = useLocation();
 
   // Only show the auth loading gate for non-public routes
-  const isPublicPath = PUBLIC_PATHS.has(location.pathname.toLowerCase());
+  const isPublicPath = isPublicRoute(location.pathname);
   if (!isPublicPath && (isLoadingPublicSettings || isLoadingAuth)) {
     return (
       <div className="fixed inset-0 flex items-center justify-center">
@@ -177,7 +198,40 @@ const AuthenticatedApp = () => {
       <Route path="/Waitlist" element={<Waitlist />} />
       <Route path="/waitlist" element={<Waitlist />} />
 
-      {/* Protected routes — authentication required */}
+      {/* Public discovery routes — approved/published records only */}
+      <Route path="/" element={<LayoutWrapper currentPageName="Home"><MainPage /></LayoutWrapper>} />
+      <Route path="/Jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
+      <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
+      <Route path="/Directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/People" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
+      <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
+      <Route path="/Resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
+      <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
+      <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
+      <Route path="/Posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
+      <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
+      <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
+      <Route path="/Events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
+      <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
+      <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
+      <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
+      <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
+      <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
+      <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
+      <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><Pages.JobDetail /></LayoutWrapper>} />
+      <Route path="/About" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      <Route path="/Contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
+      <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
+      <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
+      <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
+      <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
+
+      {/* Protected workflows — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
         <Route path="/" element={
           <LayoutWrapper currentPageName={mainPageKey}>
