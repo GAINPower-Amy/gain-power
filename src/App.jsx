@@ -170,7 +170,8 @@ const isPublicRoute = (pathname) => {
     || path.startsWith('/job/')
     || path.startsWith('/article/')
     || path.startsWith('/post/')
-    || path.startsWith('/event/');
+    || path.startsWith('/event/')
+    || /^\/[^/]+\/events\/[^/]+\/[^/]+$/.test(path);
 };
 
 const AuthenticatedApp = () => {
@@ -218,6 +219,7 @@ const AuthenticatedApp = () => {
       <Route path="/Events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
       <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
+      <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
       <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
       <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
