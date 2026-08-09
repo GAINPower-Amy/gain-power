@@ -26,10 +26,10 @@ export default function Events() {
     let result = [...events];
     if (search) {
       const q = search.toLowerCase();
-      result = result.filter((e) => e.title?.toLowerCase().includes(q) || e.org_name?.toLowerCase().includes(q) || e.location_text?.toLowerCase().includes(q));
+      result = result.filter((e) => e.title?.toLowerCase().includes(q) || e.org_name?.toLowerCase().includes(q) || e.location?.toLowerCase().includes(q));
     }
-    if (locType !== "all") result = result.filter((e) => e.location_type === locType);
-    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_datetime) - new Date(b.start_datetime));
+    if (locType !== "all") result = result.filter((e) => e.event_type === locType);
+    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
     return result;
   }, [events, search, locType]);
 
