@@ -29,59 +29,12 @@ import {
 import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
-  { label: "Careers", children: [
-    { label: "Career Hub", path: "/CareersHub" },
-    { label: "Find Jobs", path: "/Jobs" },
-    { label: "AI Career Agent", path: "/CareerAgent" },
-    { label: "Interview Simulator", path: "/InterviewSimulator" },
-    { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
-    { label: "AI Resume Review", path: "/ResumeReview" },
-    { label: "Career Path", path: "/CareerPath" }
-  ]},
-  { label: "Consultants", children: [
-    { label: "Consultant Hub", path: "/ConsultantsHub" },
-    { label: "Browse Consultants & Vendors", path: "/DirectoryConsultants" },
-    { label: "Browse Services", path: "/ServicesHub" },
-    { label: "Sell on GAIN", path: "/GigCreate" },
-    { label: "My Orders", path: "/MyGigOrders" },
-    { label: "Manage Gigs", path: "/GigManage" }
-  ]},
-  { label: "Organizations", children: [
-    { label: "Organization Hub", path: "/OrgsHub" },
-    { label: "Nonprofits, PACs & Party Committees", path: "/DirectoryNonprofits" },
-    { label: "Candidate Campaigns", path: "/DirectoryCampaigns" },
-    { label: "Why List Your Org", path: "/WhyListYourOrg" }
-  ]},
-  { label: "Community", children: [
-    { label: "Community Hub", path: "/CommunityHub" },
-    { label: "Activity Feed", path: "/ActivityFeed" },
-    { label: "People", path: "/People" },
-    { label: "Advisors", path: "/People?tab=advisors" },
-    { label: "Events", path: "/Events" },
-    { label: "Ecosystem Map", path: "/EcosystemMap" }
-  ]},
-  { label: "Learning", children: [
-    { label: "Thought Leadership", path: "/ThoughtLeadership" },
-    { label: "Video Hub & Masterclasses", path: "/VideoHub" },
-    { label: "Trainings", path: "/LearningDashboard" },
-    { label: "Resources Hub", path: "/Resources" }
-  ]},
-  { label: "Newsletters", children: [
-    { label: "Democracy Activists News", path: "/DemocracyActivistsNews" },
-    { label: "GAIN Power newsletter", path: "https://gainpower.substack.com" },
-    { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
-    { label: "RootsCamp", path: "https://www.rootscamp.com" },
-    { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
-    { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
-  ]},
-  { label: "About", children: [
-    { label: "Our Story", path: "/our-story" },
-    { label: "About GAIN Power", path: "/About" },
-    { label: "Roadmap & Feature Requests", path: "/Roadmap" },
-    { label: "Help Center", path: "/Help" },
-    { label: "Contact Us", path: "/Contact" },
-    { label: "Pitch Deck", path: "/deck" }
-  ]}
+  { label: "Jobs", path: "/Jobs" },
+  { label: "Organizations", path: "/Directory" },
+  { label: "People", path: "/People" },
+  { label: "Resources", path: "/Resources" },
+  { label: "Content", path: "/ThoughtLeadership" },
+  { label: "Events", path: "/Events" }
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -94,6 +47,10 @@ export default function Layout({ children, currentPageName }) {
   const searchRef = useRef(null);
 
   const PUBLIC_PAGES = [
+    "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
+    "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
+    "MemberProfileView", "JobDetail", "Events", "EventDetail", "About",
+    "Contact", "OurStory", "Pricing", "WhyListYourOrg",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword"
   ];
 
