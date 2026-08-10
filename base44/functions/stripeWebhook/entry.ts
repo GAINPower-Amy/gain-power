@@ -32,6 +32,43 @@ Deno.serve(async (req) => {
         });
         console.log(`Org ${org_id} membership canceled`);
       }
+    } else if (event.type === 'invoice.paid') {
+      const invoice = event.data.object;
+      if (invoice.billing_reason === 'subscription_cycle' && invoice.subscription) {
+        const subscription = await stripe.subscriptions.retrieve(String(invoice.subscription));
+        if (subscription.metadata?.type === 'org_membership') {
+          const base44 = createClientFromRequest(req);
+          const renewalBenefits = {
+            organization_member: { credits: 6, discount: 10, syncDays: 60, activeLimit: 5 },
+            talent_partner: { credits: 16, discount: 15, syncDays: 90, activeLimit: 10 },
+            leadership_partner: { credits: 35, discount: 20, syncDays: 180, activeLimit: 25 },
+            leadership_circle: { credits: 60, discount: 25, syncDays: 365, activeLimit: 50 },
+            infrastructure_partner: { credits: 60, discount: 30, syncDays: 365, activeLimit: 100 }
+          };
+          const tier = subscription.metadata.tier;
+          const plan = renewalBenefits[tier];
+          if (plan) {
+            const now = new Date();
+            const membershipExpires = new Date(now);
+            membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+            const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
+            await base44.asServiceRole.entities.Organization.update(subscription.metadata.org_id, {
+              membership_plan: tier,
+              job_post_credits: plan.credits,
+              job_credits_granted: plan.credits,
+              job_discount_pct: plan.discount,
+              spider_included: true,
+              careers_sync_started_at: now.toISOString(),
+              careers_sync_expires_at: syncExpires.toISOString(),
+              careers_sync_active_job_limit: plan.activeLimit,
+              membership_started_at: now.toISOString(),
+              membership_expires_at: membershipExpires.toISOString(),
+              stripe_subscription_id: subscription.id
+            });
+            console.log(`Renewed annual benefits for org ${subscription.metadata.org_id}`);
+          }
+        }
+      }
     } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       const base44 = createClientFromRequest(req);
