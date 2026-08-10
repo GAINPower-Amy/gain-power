@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import * as cheerio from 'npm:cheerio';
 
-const PAID_PLANS = ['organization_member', 'talent_partner', 'leadership_partner', 'leadership_circle', 'infrastructure_partner'];
+const PAID_PLANS = ['small', 'medium', 'large'];
 
 // ---- Feed parsers ---------------------------------------------------------
 // Each returns an array of normalized jobs:
@@ -136,8 +136,7 @@ export default async function(req) {
       orgs = all.filter(o =>
         PAID_PLANS.includes(o.membership_plan) &&
         o.careers_feed_url &&
-        o.careers_feed_type && o.careers_feed_type !== 'none' &&
-        o.careers_sync_expires_at && new Date(o.careers_sync_expires_at) > new Date()
+        o.careers_feed_type && o.careers_feed_type !== 'none'
       );
     }
 
@@ -155,11 +154,8 @@ export default async function(req) {
           { org_id: org.id, source: 'career_center' }, null, 500
         );
         const existingIds = new Set(existing.map(j => j.external_id));
-        const activeLimit = Math.max(0, org.careers_sync_active_job_limit || 0);
-        const availableSlots = Math.max(0, activeLimit - existing.length);
         const toInsert = parsed
           .filter(j => j.external_id && !existingIds.has(j.external_id))
-          .slice(0, availableSlots)
           .map(j => ({
             title: j.title,
             org_id: org.id,
