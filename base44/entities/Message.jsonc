@@ -33,7 +33,26 @@
     "content"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "data.sender_email": "{{user.email}}"
+        },
+        {
+          "data.conversation_id": {
+            "$in": {
+              "$query": {
+                "collection": "Conversation",
+                "filter": {
+                  "data.participant_emails": "{{user.email}}"
+                }
+              },
+              "field": "id"
+            }
+          }
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
@@ -60,7 +79,26 @@
       ]
     },
     "update": {
-      "data.sender_email": "{{user.email}}"
+      "$or": [
+        {
+          "data.conversation_id": {
+            "$in": {
+              "$query": {
+                "collection": "Conversation",
+                "filter": {
+                  "data.participant_emails": "{{user.email}}"
+                }
+              },
+              "field": "id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "delete": {
       "user_condition": {
