@@ -3,64 +3,61 @@ import Stripe from 'npm:stripe@17.4.0';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 
+const PLANS = {
+  organization_member: { amount: 100000, name: 'Organization Member' },
+  talent_partner: { amount: 250000, name: 'Talent Partner' },
+  leadership_partner: { amount: 500000, name: 'Leadership Partner' },
+  leadership_circle: { amount: 1000000, name: 'Leadership Circle' }
+};
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { orgId, tier, billing_cycle = 'monthly' } = await req.json();
+    const { orgId, tier } = await req.json();
     if (!orgId || !tier) return Response.json({ error: 'Missing params' }, { status: 400 });
 
-    // Validate if user is org owner/admin or platform admin
+    const plan = PLANS[tier];
+    if (!plan) return Response.json({ error: 'Invalid plan. Infrastructure Partnerships are arranged directly with GAIN Power.' }, { status: 400 });
+
     const memberships = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
     const isOrgAdmin = memberships.some(m => m.org_role === 'owner' || m.org_role === 'admin');
-    const isPlatformAdmin = user.role === 'admin';
-    if (!isOrgAdmin && !isPlatformAdmin) return Response.json({ error: 'Unauthorized' }, { status: 403 });
-
-    // Annual billing = 2 months free (monthly × 10)
-    const prices = {
-      small: { monthly: 9900, annual: 99000 },
-      medium: { monthly: 24900, annual: 249000 },
-      large: { monthly: 49900, annual: 499000 }
-    };
-    const tierPrices = prices[tier];
-    if (!tierPrices) return Response.json({ error: 'Invalid tier' }, { status: 400 });
-    const amount = billing_cycle === 'annual' ? tierPrices.annual : tierPrices.monthly;
-    const interval = billing_cycle === 'annual' ? 'year' : 'month';
+    if (!isOrgAdmin && user.role !== 'admin') return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [{
         price_data: {
           currency: 'usd',
-          product_data: {
-            name: `Organization Membership - ${tier.charAt(0).toUpperCase() + tier.slice(1)} Tier`,
-          },
-          unit_amount: amount,
-          recurring: { interval: interval },
+          product_data: { name: `GAIN Power ${plan.name} — Annual Membership` },
+          unit_amount: plan.amount,
+          recurring: { interval: 'year' }
         },
-        quantity: 1,
+        quantity: 1
       }],
       mode: 'subscription',
       success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${Deno.env.get('BASE44_APP_URL')}/OrgDashboard`,
+      cancel_url: `${Deno.env.get('BASE44_APP_URL')}/OrgMembershipUpgrade?org_id=${orgId}`,
       customer_email: user.email,
       subscription_data: {
         metadata: {
           base44_app_id: Deno.env.get('BASE44_APP_ID'),
           type: 'org_membership',
           org_id: orgId,
-          tier: tier,
-          billing_cycle: billing_cycle
+          tier,
+          billing_cycle: 'annual',
+          pricing_version: '2026-v2'
         }
       },
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
         type: 'org_membership',
         org_id: orgId,
-        tier: tier,
-        billing_cycle: billing_cycle
+        tier,
+        billing_cycle: 'annual',
+        pricing_version: '2026-v2'
       }
     });
 
