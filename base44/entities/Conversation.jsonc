@@ -42,7 +42,9 @@
     "participant_emails"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "data.participant_emails": "{{user.email}}"
+    },
     "read": {
       "$or": [
         {
