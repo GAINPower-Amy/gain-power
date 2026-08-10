@@ -20,9 +20,11 @@ Deno.serve(async (req) => {
 
     // Annual billing = 2 months free (monthly × 10)
     const prices = {
-      small: { monthly: 9900, annual: 99000 },
-      medium: { monthly: 24900, annual: 249000 },
-      large: { monthly: 49900, annual: 499000 }
+      organization_member: { monthly: 9900, annual: 100000 },
+      talent_partner: { monthly: 24900, annual: 250000 },
+      leadership_partner: { monthly: 49900, annual: 500000 },
+      leadership_circle: { monthly: 99900, annual: 1000000 },
+      infrastructure_partner: { monthly: 250000, annual: 2500000 }
     };
     const tierPrices = prices[tier];
     if (!tierPrices) return Response.json({ error: 'Invalid tier' }, { status: 400 });
