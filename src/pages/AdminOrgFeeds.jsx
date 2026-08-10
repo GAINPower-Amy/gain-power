@@ -130,7 +130,8 @@ export default function AdminOrgFeeds() {
       ) : (
         <div className="space-y-3">
           {feedOrgs.map((o) => {
-            const planPaid = ["small", "medium", "large"].includes(o.membership_plan);
+            const planPaid = ["small", "medium", "large", "organization_member", "talent_partner", "leadership_partner", "leadership_circle", "infrastructure_partner"].includes(o.membership_plan);
+            const syncActive = planPaid && o.spider_included && (!o.careers_sync_expires_at || new Date(o.careers_sync_expires_at) > new Date());
             return (
               <div key={o.id} className="border border-black/8 rounded-xl p-5 bg-white">
                 <div className="flex items-start justify-between gap-4">
@@ -168,7 +169,8 @@ export default function AdminOrgFeeds() {
                       <p className="text-[11px] text-black/40 mt-1">
                         Submitted {new Date(o.careers_feed_submitted_at).toLocaleString()}
                         {o.careers_feed_last_sync_at ? ` · Last sync ${new Date(o.careers_feed_last_sync_at).toLocaleString()}` : ""}
-                        {` · ${o.careers_feed_job_count || 0} jobs`}
+                        {` · ${o.careers_feed_job_count || 0}/${o.careers_sync_active_job_limit || "—"} active jobs`}
+                        {o.careers_sync_expires_at ? ` · Sync ends ${new Date(o.careers_sync_expires_at).toLocaleDateString()}` : ""}
                       </p>
                     )}
                     {o.careers_feed_last_error && (
@@ -177,8 +179,8 @@ export default function AdminOrgFeeds() {
                         {o.careers_feed_last_error}
                       </p>
                     )}
-                    {!planPaid && (
-                      <p className="text-[11px] text-orange-500 mt-1">⚠ Not on a paid plan — won't sync via scheduled run.</p>
+                    {!syncActive && (
+                      <p className="text-[11px] text-orange-500 mt-1">⚠ Careers Page Sync is inactive, expired, or not included.</p>
                     )}
                   </div>
 
