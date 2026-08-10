@@ -146,6 +146,20 @@ const LayoutWrapper = ({ children, currentPageName }) => Layout ?
   <Layout currentPageName={currentPageName}>{children}</Layout>
   : <>{children}</>;
 
+const AdminOnly = ({ children }) => {
+  const { user, isLoadingAuth } = useAuth();
+
+  if (isLoadingAuth) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return user?.role === "admin" ? children : <Navigate to="/" replace />;
+};
+
 const PUBLIC_PAGE_KEYS = new Set([
   "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
@@ -240,7 +254,7 @@ const AuthenticatedApp = () => {
             <MainPage />
           </LayoutWrapper>
         } />
-        {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path)).map(([path, Page]) => (
+        {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path) && !path.startsWith("Admin")).map(([path, Page]) => (
           <Route
             key={path}
             path={`/${path}`}
@@ -414,7 +428,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminPolls" element={
           <LayoutWrapper currentPageName="AdminPolls">
-            <AdminPolls />
+            <AdminOnly><AdminPolls /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AwardNominate" element={
@@ -429,7 +443,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminAwards" element={
           <LayoutWrapper currentPageName="AdminAwards">
-            <AdminAwards />
+            <AdminOnly><AdminAwards /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/MyTickets" element={
@@ -439,7 +453,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminFeedback" element={
           <LayoutWrapper currentPageName="AdminFeedback">
-            <AdminFeedback />
+            <AdminOnly><AdminFeedback /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/ActivityFeed" element={
@@ -461,22 +475,22 @@ const AuthenticatedApp = () => {
         <Route path="/PendingApproval" element={<PendingApproval />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
-            <AdminAccessCodes />
+            <AdminOnly><AdminAccessCodes /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminMembers" element={
           <LayoutWrapper currentPageName="AdminMembers">
-            <AdminMembers />
+            <AdminOnly><AdminMembers /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminOrgs" element={
           <LayoutWrapper currentPageName="AdminOrgs">
-            <AdminOrgs />
+            <AdminOnly><AdminOrgs /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminOrgEnricher" element={
           <LayoutWrapper currentPageName="AdminOrgEnricher">
-            <AdminOrgEnricher />
+            <AdminOnly><AdminOrgEnricher /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/Referral" element={
@@ -491,7 +505,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminJobProducts" element={
           <LayoutWrapper currentPageName="AdminJobProducts">
-            <AdminJobProducts />
+            <AdminOnly><AdminJobProducts /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/CheckoutPage" element={<CheckoutPage />} />
@@ -507,7 +521,7 @@ const AuthenticatedApp = () => {
         <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
         <Route path="/AdminGuides" element={
           <LayoutWrapper currentPageName="AdminGuides">
-            <AdminGuides />
+            <AdminOnly><AdminGuides /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/guide/:id" element={
@@ -517,7 +531,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminPosts" element={
           <LayoutWrapper currentPageName="AdminPosts">
-            <AdminPosts />
+            <AdminOnly><AdminPosts /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/post/:id" element={
@@ -527,17 +541,17 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminJobs" element={
           <LayoutWrapper currentPageName="AdminJobs">
-            <AdminJobs />
+            <AdminOnly><AdminJobs /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminOrgFeeds" element={
           <LayoutWrapper currentPageName="AdminOrgFeeds">
-            <AdminOrgFeeds />
+            <AdminOnly><AdminOrgFeeds /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminEmailTemplates" element={
           <LayoutWrapper currentPageName="AdminEmailTemplates">
-            <AdminEmailTemplates />
+            <AdminOnly><AdminEmailTemplates /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/Posts" element={
@@ -572,12 +586,12 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminDigitalResources" element={
           <LayoutWrapper currentPageName="AdminDigitalResources">
-            <AdminDigitalResources />
+            <AdminOnly><AdminDigitalResources /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminTestimonials" element={
           <LayoutWrapper currentPageName="AdminTestimonials">
-            <AdminTestimonials />
+            <AdminOnly><AdminTestimonials /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SubmitTestimonial" element={
@@ -658,12 +672,12 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminAds" element={
           <LayoutWrapper currentPageName="AdminAds">
-            <AdminAds />
+            <AdminOnly><AdminAds /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminApplications" element={
           <LayoutWrapper currentPageName="AdminApplications">
-            <AdminApplications />
+            <AdminOnly><AdminApplications /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/OrgInvoices" element={
@@ -694,48 +708,48 @@ const AuthenticatedApp = () => {
 
         <Route path="/AdminDashboard" element={
           <LayoutWrapper currentPageName="AdminDashboard">
-            <AdminDashboard />
+            <AdminOnly><AdminDashboard /></AdminOnly>
           </LayoutWrapper>
         } />
 
         <Route path="/AdminJobOrders" element={
           <LayoutWrapper currentPageName="AdminJobOrders">
-            <AdminJobOrders />
+            <AdminOnly><AdminJobOrders /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminBadges" element={
           <LayoutWrapper currentPageName="AdminBadges">
-            <AdminBadges />
+            <AdminOnly><AdminBadges /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminAdvisors" element={
           <LayoutWrapper currentPageName="AdminAdvisors">
-            <AdminAdvisors />
+            <AdminOnly><AdminAdvisors /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminDomainAllowlist" element={
           <LayoutWrapper currentPageName="AdminDomainAllowlist">
-            <AdminDomainAllowlist />
+            <AdminOnly><AdminDomainAllowlist /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminSpamLog" element={
           <LayoutWrapper currentPageName="AdminSpamLog">
-            <AdminSpamLog />
+            <AdminOnly><AdminSpamLog /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminEcosystemGaps" element={
           <LayoutWrapper currentPageName="AdminEcosystemGaps">
-            <AdminEcosystemGaps />
+            <AdminOnly><AdminEcosystemGaps /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminProfileCompleteness" element={
           <LayoutWrapper currentPageName="AdminProfileCompleteness">
-            <AdminProfileCompleteness />
+            <AdminOnly><AdminProfileCompleteness /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminHomepage" element={
           <LayoutWrapper currentPageName="AdminHomepage">
-            <AdminHomepage />
+            <AdminOnly><AdminHomepage /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SubmitFeedback" element={
@@ -785,7 +799,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminOrgCompleteness" element={
           <LayoutWrapper currentPageName="AdminOrgCompleteness">
-            <AdminOrgCompleteness />
+            <AdminOnly><AdminOrgCompleteness /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/EditProfile" element={
@@ -805,7 +819,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminContentTemplates" element={
           <LayoutWrapper currentPageName="AdminContentTemplates">
-            <AdminContentTemplates />
+            <AdminOnly><AdminContentTemplates /></AdminOnly>
           </LayoutWrapper>
         } />
         {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
