@@ -68,7 +68,9 @@
         }
       ]
     },
-    "create": true,
+    "create": {
+      "data.requester_email": "{{user.email}}"
+    },
     "update": {
       "$or": [
         {
