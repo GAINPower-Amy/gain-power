@@ -91,7 +91,7 @@ Deno.serve(async (req) => {
           membership_expires_at: membershipExpires.toISOString()
         });
         console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
-        const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
+        const tierLabel = tier.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
         await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — Annual Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: 'Annual' }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your annual benefits are now active.`);
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
