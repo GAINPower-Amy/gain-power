@@ -389,7 +389,26 @@
     },
     "job_post_credits": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Unused standard-job credits in the current membership term"
+    },
+    "job_discount_pct": {
+      "type": "number",
+      "default": 0,
+      "description": "Member discount applied after included job credits are exhausted"
+    },
+    "job_credits_granted": {
+      "type": "number",
+      "default": 0,
+      "description": "Standard-job credits granted at the start of the current membership term"
+    },
+    "membership_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "membership_expires_at": {
+      "type": "string",
+      "format": "date-time"
     },
     "nomination_credits": {
       "type": "number",
@@ -405,7 +424,20 @@
     },
     "spider_included": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Legacy alias for Careers Page Sync eligibility"
+    },
+    "careers_sync_started_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "careers_sync_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "careers_sync_active_job_limit": {
+      "type": "number",
+      "default": 0
     },
     "membership_plan": {
       "type": "string",
@@ -413,7 +445,12 @@
         "none",
         "small",
         "medium",
-        "large"
+        "large",
+        "organization_member",
+        "talent_partner",
+        "leadership_partner",
+        "leadership_circle",
+        "infrastructure_partner"
       ],
       "default": "none"
     },
