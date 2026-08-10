@@ -8,25 +8,21 @@ import ThemeToggle from "@/components/shared/ThemeToggle";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
-import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import NotificationBell from "@/components/shared/NotificationBell";
 import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
-import {
-  Search, Menu, X, ChevronDown, User, Building2, Bookmark,
-  Settings, LogOut, Briefcase, Calendar, FileText, Users, Heart,
-  Globe, Award, Mic, Monitor, Gift, BookOpen, Crown, BarChart2, Ticket, MessageSquarePlus, Key, Share2, Star, Shield, Target, Newspaper, FolderOpen, Mail, Sparkles
+import { Menu, X, ChevronDown, User, Building2, Bookmark,
+  Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Ticket, Share2, Shield, FolderOpen, Sparkles
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu, DropdownMenuContent, DropdownMenuItem,
   DropdownMenuSeparator, DropdownMenuTrigger,
   DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuPortal,
-  DropdownMenuSubContent, DropdownMenuLabel
+  DropdownMenuSubContent
 } from "@/components/ui/dropdown-menu";
 
-import { Grid } from "lucide-react";
 
 const NAV_ITEMS = [
   { label: "Jobs", path: "/Jobs" },

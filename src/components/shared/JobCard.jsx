@@ -1,9 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, Clock, Briefcase, Building2, Zap } from "lucide-react";
+import { MapPin, Zap } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
-import moment from "moment";
 import ContentSocialShare from "./ContentSocialShare";
 import ReportModal from "./ReportModal";
 

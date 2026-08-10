@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Mic, MessageSquare, CheckCircle2, ChevronRight, Loader2, Bot, PlayCircle, History } from "lucide-react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { Mic, CheckCircle2, Loader2, Bot, PlayCircle, History } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";

@@ -8,10 +8,8 @@ import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import {
-  Briefcase, Calendar, MessageSquare, Users, Award,
-  MapPin, Clock, ArrowRight, Star, Zap, TrendingUp
+  MapPin, Clock, ArrowRight, Zap, TrendingUp
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 function timeAgo(date) {

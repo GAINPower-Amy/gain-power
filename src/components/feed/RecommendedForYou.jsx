@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
-import { Sparkles, Briefcase, Calendar, MapPin, Clock, ChevronRight, ArrowRight } from "lucide-react";
+import { Sparkles, Briefcase, Calendar, ArrowRight } from "lucide-react";
 
 function timeShort(date) {
   return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });

@@ -1,9 +1,8 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import { Plus, Edit, Trash2, Pause, Play, Rocket, Clock, Star, Check, Upload, X } from 'lucide-react';
+import { Plus, Edit, Trash2, Pause, Play, Rocket, Star, Check, Upload, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import { CATEGORY_LABELS } from '@/components/gigs/GigCard';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 

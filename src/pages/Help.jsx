@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Search, ChevronDown, ChevronRight, User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, Globe, BookOpen, Clock, ArrowRight } from "lucide-react";
+import { Search, ChevronDown, User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, BookOpen, Clock, ArrowRight } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";

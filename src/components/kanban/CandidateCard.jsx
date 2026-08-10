@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Draggable } from "@hello-pangea/dnd";
-import { Mail, Phone, FileText, Send, MoreHorizontal, Loader2 } from "lucide-react";
+import { Phone, FileText, Send, MoreHorizontal, Loader2 } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";

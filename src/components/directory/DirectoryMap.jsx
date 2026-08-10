@@ -5,7 +5,6 @@ import L from 'leaflet';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Link } from 'react-router-dom';
-import { createPageUrl } from '@/utils';
 import { MapPin, Building2, User } from 'lucide-react';
 
 delete L.Icon.Default.prototype._getIconUrl;

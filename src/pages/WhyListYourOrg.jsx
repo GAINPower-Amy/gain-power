@@ -2,7 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
-import { Building2, Users, HeartHandshake, Briefcase, ArrowRight, ShieldCheck, Target, TrendingUp } from "lucide-react";
+import { Building2, Users, HeartHandshake, ArrowRight, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 
 export default function WhyListYourOrg() {

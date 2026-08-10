@@ -3,7 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { Plus, FolderOpen, Briefcase, Calendar, ArrowRight } from "lucide-react";
+import { Plus, FolderOpen, Briefcase, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import {
   Dialog,

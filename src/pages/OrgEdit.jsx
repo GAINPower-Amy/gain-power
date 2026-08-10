@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 // useQuery removed — using direct useEffect fetch instead
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Upload, Save, Check } from "lucide-react";
+import { ArrowLeft, Save } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import { Link } from "react-router-dom";

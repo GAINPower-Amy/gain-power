@@ -5,7 +5,7 @@ import { Elements, CardElement, useStripe, useElements } from '@stripe/react-str
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { AlertCircle, CheckCircle2, Loader2, Tag } from 'lucide-react';
+import { AlertCircle, Loader2 } from 'lucide-react';
 
 function CheckoutForm({ product, org, user }) {
   const stripe = useStripe();

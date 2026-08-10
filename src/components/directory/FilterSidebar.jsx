@@ -1,5 +1,5 @@
-import React, { useState, useMemo } from "react";
-import { X, ChevronDown } from "lucide-react";
+import React, { useState } from "react";
+import { ChevronDown } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
 
 const FilterSection = ({ title, items, selected, onToggle, isMulti = true }) => {

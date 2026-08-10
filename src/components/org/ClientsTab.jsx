@@ -1,5 +1,5 @@
 import React from "react";
-import { ExternalLink, Building2 } from "lucide-react";
+import { Building2 } from "lucide-react";
 
 export default function ClientsTab({ clients }) {
   if (clients.length === 0) {

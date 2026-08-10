@@ -8,7 +8,7 @@ import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import JobCard from '@/components/shared/JobCard';
-import { Briefcase, User as UserIcon, Sparkles, Award, CheckCircle2, ShieldCheck, FileText } from 'lucide-react';
+import { Briefcase, User as UserIcon, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Badge } from "@/components/ui/badge";
 import Walkthrough from '@/components/shared/Walkthrough';

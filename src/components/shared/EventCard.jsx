@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "../../utils";
-import { MapPin, Calendar, Clock, Video, Building2, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Video, Building2, CheckCircle } from "lucide-react";
 import SaveButton from "./SaveButton";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";

@@ -1,5 +1,4 @@
 import React from "react";
-import { Linkedin } from "lucide-react";
 
 const TEAM = [
   { name: "Leadership Coming Soon", title: "CEO", bio: "Team information will be added here. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua." },

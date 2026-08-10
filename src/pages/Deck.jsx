@@ -1,10 +1,9 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Users, Briefcase, Building2, BookOpen, Award, Globe, Shield,
-  BarChart2, MessageSquare, Zap, CheckCircle, ArrowRight, Star,
-  Target, Heart, TrendingUp, Database, Lock, Layers, Mail,
-  Calendar, FileText, ShoppingBag, Mic, Map, DollarSign, ChevronDown
+  Users, Briefcase, Building2, BookOpen, Award, Shield,
+  BarChart2, Zap, CheckCircle, Database, Lock, Layers,
+  Calendar, FileText, ShoppingBag, DollarSign, ChevronDown
 } from 'lucide-react';
 
 const SECTIONS = [

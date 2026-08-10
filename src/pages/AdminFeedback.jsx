@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Star, MessageSquarePlus, CheckCircle2, Clock, Lightbulb, XCircle, ChevronDown } from "lucide-react";
+import { Star, MessageSquarePlus, CheckCircle2, Clock, Lightbulb, XCircle } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";

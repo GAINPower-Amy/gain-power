@@ -2,7 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
-import { UserPlus, UserCheck, Clock, UserX, X } from "lucide-react";
+import { UserPlus, UserCheck, Clock, X } from "lucide-react";
 
 export default function ConnectionButton({ currentUser, currentUserProfile, targetProfile, className }) {
   const [showNote, setShowNote] = useState(false);

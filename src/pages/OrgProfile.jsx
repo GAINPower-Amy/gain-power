@@ -2,9 +2,8 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import {
-  CheckCircle2, MapPin, Globe, Linkedin, Twitter, Instagram, Youtube, Link2,
-  Mail, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Quote, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus
+  CheckCircle2, MapPin, Globe, Linkedin, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
+  BookOpen, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus
   } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -12,12 +11,10 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import ReactMarkdown from "react-markdown";
 import { Link, useParams } from "react-router-dom";
 import { getMemberUrl } from "../utils/profileUrls";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
-import VideoInput from "../components/shared/VideoInput";
 import VideoPlayer from "../components/shared/VideoPlayer";
 import EventCard from "../components/shared/EventCard";
 import PostCard from "../components/shared/PostCard";

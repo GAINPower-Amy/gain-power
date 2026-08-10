@@ -1,10 +1,10 @@
 import React from "react";
 import PageMeta from "@/components/shared/PageMeta";
 import {
-  Users, Briefcase, Building2, Heart, Target, TrendingUp,
+  Users, Briefcase, Building2, Heart, Target,
   Network, GraduationCap, Award, Shield, Sparkles, MessageSquare,
   FileText, Globe, CheckCircle2, DollarSign, BarChart3, ArrowRight,
-  Mail, Phone, MapPin, Lightbulb, Handshake, Compass, Newspaper, Layout
+  Mail, MapPin, Lightbulb, Handshake, Compass, Newspaper, Layout
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 

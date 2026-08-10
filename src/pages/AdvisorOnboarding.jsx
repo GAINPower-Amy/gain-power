@@ -8,7 +8,7 @@ import { Textarea } from '@/components/ui/textarea';
 import { toast } from 'sonner';
 import PageMeta from '@/components/shared/PageMeta';
 import { Checkbox } from "@/components/ui/checkbox";
-import { Sparkles, ArrowRight, ShieldCheck, HeartHandshake, Award, Calendar } from "lucide-react";
+import { Sparkles, ShieldCheck, HeartHandshake, Award, Calendar } from "lucide-react";
 
 const EXPERTISE_AREAS = [
   "Campaign Management", "Digital Campaigning", "Organizing", "Fundraising",

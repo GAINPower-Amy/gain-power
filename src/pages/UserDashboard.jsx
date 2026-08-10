@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Clock, CheckCircle, XCircle, Share2, Bell, CreditCard, Zap, PlayCircle } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Share2, Bell, CreditCard, Zap, PlayCircle } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 
 import OnboardingSurveyModal from "../components/dashboard/OnboardingSurveyModal";

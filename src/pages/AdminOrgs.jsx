@@ -2,13 +2,10 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "../utils";
-import { Building2, Search, Download, TrendingUp, AlertCircle, RefreshCw, BarChart2, Trash2, Shield, ShieldCheck, Edit, X, Save } from "lucide-react";
+import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { Badge } from "@/components/ui/badge";
 import { toast } from "sonner";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 
 export default function AdminOrgs() {
   const [user, setUser] = useState(null);

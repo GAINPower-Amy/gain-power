@@ -1,6 +1,4 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
-import { createPageUrl } from "../../utils";
 import { formatDistanceToNow } from "date-fns";
 import { MessageCircle } from "lucide-react";
 import SaveButton from "../shared/SaveButton";

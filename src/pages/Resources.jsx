@@ -1,8 +1,8 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { BookOpen, GraduationCap, Play, Clock, ArrowRight, User, MapPin, Calendar, ExternalLink } from "lucide-react";
+import { BookOpen, GraduationCap, Play, Clock, ArrowRight, User, Calendar, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 

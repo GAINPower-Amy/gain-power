@@ -1,7 +1,6 @@
 import React, { useState, useRef } from "react";
 import html2canvas from "html2canvas";
 import { Share2, Download, X, Twitter, Linkedin } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import WinnerShareCard from "./WinnerShareCard";
 
 export default function WinnerSocialShare({ winner }) {

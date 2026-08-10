@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -9,10 +9,8 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
-  ArrowLeft, Calendar, DollarSign, Clock, Building2, Mail, User, Send,
-  FileText, CheckCircle2, Award, MessageSquare
+  ArrowLeft, Calendar, DollarSign, Clock, Building2, Mail, User, Send, CheckCircle2, MessageSquare
 } from "lucide-react";
 import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { toast } from "sonner";

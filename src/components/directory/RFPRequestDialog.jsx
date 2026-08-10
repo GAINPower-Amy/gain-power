@@ -6,7 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { X, Send, Building2, Download } from "lucide-react";
+import { Send, Building2, Download } from "lucide-react";
 import { toast } from "sonner";
 
 export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = [] }) {

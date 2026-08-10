@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { Home, Search, Briefcase, MessageSquare, User, Store, Newspaper } from 'lucide-react';
+import { Home, Search, Briefcase, User, Newspaper } from 'lucide-react';
 
 const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: Home },

@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, TrendingUp, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2, Eye, Activity } from "lucide-react";
+import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2, Eye, Activity } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";

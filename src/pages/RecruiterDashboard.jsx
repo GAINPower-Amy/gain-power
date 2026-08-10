@@ -6,7 +6,7 @@ import {
 } from "@/components/ui/table";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Search, MapPin, Briefcase, ExternalLink, Trash2, Clock, Filter, Eye, RefreshCw } from "lucide-react";
+import { Search, MapPin, Briefcase, ExternalLink, Trash2, Clock, RefreshCw } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { 
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue 

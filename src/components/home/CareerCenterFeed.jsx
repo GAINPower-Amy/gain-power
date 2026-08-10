@@ -1,6 +1,4 @@
 import React from "react";
-import { Link } from "react-router-dom";
-import { createPageUrl } from "../../utils";
 import { ArrowRight } from "lucide-react";
 
 const SCRIPT_URL = "https://careercenter.gainpower.org/distrib_pages/jobs.cfm?max=10&type=preferred";

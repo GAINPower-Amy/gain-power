@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Link } from "react-router-dom";
-import { CheckCircle, Crown, Zap, ArrowRight, Calendar, Receipt, AlertCircle, ChevronRight } from "lucide-react";
+import { CheckCircle, Crown, Zap, ArrowRight, Calendar, Receipt, AlertCircle } from "lucide-react";
 import { format } from "date-fns";
 
 const PLANS = [

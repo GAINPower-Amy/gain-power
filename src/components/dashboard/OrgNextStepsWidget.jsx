@@ -1,7 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { Compass, Users, Building2, BookOpen, ArrowRight } from "lucide-react";
+import { Compass, Users, Building2, BookOpen } from "lucide-react";
 import OrgCard from "../shared/OrgCard";
 
 import { useQuery } from "@tanstack/react-query";

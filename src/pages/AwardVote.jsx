@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, CheckCircle, Vote, Lock } from "lucide-react";
+import { CheckCircle, Vote, Lock } from "lucide-react";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import NominationSocialShare from "@/components/awards/NominationSocialShare";

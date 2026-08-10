@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, Building2, ExternalLink, ArrowLeft, Users, Ticket, CheckCircle2, Download } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download } from "lucide-react";
 import AttendeeList from "../components/events/AttendeeList";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";

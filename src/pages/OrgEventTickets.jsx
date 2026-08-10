@@ -1,16 +1,15 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Ticket, Search, CheckCircle2, QrCode, XCircle } from "lucide-react";
+import { ArrowLeft, Ticket, Search, CheckCircle2, QrCode } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { Html5QrcodeScanner } from 'html5-qrcode';
-import moment from "moment";
 
 export default function OrgEventTickets() {
   const urlParams = new URLSearchParams(window.location.search);

@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { DragDropContext, Droppable, Draggable } from "@hello-pangea/dnd";
 import { base44 } from "@/api/base44Client";
-import { Calendar, User, CheckCircle2, Clock, AlertCircle } from "lucide-react";
+import { Calendar, User } from "lucide-react";
 import { format } from "date-fns";
 
 const STATUSES = [

@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { getMemberUrl } from "../utils/profileUrls";
-import { Search, MapPin, SlidersHorizontal, X, Zap } from "lucide-react";
+import { Search, MapPin, SlidersHorizontal, Zap } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";

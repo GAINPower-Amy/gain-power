@@ -3,7 +3,6 @@ import { base44 } from "@/api/base44Client";
 import { MessageSquarePlus, X, Send, Star, ChevronRight, ThumbsUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
-import { toast } from "sonner";
 
 const STEPS = ["rate", "liked", "improve", "done"];
 

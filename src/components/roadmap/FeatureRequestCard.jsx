@@ -1,6 +1,5 @@
 import React, { useState } from 'react';
 import { base44 } from '@/api/base44Client';
-import { Button } from '@/components/ui/button';
 import { ChevronUp, Check } from 'lucide-react';
 
 const STATUS_CONFIG = {

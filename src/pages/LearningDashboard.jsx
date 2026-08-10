@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Award, BookOpen, Target, Clock, ArrowRight, Zap, CheckCircle2 } from "lucide-react";
+import { Award, BookOpen, Target, Clock, Zap, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import PageMeta from "../components/shared/PageMeta";
 import ProgressCard from "../components/learning/ProgressCard";

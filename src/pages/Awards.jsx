@@ -1,9 +1,9 @@
-import React, { useState } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import WinnerSocialShare from "@/components/awards/WinnerSocialShare";
 import { useQuery } from "@tanstack/react-query";
-import { Trophy, ChevronRight, Users, Building2, Zap, Mic, BookOpen } from "lucide-react";
+import { ChevronRight, Users, Building2, Zap, Mic } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 // Official IDEA Awards brand palette

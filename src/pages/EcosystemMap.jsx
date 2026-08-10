@@ -4,9 +4,8 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
-import { Building2, Briefcase, Calendar, MapPin, Search, Filter, Loader2, ArrowRight } from 'lucide-react';
+import { Building2, Briefcase, Calendar, MapPin, Loader2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
-import moment from 'moment';
 
 // Fix for default marker icons
 delete L.Icon.Default.prototype._getIconUrl;

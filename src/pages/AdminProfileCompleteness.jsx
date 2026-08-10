@@ -4,7 +4,7 @@ import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
-import { AlertCircle, Copy, ExternalLink, Image as ImageIcon, AlignLeft, MapPin, Briefcase, CheckCircle2, UserCircle } from 'lucide-react';
+import { Copy, ExternalLink, Image as ImageIcon, AlignLeft, MapPin, Briefcase, CheckCircle2, UserCircle } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';

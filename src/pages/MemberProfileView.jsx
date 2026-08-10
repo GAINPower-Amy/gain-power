@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Linkedin, Twitter, Globe, UserPlus, UserCheck, Edit, Facebook, Instagram, Youtube, Phone, Mail, MessageSquare, Zap, Target, Heart } from "lucide-react";
+import { Linkedin, Twitter, Globe, Facebook, Instagram, Mail, Zap, Target, Heart } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";

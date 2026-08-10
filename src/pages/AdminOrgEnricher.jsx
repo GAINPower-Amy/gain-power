@@ -6,7 +6,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
-import { Loader2, Search, Building2, Globe, MapPin, Sparkles, ImagePlus, Upload, CheckCircle2 } from "lucide-react";
+import { Loader2, Building2, Sparkles, ImagePlus, Upload, CheckCircle2 } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 
 export default function AdminOrgEnricher() {

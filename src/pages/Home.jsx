@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
-import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar, Zap } from 'lucide-react';
+import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar } from 'lucide-react';
 import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';

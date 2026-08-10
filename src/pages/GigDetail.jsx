@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
-import { Star, Check, Clock, ArrowRight, Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
+import { Star, Check, Clock, Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { CATEGORY_LABELS } from '@/components/gigs/GigCard';

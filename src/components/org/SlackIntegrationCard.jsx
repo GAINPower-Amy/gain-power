@@ -1,8 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Slack, Link2, Unlink2, Eye, EyeOff } from "lucide-react";
+import { Slack, Link2, Unlink2 } from "lucide-react";
 
 export default function SlackIntegrationCard({ orgId, onUpdate }) {
   const [workspaces, setWorkspaces] = useState({});

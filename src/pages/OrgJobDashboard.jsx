@@ -3,10 +3,9 @@ import { useNavigate, useSearchParams, Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { Badge } from '@/components/ui/badge';
 import {
   Briefcase, Edit2, Plus, Calendar, AlertCircle, CheckCircle,
-  Clock, Users, CreditCard, Eye, ChevronRight, TrendingUp, Star, Columns
+  Clock, Users, CreditCard, Eye, TrendingUp, Star, Columns
 } from 'lucide-react';
 import Walkthrough from '@/components/shared/Walkthrough';
 import KanbanBoard from '@/components/kanban/KanbanBoard';

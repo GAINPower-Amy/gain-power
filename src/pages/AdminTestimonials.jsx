@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { ChevronLeft, Plus, Trash2, Edit, Save, Quote } from "lucide-react";
+import { ChevronLeft, Trash2, Edit, Quote } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import VideoInput from "@/components/shared/VideoInput";
 import { toast } from "sonner";

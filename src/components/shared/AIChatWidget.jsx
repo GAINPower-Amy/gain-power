@@ -1,6 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
-import { MessageSquare, X, Send, Minimize2, Sparkles } from "lucide-react";
+import { X, Send, Sparkles } from "lucide-react";
 import ReactMarkdown from "react-markdown";
 
 export default function AIChatWidget() {

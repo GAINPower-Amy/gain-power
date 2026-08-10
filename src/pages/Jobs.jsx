@@ -1,8 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Briefcase, MapPin, Building2, ExternalLink, Search, Lock } from "lucide-react";
-import { Input } from "@/components/ui/input";
+import { Briefcase, MapPin, ExternalLink, Search, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuthAction } from "@/hooks/useAuthAction";

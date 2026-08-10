@@ -4,7 +4,6 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
-import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 

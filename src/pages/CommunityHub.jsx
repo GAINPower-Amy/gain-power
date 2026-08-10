@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
-import { ArrowRight, Users, Calendar, MessageSquare, Sparkles, Heart, Zap } from 'lucide-react';
+import { ArrowRight, Users, Calendar, MessageSquare, Sparkles, Zap } from 'lucide-react';
 
 export default function CommunityHub() {
   const { data: featuredMembers = [], isLoading: loadingMembers } = useQuery({

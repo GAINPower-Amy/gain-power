@@ -3,7 +3,6 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { formatDistanceToNow } from "date-fns";
 import { Send, Trash2 } from "lucide-react";
-import { Button } from "@/components/ui/button";
 import TextWithMentions from "../shared/TextWithMentions";
 
 export default function CommentsThread({ postId, postType, currentUser, currentUserProfile }) {

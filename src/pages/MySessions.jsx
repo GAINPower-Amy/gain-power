@@ -4,7 +4,7 @@ import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
-import { Calendar, Video, Clock, MessageSquare, Check, X, Award } from 'lucide-react';
+import { Calendar, MessageSquare, Check, X, Award } from 'lucide-react';
 import PageMeta from '@/components/shared/PageMeta';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { Textarea } from '@/components/ui/textarea';
