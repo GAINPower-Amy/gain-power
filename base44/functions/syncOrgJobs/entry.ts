@@ -1,7 +1,13 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import * as cheerio from 'npm:cheerio';
 
-const PAID_PLANS = ['small', 'medium', 'large'];
+const PAID_PLANS = ['small', 'medium', 'large', 'organization_member', 'talent_partner', 'leadership_partner', 'leadership_circle', 'infrastructure_partner'];
+
+function hasActiveSync(org) {
+  if (!PAID_PLANS.includes(org.membership_plan) || !org.spider_included) return false;
+  if (!org.careers_sync_expires_at) return ['large'].includes(org.membership_plan);
+  return new Date(org.careers_sync_expires_at).getTime() > Date.now();
+}
 
 // ---- Feed parsers ---------------------------------------------------------
 // Each returns an array of normalized jobs:
@@ -134,7 +140,7 @@ export default async function(req) {
         { careers_feed_status: 'approved' }, '-created_date', 500
       );
       orgs = all.filter(o =>
-        PAID_PLANS.includes(o.membership_plan) &&
+        hasActiveSync(o) &&
         o.careers_feed_url &&
         o.careers_feed_type && o.careers_feed_type !== 'none'
       );
@@ -143,7 +149,11 @@ export default async function(req) {
     const results = [];
     for (const org of orgs) {
       if (!org.careers_feed_url || !org.careers_feed_type || org.careers_feed_type === 'none') {
-        results.push({ org: org.org_name, skipped: true });
+        results.push({ org: org.org_name, skipped: true, reason: 'feed_not_configured' });
+        continue;
+      }
+      if (!hasActiveSync(org)) {
+        results.push({ org: org.org_name, skipped: true, reason: 'sync_entitlement_expired_or_inactive' });
         continue;
       }
       try {
@@ -154,8 +164,11 @@ export default async function(req) {
           { org_id: org.id, source: 'career_center' }, null, 500
         );
         const existingIds = new Set(existing.map(j => j.external_id));
+        const activeLimit = Math.max(0, Number(org.careers_sync_active_job_limit || 0));
+        const remainingCapacity = Math.max(0, activeLimit - existing.length);
         const toInsert = parsed
           .filter(j => j.external_id && !existingIds.has(j.external_id))
+          .slice(0, remainingCapacity)
           .map(j => ({
             title: j.title,
             org_id: org.id,
