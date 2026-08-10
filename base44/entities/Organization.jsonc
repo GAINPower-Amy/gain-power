@@ -405,15 +405,48 @@
     },
     "spider_included": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "description": "Legacy alias for Careers Page Sync eligibility"
+    },
+    "job_discount_pct": {
+      "type": "number",
+      "default": 0,
+      "description": "Discount on additional jobs after included credits"
+    },
+    "job_credits_issued_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "job_credits_expire_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "careers_sync_included_days": {
+      "type": "number",
+      "default": 0
+    },
+    "careers_sync_starts_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "careers_sync_expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "careers_sync_active_job_limit": {
+      "type": "number",
+      "default": 0,
+      "description": "Fair-use cap on active imported jobs"
     },
     "membership_plan": {
       "type": "string",
       "enum": [
         "none",
-        "small",
-        "medium",
-        "large"
+        "organization_member",
+        "talent_partner",
+        "leadership_partner",
+        "leadership_circle",
+        "infrastructure_partner"
       ],
       "default": "none"
     },
