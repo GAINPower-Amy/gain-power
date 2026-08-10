@@ -4,9 +4,10 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         
-        // Ensure this is an admin or an automated scheduled run
-        const user = await base44.auth.me();
-        if (!user || user.role !== 'admin') {
+        // Allow scheduled/service-role runs (no user) and admins; block non-admin direct calls
+        let user = null;
+        try { user = await base44.auth.me(); } catch (e) {}
+        if (user && user.role !== 'admin') {
             return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
         }
 
@@ -15,15 +16,19 @@ Deno.serve(async (req) => {
         let expiredCount = 0;
 
         for (const job of jobs) {
-            // Determine the start date (published_at takes precedence, fallback to created_date)
-            const startDateStr = job.published_at || job.created_date;
-            if (!startDateStr) continue;
-
-            const startDate = new Date(startDateStr);
-            const daysDifference = (currentDate.getTime() - startDate.getTime()) / (1000 * 60 * 60 * 24);
-
-            // Hard expire if older than 60 days
-            if (daysDifference > 60) {
+            let shouldExpire = false;
+            if (job.expires_at) {
+                // Honor explicit expiry date set at publish time
+                if (new Date(job.expires_at) < currentDate) shouldExpire = true;
+            } else {
+                // Fallback: hard-expire if older than 60 days from publish/creation
+                const startDateStr = job.published_at || job.created_date;
+                if (startDateStr) {
+                    const daysDifference = (currentDate.getTime() - new Date(startDateStr).getTime()) / (1000 * 60 * 60 * 24);
+                    if (daysDifference > 60) shouldExpire = true;
+                }
+            }
+            if (shouldExpire) {
                 await base44.asServiceRole.entities.Job.update(job.id, {
                     status: "expired"
                 });

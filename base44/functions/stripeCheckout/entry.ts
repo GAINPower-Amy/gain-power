@@ -41,6 +41,7 @@ Deno.serve(async (req) => {
         subscription_data: {
           metadata: {
             base44_app_id: Deno.env.get('BASE44_APP_ID'),
+            type: 'job_order',
             org_id: orgId,
             product_id: productId,
             billing_cycle: 'annual',
@@ -48,6 +49,7 @@ Deno.serve(async (req) => {
         },
         metadata: {
           base44_app_id: Deno.env.get('BASE44_APP_ID'),
+          type: 'job_order',
           org_id: orgId,
           product_id: productId,
           billing_cycle: 'annual',
@@ -71,6 +73,7 @@ Deno.serve(async (req) => {
       customer_email: user.email,
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
+        type: 'job_order',
         org_id: orgId,
         product_id: productId,
         billing_cycle: 'one_time',

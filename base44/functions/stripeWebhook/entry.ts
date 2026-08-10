@@ -145,7 +145,7 @@ Deno.serve(async (req) => {
           await sendReceipt(customerEmail, `Payment Receipt: Feature Job Listing`, 'Feature Job Listing', session.amount_total, session.id, [], `Thank you for your payment! Your job is now featured on GAIN Power.`);
         }
       } else if (session.metadata?.type === 'job_order') {
-        const { org_id, product_id } = session.metadata;
+        const { org_id, product_id, billing_cycle } = session.metadata;
 
         // Record order
         const order = await base44.asServiceRole.entities.JobOrder.create({
@@ -157,7 +157,17 @@ Deno.serve(async (req) => {
           status: 'completed'
         });
 
-        console.log(`Order created: ${order.id}`);
+        // Grant job post credits: annual subscription = 12 (a year's worth), one-time = 1
+        const creditsToAdd = billing_cycle === 'annual' ? 12 : 1;
+        const org = await base44.asServiceRole.entities.Organization.get(org_id);
+        if (org) {
+          await base44.asServiceRole.entities.Organization.update(org_id, {
+            job_post_credits: (org.job_post_credits || 0) + creditsToAdd
+          });
+        }
+
+        console.log(`Order created: ${order.id}, +${creditsToAdd} credits to org ${org_id}`);
+        await sendReceipt(customerEmail, `Payment Receipt: Job Posting Package`, billing_cycle === 'annual' ? 'Annual Job Posting Subscription' : '30-Day Job Posting', session.amount_total, session.id, [{ label: 'Credits Added', value: `${creditsToAdd}` }, { label: 'Billing', value: billing_cycle === 'annual' ? 'Annual' : 'One-time' }], `Thank you for your purchase! ${creditsToAdd} job post credit${creditsToAdd === 1 ? '' : 's'} added to your organization.`);
       } else if (session.metadata?.type === 'buy_credits') {
         const { user_email, credits } = session.metadata;
         const creditsNum = parseInt(credits, 10);

@@ -49,12 +49,12 @@ Deno.serve(async (req) => {
       return Response.json({ status: 'skipped', reason: 'Already was published' });
     }
 
-    const host = req.headers.get("host") || 'gainpower.org';
+    const appUrl = (Deno.env.get('BASE44_APP_URL') || `https://${req.headers.get("host") || 'gainpower.org'}`).replace(/\/$/, '');
     const orgSlug = job.org_name ? job.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company';
     const dateStr = job.published_at ? job.published_at.split('T')[0] : new Date().toISOString().split('T')[0];
     const jobUrl = job.slug
-      ? `https://${host}/${orgSlug}/${dateStr}/${job.slug}`
-      : `https://${host}/JobDetail?id=${job.id}`;
+      ? `${appUrl}/${orgSlug}/${dateStr}/${job.slug}`
+      : `${appUrl}/JobDetail?id=${job.id}`;
 
     const salaryLine = (job.salary_range_from && job.salary_range_to)
       ? `$${Number(job.salary_range_from).toLocaleString()} – $${Number(job.salary_range_to).toLocaleString()}${job.pay_type === 'hourly' ? '/hr' : '/yr'}`
@@ -92,7 +92,7 @@ Deno.serve(async (req) => {
             <a href="${jobUrl}" style="display: inline-block; background: #111; color: #bffa30; font-weight: 700; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-size: 14px;">View Job & Apply →</a>
 
             <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
-            <p style="font-size: 12px; color: #aaa;">You're receiving this because you set up a job alert on <a href="https://${host}" style="color:#aaa;">GAIN Power</a>. <a href="https://${host}/MembershipManagement" style="color:#aaa;">Manage your alerts</a>.</p>
+            <p style="font-size: 12px; color: #aaa;">You're receiving this because you set up a job alert on <a href="${appUrl}" style="color:#aaa;">GAIN Power</a>. <a href="${appUrl}/MembershipManagement" style="color:#aaa;">Manage your alerts</a>.</p>
           </div>
         </div>
       `;

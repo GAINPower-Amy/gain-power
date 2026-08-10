@@ -1,7 +1,7 @@
 import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Check, Loader2, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
@@ -26,8 +26,9 @@ const PRODUCTS = [
 ];
 
 export default function JobProducts() {
+  const [searchParams] = useSearchParams();
   const [user, setUser] = useState(null);
-  const [orgId, setOrgId] = useState("");
+  const [orgId, setOrgId] = useState(() => searchParams.get("org_id") || "");
   const [loading, setLoading] = useState(true);
   const [checkingOut, setCheckingOut] = useState(null);
   const [billingCycle, setBillingCycle] = useState('one_time');
@@ -41,7 +42,10 @@ export default function JobProducts() {
       const orgIds = memberships.map(m => m.org_id);
       if (orgIds.length === 0) { setLoading(false); return []; }
       const orgs = await base44.entities.Organization.filter({ id: { $in: orgIds }, status: "approved" });
-      if (orgs.length > 0) setOrgId(orgs[0].id);
+      if (orgs.length > 0) {
+        const requested = searchParams.get("org_id");
+        setOrgId(requested && orgs.some(o => o.id === requested) ? requested : orgs[0].id);
+      }
       setLoading(false);
       return orgs;
     }
