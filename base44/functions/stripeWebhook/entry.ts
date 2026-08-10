@@ -19,10 +19,15 @@ Deno.serve(async (req) => {
         await base44.asServiceRole.entities.Organization.update(org_id, {
           membership_plan: 'none',
           job_post_credits: 0,
+          job_credits_granted: 0,
+          job_discount_pct: 0,
           nomination_credits: 0,
           vcf_booth_credits: 0,
           nomination_discount_pct: 0,
           spider_included: false,
+          careers_sync_active_job_limit: 0,
+          membership_expires_at: new Date().toISOString(),
+          careers_sync_expires_at: new Date().toISOString(),
           stripe_subscription_id: null
         });
         console.log(`Org ${org_id} membership canceled`);
@@ -49,32 +54,45 @@ Deno.serve(async (req) => {
       if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
         
-        let benefits = {
-          job_post_credits: 0,
-          nomination_credits: 0,
-          vcf_booth_credits: 0,
-          nomination_discount_pct: 0,
-          spider_included: false
+        const PLAN_BENEFITS = {
+          organization_member: { credits: 6, discount: 10, syncDays: 60, activeLimit: 5, nominations: 1, booths: 0 },
+          talent_partner: { credits: 16, discount: 15, syncDays: 90, activeLimit: 10, nominations: 2, booths: 0 },
+          leadership_partner: { credits: 35, discount: 20, syncDays: 180, activeLimit: 25, nominations: 5, booths: 1 },
+          leadership_circle: { credits: 60, discount: 25, syncDays: 365, activeLimit: 50, nominations: 8, booths: 2 },
+          infrastructure_partner: { credits: 60, discount: 30, syncDays: 365, activeLimit: 100, nominations: 10, booths: 2 },
+          small: { credits: 2, discount: 0, syncDays: 0, activeLimit: 0, nominations: 1, booths: 0 },
+          medium: { credits: 5, discount: 0, syncDays: 0, activeLimit: 0, nominations: 2, booths: 0 },
+          large: { credits: 12, discount: 0, syncDays: 365, activeLimit: 25, nominations: 5, booths: 1 }
         };
+        const plan = PLAN_BENEFITS[tier];
+        if (!plan) throw new Error(`Unknown organization membership tier: ${tier}`);
 
-        if (tier === 'small') {
-          benefits = { job_post_credits: 2, nomination_credits: 1, vcf_booth_credits: 0, nomination_discount_pct: 0, spider_included: false };
-        } else if (tier === 'medium') {
-          benefits = { job_post_credits: 5, nomination_credits: 2, vcf_booth_credits: 0, nomination_discount_pct: 50, spider_included: false };
-        } else if (tier === 'large') {
-          benefits = { job_post_credits: 12, nomination_credits: 5, vcf_booth_credits: 1, nomination_discount_pct: 50, spider_included: true };
-        }
+        const now = new Date();
+        const membershipExpires = new Date(now);
+        membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+        const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
 
         await base44.asServiceRole.entities.Organization.update(org_id, {
           membership_plan: tier,
           status: 'approved',
           stripe_customer_id: session.customer,
           stripe_subscription_id: session.subscription,
-          ...benefits
+          job_post_credits: plan.credits,
+          job_credits_granted: plan.credits,
+          job_discount_pct: plan.discount,
+          nomination_credits: plan.nominations,
+          vcf_booth_credits: plan.booths,
+          nomination_discount_pct: tier === 'organization_member' ? 0 : 50,
+          spider_included: plan.syncDays > 0,
+          careers_sync_started_at: plan.syncDays > 0 ? now.toISOString() : null,
+          careers_sync_expires_at: plan.syncDays > 0 ? syncExpires.toISOString() : null,
+          careers_sync_active_job_limit: plan.activeLimit,
+          membership_started_at: now.toISOString(),
+          membership_expires_at: membershipExpires.toISOString()
         });
         console.log(`Org ${org_id} upgraded to ${tier} and auto-approved`);
         const tierLabel = tier.charAt(0).toUpperCase() + tier.slice(1);
-        await sendReceipt(customerEmail, `Payment Receipt: Organization Membership - ${tierLabel} Tier`, `Organization Membership - ${tierLabel} Tier (Monthly Subscription)`, session.amount_total, session.id, [{ label: 'Plan', value: `${tierLabel} Tier` }, { label: 'Billing', value: 'Monthly' }], `Thank you for upgrading to the ${tierLabel} Tier! Your organization is now live on GAIN Power.`);
+        await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — Annual Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: 'Annual' }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your annual benefits are now active.`);
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
         const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);
