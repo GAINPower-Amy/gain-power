@@ -67,14 +67,18 @@ export default function ClaimOrgButton({ org, user }) {
     }
 
     setLoading(true);
-    await base44.entities.Organization.update(org.id, {
-      claim_status: "pending",
-      claimed_by_email: emailInput,
-      crm_tags: [...(org.crm_tags || []), "domain-verified"]
-    });
-    toast.success("Claim submitted! Domain verified. An admin will do a final confirmation.");
-    setOpen(false);
-    setLoading(false);
+    try {
+      await base44.functions.invoke("submitOrganizationClaim", {
+        org_id: org.id,
+        email: emailInput
+      });
+      toast.success("Claim submitted! Domain verified. An admin will do a final confirmation.");
+      setOpen(false);
+    } catch (error) {
+      setErrorMsg(error?.response?.data?.error || error?.message || "We couldn't submit this claim.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
