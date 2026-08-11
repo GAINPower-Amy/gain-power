@@ -15,8 +15,16 @@ Deno.serve(async (req) => {
     const event = await base44.asServiceRole.entities.Event.get(event_id);
     const ticketType = await base44.asServiceRole.entities.EventTicketType.get(ticket_type_id);
 
-    if (!event || !ticketType) {
+    if (!event || !ticketType || ticketType.event_id !== event.id) {
         return Response.json({ error: 'Event or Ticket Type not found' }, { status: 404 });
+    }
+
+    if (event.status !== 'published' || !ticketType.is_active) {
+        return Response.json({ error: 'Ticket sales are not available' }, { status: 400 });
+    }
+
+    if (ticketType.capacity && (ticketType.tickets_sold || 0) >= ticketType.capacity) {
+        return Response.json({ error: 'This ticket type is sold out' }, { status: 409 });
     }
 
     if (ticketType.price <= 0) {
