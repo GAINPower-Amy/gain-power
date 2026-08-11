@@ -377,7 +377,15 @@
         "suspended",
         "archived"
       ],
-      "default": "draft"
+      "default": "pending_approval",
+      "description": "Publication status; all submissions require administrator approval",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "featured": {
       "type": "boolean",
