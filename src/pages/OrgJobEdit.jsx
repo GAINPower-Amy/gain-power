@@ -114,9 +114,17 @@ Write in HTML format using <p>, <ul>, <li> tags. Keep it concise and inclusive. 
       await base44.entities.Job.update(editing, data);
       toast.success("Updated");
     } else {
-      await base44.entities.Job.create(data);
+      const createdJob = await base44.entities.Job.create(data);
       if (form.status === "published") {
-        await base44.entities.Organization.update(orgId, { job_post_credits: credits - 1 });
+        try {
+          await base44.functions.invoke("consumeJobPostCredit", {
+            org_id: orgId,
+            job_id: createdJob.id
+          });
+        } catch (error) {
+          await base44.entities.Job.delete(createdJob.id).catch(() => {});
+          throw error;
+        }
       }
       toast.success("Created");
     }
