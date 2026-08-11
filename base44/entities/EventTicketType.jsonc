@@ -23,7 +23,14 @@
     },
     "tickets_sold": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "is_active": {
       "type": "boolean",
