@@ -1,61 +1,70 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { createClientFromRequest } from "npm:@base44/sdk";
 
-function normalizeDomain(value) {
-  if (!value) return '';
-  let url = value.trim();
+const normalize = (value) => String(value || "").trim().toLowerCase();
+function domain(value) {
+  if (!value) return "";
+  let url = String(value).trim();
   if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
   const hostname = new URL(url).hostname.toLowerCase();
-  return hostname.startsWith('www.') ? hostname.slice(4) : hostname;
+  return hostname.startsWith("www.") ? hostname.slice(4) : hostname;
 }
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
-    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!user) return Response.json({ error: "Unauthorized" }, { status: 401 });
+    const body = await req.json();
+    const orgId = String(body.org_id || "");
+    const claimEmail = normalize(body.email);
+    const accountEmail = normalize(user.email);
+    if (!orgId || !claimEmail) return Response.json({ error: "Organization and verified email are required" }, { status: 400 });
 
-    const { org_id, email } = await req.json();
-    const submittedEmail = String(email || '').trim().toLowerCase();
-    const userEmail = String(user.email || '').trim().toLowerCase();
-    if (!org_id || !submittedEmail) {
-      return Response.json({ error: 'Organization and work email are required' }, { status: 400 });
-    }
-    if (submittedEmail !== userEmail) {
-      return Response.json({ error: 'The work email must match your signed-in account' }, { status: 403 });
-    }
+    const verified = await base44.asServiceRole.entities.VerifiedEmail.filter({ account_email: accountEmail, email: claimEmail, status: "verified" });
+    const isPrimary = claimEmail === accountEmail;
+    if (!isPrimary && !verified[0]) return Response.json({ error: "Verify this email in Settings before using it for a claim" }, { status: 403 });
 
-    const org = await base44.asServiceRole.entities.Organization.get(org_id);
-    if (!org || org.status !== 'approved') {
-      return Response.json({ error: 'Organization not found or not eligible for claiming' }, { status: 404 });
-    }
-    if (org.is_verified || org.claim_status === 'approved') {
-      return Response.json({ error: 'This organization is already verified' }, { status: 409 });
-    }
-    if (org.claim_status === 'pending') {
-      return Response.json({ error: 'A claim is already pending administrator review' }, { status: 409 });
-    }
+    const org = await base44.asServiceRole.entities.Organization.get(orgId);
+    if (!org || org.status !== "approved") return Response.json({ error: "Organization not found or not eligible for claiming" }, { status: 404 });
+    if (org.is_verified || org.claim_status === "approved") return Response.json({ error: "This organization is already verified" }, { status: 409 });
 
-    let orgDomain;
-    try {
-      orgDomain = normalizeDomain(org.website);
-    } catch {
-      return Response.json({ error: 'The organization website cannot be verified' }, { status: 400 });
-    }
-    const emailDomain = submittedEmail.split('@')[1] || '';
-    if (!orgDomain || emailDomain !== orgDomain) {
-      return Response.json({ error: `Please use your work email address at ${orgDomain || 'the organization domain'}` }, { status: 403 });
+    const duplicate = await base44.asServiceRole.entities.OrganizationClaim.filter({
+      org_id: orgId, claimant_user_id: user.id, status: "pending"
+    });
+    if (duplicate[0]) return Response.json({ error: "You already have a pending claim for this organization" }, { status: 409 });
+
+    let orgDomain = "";
+    try { orgDomain = domain(org.website); } catch { orgDomain = ""; }
+    const emailDomain = claimEmail.split("@")[1] || "";
+    const domainMatch = !!orgDomain && emailDomain === orgDomain;
+
+    if (!domainMatch && (!String(body.relationship || "").trim() || !String(body.domain_difference_reason || "").trim())) {
+      return Response.json({ error: "Explain your relationship and why the email domain differs" }, { status: 400 });
     }
 
-    const tags = Array.from(new Set([...(org.crm_tags || []), 'domain-verified']));
-    await base44.asServiceRole.entities.Organization.update(org.id, {
-      claim_status: 'pending',
-      claimed_by_email: userEmail,
-      crm_tags: tags
+    const claim = await base44.asServiceRole.entities.OrganizationClaim.create({
+      org_id: orgId,
+      org_name: org.org_name,
+      claimant_user_id: user.id,
+      claimant_account_email: accountEmail,
+      claim_email: claimEmail,
+      email_verified: true,
+      domain_match: domainMatch,
+      role_title: String(body.role_title || "").trim(),
+      relationship: String(body.relationship || "").trim(),
+      domain_difference_reason: String(body.domain_difference_reason || "").trim(),
+      supporting_url: String(body.supporting_url || "").trim(),
+      note: String(body.note || "").trim(),
+      status: "pending"
     });
 
-    return Response.json({ success: true, status: 'pending' });
+    await base44.asServiceRole.entities.Organization.update(orgId, {
+      claim_status: "pending",
+      claimed_by_email: claimEmail
+    });
+    return Response.json({ success: true, status: "pending", claim_id: claim.id, domain_match: domainMatch });
   } catch (error) {
-    console.error('submitOrganizationClaim error', error);
-    return Response.json({ error: error.message || 'Unable to submit claim' }, { status: 500 });
+    console.error("submitOrganizationClaim error", error);
+    return Response.json({ error: error.message || "Unable to submit claim" }, { status: 500 });
   }
 });
