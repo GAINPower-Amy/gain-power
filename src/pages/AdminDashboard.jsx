@@ -36,7 +36,7 @@ export default function AdminDashboard() {
 
   const { data: pendingClaims = [] } = useQuery({
     queryKey: ["admin-pending-claims"],
-    queryFn: () => base44.entities.Organization.filter({ claim_status: "pending" }, "-created_date"),
+    queryFn: () => base44.entities.OrganizationClaim.filter({ status: "pending" }, "-created_date"),
     enabled: !!user,
   });
 
@@ -335,20 +335,15 @@ export default function AdminDashboard() {
   const recentJobApps = jobApplications.filter((a) => new Date(a.created_date) >= last30Days).length;
   const recentEventRsvps = eventRsvps.filter((r) => new Date(r.created_date) >= last30Days).length;
 
-  const handleApproveClaim = async (org) => {
-    await base44.entities.Organization.update(org.id, { claim_status: "approved", is_verified: true });
-    if (org.claimed_by_email) {
-      await base44.entities.OrgMembership.create({ org_id: org.id, user_email: org.claimed_by_email, org_role: "owner" });
+  const reviewClaim = async (claim, action) => {
+    try {
+      await base44.functions.invoke("reviewOrganizationClaim", { claim_id: claim.id, action });
+      queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
+      queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
+      toast.success(action === "approve" ? "Claim approved — organization access granted" : "Claim denied");
+    } catch (error) {
+      toast.error(error?.response?.data?.error || "Could not review claim");
     }
-    queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
-    queryClient.invalidateQueries({ queryKey: ["admin-all-orgs"] });
-    toast.success("Claim approved — organization is now verified and user is owner");
-  };
-
-  const handleDenyClaim = async (orgId) => {
-    await base44.entities.Organization.update(orgId, { claim_status: "denied", claimed_by_email: null });
-    queryClient.invalidateQueries({ queryKey: ["admin-pending-claims"] });
-    toast.success("Claim denied");
   };
 
   const handleSpotlightAction = async (id, status) => {
@@ -855,32 +850,24 @@ export default function AdminDashboard() {
             <p className="text-center py-12 text-black/30">No pending organization claims.</p>
           ) : (
             <div className="space-y-3">
-              {pendingClaims.map((org) => (
-                <div key={org.id} className="border border-black/8 rounded-xl p-5">
-                  <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
-                      {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="font-bold text-black/15">{org.org_name?.[0]}</span>}
-                    </div>
+              {pendingClaims.map((claim) => (
+                <div key={claim.id} className="border border-black/8 rounded-xl p-5">
+                  <div className="flex items-start gap-4">
+                    <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 flex items-center justify-center"><Building2 className="w-5 h-5 text-black/25" /></div>
                     <div className="flex-1 min-w-0">
-                      <p className="font-semibold">{org.org_name}</p>
-                      <p className="text-xs text-black/40">{org.org_type?.replace(/_/g, " ")} · {org.website || "No website"}</p>
-                      <p className="text-xs text-black/50 mt-1">
-                        Claimed by: <strong>{org.claimed_by_email}</strong>
-                      </p>
-                      {org.website && (
-                        <p className="text-xs text-black/30">
-                          Org domain: <strong>{org.website}</strong> — verify the claimant's email matches
-                        </p>
-                      )}
+                      <div className="flex items-center gap-2 flex-wrap"><p className="font-semibold">{claim.org_name || "Organization claim"}</p><Badge className={claim.domain_match ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}>{claim.domain_match ? "Verified domain match" : "Manual verification"}</Badge></div>
+                      <p className="text-xs text-black/50 mt-1">Claim email: <strong>{claim.claim_email}</strong></p>
+                      <p className="text-xs text-black/40">Account: {claim.claimant_account_email}</p>
+                      {claim.role_title && <p className="text-xs text-black/50 mt-2"><strong>Role:</strong> {claim.role_title}</p>}
+                      {claim.relationship && <p className="text-xs text-black/50 mt-1"><strong>Relationship:</strong> {claim.relationship}</p>}
+                      {claim.domain_difference_reason && <p className="text-xs text-black/50 mt-1"><strong>Different domain:</strong> {claim.domain_difference_reason}</p>}
+                      {claim.note && <p className="text-xs text-black/50 mt-1"><strong>Note:</strong> {claim.note}</p>}
+                      {claim.supporting_url && <a className="text-xs text-[#144fd9] underline mt-1 inline-block" href={claim.supporting_url} target="_blank" rel="noopener noreferrer">View supporting evidence</a>}
                     </div>
                     <div className="flex gap-2 shrink-0">
-                      <Link to={`/org/${org.slug || org.id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
-                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleApproveClaim(org)}>
-                        <CheckCircle2 className="w-4 h-4 mr-1" /> Approve & Verify
-                      </Button>
-                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleDenyClaim(org.id)}>
-                        <XCircle className="w-4 h-4 mr-1" /> Deny
-                      </Button>
+                      <Link to={createPageUrl("OrgProfile") + `?id=${claim.org_id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
+                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => reviewClaim(claim, "approve")}><CheckCircle2 className="w-4 h-4 mr-1" /> Approve</Button>
+                      <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => reviewClaim(claim, "deny")}><XCircle className="w-4 h-4 mr-1" /> Deny</Button>
                     </div>
                   </div>
                 </div>
