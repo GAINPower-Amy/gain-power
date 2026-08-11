@@ -382,11 +382,25 @@
         "denied"
       ],
       "default": "unclaimed",
-      "description": "Status of the org claim request"
+      "description": "Status of the org claim request",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "claimed_by_email": {
       "type": "string",
-      "description": "Email of the user who submitted the claim request"
+      "description": "Email of the user who submitted the claim request",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "status": {
       "type": "string",
