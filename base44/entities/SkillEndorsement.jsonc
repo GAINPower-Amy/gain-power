@@ -13,7 +13,12 @@
     },
     "endorser_email": {
       "type": "string",
-      "description": "Email of the member giving the endorsement"
+      "description": "Email of the member giving the endorsement",
+      "rls": {
+        "write": {
+          "data.endorser_email": "{{user.email}}"
+        }
+      }
     },
     "endorser_name": {
       "type": "string",
@@ -39,7 +44,14 @@
   ],
   "rls": {
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.endorser_email": "{{user.email}}"
+        }
+      ]
     },
     "read": {
       "$or": [
@@ -56,7 +68,7 @@
     "update": {
       "$or": [
         {
-          "data.endorsed_user_email": "{{user.email}}"
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
