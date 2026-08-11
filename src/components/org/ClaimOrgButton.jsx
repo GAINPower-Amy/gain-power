@@ -1,125 +1,100 @@
-import React, { useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
-import { Shield, Clock } from "lucide-react";
+import { Shield, Clock, CheckCircle2 } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter
-} from "@/components/ui/dialog";
+import { Textarea } from "@/components/ui/textarea";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { toast } from "sonner";
+
+const normalize = (value) => String(value || "").trim().toLowerCase();
+const getDomain = (value) => {
+  if (!value) return "";
+  try {
+    let url = String(value).trim();
+    if (!/^https?:\/\//i.test(url)) url = `https://${url}`;
+    return new URL(url).hostname.toLowerCase().replace(/^www\./, "");
+  } catch { return ""; }
+};
 
 export default function ClaimOrgButton({ org, user }) {
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
-  const [emailInput, setEmailInput] = useState("");
+  const [verifiedEmails, setVerifiedEmails] = useState([]);
+  const [myPending, setMyPending] = useState(false);
+  const [form, setForm] = useState({ email: normalize(user?.email), role_title: "", relationship: "", domain_difference_reason: "", supporting_url: "", note: "" });
   const [errorMsg, setErrorMsg] = useState("");
 
-  if (!org || !user) return null;
+  useEffect(() => {
+    if (!user || !org) return;
+    Promise.all([
+      base44.entities.VerifiedEmail.filter({ account_email: normalize(user.email), status: "verified" }),
+      base44.entities.OrganizationClaim.filter({ org_id: org.id, claimant_account_email: normalize(user.email), status: "pending" })
+    ]).then(([emails, claims]) => {
+      setVerifiedEmails(emails || []);
+      setMyPending((claims || []).length > 0);
+    }).catch(() => {});
+  }, [org?.id, user?.email]);
 
-  // Already verified
-  if (org.is_verified) return null;
+  const choices = useMemo(() => Array.from(new Set([normalize(user?.email), ...verifiedEmails.map((item) => normalize(item.email))])).filter(Boolean), [user?.email, verifiedEmails]);
+  const orgDomain = getDomain(org?.website);
+  const selectedDomain = form.email.split("@")[1] || "";
+  const domainMatch = !!orgDomain && selectedDomain === orgDomain;
 
-  // Claim already pending
-  if (org.claim_status === "pending") {
-    if (org.claimed_by_email === user.email) {
-      return (
-        <div className="flex items-center gap-2 text-xs text-amber-600 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5">
-          <Clock className="w-3.5 h-3.5" />
-          Claim pending admin review
-        </div>
-      );
-    }
-    return null; // Someone else has a pending claim
-  }
+  if (!org || !user || org.is_verified || org.claim_status === "approved") return null;
+  if (myPending) return <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5"><Clock className="w-3.5 h-3.5" />Your claim is pending administrator review</div>;
 
-  if (org.claim_status === "approved") return null;
-
-  const handleClaim = async () => {
+  const submit = async () => {
     setErrorMsg("");
-
-    if (!org.website) {
-        setErrorMsg("This organization doesn't have a website listed, so we cannot verify your email domain. Please contact us.");
-        return;
+    if (!domainMatch && (!form.relationship.trim() || !form.domain_difference_reason.trim())) {
+      setErrorMsg("Please describe your relationship and why your email domain differs.");
+      return;
     }
-
-    try {
-        let urlStr = org.website;
-        if (!urlStr.startsWith('http')) urlStr = 'https://' + urlStr;
-        const orgUrl = new URL(urlStr);
-        let orgDomain = orgUrl.hostname.toLowerCase();
-        if (orgDomain.startsWith('www.')) orgDomain = orgDomain.substring(4);
-        
-        const emailDomain = emailInput.split('@')[1]?.toLowerCase();
-        
-        if (orgDomain !== emailDomain) {
-            setErrorMsg(`Please use your work email address at ${orgDomain} to claim this profile.`);
-            return;
-        }
-    } catch (e) {
-        setErrorMsg("We couldn't verify the organization's website. Please contact us to claim.");
-        return;
-    }
-
     setLoading(true);
     try {
-      await base44.functions.invoke("submitOrganizationClaim", {
-        org_id: org.id,
-        email: emailInput
-      });
-      toast.success("Claim submitted! Domain verified. An admin will do a final confirmation.");
+      const response = await base44.functions.invoke("submitOrganizationClaim", { org_id: org.id, ...form });
+      const data = response.data;
+      setMyPending(true);
       setOpen(false);
+      toast.success(data.domain_match ? "Claim submitted with a matching verified domain. GAIN Power will review it." : "Manual verification request submitted for GAIN Power review.");
     } catch (error) {
       setErrorMsg(error?.response?.data?.error || error?.message || "We couldn't submit this claim.");
-    } finally {
-      setLoading(false);
-    }
+    } finally { setLoading(false); }
   };
 
-  return (
-    <>
-        <Button
-          variant="outline"
-          size="sm"
-          className="rounded-full border-[#12ccf7] text-[#12ccf7] hover:bg-[#12ccf7]/10"
-          onClick={() => { setEmailInput(user.email); setOpen(true); }}
-          disabled={loading}
-        >
-          <Shield className="w-4 h-4 mr-1.5" />
-          Claim & Verify This Organization
-        </Button>
-
-        <Dialog open={open} onOpenChange={setOpen}>
-            <DialogContent>
-                <DialogHeader>
-                    <DialogTitle>Claim Organization Profile</DialogTitle>
-                    <DialogDescription>
-                        To claim this organization, please verify your work email address matching the organization's domain.
-                    </DialogDescription>
-                </DialogHeader>
-                <div className="space-y-4 py-4">
-                    <div className="space-y-2">
-                        <Label>Work Email Address</Label>
-                        <Input 
-                            type="email" 
-                            value={emailInput} 
-                            onChange={(e) => setEmailInput(e.target.value)} 
-                            placeholder={`e.g. yourname@${org.website ? org.website.replace('https://', '').replace('http://', '').replace('www.', '').split('/')[0] : 'domain.org'}`}
-                        />
-                        {errorMsg && <p className="text-red-500 text-sm">{errorMsg}</p>}
-                    </div>
-                </div>
-                <DialogFooter>
-                    <Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button>
-                    <Button onClick={handleClaim} disabled={loading || !emailInput}>Submit Claim</Button>
-                </DialogFooter>
-            </DialogContent>
-        </Dialog>
-    </>
-  );
+  return <>
+    <Button variant="outline" size="sm" className="rounded-full border-[#12ccf7] text-[#0e9fc7] hover:bg-[#12ccf7]/10" onClick={() => setOpen(true)}>
+      <Shield className="w-4 h-4 mr-1.5" />Claim This Organization
+    </Button>
+    <Dialog open={open} onOpenChange={setOpen}>
+      <DialogContent className="max-w-lg">
+        <DialogHeader>
+          <DialogTitle>Verify your connection to {org.org_name}</DialogTitle>
+          <DialogDescription>A verified email helps us evaluate your request. Every claim is reviewed by GAIN Power before access is granted.</DialogDescription>
+        </DialogHeader>
+        <div className="space-y-4 py-2">
+          <div className="space-y-2">
+            <Label>Verified email</Label>
+            <select className="w-full h-10 rounded-md border border-input bg-background px-3 text-sm" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })}>
+              {choices.map((email) => <option key={email} value={email}>{email}</option>)}
+            </select>
+            <p className="text-xs text-slate-500">Need another address? Add and verify it in Settings first.</p>
+          </div>
+          <div className={`rounded-lg border p-3 text-sm ${domainMatch ? "border-green-200 bg-green-50 text-green-800" : "border-amber-200 bg-amber-50 text-amber-800"}`}>
+            {domainMatch ? <span className="flex items-center gap-2"><CheckCircle2 className="w-4 h-4" />Verified email matches {orgDomain}. Admin approval is still required.</span> : <>This email does not match {orgDomain || "an organization website domain"}. You can still request manual verification.</>}
+          </div>
+          <div className="space-y-2"><Label>Your title or role</Label><Input value={form.role_title} onChange={(e) => setForm({ ...form, role_title: e.target.value })} placeholder="Founder, staff member, consultant, board member…" /></div>
+          {!domainMatch && <>
+            <div className="space-y-2"><Label>Relationship to the organization *</Label><Textarea value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })} placeholder="Describe how you represent or work with this organization." /></div>
+            <div className="space-y-2"><Label>Why does your email domain differ? *</Label><Textarea value={form.domain_difference_reason} onChange={(e) => setForm({ ...form, domain_difference_reason: e.target.value })} placeholder="For example: you manage several affiliated organizations from one primary company email." /></div>
+          </>}
+          <div className="space-y-2"><Label>Supporting link (optional)</Label><Input type="url" value={form.supporting_url} onChange={(e) => setForm({ ...form, supporting_url: e.target.value })} placeholder="Staff page, LinkedIn profile, or other evidence" /></div>
+          <div className="space-y-2"><Label>Note for GAIN Power (optional)</Label><Textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
+          {errorMsg && <p className="text-red-600 text-sm">{errorMsg}</p>}
+        </div>
+        <DialogFooter><Button variant="outline" onClick={() => setOpen(false)}>Cancel</Button><Button onClick={submit} disabled={loading}>{loading ? "Submitting…" : "Submit for Admin Review"}</Button></DialogFooter>
+      </DialogContent>
+    </Dialog>
+  </>;
 }
