@@ -219,6 +219,9 @@ export default function OrgEdit() {
       ...(isBeta ? { is_beta: true } : {})
     };
 
+    // Never send an admin-managed publication status from an owner-facing form.
+    if (user.role !== "admin") delete data.status;
+
     if (orgId) {
       await base44.entities.Organization.update(orgId, data);
       toast.success("Organization updated");
