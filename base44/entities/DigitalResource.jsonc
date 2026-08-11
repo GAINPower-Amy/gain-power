@@ -30,7 +30,12 @@
       "description": "Alt text and image description for the share image"
     },
     "creator_email": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "data.creator_email": "{{user.email}}"
+        }
+      }
     },
     "creator_name": {
       "type": "string"
@@ -42,7 +47,14 @@
         "approved",
         "rejected"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "category": {
       "type": "string"
@@ -55,7 +67,9 @@
     "creator_email"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "data.creator_email": "{{user.email}}"
+    },
     "read": {
       "$or": [
         {
