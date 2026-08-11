@@ -74,7 +74,14 @@
         "cancelled",
         "denied"
       ],
-      "default": "draft"
+      "default": "draft",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "slug": {
       "type": "string"
