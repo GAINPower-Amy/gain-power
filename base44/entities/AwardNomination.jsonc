@@ -45,7 +45,12 @@
       "description": "Why this person/org deserves the award"
     },
     "nominator_email": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "data.nominator_email": "{{user.email}}"
+        }
+      }
     },
     "nominator_name": {
       "type": "string"
@@ -61,10 +66,24 @@
         "approved",
         "rejected"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "admin_notes": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "vote_count": {
       "type": "number",
@@ -87,7 +106,14 @@
   ],
   "rls": {
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.nominator_email": "{{user.email}}"
+        }
+      ]
     },
     "read": {
       "$or": [
