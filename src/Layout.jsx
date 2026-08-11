@@ -25,12 +25,73 @@ import {
 
 
 const NAV_ITEMS = [
-  { label: "Jobs", path: "/Jobs" },
-  { label: "Organizations", path: "/Directory" },
-  { label: "People", path: "/People" },
-  { label: "Resources", path: "/Resources" },
-  { label: "Content", path: "/ThoughtLeadership" },
-  { label: "Events", path: "/Events" }
+  {
+    label: "Careers",
+    children: [
+      { label: "Find Jobs", path: "/Jobs" },
+      { label: "Career Center", path: "/CareersHub" },
+      { label: "AI Career Agent", path: "/CareerAgent" },
+      { label: "Interview Simulator", path: "/InterviewSimulator" },
+      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
+      { label: "AI Resume Review", path: "/ResumeReview" },
+      { label: "Career Path", path: "/CareerPath" }
+    ]
+  },
+  {
+    label: "Consultants",
+    children: [
+      { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
+      { label: "Browse Services", path: "/ServicesHub" }
+    ]
+  },
+  {
+    label: "Organizations",
+    children: [
+      { label: "All Organizations", path: "/Directory" },
+      { label: "Nonprofits, PACs & Party Committees", path: "/DirectoryNonprofits" },
+      { label: "Candidate Campaigns", path: "/DirectoryCampaigns" }
+    ]
+  },
+  {
+    label: "Community",
+    children: [
+      { label: "Activity Feed", path: "/ActivityFeed" },
+      { label: "People", path: "/People" },
+      { label: "Advisors", path: "/People?tab=advisors" },
+      { label: "Events", path: "/Events" },
+      { label: "Ecosystem Map", path: "/EcosystemMap" }
+    ]
+  },
+  {
+    label: "Learning",
+    children: [
+      { label: "Thought Leadership", path: "/ThoughtLeadership" },
+      { label: "Video Hub & Masterclasses", path: "/VideoHub" },
+      { label: "Trainings", path: "/LearningDashboard" },
+      { label: "Resources Hub", path: "/Resources" }
+    ]
+  },
+  {
+    label: "Newsletters",
+    children: [
+      { label: "Democracy Activists News", path: "/DemocracyActivistsNews" },
+      { label: "GAIN Power Newsletter", path: "https://gainpower.substack.com" },
+      { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
+      { label: "RootsCamp", path: "https://www.rootscamp.com" },
+      { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
+      { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
+    ]
+  },
+  {
+    label: "About",
+    children: [
+      { label: "Our Story", path: "/our-story" },
+      { label: "About GAIN Power", path: "/About" },
+      { label: "Help Center", path: "/Help" },
+      { label: "Contact Us", path: "/Contact" },
+      { label: "Pitch Deck", path: "/deck" }
+    ]
+  }
 ];
 
 export default function Layout({ children, currentPageName }) {
@@ -191,8 +252,7 @@ export default function Layout({ children, currentPageName }) {
                   </Link>
                 )
               )}
-              {isAuth && (
-                <div className="flex items-center gap-1">
+              <div className="flex items-center gap-1">
                   <DropdownMenu>
                     <DropdownMenuTrigger asChild>
                       <button className="px-3 py-2 text-sm font-medium text-black/70 hover:text-black flex items-center gap-1 transition-colors">
@@ -353,7 +413,6 @@ export default function Layout({ children, currentPageName }) {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </div>
-              )}
             </nav>
 
             {/* Right Side */}
