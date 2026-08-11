@@ -1,0 +1,108 @@
+{
+  "name": "OrganizationClaim",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "claimant_user_id": {
+      "type": "string"
+    },
+    "claimant_account_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "claim_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "email_verified": {
+      "type": "boolean",
+      "default": false
+    },
+    "domain_match": {
+      "type": "boolean",
+      "default": false
+    },
+    "role_title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "relationship": {
+      "type": "string",
+      "maxLength": 1000
+    },
+    "domain_difference_reason": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "supporting_url": {
+      "type": "string"
+    },
+    "note": {
+      "type": "string",
+      "maxLength": 3000
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "denied",
+        "withdrawn"
+      ],
+      "default": "pending"
+    },
+    "reviewed_by_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "review_note": {
+      "type": "string",
+      "maxLength": 2000
+    }
+  },
+  "required": [
+    "org_id",
+    "claimant_user_id",
+    "claimant_account_email",
+    "claim_email",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "$or": [
+        {
+          "data.claimant_account_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
