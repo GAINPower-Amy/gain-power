@@ -335,7 +335,14 @@
     },
     "is_verified": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "verification_status": {
       "type": "string",
@@ -345,12 +352,26 @@
         "rejected"
       ],
       "default": "unverified",
-      "description": "Admin verification status"
+      "description": "Admin verification status",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "verified_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the organization was verified"
+      "description": "When the organization was verified",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "claim_status": {
       "type": "string",
@@ -389,7 +410,14 @@
     },
     "featured": {
       "type": "boolean",
-      "default": false
+      "default": false,
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "extra_fields": {
       "type": "object",
@@ -853,19 +881,9 @@
       ]
     },
     "delete": {
-      "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "data.claimed_by_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     }
   }
 }
