@@ -12,6 +12,14 @@ Deno.serve(async (req) => {
     const { jobId, orgId } = await req.json();
     if (!jobId || !orgId) return Response.json({ error: 'Missing params' }, { status: 400 });
 
+    const memberships = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
+    const canManageOrg = memberships.some(m => m.org_role === 'owner' || m.org_role === 'admin') || user.role === 'admin';
+    if (!canManageOrg) return Response.json({ error: 'Forbidden' }, { status: 403 });
+
+    const job = await base44.asServiceRole.entities.Job.get(jobId);
+    if (!job || job.org_id !== orgId) return Response.json({ error: 'Job not found for this organization' }, { status: 404 });
+    if (job.status !== 'published') return Response.json({ error: 'Only published jobs can be featured' }, { status: 400 });
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [{
