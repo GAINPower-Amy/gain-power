@@ -1011,9 +1011,6 @@
           "created_by_id": "{{user.id}}"
         },
         {
-          "data.claimed_by_email": "{{user.email}}"
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
