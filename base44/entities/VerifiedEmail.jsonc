@@ -23,7 +23,19 @@
       "default": "pending"
     },
     "verification_code_hash": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "verification_expires_at": {
       "type": "string",
