@@ -180,7 +180,7 @@ export default function Layout({ children, currentPageName }) {
   const isAdmin = user?.role === "admin";
 
   return (
-    <div className="min-h-screen bg-white text-black font-sans">
+    <div className="w-full min-w-0 min-h-screen bg-white text-black font-sans overflow-x-clip">
       <PageMeta title={currentPageName} />
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
