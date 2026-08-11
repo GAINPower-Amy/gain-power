@@ -426,17 +426,38 @@
     "job_post_credits": {
       "type": "number",
       "default": 0,
-      "description": "Unused standard-job credits in the current membership term"
+      "description": "Unused standard-job credits in the current membership term",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "job_discount_pct": {
       "type": "number",
       "default": 0,
-      "description": "Member discount applied after included job credits are exhausted"
+      "description": "Member discount applied after included job credits are exhausted",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "job_credits_granted": {
       "type": "number",
       "default": 0,
-      "description": "Standard-job credits granted at the start of the current membership term"
+      "description": "Standard-job credits granted at the start of the current membership term",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "membership_started_at": {
       "type": "string",
@@ -791,16 +812,37 @@
     },
     "stripe_customer_id": {
       "type": "string",
-      "description": "Stripe customer ID for billing"
+      "description": "Stripe customer ID for billing",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "stripe_subscription_id": {
       "type": "string",
-      "description": "Stripe active subscription ID"
+      "description": "Stripe active subscription ID",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "boost_credits": {
       "type": "number",
       "default": 0,
-      "description": "Credits available for boosting content"
+      "description": "Credits available for boosting content",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "boosted_until": {
       "type": "string",
@@ -834,7 +876,14 @@
         "rejected"
       ],
       "default": "none",
-      "description": "Approval status of the careers feed submission"
+      "description": "Approval status of the careers feed submission",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "careers_feed_submitted_at": {
       "type": "string",
