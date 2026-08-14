@@ -213,8 +213,9 @@ const AuthenticatedApp = () => {
       <Route path="/Waitlist" element={<Waitlist />} />
       <Route path="/waitlist" element={<Waitlist />} />
 
-      {/* Public discovery routes — approved/published records only */}
-      <Route path="/" element={<LayoutWrapper currentPageName="Home"><MainPage /></LayoutWrapper>} />
+      {/* Public discovery routes — approved/published records only.
+          Note: "/" is intentionally NOT public — unauthenticated visitors fall through
+          to the ProtectedRoute below, which redirects them to /waitlist (the front door). */}
       <Route path="/Jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       <Route path="/Directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
