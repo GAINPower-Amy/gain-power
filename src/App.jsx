@@ -171,7 +171,7 @@ const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/login', '/register', '/forgot-password', '/reset-password',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
-  '/our-story', '/pricing', '/why-list-your-org'
+  '/our-story', '/pricing', '/why-list-your-org', '/testimonials'
 ]);
 
 const isPublicRoute = (pathname) => {

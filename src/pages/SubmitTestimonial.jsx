@@ -15,15 +15,11 @@ export default function SubmitTestimonial() {
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
-      if (!auth) return base44.auth.redirectToLogin(window.location.href);
+      if (!auth) { setUser(null); return; }
       const me = await base44.auth.me();
       setUser(me);
-      
       // Pre-fill name if available
-      setForm(prev => ({
-        ...prev,
-        author_name: me.full_name || ""
-      }));
+      setForm(prev => ({ ...prev, author_name: me.full_name || "" }));
     })();
   }, []);
 
@@ -103,7 +99,13 @@ export default function SubmitTestimonial() {
     }
   };
 
-  if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+  const requireAuthThenSubmit = () => {
+    if (!user) {
+      base44.auth.redirectToLogin(window.location.href);
+      return;
+    }
+    submitM.mutate();
+  };
 
   if (submitted) {
     return (
@@ -231,8 +233,8 @@ export default function SubmitTestimonial() {
 
           <div className="pt-8 border-t border-black/10 flex justify-end">
             <Button 
-              onClick={() => submitM.mutate()} 
-              disabled={!form.quote || !form.author_name || submitM.isPending} 
+              onClick={requireAuthThenSubmit}
+              disabled={!form.quote || !form.author_name || submitM.isPending}
               className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider flex items-center gap-2"
             >
               {submitM.isPending ? "Submitting..." : (
