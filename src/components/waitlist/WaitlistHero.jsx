@@ -10,7 +10,7 @@ export default function WaitlistHero() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", wants_beta_invite: false });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -24,6 +24,8 @@ export default function WaitlistHero() {
         last_name: form.last_name.trim(),
         email: form.email.trim(),
         phone_number: form.phone_number.trim(),
+        organization: form.organization.trim(),
+        state: form.state.trim(),
         wants_beta_invite: form.wants_beta_invite,
         status: "pending",
         why_join: "Joined from the waitlist landing page",
@@ -140,6 +142,18 @@ export default function WaitlistHero() {
               placeholder="Phone number"
               className={INPUT}
               required
+            />
+            <input
+              value={form.organization}
+              onChange={(e) => setForm({ ...form, organization: e.target.value })}
+              placeholder="Organization (campaign, nonprofit, PAC, etc.)"
+              className={INPUT}
+            />
+            <input
+              value={form.state}
+              onChange={(e) => setForm({ ...form, state: e.target.value })}
+              placeholder="State (e.g. NY, CA, TX)"
+              className={INPUT}
             />
             <label className="flex items-start gap-3 cursor-pointer select-none">
               <input

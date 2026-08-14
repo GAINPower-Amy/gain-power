@@ -30,6 +30,10 @@
     "organization": {
       "type": "string"
     },
+    "state": {
+      "type": "string",
+      "description": "US state the applicant is based in"
+    },
     "democracy_involvement": {
       "type": "string"
     },
