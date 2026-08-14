@@ -4,7 +4,7 @@ import { motion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
-const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
+const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#12ccf7]/60 placeholder:text-white/25 transition-colors";
 
 export default function WaitlistHero() {
   const [submitted, setSubmitted] = useState(false);
@@ -40,17 +40,17 @@ export default function WaitlistHero() {
   if (submitted) {
     return (
       <section className="relative min-h-screen flex items-center justify-center px-4 overflow-hidden bg-black">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#bffa30]/10 rounded-full blur-[120px]" />
+        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#12ccf7]/10 rounded-full blur-[120px]" />
         <motion.div
           initial={{ opacity: 0, scale: 0.9 }}
           animate={{ opacity: 1, scale: 1 }}
           transition={{ duration: 0.4 }}
           className="relative text-center max-w-md"
         >
-          <div className="w-16 h-16 rounded-full bg-[#bffa30]/10 flex items-center justify-center mx-auto mb-6">
-            <CheckCircle2 className="w-8 h-8 text-[#bffa30]" />
+          <div className="w-16 h-16 rounded-full bg-[#12ccf7]/10 flex items-center justify-center mx-auto mb-6">
+            <CheckCircle2 className="w-8 h-8 text-[#12ccf7]" />
           </div>
-          <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">YOU'RE ON THE LIST</p>
+          <p className="text-[10px] font-black tracking-[0.3em] text-[#12ccf7] mb-3">YOU'RE ON THE LIST</p>
           <h2 className="text-3xl font-black text-white mb-4">Welcome to the movement.</h2>
           <p className="text-white/50 text-sm leading-relaxed mb-8">
             Your application is in. We're onboarding members in waves — you'll get an email the moment your spot opens up. In the meantime, tell your allies.
@@ -74,7 +74,7 @@ export default function WaitlistHero() {
   return (
     <section className="relative min-h-screen flex flex-col justify-center px-4 sm:px-6 overflow-hidden bg-black">
       {/* Animated background blobs */}
-      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#bffa30]/10 rounded-full blur-[120px] animate-pulse" />
+      <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#12ccf7]/10 rounded-full blur-[120px] animate-pulse" />
       <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#12ccf7]/5 rounded-full blur-[120px]" />
 
       <div className="relative max-w-4xl mx-auto text-center pt-20">
@@ -88,13 +88,13 @@ export default function WaitlistHero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.5 }}
         >
-          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#bffa30]/10 border border-[#bffa30]/30 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#bffa30] animate-pulse" />
-            <span className="text-[10px] font-black tracking-[0.25em] text-[#bffa30]">PRIVATE BETA · REQUEST ACCESS</span>
+          <span className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#12ccf7]/10 border border-[#12ccf7]/30 mb-6">
+            <span className="w-1.5 h-1.5 rounded-full bg-[#12ccf7] animate-pulse" />
+            <span className="text-[10px] font-black tracking-[0.25em] text-[#12ccf7]">PRIVATE BETA · REQUEST ACCESS</span>
           </span>
 
           <h1 className="text-4xl sm:text-6xl font-black text-white leading-[1.05] mb-6">
-            The home for people<br />who <span className="text-[#bffa30]">defend democracy.</span>
+            The home for people<br />who <span className="text-[#12ccf7]">defend democracy.</span>
           </h1>
           <p className="text-white/50 text-base sm:text-lg leading-relaxed max-w-xl mx-auto mb-10">
             Jobs, consultants, community, trainings, and thought leadership — all in one place built for the progressive movement. We're onboarding in waves. Get on the list.
@@ -146,7 +146,7 @@ export default function WaitlistHero() {
                 type="checkbox"
                 checked={form.wants_beta_invite}
                 onChange={(e) => setForm({ ...form, wants_beta_invite: e.target.checked })}
-                className="mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#bffa30] shrink-0"
+                className="mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#12ccf7] shrink-0"
               />
               <span className="text-white/60 text-xs leading-relaxed">
                 Yes — invite me to the beta site so I can start exploring and testing early.
@@ -156,7 +156,7 @@ export default function WaitlistHero() {
             <button
               type="submit"
               disabled={loading}
-              className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-xl font-bold py-3.5 text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
+              className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-xl font-bold py-3.5 text-sm transition-colors disabled:opacity-50 flex items-center justify-center gap-2"
             >
               {loading ? <><Loader2 className="w-4 h-4 animate-spin" /> Joining...</> : <>Join the waitlist <ArrowRight className="w-4 h-4" /></>}
             </button>

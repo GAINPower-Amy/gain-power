@@ -40,7 +40,7 @@ export default function WaitlistPreview() {
             <BrowserFrame label="gainpower.org / jobs">
               <div className="p-5 space-y-3 bg-slate-950">
                 {[
-                  { org: "Senate Campaign", logo: "#bffa30", title: "Digital Director", loc: "Remote", salary: "$85k–$110k", type: "Full-Time" },
+                  { org: "Senate Campaign", logo: "#12ccf7", title: "Digital Director", loc: "Remote", salary: "$85k–$110k", type: "Full-Time" },
                   { org: "Voting Rights Org", logo: "#12ccf7", title: "Field Organizer", loc: "Atlanta, GA", salary: "$48k–$55k", type: "Full-Time" },
                   { org: "State Party", logo: "#eb00b0", title: "Data & Analytics Lead", loc: "Phoenix, AZ", salary: "$70k–$90k", type: "Contract" },
                 ].map((job, i) => (
@@ -78,19 +78,19 @@ export default function WaitlistPreview() {
                 ].map((org, i) => (
                   <div key={i} className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
                     <div className="flex items-start gap-3 mb-3">
-                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#bffa30]/20 to-[#12ccf7]/20 flex items-center justify-center shrink-0">
+                      <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-[#12ccf7]/20 to-[#12ccf7]/20 flex items-center justify-center shrink-0">
                         <Building2 className="w-4 h-4 text-white/60" />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-1.5">
                           <p className="text-white text-sm font-semibold">{org.name}</p>
-                          {org.verified && <span className="text-[#bffa30] text-[10px]">✓</span>}
+                          {org.verified && <span className="text-[#12ccf7] text-[10px]">✓</span>}
                         </div>
                         <p className="text-white/40 text-xs">{org.type}</p>
                       </div>
                     </div>
                     <div className="flex items-center gap-2">
-                      <div className="flex">{[...Array(5)].map((_, s) => <Star key={s} className="w-3 h-3 text-[#bffa30]" fill="currentColor" />)}</div>
+                      <div className="flex">{[...Array(5)].map((_, s) => <Star key={s} className="w-3 h-3 text-[#12ccf7]" fill="currentColor" />)}</div>
                       <span className="text-white/40 text-xs">{org.rating}</span>
                     </div>
                   </div>

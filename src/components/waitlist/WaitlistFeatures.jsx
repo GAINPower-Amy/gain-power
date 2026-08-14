@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { Briefcase, Users, Building2, MessageCircle, GraduationCap, Newspaper, ArrowRight } from "lucide-react";
 
 const FEATURES = [
-  { icon: Briefcase, color: "#bffa30", title: "Find Jobs", desc: "Progressive jobs from campaigns, nonprofits, PACs, and party committees — filtered by values alignment." },
+  { icon: Briefcase, color: "#12ccf7", title: "Find Jobs", desc: "Progressive jobs from campaigns, nonprofits, PACs, and party committees — filtered by values alignment." },
   { icon: Building2, color: "#12ccf7", title: "Organizational Directories", desc: "Browse directories of campaigns, nonprofits, PACs, party committees, and consultants — all in one place." },
   { icon: Users, color: "#eb00b0", title: "Consultant Marketplace", desc: "Hire vetted vendors and service providers across every discipline — with real reviews." },
   { icon: MessageCircle, color: "#48f1d0", title: "Build Community", desc: "Connect with peers, mentors, and collaborators. Direct messaging, groups, and events." },
@@ -16,7 +16,7 @@ export default function WaitlistFeatures() {
     <section className="bg-black py-24 px-4 sm:px-6">
       <div className="max-w-6xl mx-auto">
         <div className="text-center mb-16">
-          <p className="text-[10px] font-black tracking-[0.3em] text-[#bffa30] mb-3">WHAT'S INSIDE</p>
+          <p className="text-[10px] font-black tracking-[0.3em] text-[#12ccf7] mb-3">WHAT'S INSIDE</p>
           <h2 className="text-3xl sm:text-4xl font-black text-white mb-4">Everything the movement needs.<br /><span className="text-white/40">One platform.</span></h2>
         </div>
 
@@ -42,7 +42,7 @@ export default function WaitlistFeatures() {
         <div className="mt-16 text-center">
           <div className="inline-flex items-center gap-2 text-white/30 text-sm">
             <span>And much more — AI career agents, salary benchmarking, procurement tools, awards, and an ecosystem map</span>
-            <ArrowRight className="w-4 h-4 text-[#bffa30]" />
+            <ArrowRight className="w-4 h-4 text-[#12ccf7]" />
           </div>
         </div>
       </div>
