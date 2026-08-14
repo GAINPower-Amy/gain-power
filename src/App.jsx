@@ -247,8 +247,8 @@ const AuthenticatedApp = () => {
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
-      <Route path="/testimonials" element={<LayoutWrapper currentPageName="SubmitTestimonial"><SubmitTestimonial /></LayoutWrapper>} />
-      <Route path="/Testimonials" element={<LayoutWrapper currentPageName="SubmitTestimonial"><SubmitTestimonial /></LayoutWrapper>} />
+      <Route path="/testimonials" element={<SubmitTestimonial />} />
+      <Route path="/Testimonials" element={<SubmitTestimonial />} />
 
       {/* Protected workflows — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
