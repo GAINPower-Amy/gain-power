@@ -10,16 +10,21 @@ export default function WaitlistHero() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "" });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", wants_beta_invite: false });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.full_name || !form.email || !form.phone_number) return;
+    if (!form.first_name || !form.last_name || !form.email || !form.phone_number) return;
     setLoading(true);
     setError("");
     try {
       await base44.entities.AccessApplication.create({
-        ...form,
+        full_name: `${form.first_name} ${form.last_name}`.trim(),
+        first_name: form.first_name.trim(),
+        last_name: form.last_name.trim(),
+        email: form.email.trim(),
+        phone_number: form.phone_number.trim(),
+        wants_beta_invite: form.wants_beta_invite,
         status: "pending",
         why_join: "Joined from the waitlist landing page",
       });
@@ -104,13 +109,22 @@ export default function WaitlistHero() {
           className="max-w-md mx-auto"
         >
           <form onSubmit={handleSubmit} className="bg-white/[0.04] border border-white/10 rounded-2xl p-5 space-y-3 backdrop-blur-sm">
-            <input
-              value={form.full_name}
-              onChange={(e) => setForm({ ...form, full_name: e.target.value })}
-              placeholder="Full name"
-              className={INPUT}
-              required
-            />
+            <div className="grid grid-cols-2 gap-3">
+              <input
+                value={form.first_name}
+                onChange={(e) => setForm({ ...form, first_name: e.target.value })}
+                placeholder="First name"
+                className={INPUT}
+                required
+              />
+              <input
+                value={form.last_name}
+                onChange={(e) => setForm({ ...form, last_name: e.target.value })}
+                placeholder="Last name"
+                className={INPUT}
+                required
+              />
+            </div>
             <input
               type="email"
               value={form.email}
@@ -127,6 +141,17 @@ export default function WaitlistHero() {
               className={INPUT}
               required
             />
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={form.wants_beta_invite}
+                onChange={(e) => setForm({ ...form, wants_beta_invite: e.target.checked })}
+                className="mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#bffa30] shrink-0"
+              />
+              <span className="text-white/60 text-xs leading-relaxed">
+                Yes — invite me to the beta site so I can start exploring and testing early.
+              </span>
+            </label>
             {error && <p className="text-red-400 text-xs text-center font-medium">{error}</p>}
             <button
               type="submit"

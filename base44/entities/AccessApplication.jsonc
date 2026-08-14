@@ -10,6 +10,14 @@
     "full_name": {
       "type": "string"
     },
+    "first_name": {
+      "type": "string",
+      "description": "Parsed first name"
+    },
+    "last_name": {
+      "type": "string",
+      "description": "Parsed last name"
+    },
     "email": {
       "type": "string"
     },
@@ -73,6 +81,11 @@
     },
     "skills_text": {
       "type": "string"
+    },
+    "wants_beta_invite": {
+      "type": "boolean",
+      "default": false,
+      "description": "Applicant opted in to be invited to the beta site"
     },
     "agreed_to_nda": {
       "type": "boolean",
