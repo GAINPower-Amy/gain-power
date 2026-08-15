@@ -964,6 +964,37 @@ export default function OrgProfile() {
             )}
           </TabsContent>
 
+          <TabsContent value="culture" className="py-8">
+            <div className="max-w-4xl space-y-8">
+              {(employerBrand?.culture_video_url || org.culture_video_url) && (
+                <div>
+                  <h3 className="text-lg font-semibold mb-3">Meet the Team</h3>
+                  <VideoPlayer url={employerBrand?.culture_video_url || org.culture_video_url} />
+                </div>
+              )}
+              {employerBrand ? (
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  {employerBrand.culture_summary && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">What It’s Like to Work Here</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.culture_summary}</p></div>}
+                  {employerBrand.employee_value_proposition && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Why Join Us</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.employee_value_proposition}</p></div>}
+                  {employerBrand.team_story && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Our Team</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.team_story}</p></div>}
+                  {employerBrand.values_in_practice && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Values in Practice</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.values_in_practice}</p></div>}
+                  {employerBrand.professional_development && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Professional Development</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.professional_development}</p></div>}
+                  {employerBrand.benefits_summary && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Benefits</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.benefits_summary}</p></div>}
+                  {employerBrand.hiring_process && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Hiring Process</h3><p className="text-sm text-black/60 leading-relaxed">{employerBrand.hiring_process}</p></div>}
+                  {(employerBrand.workplace_model || employerBrand.workplace_details) && <div className="border border-black/10 rounded-2xl p-6"><h3 className="font-semibold mb-2">Workplace</h3><p className="text-sm text-black/60 leading-relaxed">{[employerBrand.workplace_model?.replace(/_/g, ' '), employerBrand.workplace_details].filter(Boolean).join(' — ')}</p></div>}
+                </div>
+              ) : (
+                <p className="text-center py-12 text-black/30">This organization has not published its workplace culture profile yet.</p>
+              )}
+              {jobs.length > 0 && (
+                <div className="bg-[#bffa30]/20 border border-[#bffa30]/50 rounded-2xl p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div><h3 className="font-semibold">We’re Hiring</h3><p className="text-sm text-black/60">Explore {jobs.length} open role{jobs.length !== 1 ? 's' : ''} at {org.org_name}.</p></div>
+                  <Button variant="outline" onClick={() => document.querySelector('[value="jobs"]')?.click()} className="bg-white rounded-full">View Open Jobs</Button>
+                </div>
+              )}
+            </div>
+          </TabsContent>
+
           <TabsContent value="posts" className="py-8">
             {posts.length === 0 ? (
               <p className="text-center py-12 text-black/30">No posts yet.</p>
@@ -1011,7 +1042,36 @@ export default function OrgProfile() {
           </TabsContent>
 
           <TabsContent value="gigs" className="py-8">
-            <OrgGigsTab memberEmails={memberEmails} claimedByEmail={org.claimed_by_email} isOrgMember={isOrgMember} orgName={org.org_name} />
+            <div className="space-y-8">
+              {providerServices.length > 0 && (
+                <div>
+                  <h3 className="text-lg font-semibold mb-4">Services</h3>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    {providerServices.map((service) => (
+                      <div key={service.id} className="border border-black/10 rounded-2xl p-6">
+                        <div className="flex items-start justify-between gap-4">
+                          <div>
+                            <h4 className="font-semibold">{service.title}</h4>
+                            <p className="text-xs text-black/40 mt-1">{service.service_category_slug?.replace(/-/g, ' ')}</p>
+                          </div>
+                          {service.featured && <Badge className="bg-[#12ccf7]/10 text-[#144fd9] border-0">Featured</Badge>}
+                        </div>
+                        {service.description && <p className="text-sm text-black/60 mt-4 leading-relaxed">{service.description}</p>}
+                        <div className="flex flex-wrap gap-2 mt-4">
+                          {service.starting_price != null && <Badge variant="outline">From ${service.starting_price}{service.price_unit ? ` ${service.price_unit}` : ''}</Badge>}
+                          {service.request_quote_enabled && <Badge variant="outline">Request Quote</Badge>}
+                          {service.buy_now_enabled && <Badge variant="outline">Buy Online</Badge>}
+                        </div>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
+              <div>
+                <h3 className="text-lg font-semibold mb-4">Packaged & Independent Services</h3>
+                <OrgGigsTab memberEmails={memberEmails} claimedByEmail={org.claimed_by_email} isOrgMember={isOrgMember} orgName={org.org_name} />
+              </div>
+            </div>
           </TabsContent>
 
           <TabsContent value="social">
