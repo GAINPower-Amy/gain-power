@@ -26,11 +26,8 @@ function CheckoutForm({ product, org, user }) {
     const createIntent = async () => {
       try {
         const response = await base44.functions.invoke('createPaymentIntent', {
-          amount: product.price,
           product_id: product.id,
           org_id: org.id,
-          org_name: org.org_name,
-          product_title: product.title,
         });
         setClientSecret(response.data.client_secret);
       } catch (err) {
@@ -72,37 +69,15 @@ function CheckoutForm({ product, org, user }) {
     setLoading(true);
     setError('');
     try {
-      await base44.entities.JobOrder.create({
-        org_id: org.id,
-        org_name: org.org_name,
-        product_id: product.id,
-        product_title: product.title,
-        amount_cents: 0,
-        stripe_session_id: 'free_' + Math.random().toString(36).slice(2, 10),
-        stripe_customer_id: '',
-        status: 'completed',
-        expires_at: new Date(Date.now() + product.duration_days * 24 * 60 * 60 * 1000).toISOString(),
-        coupon_code: appliedCoupon.code
-      });
-
-      await base44.entities.CouponRedemption.create({
-        coupon_id: appliedCoupon.id,
+      if (!appliedCoupon) throw new Error('Apply a valid coupon first.');
+      await base44.functions.invoke('redeemFreeJobCoupon', {
         coupon_code: appliedCoupon.code,
-        user_email: user.email,
-        membership_type: product.title,
-        original_price: product.price,
-        discount_amount: product.price,
-        final_price: 0
+        product_id: product.id,
+        org_id: org.id,
       });
-
-      await base44.entities.Coupon.update(appliedCoupon.id, {
-        current_uses: (appliedCoupon.current_uses || 0) + 1,
-        status: ((appliedCoupon.current_uses || 0) + 1) >= appliedCoupon.max_uses ? 'used' : 'active'
-      });
-
       navigate('/CheckoutSuccess?product=' + product.title);
     } catch (err) {
-      setError(err.message || 'Checkout failed. Please try again.');
+      setError(err?.response?.data?.error || err.message || 'Checkout failed. Please try again.');
       setLoading(false);
     }
   };
