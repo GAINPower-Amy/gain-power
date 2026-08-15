@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import OrgCard from "../components/shared/OrgCard";
+import DirectoryOrgCard from "../components/directory/DirectoryOrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import AdBanner from "../components/shared/AdBanner";
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
@@ -103,6 +104,26 @@ export default function Directory() {
     queryKey: ["directory-orgs"],
     queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 300),
   });
+
+  const { data: publishedJobs = [] } = useQuery({
+    queryKey: ["directory-published-jobs"],
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 500),
+  });
+
+  const { data: activeProviderServices = [] } = useQuery({
+    queryKey: ["directory-provider-services"],
+    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 500),
+  });
+
+  const jobCounts = useMemo(() => publishedJobs.reduce((acc, job) => {
+    if (job.org_id) acc[job.org_id] = (acc[job.org_id] || 0) + 1;
+    return acc;
+  }, {}), [publishedJobs]);
+
+  const serviceCounts = useMemo(() => activeProviderServices.reduce((acc, service) => {
+    if (service.provider_org_id) acc[service.provider_org_id] = (acc[service.provider_org_id] || 0) + 1;
+    return acc;
+  }, {}), [activeProviderServices]);
 
   // Split orgs into vendors vs org/causes
   const vendorOrgs = useMemo(() => orgs.filter((o) => VENDOR_TYPE_KEYS.has(o.org_type) || (!VENDOR_TYPE_KEYS.has(o.org_type) && !ORG_CAUSE_TYPE_KEYS.has(o.org_type))), [orgs]);
@@ -413,8 +434,63 @@ export default function Directory() {
       </div>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        {/* Search + Sort Bar */}
-        <div className="bg-white p-4 rounded-2xl shadow-sm border border-slate-200 mb-8 flex flex-col md:flex-row gap-4 items-center justify-between">
+        {/* Marketplace-style discovery bar */}
+        <div className="bg-[#fbf7f1] border border-[#ddd6cc] rounded-[22px] p-4 md:p-5 mb-8 shadow-sm">
+          <div className="flex flex-col xl:flex-row xl:items-center gap-4 justify-between">
+            <div className="flex flex-col md:flex-row gap-3 flex-1">
+              <div className="relative flex-[1.4] min-w-[240px]">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <input
+                  type="text"
+                  value={search}
+                  onChange={(e) => setSearch(e.target.value)}
+                  placeholder="Search organizations, services, issues, locations..."
+                  className="w-full pl-11 pr-10 py-3.5 bg-white border border-[#ddd6cc] rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#144fd9]/15 placeholder:text-slate-400"
+                />
+                {search && <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 p-1"><X className="w-3.5 h-3.5 text-slate-500" /></button>}
+              </div>
+
+              <Select value={orgType} onValueChange={setOrgType}>
+                <SelectTrigger className="w-full md:w-[210px] bg-white border-[#ddd6cc] rounded-xl h-[50px]">
+                  <SelectValue placeholder="All organization types" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All organization types</SelectItem>
+                  {(tab === "vendors" ? VENDOR_TYPES : ORG_CAUSE_TYPES).map((type) => <SelectItem key={type.value} value={type.value}>{type.label}</SelectItem>)}
+                </SelectContent>
+              </Select>
+
+              <Select value={sortBy} onValueChange={setSortBy}>
+                <SelectTrigger className="w-full md:w-[170px] bg-white border-[#ddd6cc] rounded-xl h-[50px]">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="featured">Featured First</SelectItem>
+                  <SelectItem value="newest">Newest</SelectItem>
+                  <SelectItem value="name">Name A-Z</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+
+            <div className="flex items-center gap-2 justify-between xl:justify-end">
+              <div className="text-sm text-slate-500 whitespace-nowrap"><span className="font-semibold text-slate-900">{filtered.length}</span> results</div>
+              <div className="flex items-center bg-white border border-[#ddd6cc] p-1 rounded-xl">
+                <button onClick={() => setViewMode("list")} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${viewMode === "list" ? "bg-[#0d1117] text-white" : "text-slate-600"}`}><List className="w-4 h-4" /> List</button>
+                <button onClick={() => setViewMode("map")} className={`flex items-center gap-2 px-4 py-2 rounded-lg text-sm font-medium ${viewMode === "map" ? "bg-[#0d1117] text-white" : "text-slate-600"}`}><MapIcon className="w-4 h-4" /> Map</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Secondary mode switch */}
+        <div className="mb-6 flex flex-wrap items-center gap-2">
+          <button onClick={() => { setTab("vendors"); setOrgType("all"); }} className={`px-4 py-2 rounded-full text-sm font-semibold border ${tab === "vendors" ? "bg-black text-white border-black" : "bg-white border-slate-200 text-slate-600"}`}>Consultants & Vendors</button>
+          <button onClick={() => { setTab("orgs"); setOrgType("all"); }} className={`px-4 py-2 rounded-full text-sm font-semibold border ${tab === "orgs" ? "bg-black text-white border-black" : "bg-white border-slate-200 text-slate-600"}`}>Organizations & Causes</button>
+          {activeFilters > 0 && <button onClick={resetFilters} className="text-sm text-[#144fd9] font-medium ml-1">Clear {activeFilters} filter{activeFilters === 1 ? "" : "s"}</button>}
+        </div>
+
+        {/* Existing controls retained below for admin heatmap and deep-filter access */}
+        <div className="bg-white p-3 rounded-2xl border border-slate-200 mb-8 flex flex-col md:flex-row gap-3 items-center justify-between">
           <div className="flex items-center gap-2 bg-slate-50 p-1 rounded-xl w-full md:w-auto overflow-x-auto">
             <button
               onClick={() => { setTab("vendors"); setOrgType("all"); }}
@@ -453,33 +529,7 @@ export default function Directory() {
             )}
           </div>
 
-          <div className="flex flex-col sm:flex-row gap-3 w-full md:w-auto flex-1 md:max-w-md">
-            <div className="relative flex-1">
-              <Search className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
-              <input
-                type="text"
-                value={search}
-                onChange={(e) => setSearch(e.target.value)}
-                placeholder="Search by name, service, location..."
-                className="w-full pl-10 pr-10 py-2.5 bg-slate-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-[#144fd9]/20 transition-all placeholder:text-slate-400"
-              />
-              {search && (
-                <button onClick={() => setSearch("")} className="absolute right-3 top-1/2 -translate-y-1/2 p-1 hover:bg-slate-200 rounded-full transition-colors">
-                  <X className="w-3.5 h-3.5 text-slate-500" />
-                </button>
-              )}
-            </div>
-            <Select value={sortBy} onValueChange={setSortBy}>
-              <SelectTrigger className="w-full sm:w-[160px] bg-slate-50 border-none rounded-xl font-medium text-sm py-2.5">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="featured">Featured First</SelectItem>
-                <SelectItem value="newest">Newest</SelectItem>
-                <SelectItem value="name">Name A-Z</SelectItem>
-              </SelectContent>
-            </Select>
-          </div>
+          <div className="text-xs text-slate-500 hidden lg:block">Use advanced filters to narrow by geography, issue, identity, hiring status and more.</div>
         </div>
 
           {/* Main Content with Sidebar */}
@@ -622,9 +672,9 @@ export default function Directory() {
           )}
 
           {isLoading ? (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {Array(6).fill(0).map((_, i) => (
-                <div key={i} className="border border-black/8 rounded-2xl h-52 animate-pulse bg-black/[0.02]" />
+                <div key={i} className="border border-[#ded8cf] rounded-[22px] h-[520px] animate-pulse bg-white" />
               ))}
             </div>
           ) : filtered.length === 0 ? (
@@ -637,19 +687,15 @@ export default function Directory() {
           ) : viewMode === "heatmap" && user?.role === "admin" ? (
             <DirectoryAdminHeatmap organizations={filtered} />
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
               {filtered.slice(0, 3).map((org) => (
                 <div key={org.id} className="relative">
                   {tab === "vendors" && (
-                    <div className="absolute top-3 left-3 z-10">
-                      <Checkbox
-                        checked={compareList.includes(org.id)}
-                        onCheckedChange={() => toggleCompare(org.id)}
-                        className="bg-white border-2 border-black/20 data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]"
-                      />
+                    <div className="absolute top-4 left-4 z-20">
+                      <Checkbox checked={compareList.includes(org.id)} onCheckedChange={() => toggleCompare(org.id)} className="bg-white border-2 border-black/20 shadow-sm data-[state=checked]:bg-[#144fd9] data-[state=checked]:border-[#144fd9]" />
                     </div>
                   )}
-                  <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
+                  <DirectoryOrgCard org={org} jobCount={jobCounts[org.id] || 0} serviceCount={serviceCounts[org.id] || 0} onTagClick={(tag) => setSearch(tag)} />
                 </div>
               ))}
               {!user && filtered.length > 3 && (
@@ -666,10 +712,10 @@ export default function Directory() {
                       Join Now
                     </Button>
                   </div>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 opacity-30 select-none pointer-events-none">
+                  <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 opacity-30 select-none pointer-events-none">
                     {filtered.slice(3, 7).map((org) => (
                       <div key={org.id} className="relative">
-                        <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} />
+                        <DirectoryOrgCard org={org} jobCount={jobCounts[org.id] || 0} serviceCount={serviceCounts[org.id] || 0} />
                       </div>
                     ))}
                   </div>
@@ -686,7 +732,7 @@ export default function Directory() {
                       />
                     </div>
                   )}
-                  <OrgCard org={org} showDonate={ORG_CAUSE_TYPE_KEYS.has(org.org_type)} onTagClick={(tag) => setSearch(tag)} />
+                  <DirectoryOrgCard org={org} jobCount={jobCounts[org.id] || 0} serviceCount={serviceCounts[org.id] || 0} onTagClick={(tag) => setSearch(tag)} />
                 </div>
               ))}
             </div>
