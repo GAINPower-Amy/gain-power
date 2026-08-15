@@ -135,12 +135,6 @@ export default function OrgProfile() {
 
   const resolvedOrgId = org?.id || orgId;
 
-  const { data: teamMembers = [] } = useQuery({
-    queryKey: ["team", resolvedOrgId],
-    queryFn: () => base44.entities.TeamMember.filter({ org_id: resolvedOrgId, is_public: true }, "sort_order"),
-    enabled: !!resolvedOrgId,
-  });
-
   const { data: publicMemberships = [] } = useQuery({
     queryKey: ["public-org-memberships", resolvedOrgId],
     queryFn: () => base44.entities.OrgMembership.filter({ org_id: resolvedOrgId, is_public_team_member: true }),
@@ -615,7 +609,7 @@ export default function OrgProfile() {
         {(() => {
           const availableTabs = [
             { value: "about", label: "About", icon: Building2 },
-            { value: "team", label: "Team", icon: Users, count: teamMembers.length + relationshipProfiles.length, isEmpty: teamMembers.length + relationshipProfiles.length === 0 },
+            { value: "team", label: "Team", icon: Users, count: relationshipProfiles.length, isEmpty: relationshipProfiles.length === 0 },
             { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
             { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length, isEmpty: providerServices.length === 0 && !isOrgMember },
@@ -903,7 +897,7 @@ export default function OrgProfile() {
 
           {/* Team */}
           <TabsContent value="team" className="py-8">
-            {teamMembers.length === 0 && relationshipProfiles.length === 0 ? (
+            {relationshipProfiles.length === 0 ? (
               <p className="text-center py-12 text-black/30">No verified team members listed yet.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -929,34 +923,6 @@ export default function OrgProfile() {
                   </Link>
                 )})}
 
-                {/* Manual Team Members */}
-                {teamMembers.map((tm) => (
-                  <div key={tm.id} className="border border-black/8 rounded-xl p-5">
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
-                        {tm.headshot ? (
-                          <img src={tm.headshot} alt={tm.name} className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-lg font-bold text-black/15">{tm.name?.[0]}</span>
-                        )}
-                      </div>
-                      <div>
-                        <p className="font-semibold text-sm">{tm.name}</p>
-                        {tm.title && <p className="text-xs text-black/50">{tm.title}</p>}
-                        {tm.pronouns && <p className="text-[10px] text-black/30">{tm.pronouns}</p>}
-                      </div>
-                    </div>
-                    {tm.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed line-clamp-3">{tm.bio}</p>}
-                    {tm.linkedin_url && (
-                      <a href={tm.linkedin_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-xs text-[#144fd9] mt-2 hover:underline">
-                        <Linkedin className="w-3 h-3" /> LinkedIn
-                      </a>
-                    )}
-                    {tm.is_leadership && (
-                      <Badge className="mt-2 bg-[#bffa30]/20 text-black/60 border-0 text-[10px]">Leadership</Badge>
-                    )}
-                  </div>
-                ))}
               </div>
             )}
           </TabsContent>
