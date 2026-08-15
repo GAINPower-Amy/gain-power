@@ -78,6 +78,22 @@ export default function People() {
     enabled: true,
   });
 
+  const { data: workRelationships = [] } = useQuery({
+    queryKey: ["people-work-relationships"],
+    queryFn: () => base44.entities.PersonOrganizationRelationship.filter({ is_public: true }, "-is_current", 1000),
+    enabled: true,
+  });
+
+  const relationshipsByEmail = useMemo(() => {
+    const map = new Map();
+    workRelationships.forEach((rel) => {
+      if (!rel.person_email) return;
+      if (!map.has(rel.person_email)) map.set(rel.person_email, []);
+      map.get(rel.person_email).push(rel);
+    });
+    return map;
+  }, [workRelationships]);
+
   const { data: advisors = [] } = useQuery({
     queryKey: ["approved-advisors"],
     queryFn: () => base44.entities.AdvisorProfile.filter({ status: "approved" }, "-created_date", 500),
@@ -99,16 +115,18 @@ export default function People() {
     }
     if (search.trim()) {
       const q = search.toLowerCase();
-      result = result.filter((m) =>
-        m.full_name?.toLowerCase().includes(q) ||
-        m.current_title?.toLowerCase().includes(q) ||
-        m.current_employer?.toLowerCase().includes(q) ||
-        m.location?.toLowerCase().includes(q) ||
-        m.skills?.some((s) => s.toLowerCase().includes(q)) ||
-        m.political_skills?.some((s) => s.toLowerCase().includes(q)) ||
-        m.expertise_tags?.some((s) => s.toLowerCase().includes(q)) ||
-        m.interest_tags?.some((s) => s.toLowerCase().includes(q))
-      );
+      result = result.filter((m) => {
+        const relationships = relationshipsByEmail.get(m.user_email) || [];
+        return m.full_name?.toLowerCase().includes(q) ||
+          m.current_title?.toLowerCase().includes(q) ||
+          m.current_employer?.toLowerCase().includes(q) ||
+          relationships.some((rel) => rel.title?.toLowerCase().includes(q) || rel.org_name?.toLowerCase().includes(q) || rel.relationship_type?.toLowerCase().includes(q)) ||
+          m.location?.toLowerCase().includes(q) ||
+          m.skills?.some((s) => s.toLowerCase().includes(q)) ||
+          m.political_skills?.some((s) => s.toLowerCase().includes(q)) ||
+          m.expertise_tags?.some((s) => s.toLowerCase().includes(q)) ||
+          m.interest_tags?.some((s) => s.toLowerCase().includes(q));
+      });
     }
     if (locationFilter.trim()) {
       const loc = locationFilter.toLowerCase();
@@ -127,7 +145,10 @@ export default function People() {
     }
     if (employerFilter.trim()) {
       const q = employerFilter.toLowerCase();
-      result = result.filter((m) => m.current_employer?.toLowerCase().includes(q));
+      result = result.filter((m) => {
+        const relationships = relationshipsByEmail.get(m.user_email) || [];
+        return m.current_employer?.toLowerCase().includes(q) || relationships.some((rel) => rel.org_name?.toLowerCase().includes(q));
+      });
     }
     if (industryFilter) {
       result = result.filter((m) => m.industry === industryFilter);
@@ -136,7 +157,7 @@ export default function People() {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, activeValues, viewMode, advisors]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, activeValues, viewMode, advisors, relationshipsByEmail]);
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
@@ -338,6 +359,8 @@ export default function People() {
             const isMe = user && (user.email === member.user_email || member.alternate_emails?.includes(user.email));
             const completion = isMe ? calculateProfileCompletion(member).score : null;
             const memberBadges = allBadges.filter(b => b.user_email === member.user_email);
+            const memberRelationships = relationshipsByEmail.get(member.user_email) || [];
+            const currentRelationships = memberRelationships.filter((rel) => rel.is_current).slice(0, 2);
             const isFounder = member.user_email === "amy@gainpower.org" || member.user_email === "amy@apcampaigns.com" || member.alternate_emails?.includes("amy@gainpower.org");
             return (
             <Link key={member.id} to={getMemberUrl(member)}>
@@ -391,6 +414,15 @@ export default function People() {
                       <p className="text-xs text-black/50 truncate mt-0.5">
                         {member.current_title}{member.current_employer ? ` · ${member.current_employer}` : ""}
                       </p>
+                    )}
+                    {currentRelationships.length > 0 && (
+                      <div className="mt-1 space-y-0.5">
+                        {currentRelationships.map((rel) => (
+                          <p key={rel.id} className="text-[10px] text-black/45 truncate">
+                            {rel.title} · {rel.org_name}{rel.is_verified ? " ✓" : ""}
+                          </p>
+                        ))}
+                      </div>
                     )}
                     {member.location && (
                       <p className="flex items-center gap-1 text-[10px] text-black/30 mt-1">
