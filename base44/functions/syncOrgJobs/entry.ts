@@ -190,7 +190,8 @@ export default async function(req) {
       orgs = [org];
     } else {
       // Bulk runs are admin/system only. Unauthenticated calls may be used by Base44's scheduler,
-      // but they cannot select an arbitrary organization and every feed must already be approved.
+      // but authenticated non-admin users cannot trigger a platform-wide sync.
+      if (user && user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
       // Scheduled run: only paid-tier orgs with an approved feed.
       const all = await base44.asServiceRole.entities.Organization.filter(
         { careers_feed_status: 'approved' }, '-created_date', 500
