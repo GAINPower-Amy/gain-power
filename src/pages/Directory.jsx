@@ -9,7 +9,6 @@ import DirectoryAdminHeatmap from "../components/directory/DirectoryAdminHeatmap
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
-import OrgCard from "../components/shared/OrgCard";
 import DirectoryOrgCard from "../components/directory/DirectoryOrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import AdBanner from "../components/shared/AdBanner";
