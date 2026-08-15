@@ -334,22 +334,18 @@ export default function People() {
         </div>
       )}
 
-      <p className="text-xs text-black/40 mb-4">{filtered.length} member{filtered.length !== 1 ? "s" : ""}</p>
-
       {isLoading ? (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="border border-black/8 rounded-xl p-5 animate-pulse">
-              <div className="flex gap-3"><div className="w-12 h-12 rounded-full bg-black/5" /><div className="flex-1 space-y-2"><div className="h-4 bg-black/5 rounded w-2/3" /><div className="h-3 bg-black/5 rounded w-1/2" /></div></div>
-            </div>
+            <div key={i} className="border border-[#ded8cf] rounded-[22px] h-[360px] animate-pulse bg-white" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-black/30">No members found.</div>
+        <div className="text-center py-20 text-black/30 bg-white rounded-[22px] border border-[#ded8cf]">No members found.</div>
       ) : viewMode === "map" ? (
-        <PeopleMap members={filtered} />
+        <div className="bg-white border border-[#ded8cf] rounded-[22px] p-3"><PeopleMap members={filtered} /></div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((member) => {
             const isMe = user && (user.email === member.user_email || member.alternate_emails?.includes(user.email));
             const completion = isMe ? calculateProfileCompletion(member).score : null;
@@ -357,106 +353,64 @@ export default function People() {
             const memberRelationships = relationshipsByEmail.get(member.user_email) || [];
             const currentRelationships = memberRelationships.filter((rel) => rel.is_current).slice(0, 2);
             const isFounder = member.user_email === "amy@gainpower.org" || member.user_email === "amy@apcampaigns.com" || member.alternate_emails?.includes("amy@gainpower.org");
+            const verifiedCurrent = currentRelationships.filter((rel) => rel.is_verified);
+            const isWork = member.open_to_work || member.here_to?.includes("job_opportunities");
+            const isHiring = member.open_to_hiring || member.here_to?.includes("hiring_talent");
+            const isNetworking = member.here_to?.includes("networking");
             return (
-            <Link key={member.id} to={getMemberUrl(member)}>
-              <div className="border border-black/8 rounded-xl p-5 hover:border-black/20 hover:shadow-sm transition-all cursor-pointer h-full">
-                <div className="flex gap-3 items-start">
-                  <div className="relative shrink-0 mb-1">
-                    <div className={`w-12 h-12 rounded-full bg-black/5 overflow-hidden flex items-center justify-center relative z-10 border-2 ${isFounder ? 'border-[#bffa30] shadow-[0_0_10px_rgba(191,250,48,0.5)]' : 'border-white'}`}>
-                      {member.headshot
-                        ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
-                        : <span className="text-lg font-bold text-black/15">{member.full_name?.[0]}</span>}
-                    </div>
-                    {isMe && completion !== null && (
-                      <svg className="absolute inset-0 w-12 h-12 -rotate-90 z-0" style={{ transform: "scale(1.15) rotate(-90deg)", top: 0, left: 0 }}>
-                        <circle cx="24" cy="24" r="22" fill="none" stroke="#e5e7eb" strokeWidth="2" />
-                        <circle cx="24" cy="24" r="22" fill="none" stroke="#144fd9" strokeWidth="2" strokeDasharray="138" strokeDashoffset={138 - (138 * completion) / 100} className="transition-all duration-1000" />
-                      </svg>
-                    )}
-                    {(() => {
-                      const isWork = member.open_to_work || member.here_to?.includes("job_opportunities");
-                      const isHiring = member.open_to_hiring || member.here_to?.includes("hiring_talent");
-                      const isNetworking = member.here_to?.includes("networking");
-                      
-                      if (isWork) return (
-                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Open to Work</div>
-                      );
-                      if (isHiring) return (
-                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#eb00b0] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Hiring</div>
-                      );
-                      if (isNetworking) return (
-                        <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-white text-[7px] font-bold uppercase tracking-wider px-1.5 py-0.5 rounded shadow-sm border border-white whitespace-nowrap">Networking</div>
-                      );
-                      return null;
-                    })()}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <p className="font-semibold text-sm truncate">{member.full_name}</p>
-                      {isFounder && (
-                        <span className="bg-gradient-to-r from-[#12ccf7] to-[#eb00b0] text-white text-[9px] font-black uppercase tracking-widest px-1.5 py-0.5 rounded-full shadow-sm flex items-center gap-1 shrink-0">
-                          <Zap className="w-2.5 h-2.5 text-[#bffa30]" /> Founder
-                        </span>
-                      )}
-                      {memberBadges.length > 0 && (
-                        <span className="text-[9px] font-bold uppercase tracking-wider bg-amber-50 text-amber-700 px-1.5 py-0.5 rounded-full border border-amber-200">
-                          {memberBadges.length} 🏅
-                        </span>
-                      )}
-                    </div>
-                    {member.pronouns && <span className="text-[10px] text-black/30">{member.pronouns}</span>}
-                    {member.current_title && (
-                      <p className="text-xs text-black/50 truncate mt-0.5">
-                        {member.current_title}{member.current_employer ? ` · ${member.current_employer}` : ""}
-                      </p>
-                    )}
-                    {currentRelationships.length > 0 && (
-                      <div className="mt-1 space-y-0.5">
-                        {currentRelationships.map((rel) => (
-                          <p key={rel.id} className="text-[10px] text-black/45 truncate">
-                            {rel.title} · {rel.org_name}{rel.is_verified ? " ✓" : ""}
-                          </p>
-                        ))}
+              <Link key={member.id} to={getMemberUrl(member)} className="group">
+                <article className="bg-white border border-[#ded8cf] rounded-[22px] p-6 hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] hover:-translate-y-0.5 transition-all duration-200 h-full flex flex-col">
+                  <div className="flex items-start gap-4">
+                    <div className="relative shrink-0">
+                      <div className={`w-20 h-20 rounded-2xl bg-[#eee9e1] overflow-hidden flex items-center justify-center border ${isFounder ? "border-[#bffa30]" : "border-[#e4dfd7]"}`}>
+                        {member.headshot ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" /> : <span className="text-2xl font-bold text-black/15">{member.full_name?.[0]}</span>}
                       </div>
-                    )}
-                    {member.location && (
-                      <p className="flex items-center gap-1 text-[10px] text-black/30 mt-1">
-                        <MapPin className="w-2.5 h-2.5" /> {member.location}
-                      </p>
-                    )}
+                      {isMe && completion !== null && <span className="absolute -bottom-2 -right-2 bg-white border border-[#ded8cf] rounded-full text-[10px] font-semibold px-2 py-1 shadow-sm">{completion}%</span>}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <div className="flex items-center gap-2 flex-wrap">
+                        <h2 className="font-serif text-[24px] leading-tight font-semibold tracking-[-0.02em] group-hover:text-[#144fd9] transition-colors">{member.full_name}</h2>
+                        {verifiedCurrent.length > 0 && <ShieldCheck className="w-4 h-4 text-[#144fd9]" />}
+                      </div>
+                      {member.pronouns && <div className="text-xs text-black/35 mt-0.5">{member.pronouns}</div>}
+                      {member.current_title && <p className="text-sm text-slate-600 mt-2 line-clamp-2">{member.current_title}{member.current_employer ? ` at ${member.current_employer}` : ""}</p>}
+                      {member.location && <p className="flex items-center gap-1.5 text-xs text-slate-400 mt-2"><MapPin className="w-3.5 h-3.5" />{member.location}</p>}
+                    </div>
                   </div>
-                </div>
-                {member.industry && (
-                  <span className="inline-block mt-2 text-[10px] font-medium bg-[#144fd9]/10 text-[#144fd9] px-2 py-0.5 rounded-full">
-                    {INDUSTRY_LABELS[member.industry] || member.industry}
-                  </span>
-                )}
-                {member.skills?.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {member.skills.slice(0, 3).map((s) => (
-                      <span key={s} className="text-[10px] bg-black/5 px-2 py-0.5 rounded-full">{s}</span>
-                    ))}
-                    {member.skills.length > 3 && <span className="text-[10px] text-black/30">+{member.skills.length - 3}</span>}
+
+                  {(isWork || isHiring || isNetworking || isFounder) && (
+                    <div className="flex flex-wrap gap-2 mt-5">
+                      {isWork && <span className="inline-flex items-center gap-1 rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1 text-[11px] font-semibold"><Briefcase className="w-3 h-3" /> Open to Work</span>}
+                      {isHiring && <span className="rounded-full bg-[#ffe6f7] text-[#a00078] border border-[#ffc9ec] px-2.5 py-1 text-[11px] font-semibold">Hiring</span>}
+                      {isNetworking && <span className="inline-flex items-center gap-1 rounded-full bg-[#e9f8fc] text-[#12677b] border border-[#caedf5] px-2.5 py-1 text-[11px] font-semibold"><Users className="w-3 h-3" /> Networking</span>}
+                      {isFounder && <span className="inline-flex items-center gap-1 rounded-full bg-black text-white px-2.5 py-1 text-[11px] font-semibold"><Zap className="w-3 h-3" /> GAIN Founder</span>}
+                    </div>
+                  )}
+
+                  {currentRelationships.length > 0 && (
+                    <div className="mt-5 space-y-2">
+                      {currentRelationships.map((rel) => (
+                        <div key={rel.id} className="flex items-center justify-between gap-3 text-sm">
+                          <div className="min-w-0"><span className="font-medium text-slate-800">{rel.title}</span><span className="text-slate-400"> · {rel.org_name}</span></div>
+                          {rel.is_verified && <span className="text-[10px] font-semibold text-[#144fd9] shrink-0">Verified</span>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+
+                  <div className="flex flex-wrap gap-2 mt-5">
+                    {member.industry && <span className="text-[11px] font-medium bg-[#edf3ff] text-[#144fd9] px-2.5 py-1 rounded-lg">{INDUSTRY_LABELS[member.industry] || member.industry}</span>}
+                    {(member.expertise_tags || []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#f0ede8] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
+                    {(!member.expertise_tags?.length ? member.skills || [] : []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#f0ede8] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
                   </div>
-                )}
-                {member.expertise_tags?.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-1.5">
-                    {member.expertise_tags.slice(0, 2).map((t) => (
-                      <span key={t} className="text-[10px] bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-0.5 rounded-full">{t}</span>
-                    ))}
-                    {member.expertise_tags.length > 2 && <span className="text-[10px] text-black/30">+{member.expertise_tags.length - 2}</span>}
+
+                  <div className="mt-auto pt-5 border-t border-black/[0.06] mt-6 flex items-center justify-between text-xs text-slate-400">
+                    <span>{verifiedCurrent.length > 0 ? `${verifiedCurrent.length} verified role${verifiedCurrent.length === 1 ? "" : "s"}` : memberBadges.length > 0 ? `${memberBadges.length} badge${memberBadges.length === 1 ? "" : "s"}` : "GAIN member"}</span>
+                    <span className="font-semibold text-slate-800 group-hover:text-[#144fd9]">View Profile →</span>
                   </div>
-                )}
-                {activeValues.length > 0 && (
-                  <div className="flex flex-wrap gap-1 mt-2">
-                    {VALUES_FILTERS.filter(({ key }) => member[key] && activeValues.includes(key)).map(({ key, label }) => (
-                      <span key={key} className="text-[10px] bg-[#12ccf7]/10 text-[#12ccf7] px-2 py-0.5 rounded-full font-medium">{label}</span>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </Link>
-          );
+                </article>
+              </Link>
+            );
           })}
         </div>
       )}
