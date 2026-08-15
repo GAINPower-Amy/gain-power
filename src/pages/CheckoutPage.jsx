@@ -112,19 +112,11 @@ function CheckoutForm({ product, org, user }) {
       }
 
       if (paymentIntent.status === 'succeeded') {
-        // Create JobOrder record
-        await base44.entities.JobOrder.create({
-          org_id: org.id,
-          org_name: org.org_name,
+        await base44.functions.invoke('finalizePaidJobOrder', {
+          payment_intent_id: paymentIntent.id,
           product_id: product.id,
-          product_title: product.title,
-          amount_cents: Math.round(product.price * 100),
-          stripe_session_id: paymentIntent.id,
-          stripe_customer_id: paymentIntent.customer || '',
-          status: 'completed',
-          expires_at: new Date(Date.now() + product.duration_days * 24 * 60 * 60 * 1000).toISOString(),
+          org_id: org.id,
         });
-
         navigate('/CheckoutSuccess?product=' + product.title);
       }
     } catch (err) {
