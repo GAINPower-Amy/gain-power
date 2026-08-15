@@ -526,7 +526,7 @@ export default function VendorDashboard() {
                     <CardTitle>My Services</CardTitle>
                     <CardDescription>Manage the services your organization offers</CardDescription>
                   </div>
-                  <Button onClick={() => { setEditingService({}); setServiceForm({ title: "", description: "", price: 0, status: "active" }); }}>
+                  <Button onClick={() => { setEditingService({}); setServiceForm({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" }); }}>
                     <Plus className="w-4 h-4 mr-1" /> Add Service
                   </Button>
                 </CardHeader>
@@ -536,19 +536,48 @@ export default function VendorDashboard() {
                       <h3 className="font-semibold mb-4">{editingService.id ? "Edit Service" : "New Service"}</h3>
                       <div className="grid gap-4 mb-4">
                         <Input placeholder="Service Title" value={serviceForm.title} onChange={e => setServiceForm({...serviceForm, title: e.target.value})} />
-                        <textarea placeholder="Description" className="w-full border rounded-md p-3 text-sm min-h-[100px] border-input" value={serviceForm.description} onChange={e => setServiceForm({...serviceForm, description: e.target.value})} />
-                        <div className="grid grid-cols-2 gap-4">
+                        <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.service_category_slug} onChange={e => setServiceForm({...serviceForm, service_category_slug: e.target.value})}>
+                          <option value="">Select service category</option>
+                          {serviceCategories.filter(c => !c.applies_to || c.applies_to.includes("organization")).map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
+                        </select>
+                        <textarea placeholder="Describe what clients can hire you to do" className="w-full border rounded-md p-3 text-sm min-h-[100px] border-input" value={serviceForm.description} onChange={e => setServiceForm({...serviceForm, description: e.target.value})} />
+                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div>
-                            <label className="text-xs font-medium mb-1 block">Price (USD, optional)</label>
-                            <Input type="number" placeholder="Price" value={serviceForm.price || ""} onChange={e => setServiceForm({...serviceForm, price: parseFloat(e.target.value) || 0})} />
+                            <label className="text-xs font-medium mb-1 block">Pricing model</label>
+                            <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.pricing_model} onChange={e => setServiceForm({...serviceForm, pricing_model: e.target.value})}>
+                              <option value="custom_proposal">Custom Proposal</option>
+                              <option value="retainer">Retainer</option>
+                              <option value="commission_percentage">Commission</option>
+                              <option value="hourly">Hourly</option>
+                              <option value="fixed_project">Fixed Project</option>
+                              <option value="subscription">Subscription</option>
+                              <option value="usage_based">Usage Based</option>
+                              <option value="other">Other</option>
+                            </select>
                           </div>
+                          <div>
+                            <label className="text-xs font-medium mb-1 block">Starting price (optional)</label>
+                            <Input type="number" placeholder="e.g. 5000" value={serviceForm.starting_price ?? ""} onChange={e => setServiceForm({...serviceForm, starting_price: e.target.value})} />
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium mb-1 block">Availability</label>
+                            <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.availability_status} onChange={e => setServiceForm({...serviceForm, availability_status: e.target.value})}>
+                              <option value="accepting">Accepting clients</option>
+                              <option value="limited">Limited availability</option>
+                              <option value="paused">Not accepting</option>
+                            </select>
+                          </div>
+                        </div>
+                        <div className="grid grid-cols-2 gap-4">
                           <div>
                             <label className="text-xs font-medium mb-1 block">Status</label>
                             <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.status} onChange={e => setServiceForm({...serviceForm, status: e.target.value})}>
                               <option value="active">Active</option>
                               <option value="paused">Paused</option>
+                              <option value="draft">Draft</option>
                             </select>
                           </div>
+                          <label className="flex items-center gap-2 text-sm pt-6"><input type="checkbox" checked={serviceForm.request_quote_enabled !== false} onChange={e => setServiceForm({...serviceForm, request_quote_enabled: e.target.checked})} /> Accept introduction / quote requests</label>
                         </div>
                       </div>
                       <div className="flex gap-2">
@@ -573,8 +602,13 @@ export default function VendorDashboard() {
                                 {svc.status}
                               </Badge>
                             </div>
+                            <p className="text-xs text-[#144fd9] mb-1">{serviceCategories.find(c => c.slug === svc.service_category_slug)?.name || svc.service_category_slug}</p>
                             <p className="text-sm text-black/60 mb-2">{svc.description}</p>
-                            {svc.price > 0 && <p className="text-sm font-medium text-black/70">Price: ${svc.price}</p>}
+                            <div className="flex flex-wrap gap-2 text-xs text-black/50">
+                              {svc.pricing_model && <span>{svc.pricing_model.replace(/_/g, " ")}</span>}
+                              {svc.starting_price != null && <span>From ${Number(svc.starting_price).toLocaleString()}</span>}
+                              {svc.availability_status && <span>{svc.availability_status.replace(/_/g, " ")}</span>}
+                            </div>
                           </div>
                           <div className="flex gap-2 shrink-0 ml-4">
                             <Button size="sm" variant="outline" onClick={() => { setEditingService(svc); setServiceForm(svc); }}>
