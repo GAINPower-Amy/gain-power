@@ -1,6 +1,8 @@
 import React, { useEffect, useMemo, useState } from "react";
+import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { createPageUrl } from "../../utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -179,7 +181,12 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
                 </button>
               );
             })}
-            {filteredOrgs.length === 0 && <div className="p-3 text-sm text-black/40">No matching organization. For now, add or request the organization in the Organization Directory first.</div>}
+            {filteredOrgs.length === 0 && (
+              <div className="p-4 text-sm text-black/50">
+                <p>This organization is not in GAIN yet.</p>
+                <Link to={createPageUrl("OrgEdit") + `?suggested_name=${encodeURIComponent(orgSearch)}`} className="inline-flex mt-2 text-[#144fd9] font-semibold hover:underline">Add or request this organization →</Link>
+              </div>
+            )}
           </div>
         </div>
 
