@@ -1,0 +1,209 @@
+{
+  "name": "ProviderClientRelationship",
+  "type": "object",
+  "properties": {
+    "provider_type": {
+      "type": "string",
+      "enum": [
+        "organization",
+        "individual"
+      ],
+      "default": "organization"
+    },
+    "provider_org_id": {
+      "type": "string"
+    },
+    "provider_person_email": {
+      "type": "string"
+    },
+    "provider_name": {
+      "type": "string"
+    },
+    "client_org_id": {
+      "type": "string",
+      "description": "Organization ID when the client exists in GAIN"
+    },
+    "client_name": {
+      "type": "string",
+      "description": "Client/campaign name, including unclaimed organizations"
+    },
+    "client_type": {
+      "type": "string",
+      "enum": [
+        "federal_candidate",
+        "statewide_candidate",
+        "state_legislative_candidate",
+        "local_candidate",
+        "ballot_measure",
+        "party_committee",
+        "pac_super_pac",
+        "independent_expenditure",
+        "nonprofit_501c3",
+        "nonprofit_501c4",
+        "labor_union",
+        "advocacy_organization",
+        "foundation_funder",
+        "government_office",
+        "coalition",
+        "membership_organization",
+        "other"
+      ]
+    },
+    "service_category_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Canonical services provided"
+    },
+    "cycle_year": {
+      "type": "number",
+      "description": "Election cycle or project year"
+    },
+    "project_name": {
+      "type": "string"
+    },
+    "relationship_start": {
+      "type": "string",
+      "format": "date"
+    },
+    "relationship_end": {
+      "type": "string",
+      "format": "date"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "provider_submitted",
+        "client_submitted",
+        "admin_imported",
+        "fec",
+        "state_finance",
+        "public_data"
+      ],
+      "default": "provider_submitted"
+    },
+    "source_url": {
+      "type": "string"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "unverified",
+        "verified",
+        "disputed"
+      ],
+      "default": "unverified"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": true
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "provider_type",
+    "provider_name",
+    "client_name"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.provider_person_email": "{{user.email}}"
+        },
+        {
+          "data.provider_org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": {
+                    "$in": [
+                      "owner",
+                      "admin",
+                      "editor"
+                    ]
+                  }
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.is_public": true
+        },
+        {
+          "data.provider_person_email": "{{user.email}}"
+        },
+        {
+          "data.provider_org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.provider_person_email": "{{user.email}}"
+        },
+        {
+          "data.provider_org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": {
+                    "$in": [
+                      "owner",
+                      "admin"
+                    ]
+                  }
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

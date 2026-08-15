@@ -133,16 +133,18 @@ export default function OrgProfile() {
     enabled: !!slug || !!orgId,
   });
 
+  const resolvedOrgId = org?.id || orgId;
+
   const { data: teamMembers = [] } = useQuery({
-    queryKey: ["team", orgId],
-    queryFn: () => base44.entities.TeamMember.filter({ org_id: orgId, is_public: true }, "sort_order"),
-    enabled: !!orgId,
+    queryKey: ["team", resolvedOrgId],
+    queryFn: () => base44.entities.TeamMember.filter({ org_id: resolvedOrgId, is_public: true }, "sort_order"),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: publicMemberships = [] } = useQuery({
-    queryKey: ["public-org-memberships", orgId],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, is_public_team_member: true }),
-    enabled: !!orgId,
+    queryKey: ["public-org-memberships", resolvedOrgId],
+    queryFn: () => base44.entities.OrgMembership.filter({ org_id: resolvedOrgId, is_public_team_member: true }),
+    enabled: !!resolvedOrgId,
   });
 
   const memberEmails = publicMemberships.map(m => m.user_email);
@@ -203,15 +205,15 @@ export default function OrgProfile() {
   });
 
   const { data: posts = [] } = useQuery({
-    queryKey: ["org-posts", orgId],
-    queryFn: () => base44.entities.Post.filter({ org_id: orgId, status: "published" }, "-published_at", 20),
-    enabled: !!orgId,
+    queryKey: ["org-posts", resolvedOrgId],
+    queryFn: () => base44.entities.Post.filter({ org_id: resolvedOrgId, status: "published" }, "-published_at", 20),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: events = [] } = useQuery({
-    queryKey: ["org-events", orgId],
-    queryFn: () => base44.entities.Event.filter({ org_id: orgId, status: "published" }, "start_datetime", 20),
-    enabled: !!orgId,
+    queryKey: ["org-events", resolvedOrgId],
+    queryFn: () => base44.entities.Event.filter({ org_id: resolvedOrgId, status: "published" }, "start_time", 20),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: jobs = [] } = useQuery({
@@ -221,39 +223,39 @@ export default function OrgProfile() {
   });
 
   const { data: follows = [] } = useQuery({
-    queryKey: ["org-follows", orgId, user?.email],
-    queryFn: () => base44.entities.OrgFollow.filter({ org_id: orgId, user_email: user.email }),
-    enabled: !!orgId && !!user,
+    queryKey: ["org-follows", resolvedOrgId, user?.email],
+    queryFn: () => base44.entities.OrgFollow.filter({ org_id: resolvedOrgId, follower_email: user.email }),
+    enabled: !!resolvedOrgId && !!user,
   });
 
   const { data: memberships = [] } = useQuery({
-    queryKey: ["org-membership-check", orgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
-    enabled: !!orgId && !!user,
+    queryKey: ["org-membership-check", resolvedOrgId, user?.email],
+    queryFn: () => base44.entities.OrgMembership.filter({ org_id: resolvedOrgId, user_email: user.email }),
+    enabled: !!resolvedOrgId && !!user,
   });
 
   const { data: caseStudies = [] } = useQuery({
-    queryKey: ["case-studies", orgId],
-    queryFn: () => base44.entities.CaseStudy.filter({ org_id: orgId, status: "published" }, "sort_order", 20),
-    enabled: !!orgId,
+    queryKey: ["case-studies", resolvedOrgId],
+    queryFn: () => base44.entities.CaseStudy.filter({ org_id: resolvedOrgId, status: "published" }, "sort_order", 20),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: testimonials = [] } = useQuery({
-    queryKey: ["testimonials", orgId],
-    queryFn: () => base44.entities.Testimonial.filter({ org_id: orgId, status: "published" }, "sort_order", 20),
-    enabled: !!orgId,
+    queryKey: ["testimonials", resolvedOrgId],
+    queryFn: () => base44.entities.Testimonial.filter({ org_id: resolvedOrgId, status: "published" }, "sort_order", 20),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: reviews = [] } = useQuery({
-    queryKey: ["reviews", orgId],
-    queryFn: () => base44.entities.Review.filter({ org_id: orgId, status: "approved" }, "-created_date"),
-    enabled: !!orgId,
+    queryKey: ["reviews", resolvedOrgId],
+    queryFn: () => base44.entities.Review.filter({ org_id: resolvedOrgId, status: "approved" }, "-created_date"),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: impactMetrics = [] } = useQuery({
-    queryKey: ["org-impact-metrics", orgId],
-    queryFn: () => base44.entities.OrgImpactMetric.filter({ org_id: orgId }, "-created_date"),
-    enabled: !!orgId,
+    queryKey: ["org-impact-metrics", resolvedOrgId],
+    queryFn: () => base44.entities.OrgImpactMetric.filter({ org_id: resolvedOrgId }, "-created_date"),
+    enabled: !!resolvedOrgId,
   });
 
   const queryClient = useQueryClient();

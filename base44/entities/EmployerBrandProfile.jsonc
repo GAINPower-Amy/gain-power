@@ -1,0 +1,199 @@
+{
+  "name": "EmployerBrandProfile",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization this employer brand profile belongs to"
+    },
+    "culture_summary": {
+      "type": "string",
+      "description": "What it is like to work at this organization"
+    },
+    "employee_value_proposition": {
+      "type": "string",
+      "description": "Why someone should build their career here"
+    },
+    "workplace_model": {
+      "type": "string",
+      "enum": [
+        "remote",
+        "hybrid",
+        "on_site",
+        "varies"
+      ]
+    },
+    "workplace_details": {
+      "type": "string"
+    },
+    "benefits_summary": {
+      "type": "string"
+    },
+    "professional_development": {
+      "type": "string",
+      "description": "Training, mentorship and career development offered"
+    },
+    "hiring_process": {
+      "type": "string",
+      "description": "What candidates can expect during hiring"
+    },
+    "internships_fellowships_summary": {
+      "type": "string"
+    },
+    "culture_video_url": {
+      "type": "string"
+    },
+    "careers_page_url": {
+      "type": "string"
+    },
+    "team_story": {
+      "type": "string",
+      "description": "Narrative about the team and how they work together"
+    },
+    "values_in_practice": {
+      "type": "string",
+      "description": "How organizational values show up in the workplace"
+    },
+    "union_status": {
+      "type": "string",
+      "enum": [
+        "unionized",
+        "partially_unionized",
+        "non_union",
+        "unknown"
+      ],
+      "default": "unknown"
+    },
+    "hiring_contact_email": {
+      "type": "string"
+    },
+    "actively_recruiting": {
+      "type": "boolean",
+      "default": false
+    },
+    "open_to_general_interest": {
+      "type": "boolean",
+      "default": false,
+      "description": "Accepts expressions of interest even when no job is open"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "published"
+      ],
+      "default": "draft"
+    }
+  },
+  "required": [
+    "org_id"
+  ],
+  "rls": {
+    "create": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": {
+                    "$in": [
+                      "owner",
+                      "admin",
+                      "editor"
+                    ]
+                  }
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "read": {
+      "$or": [
+        {
+          "data.status": "published"
+        },
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": {
+                    "$in": [
+                      "owner",
+                      "admin",
+                      "editor"
+                    ]
+                  }
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.org_id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": "owner"
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
