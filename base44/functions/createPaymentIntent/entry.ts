@@ -12,20 +12,36 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Unauthorized' }, { status: 401 });
     }
 
-    const { amount, product_id, org_id, org_name, product_title } = await req.json();
+    const { product_id, org_id } = await req.json();
 
-    if (!amount || amount < 50) {
-      return Response.json({ error: 'Invalid amount' }, { status: 400 });
+    if (!product_id || !org_id) {
+      return Response.json({ error: 'Product and organization are required' }, { status: 400 });
+    }
+
+    const memberships = await base44.entities.OrgMembership.filter({ org_id, user_email: user.email });
+    const canPurchase = memberships.some((m) => m.org_role === 'owner' || m.org_role === 'admin') || user.role === 'admin';
+    if (!canPurchase) return Response.json({ error: 'Forbidden' }, { status: 403 });
+
+    const [product, org] = await Promise.all([
+      base44.asServiceRole.entities.JobProduct.get(product_id),
+      base44.asServiceRole.entities.Organization.get(org_id),
+    ]);
+    if (!product || !product.is_active) return Response.json({ error: 'Product is not available' }, { status: 404 });
+    if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
+
+    const amountCents = Math.round(Number(product.price) * 100);
+    if (!Number.isFinite(amountCents) || amountCents < 50) {
+      return Response.json({ error: 'Invalid product price' }, { status: 400 });
     }
 
     const paymentIntent = await stripe.paymentIntents.create({
-      amount: Math.round(amount * 100),
+      amount: amountCents,
       currency: 'usd',
       metadata: {
-        product_id,
-        org_id,
-        org_name,
-        product_title,
+        product_id: product.id,
+        org_id: org.id,
+        org_name: org.org_name,
+        product_title: product.title,
         user_email: user.email,
       },
     });
