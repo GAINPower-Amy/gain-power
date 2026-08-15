@@ -1003,7 +1003,34 @@
   "rls": {
     "create": true,
     "read": {
-      "data.status": "approved"
+      "$or": [
+        {
+          "$and": [
+            {
+              "data.status": "approved"
+            },
+            {
+              "$or": [
+                {
+                  "user_condition": {
+                    "role": "admin"
+                  }
+                },
+                {
+                  "user_condition": {
+                    "role": "user"
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "$or": [
