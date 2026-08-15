@@ -41,12 +41,16 @@ export default function OrgCareersFeedCard({ org }) {
   const [syncing, setSyncing] = useState(false);
 
   const saveMutation = useMutation({
-    mutationFn: (data) => base44.entities.Organization.update(org.id, data),
+    mutationFn: (data) => base44.functions.invoke("submitOrgCareersFeed", {
+      org_id: org.id,
+      careers_feed_url: data.careers_feed_url,
+      careers_feed_type: data.careers_feed_type,
+    }),
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["all-orgs-for-memberships"] });
-      toast.success("Careers feed saved — pending admin approval.");
+      toast.success("Careers feed submitted — pending admin approval.");
     },
-    onError: (e) => toast.error(e?.response?.data?.error || "Could not save feed")
+    onError: (e) => toast.error(e?.response?.data?.error || e?.message || "Could not save feed")
   });
 
   const handleSave = () => {
@@ -57,9 +61,6 @@ export default function OrgCareersFeedCard({ org }) {
     saveMutation.mutate({
       careers_feed_url: url.trim(),
       careers_feed_type: type,
-      careers_feed_status: "pending",
-      careers_feed_submitted_at: new Date().toISOString(),
-      careers_feed_last_error: ""
     });
   };
 
