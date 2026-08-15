@@ -213,64 +213,47 @@ export default function People() {
   }
 
   return (
-    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex items-start justify-between mb-8 flex-wrap gap-4">
-        <div>
-          <h1 className="text-2xl md:text-3xl font-bold">People</h1>
-          <p className="text-black/50 text-sm mt-1">{members.length} approved members in the community</p>
+    <div className="min-h-screen bg-[#f7f4ef]">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
+        <div className="flex items-start justify-between mb-8 flex-wrap gap-4">
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#144fd9] mb-2">GAIN Network</p>
+            <h1 className="text-3xl md:text-4xl font-semibold tracking-[-0.03em]">People</h1>
+            <p className="text-black/50 text-sm mt-2">Find progressive professionals by role, organization, skills, geography, and availability.</p>
+          </div>
+          <Link to={createPageUrl("MemberProfileEdit")}>
+            <Button variant="outline" className="rounded-full bg-white">Edit My Profile</Button>
+          </Link>
         </div>
-        <Link to={createPageUrl("MemberProfileEdit")}>
-          <Button variant="outline" size="sm" className="rounded-full">Edit My Profile</Button>
-        </Link>
-      </div>
 
-      <div className="flex border-b border-black/10 mb-6 gap-6">
-        <button
-          onClick={() => setSearchParams({})}
-          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "all" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
-        >
-          All People
-        </button>
-        <button
-          onClick={() => setSearchParams({ tab: "advisors" })}
-          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "advisors" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
-        >
-          Advisors
-        </button>
-        <button
-          onClick={() => setSearchParams({ tab: "map" })}
-          className={`pb-3 text-sm font-semibold transition-colors border-b-2 ${viewMode === "map" ? "border-black text-black" : "border-transparent text-black/50 hover:text-black"}`}
-        >
-          Map View
-        </button>
-      </div>
+        <div className="bg-[#fbf7f1] border border-[#ddd6cc] rounded-[22px] p-4 md:p-5 mb-7 shadow-sm">
+          <div className="flex flex-col xl:flex-row gap-4 xl:items-center xl:justify-between">
+            <div className="flex flex-col md:flex-row gap-3 flex-1">
+              <div className="relative flex-[1.4] min-w-[260px]">
+                <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-slate-400" />
+                <Input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search people, roles, organizations, skills..." className="pl-11 h-[50px] bg-white border-[#ddd6cc] rounded-xl" />
+              </div>
+              <select value={opportunityFilter} onChange={(e) => setOpportunityFilter(e.target.value)} className="h-[50px] w-full md:w-[210px] bg-white border border-[#ddd6cc] rounded-xl px-3 text-sm focus:outline-none">
+                <option value="">All people</option>
+                <option value="open_to_work">Open to Work</option>
+                <option value="hiring">Hiring</option>
+                <option value="networking">Open to Networking</option>
+                <option value="verified_org">Verified Organization Role</option>
+              </select>
+              <Button variant="outline" onClick={() => setShowFilters(!showFilters)} className="h-[50px] rounded-xl bg-white border-[#ddd6cc] flex items-center gap-2">
+                <SlidersHorizontal className="w-4 h-4" /> Advanced Filters
+                {activeFilterCount > 0 && <span className="bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">{activeFilterCount}</span>}
+              </Button>
+            </div>
 
-      {/* Search + Filters */}
-      <div className="flex gap-3 mb-4">
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-          <Input
-            value={search}
-            onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search by name, title, skills, expertise, industry..."
-            className="pl-11 rounded-full bg-black/[0.02] border-black/10 focus:border-black/30"
-          />
+            <div className="flex items-center gap-2 flex-wrap">
+              <div className="text-sm text-slate-500 mr-1"><span className="font-semibold text-slate-900">{filtered.length}</span> people</div>
+              <button onClick={() => setSearchParams({})} className={`px-4 py-2 rounded-full text-sm font-semibold border ${viewMode === "all" ? "bg-black text-white border-black" : "bg-white border-[#ddd6cc] text-slate-600"}`}>All</button>
+              <button onClick={() => setSearchParams({ tab: "advisors" })} className={`px-4 py-2 rounded-full text-sm font-semibold border ${viewMode === "advisors" ? "bg-black text-white border-black" : "bg-white border-[#ddd6cc] text-slate-600"}`}>Advisors</button>
+              <button onClick={() => setSearchParams({ tab: "map" })} className={`px-4 py-2 rounded-full text-sm font-semibold border ${viewMode === "map" ? "bg-black text-white border-black" : "bg-white border-[#ddd6cc] text-slate-600"}`}>Map</button>
+            </div>
+          </div>
         </div>
-        <Button
-          variant="outline"
-          size="sm"
-          onClick={() => setShowFilters(!showFilters)}
-          className="rounded-full border-black/10 flex items-center gap-2 shrink-0"
-        >
-          <SlidersHorizontal className="w-4 h-4" />
-          Filters
-          {activeFilterCount > 0 && (
-            <span className="bg-black text-white text-[10px] w-5 h-5 rounded-full flex items-center justify-center">
-              {activeFilterCount}
-            </span>
-          )}
-        </Button>
-      </div>
 
       {showFilters && (
         <div className="border border-black/10 rounded-xl p-5 mb-6 space-y-4">
