@@ -24,20 +24,28 @@ export default function VendorDashboard() {
   const [selectedRFP, setSelectedRFP] = useState(null);
   const [messagingRFP, setMessagingRFP] = useState(null);
   const [editingService, setEditingService] = useState(null);
-  const [serviceForm, setServiceForm] = useState({ title: "", description: "", price: 0, status: "active" });
+  const [serviceForm, setServiceForm] = useState({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" });
 
   const handleSaveService = async () => {
     if (!serviceForm.title) return toast.error("Title is required");
     try {
+      if (!serviceForm.service_category_slug) return toast.error("Service category is required");
+      const payload = {
+        ...serviceForm,
+        provider_type: "organization",
+        provider_org_id: selectedOrg.id,
+        provider_name: selectedOrg.org_name,
+        starting_price: serviceForm.starting_price === "" ? undefined : Number(serviceForm.starting_price),
+      };
       if (editingService?.id) {
-        await base44.entities.VendorService.update(editingService.id, { ...serviceForm });
+        await base44.entities.ProviderService.update(editingService.id, payload);
         toast.success("Service updated");
       } else {
-        await base44.entities.VendorService.create({ ...serviceForm, org_id: selectedOrg.id });
+        await base44.entities.ProviderService.create(payload);
         toast.success("Service created");
       }
       setEditingService(null);
-      setServiceForm({ title: "", description: "", price: 0, status: "active" });
+      setServiceForm({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" });
       refetchServices();
     } catch (e) {
       toast.error(e.message);
@@ -46,7 +54,7 @@ export default function VendorDashboard() {
 
   const handleDeleteService = async (id) => {
     if (confirm("Delete this service?")) {
-      await base44.entities.VendorService.delete(id);
+      await base44.entities.ProviderService.delete(id);
       refetchServices();
       toast.success("Deleted");
     }
@@ -127,9 +135,14 @@ export default function VendorDashboard() {
   });
 
   const { data: services = [], refetch: refetchServices } = useQuery({
-    queryKey: ["vendor-services", selectedOrg?.id],
-    queryFn: () => base44.entities.VendorService.filter({ org_id: selectedOrg.id }),
+    queryKey: ["provider-services", selectedOrg?.id],
+    queryFn: () => base44.entities.ProviderService.filter({ provider_org_id: selectedOrg.id }, "-featured", 200),
     enabled: !!selectedOrg,
+  });
+
+  const { data: serviceCategories = [] } = useQuery({
+    queryKey: ["provider-service-categories"],
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 100),
   });
 
   const { data: inquiries = [], refetch: refetchInquiries } = useQuery({
