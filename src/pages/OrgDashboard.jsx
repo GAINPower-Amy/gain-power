@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2 } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2, HeartHandshake } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
@@ -57,7 +57,7 @@ export default function OrgDashboard() {
       <div className="flex items-center justify-between mb-8">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">My Organizations</h1>
-          <p className="text-black/50 text-sm mt-1">Manage your organization profiles</p>
+          <p className="text-black/50 text-sm mt-1">Manage your company profile, team, hiring, jobs and organization presence</p>
         </div>
         <Link to={createPageUrl("OrgEdit")}>
           <Button className="bg-black text-white hover:bg-black/80 rounded-full">
@@ -122,10 +122,11 @@ export default function OrgDashboard() {
                     { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
                     { label: "Invoices", page: "OrgInvoices", icon: FileText },
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
+                    { label: "Employer Profile", page: "EmployerBrandEdit", icon: HeartHandshake },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },
                     { label: "Check-In", page: "OrgEventTickets", icon: Ticket },
-                    { label: "Jobs", page: "OrgJobEdit", icon: Briefcase },
+                    { label: "Jobs", page: "OrgJobDashboard", icon: Briefcase },
                   ].map((item) => (
                     <Link key={item.label} to={createPageUrl(item.page) + `?org_id=${org.id}`}>
                       <Button variant="outline" size="sm" className="rounded-full text-xs border-black/10">
