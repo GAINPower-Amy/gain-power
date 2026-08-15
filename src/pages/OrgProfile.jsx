@@ -218,8 +218,36 @@ export default function OrgProfile() {
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["org-jobs", org?.id],
-    queryFn: () => base44.entities.Job.filter({ org_id: org?.id, status: "published" }, "-published_at", 20),
+    queryFn: () => base44.entities.Job.filter({ org_id: org?.id, status: "published" }, "-published_at", 50),
     enabled: !!org?.id,
+  });
+
+  const { data: employerBrandProfiles = [] } = useQuery({
+    queryKey: ["employer-brand", resolvedOrgId],
+    queryFn: () => base44.entities.EmployerBrandProfile.filter({ org_id: resolvedOrgId, status: "published" }, "-updated_date", 1),
+    enabled: !!resolvedOrgId,
+  });
+  const employerBrand = employerBrandProfiles[0];
+
+  const { data: personOrgRelationships = [] } = useQuery({
+    queryKey: ["person-org-relationships", resolvedOrgId],
+    queryFn: () => base44.entities.PersonOrganizationRelationship.filter({ org_id: resolvedOrgId, is_current: true, is_public: true }, "sort_order", 100),
+    enabled: !!resolvedOrgId,
+  });
+
+  const relationshipEmails = personOrgRelationships.map((r) => r.person_email).filter(Boolean);
+  const { data: relationshipProfiles = [] } = useQuery({
+    queryKey: ["relationship-profiles", relationshipEmails.join(",")],
+    queryFn: () => relationshipEmails.length
+      ? base44.entities.MemberProfile.filter({ user_email: { $in: relationshipEmails }, status: "approved" }, null, 100)
+      : [],
+    enabled: relationshipEmails.length > 0,
+  });
+
+  const { data: providerServices = [] } = useQuery({
+    queryKey: ["provider-services", resolvedOrgId],
+    queryFn: () => base44.entities.ProviderService.filter({ provider_org_id: resolvedOrgId, status: "active" }, "-featured", 100),
+    enabled: !!resolvedOrgId,
   });
 
   const { data: follows = [] } = useQuery({
