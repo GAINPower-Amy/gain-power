@@ -4,8 +4,9 @@ import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { base44 } from "@/api/base44Client";
 
-export default function RequestIntroDialog({ isOpen, onClose, vendor, user }) {
+export default function RequestIntroDialog({ isOpen, onClose, vendor, service, user }) {
   const [formData, setFormData] = useState({
     needs: "",
     orgName: "",
@@ -14,13 +15,32 @@ export default function RequestIntroDialog({ isOpen, onClose, vendor, user }) {
     email: user?.email || ""
   });
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.needs || (!formData.email && !user)) return toast.error("Please fill in required fields.");
-    
-    // Simulate submission
-    toast.success(`Request sent! We'll connect you with ${vendor?.org_name || "this provider"} shortly.`);
-    onClose();
+    if (!formData.needs || !formData.email) return toast.error("Please fill in required fields.");
+    if (!vendor?.id) return toast.error("Provider information is missing.");
+    try {
+      const detail = [
+        formData.needs,
+        formData.orgName ? `Organization: ${formData.orgName}` : null,
+        formData.budget ? `Budget: ${formData.budget}` : null,
+        formData.timeline ? `Timeline: ${formData.timeline}` : null,
+      ].filter(Boolean).join("\n\n");
+      await base44.entities.ServiceInquiry.create({
+        service_id: service?.id || "general-intro",
+        org_id: vendor.id,
+        sender_email: formData.email,
+        sender_name: user?.full_name || user?.name || "",
+        message: detail,
+        description: formData.needs,
+        status: "unread",
+      });
+      toast.success(`Request sent to ${vendor?.org_name || "this provider"}.`);
+      setFormData({ needs: "", orgName: "", budget: "", timeline: "", email: user?.email || "" });
+      onClose();
+    } catch (error) {
+      toast.error(error?.message || "Could not send your request.");
+    }
   };
 
   return (
