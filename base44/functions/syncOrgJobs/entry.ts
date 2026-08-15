@@ -37,6 +37,31 @@ function parseLever(text) {
   })).filter(j => j.external_url);
 }
 
+function parseXml(text, feedUrl) {
+  const $ = cheerio.load(text, { xmlMode: true });
+  const items = [];
+  $('item, entry').each((i, el) => {
+    const node = $(el);
+    const title = node.find('title').first().text().trim();
+    const linkNode = node.find('link').first();
+    const href = linkNode.attr('href') || linkNode.text().trim();
+    if (!title || !href) return;
+    const externalUrl = href.startsWith('http') ? href : new URL(href, feedUrl).href;
+    const guid = node.find('guid, id').first().text().trim();
+    const description = node.find('description, summary, content').first().text().trim();
+    const location = node.find('location, job\:location').first().text().trim();
+    items.push({
+      title,
+      external_url: externalUrl,
+      external_id: guid || externalUrl,
+      location_text: location,
+      description: description || `Apply: ${externalUrl}`,
+      employment_type: 'full_time'
+    });
+  });
+  return items;
+}
+
 // Handles Rippling, YM Careers, Workable, and generic careers pages.
 function parseHtml(text, feedUrl) {
   const $ = cheerio.load(text);
@@ -90,6 +115,9 @@ function parseHtml(text, feedUrl) {
 }
 
 function parseFeed(type, text, url) {
+  const trimmed = text.trim();
+  const looksXml = /^<\?xml/i.test(trimmed) || /^<(rss|feed)\b/i.test(trimmed);
+  if (looksXml) return parseXml(text, url);
   switch (type) {
     case 'greenhouse': return parseGreenhouse(text);
     case 'lever': return parseLever(text);
@@ -106,7 +134,7 @@ async function fetchFeed(url) {
   const res = await fetch(url, {
     headers: {
       'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
-      'Accept': 'text/html,application/json'
+      'Accept': 'text/html,application/json,application/rss+xml,application/atom+xml,application/xml,text/xml'
     }
   });
   if (!res.ok) throw new Error(`Feed fetch failed: ${res.status} ${res.statusText}`);
