@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Linkedin, Twitter, Globe, Facebook, Instagram, Mail, Zap, Target, Heart } from "lucide-react";
+import { Linkedin, Twitter, Globe, Facebook, Instagram, Mail, Zap, Target, Heart, Building2 } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
@@ -104,9 +104,9 @@ export default function MemberProfileView() {
     enabled: !!user && !!profile,
   });
 
-  const { data: memberships = [] } = useQuery({
-    queryKey: ["member-orgs", profile?.user_email],
-    queryFn: () => base44.entities.OrgMembership.filter({ user_email: profile.user_email }),
+  const { data: workRelationships = [] } = useQuery({
+    queryKey: ["member-work-relationships", profile?.user_email],
+    queryFn: () => base44.entities.PersonOrganizationRelationship.filter({ person_email: profile.user_email, is_public: true }, "-is_current", 200),
     enabled: !!profile,
   });
 
@@ -123,10 +123,11 @@ export default function MemberProfileView() {
     enabled: !!profile,
   });
 
+  const relationshipOrgIds = [...new Set(workRelationships.map((r) => r.org_id).filter(Boolean))];
   const { data: allOrgs = [] } = useQuery({
-    queryKey: ["all-orgs-for-member"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }),
-    enabled: memberships.length > 0,
+    queryKey: ["all-orgs-for-member-work", relationshipOrgIds.join(",")],
+    queryFn: () => relationshipOrgIds.length ? base44.entities.Organization.filter({ id: { $in: relationshipOrgIds }, status: "approved" }) : [],
+    enabled: relationshipOrgIds.length > 0,
   });
 
   useEffect(() => {
@@ -191,7 +192,11 @@ export default function MemberProfileView() {
   };
 
   const isOwnProfile = user?.email === profile?.user_email;
-  const memberOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
+  const orgMap = new Map(allOrgs.map((o) => [o.id, o]));
+  const sortedWorkRelationships = [...workRelationships].sort((a, b) => {
+    if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
+    return (b.start_date || "").localeCompare(a.start_date || "");
+  });
   const isFounder = profile?.user_email === "amy@gainpower.org" || profile?.user_email === "amy@apcampaigns.com" || profile?.alternate_emails?.includes("amy@gainpower.org");
   const values = Object.entries(VALUES_LABELS).filter(([key]) => profile?.[key]);
 
@@ -477,22 +482,33 @@ export default function MemberProfileView() {
             </div>
           )}
           
-          {/* Experience / Pages (Using memberOrgs for this) */}
-          {memberOrgs.length > 0 && (
+          {/* Professional Experience */}
+          {sortedWorkRelationships.length > 0 && (
             <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-xl font-bold mb-4">Experience &amp; Organizations</h2>
-              <div className="space-y-6">
-                {memberOrgs.map((org, index) => (
-                  <div key={org.id} className={`flex gap-4 ${index !== memberOrgs.length - 1 ? 'border-b border-slate-100 pb-6' : ''}`}>
-                    <Link to={`/org/${org.slug || org.id}`} className="w-12 h-12 shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
-                      {org.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <span className="font-bold text-slate-400">{org.org_name?.[0]}</span>}
-                    </Link>
-                    <div>
-                      <Link to={`/org/${org.slug || org.id}`} className="font-bold text-base hover:text-[#144fd9] hover:underline">{org.org_name}</Link>
-                      <p className="text-sm text-slate-600">{org.org_type?.replace(/_/g, ' ')}</p>
+              <h2 className="text-xl font-bold mb-5">Experience</h2>
+              <div className="space-y-0">
+                {sortedWorkRelationships.map((rel, index) => {
+                  const org = orgMap.get(rel.org_id);
+                  const start = rel.start_date ? new Date(`${rel.start_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null;
+                  const end = rel.is_current ? "Present" : (rel.end_date ? new Date(`${rel.end_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null);
+                  const relationshipLabel = rel.relationship_type?.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+                  return (
+                    <div key={rel.id} className={`flex gap-4 py-5 ${index !== sortedWorkRelationships.length - 1 ? "border-b border-slate-100" : ""}`}>
+                      <Link to={`/org/${org?.slug || rel.org_id}`} className="w-14 h-14 rounded-xl shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
+                        {org?.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <Building2 className="w-6 h-6 text-slate-400" />}
+                      </Link>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <h3 className="font-bold text-base text-slate-900">{rel.title}</h3>
+                          {rel.is_current && <Badge className="bg-[#bffa30]/25 text-green-900 border-0 text-[10px]">Current</Badge>}
+                          {rel.is_verified && <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Verified</Badge>}
+                        </div>
+                        <Link to={`/org/${org?.slug || rel.org_id}`} className="text-sm font-medium text-slate-700 hover:text-[#144fd9] hover:underline">{rel.org_name || org?.org_name}</Link>
+                        <p className="text-xs text-slate-500 mt-1 capitalize">{relationshipLabel}{start || end ? ` · ${start || ""}${start && end ? " – " : ""}${end || ""}` : ""}</p>
+                      </div>
                     </div>
-                  </div>
-                ))}
+                  );
+                })}
               </div>
             </div>
           )}
