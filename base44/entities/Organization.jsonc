@@ -1008,7 +1008,24 @@
     "update": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "data.user_email": "{{user.email}}",
+                  "data.org_role": {
+                    "$in": [
+                      "owner",
+                      "admin",
+                      "editor"
+                    ]
+                  }
+                },
+                "field": "data.org_id"
+              }
+            }
+          }
         },
         {
           "user_condition": {
