@@ -61,13 +61,13 @@ export default function EmployerBrandEdit() {
   const { data: org } = useQuery({
     queryKey: ["employer-brand-org", orgId],
     queryFn: async () => (await base44.entities.Organization.filter({ id: orgId }))[0],
-    enabled: !!orgId && !!membership,
+    enabled: !!orgId && (!!membership || user?.role === "admin"),
   });
 
   const { data: profiles = [], isLoading } = useQuery({
     queryKey: ["employer-brand-edit", orgId],
     queryFn: () => base44.entities.EmployerBrandProfile.filter({ org_id: orgId }, "-updated_date", 1),
-    enabled: !!orgId && !!membership,
+    enabled: !!orgId && (!!membership || user?.role === "admin"),
   });
   const existing = profiles[0];
 
@@ -78,7 +78,7 @@ export default function EmployerBrandEdit() {
   const update = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleSave = async (publish = false) => {
-    if (!orgId || !membership) return;
+    if (!orgId || (!membership && user?.role !== "admin")) return;
     setSaving(true);
     try {
       const data = {
