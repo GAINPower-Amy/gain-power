@@ -281,7 +281,7 @@ export default function OrgProfile() {
     mutationFn: async (projectId) => {
       return base44.entities.ProcurementVendor.create({
         project_id: projectId,
-        vendor_org_id: orgId,
+        vendor_org_id: resolvedOrgId,
         status: "shortlisted"
       });
     },
@@ -290,12 +290,19 @@ export default function OrgProfile() {
     }
   });
 
+  const { data: savedLists = [] } = useQuery({
+    queryKey: ["saved-org-lists", user?.email],
+    queryFn: () => base44.entities.SavedList.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
   useEffect(() => {
-    if (follows.length) {
-      setIsFollowed(follows.some((f) => f.type === "follow"));
-      setIsBookmarked(follows.some((f) => f.type === "bookmark"));
-    }
+    setIsFollowed(follows.length > 0);
   }, [follows]);
+
+  useEffect(() => {
+    setIsBookmarked(savedLists.some((list) => Array.isArray(list.org_ids) && list.org_ids.includes(resolvedOrgId)));
+  }, [savedLists, resolvedOrgId]);
 
   useEffect(() => {
     setIsOrgMember(memberships.length > 0);
@@ -314,25 +321,35 @@ export default function OrgProfile() {
   const handleFollow = async () => {
     if (!user) return base44.auth.redirectToLogin();
     if (isFollowed) {
-      const f = follows.find((f) => f.type === "follow");
-      if (f) await base44.entities.OrgFollow.delete(f.id);
+      if (follows[0]) await base44.entities.OrgFollow.delete(follows[0].id);
       setIsFollowed(false);
     } else {
-      await base44.entities.OrgFollow.create({ org_id: orgId, user_email: user.email, type: "follow" });
+      await base44.entities.OrgFollow.create({ org_id: resolvedOrgId, follower_email: user.email });
       setIsFollowed(true);
     }
+    queryClient.invalidateQueries({ queryKey: ["org-follows", resolvedOrgId, user.email] });
   };
 
   const handleBookmark = async () => {
     if (!user) return base44.auth.redirectToLogin();
-    if (isBookmarked) {
-      const b = follows.find((f) => f.type === "bookmark");
-      if (b) await base44.entities.OrgFollow.delete(b.id);
-      setIsBookmarked(false);
-    } else {
-      await base44.entities.OrgFollow.create({ org_id: orgId, user_email: user.email, type: "bookmark" });
+    const defaultList = savedLists.find((list) => list.is_default) || savedLists[0];
+    if (!defaultList) {
+      await base44.entities.SavedList.create({
+        user_email: user.email,
+        list_name: "Saved Organizations",
+        org_ids: [resolvedOrgId],
+        is_default: true,
+      });
       setIsBookmarked(true);
+    } else {
+      const currentIds = Array.isArray(defaultList.org_ids) ? defaultList.org_ids : [];
+      const nextIds = isBookmarked
+        ? currentIds.filter((id) => id !== resolvedOrgId)
+        : [...new Set([...currentIds, resolvedOrgId])];
+      await base44.entities.SavedList.update(defaultList.id, { org_ids: nextIds });
+      setIsBookmarked(!isBookmarked);
     }
+    queryClient.invalidateQueries({ queryKey: ["saved-org-lists", user.email] });
   };
 
   if (isLoading) {
