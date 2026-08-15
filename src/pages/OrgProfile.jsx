@@ -500,7 +500,7 @@ export default function OrgProfile() {
                   )}
                 </div>
                 <div className="mt-3">
-                  <ActivitySignals orgId={orgId} />
+                  <ActivitySignals orgId={resolvedOrgId} />
                 </div>
                 {reviews.length > 0 && (
                   <div className="mt-3">
@@ -598,12 +598,13 @@ export default function OrgProfile() {
             { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
             { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
             { value: "contact", label: "Contact", icon: Phone, premium: true },
-            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length === 0 },
+            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length === 0 },
+            { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
             { value: "posts", label: "Posts", icon: FileText, count: posts.length, isEmpty: posts.length === 0 },
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
-            { value: "gigs", label: "Services", icon: Sparkles },
+            { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length },
             { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
           ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
@@ -650,7 +651,7 @@ export default function OrgProfile() {
 
               {/* Write Endorsement */}
               {user && (
-                <ReviewForm orgId={orgId} />
+                <ReviewForm orgId={resolvedOrgId} />
               )}
 
               {/* Endorsements List */}
@@ -679,7 +680,7 @@ export default function OrgProfile() {
 
           {/* Impact Dashboard */}
           <TabsContent value="impact" className="py-0">
-            <ImpactDashboardTab orgId={orgId} isOwner={isOrgMember} metrics={impactMetrics} />
+            <ImpactDashboardTab orgId={resolvedOrgId} isOwner={isOrgMember} metrics={impactMetrics} />
           </TabsContent>
 
           {/* About — always free */}
@@ -880,12 +881,34 @@ export default function OrgProfile() {
 
           {/* Team */}
           <TabsContent value="team" className="py-8">
-            {teamMembers.length === 0 && allTeamProfiles.length === 0 ? (
+            {teamMembers.length === 0 && allTeamProfiles.length === 0 && relationshipProfiles.length === 0 ? (
               <p className="text-center py-12 text-black/30">No team members listed yet.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {/* Linked Member Profiles */}
-                {allTeamProfiles.map((mp) => (
+                {/* Current team from the professional graph */}
+                {relationshipProfiles.map((mp) => {
+                  const relationship = personOrgRelationships.find((r) => r.person_email === mp.user_email);
+                  return (
+                  <Link key={`relationship-${mp.id}`} to={getMemberUrl(mp)} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
+                    <div className="absolute top-3 right-3">
+                      <Badge className="bg-[#12ccf7]/10 text-[#144fd9] border-0 text-[10px]">Current Team</Badge>
+                    </div>
+                    <div className="flex items-center gap-4">
+                      <div className="w-14 h-14 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                        {mp.headshot ? <img src={mp.headshot} alt={mp.full_name} className="w-full h-full object-cover" /> : <span className="text-lg font-bold text-black/15">{mp.full_name?.[0]}</span>}
+                      </div>
+                      <div>
+                        <p className="font-semibold text-sm hover:text-[#144fd9] transition-colors">{mp.full_name}</p>
+                        <p className="text-xs text-black/50">{relationship?.title || mp.current_title}</p>
+                        {mp.pronouns && <p className="text-[10px] text-black/30">{mp.pronouns}</p>}
+                      </div>
+                    </div>
+                    {mp.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed line-clamp-3">{mp.bio}</p>}
+                  </Link>
+                )})}
+
+                {/* Legacy linked member profiles */}
+                {allTeamProfiles.filter((mp) => !relationshipEmails.includes(mp.user_email)).map((mp) => (
                   <Link key={mp.id} to={getMemberUrl(mp)} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
                     {mentionedMembers.some(m => m.id === mp.id) && !employeeProfiles.some(m => m.id === mp.id) && (
                       <div className="absolute top-3 right-3">
