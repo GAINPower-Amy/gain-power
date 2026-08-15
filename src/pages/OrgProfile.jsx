@@ -615,7 +615,7 @@ export default function OrgProfile() {
         {(() => {
           const availableTabs = [
             { value: "about", label: "About", icon: Building2 },
-            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length === 0 },
+            { value: "team", label: "Team", icon: Users, count: teamMembers.length + relationshipProfiles.length, isEmpty: teamMembers.length + relationshipProfiles.length === 0 },
             { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
             { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length, isEmpty: providerServices.length === 0 && !isOrgMember },
@@ -903,8 +903,8 @@ export default function OrgProfile() {
 
           {/* Team */}
           <TabsContent value="team" className="py-8">
-            {teamMembers.length === 0 && allTeamProfiles.length === 0 && relationshipProfiles.length === 0 ? (
-              <p className="text-center py-12 text-black/30">No team members listed yet.</p>
+            {teamMembers.length === 0 && relationshipProfiles.length === 0 ? (
+              <p className="text-center py-12 text-black/30">No verified team members listed yet.</p>
             ) : (
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 {/* Current team from the professional graph */}
@@ -929,31 +929,6 @@ export default function OrgProfile() {
                   </Link>
                 )})}
 
-                {/* Legacy linked member profiles */}
-                {allTeamProfiles.filter((mp) => !relationshipEmails.includes(mp.user_email)).map((mp) => (
-                  <Link key={mp.id} to={getMemberUrl(mp)} className="border border-black/8 rounded-xl p-5 block hover:border-black/20 hover:shadow-md transition-all relative">
-                    {mentionedMembers.some(m => m.id === mp.id) && !employeeProfiles.some(m => m.id === mp.id) && (
-                      <div className="absolute top-3 right-3">
-                        <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Mentioned Org</Badge>
-                      </div>
-                    )}
-                    <div className="flex items-center gap-4">
-                      <div className="w-14 h-14 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
-                        {mp.headshot ? (
-                          <img src={mp.headshot} alt={mp.full_name} className="w-full h-full object-cover" />
-                        ) : (
-                          <span className="text-lg font-bold text-black/15">{mp.full_name?.[0]}</span>
-                        )}
-                      </div>
-                      <div>
-                        <p className="font-semibold text-sm hover:text-[#144fd9] transition-colors">{mp.full_name}</p>
-                        {mp.current_title && <p className="text-xs text-black/50">{mp.current_title}</p>}
-                        {mp.pronouns && <p className="text-[10px] text-black/30">{mp.pronouns}</p>}
-                      </div>
-                    </div>
-                    {mp.bio && <p className="text-xs text-black/50 mt-3 leading-relaxed line-clamp-3">{mp.bio}</p>}
-                  </Link>
-                ))}
                 {/* Manual Team Members */}
                 {teamMembers.map((tm) => (
                   <div key={tm.id} className="border border-black/8 rounded-xl p-5">
