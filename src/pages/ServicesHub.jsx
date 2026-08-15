@@ -275,7 +275,7 @@ export default function ServicesHub() {
 
                     <div className="mt-auto pt-6 flex gap-2">
                       <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider</Button></Link>
-                      {firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
+                      {mode === "organization" && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
                     </div>
                     {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
                   </div>
