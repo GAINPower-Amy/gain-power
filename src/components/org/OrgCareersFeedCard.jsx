@@ -10,7 +10,10 @@ import { Rss, RefreshCw, CheckCircle2, Clock, XCircle, Sparkles } from "lucide-r
 import { toast } from "sonner";
 import { createPageUrl } from "@/utils";
 
-const PAID_PLANS = ["small", "medium", "large"];
+const PAID_PLANS = [
+  "small", "medium", "large", "organization_member", "talent_partner",
+  "leadership_partner", "leadership_circle", "infrastructure_partner"
+];
 
 const FEED_TYPES = [
   { value: "greenhouse", label: "Greenhouse (JSON board API)" },
@@ -18,7 +21,7 @@ const FEED_TYPES = [
   { value: "rippling", label: "Rippling ATS (HTML page)" },
   { value: "ym_careers", label: "YM Careers (HTML feed)" },
   { value: "workable", label: "Workable (HTML page)" },
-  { value: "custom_html", label: "Custom careers page (HTML)" }
+  { value: "custom_html", label: "RSS / Atom / XML feed or custom careers page" }
 ];
 
 const STATUS_META = {
@@ -84,7 +87,7 @@ export default function OrgCareersFeedCard({ org }) {
           </div>
           <div>
             <p className="text-sm font-semibold">Auto-sync jobs from your own careers site</p>
-            <p className="text-xs text-black/50">A paid membership benefit. Upgrade to connect your ATS and publish jobs automatically.</p>
+            <p className="text-xs text-black/50">A paid membership benefit. Connect your careers page, ATS, RSS, Atom, or XML feed and keep GAIN Power jobs updated automatically.</p>
           </div>
         </div>
         <Link to={createPageUrl("OrgMembershipUpgrade") + `?org_id=${org.id}`}>
@@ -99,7 +102,7 @@ export default function OrgCareersFeedCard({ org }) {
       <div className="flex items-center justify-between mb-3">
         <div className="flex items-center gap-2">
           <Rss className="w-4 h-4 text-[#144fd9]" />
-          <h4 className="text-sm font-semibold">Careers site feed</h4>
+          <h4 className="text-sm font-semibold">Connect Your Careers Page</h4>
           <Badge className={`text-[10px] ${status.cls}`}>
             <status.icon className="w-3 h-3 mr-1" />{status.label}
           </Badge>
@@ -114,7 +117,7 @@ export default function OrgCareersFeedCard({ org }) {
 
       <div className="grid sm:grid-cols-2 gap-3">
         <Input
-          placeholder="https://boards-api.greenhouse.io/v1/boards/yourboard/jobs"
+          placeholder="Paste your careers page, ATS feed, RSS, Atom, or XML URL"
           value={url}
           onChange={(e) => setUrl(e.target.value)}
         />
@@ -129,7 +132,7 @@ export default function OrgCareersFeedCard({ org }) {
       </div>
 
       <div className="flex items-center justify-between mt-3 gap-3">
-        <p className="text-[11px] text-black/40">Submitting sends your feed to an admin for approval before syncing starts.</p>
+        <p className="text-[11px] text-black/40">Post jobs once on your own site or ATS. After approval, GAIN Power can keep the listings synchronized automatically.</p>
         <Button size="sm" className="rounded-full shrink-0" disabled={saveMutation.isPending} onClick={handleSave}>
           {saveMutation.isPending ? "Saving…" : "Save feed"}
         </Button>
