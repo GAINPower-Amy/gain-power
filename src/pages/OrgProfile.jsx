@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus
+  BookOpen, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus, Settings, ExternalLink
   } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -485,6 +485,9 @@ export default function OrgProfile() {
                   <Badge variant="outline" className="border-black/10 text-black/60">
                     {ORG_TYPE_LABELS[org.org_type]}
                   </Badge>
+                  {(jobs.length > 0 || employerBrand?.actively_recruiting || org.hiring_status === 'actively_hiring') && (
+                    <Badge className="bg-[#bffa30]/35 text-green-900 border border-[#bffa30]/60">We’re Hiring</Badge>
+                  )}
                   {org.legal_structure && (
                     <Badge variant="outline" className="border-black/10 text-black/60">
                       {LEGAL_STRUCTURE_LABELS[org.legal_structure]}
@@ -509,6 +512,25 @@ export default function OrgProfile() {
                 )}
               </div>
               <div className="flex items-center gap-2 flex-wrap">
+                {isOrgMember && (
+                  <Link to={`/EmployerBrandEdit?org_id=${resolvedOrgId}`}>
+                    <Button variant="outline" size="sm" className="rounded-full">
+                      <Settings className="w-4 h-4 mr-1.5" /> Manage Employer Profile
+                    </Button>
+                  </Link>
+                )}
+                {jobs.length > 0 && (
+                  <Button onClick={() => document.querySelector('[value="jobs"]')?.click()} className="bg-black text-white hover:bg-black/85 rounded-full" size="sm">
+                    <Briefcase className="w-4 h-4 mr-1.5" /> View Open Jobs
+                  </Button>
+                )}
+                {jobs.length === 0 && employerBrand?.careers_page_url && (
+                  <a href={employerBrand.careers_page_url} target="_blank" rel="noopener noreferrer">
+                    <Button variant="outline" size="sm" className="rounded-full">
+                      <ExternalLink className="w-4 h-4 mr-1.5" /> Careers Page
+                    </Button>
+                  </a>
+                )}
                 {['political_consulting', 'tech_data_vendor', 'creative_media_vendor', 'legal_compliance_accounting', 'fundraising_vendor', 'field_organizing_vendor', 'training_coaching'].includes(org.org_type) && (
                   <Button onClick={() => setIsIntroOpen(true)} className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full" size="sm">
                     <MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro
@@ -593,18 +615,18 @@ export default function OrgProfile() {
         {(() => {
           const availableTabs = [
             { value: "about", label: "About", icon: Building2 },
+            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length === 0 },
+            { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
+            { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
+            { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length, isEmpty: providerServices.length === 0 && !isOrgMember },
             { value: "impact", label: "Impact", icon: TrendingUp, count: impactMetrics.length, isEmpty: impactMetrics.length === 0 && !isOrgMember },
             { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length, isEmpty: reviews.length === 0 },
             { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
             { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
             { value: "contact", label: "Contact", icon: Phone, premium: true },
-            { value: "team", label: "Team", icon: Users, count: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length, isEmpty: teamMembers.length + allTeamProfiles.length + relationshipProfiles.length === 0 },
-            { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
             { value: "posts", label: "Posts", icon: FileText, count: posts.length, isEmpty: posts.length === 0 },
-            { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
-            { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
-            { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length },
+            { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
           ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
@@ -821,7 +843,7 @@ export default function OrgProfile() {
                       <Sparkles className="w-4 h-4 text-amber-600" />
                       <h4 className="font-semibold text-sm text-amber-900">Upgrade Your Listing</h4>
                     </div>
-                    <p className="text-xs text-amber-700 mb-3">Get "Featured" status, priority placement, and unlock premium profile tabs to attract more clients.</p>
+                    <p className="text-xs text-amber-700 mb-3">Strengthen your organization presence with richer employer branding, visibility, recruiting benefits and premium profile features.</p>
                     <Link to="/OrgMembershipUpgrade">
                       <Button size="sm" className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
                         Upgrade Now
@@ -846,7 +868,7 @@ export default function OrgProfile() {
                 {jobs.length > 0 && (
                   <div className="bg-[#bffa30]/20 border border-[#bffa30]/50 rounded-xl p-4 mt-4 flex items-center justify-between gap-4">
                     <div>
-                      <h4 className="font-semibold text-sm text-green-900">Also Hiring</h4>
+                      <h4 className="font-semibold text-sm text-green-900">We’re Hiring</h4>
                       <p className="text-xs text-green-800">This organization has {jobs.length} open position{jobs.length !== 1 ? 's' : ''}.</p>
                     </div>
                     <Button variant="outline" size="sm" onClick={() => document.querySelector('[value="jobs"]')?.click()} className="bg-white rounded-full text-xs border-green-200 hover:bg-green-50 text-green-900">
@@ -1033,10 +1055,23 @@ export default function OrgProfile() {
 
           <TabsContent value="jobs" className="py-8">
             {jobs.length === 0 ? (
-              <p className="text-center py-12 text-black/30">No open positions.</p>
+              <div className="text-center py-12">
+                <p className="text-black/30">No open positions currently listed on GAIN Power.</p>
+                {employerBrand?.open_to_general_interest && <p className="text-sm text-black/50 mt-2">This organization is open to hearing from prospective candidates.</p>}
+                {employerBrand?.careers_page_url && <a href={employerBrand.careers_page_url} target="_blank" rel="noopener noreferrer"><Button variant="outline" className="rounded-full mt-4">Visit Careers Page</Button></a>}
+              </div>
             ) : (
-              <div className="space-y-3">
-                {jobs.map((j) => <JobCard key={j.id} job={j} />)}
+              <div className="space-y-4">
+                <div className="flex flex-wrap items-center gap-2 text-xs text-black/50">
+                  <Badge variant="outline">Apply on GAIN</Badge><span>for jobs using GAIN’s native application workflow</span>
+                  <Badge variant="outline">Employer Site</Badge><span>for synced jobs that send you to the organization’s application system</span>
+                </div>
+                {jobs.map((j) => (
+                  <div key={j.id} className="space-y-2">
+                    <Badge variant="outline" className="text-[10px]">{j.external_url ? "Employer Site" : "Apply on GAIN"}</Badge>
+                    <JobCard job={j} />
+                  </div>
+                ))}
               </div>
             )}
           </TabsContent>
