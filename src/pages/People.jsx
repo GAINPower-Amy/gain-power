@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { getMemberUrl } from "../utils/profileUrls";
-import { Search, MapPin, SlidersHorizontal, Zap } from "lucide-react";
+import { Search, MapPin, SlidersHorizontal, Zap, Briefcase, ShieldCheck, Users } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
@@ -45,6 +45,7 @@ export default function People() {
   const [skillFilter, setSkillFilter] = useState("");
   const [employerFilter, setEmployerFilter] = useState("");
   const [industryFilter, setIndustryFilter] = useState("");
+  const [opportunityFilter, setOpportunityFilter] = useState("");
   const [activeValues, setActiveValues] = useState([]);
   const [showFilters, setShowFilters] = useState(false);
 
@@ -153,11 +154,20 @@ export default function People() {
     if (industryFilter) {
       result = result.filter((m) => m.industry === industryFilter);
     }
+    if (opportunityFilter === "open_to_work") {
+      result = result.filter((m) => m.open_to_work || m.here_to?.includes("job_opportunities"));
+    } else if (opportunityFilter === "hiring") {
+      result = result.filter((m) => m.open_to_hiring || m.here_to?.includes("hiring_talent"));
+    } else if (opportunityFilter === "networking") {
+      result = result.filter((m) => m.here_to?.includes("networking"));
+    } else if (opportunityFilter === "verified_org") {
+      result = result.filter((m) => (relationshipsByEmail.get(m.user_email) || []).some((rel) => rel.is_current && rel.is_verified));
+    }
     if (activeValues.length > 0) {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, activeValues, viewMode, advisors, relationshipsByEmail]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, opportunityFilter, activeValues, viewMode, advisors, relationshipsByEmail]);
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
@@ -165,6 +175,7 @@ export default function People() {
     skillFilter.trim() !== "", 
     employerFilter.trim() !== "",
     industryFilter !== "",
+    opportunityFilter !== "",
     activeValues.length > 0
   ].filter(Boolean).length;
 
@@ -174,6 +185,7 @@ export default function People() {
     setSkillFilter("");
     setEmployerFilter("");
     setIndustryFilter("");
+    setOpportunityFilter("");
     setActiveValues([]);
   };
 
