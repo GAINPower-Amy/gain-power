@@ -107,13 +107,14 @@ const ORG_TYPES = [
 export default function OrgEdit() {
   const urlParams = new URLSearchParams(window.location.search);
   const rawId = urlParams.get("id");
+  const suggestedName = urlParams.get("suggested_name") || "";
   // Strip stray wrapping characters (angle brackets, quotes, etc.) and whitespace
   const orgId = rawId ? rawId.replace(/^[<>"'`\s]+|[<>"'`\s]+$/g, "").trim() : null;
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    org_name: "", org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
+    org_name: suggestedName, org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
     primary_location: "", remote_only: false, contact_email: "", show_contact_email: false, scheduling_link: "",
     social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
     categories: [], tags: [], share_image: "", culture_video_url: "",
