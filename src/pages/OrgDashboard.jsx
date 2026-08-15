@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2, HeartHandshake } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2, HeartHandshake, ShieldCheck } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
@@ -122,6 +122,7 @@ export default function OrgDashboard() {
                     { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
                     { label: "Invoices", page: "OrgInvoices", icon: FileText },
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
+                    { label: "Verify Team", page: "OrgRelationshipReview", icon: ShieldCheck },
                     { label: "Employer Profile", page: "EmployerBrandEdit", icon: HeartHandshake },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },
