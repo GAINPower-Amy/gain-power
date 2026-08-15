@@ -130,8 +130,29 @@ function parseFeed(type, text, url) {
   }
 }
 
-async function fetchFeed(url) {
+function validateFeedUrl(rawUrl) {
+  const url = new URL(String(rawUrl || '').trim());
+  if (url.protocol !== 'https:') throw new Error('Careers feed URLs must use HTTPS');
+  const host = url.hostname.toLowerCase();
+  if (
+    host === 'localhost' ||
+    host === '0.0.0.0' ||
+    host === '127.0.0.1' ||
+    host === '::1' ||
+    host === '169.254.169.254' ||
+    /^10\./.test(host) ||
+    /^192\.168\./.test(host) ||
+    /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
+  ) {
+    throw new Error('Private or local network URLs are not allowed');
+  }
+  return url.href;
+}
+
+async function fetchFeed(rawUrl) {
+  const url = validateFeedUrl(rawUrl);
   const res = await fetch(url, {
+    redirect: 'error',
     headers: {
       'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
       'Accept': 'text/html,application/json,application/rss+xml,application/atom+xml,application/xml,text/xml'
@@ -147,12 +168,8 @@ export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
 
-    // Allow admin-triggered runs and scheduled (no-user) runs; block everyone else.
     let user = null;
     try { user = await base44.auth.me(); } catch {}
-    if (user && user.role !== 'admin') {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
 
     let body = {};
     try { body = await req.json(); } catch {}
@@ -160,9 +177,20 @@ export default async function(req) {
 
     let orgs;
     if (singleOrgId) {
+      if (!user) return Response.json({ error: 'Authentication required for manual sync' }, { status: 401 });
+      if (user.role !== 'admin') {
+        const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
+          org_id: singleOrgId,
+          user_email: user.email,
+        });
+        const canManage = memberships.some((m) => m.org_role === 'owner' || m.org_role === 'admin');
+        if (!canManage) return Response.json({ error: 'Forbidden' }, { status: 403 });
+      }
       const org = await base44.asServiceRole.entities.Organization.get(singleOrgId);
       orgs = [org];
     } else {
+      // Bulk runs are admin/system only. Unauthenticated calls may be used by Base44's scheduler,
+      // but they cannot select an arbitrary organization and every feed must already be approved.
       // Scheduled run: only paid-tier orgs with an approved feed.
       const all = await base44.asServiceRole.entities.Organization.filter(
         { careers_feed_status: 'approved' }, '-created_date', 500
