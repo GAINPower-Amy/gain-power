@@ -5,6 +5,7 @@ import { createPageUrl } from "../utils";
 import { ArrowLeft, Save, Upload } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import TrainingEditor from "../components/members/TrainingEditor";
+import WorkHistoryEditor from "../components/members/WorkHistoryEditor";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -687,18 +688,30 @@ export default function MemberProfileEdit() {
           </div>
 
           {/* Work */}
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Current Role</h2>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label>Job Title <span className="text-red-500">*</span></Label>
-                <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
-              </div>
-              <div>
-                <Label>Employer / Organization</Label>
-                <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
+          <div className="space-y-6">
+            <div className="space-y-4">
+              <h2 className="font-semibold border-b border-black/10 pb-2">Profile Headline</h2>
+              <p className="text-sm text-black/50">Choose the one title and organization you want shown directly under your name. Your complete current and past work history lives below.</p>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Headline Title <span className="text-red-500">*</span></Label>
+                  <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
+                </div>
+                <div>
+                  <Label>Headline Organization</Label>
+                  <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
+                </div>
               </div>
             </div>
+
+            {user && (
+              <WorkHistoryEditor
+                user={user}
+                profile={profile}
+                onHeadlineChange={({ current_title, current_employer }) => setProfile((prev) => ({ ...prev, current_title, current_employer }))}
+              />
+            )}
+
             <div>
               <Label>Political Skills <span className="text-black/30 font-normal">(select all that apply)</span></Label>
               <div className="flex flex-wrap gap-1.5 mt-2">
