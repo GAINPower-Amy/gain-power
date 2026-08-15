@@ -1,267 +1,292 @@
-import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom';
-import { Search, Sparkles, Plus, Building2, SlidersHorizontal, X } from 'lucide-react';
-import { base44 } from '@/api/base44Client';
-import { useAuth } from '@/lib/AuthContext';
-import { useQuery } from '@tanstack/react-query';
-import { Button } from '@/components/ui/button';
-import GigCard, { CATEGORIES } from '@/components/gigs/GigCard';
-import OrgCard from '@/components/shared/OrgCard';
-import ConsultantCategoryGrid from '@/components/directory/ConsultantCategoryGrid';
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles } from "lucide-react";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import { useQuery } from "@tanstack/react-query";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
 
-const VENDOR_ORG_TYPES = [
-  'political_consulting', 'tech_data_vendor', 'creative_media_vendor',
-  'legal_compliance_accounting', 'fundraising_vendor', 'field_organizing_vendor',
-  'training_coaching', 'other'
+const PROVIDER_MODES = [
+  { value: "organization", label: "Consultants & Firms", icon: Building2 },
+  { value: "individual", label: "Independent Consultants", icon: UserRound },
+  { value: "technology_product", label: "Technology & Tools", icon: Monitor },
 ];
+
+const AVAILABILITY_LABELS = {
+  accepting: "Accepting Clients",
+  limited: "Limited Availability",
+  paused: "Not Currently Accepting",
+};
+
+const PRICING_LABELS = {
+  retainer: "Retainer",
+  commission_percentage: "Commission",
+  hourly: "Hourly",
+  fixed_project: "Fixed Project",
+  subscription: "Subscription",
+  usage_based: "Usage Based",
+  custom_proposal: "Custom Proposal",
+  free: "Free",
+  other: "Custom Pricing",
+};
 
 export default function ServicesHub() {
   const { user } = useAuth();
-  const [mode, setMode] = useState('agencies');
-  const [search, setSearch] = useState('');
-  const [gigCategory, setGigCategory] = useState('all');
-  const [orgCategory, setOrgCategory] = useState(null);
-  const [gigSort, setGigSort] = useState('recommended');
+  const [mode, setMode] = useState("organization");
+  const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("");
+  const [availability, setAvailability] = useState("");
+  const [selectedIntro, setSelectedIntro] = useState(null);
 
-  const { data: orgs = [], isLoading: orgsLoading } = useQuery({
-    queryKey: ['services-orgs'],
-    queryFn: () => base44.entities.Organization.filter({
-      status: 'approved',
-      org_type: { $in: VENDOR_ORG_TYPES }
-    }, '-created_date', 200),
+  const { data: services = [], isLoading: servicesLoading } = useQuery({
+    queryKey: ["marketplace-provider-services"],
+    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 500),
   });
 
-  const { data: gigs = [], isLoading: gigsLoading } = useQuery({
-    queryKey: ['services-gigs'],
-    queryFn: () => base44.entities.Gig.filter({ status: 'published' }, '-created_date', 100),
+  const { data: categories = [] } = useQuery({
+    queryKey: ["marketplace-service-categories"],
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 100),
   });
 
-  const filteredOrgs = useMemo(() => {
-    let result = [...orgs];
-    if (orgCategory) result = result.filter(o => o.org_type === orgCategory);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter(o =>
-        o.org_name?.toLowerCase().includes(q) ||
-        o.tagline?.toLowerCase().includes(q) ||
-        (Array.isArray(o.tags) && o.tags.some(t => t.toLowerCase().includes(q)))
-      );
-    }
-    const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
-    result.sort((a, b) => {
-      const aTier = membershipOrder[a.membership_plan] || 0;
-      const bTier = membershipOrder[b.membership_plan] || 0;
-      if (aTier !== bTier) return bTier - aTier;
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-    });
-    return result;
-  }, [orgs, orgCategory, search]);
+  const { data: orgs = [] } = useQuery({
+    queryKey: ["marketplace-provider-orgs"],
+    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "org_name", 500),
+  });
 
-  const getMin = g => g.packages?.length ? Math.min(...g.packages.map(p => p.price || 0)) : 0;
+  const { data: people = [] } = useQuery({
+    queryKey: ["marketplace-provider-people"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "full_name", 500),
+  });
 
-  const filteredGigs = useMemo(() => {
-    let result = [...gigs];
-    if (gigCategory !== 'all') result = result.filter(g => g.category === gigCategory);
-    if (search.trim()) {
-      const q = search.toLowerCase();
-      result = result.filter(g =>
-        g.title?.toLowerCase().includes(q) ||
-        g.tags?.some(t => t.toLowerCase().includes(q)) ||
-        g.description?.toLowerCase().includes(q)
-      );
-    }
-    const isBoosted = g => g.boosted_until && new Date(g.boosted_until) > new Date() ? 1 : 0;
-    if (gigSort === 'newest') {
-      result.sort((a, b) => new Date(b.created_date) - new Date(a.created_date));
-    } else if (gigSort === 'price_low') {
-      result.sort((a, b) => getMin(a) - getMin(b));
-    } else if (gigSort === 'price_high') {
-      result.sort((a, b) => getMin(b) - getMin(a));
-    } else if (gigSort === 'rating') {
-      result.sort((a, b) => (b.rating_avg || 0) - (a.rating_avg || 0));
-    }
-    result.sort((a, b) => isBoosted(b) - isBoosted(a));
-    return result;
-  }, [gigs, gigCategory, search, gigSort]);
+  const { data: tech = [] } = useQuery({
+    queryKey: ["marketplace-provider-tech"],
+    queryFn: () => base44.entities.TechnologyProduct.filter({ status: "approved" }, "name", 500),
+  });
 
-  const handleSelectOrgCategory = (cat) => {
-    setOrgCategory(cat || null);
+  const orgMap = useMemo(() => new Map(orgs.map((org) => [org.id, org])), [orgs]);
+  const peopleMap = useMemo(() => new Map(people.map((person) => [person.user_email, person])), [people]);
+  const techMap = useMemo(() => new Map(tech.map((product) => [product.id, product])), [tech]);
+  const categoryMap = useMemo(() => new Map(categories.map((item) => [item.slug, item])), [categories]);
+
+  const providers = useMemo(() => {
+    const grouped = new Map();
+    services
+      .filter((service) => service.provider_type === mode)
+      .forEach((service) => {
+        const key = service.provider_type === "organization"
+          ? service.provider_org_id
+          : service.provider_type === "individual"
+            ? service.provider_person_email
+            : service.technology_product_id;
+        if (!key) return;
+        if (!grouped.has(key)) grouped.set(key, []);
+        grouped.get(key).push(service);
+      });
+
+    return Array.from(grouped.entries()).map(([key, providerServices]) => {
+      const provider = mode === "organization" ? orgMap.get(key) : mode === "individual" ? peopleMap.get(key) : techMap.get(key);
+      return { key, provider, services: providerServices };
+    }).filter(({ provider }) => !!provider);
+  }, [services, mode, orgMap, peopleMap, techMap]);
+
+  const filteredProviders = useMemo(() => {
+    const q = search.trim().toLowerCase();
+    return providers.map((entry) => {
+      let matchingServices = entry.services;
+      if (category) matchingServices = matchingServices.filter((service) => service.service_category_slug === category);
+      if (availability) matchingServices = matchingServices.filter((service) => service.availability_status === availability);
+      if (q) {
+        matchingServices = matchingServices.filter((service) => {
+          const categoryName = categoryMap.get(service.service_category_slug)?.name || "";
+          return service.title?.toLowerCase().includes(q) ||
+            service.description?.toLowerCase().includes(q) ||
+            categoryName.toLowerCase().includes(q) ||
+            service.provider_name?.toLowerCase().includes(q);
+        });
+      }
+      return { ...entry, matchingServices };
+    }).filter((entry) => entry.matchingServices.length > 0)
+      .sort((a, b) => {
+        const af = a.matchingServices.some((service) => service.featured) ? 1 : 0;
+        const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
+        return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
+      });
+  }, [providers, category, availability, search, categoryMap]);
+
+  const clearFilters = () => {
+    setSearch("");
+    setCategory("");
+    setAvailability("");
   };
 
+  const getProviderMeta = (entry) => {
+    if (mode === "organization") {
+      const org = entry.provider;
+      return {
+        name: org.org_name,
+        subtitle: org.tagline,
+        image: org.logo,
+        location: org.primary_location,
+        verified: org.is_verified || org.verification_status === "verified",
+        profileUrl: `/org/${org.slug || org.id}`,
+        website: org.website,
+        vendor: org,
+        ownership: [org.women_owned && "Women-Owned", org.black_owned && "Black-Owned", org.latino_owned && "Latino-Owned", org.aapi_owned && "AAPI-Owned", org.lgbtq_owned && "LGBTQ+-Owned"].filter(Boolean),
+      };
+    }
+    if (mode === "individual") {
+      const person = entry.provider;
+      return {
+        name: person.full_name,
+        subtitle: [person.current_title, person.current_employer].filter(Boolean).join(" · "),
+        image: person.headshot,
+        location: person.location,
+        verified: entry.services.some((service) => service.provider_person_email === person.user_email),
+        profileUrl: `/MemberProfileView?email=${encodeURIComponent(person.user_email)}`,
+        website: person.website,
+        vendor: { id: person.user_email, org_name: person.full_name },
+        ownership: [],
+      };
+    }
+    const product = entry.provider;
+    return {
+      name: product.name || product.product_name,
+      subtitle: product.tagline || product.description,
+      image: product.logo || product.logo_url,
+      location: null,
+      verified: !!product.is_verified,
+      profileUrl: product.id ? `/TechnologyProductDetail?id=${product.id}` : "#",
+      website: product.website || product.website_url,
+      vendor: { id: product.id, org_name: product.name || product.product_name },
+      ownership: [],
+    };
+  };
+
+  const activeModeLabel = PROVIDER_MODES.find((item) => item.value === mode)?.label || "Providers";
+
   return (
-    <div className="min-h-screen bg-white">
-      {/* Hero */}
-      <section className="relative bg-black text-white py-14 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#144fd9]/10 to-[#eb00b0]/20" />
-        <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
-          <span className="inline-flex items-center gap-2 bg-white/10 border border-white/20 rounded-full px-4 py-1.5 mb-6 text-[10px] font-bold tracking-[0.3em] uppercase text-[#12ccf7]">
-            <Sparkles className="w-3 h-3" /> Services Marketplace
-          </span>
-          <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-4">
-            Find the right services for your campaign
-          </h1>
-          <p className="text-white/60 text-lg mb-8 max-w-xl mx-auto">
-            Browse vetted agencies &amp; firms, or buy a quick gig from a movement freelancer.
-          </p>
-
-          {/* Search */}
-          <div className="relative max-w-xl mx-auto mb-6">
-            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-            <input
-              type="text"
-              value={search}
-              onChange={e => setSearch(e.target.value)}
-              placeholder={mode === 'agencies' ? "Search firms, services, tools..." : "Search gigs, skills..."}
-              className="w-full bg-white text-black pl-11 pr-10 py-3.5 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-[#12ccf7]"
-            />
-            {search && (
-              <button onClick={() => setSearch('')} className="absolute right-3 top-1/2 -translate-y-1/2">
-                <X className="w-4 h-4 text-black/30" />
-              </button>
-            )}
+    <div className="min-h-screen bg-[#f7f4ef]">
+      <section className="border-b border-[#ded8cf] bg-[#fbf7f1]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#144fd9] mb-3">GAIN Marketplace</p>
+          <div className="max-w-4xl">
+            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.04em] leading-[0.98]">Find the people, firms and tools you can hire.</h1>
+            <p className="text-base md:text-lg text-black/55 mt-5 max-w-3xl leading-relaxed">The Marketplace is for services offered to clients. An organization may work in field, data or communications without appearing here. Providers appear only when they have an active service offering.</p>
           </div>
 
-          {/* Mode Toggle */}
-          <div className="inline-flex bg-white/10 rounded-full p-1 border border-white/10">
-            <button
-              onClick={() => setMode('agencies')}
-              className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
-                mode === 'agencies' ? 'bg-white text-black shadow' : 'text-white/60 hover:text-white'
-              }`}
-            >
-              <Building2 className="w-3.5 h-3.5" /> Agencies &amp; Firms
-            </button>
-            <button
-              onClick={() => setMode('gigs')}
-              className={`px-6 py-2.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all flex items-center gap-2 ${
-                mode === 'gigs' ? 'bg-white text-black shadow' : 'text-white/60 hover:text-white'
-              }`}
-            >
-              <Sparkles className="w-3.5 h-3.5" /> Quick Gigs
-            </button>
+          <div className="flex flex-wrap gap-2 mt-8">
+            {PROVIDER_MODES.map((item) => {
+              const Icon = item.icon;
+              const active = mode === item.value;
+              return <button key={item.value} onClick={() => { setMode(item.value); clearFilters(); }} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all ${active ? "bg-black text-white border-black" : "bg-white border-[#d8d1c7] text-black/60 hover:border-black/30"}`}><Icon className="w-4 h-4" />{item.label}</button>;
+            })}
           </div>
-
-          <p className="text-white/40 text-xs mt-4">
-            {mode === 'agencies'
-              ? 'Browse firms & agencies for ongoing partnerships, RFPs, and custom projects.'
-              : 'Buy packaged services with set prices and delivery timelines — done in days.'}
-          </p>
         </div>
       </section>
 
-      {/* Content */}
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-8">
-        {mode === 'agencies' ? (
-          /* Agencies & Firms Mode */
-          <div>
-            <ConsultantCategoryGrid onSelectCategory={handleSelectOrgCategory} />
-
-            <div className="flex items-center justify-between mb-6 mt-8">
-              <p className="text-xs text-black/40">
-                {orgsLoading ? 'Loading...' : `${filteredOrgs.length} firm${filteredOrgs.length !== 1 ? 's' : ''}`}
-                {orgCategory && <span> in this category</span>}
-              </p>
-              <Link to="/DirectoryConsultants">
-                <Button variant="outline" size="sm" className="rounded-full text-xs gap-1.5">
-                  <SlidersHorizontal className="w-3.5 h-3.5" /> Advanced Filters
-                </Button>
-              </Link>
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
+        <div className="bg-[#fbf7f1] border border-[#ded8cf] rounded-[22px] p-4 md:p-5 shadow-sm mb-7">
+          <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px_220px] gap-3">
+            <div className="relative">
+              <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+              <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${activeModeLabel.toLowerCase()} by service or expertise...`} className="w-full h-[50px] pl-11 pr-4 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30" />
             </div>
+            <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
+              <option value="">All service categories</option>
+              {categories.filter((item) => !item.applies_to || item.applies_to.includes(mode)).map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
+            </select>
+            <select value={availability} onChange={(e) => setAvailability(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
+              <option value="">Any availability</option>
+              <option value="accepting">Accepting clients</option>
+              <option value="limited">Limited availability</option>
+            </select>
+          </div>
+          {(search || category || availability) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+        </div>
 
-            {orgsLoading ? (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {Array(6).fill(0).map((_, i) => (
-                  <div key={i} className="h-52 bg-black/5 rounded-2xl animate-pulse" />
-                ))}
-              </div>
-            ) : filteredOrgs.length === 0 ? (
-              <div className="text-center py-20">
-                <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-                <p className="mt-4 text-black/40">No firms found matching your search.</p>
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                {filteredOrgs.map(org => <OrgCard key={org.id} org={org} />)}
-              </div>
-            )}
+        <div className="flex items-center justify-between gap-4 mb-5">
+          <div><span className="font-semibold">{filteredProviders.length}</span> <span className="text-black/45 text-sm">{activeModeLabel.toLowerCase()}</span></div>
+          <div className="text-xs text-black/40">Marketplace results are based on active services, not organization activity tags.</div>
+        </div>
+
+        {servicesLoading ? (
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">{Array(6).fill(0).map((_, i) => <div key={i} className="h-[390px] bg-white border border-[#ded8cf] rounded-[22px] animate-pulse" />)}</div>
+        ) : filteredProviders.length === 0 ? (
+          <div className="bg-white border border-[#ded8cf] rounded-[22px] py-20 px-6 text-center">
+            <Sparkles className="w-10 h-10 text-black/15 mx-auto mb-4" />
+            <h2 className="text-xl font-semibold">No providers match yet.</h2>
+            <p className="text-sm text-black/45 mt-2 max-w-lg mx-auto">This lane only includes providers with explicit active services for hire. That keeps organizational program work separate from commercial services.</p>
           </div>
         ) : (
-          /* Quick Gigs Mode */
-          <div>
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-              <div className="flex gap-2 overflow-x-auto pb-1">
-                <button
-                  onClick={() => setGigCategory('all')}
-                  className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
-                    gigCategory === 'all' ? 'bg-black text-white' : 'bg-black/5 text-black/60 hover:bg-black/10'
-                  }`}
-                >
-                  All
-                </button>
-                {CATEGORIES.map(cat => (
-                  <button
-                    key={cat.value}
-                    onClick={() => setGigCategory(cat.value)}
-                    className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
-                      gigCategory === cat.value ? 'bg-black text-white' : 'bg-black/5 text-black/60 hover:bg-black/10'
-                    }`}
-                  >
-                    {cat.label}
-                  </button>
-                ))}
-              </div>
-              <select
-                value={gigSort}
-                onChange={e => setGigSort(e.target.value)}
-                className="text-sm border border-black/10 rounded-full px-4 py-1.5 bg-white focus:outline-none shrink-0"
-              >
-                <option value="recommended">Recommended</option>
-                <option value="newest">Newest</option>
-                <option value="price_low">Price: Low to High</option>
-                <option value="price_high">Price: High to Low</option>
-                <option value="rating">Top Rated</option>
-              </select>
-            </div>
+          <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
+            {filteredProviders.map((entry) => {
+              const meta = getProviderMeta(entry);
+              const visibleServices = entry.matchingServices.slice(0, 4);
+              const firstService = visibleServices[0];
+              const accepting = entry.matchingServices.some((service) => service.availability_status === "accepting");
+              return (
+                <article key={entry.key} className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
+                  <div className="h-24 bg-[#ece6dc] relative overflow-hidden">
+                    {mode === "organization" && entry.provider.cover_image && <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />}
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+                    {entry.matchingServices.some((service) => service.featured) && <Badge className="absolute top-3 right-3 bg-white text-black border-0">Featured</Badge>}
+                  </div>
 
-            <p className="text-xs text-black/40 mb-4">
-              {gigsLoading ? 'Loading...' : `${filteredGigs.length} gig${filteredGigs.length !== 1 ? 's' : ''}`}
-            </p>
+                  <div className="p-6 pt-0 flex flex-col flex-1">
+                    <div className="flex items-end justify-between gap-3 -mt-8 relative z-10">
+                      <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center">
+                        {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-7 h-7 text-black/20" />}
+                      </div>
+                      {accepting && <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span>}
+                    </div>
 
-            {gigsLoading ? (
-              <div className="flex items-center justify-center min-h-[40vh]">
-                <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin" />
-              </div>
-            ) : filteredGigs.length === 0 ? (
-              <div className="text-center py-20">
-                <Sparkles className="w-12 h-12 text-black/10 mx-auto" />
-                <p className="mt-4 text-black/40">No gigs found.</p>
-                {user && (
-                  <Link to="/GigCreate" className="inline-flex items-center gap-2 mt-4 bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90">
-                    <Plus className="w-4 h-4" /> Be the first — list a gig
-                  </Link>
-                )}
-              </div>
-            ) : (
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
-                {filteredGigs.map(gig => <GigCard key={gig.id} gig={gig} />)}
-              </div>
-            )}
+                    <div className="mt-4">
+                      <div className="flex items-center gap-2">
+                        <h2 className="font-serif text-[25px] leading-tight font-semibold tracking-[-0.02em]">{meta.name}</h2>
+                        {meta.verified && <ShieldCheck className="w-4 h-4 text-[#144fd9] shrink-0" />}
+                      </div>
+                      {meta.subtitle && <p className="text-sm text-black/50 mt-1.5 line-clamp-2 leading-relaxed">{meta.subtitle}</p>}
+                      <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs text-black/40">
+                        {meta.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" />{meta.location}</span>}
+                        {meta.ownership.map((label) => <span key={label}>{label}</span>)}
+                      </div>
+                    </div>
+
+                    <div className="mt-5">
+                      <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/35 mb-2">Services for hire</p>
+                      <div className="space-y-3">
+                        {visibleServices.map((service) => (
+                          <div key={service.id} className="border border-black/[0.07] rounded-xl p-3.5 bg-[#fcfbf8]">
+                            <div className="flex items-start justify-between gap-3">
+                              <div>
+                                <h3 className="text-sm font-semibold">{service.title}</h3>
+                                <p className="text-[11px] text-[#144fd9] mt-0.5">{categoryMap.get(service.service_category_slug)?.name || service.service_category_slug}</p>
+                              </div>
+                              {service.pricing_model && <span className="text-[10px] text-black/40 shrink-0">{PRICING_LABELS[service.pricing_model] || service.pricing_model}</span>}
+                            </div>
+                            {service.description && <p className="text-xs text-black/50 mt-2 line-clamp-2 leading-relaxed">{service.description}</p>}
+                          </div>
+                        ))}
+                      </div>
+                      {entry.matchingServices.length > visibleServices.length && <p className="text-xs text-black/35 mt-2">+{entry.matchingServices.length - visibleServices.length} more service{entry.matchingServices.length - visibleServices.length === 1 ? "" : "s"}</p>}
+                    </div>
+
+                    <div className="mt-auto pt-6 flex gap-2">
+                      <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider</Button></Link>
+                      {firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
+                    </div>
+                    {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
+                  </div>
+                </article>
+              );
+            })}
           </div>
         )}
-      </div>
+      </main>
 
-      {/* Sell CTA */}
-      {user && (
-        <section className="bg-black text-white py-16">
-          <div className="max-w-3xl mx-auto px-4 text-center">
-            <h2 className="text-3xl font-black uppercase tracking-tight mb-4">Have a skill? Sell it here.</h2>
-            <p className="text-white/60 mb-8">Join a marketplace of movement freelancers. Set your prices, keep 90% of every sale.</p>
-            <Link to="/GigCreate" className="inline-flex items-center gap-2 bg-[#bffa30] text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#bffa30]/90">
-              <Plus className="w-4 h-4" /> Create a Gig
-            </Link>
-          </div>
-        </section>
-      )}
+      <RequestIntroDialog isOpen={!!selectedIntro} onClose={() => setSelectedIntro(null)} vendor={selectedIntro?.vendor} service={selectedIntro?.service} user={user} />
     </div>
   );
 }
