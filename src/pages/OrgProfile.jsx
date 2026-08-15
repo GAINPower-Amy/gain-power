@@ -231,7 +231,7 @@ export default function OrgProfile() {
 
   const { data: personOrgRelationships = [] } = useQuery({
     queryKey: ["person-org-relationships", resolvedOrgId],
-    queryFn: () => base44.entities.PersonOrganizationRelationship.filter({ org_id: resolvedOrgId, is_current: true, is_public: true }, "sort_order", 100),
+    queryFn: () => base44.entities.PersonOrganizationRelationship.filter({ org_id: resolvedOrgId, is_current: true, is_public: true, is_verified: true }, "sort_order", 100),
     enabled: !!resolvedOrgId,
   });
 
