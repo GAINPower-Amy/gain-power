@@ -640,7 +640,6 @@ export default function MemberProfileEdit() {
               <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
               <Input value={alternateEmailsInput} disabled className="mt-1 rounded-lg bg-slate-50" />
               <p className="text-xs text-black/40 mt-1">Add or verify additional emails in Settings. Emails must be verified before they can be linked to your GAIN identity.</p>
-              <p className="text-xs text-black/40 mt-1">If you use multiple emails professionally, list them here to be recognizable in our system.</p>
             </div>
           </div>
 
