@@ -14,8 +14,12 @@ export default function PersonalizedFeed() {
   }, []);
 
   const { data: profiles = [] } = useQuery({
-    queryKey: ["member-profile", user?.email],
-    queryFn: () => base44.entities.MemberProfile.filter({ user_email: user.email }),
+    queryKey: ["member-profile", user?.id],
+    queryFn: async () => {
+      const r = await base44.functions.invoke('getMyMemberProfile', {});
+      const p = (r?.data || r)?.profile;
+      return p ? [p] : [];
+    },
     enabled: !!user
   });
 
