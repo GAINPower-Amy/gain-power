@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X, FileText } from "lucide-react";
 import PostCard from "../components/shared/PostCard";
+import { publicList } from "@/lib/publicContent";
 
 export default function Posts() {
   const urlParams = new URLSearchParams(window.location.search);
@@ -10,7 +11,7 @@ export default function Posts() {
 
   const { data: allPosts = [], isLoading } = useQuery({
     queryKey: ["all-posts"],
-    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 200),
+    queryFn: () => publicList("Post", { status: "published" }, "-published_at", 200),
   });
 
   const filtered = useMemo(() => {

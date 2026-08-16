@@ -5,6 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { BookOpen, GraduationCap, Play, Clock, ArrowRight, User, Calendar, ExternalLink } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import { publicList } from "@/lib/publicContent";
 
 const TABS = [
   { key: "career-advice", label: "Career Advice", icon: BookOpen },
@@ -30,7 +31,7 @@ export default function Resources() {
   const { data: events = [], isLoading: eventsLoading } = useQuery({
     queryKey: ["resources-event-replays"],
     queryFn: async () => {
-      const all = await base44.entities.Event.filter({ status: "published" }, "-start_time", 100);
+      const all = await publicList("Event", { status: "published" }, "-start_time", 100);
       const now = new Date().toISOString();
       return all.filter((e) => e.start_time && e.start_time < now && e.recording_video_url);
     },

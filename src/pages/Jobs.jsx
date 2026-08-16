@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { useNavigate, Link } from "react-router-dom";
 import { useAuthAction } from "@/hooks/useAuthAction";
 import { createPageUrl } from "../utils";
+import { publicList } from "@/lib/publicContent";
 
 import JobAlertModal from "../components/jobs/JobAlertModal";
 import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
@@ -122,7 +123,7 @@ export default function Jobs() {
 
   const { data: internalJobs = [], isLoading, isError } = useQuery({
     queryKey: ["internal-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 100),
+    queryFn: () => publicList("Job", { status: "published" }, "-created_date", 100),
     staleTime: 30000,
   });
 

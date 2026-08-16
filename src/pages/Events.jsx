@@ -9,6 +9,7 @@ import PendingEventsSection from "@/components/events/PendingEventsSection";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import EventCard from "../components/shared/EventCard";
+import { publicList } from "@/lib/publicContent";
 
 export default function Events() {
   const { user } = useAuth();
@@ -19,7 +20,7 @@ export default function Events() {
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ["all-events"],
-    queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_datetime", 200),
+    queryFn: () => publicList("Event", { status: "published" }, "start_datetime", 200),
   });
 
   const filtered = useMemo(() => {

@@ -13,6 +13,7 @@ import DirectoryOrgCard from "../components/directory/DirectoryOrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import AdBanner from "../components/shared/AdBanner";
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
+import { publicList } from "@/lib/publicContent";
 
 // Vendor/services types
 const VENDOR_TYPES = [
@@ -101,12 +102,12 @@ export default function Directory() {
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["directory-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 300),
+    queryFn: () => publicList("Organization", { status: "approved" }, "-created_date", 300),
   });
 
   const { data: publishedJobs = [] } = useQuery({
     queryKey: ["directory-published-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 500),
+    queryFn: () => publicList("Job", { status: "published" }, "-published_at", 500),
   });
 
   const { data: activeProviderServices = [] } = useQuery({
