@@ -3,7 +3,7 @@ import Stripe from 'npm:stripe@17.4.0';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const PRODUCTS = {
-  'prod_UE3Zp9fABFCoPX': { amount: 16900, name: '30-Day Standard Job Posting' },
+  'prod_UE3Zp9fABFCoPX': { amount: 15000, name: '30-Day Standard Job Posting' },
   'prod_UE3Z0iALdza4XM': { amount: 44900, name: 'Featured Job Posting' }
 };
 

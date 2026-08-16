@@ -7,7 +7,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
 const PRODUCTS = [
-  { title: "30-Day Job Posting", price: 169, stripe_id: "prod_UE3Zp9fABFCoPX", features: ["Standard 30-day listing", "Syndication to Google", "Member discounts apply automatically after credits"] },
+  { title: "30-Day Job Posting", price: 150, stripe_id: "prod_UE3Zp9fABFCoPX", features: ["Standard 30-day listing", "Syndication to Google", "Member discounts apply automatically after credits"] },
   { title: "Featured Job", price: 449, stripe_id: "prod_UE3Z0iALdza4XM", features: ["Featured placement", "Newsletter and social promotion", "Member discounts apply automatically"] }
 ];
 
