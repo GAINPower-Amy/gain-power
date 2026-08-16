@@ -82,13 +82,11 @@ export default function OnboardingWizard({ user, memberProfile, onComplete }) {
         .map(s => s.trim())
         .filter(Boolean);
 
-      if (memberProfile?.id) {
-        await base44.entities.MemberProfile.update(memberProfile.id, {
-          experience_level: experience || undefined,
-          here_to: hereTo.length > 0 ? hereTo : undefined,
-          skills: skillsArray.length > 0 ? skillsArray : undefined,
-        });
-      }
+      await base44.functions.invoke('saveMyOnboarding', {
+        experience_level: experience || undefined,
+        here_to: hereTo,
+        skills: skillsArray,
+      });
 
       localStorage.setItem('gainpower_onboarding_complete', 'true');
       setStep(STEPS.length - 1);
@@ -268,9 +266,13 @@ export default function OnboardingWizard({ user, memberProfile, onComplete }) {
           {/* Skip link */}
           {step < 3 && (
             <button
-              onClick={() => {
-                localStorage.setItem('gainpower_onboarding_complete', 'true');
-                onComplete?.();
+              onClick={async () => {
+                try {
+                  await base44.functions.invoke('saveMyOnboarding', { skip: true });
+                  onComplete?.();
+                } catch (err) {
+                  console.error('Onboarding skip error:', err);
+                }
               }}
               className="block mx-auto mt-4 text-xs text-black/30 hover:text-black/50 transition-colors font-medium"
             >
