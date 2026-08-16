@@ -30,17 +30,17 @@ export default function OrgDashboard() {
     })();
   }, []);
 
-  const { data: memberships = [] } = useQuery({
-    queryKey: ["my-memberships", user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
+  const { data: managed = [] } = useQuery({
+    queryKey: ["my-managed-organizations", user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return response?.data?.organizations || [];
+    },
     enabled: !!user,
   });
 
-  const { data: allOrgs = [] } = useQuery({
-    queryKey: ["all-orgs-for-memberships"],
-    queryFn: () => base44.entities.Organization.list("-created_date", 500),
-    enabled: memberships.length > 0,
-  });
+  const memberships = managed.map((item) => item.membership);
+  const allOrgs = managed.map((item) => item.organization);
 
   const { data: allMembers = [] } = useQuery({
     queryKey: ["all-members-for-org-dash"],
@@ -48,7 +48,7 @@ export default function OrgDashboard() {
     enabled: memberships.length > 0,
   });
 
-  const myOrgs = allOrgs.filter((o) => memberships.some((m) => m.org_id === o.id));
+  const myOrgs = allOrgs;
 
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
@@ -104,7 +104,7 @@ export default function OrgDashboard() {
                     <div className="flex items-center gap-2">
                       <h3 className="font-semibold">{org.org_name}</h3>
                       <Badge className={`text-[10px] ${STATUS_COLORS[org.status]}`}>{org.status?.replace("_", " ")}</Badge>
-                      {membership && <Badge variant="outline" className="text-[10px] border-black/10">{membership.org_role}</Badge>}
+                      {membership && <Badge variant="outline" className="text-[10px] border-black/10">{membership.org_role === "primary_admin" || membership.org_role === "owner" ? "Primary Admin" : membership.org_role}</Badge>}
                     </div>
                     {org.tagline && <p className="text-xs text-black/40 mt-0.5 line-clamp-1">{org.tagline}</p>}
                   </div>
