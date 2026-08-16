@@ -24,8 +24,8 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
     if (!trimmed || posting) return;
     setPosting(true);
     try {
-      const memberProfiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
-      const profile = memberProfiles[0];
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const profile = (mine?.data || mine)?.profile || null;
       await base44.entities.MemberPost.create({
         author_email: user.email,
         author_name: profile?.full_name || memberName,
