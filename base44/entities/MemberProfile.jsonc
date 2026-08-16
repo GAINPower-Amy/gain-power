@@ -2,6 +2,10 @@
   "name": "MemberProfile",
   "type": "object",
   "properties": {
+    "gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity id. This is the permanent profile ownership key."
+    },
     "user_email": {
       "type": "string",
       "rls": {
@@ -776,6 +780,15 @@
         }
       }
     },
+    "onboarding_complete": {
+      "type": "boolean",
+      "default": false,
+      "description": "Server-backed onboarding completion state"
+    },
+    "onboarding_completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
     "boosted_until": {
       "type": "string",
       "format": "date-time",
@@ -803,8 +816,7 @@
   },
   "required": [
     "user_email",
-    "full_name",
-    "phone_number"
+    "full_name"
   ],
   "rls": {
     "create": {
