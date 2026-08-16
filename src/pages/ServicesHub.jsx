@@ -225,7 +225,8 @@ export default function ServicesHub() {
               const meta = getProviderMeta(entry);
               const visibleServices = entry.matchingServices.slice(0, 4);
               const firstService = visibleServices[0];
-              const accepting = entry.matchingServices.some((service) => service.availability_status === "accepting");
+              const confirmed = entry.matchingServices.some((service) => service.provider_confirmation_status === "confirmed");
+              const accepting = confirmed && entry.matchingServices.some((service) => service.availability_status === "accepting");
               return (
                 <article key={entry.key} className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
                   <div className="h-24 bg-[#ece6dc] relative overflow-hidden">
@@ -239,7 +240,7 @@ export default function ServicesHub() {
                       <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center">
                         {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-7 h-7 text-black/20" />}
                       </div>
-                      {accepting && <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span>}
+                      {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1">Unclaimed Listing</span> : null}
                     </div>
 
                     <div className="mt-4">
@@ -275,8 +276,9 @@ export default function ServicesHub() {
 
                     <div className="mt-auto pt-6 flex gap-2">
                       <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider</Button></Link>
-                      {mode === "organization" && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
+                      {mode === "organization" && confirmed && firstService?.public_contact_allowed !== false && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
                     </div>
+                    {!confirmed && mode === "organization" && <p className="text-xs text-amber-800 mt-3">This listing was added by GAIN Power and has not yet been confirmed by the provider.</p>}
                     {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
                   </div>
                 </article>
