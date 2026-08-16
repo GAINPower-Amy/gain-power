@@ -18,32 +18,42 @@ Deno.serve(async (req) => {
         // Create MemberProfile when admin approves
         if (action === 'approve') {
             const existingMembers = await base44.asServiceRole.entities.MemberProfile.filter({ user_email: application.email });
+            const profileData = {
+                full_name: application.full_name,
+                phone_number: application.phone_number,
+                current_title: application.current_role,
+                current_employer: application.organization,
+                democracy_involvement: application.democracy_involvement,
+                screening_how_heard: application.how_heard,
+                linkedin_url: application.linkedin_url,
+                experience_level: application.experience_level,
+                gain_looking_for: application.gain_looking_for,
+                gain_offering: application.gain_offering,
+                skills: application.skills_text ? application.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
+                status: "approved",
+                crm_tags: application.tier === "Fast-track" ? ["domain-fast-track"] : []
+            };
+
             if (existingMembers.length === 0) {
                 await base44.asServiceRole.entities.MemberProfile.create({
                     user_email: application.email,
-                    full_name: application.full_name,
-                    phone_number: application.phone_number,
-                    current_role: application.current_role,
-                    current_employer: application.organization,
-                    democracy_involvement: application.democracy_involvement,
-                    screening_how_heard: application.how_heard,
-                    linkedin_url: application.linkedin_url,
-                    experience_level: application.experience_level,
-                    gain_looking_for: application.gain_looking_for,
-                    gain_offering: application.gain_offering,
-                    skills: application.skills_text ? application.skills_text.split(',').map(s => s.trim()).filter(Boolean) : [],
-                    status: "approved",
-                    crm_tags: application.tier === "Fast-track" ? ["domain-fast-track"] : []
+                    alternate_emails: [],
+                    onboarding_complete: false,
+                    ...profileData
                 });
-
-                await base44.asServiceRole.entities.Badge.create({
-                    user_email: application.email,
-                    badge_name: "Welcome to the Movement",
-                    category: "community_contribution",
-                    description: "Joined GAIN Power network",
-                    earned_at: new Date().toISOString()
-                });
+            } else {
+                // A real authenticated User may already have a profile shell. Approval must upgrade it,
+                // not leave the User stuck in pending_approval merely because the profile exists.
+                await base44.asServiceRole.entities.MemberProfile.update(existingMembers[0].id, profileData);
             }
+
+            await base44.asServiceRole.entities.Badge.create({
+                user_email: application.email,
+                badge_name: "Welcome to the Movement",
+                category: "community_contribution",
+                description: "Joined GAIN Power network",
+                earned_at: new Date().toISOString()
+            });
         }
 
         // Process referral if approved
@@ -108,7 +118,7 @@ Deno.serve(async (req) => {
         // Send email notification
         const subject = action === 'approve' ? 'Your GAIN Power Application has been Approved!' : 'Update on your GAIN Power Application';
         const body = action === 'approve' ? 
-            `Hi ${application.full_name},\n\nGreat news! Your application to join GAIN Power has been approved. You can now log in to the platform and start connecting.\n\nBest,\nThe GAIN Power Team` :
+            `Hi ${application.full_name},\n\nGreat news! Your application to join GAIN Power has been approved. If you already created your GAIN Power login, sign in and your approved member profile will be connected automatically. If you have not created a login yet, complete registration using this email address.\n\nBest,\nThe GAIN Power Team` :
             `Hi ${application.full_name},\n\nThank you for applying to GAIN Power. Unfortunately, we are unable to approve your application at this time.\n\nBest,\nThe GAIN Power Team`;
 
         await base44.asServiceRole.integrations.Core.SendEmail({
