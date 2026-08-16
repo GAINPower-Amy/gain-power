@@ -23,7 +23,8 @@ export default function PostDetail() {
   useEffect(() => {
     base44.auth.me().then(async (me) => {
       setCurrentUser(me);
-      const mp = await base44.entities.MemberProfile.filter({ user_email: me.email });
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const mp = (mine?.data || mine)?.profile ? [(mine?.data || mine).profile] : [];
       setMyProfile(mp[0] || null);
     }).catch(() => {});
   }, []);
