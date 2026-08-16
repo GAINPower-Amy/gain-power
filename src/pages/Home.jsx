@@ -92,9 +92,6 @@ export default function Home() {
   // Check if onboarding should show for authenticated users
   useEffect(() => {
     (async () => {
-      const onboardingDone = localStorage.getItem('gainpower_onboarding_complete');
-      if (onboardingDone) return;
-
       const authCheck = await base44.auth.isAuthenticated();
       if (!authCheck) return;
 
