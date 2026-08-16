@@ -12,6 +12,7 @@ export const AuthProvider = ({ children }) => {
   const [isLoadingPublicSettings, setIsLoadingPublicSettings] = useState(true);
   const [authError, setAuthError] = useState(null);
   const [appPublicSettings, setAppPublicSettings] = useState(null); // Contains only { id, public_settings }
+  const [gainAccount, setGainAccount] = useState(null);
 
   useEffect(() => {
     checkAppState();
@@ -94,6 +95,20 @@ export const AuthProvider = ({ children }) => {
       const currentUser = await base44.auth.me();
       setUser(currentUser);
       setIsAuthenticated(true);
+
+      // Every authenticated session is reconciled to one permanent GAIN identity.
+      // Email is a credential/contact method, never the permanent identity key.
+      try {
+        const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
+        setGainAccount(reconciled?.data || reconciled || null);
+      } catch (identityError) {
+        console.error('GAIN identity reconciliation failed:', identityError);
+        setGainAccount(null);
+        setAuthError({
+          type: 'identity_reconciliation_failed',
+          message: identityError?.response?.data?.error || 'We could not connect your login to your GAIN identity.'
+        });
+      }
       setIsLoadingAuth(false);
     } catch (error) {
       console.error('User auth check failed:', error);
@@ -112,6 +127,7 @@ export const AuthProvider = ({ children }) => {
 
   const logout = (shouldRedirect = true) => {
     setUser(null);
+    setGainAccount(null);
     setIsAuthenticated(false);
     
     if (shouldRedirect) {
@@ -136,6 +152,7 @@ export const AuthProvider = ({ children }) => {
       isLoadingPublicSettings,
       authError,
       appPublicSettings,
+      gainAccount,
       logout,
       navigateToLogin,
       checkAppState
