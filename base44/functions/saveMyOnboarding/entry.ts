@@ -7,12 +7,11 @@ Deno.serve(async (req) => {
     if (!user?.id || !user?.email) return Response.json({ error: 'Authentication required' }, { status: 401 });
 
     const { experience_level, here_to, skills, skip = false } = await req.json();
-    const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
-    const payload = reconciled?.data || reconciled;
-    const gainId = payload?.identity?.gain_id;
-    if (!gainId) return Response.json({ error: 'Could not resolve your GAIN identity' }, { status: 409 });
+    const identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+    const identity = identities[0] || (await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id }))[0];
+    if (!identity?.gain_id) return Response.json({ error: 'Could not resolve your GAIN identity' }, { status: 409 });
 
-    const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: gainId });
+    const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: identity.gain_id });
     const profile = profiles[0];
     if (!profile) return Response.json({ error: 'Member profile was not created' }, { status: 409 });
 
