@@ -1,0 +1,50 @@
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+
+const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
+
+Deno.serve(async (req) => {
+  try {
+    const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user?.id) return Response.json({ error: 'Authentication required' }, { status: 401 });
+
+    let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+    if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+    const identity = identities[0];
+    if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+
+    const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ gain_id: identity.gain_id });
+    const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ auth_user_ids: user.id });
+    const byEmail = user.email ? await base44.asServiceRole.entities.OrgMembership.filter({ user_email: normalize(user.email) }) : [];
+
+    const deduped = new Map<string, any>();
+    [...byGain, ...byAuth, ...byEmail].forEach((m: any) => deduped.set(m.id, m));
+    const memberships = Array.from(deduped.values());
+
+    // Backfill legacy membership rows to the canonical identity during normal use.
+    for (const membership of memberships) {
+      const patch: Record<string, unknown> = {};
+      if (membership.gain_id !== identity.gain_id) patch.gain_id = identity.gain_id;
+      const authIds = Array.from(new Set([...(membership.auth_user_ids || []), ...(identity.auth_user_ids || []), user.id].filter(Boolean)));
+      if (JSON.stringify(authIds) !== JSON.stringify(membership.auth_user_ids || [])) patch.auth_user_ids = authIds;
+      if (membership.org_role === 'owner') patch.org_role = 'primary_admin';
+      if (Object.keys(patch).length) await base44.asServiceRole.entities.OrgMembership.update(membership.id, patch);
+      Object.assign(membership, patch);
+    }
+
+    const organizations = [];
+    for (const membership of memberships) {
+      const org = await base44.asServiceRole.entities.Organization.get(membership.org_id).catch(() => null);
+      if (org) organizations.push({ organization: org, membership });
+    }
+
+    return Response.json({
+      success: true,
+      identity: { gain_id: identity.gain_id },
+      organizations,
+    });
+  } catch (error) {
+    console.error('getMyOrganizations error:', error);
+    return Response.json({ error: error?.message || 'Unable to load organizations' }, { status: 500 });
+  }
+});
