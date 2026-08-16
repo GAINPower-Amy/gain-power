@@ -14,8 +14,8 @@ export default function MemberPostCard({ post, currentUser }) {
 
   useEffect(() => {
     if (currentUser?.email) {
-      base44.entities.MemberProfile.filter({ user_email: currentUser.email })
-        .then((r) => setMyProfile(r[0] || null));
+      base44.functions.invoke('getMyMemberProfile', {})
+        .then((r) => setMyProfile((r?.data || r)?.profile || null));
     }
   }, [currentUser?.email]);
 
