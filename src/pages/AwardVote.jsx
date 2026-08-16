@@ -23,8 +23,8 @@ export default function AwardVote() {
   useEffect(() => {
     base44.auth.me().then(async (u) => {
       setUser(u);
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: u.email });
-      setMemberProfile(profiles[0] || null);
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      setMemberProfile((mine?.data || mine)?.profile || null);
     }).catch(() => base44.auth.redirectToLogin(window.location.href));
   }, []);
 
