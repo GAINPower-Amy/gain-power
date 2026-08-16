@@ -16,12 +16,15 @@ export default function ForYouSection() {
   }, []);
 
   const { data: profileData } = useQuery({
-    queryKey: ["member-profile", user?.email],
-    queryFn: () => base44.entities.MemberProfile.filter({ user_email: user.email }),
-    enabled: !!user?.email
+    queryKey: ["member-profile", user?.id],
+    queryFn: async () => {
+      const r = await base44.functions.invoke('getMyMemberProfile', {});
+      return r?.data || r;
+    },
+    enabled: !!user?.id
   });
 
-  const profile = profileData?.[0];
+  const profile = profileData?.profile;
 
   const { data: allJobs = [] } = useQuery({
     queryKey: ["foryou-jobs"],
