@@ -24,10 +24,9 @@ export default function LearningDashboard() {
       const me = await base44.auth.me();
       setUser(me);
 
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
-      if (profiles.length > 0) {
-        setMemberProfile(profiles[0]);
-      }
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const profile = (mine?.data || mine)?.profile;
+      if (profile) setMemberProfile(profile);
     })();
   }, []);
 
