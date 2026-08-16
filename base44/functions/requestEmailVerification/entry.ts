@@ -20,7 +20,16 @@ Deno.serve(async (req) => {
       return Response.json({ error: "Enter a valid email address" }, { status: 400 });
     }
 
-    const existing = await base44.asServiceRole.entities.VerifiedEmail.filter({ account_email: account, email: target });
+    const identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+    const identity = identities[0] || (await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id }))[0];
+    if (!identity?.gain_id) return Response.json({ error: "Your GAIN identity is not initialized yet. Please refresh and try again." }, { status: 409 });
+
+    const claimed = await base44.asServiceRole.entities.VerifiedEmail.filter({ email: target, status: "verified" });
+    if (claimed.some((r) => r.gain_id && r.gain_id !== identity.gain_id)) {
+      return Response.json({ error: "That email is already verified on another GAIN account" }, { status: 409 });
+    }
+
+    const existing = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, email: target });
     if (existing[0]?.status === "verified") return Response.json({ success: true, already_verified: true });
     if (existing[0]?.last_sent_at && Date.now() - new Date(existing[0].last_sent_at).getTime() < 60000) {
       return Response.json({ error: "Please wait one minute before requesting another code" }, { status: 429 });
@@ -30,6 +39,7 @@ Deno.serve(async (req) => {
     const now = new Date();
     const data = {
       user_id: user.id,
+      gain_id: identity.gain_id,
       account_email: account,
       email: target,
       status: "pending",
