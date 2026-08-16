@@ -75,12 +75,15 @@ export default function MembershipManagement() {
     base44.auth.me().then(setUser).catch(() => base44.auth.redirectToLogin());
   }, []);
 
-  const { data: profiles = [] } = useQuery({
-    queryKey: ["myProfile", user?.email],
-    queryFn: () => base44.entities.MemberProfile.filter({ user_email: user.email }),
+  const { data: myProfileData } = useQuery({
+    queryKey: ["myProfile", user?.id],
+    queryFn: async () => {
+      const r = await base44.functions.invoke('getMyMemberProfile', {});
+      return r?.data || r;
+    },
     enabled: !!user,
   });
-  const profile = profiles[0];
+  const profile = myProfileData?.profile;
 
   const { data: billingHistory = [] } = useQuery({
     queryKey: ["billingHistory", user?.email],
@@ -108,12 +111,8 @@ export default function MembershipManagement() {
         notes: `Plan changed to ${PLAN_LABELS[planId]}`,
       });
 
-      if (profile) {
-        await base44.entities.MemberProfile.update(profile.id, {
-          membership_plan: planId,
-          membership_expires_at: expiresAt,
-        });
-      }
+      // Membership entitlement changes should be controlled by billing/admin logic,
+      // not by direct client-side profile writes. The MembershipRecord remains the ledger.
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["myProfile", user?.email]);
