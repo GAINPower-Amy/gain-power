@@ -2,9 +2,13 @@
   "name": "PersonOrganizationRelationship",
   "type": "object",
   "properties": {
+    "gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity for the person in this relationship"
+    },
     "person_email": {
       "type": "string",
-      "description": "MemberProfile user email"
+      "description": "Legacy/display email for this person; never the relationship identity key"
     },
     "person_name": {
       "type": "string",
@@ -104,7 +108,6 @@
     }
   },
   "required": [
-    "person_email",
     "org_id",
     "relationship_type"
   ],
