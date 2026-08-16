@@ -26,10 +26,12 @@ export default function AIMatchmaker({ user }) {
   const [error, setError] = useState(null);
 
   const { data: profile } = useQuery({
-    queryKey: ["member-profile", user?.email],
-    queryFn: () => base44.entities.MemberProfile.filter({ user_email: user.email }),
+    queryKey: ["member-profile", user?.id],
+    queryFn: async () => {
+      const r = await base44.functions.invoke('getMyMemberProfile', {});
+      return (r?.data || r)?.profile || null;
+    },
     enabled: !!user,
-    select: (data) => data[0],
   });
 
   const { data: orgs = [] } = useQuery({
