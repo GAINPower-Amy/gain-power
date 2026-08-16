@@ -102,30 +102,22 @@ Write in HTML format using <p>, <ul>, <li> tags. Keep it concise and inclusive. 
 
     if (form.status === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
-    }
-
-    if (form.status === "published" && !editing) {
-      if (credits <= 0) { toast.error("No job post credits. Purchase a job post first."); return; }
-      data.published_at = new Date().toISOString();
-      data.expires_at = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      // Publishing always requires a paid credit (membership or à la carte). The server-side
+      // automation consumes the credit on publish; this guard gives immediate feedback.
+      if (credits <= 0) { toast.error("No job post credits. Purchase a job post or a membership to publish."); return; }
+      if (!editing) {
+        data.published_at = new Date().toISOString();
+        data.expires_at = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+      }
     }
 
     if (editing) {
       await base44.entities.Job.update(editing, data);
       toast.success("Updated");
     } else {
-      const createdJob = await base44.entities.Job.create(data);
-      if (form.status === "published") {
-        try {
-          await base44.functions.invoke("consumeJobPostCredit", {
-            org_id: orgId,
-            job_id: createdJob.id
-          });
-        } catch (error) {
-          await base44.entities.Job.delete(createdJob.id).catch(() => {});
-          throw error;
-        }
-      }
+      // Credit consumption is enforced server-side by the enforceJobPublishCredit automation
+      // on transition to published, so no client-side consume call is needed here.
+      await base44.entities.Job.create(data);
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
