@@ -28,7 +28,8 @@ export default function Referral() {
   const [redeeming, setRedeeming] = useState(false);
 
   const loadProfile = async (me) => {
-    const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
+    const mine = await base44.functions.invoke('getMyMemberProfile', {});
+    const profiles = (mine?.data || mine)?.profile ? [(mine?.data || mine).profile] : [];
     setProfile(profiles[0] || null);
   };
 
