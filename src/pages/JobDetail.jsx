@@ -73,8 +73,8 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
   const { data: memberProfile } = useQuery({
     queryKey: ["memberProfile", user?.email],
     queryFn: async () => {
-      const r = await base44.entities.MemberProfile.filter({ user_email: user.email });
-      return r[0];
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      return (mine?.data || mine)?.profile || null;
     },
     enabled: !!user,
   });
