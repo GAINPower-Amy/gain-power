@@ -15,10 +15,12 @@ Deno.serve(async (req) => {
 
     const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ gain_id: identity.gain_id });
     const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ auth_user_ids: user.id });
-    const byEmail = user.email ? await base44.asServiceRole.entities.OrgMembership.filter({ user_email: normalize(user.email) }) : [];
+    const verifiedEmails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+    const identityEmails = Array.from(new Set([identity.user_email, user.email, ...verifiedEmails.map((v: any) => v.email)].map(normalize).filter(Boolean)));
+    const byEmailGroups = await Promise.all(identityEmails.map((email) => base44.asServiceRole.entities.OrgMembership.filter({ user_email: email })));
 
     const deduped = new Map<string, any>();
-    [...byGain, ...byAuth, ...byEmail].forEach((m: any) => deduped.set(m.id, m));
+    [...byGain, ...byAuth, ...byEmailGroups.flat()].forEach((m: any) => deduped.set(m.id, m));
     const memberships = Array.from(deduped.values());
 
     // Backfill legacy membership rows to the canonical identity during normal use.
