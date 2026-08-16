@@ -101,13 +101,14 @@ export default function Home() {
       const user = await base44.auth.me();
       if (!user) return;
 
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
-      const profile = profiles[0];
+      const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
+      const payload = reconciled?.data || reconciled;
+      const profile = payload?.profile || null;
 
-      // Show onboarding if no profile or profile is missing key info
-      if (!profile || !profile.experience_level || !profile.skills?.length || !profile.here_to?.length) {
+      // Server-backed onboarding state is authoritative. localStorage is only a convenience cache.
+      if (!profile?.onboarding_complete) {
         setOnboardingUser(user);
-        setOnboardingProfile(profile || null);
+        setOnboardingProfile(profile);
         setShowOnboarding(true);
       } else {
         localStorage.setItem('gainpower_onboarding_complete', 'true');
