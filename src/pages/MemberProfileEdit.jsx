@@ -285,9 +285,9 @@ export default function MemberProfileEdit() {
       setUser(me);
       setProfile((p) => ({ ...p, full_name: me.full_name || "" }));
 
-      const existing = await base44.entities.MemberProfile.filter({ user_email: me.email });
-      if (existing[0]) {
-        const ep = existing[0];
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const ep = (mine?.data || mine)?.profile;
+      if (ep) {
         setExistingProfile(ep);
         setScreening({
           screening_how_you_work: ep.screening_how_you_work || "",
@@ -403,22 +403,14 @@ export default function MemberProfileEdit() {
 
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
-    const alternate_emails = alternateEmailsInput.split(",").map((e) => e.trim()).filter(Boolean);
     const data = {
       ...profile,
       ...screening,
-      skills,
-      alternate_emails,
-      user_email: user.email
+      skills
     };
 
-    if (existingProfile) {
-      await base44.entities.MemberProfile.update(existingProfile.id, data);
-      toast.success("Profile updated");
-    } else {
-      await base44.entities.MemberProfile.create(data);
-      toast.success("Profile submitted for review! You'll be notified once approved.");
-    }
+    await base44.functions.invoke('updateMyMemberProfile', data);
+    toast.success(existingProfile ? "Profile updated" : "Profile saved");
 
     const { score } = calculateProfileCompletion(data);
     if (score === 100) {
@@ -646,7 +638,8 @@ export default function MemberProfileEdit() {
             </div>
             <div>
               <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-              <Input value={alternateEmailsInput} onChange={(e) => setAlternateEmailsInput(e.target.value)} placeholder="e.g. amy@gainpower.org, amy@apcampaigns.com" className="mt-1 rounded-lg" />
+              <Input value={alternateEmailsInput} disabled className="mt-1 rounded-lg bg-slate-50" />
+              <p className="text-xs text-black/40 mt-1">Add or verify additional emails in Settings. Emails must be verified before they can be linked to your GAIN identity.</p>
               <p className="text-xs text-black/40 mt-1">If you use multiple emails professionally, list them here to be recognizable in our system.</p>
             </div>
           </div>
