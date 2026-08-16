@@ -20,8 +20,14 @@ Deno.serve(async (req) => {
     const accountEmail = normalize(user.email);
     if (!orgId || !claimEmail) return Response.json({ error: "Organization and verified email are required" }, { status: 400 });
 
-    const verified = await base44.asServiceRole.entities.VerifiedEmail.filter({ account_email: accountEmail, email: claimEmail, status: "verified" });
-    const isPrimary = claimEmail === accountEmail;
+    let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+    if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+    const identity = identities[0];
+    if (!identity?.gain_id) return Response.json({ error: "GAIN identity not initialized" }, { status: 409 });
+
+    const verified = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, email: claimEmail, status: "verified" });
+    const currentLoginRows = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, email: accountEmail, status: "verified" });
+    const isPrimary = claimEmail === accountEmail && currentLoginRows.length > 0;
     if (!isPrimary && !verified[0]) return Response.json({ error: "Verify this email in Settings before using it for a claim" }, { status: 403 });
 
     const org = await base44.asServiceRole.entities.Organization.get(orgId);
@@ -29,7 +35,7 @@ Deno.serve(async (req) => {
     if (org.is_verified || org.claim_status === "approved") return Response.json({ error: "This organization is already verified" }, { status: 409 });
 
     const duplicate = await base44.asServiceRole.entities.OrganizationClaim.filter({
-      org_id: orgId, claimant_user_id: user.id, status: "pending"
+      org_id: orgId, claimant_gain_id: identity.gain_id, status: "pending"
     });
     if (duplicate[0]) return Response.json({ error: "You already have a pending claim for this organization" }, { status: 409 });
 
@@ -46,6 +52,7 @@ Deno.serve(async (req) => {
       org_id: orgId,
       org_name: org.org_name,
       claimant_user_id: user.id,
+      claimant_gain_id: identity.gain_id,
       claimant_account_email: accountEmail,
       claim_email: claimEmail,
       email_verified: true,
