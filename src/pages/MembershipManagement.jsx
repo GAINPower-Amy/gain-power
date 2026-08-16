@@ -111,8 +111,12 @@ export default function MembershipManagement() {
         notes: `Plan changed to ${PLAN_LABELS[planId]}`,
       });
 
-      // Membership entitlement changes should be controlled by billing/admin logic,
-      // not by direct client-side profile writes. The MembershipRecord remains the ledger.
+      if (profile) {
+        await base44.entities.MemberProfile.update(profile.id, {
+          membership_plan: planId,
+          membership_expires_at: expiresAt,
+        });
+      }
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["myProfile", user?.email]);
