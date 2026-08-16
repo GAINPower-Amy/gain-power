@@ -23,8 +23,10 @@ export default function UserSettings() {
 
   useEffect(() => { loadUser(); }, []);
 
-  const loadEmails = async (accountEmail) => {
-    const records = await base44.entities.VerifiedEmail.filter({ account_email: normalize(accountEmail) }, "-created_date", 50);
+  const loadEmails = async (gainId, accountEmail) => {
+    const records = gainId
+      ? await base44.entities.VerifiedEmail.filter({ gain_id: gainId }, "-created_date", 50)
+      : await base44.entities.VerifiedEmail.filter({ account_email: normalize(accountEmail) }, "-created_date", 50);
     setEmails(records || []);
   };
 
@@ -37,7 +39,9 @@ export default function UserSettings() {
         notify_new_applicant: me.notify_new_applicant ?? true,
         notify_messages: me.notify_messages ?? true, notify_marketing: me.notify_marketing ?? false
       });
-      await loadEmails(me.email);
+      const reconciled = await base44.functions.invoke("reconcileUserIdentity", {});
+      const payload = reconciled?.data || reconciled;
+      await loadEmails(payload?.identity?.gain_id, me.email);
     } catch { toast.error("Failed to load user data"); }
     finally { setLoading(false); }
   };
@@ -57,7 +61,9 @@ export default function UserSettings() {
       const response = await base44.functions.invoke("requestEmailVerification", { email: target });
       if (response.data.already_verified) toast.success("That email is already verified.");
       else { setVerifyingEmail(target); setCode(""); toast.success(`Verification code sent to ${target}`); }
-      await loadEmails(user.email);
+      const reconciled = await base44.functions.invoke("reconcileUserIdentity", {});
+      const payload = reconciled?.data || reconciled;
+      await loadEmails(payload?.identity?.gain_id, user.email);
     } catch (error) { toast.error(error?.response?.data?.error || "Could not send verification code"); }
     finally { setEmailBusy(false); }
   };
@@ -66,9 +72,11 @@ export default function UserSettings() {
     setEmailBusy(true);
     try {
       await base44.functions.invoke("confirmEmailVerification", { email: verifyingEmail, code });
-      toast.success("Email verified. You can now use it for organization claims.");
+      toast.success("Email verified and linked to your GAIN identity.");
       setNewEmail(""); setVerifyingEmail(""); setCode("");
-      await loadEmails(user.email);
+      const reconciled = await base44.functions.invoke("reconcileUserIdentity", {});
+      const payload = reconciled?.data || reconciled;
+      await loadEmails(payload?.identity?.gain_id, user.email);
     } catch (error) { toast.error(error?.response?.data?.error || "Could not verify that code"); }
     finally { setEmailBusy(false); }
   };
@@ -82,7 +90,7 @@ export default function UserSettings() {
       <Card>
         <CardHeader><CardTitle>Account Details</CardTitle><CardDescription>Update your personal information</CardDescription></CardHeader>
         <CardContent className="space-y-4">
-          <div className="space-y-2"><Label htmlFor="email">Primary sign-in email</Label><Input id="email" value={user?.email || ""} disabled className="bg-slate-50 text-slate-500 cursor-not-allowed" /><p className="text-xs text-slate-400">Security and account notices are sent here. Secondary emails are not login aliases.</p></div>
+          <div className="space-y-2"><Label htmlFor="email">Primary sign-in email</Label><Input id="email" value={user?.email || ""} disabled className="bg-slate-50 text-slate-500 cursor-not-allowed" /><p className="text-xs text-slate-400">This is your current Base44 sign-in address. Verified addresses below are linked to the same permanent GAIN identity, so multiple sign-in accounts can resolve to one profile.</p></div>
           <div className="space-y-2"><Label htmlFor="full_name">Full Name</Label><Input id="full_name" value={formData.full_name} onChange={(e) => setFormData({ ...formData, full_name: e.target.value })} required /></div>
           <div className="space-y-2"><Label htmlFor="phone">Phone Number</Label><Input id="phone" value={formData.phone} onChange={(e) => setFormData({ ...formData, phone: e.target.value })} placeholder="+1 (555) 000-0000" /></div>
           <div className="space-y-2"><Label htmlFor="company">Company / Organization</Label><Input id="company" value={formData.company} onChange={(e) => setFormData({ ...formData, company: e.target.value })} placeholder="Where do you work?" /></div>
@@ -90,7 +98,7 @@ export default function UserSettings() {
       </Card>
 
       <Card>
-        <CardHeader><CardTitle className="flex items-center gap-2"><Mail className="w-5 h-5" />Verified Email Identities</CardTitle><CardDescription>Add multiple addresses you control for affiliations and organization claims. Verification never grants organization access automatically.</CardDescription></CardHeader>
+        <CardHeader><CardTitle className="flex items-center gap-2"><Mail className="w-5 h-5" />Verified Email Identities</CardTitle><CardDescription>Add multiple addresses you control. GAIN links verified addresses to one permanent identity and one member profile; verification never grants organization access automatically.</CardDescription></CardHeader>
         <CardContent className="space-y-4">
           <div className="flex items-center gap-3 rounded-lg border p-3"><CheckCircle2 className="w-5 h-5 text-green-600" /><div><p className="font-medium text-sm">{user.email}</p><p className="text-xs text-slate-500">Primary account email</p></div></div>
           {emails.map((item) => <div key={item.id} className="flex items-center gap-3 rounded-lg border p-3">
