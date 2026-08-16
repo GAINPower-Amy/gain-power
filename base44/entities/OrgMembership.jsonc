@@ -10,17 +10,31 @@
     "org_id": {
       "type": "string"
     },
+    "gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity that holds this organization management permission"
+    },
+    "auth_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Cached authentication user IDs for this GAIN identity; used only as an authorization bridge"
+    },
     "user_email": {
-      "type": "string"
+      "type": "string",
+      "description": "Legacy/contact email retained for migration and display; never the ownership key"
     },
     "org_role": {
       "type": "string",
       "enum": [
-        "owner",
+        "primary_admin",
         "admin",
-        "editor"
+        "editor",
+        "owner"
       ],
       "default": "editor",
+      "description": "Organization management permission. owner is legacy and should be migrated to primary_admin.",
       "rls": {
         "write": {
           "$or": [
@@ -30,8 +44,26 @@
                   "$query": {
                     "collection": "OrgMembership",
                     "filter": {
-                      "data.user_email": "{{user.email}}",
-                      "data.org_role": "owner"
+                      "$or": [
+                        {
+                          "data.auth_user_ids": "{{user.id}}",
+                          "data.org_role": {
+                            "$in": [
+                              "primary_admin",
+                              "owner"
+                            ]
+                          }
+                        },
+                        {
+                          "data.user_email": "{{user.email}}",
+                          "data.org_role": {
+                            "$in": [
+                              "primary_admin",
+                              "owner"
+                            ]
+                          }
+                        }
+                      ]
                     }
                   },
                   "field": "data.org_id"
@@ -53,8 +85,7 @@
     }
   },
   "required": [
-    "org_id",
-    "user_email"
+    "org_id"
   ],
   "rls": {
     "create": {
@@ -83,6 +114,9 @@
     "read": {
       "$or": [
         {
+          "data.auth_user_ids": "{{user.id}}"
+        },
+        {
           "data.user_email": "{{user.email}}"
         },
         {
@@ -91,13 +125,26 @@
               "$query": {
                 "collection": "OrgMembership",
                 "filter": {
-                  "data.user_email": "{{user.email}}",
                   "$or": [
                     {
-                      "data.org_role": "owner"
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     },
                     {
-                      "data.org_role": "admin"
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     }
                   ]
                 }
@@ -121,13 +168,26 @@
               "$query": {
                 "collection": "OrgMembership",
                 "filter": {
-                  "data.user_email": "{{user.email}}",
                   "$or": [
                     {
-                      "data.org_role": "owner"
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     },
                     {
-                      "data.org_role": "admin"
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     }
                   ]
                 }
@@ -151,13 +211,26 @@
               "$query": {
                 "collection": "OrgMembership",
                 "filter": {
-                  "data.user_email": "{{user.email}}",
                   "$or": [
                     {
-                      "data.org_role": "owner"
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     },
                     {
-                      "data.org_role": "admin"
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     }
                   ]
                 }
