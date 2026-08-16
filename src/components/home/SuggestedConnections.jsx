@@ -15,12 +15,15 @@ export default function SuggestedConnections() {
   }, []);
 
   const { data: profileData } = useQuery({
-    queryKey: ["my-profile", user?.email],
-    queryFn: () => base44.entities.MemberProfile.filter({ user_email: user.email }),
-    enabled: !!user?.email
+    queryKey: ["my-profile", user?.id],
+    queryFn: async () => {
+      const r = await base44.functions.invoke('getMyMemberProfile', {});
+      return r?.data || r;
+    },
+    enabled: !!user?.id
   });
 
-  const currentUserProfile = profileData?.[0];
+  const currentUserProfile = profileData?.profile;
 
   const { data: allMembers = [] } = useQuery({
     queryKey: ["all-members"],
