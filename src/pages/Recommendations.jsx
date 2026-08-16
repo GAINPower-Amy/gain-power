@@ -119,7 +119,8 @@ export default function Recommendations() {
       if (!auth) return base44.auth.redirectToLogin();
       base44.auth.me().then(async me => {
         setUser(me);
-        const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
+        const mine = await base44.functions.invoke('getMyMemberProfile', {});
+        const profiles = (mine?.data || mine)?.profile ? [(mine?.data || mine).profile] : [];
         setMyProfile(profiles[0] || null);
       });
     });
