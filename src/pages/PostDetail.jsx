@@ -10,6 +10,7 @@ import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import PageMeta from "../components/shared/PageMeta";
 import CommentsThread from "../components/feed/CommentsThread";
 import ShareButton from "../components/shared/ShareButton";
+import { publicList } from "@/lib/publicContent";
 
 export default function PostDetail() {
   const { id: paramId } = useParams();
@@ -31,10 +32,20 @@ export default function PostDetail() {
     queryKey: ["post", postId || postSlug],
     queryFn: async () => {
       const filter = postSlug ? { slug: postSlug } : null;
-      let r = filter ? await base44.entities.Post.filter(filter) : [];
+      // Public pipe first — works for logged-out visitors (published posts only)
+      let r = filter ? await publicList("Post", filter) : [];
       if (!r.length && postId) {
-        r = await base44.entities.Post.filter({ slug: postId });
-        if (!r.length) r = await base44.entities.Post.filter({ id: postId });
+        r = await publicList("Post", { slug: postId });
+        if (!r.length) r = await publicList("Post", { id: postId });
+      }
+      // Fallback for owners/admins previewing drafts (RLS allows their own records)
+      if (!r.length) {
+        let d = filter ? await base44.entities.Post.filter(filter) : [];
+        if (!d.length && postId) {
+          d = await base44.entities.Post.filter({ slug: postId });
+          if (!d.length) d = await base44.entities.Post.filter({ id: postId });
+        }
+        r = d;
       }
       return r[0];
     },

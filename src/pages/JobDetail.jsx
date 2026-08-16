@@ -17,6 +17,7 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import VideoInput from "../components/shared/VideoInput";
+import { publicList } from "@/lib/publicContent";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -103,11 +104,16 @@ Provide 3 brief, actionable suggestions on how the candidate can improve their p
       const identifier = jobId || jobSlug;
       // Try by slug first
       if (identifier) {
-        const bySlug = await base44.entities.Job.filter({ slug: identifier });
+        // Public pipe first — works for logged-out visitors (published jobs only)
+        const bySlug = await publicList("Job", { slug: identifier });
         if (bySlug[0]) return bySlug[0];
-        // Fall back to id lookup
-        const byId = await base44.entities.Job.filter({ id: identifier });
+        const byId = await publicList("Job", { id: identifier });
         if (byId[0]) return byId[0];
+        // Fallback for owners/admins previewing drafts (RLS allows their own records)
+        const dSlug = await base44.entities.Job.filter({ slug: identifier });
+        if (dSlug[0]) return dSlug[0];
+        const dId = await base44.entities.Job.filter({ id: identifier });
+        if (dId[0]) return dId[0];
       }
       return null;
     },

@@ -37,6 +37,7 @@ import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import OrgGigsTab from "@/components/org/OrgGigsTab";
+import { publicList } from "@/lib/publicContent";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -117,16 +118,28 @@ export default function OrgProfile() {
   const { data: org, isLoading } = useQuery({
     queryKey: ["org", slug, orgId],
     queryFn: async () => {
-      // Try slug first, fallback to id
+      // Try slug first, fallback to id — via the public pipe (works for logged-out visitors)
       let orgs = [];
       if (slug && slug !== "OrgProfile") {
-        orgs = await base44.entities.Organization.filter({ slug });
+        orgs = await publicList("Organization", { slug });
         if (orgs.length === 0) {
-          orgs = await base44.entities.Organization.filter({ id: slug });
+          orgs = await publicList("Organization", { id: slug });
         }
       }
       if (orgs.length === 0 && orgId) {
-        orgs = await base44.entities.Organization.filter({ id: orgId });
+        orgs = await publicList("Organization", { id: orgId });
+      }
+      // Fallback for owners/admins previewing non-approved orgs (RLS allows their own records)
+      if (orgs.length === 0) {
+        if (slug && slug !== "OrgProfile") {
+          let d = await base44.entities.Organization.filter({ slug });
+          if (!d.length) d = await base44.entities.Organization.filter({ id: slug });
+          if (d.length) orgs = d;
+        }
+        if (orgs.length === 0 && orgId) {
+          const d = await base44.entities.Organization.filter({ id: orgId });
+          if (d.length) orgs = d;
+        }
       }
       return orgs[0];
     },
@@ -187,7 +200,7 @@ export default function OrgProfile() {
         ]
       };
       const [orgPosts, memberPosts] = await Promise.all([
-        base44.entities.Post.filter({ ...filter, status: "published" }),
+        publicList("Post", { ...filter, status: "published" }),
         base44.entities.MemberPost.filter(filter)
       ]);
       return [
@@ -200,19 +213,19 @@ export default function OrgProfile() {
 
   const { data: posts = [] } = useQuery({
     queryKey: ["org-posts", resolvedOrgId],
-    queryFn: () => base44.entities.Post.filter({ org_id: resolvedOrgId, status: "published" }, "-published_at", 20),
+    queryFn: () => publicList("Post", { org_id: resolvedOrgId, status: "published" }, "-published_at", 20),
     enabled: !!resolvedOrgId,
   });
 
   const { data: events = [] } = useQuery({
     queryKey: ["org-events", resolvedOrgId],
-    queryFn: () => base44.entities.Event.filter({ org_id: resolvedOrgId, status: "published" }, "start_time", 20),
+    queryFn: () => publicList("Event", { org_id: resolvedOrgId, status: "published" }, "start_time", 20),
     enabled: !!resolvedOrgId,
   });
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["org-jobs", org?.id],
-    queryFn: () => base44.entities.Job.filter({ org_id: org?.id, status: "published" }, "-published_at", 50),
+    queryFn: () => publicList("Job", { org_id: org?.id, status: "published" }, "-published_at", 50),
     enabled: !!org?.id,
   });
 

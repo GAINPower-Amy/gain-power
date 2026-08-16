@@ -12,6 +12,7 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
+import { publicList } from "@/lib/publicContent";
 
 export default function EventDetail() {
   const { id: paramId, slug: paramSlug } = useParams();
@@ -39,9 +40,15 @@ export default function EventDetail() {
     queryKey: ["event", eventIdParam],
     queryFn: async () => { 
       if (!eventIdParam) return null;
-      let r = await base44.entities.Event.filter({ slug: eventIdParam }); 
-      if (!r.length) r = await base44.entities.Event.filter({ id: eventIdParam });
-      return r[0]; 
+      let r = await publicList("Event", { slug: eventIdParam });
+      if (!r.length) r = await publicList("Event", { id: eventIdParam });
+      // Fallback for owners/admins previewing drafts (RLS allows their own records)
+      if (!r.length) {
+        let d = await base44.entities.Event.filter({ slug: eventIdParam });
+        if (!d.length) d = await base44.entities.Event.filter({ id: eventIdParam });
+        r = d;
+      }
+      return r[0];
     },
     enabled: !!eventIdParam,
   });
