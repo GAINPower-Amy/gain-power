@@ -17,8 +17,27 @@ Deno.serve(async (req) => {
     await base44.asServiceRole.entities.OrganizationClaim.update(claim.id, reviewed);
 
     if (action === "approve") {
-      const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id, user_email: claim.claimant_account_email });
-      if (!memberships[0]) await base44.asServiceRole.entities.OrgMembership.create({ org_id: org.id, user_email: claim.claimant_account_email, org_role: "owner" });
+      let identity = null;
+      if (claim.claimant_gain_id) {
+        const identities = await base44.asServiceRole.entities.GAINIdentity.filter({ gain_id: claim.claimant_gain_id });
+        identity = identities[0] || null;
+      }
+      if (!identity && claim.claimant_user_id) {
+        const identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: claim.claimant_user_id });
+        identity = identities[0] || null;
+      }
+      if (!identity?.gain_id) return Response.json({ error: "Claimant GAIN identity could not be resolved" }, { status: 409 });
+
+      const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id, gain_id: identity.gain_id });
+      if (!memberships[0]) {
+        await base44.asServiceRole.entities.OrgMembership.create({
+          org_id: org.id,
+          gain_id: identity.gain_id,
+          auth_user_ids: identity.auth_user_ids || [claim.claimant_user_id].filter(Boolean),
+          user_email: claim.claimant_account_email || identity.user_email,
+          org_role: "primary_admin"
+        });
+      }
       await base44.asServiceRole.entities.Organization.update(org.id, { claim_status: "approved", is_verified: true, claimed_by_email: claim.claim_email });
     } else {
       const others = await base44.asServiceRole.entities.OrganizationClaim.filter({ org_id: org.id, status: "pending" });
