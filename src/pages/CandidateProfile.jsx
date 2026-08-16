@@ -45,20 +45,21 @@ export default function CandidateProfile() {
       const me = await base44.auth.me();
       setUser(me);
       
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
-      if (profiles.length > 0) {
-        setProfile(profiles[0]);
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const p = (mine?.data || mine)?.profile;
+      if (p) {
+        setProfile(p);
         setFormData({
-          full_name: profiles[0].full_name || me.full_name || '',
-          phone_number: profiles[0].phone_number || '',
-          bio: profiles[0].bio || '',
-          video_pitch_url: profiles[0].video_pitch_url || '',
-          location: profiles[0].location || '',
-          current_title: profiles[0].current_title || '',
-          alternate_emails: (profiles[0].alternate_emails || []).join(', '),
-          experience_level: profiles[0].experience_level || '',
-          open_to_work: profiles[0].open_to_work || false,
-          open_to_hiring: profiles[0].open_to_hiring || false,
+          full_name: p.full_name || me.full_name || '',
+          phone_number: p.phone_number || '',
+          bio: p.bio || '',
+          video_pitch_url: p.video_pitch_url || '',
+          location: p.location || '',
+          current_title: p.current_title || '',
+          alternate_emails: (p.alternate_emails || []).join(', '),
+          experience_level: p.experience_level || '',
+          open_to_work: p.open_to_work || false,
+          open_to_hiring: p.open_to_hiring || false,
         });
       } else {
         setFormData(prev => ({ ...prev, full_name: me.full_name || '' }));
@@ -106,20 +107,10 @@ export default function CandidateProfile() {
     e.preventDefault();
     setSaving(true);
     try {
-      const dataToSave = {
-        ...formData,
-        alternate_emails: formData.alternate_emails ? formData.alternate_emails.split(',').map(e => e.trim()).filter(Boolean) : []
-      };
-      
-      if (profile) {
-        await base44.entities.MemberProfile.update(profile.id, dataToSave);
-      } else {
-        const newProfile = await base44.entities.MemberProfile.create({
-          user_email: user.email,
-          ...dataToSave
-        });
-        setProfile(newProfile);
-      }
+      const { alternate_emails, ...dataToSave } = formData;
+      const updated = await base44.functions.invoke('updateMyMemberProfile', dataToSave);
+      const updatedProfile = (updated?.data || updated)?.profile;
+      if (updatedProfile) setProfile(updatedProfile);
       
       // Also update user's full name if it changed
       if (formData.full_name !== user.full_name) {
@@ -185,12 +176,8 @@ export default function CandidateProfile() {
                 </div>
                 <div className="space-y-2">
                   <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-                  <Input 
-                    value={formData.alternate_emails} 
-                    onChange={e => setFormData({...formData, alternate_emails: e.target.value})} 
-                    placeholder="e.g. amy@gainpower.org, amy@apcampaigns.com"
-                  />
-                  <p className="text-xs text-black/40 mt-1">If you use multiple emails professionally, list them here to be recognizable in our system.</p>
+                  <Input value={formData.alternate_emails} disabled className="bg-slate-50" />
+                  <p className="text-xs text-black/40 mt-1">Manage and verify additional login/contact emails in Settings. Unverified emails cannot be attached to your identity.</p>
                 </div>
                 <div className="space-y-2">
                   <Label>Current Title</Label>
