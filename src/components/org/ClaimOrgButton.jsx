@@ -28,14 +28,21 @@ export default function ClaimOrgButton({ org, user }) {
 
   useEffect(() => {
     if (!user || !org) return;
-    Promise.all([
-      base44.entities.VerifiedEmail.filter({ account_email: normalize(user.email), status: "verified" }),
-      base44.entities.OrganizationClaim.filter({ org_id: org.id, claimant_account_email: normalize(user.email), status: "pending" })
-    ]).then(([emails, claims]) => {
-      setVerifiedEmails(emails || []);
-      setMyPending((claims || []).length > 0);
-    }).catch(() => {});
-  }, [org?.id, user?.email]);
+    (async () => {
+      try {
+        const reconciled = await base44.functions.invoke("reconcileUserIdentity", {});
+        const gainId = reconciled?.data?.identity?.gain_id;
+        const emails = gainId
+          ? await base44.entities.VerifiedEmail.filter({ gain_id: gainId, status: "verified" })
+          : [];
+        const claims = gainId
+          ? await base44.entities.OrganizationClaim.filter({ org_id: org.id, claimant_gain_id: gainId, status: "pending" })
+          : [];
+        setVerifiedEmails(emails || []);
+        setMyPending((claims || []).length > 0);
+      } catch {}
+    })();
+  }, [org?.id, user?.id]);
 
   const choices = useMemo(() => Array.from(new Set([normalize(user?.email), ...verifiedEmails.map((item) => normalize(item.email))])).filter(Boolean), [user?.email, verifiedEmails]);
   const orgDomain = getDomain(org?.website);
