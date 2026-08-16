@@ -3,12 +3,7 @@
   "type": "object",
   "properties": {
     "author_email": {
-      "type": "string",
-      "rls": {
-        "write": {
-          "data.author_email": "{{user.email}}"
-        }
-      }
+      "type": "string"
     },
     "author_name": {
       "type": "string"
