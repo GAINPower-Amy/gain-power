@@ -9,15 +9,22 @@
       "type": "string"
     },
     "claimant_user_id": {
-      "type": "string"
+      "type": "string",
+      "description": "Authentication account that submitted the claim; audit only"
+    },
+    "claimant_gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity requesting organization management access"
     },
     "claimant_account_email": {
       "type": "string",
-      "format": "email"
+      "format": "email",
+      "description": "Login email at time of claim; audit/evidence only"
     },
     "claim_email": {
       "type": "string",
-      "format": "email"
+      "format": "email",
+      "description": "Verified email used as evidence of relationship to organization"
     },
     "email_verified": {
       "type": "boolean",
@@ -72,7 +79,6 @@
   "required": [
     "org_id",
     "claimant_user_id",
-    "claimant_account_email",
     "claim_email",
     "status"
   ],
