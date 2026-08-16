@@ -9,7 +9,18 @@
     "user_email": {
       "type": "string",
       "format": "email",
-      "description": "Authenticated account email"
+      "description": "Primary contact email for this identity; not the permanent identity key"
+    },
+    "primary_user_id": {
+      "type": "string",
+      "description": "Primary Base44 authentication user id"
+    },
+    "auth_user_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Base44 authentication accounts linked to this one human identity"
     },
     "display_name": {
       "type": "string",
@@ -26,7 +37,7 @@
     },
     "identity_version": {
       "type": "integer",
-      "default": 1
+      "default": 2
     },
     "last_login_at": {
       "type": "string",
