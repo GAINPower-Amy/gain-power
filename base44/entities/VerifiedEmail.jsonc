@@ -5,6 +5,10 @@
     "user_id": {
       "type": "string"
     },
+    "gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity this email belongs to"
+    },
     "account_email": {
       "type": "string",
       "format": "email"
@@ -52,6 +56,16 @@
     "failed_attempts": {
       "type": "integer",
       "default": 0
+    },
+    "can_login": {
+      "type": "boolean",
+      "default": true,
+      "description": "This verified email may be used as a login credential when supported by auth"
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false,
+      "description": "Primary contact/login email for the canonical identity"
     }
   },
   "required": [
