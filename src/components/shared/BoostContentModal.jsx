@@ -26,10 +26,9 @@ export default function BoostContentModal({
     const loadProfile = async () => {
         const user = await base44.auth.me();
         if (user) {
-            const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email });
-            if (profiles.length > 0) {
-                setProfile(profiles[0]);
-            }
+            const mine = await base44.functions.invoke('getMyMemberProfile', {});
+            const profile = (mine?.data || mine)?.profile;
+            if (profile) setProfile(profile);
         }
     };
 
