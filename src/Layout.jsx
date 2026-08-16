@@ -95,7 +95,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout({ children, currentPageName }) {
-  const { user, isAuthenticated: isAuth, gainAccount } = useAuth();
+  const { user, isAuthenticated: isAuth, isLoadingAuth, gainAccount } = useAuth();
   const [isCheckingProfile, setIsCheckingProfile] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -112,6 +112,8 @@ export default function Layout({ children, currentPageName }) {
   ];
 
   useEffect(() => {
+    if (isLoadingAuth) return;
+
     // Not authenticated — redirect to waitlist
     if (!isAuth || !user) {
       if (!isAuth && !PUBLIC_PAGES.includes(currentPageName)) {
@@ -161,7 +163,7 @@ export default function Layout({ children, currentPageName }) {
     })();
 
     return () => { cancelled = true; };
-  }, [currentPageName, isAuth, user, gainAccount, navigate]);
+  }, [currentPageName, isAuth, isLoadingAuth, user, gainAccount, navigate]);
 
   useEffect(() => {
     if (searchOpen && searchRef.current) searchRef.current.focus();
