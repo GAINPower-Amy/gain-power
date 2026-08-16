@@ -40,9 +40,9 @@ export default function EditProfile() {
       const me = await base44.auth.me();
       setUser(me);
 
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
-      if (profiles.length > 0) {
-        const p = profiles[0];
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const p = (mine?.data || mine)?.profile;
+      if (p) {
         setProfile(p);
         setFormData({
           full_name: p.full_name || me.full_name || '',
@@ -69,16 +69,9 @@ export default function EditProfile() {
     e.preventDefault();
     setSaving(true);
     try {
-      if (profile) {
-        await base44.entities.MemberProfile.update(profile.id, formData);
-      } else {
-        const newProfile = await base44.entities.MemberProfile.create({
-          user_email: user.email,
-          phone_number: '',
-          ...formData,
-        });
-        setProfile(newProfile);
-      }
+      const updated = await base44.functions.invoke('updateMyMemberProfile', formData);
+      const updatedProfile = (updated?.data || updated)?.profile;
+      if (updatedProfile) setProfile(updatedProfile);
 
       if (formData.full_name !== user.full_name) {
         await base44.auth.updateMe({ full_name: formData.full_name });
