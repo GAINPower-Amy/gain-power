@@ -36,8 +36,8 @@ export default function UserDashboard() {
       if (!auth) return base44.auth.redirectToLogin();
       const me = await base44.auth.me();
       setUser(me);
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: me.email });
-      setMyProfile(profiles[0] || null);
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      setMyProfile((mine?.data || mine)?.profile || null);
     })();
   }, []);
 
@@ -237,7 +237,7 @@ export default function UserDashboard() {
           <OnboardingSurveyModal 
             profile={myProfile} 
             onComplete={() => {
-              base44.entities.MemberProfile.filter({ user_email: user?.email }).then(r => setMyProfile(r[0] || null));
+              base44.functions.invoke('getMyMemberProfile', {}).then(r => setMyProfile((r?.data || r)?.profile || null));
             }} 
           />
           <NextStepsWidget 
