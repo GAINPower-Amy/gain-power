@@ -227,10 +227,11 @@ export default function OrgEdit() {
       await base44.entities.Organization.update(orgId, data);
       toast.success("Organization updated");
     } else {
-      // Publication status is assigned by the data layer and can only be changed by an administrator.
+      // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
       delete data.status;
-      const newOrg = await base44.entities.Organization.create(data);
-      await base44.entities.OrgMembership.create({ org_id: newOrg.id, user_email: user.email, org_role: "owner" });
+      const response = await base44.functions.invoke("createManagedOrganization", { organization: data });
+      const newOrg = response?.data?.organization;
+      if (!newOrg?.id) throw new Error("Organization creation did not return a record");
       toast.success("Organization submitted for approval");
       navigate(createPageUrl("OrgDashboard"));
     }
