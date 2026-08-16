@@ -55,15 +55,9 @@ export default function People() {
       if (!auth) return;
       const me = await base44.auth.me();
       setUser(me);
-      // Check by primary email first, then by alternate_emails
-      let mp = await base44.entities.MemberProfile.filter({ user_email: me.email, status: "approved" });
-      if (!mp[0]) {
-        // Try finding profile where this email is listed as an alternate email
-        const allProfiles = await base44.entities.MemberProfile.filter({ status: "approved" });
-        const match = allProfiles.find(p => p.alternate_emails?.includes(me.email));
-        if (match) mp = [match];
-      }
-      setMyProfile(mp[0] || null);
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const profile = (mine?.data || mine)?.profile || null;
+      setMyProfile(profile?.status === 'approved' ? profile : null);
     })();
   }, []);
 
