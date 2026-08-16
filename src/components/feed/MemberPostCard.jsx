@@ -5,6 +5,7 @@ import SaveButton from "../shared/SaveButton";
 import CommentsThread from "./CommentsThread";
 import { base44 } from "@/api/base44Client";
 import TextWithMentions from "../shared/TextWithMentions";
+import ReportModal from "../shared/ReportModal";
 
 export default function MemberPostCard({ post, currentUser }) {
   const isOwn = currentUser?.email === post.author_email;
@@ -44,6 +45,11 @@ export default function MemberPostCard({ post, currentUser }) {
               {post.tags.map((t) => <span key={t} className="text-[10px] text-black/30">#{t}</span>)}
             </div>
           )}
+          {post.status === "pending_approval" && (
+            <div className="mt-3 text-[11px] text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-1.5">
+              Held for review{post.moderation_reason ? `: ${post.moderation_reason}` : ""}.
+            </div>
+          )}
           <div className="flex items-center gap-3 mt-3">
           <button
             onClick={() => setShowComments(!showComments)}
@@ -59,6 +65,15 @@ export default function MemberPostCard({ post, currentUser }) {
             link={`/Feed`}
             meta={post.author_name}
           />
+          {!isOwn && (
+            <ReportModal
+              contentType="member_post"
+              contentId={post.id}
+              contentName={post.body?.slice(0, 60)}
+              contentPreview={post.body?.slice(0, 300)}
+              user={currentUser}
+            />
+          )}
           </div>
           {showComments && (
             <CommentsThread

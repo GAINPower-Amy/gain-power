@@ -48,6 +48,17 @@
     "published_at": {
       "type": "string",
       "format": "date-time"
+    },
+    "moderation_reason": {
+      "type": "string",
+      "description": "Why this post was held for review (AI auto-flag reason or admin note)",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [

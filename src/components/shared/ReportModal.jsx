@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 
-export default function ReportModal({ contentType, contentId, contentName }) {
+export default function ReportModal({ contentType, contentId, contentName, contentPreview, user }) {
   const [isOpen, setIsOpen] = useState(false);
   const [reason, setReason] = useState("");
   const [notes, setNotes] = useState("");
@@ -17,13 +17,18 @@ export default function ReportModal({ contentType, contentId, contentName }) {
     
     setSubmitting(true);
     try {
+      let me = user;
+      if (!me) { try { me = await base44.auth.me(); } catch (e) {} }
       await base44.entities.Report.create({
         content_type: contentType,
         content_id: contentId,
         reason,
-        notes
+        notes,
+        reporter_email: me?.email || "",
+        reporter_name: me?.full_name || "",
+        content_preview: contentPreview || ""
       });
-      toast.success("Report submitted successfully");
+      toast.success("Report submitted — our team will review it");
       setIsOpen(false);
       setReason("");
       setNotes("");
