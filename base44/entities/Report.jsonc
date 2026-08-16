@@ -4,43 +4,56 @@
   "properties": {
     "content_type": {
       "type": "string",
-      "enum": [
-        "org",
-        "post",
-        "event",
-        "job",
-        "user"
-      ]
+      "description": "Type of reported content (member_post, post, comment, etc.)"
     },
     "content_id": {
-      "type": "string"
+      "type": "string",
+      "description": "ID of the reported content"
+    },
+    "content_preview": {
+      "type": "string",
+      "description": "Snapshot of the reported content for admin context"
     },
     "reason": {
       "type": "string",
-      "enum": [
-        "spam",
-        "impersonation",
-        "harassment",
-        "misinformation",
-        "values_misalignment",
-        "other"
-      ]
+      "description": "Report reason category"
     },
     "notes": {
+      "type": "string",
+      "description": "Optional additional details from the reporter"
+    },
+    "reporter_email": {
+      "type": "string"
+    },
+    "reporter_name": {
       "type": "string"
     },
     "status": {
       "type": "string",
       "enum": [
-        "open",
-        "reviewing",
-        "resolved",
-        "dismissed"
+        "pending",
+        "reviewed",
+        "dismissed",
+        "actioned"
       ],
-      "default": "open"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
-    "admin_notes": {
-      "type": "string"
+    "resolution": {
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -49,13 +62,18 @@
     "reason"
   ],
   "rls": {
-    "create": {
-      "created_by_id": "{{user.id}}"
-    },
+    "create": true,
     "read": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.reporter_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "user_condition": {
