@@ -24,7 +24,8 @@ export default function ResumeReview() {
   const { data: memberProfile } = useQuery({
     queryKey: ["memberProfile", user?.email],
     queryFn: async () => {
-      const r = await base44.entities.MemberProfile.filter({ user_email: user.email });
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const r = (mine?.data || mine)?.profile ? [(mine?.data || mine).profile] : [];
       return r[0] || null;
     },
     enabled: !!user,
