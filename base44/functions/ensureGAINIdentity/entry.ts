@@ -9,25 +9,44 @@ Deno.serve(async (req) => {
     }
 
     const email = user.email.trim().toLowerCase();
-    const existing = await base44.asServiceRole.entities.GAINIdentity.filter({ user_email: email });
-    if (existing.length > 0) {
-      const identity = existing[0];
+    let identity = null;
+
+    const byAuthUser = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+    if (byAuthUser.length) identity = byAuthUser[0];
+
+    if (!identity) {
+      const byPrimaryUser = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      if (byPrimaryUser.length) identity = byPrimaryUser[0];
+    }
+
+    if (!identity) {
+      const legacy = await base44.asServiceRole.entities.GAINIdentity.filter({ user_email: email });
+      if (legacy.length) identity = legacy[0];
+    }
+
+    if (identity) {
       if (identity.status !== 'active') {
         return Response.json({ error: 'GAIN ID is not active' }, { status: 403 });
       }
+      const authUserIds = Array.from(new Set([...(identity.auth_user_ids || []), user.id]));
       await base44.asServiceRole.entities.GAINIdentity.update(identity.id, {
+        primary_user_id: identity.primary_user_id || user.id,
+        auth_user_ids: authUserIds,
+        identity_version: 2,
         last_login_at: new Date().toISOString(),
       });
-      return Response.json({ identity: { gain_id: identity.gain_id, user_email: email, display_name: identity.display_name, status: identity.status } });
+      return Response.json({ identity: { gain_id: identity.gain_id, user_email: identity.user_email, display_name: identity.display_name, status: identity.status } });
     }
 
     const now = new Date().toISOString();
-    const identity = await base44.asServiceRole.entities.GAINIdentity.create({
+    identity = await base44.asServiceRole.entities.GAINIdentity.create({
       gain_id: crypto.randomUUID(),
       user_email: email,
+      primary_user_id: user.id,
+      auth_user_ids: [user.id],
       display_name: user.full_name || email.split('@')[0],
       status: 'active',
-      identity_version: 1,
+      identity_version: 2,
       last_login_at: now,
     });
 
@@ -37,7 +56,7 @@ Deno.serve(async (req) => {
       actor_email: email,
       event_type: 'identity_created',
       scopes: [],
-      metadata: { identity_version: 1 },
+      metadata: { identity_version: 2 },
       occurred_at: now,
     });
 
