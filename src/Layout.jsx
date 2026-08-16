@@ -95,7 +95,7 @@ const NAV_ITEMS = [
 ];
 
 export default function Layout({ children, currentPageName }) {
-  const { user, isAuthenticated: isAuth } = useAuth();
+  const { user, isAuthenticated: isAuth, gainAccount } = useAuth();
   const [isCheckingProfile, setIsCheckingProfile] = useState(true);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -131,8 +131,7 @@ export default function Layout({ children, currentPageName }) {
     let cancelled = false;
     (async () => {
       try {
-        const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
-        const profile = profiles[0];
+        const profile = gainAccount?.profile || null;
         if (cancelled) return;
         if (profile && profile.status === "approved") {
           setIsCheckingProfile(false);
@@ -162,7 +161,7 @@ export default function Layout({ children, currentPageName }) {
     })();
 
     return () => { cancelled = true; };
-  }, [currentPageName, isAuth, user, navigate]);
+  }, [currentPageName, isAuth, user, gainAccount, navigate]);
 
   useEffect(() => {
     if (searchOpen && searchRef.current) searchRef.current.focus();
