@@ -31,7 +31,8 @@ export default function MemberPerks() {
   const { data: memberProfile } = useQuery({
     queryKey: ['memberProfile', user?.email],
     queryFn: async () => {
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email });
+      const mine = await base44.functions.invoke('getMyMemberProfile', {});
+      const profiles = (mine?.data || mine)?.profile ? [(mine?.data || mine).profile] : [];
       return profiles[0] || null;
     },
     enabled: !!user?.email,
