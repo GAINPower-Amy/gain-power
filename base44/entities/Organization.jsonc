@@ -1243,7 +1243,19 @@
     },
     "careers_feed_last_error": {
       "type": "string",
-      "description": "Last sync error or admin rejection reason, if any"
+      "description": "Last sync error or admin rejection reason, if any",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "careers_feed_job_count": {
       "type": "number",
