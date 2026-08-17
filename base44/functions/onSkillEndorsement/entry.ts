@@ -8,8 +8,8 @@ Deno.serve(async (req) => {
     if (!endorsementId) return Response.json({ success: true, skipped: 'missing_endorsement_id' });
 
     const data = await base44.asServiceRole.entities.SkillEndorsement.get(endorsementId).catch(() => null);
-    if (!data?.endorsed_user_email || !data?.skill) {
-      return Response.json({ success: true, skipped: 'endorsement_not_found' });
+    if (!data?.endorsed_user_email || !data?.skill || data.automation_notified_at) {
+      return Response.json({ success: true, skipped: 'endorsement_not_found_or_already_processed' });
     }
 
     // Create Notification from canonical stored data only.
@@ -51,6 +51,10 @@ Deno.serve(async (req) => {
         });
       }
     }
+
+    await base44.asServiceRole.entities.SkillEndorsement.update(data.id, {
+      automation_notified_at: new Date().toISOString()
+    });
 
     return Response.json({ success: true });
   } catch (error) {
