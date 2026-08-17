@@ -30,8 +30,8 @@ export default function EventDetail() {
       if (auth) {
         const me = await base44.auth.me();
         setUser(me);
-        const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-        setMyOrgs(memberships.map(m => m.org_id));
+        const response = await base44.functions.invoke("getMyOrganizations", {});
+        setMyOrgs((response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean));
       }
     })();
   }, []);
