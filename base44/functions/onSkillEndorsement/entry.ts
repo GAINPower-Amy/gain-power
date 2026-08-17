@@ -4,14 +4,20 @@ Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const payload = await req.json();
-    const data = payload.data;
+    const endorsementId = payload?.event?.entity_id || payload?.data?.id;
+    if (!endorsementId) return Response.json({ success: true, skipped: 'missing_endorsement_id' });
 
-    // Create Notification
+    const data = await base44.asServiceRole.entities.SkillEndorsement.get(endorsementId).catch(() => null);
+    if (!data?.endorsed_user_email || !data?.skill) {
+      return Response.json({ success: true, skipped: 'endorsement_not_found' });
+    }
+
+    // Create Notification from canonical stored data only.
     await base44.asServiceRole.entities.Notification.create({
       user_email: data.endorsed_user_email,
       type: "other",
       title: "New Skill Endorsement",
-      message: `${data.endorser_name} endorsed your skill in ${data.skill}`,
+      message: `${data.endorser_name || data.endorser_email || 'A member'} endorsed your skill in ${data.skill}`,
       link: `/member/${data.endorsed_user_email}`,
     });
 
