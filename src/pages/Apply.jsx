@@ -89,32 +89,15 @@ export default function Apply() {
     }
     setOrgSubmitting(true);
     try {
-      if (orgForm.website) {
-        const existingUrl = await base44.entities.Organization.filter({ website: orgForm.website });
-        if (existingUrl.length > 0) {
-          alert("An organization with this website already exists.");
-          setOrgSubmitting(false);
-          return;
-        }
-      }
-
-      const existingName = await base44.entities.Organization.filter({ org_name: orgForm.org_name });
-      if (existingName.length > 0) {
-        alert("An organization with this name already exists.");
-        setOrgSubmitting(false);
-        return;
-      }
-
-      const newOrg = await base44.entities.Organization.create({
-        ...orgForm,
-        contact_email: user.email,
-        // Publication status defaults to pending approval and is admin-managed.
+      const response = await base44.functions.invoke("createManagedOrganization", {
+        organization: {
+          ...orgForm,
+          contact_email: user.email,
+        },
       });
-      await base44.entities.OrgMembership.create({
-        org_id: newOrg.id,
-        user_email: user.email,
-        org_role: "owner"
-      });
+      if (!response?.data?.success) {
+        throw new Error(response?.data?.error || "Failed to create organization.");
+      }
       localStorage.setItem("gainpower_bypass_code", "ORG-FAST-TRACK");
       window.location.href = "/OrgDashboard"; // full redirect to refresh auth/layout states
     } catch (err) {
