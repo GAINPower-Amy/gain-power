@@ -509,6 +509,11 @@
       "default": 0,
       "description": "Member discount applied after included job credits are exhausted",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
