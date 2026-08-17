@@ -22,9 +22,25 @@ Deno.serve(async (req) => {
     const plan = PLANS[tier];
     if (!plan) return Response.json({ error: 'Invalid plan. Infrastructure Partnerships are arranged directly with GAIN Power.' }, { status: 400 });
 
-    const memberships = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
-    const isOrgAdmin = memberships.some(m => m.org_role === 'owner' || m.org_role === 'admin');
-    if (!isOrgAdmin && user.role !== 'admin') return Response.json({ error: 'Unauthorized' }, { status: 403 });
+    let canBill = user.role === 'admin';
+    let identity = null;
+    if (!canBill) {
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      identity = identities[0] || null;
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
+      }
+      canBill = memberships.some(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+    }
+    if (!canBill) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -46,6 +62,7 @@ Deno.serve(async (req) => {
           base44_app_id: Deno.env.get('BASE44_APP_ID'),
           type: 'org_membership',
           org_id: orgId,
+          gain_id: identity?.gain_id || '',
           tier,
           billing_cycle: 'annual',
           pricing_version: '2026-v2'
