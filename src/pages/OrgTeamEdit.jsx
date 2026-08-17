@@ -50,13 +50,15 @@ export default function OrgTeamEdit() {
     })();
   }, []);
 
-  const { data: memberships = [], isLoading: membershipLoading } = useQuery({
-    queryKey: ["team-manage-membership", orgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
+  const { data: orgAccess, isLoading: membershipLoading } = useQuery({
+    queryKey: ["team-manage-access", orgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: orgId });
+      return response?.data?.access || null;
+    },
     enabled: !!orgId && !!user,
   });
-  const membership = memberships[0];
-  const canManage = user?.role === "admin" || membership?.org_role === "owner" || membership?.org_role === "admin";
+  const canManage = !!orgAccess?.can_admin;
 
   const { data: org } = useQuery({
     queryKey: ["team-manage-org", orgId],
@@ -99,6 +101,7 @@ export default function OrgTeamEdit() {
     setSavingRelationship(true);
     try {
       await base44.entities.PersonOrganizationRelationship.create({
+        gain_id: profile.gain_id,
         person_email: profile.user_email,
         person_name: profile.full_name,
         org_id: org.id,
@@ -139,7 +142,7 @@ export default function OrgTeamEdit() {
 
   if (!orgId) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Choose an organization first.</div>;
   if (!user || membershipLoading) return <div className="min-h-[50vh] flex items-center justify-center"><div className="w-7 h-7 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
-  if (!canManage) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Only organization owners and admins can manage official team relationships.</div>;
+  if (!canManage) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Only organization administrators can manage official team relationships.</div>;
 
   const currentRelationships = relationships.filter((r) => r.is_current);
   const pastRelationships = relationships.filter((r) => !r.is_current);
