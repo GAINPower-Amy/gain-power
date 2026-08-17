@@ -495,6 +495,9 @@ export default function OrgProfile() {
                   <Badge variant="outline" className="border-black/10 text-black/60">
                     {ORG_TYPE_LABELS[org.org_type]}
                   </Badge>
+                  {org.claim_status === 'approved' && (
+                    <Badge variant="outline" className="border-[#12ccf7]/40 text-[#0e86a8] bg-[#12ccf7]/5">Managed by organization</Badge>
+                  )}
                   {(jobs.length > 0 || employerBrand?.actively_recruiting || org.hiring_status === 'actively_hiring') && (
                     <Badge className="bg-[#bffa30]/35 text-green-900 border border-[#bffa30]/60">We’re Hiring</Badge>
                   )}
