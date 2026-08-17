@@ -35,6 +35,23 @@
     "note": {
       "type": "string",
       "description": "Optional short note about why they're endorsing this skill"
+    },
+    "automation_notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for endorsement notification automation",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
