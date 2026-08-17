@@ -22,10 +22,10 @@ export default function JobProducts() {
     queryKey: ["user-orgs"],
     queryFn: async () => {
       const me = await base44.auth.me(); setUser(me);
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-      const ids = memberships.map(m => m.org_id);
-      if (!ids.length) { setLoading(false); return []; }
-      const rows = await base44.entities.Organization.filter({ id: { $in: ids }, status: "approved" });
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const managed = response?.data?.organizations || [];
+      const rows = managed.map(item => item.organization).filter(org => org?.status === "approved");
+      if (!rows.length) { setLoading(false); return []; }
       const requested = searchParams.get("org_id");
       if (rows.length) setOrgId(requested && rows.some(o => o.id === requested) ? requested : rows[0].id);
       setLoading(false); return rows;
