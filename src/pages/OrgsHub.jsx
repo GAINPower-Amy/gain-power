@@ -2,13 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Building2, CheckCircle2, Heart, Vote, Landmark, Users, Plus } from 'lucide-react';
 
 export default function OrgsHub() {
   const { data: featuredOrgs = [], isLoading } = useQuery({
     queryKey: ['orgsHubFeatured'],
-    queryFn: () => base44.entities.Organization.filter({ status: 'approved', featured: true }, '-created_date', 6)
+    queryFn: () => publicList('Organization', { featured: true }, '-created_date', 6)
   });
 
   const orgTypes = [
