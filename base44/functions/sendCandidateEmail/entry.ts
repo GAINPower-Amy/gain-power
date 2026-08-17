@@ -26,18 +26,23 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Organization not found' }, { status: 404 });
     }
 
-    // Authorize: caller must be an admin or a member (owner/admin) of the org that owns this application
+    // Authorize against the caller's permanent GAIN identity, not the current login email.
     if (user.role !== 'admin') {
-      const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
-        org_id: app.org_id,
-        user_email: user.email
-      });
-      const isAuthorized = memberships.some(
-        (m) => m.org_role === 'owner' || m.org_role === 'admin'
-      );
-      if (!isAuthorized) {
-        return Response.json({ error: 'Unauthorized: you do not manage this organization' }, { status: 403 });
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      const identity = identities[0];
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: app.org_id, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: app.org_id, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: app.org_id, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
       }
+      const isAuthorized = memberships.some((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+      if (!isAuthorized) return Response.json({ error: 'Unauthorized: you do not manage this organization' }, { status: 403 });
     }
 
     const candidate_email = app.candidate_email;
