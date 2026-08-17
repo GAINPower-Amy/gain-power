@@ -2,6 +2,18 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 
+// These fields are GAIN-internal or payment-provider identifiers. They must never
+// be returned to organization managers merely because they manage the page.
+const ADMIN_ONLY_ORG_FIELDS = new Set([
+  'claimed_by_gain_id', 'claimed_by_email',
+  'stripe_customer_id', 'stripe_subscription_id',
+  'crm_status', 'crm_account_owner', 'crm_tags', 'engagement_score',
+  'lifetime_value', 'total_spend',
+]);
+
+const projectManagerOrganization = (org: Record<string, unknown>) =>
+  Object.fromEntries(Object.entries(org || {}).filter(([key]) => !ADMIN_ONLY_ORG_FIELDS.has(key)));
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -37,7 +49,7 @@ Deno.serve(async (req) => {
     const organizations = [];
     for (const membership of memberships) {
       const org = await base44.asServiceRole.entities.Organization.get(membership.org_id).catch(() => null);
-      if (org) organizations.push({ organization: org, membership });
+      if (org) organizations.push({ organization: projectManagerOrganization(org), membership });
     }
 
     return Response.json({
