@@ -29,7 +29,19 @@
     },
     "bot_token": {
       "type": "string",
-      "description": "Slack bot token (encrypted)"
+      "description": "Slack bot token (secret; admin/service role only)",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "hiring_channel_id": {
       "type": "string",
