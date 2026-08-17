@@ -22,18 +22,26 @@ Deno.serve(async (req) => {
             .map((m) => m.user_email)
             .filter(Boolean);
 
-        // Create a notification for each recipient
+        // Create at most one notification per recipient/application. The application ID
+        // in the link gives us a deterministic replay/idempotency key.
+        const notificationLink = `/JobApplications?job_id=${application.job_id}&application_id=${application.id}`;
         await Promise.all(
-            recipientEmails.map((email) =>
-                base44.asServiceRole.entities.Notification.create({
+            recipientEmails.map(async (email) => {
+                const existing = await base44.asServiceRole.entities.Notification.filter({
+                    user_email: email,
+                    type: 'job_application',
+                    link: notificationLink,
+                });
+                if (existing.length) return;
+                await base44.asServiceRole.entities.Notification.create({
                     user_email: email,
                     type: 'job_application',
                     title: `New application for "${application.job_title || 'your job'}"`,
                     message: `${application.candidate_name} has applied.`,
-                    link: `/JobApplications?job_id=${application.job_id}`,
+                    link: notificationLink,
                     is_read: false,
-                })
-            )
+                });
+            })
         );
 
         return Response.json({ ok: true, notified: recipientEmails.length });
