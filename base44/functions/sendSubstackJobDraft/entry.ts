@@ -5,11 +5,12 @@ Deno.serve(async (req) => {
         const base44 = createClientFromRequest(req);
         const payload = await req.json();
         
-        // This function expects to be triggered by an entity automation on the Job entity
-        const { event, data } = payload;
-        
-        if (!data || !data.featured) {
-            return Response.json({ message: "Job is not featured, ignoring." });
+        // Never trust caller-supplied job fields. Re-read the canonical Job record.
+        const jobId = payload?.event?.entity_id || payload?.data?.id;
+        if (!jobId) return Response.json({ message: "Missing job id." }, { status: 400 });
+        const data = await base44.asServiceRole.entities.Job.get(jobId).catch(() => null);
+        if (!data || !data.featured || data.status !== 'published') {
+            return Response.json({ message: "Job is not an eligible featured published job, ignoring." });
         }
 
         const adminEmail = Deno.env.get("ADMIN_EMAIL");
