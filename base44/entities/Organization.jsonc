@@ -1227,7 +1227,19 @@
     "careers_feed_last_sync_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the feed was last synced"
+      "description": "When the feed was last synced",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "careers_feed_last_error": {
       "type": "string",
