@@ -179,11 +179,20 @@ export default async function(req) {
     if (singleOrgId) {
       if (!user) return Response.json({ error: 'Authentication required for manual sync' }, { status: 401 });
       if (user.role !== 'admin') {
-        const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
-          org_id: singleOrgId,
-          user_email: user.email,
-        });
-        const canManage = memberships.some((m) => m.org_role === 'owner' || m.org_role === 'admin');
+        let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+        if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+        const identity = identities[0];
+        if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+        let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: singleOrgId, gain_id: identity.gain_id });
+        if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: singleOrgId, auth_user_ids: user.id });
+        if (!memberships.length) {
+          const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+          for (const item of emails) {
+            const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: singleOrgId, user_email: item.email });
+            if (legacy.length) { memberships = legacy; break; }
+          }
+        }
+        const canManage = memberships.some((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
         if (!canManage) return Response.json({ error: 'Forbidden' }, { status: 403 });
       }
       const org = await base44.asServiceRole.entities.Organization.get(singleOrgId);
