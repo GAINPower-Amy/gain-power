@@ -8,8 +8,10 @@ Deno.serve(async (req) => {
     const { event, data } = payload;
     if (event?.type !== 'create') return Response.json({ ok: true });
 
-    const comment = data;
-    if (!comment?.post_id || !comment?.post_type) return Response.json({ ok: true });
+    const commentId = event?.entity_id || data?.id;
+    if (!commentId) return Response.json({ ok: true, skipped: 'missing_comment_id' });
+    const comment = await base44.asServiceRole.entities.PostComment.get(commentId).catch(() => null);
+    if (!comment?.post_id || !comment?.post_type) return Response.json({ ok: true, skipped: 'comment_not_found' });
 
     // Look up the original post to find the author
     let postAuthorEmail = null;
