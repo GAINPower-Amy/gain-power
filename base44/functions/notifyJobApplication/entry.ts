@@ -7,8 +7,10 @@ Deno.serve(async (req) => {
 
         if (event.type !== 'create') return Response.json({ ok: true });
 
-        const application = data;
-        if (!application?.org_id) return Response.json({ ok: true });
+        const applicationId = event?.entity_id || data?.id;
+        if (!applicationId) return Response.json({ ok: true, skipped: 'missing_application_id' });
+        const application = await base44.asServiceRole.entities.JobApplication.get(applicationId).catch(() => null);
+        if (!application?.org_id) return Response.json({ ok: true, skipped: 'application_not_found' });
 
         // Find org members (owners/admins/editors) to notify
         const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
@@ -16,7 +18,7 @@ Deno.serve(async (req) => {
         });
 
         const recipientEmails = memberships
-            .filter((m) => ['owner', 'admin', 'editor'].includes(m.org_role))
+            .filter((m) => ['primary_admin', 'owner', 'admin', 'editor'].includes(m.org_role))
             .map((m) => m.user_email)
             .filter(Boolean);
 
