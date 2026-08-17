@@ -1113,6 +1113,11 @@
       "default": 0,
       "description": "Credits available for boosting content",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
