@@ -857,7 +857,7 @@ export default function OrgProfile() {
                       <h4 className="font-semibold text-sm text-amber-900">Upgrade Your Listing</h4>
                     </div>
                     <p className="text-xs text-amber-700 mb-3">Strengthen your organization presence with richer employer branding, visibility, recruiting benefits and premium profile features.</p>
-                    <Link to="/OrgMembershipUpgrade">
+                    <Link to={`/OrgMembershipUpgrade?org_id=${org.id}`}>
                       <Button size="sm" className="w-full bg-amber-500 hover:bg-amber-600 text-white rounded-full text-xs font-bold uppercase tracking-wider shadow-sm">
                         Upgrade Now
                       </Button>

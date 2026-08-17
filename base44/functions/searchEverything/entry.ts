@@ -40,7 +40,13 @@ Deno.serve(async (req) => {
 
       // Organizations
       searchTypes.includes('orgs') && base44.asServiceRole.entities.Organization.filter(
-        { status: 'approved' }, '-created_date', 5
+        {
+          $and: [
+            { status: { $nin: ['archived'] } },
+            { listing_status: { $nin: ['archived', 'removed'] } },
+            { $or: [{ listing_status: 'public' }, { status: 'approved' }] }
+          ]
+        }, '-created_date', 10
       ).then(orgs => {
         results.orgs = orgs.filter(o =>
           (o.org_name || '').toLowerCase().includes(query) ||
