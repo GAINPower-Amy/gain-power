@@ -623,6 +623,11 @@
       "default": false,
       "description": "Legacy alias for Careers Page Sync eligibility",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
