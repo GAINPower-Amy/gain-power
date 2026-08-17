@@ -1,5 +1,6 @@
 import React, { useMemo } from 'react';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { useQuery } from '@tanstack/react-query';
 import { Building2, MapPin, Tag, Briefcase } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
@@ -19,7 +20,7 @@ export default function AdminEcosystemGaps() {
 
   const { data: orgs = [], isLoading: orgsLoading } = useQuery({
     queryKey: ['admin-directory-orgs'],
-    queryFn: () => base44.entities.Organization.filter({ status: 'approved' }, '-created_date', 2000),
+    queryFn: () => publicList('Organization', {}, '-created_date', 2000),
   });
 
   const { data: members = [], isLoading: membersLoading } = useQuery({
