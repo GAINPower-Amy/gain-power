@@ -91,6 +91,9 @@
     "read": {
       "$or": [
         {
+          "data.claimant_user_id": "{{user.id}}"
+        },
+        {
           "data.claimant_account_email": "{{user.email}}"
         },
         {
