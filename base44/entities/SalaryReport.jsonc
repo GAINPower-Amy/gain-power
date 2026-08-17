@@ -54,7 +54,7 @@
         "pending",
         "approved"
       ],
-      "default": "approved"
+      "default": "pending"
     }
   },
   "required": [
@@ -64,7 +64,9 @@
     "salary"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
     "read": {
       "$or": [
         {
