@@ -42,13 +42,15 @@ export default function OrgRelationshipReview() {
     })();
   }, []);
 
-  const { data: memberships = [], isLoading: membershipLoading } = useQuery({
-    queryKey: ["relationship-review-membership", orgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
+  const { data: orgAccess, isLoading: membershipLoading } = useQuery({
+    queryKey: ["relationship-review-access", orgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: orgId });
+      return response?.data?.access || null;
+    },
     enabled: !!orgId && !!user,
   });
-  const membership = memberships[0];
-  const canManage = user?.role === "admin" || membership?.org_role === "owner" || membership?.org_role === "admin";
+  const canManage = !!orgAccess?.can_admin;
 
   const { data: org } = useQuery({
     queryKey: ["relationship-review-org", orgId],
@@ -83,7 +85,7 @@ export default function OrgRelationshipReview() {
 
   if (!orgId) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Choose an organization first.</div>;
   if (!user || membershipLoading) return <div className="min-h-[50vh] flex items-center justify-center"><div className="w-7 h-7 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
-  if (!canManage) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Only organization owners and admins can verify team relationships.</div>;
+  if (!canManage) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Only organization administrators can verify team relationships.</div>;
 
   const pending = relationships.filter((r) => !r.is_verified);
   const verified = relationships.filter((r) => r.is_verified);
