@@ -1170,7 +1170,19 @@
         "custom_html"
       ],
       "default": "none",
-      "description": "ATS provider / feed format used to parse the careers feed"
+      "description": "ATS provider / feed format used to parse the careers feed",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "careers_feed_status": {
       "type": "string",
