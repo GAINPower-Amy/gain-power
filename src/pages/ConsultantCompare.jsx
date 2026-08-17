@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -43,7 +44,7 @@ export default function ConsultantCompare() {
     queryKey: ["compare-orgs", compareIds],
     queryFn: async () => {
       if (compareIds.length === 0) return [];
-      const allOrgs = await base44.entities.Organization.filter({ status: "approved" });
+      const allOrgs = await publicList("Organization", {}, "org_name", 500);
       return allOrgs.filter((o) => compareIds.includes(o.id));
     },
     enabled: compareIds.length > 0,
