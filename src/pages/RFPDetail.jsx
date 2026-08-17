@@ -72,13 +72,10 @@ export default function RFPDetail() {
   } : null;
 
   const { data: myOrgs = [] } = useQuery({
-    queryKey: ["my-orgs", user?.email],
+    queryKey: ["my-orgs", user?.id],
     queryFn: async () => {
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user?.email });
-      const orgIds = memberships.map((m) => m.org_id);
-      if (orgIds.length === 0) return [];
-      const allOrgs = await base44.entities.Organization.filter({ status: "approved" });
-      return allOrgs.filter((o) => orgIds.includes(o.id));
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.organization).filter(org => org?.status === "approved");
     },
     enabled: !!user && rfp?.created_by !== user?.email,
   });
