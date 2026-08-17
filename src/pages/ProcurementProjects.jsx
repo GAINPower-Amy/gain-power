@@ -45,13 +45,10 @@ export default function ProcurementProjects() {
   }, []);
 
   const { data: myOrgs = [] } = useQuery({
-    queryKey: ["my-orgs", user?.email],
+    queryKey: ["my-orgs", user?.id],
     queryFn: async () => {
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
-      if (memberships.length === 0) return [];
-      const orgIds = memberships.map(m => m.org_id);
-      const orgs = await Promise.all(orgIds.map(id => base44.entities.Organization.get(id)));
-      return orgs.filter(Boolean);
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.organization).filter(Boolean);
     },
     enabled: !!user,
   });
