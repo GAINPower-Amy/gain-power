@@ -64,9 +64,9 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     queryKey: ["my-procurement-projects"],
     queryFn: async () => {
       if (!user) return [];
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
-      if (memberships.length === 0) return [];
-      const orgIds = memberships.map(m => m.org_id);
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const orgIds = (response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean);
+      if (orgIds.length === 0) return [];
       const projects = [];
       for (const oId of orgIds) {
         const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
