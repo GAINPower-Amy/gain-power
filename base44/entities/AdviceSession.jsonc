@@ -62,7 +62,16 @@
     "member_email"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.member_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
