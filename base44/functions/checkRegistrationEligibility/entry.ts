@@ -8,27 +8,44 @@ Deno.serve(async (req) => {
 
         const { email, access_code } = await req.json();
         const base44 = createClientFromRequest(req);
+        const normalizedEmail = String(email || '').trim().toLowerCase();
+        const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
 
-        if (!email) {
-            return Response.json({ eligible: false, reason: "Email is required." });
+        if (!normalizedEmail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(normalizedEmail)) {
+            return Response.json({ eligible: false, reason: "Registration is by approval only." });
         }
 
+        const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({
+            request_type: 'registration_eligibility',
+            ip_address: ip,
+        });
+        const recent = prior.filter((row) => new Date(row.created_date) > new Date(Date.now() - 60 * 60 * 1000));
+        if (recent.length >= 20) {
+            await base44.asServiceRole.entities.PublicRequestLog.create({
+                request_type: 'registration_eligibility', ip_address: ip, identifier: '', blocked: true
+            });
+            return Response.json({ eligible: false, reason: "Registration is by approval only." });
+        }
+        await base44.asServiceRole.entities.PublicRequestLog.create({
+            request_type: 'registration_eligibility', ip_address: ip, identifier: normalizedEmail.split('@')[1] || '', blocked: false
+        });
+
         // 1) Admin has approved this email's access application
-        const apps = await base44.asServiceRole.entities.AccessApplication.filter({ email });
+        const apps = await base44.asServiceRole.entities.AccessApplication.filter({ email: normalizedEmail });
         if (apps.some(a => a.status === "approved")) {
-            return Response.json({ eligible: true, reason: "approved_application" });
+            return Response.json({ eligible: true, reason: "eligible" });
         }
 
         // 2) A valid admin-issued access code
         if (access_code) {
-            const code = access_code.trim().toUpperCase();
+            const code = String(access_code).trim().toUpperCase().slice(0, 100);
             const codes = await base44.asServiceRole.entities.AccessCode.filter({ code, is_active: true });
             if (codes.length > 0) {
                 const ac = codes[0];
                 if (!ac.max_uses || ac.used_count < ac.max_uses) {
-                    return Response.json({ eligible: true, reason: "valid_access_code" });
+                    return Response.json({ eligible: true, reason: "eligible" });
                 }
-                return Response.json({ eligible: false, reason: "That access code has reached its usage limit." });
+                return Response.json({ eligible: false, reason: "Registration is by approval only." });
             }
         }
 
