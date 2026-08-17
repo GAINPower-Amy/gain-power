@@ -9,7 +9,12 @@ Deno.serve(async (req) => {
       return Response.json({ message: 'Ignoring non-create events' });
     }
 
-    const proposal = data;
+    const proposalId = event?.entity_id || data?.id;
+    if (!proposalId) return Response.json({ message: 'Missing proposal id' });
+    const proposal = await base44.asServiceRole.entities.Proposal.get(proposalId).catch(() => null);
+    if (!proposal?.rfp_id || proposal.automation_notified_at) {
+      return Response.json({ message: 'Proposal missing or already processed' });
+    }
 
     // Get the RFP
     const rfp = await base44.asServiceRole.entities.RFP.get(proposal.rfp_id);
@@ -17,9 +22,10 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'RFP not found' }, { status: 404 });
     }
 
-    // Update RFP proposal count
+    // Recompute rather than increment so retries/replays cannot inflate the count.
+    const canonicalProposals = await base44.asServiceRole.entities.Proposal.filter({ rfp_id: rfp.id });
     await base44.asServiceRole.entities.RFP.update(rfp.id, {
-      proposal_count: (rfp.proposal_count || 0) + 1
+      proposal_count: canonicalProposals.length
     });
 
     // Notify RFP creator
@@ -40,6 +46,10 @@ Deno.serve(async (req) => {
         body: `Hello,\n\nYou have received a new proposal for your RFP "${rfp.title}" from ${proposal.vendor_org_name}.\n\nLog in to your dashboard to review it.\n\nBest,\nThe Team`
       });
     }
+
+    await base44.asServiceRole.entities.Proposal.update(proposal.id, {
+      automation_notified_at: new Date().toISOString()
+    });
 
     return Response.json({ message: 'Successfully processed new proposal' });
   } catch (error) {
