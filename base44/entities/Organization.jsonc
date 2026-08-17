@@ -391,9 +391,20 @@
         }
       }
     },
+    "claimed_by_gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity of the approved primary organization administrator; management access only, not record ownership",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "claimed_by_email": {
       "type": "string",
-      "description": "Email of the user who submitted the claim request",
+      "description": "Verified email used as claim evidence; retained for audit/display and never used as the ownership key",
       "rls": {
         "write": {
           "user_condition": {
