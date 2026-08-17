@@ -79,24 +79,14 @@ export default function VendorDashboard() {
     init();
   }, []);
 
-  // Get user's organizations
-  const { data: memberships = [] } = useQuery({
-    queryKey: ["user-org-memberships", user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
-    enabled: !!user,
-  });
-
+  // Get organizations managed by this permanent GAIN identity.
   const { data: organizations = [] } = useQuery({
-    queryKey: ["user-organizations", memberships],
+    queryKey: ["user-organizations", user?.id],
     queryFn: async () => {
-      if (memberships.length === 0) return [];
-      const orgIds = memberships.map((m) => m.org_id);
-      const orgs = await Promise.all(
-        orgIds.map((id) => base44.entities.Organization.get(id).catch(() => null))
-      );
-      return orgs.filter(Boolean);
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.organization).filter(Boolean);
     },
-    enabled: memberships.length > 0,
+    enabled: !!user,
   });
 
   // Get RFP requests for selected org
