@@ -3,12 +3,9 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data, old_data, payload_too_large } = await req.json();
-
-    let rfp = data;
-    if (payload_too_large) {
-      rfp = await base44.asServiceRole.entities.RFP.get(event.entity_id);
-    }
+    const { event, data, old_data } = await req.json();
+    const rfpId = event?.entity_id || data?.id;
+    const rfp = rfpId ? await base44.asServiceRole.entities.RFP.get(rfpId).catch(() => null) : null;
 
     if (!rfp || rfp.status !== 'active') {
       return Response.json({ message: 'RFP is not active' });
@@ -26,7 +23,13 @@ Deno.serve(async (req) => {
     }
 
     // Fetch all approved organizations
-    const orgs = await base44.asServiceRole.entities.Organization.filter({ status: 'approved' });
+    const orgs = await base44.asServiceRole.entities.Organization.filter({
+      $and: [
+        { status: { $nin: ['archived'] } },
+        { listing_status: { $nin: ['archived', 'removed'] } },
+        { $or: [{ listing_status: 'public' }, { status: 'approved' }] }
+      ]
+    });
     
     // Find matches
     const matchedOrgs = orgs.filter(org => {
@@ -59,11 +62,11 @@ Deno.serve(async (req) => {
 
     for (const org of matchedOrgs) {
       const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id });
-      const admins = memberships.filter(m => m.org_role === 'owner' || m.org_role === 'admin');
+      const admins = memberships.filter(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
       
       const emailsToNotify = new Set();
       if (admins.length > 0) {
-        admins.forEach(a => emailsToNotify.add(a.user_email));
+        admins.forEach(a => { if (a.user_email) emailsToNotify.add(a.user_email); });
       } else {
         if (org.created_by) emailsToNotify.add(org.created_by);
         if (org.contact_email) emailsToNotify.add(org.contact_email);
