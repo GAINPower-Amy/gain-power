@@ -23,12 +23,9 @@ export default function InterviewScheduler() {
   }, []);
 
   const loadOrgs = async () => {
-    const me = await base44.auth.me();
-    const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-    const orgIds = memberships.map(m => m.org_id);
-    const orgsData = await base44.entities.Organization.filter({
-      id: { $in: orgIds }
-    });
+    await base44.auth.me();
+    const response = await base44.functions.invoke("getMyOrganizations", {});
+    const orgsData = (response?.data?.organizations || []).map(item => item.organization).filter(Boolean);
     setOrgs(orgsData);
     if (orgsData.length > 0) setSelectedOrg(orgsData[0].id);
   };
