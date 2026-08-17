@@ -12,13 +12,24 @@ Deno.serve(async (req) => {
     const { orgId } = await req.json();
     if (!orgId) return Response.json({ error: 'Missing orgId' }, { status: 400 });
 
-    const memberships = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
-    const isOrgAdmin = memberships.some(m => m.org_role === 'owner' || m.org_role === 'admin');
-    const isPlatformAdmin = user.role === 'admin';
-    
-    if (!isOrgAdmin && !isPlatformAdmin) {
-      return Response.json({ error: 'Unauthorized' }, { status: 403 });
+    let canBill = user.role === 'admin';
+    if (!canBill) {
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      const identity = identities[0];
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
+      }
+      canBill = memberships.some(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
     }
+    if (!canBill) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
     // List recent checkout sessions (up to 100) and filter by org_id metadata
     // Expand payment_intent and line_items to get receipt URL and item descriptions
