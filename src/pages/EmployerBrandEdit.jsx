@@ -49,25 +49,27 @@ export default function EmployerBrandEdit() {
     })();
   }, []);
 
-  const { data: membership, isLoading: membershipLoading } = useQuery({
-    queryKey: ["employer-brand-membership", orgId, user?.email],
+  const { data: orgAccess, isLoading: membershipLoading } = useQuery({
+    queryKey: ["employer-brand-access", orgId, user?.id],
     queryFn: async () => {
-      const rows = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
-      return rows[0] || null;
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: orgId });
+      return response?.data?.access || null;
     },
     enabled: !!orgId && !!user,
   });
+  const membership = orgAccess?.membership || null;
+  const canEditOrg = !!orgAccess?.can_edit;
 
   const { data: org } = useQuery({
     queryKey: ["employer-brand-org", orgId],
     queryFn: async () => (await base44.entities.Organization.filter({ id: orgId }))[0],
-    enabled: !!orgId && (!!membership || user?.role === "admin"),
+    enabled: !!orgId && !!canEditOrg,
   });
 
   const { data: profiles = [], isLoading } = useQuery({
     queryKey: ["employer-brand-edit", orgId],
     queryFn: () => base44.entities.EmployerBrandProfile.filter({ org_id: orgId }, "-updated_date", 1),
-    enabled: !!orgId && (!!membership || user?.role === "admin"),
+    enabled: !!orgId && !!canEditOrg,
   });
   const existing = profiles[0];
 
@@ -78,7 +80,7 @@ export default function EmployerBrandEdit() {
   const update = (field, value) => setForm((prev) => ({ ...prev, [field]: value }));
 
   const handleSave = async (publish = false) => {
-    if (!orgId || (!membership && user?.role !== "admin")) return;
+    if (!orgId || !canEditOrg) return;
     setSaving(true);
     try {
       const data = {
@@ -121,7 +123,7 @@ export default function EmployerBrandEdit() {
 
   if (!orgId) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">Choose an organization first.</div>;
   if (!user || membershipLoading || isLoading) return <div className="min-h-[50vh] flex items-center justify-center"><div className="w-7 h-7 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
-  if (!membership && user?.role !== "admin") return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">You do not have permission to manage this organization.</div>;
+  if (!canEditOrg) return <div className="max-w-3xl mx-auto p-10 text-center text-black/50">You do not have permission to manage this organization.</div>;
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
