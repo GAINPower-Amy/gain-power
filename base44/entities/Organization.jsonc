@@ -1130,6 +1130,11 @@
       "format": "date-time",
       "description": "When the boost expires",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
