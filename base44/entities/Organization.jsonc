@@ -413,6 +413,35 @@
         }
       }
     },
+    "listing_status": {
+      "type": "string",
+      "enum": [
+        "public",
+        "unlisted",
+        "archived",
+        "removed"
+      ],
+      "default": "unlisted",
+      "description": "Canonical directory visibility. Public pages may be unclaimed; only GAIN administrators control this field.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "organization_status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive",
+        "closed",
+        "unknown"
+      ],
+      "default": "unknown",
+      "description": "Real-world operating status of the organization, independent of directory visibility and claim state."
+    },
     "status": {
       "type": "string",
       "enum": [
@@ -424,7 +453,7 @@
         "archived"
       ],
       "default": "pending_approval",
-      "description": "Publication status; all submissions require administrator approval",
+      "description": "Legacy publication/workflow status retained for compatibility during migration; listing_status is the canonical visibility field.",
       "rls": {
         "write": {
           "user_condition": {
