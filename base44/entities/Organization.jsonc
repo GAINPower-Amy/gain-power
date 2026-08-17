@@ -395,6 +395,11 @@
       "type": "string",
       "description": "Canonical GAIN identity of the approved primary organization administrator; management access only, not record ownership",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
