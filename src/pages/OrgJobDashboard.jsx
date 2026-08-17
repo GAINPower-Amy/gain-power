@@ -31,13 +31,11 @@ export default function OrgJobDashboard() {
       const me = await base44.auth.me();
       if (!me) { navigate('/'); return null; }
 
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-      if (memberships.length === 0) { navigate('/'); return null; }
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const managed = response?.data?.organizations || [];
+      if (managed.length === 0) { navigate('/'); return null; }
 
-      const orgs = await Promise.all(
-        memberships.map(m => base44.entities.Organization.filter({ id: m.org_id }))
-      );
-      const result = memberships.map((m, i) => ({ ...m, org: orgs[i][0] })).filter(m => m.org);
+      const result = managed.map(({ organization, membership }) => ({ ...membership, org: organization }));
 
       const selectedOrgId = searchParams.get('org_id') || result[0]?.org_id;
       setOrgId(selectedOrgId);
