@@ -2,13 +2,14 @@ import React from 'react';
 import { Link } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Building2, LayoutGrid, ShoppingCart, CheckCircle2, ArrowUpRight } from 'lucide-react';
 
 export default function ConsultantsHub() {
   const { data: featuredOrgs = [], isLoading } = useQuery({
     queryKey: ['consultantsHubFeatured'],
-    queryFn: () => base44.entities.Organization.filter({ status: 'approved', featured: true }, '-created_date', 6)
+    queryFn: () => publicList('Organization', { featured: true }, '-created_date', 6)
   });
 
   const categories = [
