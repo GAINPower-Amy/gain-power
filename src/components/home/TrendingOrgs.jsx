@@ -1,6 +1,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { Link } from 'react-router-dom';
 import { TrendingUp, Building2, Eye } from 'lucide-react';
 
@@ -8,7 +9,7 @@ export default function TrendingOrgs() {
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ['trending-orgs'],
     queryFn: async () => {
-      const orgs = await base44.entities.Organization.filter({ status: 'approved' }, '-view_count', 8);
+      const orgs = await publicList('Organization', {}, '-view_count', 8);
       return orgs.filter(o => o.view_count > 0).slice(0, 6);
     },
     staleTime: 10 * 60 * 1000,
