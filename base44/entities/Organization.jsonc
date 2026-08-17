@@ -492,6 +492,11 @@
       "default": 0,
       "description": "Unused standard-job credits in the current membership term",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
