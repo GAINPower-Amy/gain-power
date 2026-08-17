@@ -88,7 +88,14 @@
               "$query": {
                 "collection": "OrgMembership",
                 "filter": {
-                  "data.user_email": "{{user.email}}"
+                  "$or": [
+                    {
+                      "data.auth_user_ids": "{{user.id}}"
+                    },
+                    {
+                      "data.user_email": "{{user.email}}"
+                    }
+                  ]
                 },
                 "field": "data.org_id"
               }
