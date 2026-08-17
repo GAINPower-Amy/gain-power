@@ -1260,7 +1260,19 @@
     "careers_feed_job_count": {
       "type": "number",
       "default": 0,
-      "description": "Number of jobs attributable to this feed at last sync"
+      "description": "Number of jobs attributable to this feed at last sync",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
