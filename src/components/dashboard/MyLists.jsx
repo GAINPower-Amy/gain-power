@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { FolderPlus, Trash2, Edit2, Check, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -26,7 +27,7 @@ export default function MyLists({ userEmail }) {
 
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["all-orgs-for-lists"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 500),
+    queryFn: () => publicList("Organization", {}, "-created_date", 500),
     enabled: lists.length > 0,
   });
 
