@@ -5,9 +5,11 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const { event, data } = await req.json();
 
-    if (event.type === 'create' && event.entity_name === 'JobApplication') {
-      // Post new application to internal workspace hiring channel
-      const app = data;
+    if (event?.type === 'create' && event?.entity_name === 'JobApplication') {
+      // Re-read the canonical application; never trust caller-supplied candidate data.
+      const appId = event?.entity_id || data?.id;
+      const app = appId ? await base44.asServiceRole.entities.JobApplication.get(appId).catch(() => null) : null;
+      if (!app) return Response.json({ success: true, skipped: true, reason: 'application not found' });
       const slackWorkspaces = await base44.asServiceRole.entities.SlackWorkspace.filter({
         org_id: app.org_id,
         workspace_type: "internal",
@@ -59,9 +61,11 @@ Deno.serve(async (req) => {
       return Response.json({ success: result.ok });
     }
 
-    if (event.type === 'create' && event.entity_name === 'SiteFeedback') {
-      // Post feedback to feedback channel
-      const feedback = data;
+    if (event?.type === 'create' && event?.entity_name === 'SiteFeedback') {
+      // Re-read the canonical feedback record; never trust caller-supplied attribution/content.
+      const feedbackId = event?.entity_id || data?.id;
+      const feedback = feedbackId ? await base44.asServiceRole.entities.SiteFeedback.get(feedbackId).catch(() => null) : null;
+      if (!feedback) return Response.json({ success: true, skipped: true, reason: 'feedback not found' });
 
       // Find the org associated with this feedback (feedback creator's email -> their org membership)
       const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
