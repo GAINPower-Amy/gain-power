@@ -18,8 +18,24 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Product and organization are required' }, { status: 400 });
     }
 
-    const memberships = await base44.entities.OrgMembership.filter({ org_id, user_email: user.email });
-    const canPurchase = memberships.some((m) => m.org_role === 'owner' || m.org_role === 'admin') || user.role === 'admin';
+    let canPurchase = user.role === 'admin';
+    let identity = null;
+    if (!canPurchase) {
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      identity = identities[0] || null;
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
+      }
+      canPurchase = memberships.some((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+    }
     if (!canPurchase) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     const [product, org] = await Promise.all([
@@ -42,6 +58,7 @@ Deno.serve(async (req) => {
         org_id: org.id,
         org_name: org.org_name,
         product_title: product.title,
+        gain_id: identity?.gain_id || '',
         user_email: user.email,
       },
     });
