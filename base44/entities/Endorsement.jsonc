@@ -88,7 +88,14 @@
   ],
   "rls": {
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.endorser_email": "{{user.email}}"
+        }
+      ]
     },
     "read": {
       "data.status": "approved"
