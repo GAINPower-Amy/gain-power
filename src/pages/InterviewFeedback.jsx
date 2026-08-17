@@ -56,9 +56,9 @@ export default function InterviewFeedback() {
     setUser(me);
 
     // Restrict the feedback workspace to interviews owned by organizations
-    // where the current user is an authorized hiring-team member.
-    const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-    const authorizedOrgIds = new Set(memberships.map((membership) => membership.org_id));
+    // managed by this permanent GAIN identity.
+    const response = await base44.functions.invoke("getMyOrganizations", {});
+    const authorizedOrgIds = new Set((response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean));
     const allInterviews = await base44.entities.Interview.filter(
       { status: "scheduled" },
       "-scheduled_date",
