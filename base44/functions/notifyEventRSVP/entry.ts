@@ -29,17 +29,24 @@ Deno.serve(async (req) => {
 
         const statusLabel = rsvp.rsvp_status === 'going' ? 'is going' : rsvp.rsvp_status === 'interested' ? 'is interested in' : 'RSVP\'d to';
 
+        const notificationLink = `/OrgEventTickets?event_id=${rsvp.event_id}&rsvp_id=${rsvp.id}`;
         await Promise.all(
-            recipientEmails.map((email) =>
-                base44.asServiceRole.entities.Notification.create({
+            recipientEmails.map(async (email) => {
+                const existing = await base44.asServiceRole.entities.Notification.filter({
+                    user_email: email,
+                    type: 'event_rsvp',
+                    link: notificationLink,
+                });
+                if (existing.length) return;
+                await base44.asServiceRole.entities.Notification.create({
                     user_email: email,
                     type: 'event_rsvp',
                     title: `New RSVP for "${evt.title}"`,
                     message: `${rsvp.attendee_name || rsvp.user_email} ${statusLabel} your event.`,
-                    link: `/OrgEventTickets?event_id=${rsvp.event_id}`,
+                    link: notificationLink,
                     is_read: false,
-                })
-            )
+                });
+            })
         );
 
         return Response.json({ ok: true, notified: recipientEmails.length });
