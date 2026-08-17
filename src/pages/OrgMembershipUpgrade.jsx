@@ -91,7 +91,7 @@ export default function OrgMembershipUpgrade() {
         <Star className="w-12 h-12 text-yellow-400 fill-yellow-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold">Recruit better. Participate year-round.</h2>
         <p className="text-black/50 mt-2 max-w-2xl mx-auto">Every paid plan includes annual job credits, an automatic discount after credits are used, and a fixed-term Careers Page Sync benefit subject to approval and technical compatibility.</p>
-        {org.membership_plan !== "none" && <div className="mt-4 flex flex-col items-center gap-3"><div className="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">Current Plan: {PLAN_LABELS[org.membership_plan] || org.membership_plan.replaceAll("_", " ")}</div>{org.stripe_customer_id && <Button variant="outline" onClick={handleManageBilling} disabled={portalLoading} className="rounded-full">{portalLoading ? "Loading..." : "Manage Billing"}</Button>}</div>}
+        {org.membership_plan !== "none" && <div className="mt-4 flex flex-col items-center gap-3"><div className="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">Current Plan: {PLAN_LABELS[org.membership_plan] || org.membership_plan.replaceAll("_", " ")}</div><Button variant="outline" onClick={handleManageBilling} disabled={portalLoading} className="rounded-full">{portalLoading ? "Loading..." : "Manage Billing"}</Button></div>}
       </div>
       <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
         {TIERS.map(tier => <div key={tier.id} className={`border rounded-2xl p-6 flex flex-col bg-white ${tier.id === "talent_partner" ? "border-black shadow-lg" : "border-black/10"}`}>
