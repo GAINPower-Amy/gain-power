@@ -89,6 +89,23 @@
       "type": "number",
       "default": 0
     },
+    "automation_notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for nomination notification automation",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "supporting_evidence_urls": {
       "type": "array",
       "items": {
