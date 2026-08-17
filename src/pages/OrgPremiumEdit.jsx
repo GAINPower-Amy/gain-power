@@ -29,9 +29,12 @@ export default function OrgPremiumEdit() {
     enabled: !!orgId,
   });
 
-  const { data: membership = [] } = useQuery({
-    queryKey: ["my-membership", orgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
+  const { data: orgAccess } = useQuery({
+    queryKey: ["premium-org-access", orgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: orgId });
+      return response?.data?.access || null;
+    },
     enabled: !!orgId && !!user,
   });
 
@@ -48,8 +51,7 @@ export default function OrgPremiumEdit() {
   });
 
   const isPaid = org?.membership_plan && org.membership_plan !== "none";
-  const isMember = membership.length > 0;
-  const canEdit = isMember || user?.role === "admin";
+  const canEdit = !!orgAccess?.can_edit;
 
   // Case study state
   const [csForm, setCsForm] = useState({ title: "", client_name: "", challenge: "", solution: "", result: "", featured_image: "", tags: "", status: "published" });
