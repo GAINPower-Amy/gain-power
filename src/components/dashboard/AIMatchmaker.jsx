@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { getMemberUrl } from "../../utils/profileUrls";
@@ -36,7 +37,7 @@ export default function AIMatchmaker({ user }) {
 
   const { data: orgs = [] } = useQuery({
     queryKey: ["matchmaker-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 100),
+    queryFn: () => publicList("Organization", {}, "-created_date", 100),
     enabled: !!user,
   });
 
