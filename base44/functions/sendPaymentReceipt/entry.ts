@@ -5,12 +5,15 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const { event, data } = await req.json();
 
-    // Only process completed JobOrders
-    if (event.type !== 'create' || data.status !== 'completed') {
-      return Response.json({ success: true });
+    // Only process real completed JobOrders; never trust caller-supplied order fields.
+    const orderId = event?.entity_id || data?.id;
+    if (event?.type !== 'create' || !orderId) {
+      return Response.json({ success: true, skipped: true });
     }
-
-    const jobOrder = data;
+    const jobOrder = await base44.asServiceRole.entities.JobOrder.get(orderId).catch(() => null);
+    if (!jobOrder || jobOrder.status !== 'completed') {
+      return Response.json({ success: true, skipped: true });
+    }
 
     // Get the organization details
     const orgs = await base44.asServiceRole.entities.Organization.filter({ id: jobOrder.org_id });
