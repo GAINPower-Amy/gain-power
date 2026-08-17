@@ -31,8 +31,9 @@ Deno.serve(async (req) => {
     if (!isPrimary && !verified[0]) return Response.json({ error: "Verify this email in Settings before using it for a claim" }, { status: 403 });
 
     const org = await base44.asServiceRole.entities.Organization.get(orgId);
-    if (!org || org.status !== "approved") return Response.json({ error: "Organization not found or not eligible for claiming" }, { status: 404 });
-    if (org.is_verified || org.claim_status === "approved") return Response.json({ error: "This organization is already verified" }, { status: 409 });
+    const isPublicListing = org && (org.listing_status === "public" || org.status === "approved");
+    if (!isPublicListing) return Response.json({ error: "Organization not found or not currently claimable" }, { status: 404 });
+    if (org.claim_status === "approved") return Response.json({ error: "This organization is already claimed" }, { status: 409 });
 
     const duplicate = await base44.asServiceRole.entities.OrganizationClaim.filter({
       org_id: orgId, claimant_gain_id: identity.gain_id, status: "pending"
