@@ -8,9 +8,10 @@ Deno.serve(async (req) => {
     const url = new URL(req.url);
     const type = url.searchParams.get("type");
     const id = url.searchParams.get("id");
-    const originParam = url.searchParams.get("origin");
-    
-    const redirectOrigin = originParam || (req.headers.get("x-forwarded-host") ? `https://${req.headers.get("x-forwarded-host")}` : url.origin);
+    const forwardedHost = req.headers.get("x-forwarded-host") || "";
+    const allowedHosts = new Set(["gainpower.app", "www.gainpower.app", "gainpower.org", "www.gainpower.org"]);
+    const candidateHost = forwardedHost.split(',')[0].trim().toLowerCase();
+    const redirectOrigin = allowedHosts.has(candidateHost) ? `https://${candidateHost}` : "https://gainpower.app";
     
     let title = SITE_NAME;
     let description = "Grassroots Advocacy, Initiatives and Network - powering progressive infrastructure.";
