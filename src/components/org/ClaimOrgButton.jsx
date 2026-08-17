@@ -49,7 +49,7 @@ export default function ClaimOrgButton({ org, user }) {
   const selectedDomain = form.email.split("@")[1] || "";
   const domainMatch = !!orgDomain && selectedDomain === orgDomain;
 
-  if (!org || !user || org.is_verified || org.claim_status === "approved") return null;
+  if (!org || !user || org.claim_status === "approved") return null;
   if (myPending) return <div className="flex items-center gap-2 text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5"><Clock className="w-3.5 h-3.5" />Your claim is pending administrator review</div>;
 
   const submit = async () => {
