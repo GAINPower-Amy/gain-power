@@ -40,16 +40,13 @@ export default function SubmitProposal() {
     enabled: !!rfpId,
   });
 
-  const { data: myMemberships = [] } = useQuery({
-    queryKey: ["my-memberships", user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user?.email }),
-    enabled: !!user,
-  });
-
   const { data: myOrgs = [] } = useQuery({
-    queryKey: ["my-orgs", myMemberships],
-    queryFn: () => base44.entities.Organization.filter({ id: { $in: myMemberships.map(m => m.org_id) } }),
-    enabled: myMemberships.length > 0,
+    queryKey: ["my-orgs", user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.organization).filter(Boolean);
+    },
+    enabled: !!user,
   });
 
   const submitMutation = useMutation({
