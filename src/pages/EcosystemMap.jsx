@@ -4,6 +4,7 @@ import 'leaflet/dist/leaflet.css';
 import L from 'leaflet';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { Building2, Briefcase, Calendar, MapPin, Loader2, ArrowRight } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -84,7 +85,7 @@ export default function EcosystemMap() {
 
   const { data: orgs = [], isLoading: orgsLoading } = useQuery({
     queryKey: ['map_orgs'],
-    queryFn: () => base44.entities.Organization.filter({ status: 'approved' }, '-created_date', 300),
+    queryFn: () => publicList('Organization', {}, '-created_date', 300),
   });
 
   const { data: jobs = [], isLoading: jobsLoading } = useQuery({
