@@ -36,7 +36,14 @@
   ],
   "rls": {
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.author_email": "{{user.email}}"
+        }
+      ]
     },
     "read": true,
     "update": {
