@@ -4,25 +4,27 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         const { event, data, old_data } = await req.json();
+        const orderId = event?.entity_id || data?.id;
+        if (!orderId) return Response.json({ skipped: true, reason: 'missing_order_id' });
 
-        if (data.status !== 'completed') return Response.json({ skipped: true });
-        if (event.type === 'update' && old_data?.status === 'completed') return Response.json({ skipped: true });
-        
-        if (data.product_title !== '30-Day Job Posting') return Response.json({ skipped: true });
+        const order = await base44.asServiceRole.entities.JobOrder.get(orderId).catch(() => null);
+        if (!order || order.status !== 'completed') return Response.json({ skipped: true });
+        if (event?.type === 'update' && old_data?.status === 'completed') return Response.json({ skipped: true });
+        if (order.product_title !== '30-Day Job Posting') return Response.json({ skipped: true });
 
         // Check how many completed orders the org has for this product
         const completedOrders = await base44.asServiceRole.entities.JobOrder.filter({
-            org_id: data.org_id,
+            org_id: order.org_id,
             product_title: '30-Day Job Posting',
             status: 'completed'
         });
 
         // Trigger if it's exactly their 2nd completed order
         if (completedOrders.length === 2) {
-            const org = await base44.asServiceRole.entities.Organization.get(data.org_id);
+            const org = await base44.asServiceRole.entities.Organization.get(order.org_id);
             if (!org) return Response.json({ error: "org not found" });
             
-            const code = `JOBFREE-${data.org_id.slice(-6).toUpperCase()}`;
+            const code = `JOBFREE-${order.org_id.slice(-6).toUpperCase()}`;
             
             const existing = await base44.asServiceRole.entities.Coupon.filter({ code });
             if (existing.length === 0) {
@@ -37,7 +39,7 @@ Deno.serve(async (req) => {
                     description: "Buy 2 Get 1 Free — complimentary base job post"
                 });
 
-                await base44.asServiceRole.entities.JobOrder.update(data.id, { coupon_code: code });
+                await base44.asServiceRole.entities.JobOrder.update(order.id, { coupon_code: code });
 
                 // Try to find the org owner's email
                 const emailToNotify = org.created_by || org.contact_email;
