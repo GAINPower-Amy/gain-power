@@ -4,8 +4,31 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         
-        const { name, email, message, videoUrl, videoFileUrl } = await req.json();
+        const input = await req.json();
+        const name = String(input?.name || '').trim().slice(0, 120);
+        const email = String(input?.email || '').trim().toLowerCase().slice(0, 254);
+        const message = String(input?.message || '').trim().slice(0, 5000);
+        const videoUrl = String(input?.videoUrl || '').trim().slice(0, 2000);
+        const videoFileUrl = String(input?.videoFileUrl || '').trim().slice(0, 2000);
+        const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
         const adminEmail = Deno.env.get("ADMIN_EMAIL");
+
+        if (!name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
+            return Response.json({ error: 'Valid name, email, and message are required.' }, { status: 400 });
+        }
+        for (const value of [videoUrl, videoFileUrl]) {
+            if (value && !/^https:\/\//i.test(value)) {
+                return Response.json({ error: 'Video links must use HTTPS.' }, { status: 400 });
+            }
+        }
+
+        const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: 'contact_form', ip_address: ip });
+        const recent = prior.filter((row) => new Date(row.created_date) > new Date(Date.now() - 60 * 60 * 1000));
+        if (recent.length >= 5) {
+            await base44.asServiceRole.entities.PublicRequestLog.create({ request_type: 'contact_form', ip_address: ip, identifier: '', blocked: true });
+            return Response.json({ success: true });
+        }
+        await base44.asServiceRole.entities.PublicRequestLog.create({ request_type: 'contact_form', ip_address: ip, identifier: email.split('@')[1] || '', blocked: false });
 
         if (!adminEmail) {
             throw new Error("Admin email not configured.");
