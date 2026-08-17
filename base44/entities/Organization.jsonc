@@ -1144,7 +1144,19 @@
     },
     "careers_feed_url": {
       "type": "string",
-      "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)"
+      "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "careers_feed_type": {
       "type": "string",
