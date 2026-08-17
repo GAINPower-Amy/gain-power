@@ -8,7 +8,7 @@ const STRIP_BY_ENTITY = {
   Organization: new Set([
     "crm_status", "crm_account_owner", "lifetime_value", "total_spend",
     "stripe_customer_id", "stripe_subscription_id", "click_count",
-    "boost_credits", "claimed_by_email", "contact_email",
+    "boost_credits", "claimed_by_gain_id", "claimed_by_email", "contact_email",
     "engagement_score", "crm_tags"
   ])
 };
@@ -17,7 +17,7 @@ const STRIP_BY_ENTITY = {
 // that is ALWAYS forced regardless of what the caller passes — this is the security boundary.
 const PUBLIC_ENTITIES = {
   Job: { statusField: "status", publicValue: "published" },
-  Organization: { statusField: "status", publicValue: "approved" },
+  Organization: { statusField: "status", publicValue: "approved", supportsListingStatus: true },
   Event: { statusField: "status", publicValue: "published" },
   Post: { statusField: "status", publicValue: "published" },
   Testimonial: { statusField: "status", publicValue: "published" },
@@ -49,14 +49,28 @@ export default async function(req) {
     if (mode === "get") {
       if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
       const record = await svc.get(id);
-      if (!record || record[cfg.statusField] !== cfg.publicValue) {
-        return Response.json({ error: "Not found" }, { status: 404 });
-      }
+      const isPublic = entity === "Organization"
+        ? record && (record.listing_status === "public" || record.status === "approved")
+        : record && record[cfg.statusField] === cfg.publicValue;
+      if (!isPublic) return Response.json({ error: "Not found" }, { status: 404 });
       return Response.json({ result: sanitizeRecord(entity, record) });
     }
 
-    // list mode — force the public status filter, overriding any caller-provided status value
+    // list mode — force public visibility regardless of caller-supplied lifecycle fields.
     const safeFilter = { ...(filter || {}) };
+    delete safeFilter.status;
+    delete safeFilter.listing_status;
+
+    if (entity === "Organization") {
+      const [explicitPublic, legacyApproved] = await Promise.all([
+        svc.filter({ ...safeFilter, listing_status: "public" }, sort, limit || 100),
+        svc.filter({ ...safeFilter, status: "approved" }, sort, limit || 100),
+      ]);
+      const deduped = new Map();
+      [...explicitPublic, ...legacyApproved].forEach((record) => deduped.set(record.id, record));
+      return Response.json({ results: Array.from(deduped.values()).slice(0, limit || 100).map((r) => sanitizeRecord(entity, r)) });
+    }
+
     safeFilter[cfg.statusField] = cfg.publicValue;
     const results = await svc.filter(safeFilter, sort, limit || 100);
     return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) });
