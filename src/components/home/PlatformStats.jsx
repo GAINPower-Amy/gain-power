@@ -1,6 +1,7 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { Users, Building2, Briefcase, Calendar } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
@@ -17,7 +18,7 @@ export default function PlatformStats() {
   const { data: orgCount = 0 } = useQuery({
     queryKey: ['platform-org-count'],
     queryFn: async () => {
-      const orgs = await base44.entities.Organization.filter({ status: 'approved' }, '', 500);
+      const orgs = await publicList('Organization', {}, '', 500);
       return orgs.length;
     },
     staleTime: 5 * 60 * 1000,
