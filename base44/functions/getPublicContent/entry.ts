@@ -50,7 +50,7 @@ export default async function(req) {
       if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
       const record = await svc.get(id);
       const isPublic = entity === "Organization"
-        ? record && (record.listing_status === "public" || record.status === "approved")
+        ? record && record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed" && (record.listing_status === "public" || record.status === "approved")
         : record && record[cfg.statusField] === cfg.publicValue;
       if (!isPublic) return Response.json({ error: "Not found" }, { status: 404 });
       return Response.json({ result: sanitizeRecord(entity, record) });
@@ -67,7 +67,9 @@ export default async function(req) {
         svc.filter({ ...safeFilter, status: "approved" }, sort, limit || 100),
       ]);
       const deduped = new Map();
-      [...explicitPublic, ...legacyApproved].forEach((record) => deduped.set(record.id, record));
+      [...explicitPublic, ...legacyApproved]
+        .filter((record) => record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed")
+        .forEach((record) => deduped.set(record.id, record));
       return Response.json({ results: Array.from(deduped.values()).slice(0, limit || 100).map((r) => sanitizeRecord(entity, r)) });
     }
 
