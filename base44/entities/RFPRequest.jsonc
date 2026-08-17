@@ -67,7 +67,16 @@
     "vendor_ids"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.requester_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
