@@ -516,6 +516,23 @@
         }
       }
     },
+    "submission_notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for member profile submission notifications",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "admin_notes": {
       "type": "string",
       "rls": {
