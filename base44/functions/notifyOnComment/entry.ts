@@ -36,12 +36,20 @@ Deno.serve(async (req) => {
       return Response.json({ ok: true });
     }
 
+    const notificationLink = `/PostDetail?id=${comment.post_id}&comment_id=${comment.id}`;
+    const existing = await base44.asServiceRole.entities.Notification.filter({
+      user_email: postAuthorEmail,
+      type: 'comment',
+      link: notificationLink,
+    });
+    if (existing.length) return Response.json({ ok: true, skipped: 'already_notified' });
+
     await base44.asServiceRole.entities.Notification.create({
       user_email: postAuthorEmail,
       type: 'comment',
       title: `${comment.author_name || 'Someone'} commented on your post`,
       message: comment.body?.slice(0, 120) || '',
-      link: `/PostDetail?id=${comment.post_id}`,
+      link: notificationLink,
       actor_name: comment.author_name || '',
       actor_avatar: comment.author_headshot || '',
       is_read: false,
