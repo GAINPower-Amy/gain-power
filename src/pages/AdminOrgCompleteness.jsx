@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import { base44 } from '@/api/base44Client';
+import { publicList } from '@/lib/publicContent';
 import { useQuery } from '@tanstack/react-query';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ export default function AdminOrgCompleteness() {
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ['admin-org-completeness'],
-    queryFn: () => base44.entities.Organization.filter({ status: 'approved' }, '-created_date', 2000),
+    queryFn: () => publicList('Organization', {}, '-created_date', 2000),
   });
 
   const { stats, analyzedOrgs } = useMemo(() => {
