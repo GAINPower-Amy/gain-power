@@ -1,0 +1,40 @@
+{
+  "name": "PublicRequestLog",
+  "type": "object",
+  "properties": {
+    "request_type": {
+      "type": "string",
+      "enum": [
+        "registration_eligibility",
+        "contact_form",
+        "job_view",
+        "survey"
+      ]
+    },
+    "ip_address": {
+      "type": "string"
+    },
+    "identifier": {
+      "type": "string",
+      "description": "Normalized non-secret identifier such as email/domain or target record id"
+    },
+    "blocked": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "request_type",
+    "ip_address"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": false,
+    "delete": false
+  }
+}
