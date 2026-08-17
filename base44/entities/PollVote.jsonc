@@ -27,7 +27,16 @@
     "selected_options"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.voter_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
