@@ -272,12 +272,9 @@ export default function JobApplications() {
       const me = await base44.auth.me();
       setUser(me);
 
-      // Get user's organizations
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: me.email });
-      const orgIds = memberships.map((m) => m.org_id);
-      const orgsData = await base44.entities.Organization.filter({
-        id: { $in: orgIds },
-      });
+      // Get organizations managed by this permanent GAIN identity.
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const orgsData = (response?.data?.organizations || []).map(item => item.organization).filter(Boolean);
       setOrgs(orgsData);
       if (orgsData.length > 0) {
         setSelectedOrg(orgsData[0].id);
