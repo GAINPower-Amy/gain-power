@@ -2,6 +2,7 @@ import React, { useState, useEffect, useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { Sparkles, ArrowRight } from "lucide-react";
 import JobCard from "../shared/JobCard";
 import EventCard from "../shared/EventCard";
@@ -40,7 +41,7 @@ export default function ForYouSection() {
 
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["foryou-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 50),
+    queryFn: () => publicList("Organization", {}, "-created_date", 50),
     enabled: !!profile
   });
 
