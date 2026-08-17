@@ -3,15 +3,21 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
-        const { event, data, old_data } = await req.json();
+        const { event, data } = await req.json();
 
-        // Ensure this is an update to 'approved' status
-        if (event.type !== 'update' || data.status !== 'approved' || old_data?.status === 'approved') {
+        // Re-read the canonical profile. Caller-supplied automation payloads are not trusted.
+        const profileId = event?.entity_id || data?.id;
+        if (event?.type !== 'update' || !profileId) {
+            return Response.json({ ok: true, skipped: true });
+        }
+        const profile = await base44.asServiceRole.entities.MemberProfile.get(profileId).catch(() => null);
+        if (!profile || profile.status !== 'approved' || profile.referral_code) {
             return Response.json({ ok: true, skipped: true });
         }
 
-        const email = data.user_email;
-        const name = data.full_name;
+        const email = profile.user_email;
+        const name = profile.full_name;
+        const data = profile;
 
         // Auto-generate referral code if missing
         if (!data.referral_code) {
