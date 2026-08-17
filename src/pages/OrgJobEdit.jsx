@@ -72,9 +72,13 @@ Write in HTML format using <p>, <ul>, <li> tags. Keep it concise and inclusive. 
   useEffect(() => { (async () => { const auth = await base44.auth.isAuthenticated(); if (!auth) return base44.auth.redirectToLogin(); setUser(await base44.auth.me()); })(); }, []);
 
   const { data: org } = useQuery({
-    queryKey: ["org-for-job", orgId],
-    queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
-    enabled: !!orgId,
+    queryKey: ["org-for-job", orgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const managed = response?.data?.organizations || [];
+      return managed.find((item) => item.organization?.id === orgId)?.organization || null;
+    },
+    enabled: !!orgId && !!user,
   });
 
   const { data: jobs = [] } = useQuery({
