@@ -7,8 +7,10 @@ Deno.serve(async (req) => {
 
         if (event.type !== 'create') return Response.json({ ok: true });
 
-        const rsvp = data;
-        if (!rsvp?.event_id) return Response.json({ ok: true });
+        const rsvpId = event?.entity_id || data?.id;
+        if (!rsvpId) return Response.json({ ok: true, skipped: 'missing_rsvp_id' });
+        const rsvp = await base44.asServiceRole.entities.EventRSVP.get(rsvpId).catch(() => null);
+        if (!rsvp?.event_id) return Response.json({ ok: true, skipped: 'rsvp_not_found' });
 
         // Get the event to find the org
         const events = await base44.asServiceRole.entities.Event.filter({ id: rsvp.event_id });
@@ -21,7 +23,7 @@ Deno.serve(async (req) => {
         });
 
         const recipientEmails = memberships
-            .filter((m) => ['owner', 'admin', 'editor'].includes(m.org_role))
+            .filter((m) => ['primary_admin', 'owner', 'admin', 'editor'].includes(m.org_role))
             .map((m) => m.user_email)
             .filter(Boolean);
 
