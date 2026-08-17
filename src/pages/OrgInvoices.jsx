@@ -89,7 +89,7 @@ export default function OrgInvoices() {
               </div>
             </div>
             <div className="flex items-center gap-2">
-              {org?.stripe_customer_id && (
+              {org?.membership_plan && org.membership_plan !== 'none' && (
                 <Button 
                   onClick={handleManageBilling} 
                   disabled={portalLoading}
