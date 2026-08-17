@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -127,7 +128,7 @@ export default function UserDashboard() {
 
   const { data: allOrgs = [] } = useQuery({
     queryKey: ["all-orgs-for-dash"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 500),
+    queryFn: () => publicList("Organization", {}, "-created_date", 500),
     enabled: !!user,
   });
 
