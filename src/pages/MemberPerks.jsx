@@ -39,12 +39,12 @@ export default function MemberPerks() {
   });
 
   const { data: myOrgs } = useQuery({
-    queryKey: ['myOrgMemberships', user?.email],
+    queryKey: ['myOrgMemberships', user?.id],
     queryFn: async () => {
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
-      return memberships || [];
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.membership).filter(Boolean);
     },
-    enabled: !!user?.email,
+    enabled: !!user,
   });
 
   useEffect(() => {
