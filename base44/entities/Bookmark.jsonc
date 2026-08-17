@@ -49,7 +49,16 @@
     "content_id"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "data.user_email": "{{user.email}}"
     },
