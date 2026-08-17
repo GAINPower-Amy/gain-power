@@ -47,13 +47,16 @@ export default function OrgMembershipUpgrade() {
     queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
     enabled: !!orgId
   });
-  const { data: membership = [], isLoading: memLoading } = useQuery({
-    queryKey: ["my-membership", orgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email }),
+  const { data: orgAccess, isLoading: memLoading } = useQuery({
+    queryKey: ["org-billing-access", orgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: orgId });
+      return response?.data?.access || null;
+    },
     enabled: !!orgId && !!user
   });
 
-  const canEdit = membership.some(m => m.org_role === "owner" || m.org_role === "admin") || user?.role === "admin";
+  const canEdit = !!orgAccess?.can_bill;
 
   const handleCheckout = async (tier) => {
     setLoadingTier(tier);
