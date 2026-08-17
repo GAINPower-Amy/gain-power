@@ -710,7 +710,19 @@
         "at_risk",
         "churned"
       ],
-      "default": "active"
+      "default": "active",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "crm_account_owner": {
       "type": "string"
