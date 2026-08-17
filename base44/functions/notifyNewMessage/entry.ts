@@ -7,8 +7,10 @@ Deno.serve(async (req) => {
 
         if (event.type !== 'create') return Response.json({ ok: true });
 
-        const message = data;
-        if (!message?.conversation_id || !message?.sender_email) return Response.json({ ok: true });
+        const messageId = event?.entity_id || data?.id;
+        if (!messageId) return Response.json({ ok: true, skipped: 'missing_message_id' });
+        const message = await base44.asServiceRole.entities.Message.get(messageId).catch(() => null);
+        if (!message?.conversation_id || !message?.sender_email) return Response.json({ ok: true, skipped: 'message_not_found' });
 
         // Get the conversation to find other participants
         const conversations = await base44.asServiceRole.entities.Conversation.filter({ id: message.conversation_id });
