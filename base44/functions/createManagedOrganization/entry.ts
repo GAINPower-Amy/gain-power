@@ -26,12 +26,15 @@ Deno.serve(async (req) => {
 
     const safe = { ...data };
     delete safe.status;
+    delete safe.listing_status;
     delete safe.claim_status;
     delete safe.is_verified;
     delete safe.verification_status;
     delete safe.stripe_customer_id;
     delete safe.stripe_subscription_id;
     safe.status = 'pending_approval';
+    safe.listing_status = 'unlisted';
+    safe.organization_status = safe.organization_status || 'unknown';
     safe.claim_status = 'unclaimed';
     safe.is_verified = false;
     safe.verification_status = 'unverified';
