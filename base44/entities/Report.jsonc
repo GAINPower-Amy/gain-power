@@ -62,7 +62,16 @@
     "reason"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.reporter_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
