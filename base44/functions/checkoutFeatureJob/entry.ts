@@ -12,8 +12,24 @@ Deno.serve(async (req) => {
     const { jobId, orgId } = await req.json();
     if (!jobId || !orgId) return Response.json({ error: 'Missing params' }, { status: 400 });
 
-    const memberships = await base44.entities.OrgMembership.filter({ org_id: orgId, user_email: user.email });
-    const canManageOrg = memberships.some(m => m.org_role === 'owner' || m.org_role === 'admin') || user.role === 'admin';
+    let canManageOrg = user.role === 'admin';
+    let identity = null;
+    if (!canManageOrg) {
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      identity = identities[0] || null;
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
+      }
+      canManageOrg = memberships.some(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+    }
     if (!canManageOrg) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     const job = await base44.asServiceRole.entities.Job.get(jobId);
@@ -40,6 +56,8 @@ Deno.serve(async (req) => {
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),
         job_id: jobId,
+        org_id: orgId,
+        gain_id: identity?.gain_id || '',
         type: 'feature_job'
       }
     });
