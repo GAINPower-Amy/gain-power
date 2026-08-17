@@ -2,12 +2,13 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { TrendingUp, ArrowRight, CheckCircle2 } from "lucide-react";
 
 export default function TrendingSection() {
   const { data: newOrgs = [] } = useQuery({
     queryKey: ["trending-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "-created_date", 8),
+    queryFn: () => publicList("Organization", {}, "-created_date", 8),
   });
 
   const { data: recentJobs = [] } = useQuery({
