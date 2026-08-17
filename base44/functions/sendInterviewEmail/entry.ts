@@ -19,17 +19,25 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Interview not found' }, { status: 404 });
     }
 
-    const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
-      org_id: interview.org_id,
-      user_email: user.email,
-    });
-    const canManage = user.role === 'admin' || memberships.some(
-      (membership) => ['owner', 'admin', 'editor'].includes(membership.org_role)
-    );
-
+    let canManage = user.role === 'admin';
     if (!canManage) {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
+      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+      const identity = identities[0];
+      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: interview.org_id, gain_id: identity.gain_id });
+      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: interview.org_id, auth_user_ids: user.id });
+      if (!memberships.length) {
+        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
+        for (const item of emails) {
+          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: interview.org_id, user_email: item.email });
+          if (legacy.length) { memberships = legacy; break; }
+        }
+      }
+      canManage = memberships.some((membership) => ['primary_admin', 'owner', 'admin', 'editor'].includes(membership.org_role));
     }
+
+    if (!canManage) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     if (interview.email_sent) {
       return Response.json({ success: true, skipped: true });
