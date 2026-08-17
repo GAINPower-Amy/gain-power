@@ -2,6 +2,7 @@ import React, { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { createPageUrl } from "../../utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -57,7 +58,7 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
 
   const { data: orgs = [] } = useQuery({
     queryKey: ["approved-org-options"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "org_name", 500),
+    queryFn: () => publicList("Organization", {}, "org_name", 500),
   });
 
   const orgMap = useMemo(() => new Map(orgs.map((org) => [org.id, org])), [orgs]);
