@@ -411,6 +411,11 @@
       "type": "string",
       "description": "Verified email used as claim evidence; retained for audit/display and never used as the ownership key",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -959,6 +964,11 @@
       "type": "string",
       "description": "Stripe active subscription ID",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
