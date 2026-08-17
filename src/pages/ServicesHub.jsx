@@ -2,6 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { publicList } from "@/lib/publicContent";
 import { useAuth } from "@/lib/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
@@ -52,7 +53,7 @@ export default function ServicesHub() {
 
   const { data: orgs = [] } = useQuery({
     queryKey: ["marketplace-provider-orgs"],
-    queryFn: () => base44.entities.Organization.filter({ status: "approved" }, "org_name", 500),
+    queryFn: () => publicList("Organization", {}, "org_name", 500),
   });
 
   const { data: people = [] } = useQuery({
