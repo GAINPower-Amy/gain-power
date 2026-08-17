@@ -54,7 +54,16 @@
     "author_email"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.author_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": true,
     "update": {
       "$or": [
