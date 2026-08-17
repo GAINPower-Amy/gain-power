@@ -938,6 +938,11 @@
       "type": "string",
       "description": "Stripe customer ID for billing",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
