@@ -24,7 +24,7 @@ Deno.serve(async (req) => {
       
       if (type === 'job') {
         const results = await base44.asServiceRole.entities.Job.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'published') {
           const item = results[0];
           title = `${item.title}${item.org_name ? ` - ${item.org_name}` : ""}`;
           description = item.description ? item.description.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : "Apply now on GAIN Power.";
@@ -37,7 +37,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'post') {
         const results = await base44.asServiceRole.entities.Post.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'published') {
           const item = results[0];
           title = `${item.title}${item.org_name ? ` - ${item.org_name}` : ""}`;
           description = item.body ? item.body.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : "Read on GAIN Power.";
@@ -47,7 +47,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'org') {
         const results = await base44.asServiceRole.entities.Organization.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status !== 'archived' && !['archived','removed'].includes(results[0].listing_status) && (results[0].listing_status === 'public' || results[0].status === 'approved')) {
           const item = results[0];
           title = item.org_name;
           description = item.about ? item.about.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : item.tagline || "";
@@ -57,7 +57,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'event') {
         const results = await base44.asServiceRole.entities.Event.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'published') {
           const item = results[0];
           title = item.title;
           description = item.description ? item.description.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Join us for ${item.title}`;
@@ -67,7 +67,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'guide') {
         const results = await base44.asServiceRole.entities.Guide.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'published') {
           const item = results[0];
           title = item.title;
           description = item.summary ? item.summary.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Read ${item.title}`;
@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'article') {
         const results = await base44.asServiceRole.entities.ThoughtLeadership.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'published') {
           const item = results[0];
           title = item.title;
           description = item.excerpt ? item.excerpt.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `Read ${item.title}`;
@@ -87,7 +87,7 @@ Deno.serve(async (req) => {
         }
       } else if (type === 'member') {
         const results = await base44.asServiceRole.entities.MemberProfile.filter({ id });
-        if (results.length > 0) {
+        if (results.length > 0 && results[0].status === 'approved') {
           const item = results[0];
           title = item.full_name;
           description = item.bio ? item.bio.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `View ${item.full_name}'s profile on GAIN Power.`;
