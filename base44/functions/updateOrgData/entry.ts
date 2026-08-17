@@ -40,6 +40,7 @@ Deno.serve(async (req) => {
     const mappings = parsed.org_mapping || (parsed.response && parsed.response.org_mapping) || [];
     
     let updatedCount = 0;
+    let skippedArchived = [];
     let failedOrgs = [];
 
     // Apply the updates to the organizations in the database
@@ -51,7 +52,13 @@ Deno.serve(async (req) => {
       }, null, 1);
       
       if (searchOrgs && searchOrgs.length > 0) {
-        const orgId = searchOrgs[0].id;
+        const org = searchOrgs[0];
+        const isArchived = org.status === "archived" || org.listing_status === "archived" || org.listing_status === "removed";
+        if (isArchived) {
+          skippedArchived.push(mapping.org_name);
+          continue;
+        }
+        const orgId = org.id;
         
         // Handle array fields properly (e.g. if the document says to add "advocacy" to program_tactic_focus)
         // For simplicity, we just merge or set the fields as the LLM provided them.
@@ -66,7 +73,7 @@ Deno.serve(async (req) => {
       }
     }
 
-    return Response.json({ success: true, updatedCount, totalFoundInDoc: mappings.length, failedOrgs });
+    return Response.json({ success: true, updatedCount, skippedArchived, totalFoundInDoc: mappings.length, failedOrgs });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
