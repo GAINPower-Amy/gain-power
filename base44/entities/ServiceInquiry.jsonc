@@ -39,7 +39,16 @@
     "message"
   ],
   "rls": {
-    "create": true,
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.sender_email": "{{user.email}}"
+        }
+      ]
+    },
     "read": {
       "$or": [
         {
