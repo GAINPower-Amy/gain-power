@@ -1195,6 +1195,11 @@
       "default": "none",
       "description": "Approval status of the careers feed submission",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
