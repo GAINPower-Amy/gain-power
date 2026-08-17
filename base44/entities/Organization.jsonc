@@ -526,6 +526,11 @@
       "default": 0,
       "description": "Standard-job credits granted at the start of the current membership term",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
