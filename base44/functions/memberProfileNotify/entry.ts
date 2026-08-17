@@ -6,13 +6,16 @@ Deno.serve(async (req) => {
         const payload = await req.json();
 
         const { event, data } = payload;
+        const profileId = event?.entity_id || data?.id;
+        if (!profileId) return Response.json({ success: true, skipped: 'missing_profile_id' });
 
-        if (!data) {
-            return Response.json({ error: 'No data provided' }, { status: 400 });
+        const profile = await base44.asServiceRole.entities.MemberProfile.get(profileId).catch(() => null);
+        if (!profile?.user_email || profile.status !== 'pending_approval' || profile.submission_notified_at) {
+            return Response.json({ success: true, skipped: 'profile_not_pending_or_already_notified' });
         }
 
-        const userEmail = data.user_email;
-        const userName = data.full_name || 'Member';
+        const userEmail = profile.user_email;
+        const userName = profile.full_name || 'Member';
 
         // 1. Email to the user confirming submission
         await base44.asServiceRole.integrations.Core.SendEmail({
@@ -41,12 +44,16 @@ A new member profile has been submitted and is pending approval.
 
 Name: ${userName}
 Email: ${userEmail}
-Current Title: ${data.current_title || 'Not provided'}
-Current Employer: ${data.current_employer || 'Not provided'}
-Location: ${data.location || 'Not provided'}
+Current Title: ${profile.current_title || 'Not provided'}
+Current Employer: ${profile.current_employer || 'Not provided'}
+Location: ${profile.location || 'Not provided'}
 
 Please log in to the admin panel to review and approve or deny this profile.
             `.trim()
+        });
+
+        await base44.asServiceRole.entities.MemberProfile.update(profile.id, {
+            submission_notified_at: new Date().toISOString()
         });
 
         return Response.json({ success: true });
