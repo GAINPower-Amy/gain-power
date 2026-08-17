@@ -20,14 +20,22 @@ Deno.serve(async (req) => {
         // Notify all participants except the sender
         const recipients = convo.participant_emails.filter((e) => e !== message.sender_email);
 
+        const notificationLink = `/Messages?conversation_id=${message.conversation_id}&message_id=${message.id}`;
         await Promise.all(
             recipients.map(async (email) => {
+                const existing = await base44.asServiceRole.entities.Notification.filter({
+                    user_email: email,
+                    type: 'message',
+                    link: notificationLink,
+                });
+                if (existing.length) return;
+
                 await base44.asServiceRole.entities.Notification.create({
                     user_email: email,
                     type: 'message',
                     title: `New message from ${message.sender_name || message.sender_email}`,
                     message: message.content ? message.content.substring(0, 100) : 'You have a new message.',
-                    link: `/Messages?conversation_id=${message.conversation_id}`,
+                    link: notificationLink,
                     is_read: false,
                 });
                 
@@ -35,7 +43,7 @@ Deno.serve(async (req) => {
                     to: email,
                     from_name: "GAIN Power",
                     subject: `New message from ${message.sender_name || message.sender_email}`,
-                    body: `You have received a new message from ${message.sender_name || message.sender_email} on GAIN Power.\n\nMessage preview:\n"${message.content ? message.content.substring(0, 200) : ''}..."\n\nView and reply here: https://${req.headers.get("host")}/Messages?conversation_id=${message.conversation_id}`
+                    body: `You have received a new message from ${message.sender_name || message.sender_email} on GAIN Power.\n\nMessage preview:\n"${message.content ? message.content.substring(0, 200) : ''}..."\n\nView and reply here: https://gainpower.app${notificationLink}`
                 });
             })
         );
