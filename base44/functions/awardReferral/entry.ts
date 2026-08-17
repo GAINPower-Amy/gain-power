@@ -7,10 +7,12 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const payload = await req.json();
 
-    // Called by entity automation when AccessApplication is updated to "approved"
-    const application = payload.data;
+    // Never trust the automation payload as the source of truth. Re-read the actual application.
+    const applicationId = payload?.event?.entity_id || payload?.data?.id;
+    if (!applicationId) return Response.json({ skipped: true, reason: "missing application id" });
+    const application = await base44.asServiceRole.entities.AccessApplication.get(applicationId).catch(() => null);
     if (!application || application.status !== "approved") {
-      return Response.json({ skipped: true });
+      return Response.json({ skipped: true, reason: "application not approved" });
     }
 
     const referralCode = application.referred_by;
