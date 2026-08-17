@@ -263,9 +263,12 @@ export default function OrgProfile() {
     enabled: !!resolvedOrgId && !!user,
   });
 
-  const { data: memberships = [] } = useQuery({
-    queryKey: ["org-membership-check", resolvedOrgId, user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ org_id: resolvedOrgId, user_email: user.email }),
+  const { data: orgAccess } = useQuery({
+    queryKey: ["org-membership-check", resolvedOrgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrgAccess", { org_id: resolvedOrgId });
+      return response?.data?.access || null;
+    },
     enabled: !!resolvedOrgId && !!user,
   });
 
@@ -299,9 +302,9 @@ export default function OrgProfile() {
     queryKey: ["my-procurement-projects"],
     queryFn: async () => {
       if (!user) return [];
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
-      if (memberships.length === 0) return [];
-      const orgIds = memberships.map(m => m.org_id);
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const orgIds = (response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean);
+      if (orgIds.length === 0) return [];
       const projects = [];
       for (const oId of orgIds) {
         const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
@@ -340,8 +343,8 @@ export default function OrgProfile() {
   }, [savedLists, resolvedOrgId]);
 
   useEffect(() => {
-    setIsOrgMember(memberships.length > 0);
-  }, [memberships]);
+    setIsOrgMember(!!orgAccess?.can_edit);
+  }, [orgAccess]);
 
   useEffect(() => {
     if (org && org.id) {
