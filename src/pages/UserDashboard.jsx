@@ -72,8 +72,11 @@ export default function UserDashboard() {
   });
 
   const { data: myMemberships = [] } = useQuery({
-    queryKey: ["user-memberships", user?.email],
-    queryFn: () => base44.entities.OrgMembership.filter({ user_email: user.email }),
+    queryKey: ["user-memberships", user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return (response?.data?.organizations || []).map(item => item.membership).filter(Boolean);
+    },
     enabled: !!user,
   });
 
@@ -94,13 +97,12 @@ export default function UserDashboard() {
   const { data: jobOrders = [] } = useQuery({
     queryKey: ["user-job-orders", user?.email],
     queryFn: async () => {
-      const memberships = await base44.entities.OrgMembership.filter({ user_email: user.email });
-      if (memberships.length === 0) return [];
-      const ordersPromises = memberships.map(m => base44.entities.JobOrder.filter({ org_id: m.org_id }));
+      if (myMemberships.length === 0) return [];
+      const ordersPromises = myMemberships.map(m => base44.entities.JobOrder.filter({ org_id: m.org_id }));
       const ordersArrays = await Promise.all(ordersPromises);
       return ordersArrays.flat();
     },
-    enabled: !!user,
+    enabled: !!user && myMemberships.length > 0,
   });
 
   const queryClient = useQueryClient();
