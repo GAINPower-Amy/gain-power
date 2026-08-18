@@ -251,7 +251,7 @@ export default function Apply() {
               <div>
                 <button onClick={() => setMode("choose")} className="text-white/35 text-xs mb-6 hover:text-white transition-colors">← Back</button>
                 <h2 className="text-2xl font-black mb-1">Create Organization</h2>
-                <p className="text-white/40 text-sm mb-6">Set up your profile in seconds so you can start posting jobs and finding talent.</p>
+                <p className="text-white/40 text-sm mb-6">Create your organization profile. If you offer services, technology, or products for hire, you can add those separately in the Marketplace.</p>
                 <form onSubmit={handleOrgSubmit} className="space-y-4">
                   <div>
                     <Label className="text-white/50 text-xs mb-1.5 block">Organization Name *</Label>
@@ -261,21 +261,21 @@ export default function Apply() {
                     <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
                     <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
                       <option value="" disabled>Select a type...</option>
-                      <option value="political_consulting">Political Consulting Firm</option>
-                      <option value="tech_data_vendor">Tech / Data Vendor</option>
-                      <option value="creative_media_vendor">Creative / Media Vendor</option>
-                      <option value="legal_compliance_accounting">Legal / Compliance / Accounting</option>
-                      <option value="fundraising_vendor">Fundraising Vendor</option>
-                      <option value="field_organizing_vendor">Field / Organizing Vendor</option>
-                      <option value="training_coaching">Training / Coaching</option>
+                      <option value="political_consulting">Consulting Firm / Agency</option>
+                      <option value="tech_data_vendor">Technology Company / Platform</option>
+                      <option value="creative_media_vendor">Creative / Media Company</option>
+                      <option value="legal_compliance_accounting">Legal / Compliance / Accounting Firm</option>
+                      <option value="fundraising_vendor">Fundraising Firm / Consultancy</option>
+                      <option value="field_organizing_vendor">Field / Organizing Firm</option>
+                      <option value="training_coaching">Training / Leadership Organization</option>
                       <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
-                      <option value="party_committee">Party Committee</option>
+                      <option value="party_committee">Party / Party Committee</option>
                       <option value="pac_super_pac">PAC / Super PAC</option>
-                      <option value="voter_education_registration">Voter Education &amp; Registration</option>
-                      <option value="labor_union">Labor Union</option>
+                      <option value="voter_education_registration">Voting / Civic Engagement Organization</option>
+                      <option value="labor_union">Labor Organization</option>
                       <option value="candidate_campaign">Candidate Campaign</option>
-                      <option value="ballot_measure">Ballot Measure</option>
-                      <option value="other">Other</option>
+                      <option value="ballot_measure">Ballot Measure Campaign</option>
+                      <option value="other">Other Organization</option>
                     </select>
                   </div>
                   <div>
