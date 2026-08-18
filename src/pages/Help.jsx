@@ -79,7 +79,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "What types of organizations can be listed?",
-        a: "We list political consulting firms, tech/data vendors, creative/media vendors, legal/compliance firms, fundraising vendors, field organizing vendors, training/coaching organizations, nonprofits, candidate campaigns, PACs, party committees, and voter education groups."
+        a: "We list consulting firms and agencies, technology companies, creative/media companies, legal/compliance/accounting firms, fundraising firms, field/organizing firms, training and leadership organizations, nonprofits, candidate campaigns, PACs, party committees, labor organizations, voting/civic engagement organizations, and more. Marketplace services are listed separately from organization type."
       },
       {
         q: "How do I claim an existing organization profile?",
