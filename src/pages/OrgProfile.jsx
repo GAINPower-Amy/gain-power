@@ -40,21 +40,21 @@ import OrgGigsTab from "@/components/org/OrgGigsTab";
 import { publicList } from "@/lib/publicContent";
 
 const ORG_TYPE_LABELS = {
-  political_consulting: "Political Consulting",
-  tech_data_vendor: "Tech / Data Vendor",
-  creative_media_vendor: "Creative / Media",
-  legal_compliance_accounting: "Legal / Compliance",
-  fundraising_vendor: "Fundraising",
-  field_organizing_vendor: "Field / Organizing",
-  training_coaching: "Training / Coaching",
+  political_consulting: "Consulting Firm / Agency",
+  tech_data_vendor: "Technology Company / Platform",
+  creative_media_vendor: "Creative / Media Company",
+  legal_compliance_accounting: "Legal / Compliance / Accounting Firm",
+  fundraising_vendor: "Fundraising Firm / Consultancy",
+  field_organizing_vendor: "Field / Organizing Firm",
+  training_coaching: "Training / Leadership Organization",
   nonprofit_advocacy: "Nonprofit / Advocacy",
-  party_committee: "Party Committee",
+  party_committee: "Party / Party Committee",
   pac_super_pac: "PAC / Super PAC",
-  voter_education_registration: "Voter Education & Registration",
-  labor_union: "Labor Union",
+  voter_education_registration: "Voting / Civic Engagement Organization",
+  labor_union: "Labor Organization",
   candidate_campaign: "Candidate Campaign",
-  ballot_measure: "Ballot Measure",
-  other: "Other",
+  ballot_measure: "Ballot Measure Campaign",
+  other: "Other Organization",
 };
 
 const BUDGET_SCALE_LABELS = {
