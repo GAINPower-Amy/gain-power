@@ -87,21 +87,21 @@ const PROGRAM_TACTIC_FOCUS_LIST = [
 ];
 
 const ORG_TYPES = [
-  { value: "political_consulting", label: "Political Consulting Firm" },
-  { value: "tech_data_vendor", label: "Tech / Data Vendor" },
-  { value: "creative_media_vendor", label: "Creative / Media Vendor" },
-  { value: "legal_compliance_accounting", label: "Legal / Compliance / Accounting" },
-  { value: "fundraising_vendor", label: "Fundraising Vendor" },
-  { value: "field_organizing_vendor", label: "Field / Organizing Vendor" },
-  { value: "training_coaching", label: "Training / Coaching" },
+  { value: "political_consulting", label: "Consulting Firm / Agency" },
+  { value: "tech_data_vendor", label: "Technology Company / Platform" },
+  { value: "creative_media_vendor", label: "Creative / Media Company" },
+  { value: "legal_compliance_accounting", label: "Legal / Compliance / Accounting Firm" },
+  { value: "fundraising_vendor", label: "Fundraising Firm / Consultancy" },
+  { value: "field_organizing_vendor", label: "Field / Organizing Firm" },
+  { value: "training_coaching", label: "Training / Leadership Organization" },
   { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy Organization" },
-  { value: "party_committee", label: "Party Committee" },
+  { value: "party_committee", label: "Party / Party Committee" },
   { value: "pac_super_pac", label: "PAC / Super PAC" },
-  { value: "voter_education_registration", label: "Voter Education & Registration" },
-  { value: "labor_union", label: "Labor Union" },
+  { value: "voter_education_registration", label: "Voting / Civic Engagement Organization" },
+  { value: "labor_union", label: "Labor Organization" },
   { value: "candidate_campaign", label: "Candidate Campaign" },
-  { value: "ballot_measure", label: "Ballot Measure" },
-  { value: "other", label: "Other" },
+  { value: "ballot_measure", label: "Ballot Measure Campaign" },
+  { value: "other", label: "Other Organization" },
 ];
 
 export default function OrgEdit() {
