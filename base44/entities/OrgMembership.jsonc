@@ -12,14 +12,28 @@
     },
     "gain_id": {
       "type": "string",
-      "description": "Canonical GAIN identity that holds this organization management permission"
+      "description": "Canonical GAIN identity that holds this organization management permission",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "auth_user_ids": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Cached authentication user IDs for this GAIN identity; used only as an authorization bridge"
+      "description": "Cached authentication user IDs for this GAIN identity; used only as an authorization bridge",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "user_email": {
       "type": "string",
