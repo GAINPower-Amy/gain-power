@@ -34,7 +34,7 @@ Deno.serve(async (req) => {
           if (legacy.length) { memberships = legacy; break; }
         }
       }
-      canManage = memberships.some((membership) => ['primary_admin', 'owner', 'admin', 'editor'].includes(membership.org_role));
+      canManage = memberships.some((membership) => ['primary_admin', 'owner', 'admin'].includes(membership.org_role));
     }
 
     if (!canManage) return Response.json({ error: 'Forbidden' }, { status: 403 });
