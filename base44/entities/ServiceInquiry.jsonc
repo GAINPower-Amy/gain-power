@@ -62,10 +62,24 @@
                 "filter": {
                   "$or": [
                     {
-                      "data.auth_user_ids": "{{user.id}}"
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     },
                     {
-                      "data.user_email": "{{user.email}}"
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     }
                   ]
                 }
@@ -91,10 +105,24 @@
                 "filter": {
                   "$or": [
                     {
-                      "data.auth_user_ids": "{{user.id}}"
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     },
                     {
-                      "data.user_email": "{{user.email}}"
+                      "data.user_email": "{{user.email}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin"
+                        ]
+                      }
                     }
                   ]
                 }
