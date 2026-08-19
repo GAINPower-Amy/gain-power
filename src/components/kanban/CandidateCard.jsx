@@ -26,6 +26,17 @@ export default function CandidateCard({ candidate, index, templates = [] }) {
     }
   };
 
+  const handleOpenResume = async () => {
+    try {
+      const res = await base44.functions.invoke("getApplicationResumeUrl", { application_id: candidate.id });
+      const url = res?.data?.signed_url;
+      if (!url) throw new Error("Secure resume link unavailable");
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      toast.error(e.message || "Unable to open resume");
+    }
+  };
+
   return (
     <Draggable draggableId={candidate.id} index={index}>
       {(provided, snapshot) => (
@@ -98,9 +109,9 @@ export default function CandidateCard({ candidate, index, templates = [] }) {
               </div>
             )}
             {candidate.resume_url && (
-              <a href={candidate.resume_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 hover:text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded text-[10px] font-medium border border-blue-100">
+              <button type="button" onClick={handleOpenResume} className="flex items-center gap-1 hover:text-blue-600 bg-blue-50 px-1.5 py-0.5 rounded text-[10px] font-medium border border-blue-100">
                 <FileText className="w-3 h-3" /> Resume
-              </a>
+              </button>
             )}
           </div>
         </div>
