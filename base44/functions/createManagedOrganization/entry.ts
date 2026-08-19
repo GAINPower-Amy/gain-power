@@ -1,6 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
+const ALLOWED_FIELDS = [
+  'org_name','org_type','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image','culture_video_url','tagline','about','website','donate_url','scheduling_link','primary_location','staff_locations','remote_only','geography_scope','states_served','issue_focus','program_tactic_focus','contact_email','show_contact_email','social_linkedin','social_twitter','social_bluesky','social_instagram','social_youtube','social_other','categories','tags','values_pro_democracy','values_reproductive_freedom','values_union_friendly','values_climate_action','values_racial_justice','values_gender_equity','women_owned','black_owned','latino_owned','aapi_owned','indigenous_owned','lgbtq_owned','veteran_owned','disability_owned','immigrant_owned','worker_owned','majority_minority_owned','unionized_workforce','progressive_clients_only','availability_status','pricing_narrative','rate_sheet_url','pricing_models','pricing_transparent','pricing_summary','open_to_selling_online','join_marketplace','hidden_tabs','election_date','target_constituencies','endorses_candidates','donates_to_candidates','makes_independent_expenditures','electoral_focus','election_cycles','geography_regions','org_values','training_focus','offers_fellowships','offers_grants','is_membership_org','accepts_volunteers','languages_served','hiring_status','annual_report_url'
+];
 
 Deno.serve(async (req) => {
   try {
@@ -24,20 +27,18 @@ Deno.serve(async (req) => {
       if (existing.length) return Response.json({ error: 'An organization with this website already exists', existing_org_id: existing[0].id }, { status: 409 });
     }
 
-    const safe = { ...data };
-    delete safe.status;
-    delete safe.listing_status;
-    delete safe.claim_status;
-    delete safe.is_verified;
-    delete safe.verification_status;
-    delete safe.stripe_customer_id;
-    delete safe.stripe_subscription_id;
+    // Service-role writes bypass entity RLS, so only copy explicitly permitted owner-facing fields.
+    const safe = Object.fromEntries(
+      ALLOWED_FIELDS.filter((key) => Object.prototype.hasOwnProperty.call(data, key)).map((key) => [key, data[key]])
+    );
     safe.status = 'pending_approval';
     safe.listing_status = 'unlisted';
-    safe.organization_status = safe.organization_status || 'unknown';
+    safe.organization_status = 'unknown';
     safe.claim_status = 'unclaimed';
     safe.is_verified = false;
     safe.verification_status = 'unverified';
+    safe.featured = false;
+    safe.membership_plan = 'none';
 
     const org = await base44.asServiceRole.entities.Organization.create(safe);
     const membership = await base44.asServiceRole.entities.OrgMembership.create({
