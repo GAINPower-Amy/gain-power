@@ -50,42 +50,24 @@ function ApplicationCard({ app, onUpdateStatus, onUpdateNotes, onUpdateRating })
   const handleAnalyze = async () => {
     setAnalyzing(true);
     try {
-      const res = await base44.integrations.Core.InvokeLLM({
-        model: "claude_sonnet_4_6",
-        prompt: `Analyze this candidate for the role of ${app.job_title}. 
-Candidate Name: ${app.candidate_name}
-Cover Letter: ${app.cover_letter || 'None provided'}
-Internal Notes: ${app.notes || 'None'}
-
-Please review the attached resume and provide a JSON response with:
-1. "score": A fit score from 0 to 100.
-2. "skills": An array of key skills found.
-3. "summary": A 2-sentence summary of their fit for the role.
-4. "red_flags": An array of potential red flags or missing requirements (empty array if none).`,
-        file_urls: app.resume_url ? [app.resume_url] : [],
-        response_json_schema: {
-          type: "object",
-          properties: {
-            score: { type: "number" },
-            skills: { type: "array", items: { type: "string" } },
-            summary: { type: "string" },
-            red_flags: { type: "array", items: { type: "string" } }
-          }
-        }
-      });
-      
-      await base44.entities.JobApplication.update(app.id, {
-        ai_score: res.score,
-        ai_skills: res.skills,
-        ai_summary: res.summary,
-        ai_red_flags: res.red_flags
-      });
-      
+      await base44.functions.invoke("analyzeJobApplication", { application_id: app.id });
       toast.success("AI analysis complete");
+      window.location.reload();
     } catch (e) {
       toast.error("Failed to analyze candidate. " + e.message);
     } finally {
       setAnalyzing(false);
+    }
+  };
+
+  const handleOpenResume = async () => {
+    try {
+      const res = await base44.functions.invoke("getApplicationResumeUrl", { application_id: app.id });
+      const url = res?.data?.signed_url;
+      if (!url) throw new Error("Secure resume link unavailable");
+      window.open(url, "_blank", "noopener,noreferrer");
+    } catch (e) {
+      toast.error(e.message || "Unable to open resume");
     }
   };
 
@@ -161,9 +143,9 @@ Please review the attached resume and provide a JSON response with:
         {app.resume_url && (
           <div className="flex items-center gap-2 text-xs">
             <FileText className="w-3.5 h-3.5 text-black/40" />
-            <a href={app.resume_url} target="_blank" rel="noopener noreferrer" className="text-black/60 hover:text-black underline">
-              View Resume
-            </a>
+            <button type="button" onClick={handleOpenResume} className="text-black/60 hover:text-black underline">
+              View Resume Securely
+            </button>
           </div>
         )}
       </div>
