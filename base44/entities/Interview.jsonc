@@ -66,7 +66,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.auth_user_ids": "{{user.id}}"
@@ -85,7 +85,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.user_email": "{{user.email}}"
@@ -127,7 +127,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.auth_user_ids": "{{user.id}}"
@@ -146,7 +146,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.user_email": "{{user.email}}"
@@ -203,7 +203,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.auth_user_ids": "{{user.id}}"
@@ -222,7 +222,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.user_email": "{{user.email}}"
@@ -264,7 +264,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.auth_user_ids": "{{user.id}}"
@@ -283,7 +283,7 @@
                               "data.org_role": "admin"
                             },
                             {
-                              "data.org_role": "editor"
+                              "data.org_role": "admin"
                             }
                           ],
                           "data.user_email": "{{user.email}}"
@@ -336,7 +336,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.auth_user_ids": "{{user.id}}"
@@ -355,7 +355,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.user_email": "{{user.email}}"
@@ -397,7 +397,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.auth_user_ids": "{{user.id}}"
@@ -416,7 +416,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.user_email": "{{user.email}}"
@@ -461,7 +461,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.auth_user_ids": "{{user.id}}"
@@ -480,7 +480,7 @@
                           "data.org_role": "admin"
                         },
                         {
-                          "data.org_role": "editor"
+                          "data.org_role": "admin"
                         }
                       ],
                       "data.user_email": "{{user.email}}"
