@@ -4,7 +4,14 @@
   "properties": {
     "gain_id": {
       "type": "string",
-      "description": "Canonical GAIN identity id. This is the permanent profile ownership key."
+      "description": "Canonical GAIN identity id. This is the permanent profile ownership key.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "user_email": {
       "type": "string",
