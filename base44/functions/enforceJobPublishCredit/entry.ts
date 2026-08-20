@@ -1,59 +1,58 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 // Entity automation on Job create/update.
-// Enforces that every published job is backed by a paid credit
-// (credits only originate from a paid membership grant or a paid à la carte purchase).
-// Fires only when status === 'published'. Consumes exactly one credit on the
-// transition INTO published; reverts to draft if the org has no credits.
+// Re-reads the canonical Job and uses an internal idempotency marker so forged or
+// replayed automation payloads cannot consume the same organization's credits repeatedly.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data, old_data } = await req.json();
+    const payload = await req.json().catch(() => ({}));
+    const jobId = payload?.event?.entity_id || payload?.data?.id;
+    if (!jobId) return Response.json({ skipped: true, reason: 'missing_job_id' });
 
-    if (!data || data.status !== 'published') {
+    const job = await base44.asServiceRole.entities.Job.get(jobId).catch(() => null);
+    if (!job || !job.org_id) return Response.json({ skipped: true, reason: 'job_not_found_or_no_org' });
+
+    // If the canonical record is no longer published, clear the cycle marker so a
+    // future legitimate transition back to published can consume a new credit.
+    if (job.status !== 'published') {
+      if (job.publish_credit_consumed_at) {
+        await base44.asServiceRole.entities.Job.update(job.id, { publish_credit_consumed_at: null });
+      }
       return Response.json({ skipped: true, reason: 'not_published' });
     }
 
-    // Only act on the transition into 'published'
-    let isTransitionToPublished = false;
-    if (event?.type === 'create') {
-      isTransitionToPublished = true;
-    } else if (event?.type === 'update') {
-      isTransitionToPublished = old_data?.status !== 'published';
-    }
-    if (!isTransitionToPublished) {
-      return Response.json({ skipped: true, reason: 'already_published' });
+    // Idempotency: a published cycle may consume at most one credit.
+    if (job.publish_credit_consumed_at) {
+      return Response.json({ skipped: true, reason: 'credit_already_consumed' });
     }
 
-    // If payload was too large, fetch the job
-    let job = data;
-    if ((!job || !job.org_id) && event?.entity_id) {
-      job = await base44.asServiceRole.entities.Job.get(event.entity_id);
-    }
-    if (!job || !job.org_id) {
-      return Response.json({ skipped: true, reason: 'no_org' });
+    const org = await base44.asServiceRole.entities.Organization.get(job.org_id).catch(() => null);
+    if (!org) return Response.json({ skipped: true, reason: 'org_not_found' });
+
+    const credits = Number(org.job_post_credits || 0);
+    if (credits <= 0) {
+      await base44.asServiceRole.entities.Job.update(job.id, { status: 'draft' });
+      return Response.json({ success: true, reverted: true, reason: 'no_credits' });
     }
 
-    let org = null;
-    try {
-      org = await base44.asServiceRole.entities.Organization.get(job.org_id);
-    } catch (e) {
-      // Org not found — can't determine credits; leave as-is (data integrity issue)
-      return Response.json({ skipped: true, reason: 'org_not_found' });
-    }
-    const credits = Number(org?.job_post_credits || 0);
-
-    if (credits > 0) {
-      // Paid credit available — consume it
-      await base44.asServiceRole.entities.Organization.update(job.org_id, {
-        job_post_credits: credits - 1,
-      });
-      return Response.json({ success: true, consumed: true, remaining: credits - 1 });
+    // Re-read immediately before mutation to reduce stale-credit windows.
+    const latestOrg = await base44.asServiceRole.entities.Organization.get(job.org_id);
+    const latestCredits = Number(latestOrg.job_post_credits || 0);
+    if (latestCredits <= 0) {
+      await base44.asServiceRole.entities.Job.update(job.id, { status: 'draft' });
+      return Response.json({ success: true, reverted: true, reason: 'no_credits' });
     }
 
-    // No paid credit — this is a free post. Revert to draft.
-    await base44.asServiceRole.entities.Job.update(job.id, { status: 'draft' });
-    return Response.json({ success: true, reverted: true, reason: 'no_credits' });
+    const now = new Date().toISOString();
+    await base44.asServiceRole.entities.Organization.update(job.org_id, {
+      job_post_credits: latestCredits - 1,
+    });
+    await base44.asServiceRole.entities.Job.update(job.id, {
+      publish_credit_consumed_at: now,
+    });
+
+    return Response.json({ success: true, consumed: true, remaining: latestCredits - 1 });
   } catch (error) {
     console.error('enforceJobPublishCredit error', error);
     return Response.json({ error: error?.message || 'Unable to enforce job publish credit' }, { status: 500 });
