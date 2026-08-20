@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
 import { toast } from "sonner";
+import { useNavigate } from "react-router-dom";
 
 const normalize = (value) => String(value || "").trim().toLowerCase();
 const getDomain = (value) => {
@@ -19,10 +20,12 @@ const getDomain = (value) => {
 };
 
 export default function ClaimOrgButton({ org, user }) {
+  const navigate = useNavigate();
   const [loading, setLoading] = useState(false);
   const [open, setOpen] = useState(false);
   const [verifiedEmails, setVerifiedEmails] = useState([]);
   const [myPending, setMyPending] = useState(false);
+  const [profileReady, setProfileReady] = useState(null);
   const [form, setForm] = useState({ email: normalize(user?.email), role_title: "", relationship: "", domain_difference_reason: "", supporting_url: "", note: "" });
   const [errorMsg, setErrorMsg] = useState("");
 
@@ -32,6 +35,7 @@ export default function ClaimOrgButton({ org, user }) {
       try {
         const reconciled = await base44.functions.invoke("reconcileUserIdentity", {});
         const gainId = reconciled?.data?.identity?.gain_id;
+        setProfileReady(Boolean(reconciled?.data?.profile?.onboarding_complete));
         const emails = gainId
           ? await base44.entities.VerifiedEmail.filter({ gain_id: gainId, status: "verified" })
           : [];
@@ -71,8 +75,13 @@ export default function ClaimOrgButton({ org, user }) {
   };
 
   return <>
-    <Button variant="outline" size="sm" className="rounded-full border-[#12ccf7] text-[#0e9fc7] hover:bg-[#12ccf7]/10" onClick={() => setOpen(true)}>
-      <Shield className="w-4 h-4 mr-1.5" />Claim This Organization
+    <Button
+      variant="outline"
+      size="sm"
+      className="rounded-full border-[#12ccf7] text-[#0e9fc7] hover:bg-[#12ccf7]/10"
+      onClick={() => profileReady === false ? navigate('/GettingStarted') : setOpen(true)}
+    >
+      <Shield className="w-4 h-4 mr-1.5" />{profileReady === false ? "Set Up Profile to Claim" : "Claim This Organization"}
     </Button>
     <Dialog open={open} onOpenChange={setOpen}>
       <DialogContent className="max-w-lg">
