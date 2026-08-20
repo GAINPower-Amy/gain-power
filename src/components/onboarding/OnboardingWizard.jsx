@@ -128,7 +128,7 @@ export default function OnboardingWizard({ user, memberProfile, onComplete, allo
                 <Sparkles className="w-6 h-6 text-[#12ccf7] shrink-0 mt-0.5" />
                 <div>
                   <p className="text-sm font-semibold text-black mb-1">You're joining the largest network of progressive professionals.</p>
-                  <p className="text-xs text-black/60">Tell us a bit about yourself so we can connect you with the right people, jobs, and resources.</p>
+                  <p className="text-xs text-black/60">Every GAIN account starts with you as a person — even if you are here to represent an organization. Tell us a bit about yourself first; organization access comes next.</p>
                 </div>
               </div>
             </div>
@@ -225,10 +225,10 @@ export default function OnboardingWizard({ user, memberProfile, onComplete, allo
                 </ul>
               </div>
               <button
-                onClick={goToResults}
+                onClick={() => { onComplete?.(); navigate('/GettingStarted'); }}
                 className="w-full bg-[#12ccf7] text-black py-3.5 rounded-full font-bold uppercase tracking-wider text-xs hover:bg-[#12ccf7]/90 transition-colors"
               >
-                Explore GAIN Power
+                See What I Can Do Next
               </button>
               <button
                 onClick={() => navigate('/CandidateProfile')}
