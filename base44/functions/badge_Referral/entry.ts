@@ -1,49 +1,30 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-async function awardBadge(base44, params) {
-    const { user_email, badge_name, badge_icon, category, description } = params;
-    if (!user_email) return;
-    const existing = await base44.asServiceRole.entities.Badge.filter({ user_email, badge_name });
-    if (existing.length > 0) return false;
-    
-    await base44.asServiceRole.entities.Badge.create({
-        user_email, badge_name, badge_icon: badge_icon || "🏆", category, description, earned_at: new Date().toISOString()
-    });
-    await base44.asServiceRole.entities.Notification.create({
-        user_email, type: "badge", title: "You earned a new badge!", message: `You earned the '${badge_name}' badge. ${description}`, link: `/member/${encodeURIComponent(user_email)}`, is_read: false, actor_name: "System", actor_avatar: badge_icon || "🏆"
-    });
-    return true;
+async function awardBadge(base44, userEmail, name, icon, category, description) {
+  if (!userEmail) return false;
+  const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: userEmail, badge_name: name });
+  if (existing.length) return false;
+  await base44.asServiceRole.entities.Badge.create({ user_email: userEmail, badge_name: name, badge_icon: icon, category, description, status: 'pending', earned_at: new Date().toISOString() });
+  await base44.asServiceRole.entities.Notification.create({ user_email: userEmail, type: 'badge', title: 'You earned a new badge!', message: `You earned the '${name}' badge. ${description}`, link: `/member/${encodeURIComponent(userEmail)}`, is_read: false, actor_name: 'System', actor_avatar: icon });
+  return true;
 }
 
 Deno.serve(async (req) => {
-    try {
-        const base44 = createClientFromRequest(req);
-        const { event, data } = await req.json();
-        
-        if (!data) return Response.json({ success: true });
+  try {
+    const base44 = createClientFromRequest(req);
+    const payload = await req.json().catch(() => ({}));
+    const referralId = payload?.event?.entity_id || payload?.data?.id;
+    if (!referralId) return Response.json({ success: true, skipped: 'missing_referral_id' });
+    const referral = await base44.asServiceRole.entities.Referral.get(referralId).catch(() => null);
+    if (!referral?.referrer_email || referral.status !== 'approved') return Response.json({ success: true, skipped: 'referral_not_approved' });
 
-        if (data.status === "approved") {
-            await awardBadge(base44, {
-                user_email: data.referrer_email,
-                badge_name: "Recruiter",
-                badge_icon: "📣",
-                category: "community_contribution",
-                description: "You brought someone new into the movement."
-            });
-            
-            const approvedReferrals = await base44.asServiceRole.entities.Referral.filter({ referrer_email: data.referrer_email, status: "approved" });
-            if (approvedReferrals.length >= 5) {
-                await awardBadge(base44, {
-                    user_email: data.referrer_email,
-                    badge_name: "Movement Builder",
-                    badge_icon: "🏗️",
-                    category: "leadership",
-                    description: "You've recruited 5 people into GAIN Power. The movement is stronger because of you."
-                });
-            }
-        }
-        return Response.json({ success: true });
-    } catch (error) {
-        return Response.json({ error: error.message }, { status: 500 });
+    await awardBadge(base44, referral.referrer_email, 'Recruiter', '📣', 'community_contribution', 'You brought someone new into the movement.');
+    const approvedReferrals = await base44.asServiceRole.entities.Referral.filter({ referrer_email: referral.referrer_email, status: 'approved' });
+    if (approvedReferrals.length >= 5) {
+      await awardBadge(base44, referral.referrer_email, 'Movement Builder', '🏗️', 'leadership', "You've recruited 5 people into GAIN Power. The movement is stronger because of you.");
     }
+    return Response.json({ success: true });
+  } catch (error) {
+    return Response.json({ error: error?.message || 'Unable to process referral badge' }, { status: 500 });
+  }
 });
