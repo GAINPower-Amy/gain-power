@@ -8,8 +8,35 @@ Deno.serve(async (req) => {
              return new Response(null, { status: 200 });
         }
         
-        const { form, honeypot } = await req.json();
-        const ip = req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown";
+        const { form: rawForm = {}, honeypot } = await req.json();
+        const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(',')[0].trim();
+
+        // Service-role boundary: accept only fields users are allowed to submit.
+        const form = {
+            full_name: String(rawForm.full_name || '').trim().slice(0, 160),
+            first_name: String(rawForm.first_name || '').trim().slice(0, 80),
+            last_name: String(rawForm.last_name || '').trim().slice(0, 80),
+            email: String(rawForm.email || '').trim().toLowerCase().slice(0, 254),
+            phone_number: String(rawForm.phone_number || '').trim().slice(0, 40),
+            current_role: String(rawForm.current_role || '').trim().slice(0, 200),
+            organization: String(rawForm.organization || '').trim().slice(0, 200),
+            state: String(rawForm.state || '').trim().slice(0, 80),
+            democracy_involvement: String(rawForm.democracy_involvement || '').trim().slice(0, 3000),
+            why_join: String(rawForm.why_join || '').trim().slice(0, 3000),
+            how_heard: String(rawForm.how_heard || '').trim().slice(0, 500),
+            referred_by: String(rawForm.referred_by || '').trim().slice(0, 100),
+            linkedin_url: String(rawForm.linkedin_url || '').trim().slice(0, 1000),
+            gain_looking_for: String(rawForm.gain_looking_for || '').trim().slice(0, 2000),
+            gain_offering: String(rawForm.gain_offering || '').trim().slice(0, 2000),
+            experience_level: ['entry','mid','senior','director','executive'].includes(rawForm.experience_level) ? rawForm.experience_level : undefined,
+            skills_text: String(rawForm.skills_text || '').trim().slice(0, 3000),
+            wants_beta_invite: rawForm.wants_beta_invite === true,
+            agreed_to_nda: rawForm.agreed_to_nda === true,
+            agreed_to_code_of_conduct: rawForm.agreed_to_code_of_conduct === true,
+        };
+        if (!form.full_name || !form.email || !form.phone_number || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
+            return Response.json({ success: false, message: 'Required application information is missing or invalid.' }, { status: 400 });
+        }
 
         // Honeypot check
         if (honeypot) {
