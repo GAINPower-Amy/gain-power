@@ -13,6 +13,17 @@ Deno.serve(async (req) => {
     const identity = identities[0];
     if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
 
+    // Organization management is always attached to a real person. A login shell alone
+    // is not enough: the person must finish the basic GAIN profile/onboarding first.
+    const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: identity.gain_id });
+    const profile = profiles[0];
+    if (!profile?.onboarding_complete) {
+      return Response.json({
+        error: 'Complete your personal GAIN profile before creating an organization.',
+        code: 'PERSON_PROFILE_REQUIRED'
+      }, { status: 409 });
+    }
+
     const body = await req.json();
     const data = body?.organization || body || {};
     if (!String(data.org_name || '').trim() || !String(data.org_type || '').trim()) {
