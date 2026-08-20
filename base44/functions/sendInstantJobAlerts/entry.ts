@@ -30,9 +30,16 @@ Deno.serve(async (req) => {
     const base44 = createClientFromRequest(req);
     const payload = await req.json();
 
-    // Ensure only admins/system can invoke this directly, or it's a webhook
-    // This is typically called by an automation
-    
+    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const suppliedKey = req.headers.get('x-gain-system-key');
+    let user = null;
+    try { user = await base44.auth.me(); } catch (_) {}
+    const isAdmin = user?.role === 'admin';
+    const isSystem = !!systemKey && suppliedKey === systemKey;
+    if (!isAdmin && !isSystem) {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
     // Triggered by entity automation on create or update→published
     const eventType = payload.event?.type;
     const entityName = payload.event?.entity_name;
