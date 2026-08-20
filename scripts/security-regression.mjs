@@ -83,6 +83,17 @@ for (const [name, entity] of canonicalBadgeHandlers) {
   assert(`${name} derives eligibility from canonical records`, source.includes(`entities.${entity}.get(`) && !source.includes('const { event, data } = await req.json()'), 'legacy badge handler still trusts caller-supplied event data');
 }
 
+const moderation = read('base44/functions/moderateMemberPost/entry.ts');
+assert('Member post moderation always re-reads canonical post', moderation.includes('entities.MemberPost.get(postId)') && !moderation.includes('let post = data'), 'moderation can act on caller-supplied post data');
+
+const orgContentNotify = read('base44/functions/notifyOnOrgContent/entry.ts');
+assert('Org content notifications use canonical published records', orgContentNotify.includes('entityApi.get(entityId)') && orgContentNotify.includes("record.status !== 'published'") && orgContentNotify.includes("['archived', 'removed'].includes(org.listing_status)"), 'org notification automation trusts caller publication/org state');
+assert('Org content notifications are replay safe', orgContentNotify.includes('entities.Notification.filter') && orgContentNotify.includes('if (existing.length) continue'), 'org content notification replay can duplicate alerts');
+
+const paymentReceipt = read('base44/functions/sendPaymentReceipt/entry.ts');
+const jobOrderSchema = json('base44/entities/JobOrder.jsonc');
+assert('Payment receipt has canonical idempotency marker', paymentReceipt.includes('receipt_sent_at') && jobOrderSchema.properties.receipt_sent_at?.rls?.write?.user_condition?.role === 'admin', 'payment receipt can be replayed or marker is client-writable');
+
 console.log('\nGAIN Power security regression checks\n');
 for (const check of checks) {
   console.log(`${check.ok ? 'PASS' : 'FAIL'}  ${check.name}${check.detail ? ` -- ${check.detail}` : ''}`);
