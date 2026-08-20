@@ -1,0 +1,69 @@
+import fs from 'node:fs';
+
+const failures = [];
+const checks = [];
+const pass = (name) => checks.push({ name, ok: true });
+const fail = (name, detail) => { checks.push({ name, ok: false, detail }); failures.push(`${name}: ${detail}`); };
+
+function read(path) {
+  return fs.readFileSync(path, 'utf8');
+}
+function json(path) {
+  return JSON.parse(read(path));
+}
+function hasEditor(value) {
+  return JSON.stringify(value).includes('"editor"');
+}
+function assert(name, condition, detail = 'assertion failed') {
+  condition ? pass(name) : fail(name, detail);
+}
+
+const jobApplication = json('base44/entities/JobApplication.jsonc');
+const interview = json('base44/entities/Interview.jsonc');
+const serviceInquiry = json('base44/entities/ServiceInquiry.jsonc');
+const memberProfile = json('base44/entities/MemberProfile.jsonc');
+const orgMembership = json('base44/entities/OrgMembership.jsonc');
+
+assert('ATS JobApplication excludes editor role', !hasEditor(jobApplication.rls) && !hasEditor(jobApplication.properties.notes?.rls) && !hasEditor(jobApplication.properties.ai_score?.rls), 'editor still appears in sensitive JobApplication authorization');
+assert('ATS Interview excludes editor role', !hasEditor(interview.rls) && !hasEditor(interview.properties.notes?.rls), 'editor still appears in Interview authorization');
+assert('Marketplace inquiry excludes editor role', !hasEditor(serviceInquiry.rls), 'editor still appears in ServiceInquiry authorization');
+assert('Member gain_id is admin-write only', memberProfile.properties.gain_id?.rls?.write?.user_condition?.role === 'admin', 'MemberProfile.gain_id is not admin-write only');
+assert('OrgMembership gain_id is admin-write only', orgMembership.properties.gain_id?.rls?.write?.user_condition?.role === 'admin', 'OrgMembership.gain_id is not admin-write only');
+assert('OrgMembership auth_user_ids is admin-write only', orgMembership.properties.auth_user_ids?.rls?.write?.user_condition?.role === 'admin', 'OrgMembership.auth_user_ids is not admin-write only');
+
+const systemProtectedFunctions = [
+  'weeklyDigest',
+  'sendJobDigests',
+  'sendInstantJobAlerts',
+  'eventReminder',
+  'sendEventReminders',
+  'sendExpiryReminder',
+  'expireOldJobs',
+  'inviteOrgManager',
+  'syncOrgJobs',
+];
+for (const name of systemProtectedFunctions) {
+  const source = read(`base44/functions/${name}/entry.ts`);
+  assert(`${name} requires explicit system authorization`, source.includes("SYSTEM_FUNCTION_KEY") && source.includes("x-gain-system-key"), 'missing explicit system-key boundary');
+}
+
+const publicContent = read('base44/functions/getPublicContent/entry.ts');
+assert('Public Organization service-role read uses allowlist', publicContent.includes('PUBLIC_ORG_FIELDS') && publicContent.includes("entity === 'Organization'"), 'public organization projection is not allowlisted');
+
+const accessApplication = read('base44/functions/submitAccessApplication/entry.ts');
+assert('Access application uses explicit input projection', accessApplication.includes('rawForm') && !accessApplication.includes('AccessApplication.create({\n            ...rawForm'), 'public application endpoint may accept arbitrary caller fields');
+
+const resumeParser = read('base44/functions/parseResume/entry.ts');
+const resumeFeedback = read('base44/functions/analyzeResumeFeedback/entry.ts');
+assert('Resume parser binds URI to member profile', resumeParser.includes('profile.resume_url !== file_uri'), 'parseResume does not verify file ownership');
+assert('Resume feedback binds URI to member profile', resumeFeedback.includes('profile.resume_url !== file_uri'), 'analyzeResumeFeedback does not verify file ownership');
+
+const socialShare = read('base44/functions/socialShare/entry.ts');
+assert('Social share renderer escapes HTML', socialShare.includes('function escapeHtml') && socialShare.includes('safeTitle'), 'socialShare may interpolate unescaped record content');
+
+console.log('\nGAIN Power security regression checks\n');
+for (const check of checks) {
+  console.log(`${check.ok ? 'PASS' : 'FAIL'}  ${check.name}${check.detail ? ` -- ${check.detail}` : ''}`);
+}
+console.log(`\n${checks.length - failures.length}/${checks.length} checks passed.`);
+if (failures.length) process.exit(1);
