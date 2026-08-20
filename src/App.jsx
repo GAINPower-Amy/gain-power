@@ -95,6 +95,7 @@ import SubmitProposal from './pages/SubmitProposal';
 import MobileJobDiscover from './pages/MobileJobDiscover';
 import AddToHomeScreen from './pages/AddToHomeScreen';
 import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
+import GettingStarted from './pages/GettingStarted';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -481,6 +482,16 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/Apply" element={<Apply />} />
+        <Route path="/GettingStarted" element={
+          <LayoutWrapper currentPageName="GettingStarted">
+            <GettingStarted />
+          </LayoutWrapper>
+        } />
+        <Route path="/getting-started" element={
+          <LayoutWrapper currentPageName="GettingStarted">
+            <GettingStarted />
+          </LayoutWrapper>
+        } />
         <Route path="/PendingApproval" element={<PendingApproval />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
