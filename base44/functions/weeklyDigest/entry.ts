@@ -3,16 +3,14 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
 
-  // Allow scheduled automation (no user) OR admin users
-  let isAdmin = false;
-  try {
-    const user = await base44.auth.me();
-    if (user?.role !== 'admin') {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
-    isAdmin = true;
-  } catch (_) {
-    // Called from automation (no session) — proceed as service role
+  const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+  const suppliedKey = req.headers.get('x-gain-system-key');
+  let user = null;
+  try { user = await base44.auth.me(); } catch (_) {}
+  const isAdmin = user?.role === 'admin';
+  const isSystem = !!systemKey && suppliedKey === systemKey;
+  if (!isAdmin && !isSystem) {
+    return Response.json({ error: 'Forbidden' }, { status: 403 });
   }
 
   const now = new Date();
