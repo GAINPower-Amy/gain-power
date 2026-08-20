@@ -1,8 +1,10 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2 } from "lucide-react";
+import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
+import { useAuth } from "@/lib/AuthContext";
+import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 
 const PERKS = [
   { icon: Users, label: "People Directory", desc: "Find and connect with thousands of pro-democracy professionals" },
@@ -33,16 +35,9 @@ export default function Apply() {
   const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "", agreed_to_nda: false });
   const [orgSubmitting, setOrgSubmitting] = useState(false);
 
-  const [user, setUser] = useState(null);
-  const [isAuth, setIsAuth] = useState(false);
-
-  React.useEffect(() => {
-    (async () => {
-      const auth = await base44.auth.isAuthenticated();
-      setIsAuth(auth);
-      if (auth) setUser(await base44.auth.me());
-    })();
-  }, []);
+  const { user, isAuthenticated: isAuth, gainAccount, checkAppState } = useAuth();
+  const [showPersonalOnboarding, setShowPersonalOnboarding] = useState(false);
+  const personalProfileReady = Boolean(gainAccount?.profile?.onboarding_complete);
 
   const handleCodeSubmit = async (e) => {
     e.preventDefault();
