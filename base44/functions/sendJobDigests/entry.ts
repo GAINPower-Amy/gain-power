@@ -36,8 +36,15 @@ Deno.serve(async (req) => {
       period = "weekly";
     }
 
-    // Authenticate admin or allow via automation (which runs as service role or without user)
-    // We'll trust the automation environment for now.
+    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const suppliedKey = req.headers.get('x-gain-system-key');
+    let user = null;
+    try { user = await base44.auth.me(); } catch (_) {}
+    const isAdmin = user?.role === 'admin';
+    const isSystem = !!systemKey && suppliedKey === systemKey;
+    if (!isAdmin && !isSystem) {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
 
     const dateThreshold = new Date();
     if (period === 'weekly') {
