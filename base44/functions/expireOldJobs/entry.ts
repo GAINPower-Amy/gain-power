@@ -4,11 +4,14 @@ Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         
-        // Allow scheduled/service-role runs (no user) and admins; block non-admin direct calls
+        const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+        const suppliedKey = req.headers.get('x-gain-system-key');
         let user = null;
         try { user = await base44.auth.me(); } catch (e) {}
-        if (user && user.role !== 'admin') {
-            return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
+        const isAdmin = user?.role === 'admin';
+        const isSystem = !!systemKey && suppliedKey === systemKey;
+        if (!isAdmin && !isSystem) {
+            return Response.json({ error: 'Forbidden' }, { status: 403 });
         }
 
         const jobs = await base44.asServiceRole.entities.Job.filter({ status: "published" });
