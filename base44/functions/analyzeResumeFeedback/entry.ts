@@ -16,6 +16,16 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
 
+        let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
+        if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
+        const identity = identities[0];
+        if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+        const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: identity.gain_id });
+        const profile = profiles[0];
+        if (!profile || profile.resume_url !== file_uri) {
+            return Response.json({ error: 'Resume is not attached to your member profile' }, { status: 403 });
+        }
+
         const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
             file_uri,
             expires_in: 600
