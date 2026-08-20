@@ -1,38 +1,21 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-async function awardBadge(base44, params) {
-    const { user_email, badge_name, badge_icon, category, description } = params;
-    if (!user_email) return;
-    const existing = await base44.asServiceRole.entities.Badge.filter({ user_email, badge_name });
-    if (existing.length > 0) return false;
-    
-    await base44.asServiceRole.entities.Badge.create({
-        user_email, badge_name, badge_icon: badge_icon || "🏆", category, description, earned_at: new Date().toISOString()
-    });
-    await base44.asServiceRole.entities.Notification.create({
-        user_email, type: "badge", title: "You earned a new badge!", message: `You earned the '${badge_name}' badge. ${description}`, link: `/member/${encodeURIComponent(user_email)}`, is_read: false, actor_name: "System", actor_avatar: badge_icon || "🏆"
-    });
-    return true;
-}
-
 Deno.serve(async (req) => {
-    try {
-        const base44 = createClientFromRequest(req);
-        const { event, data } = await req.json();
-        if (!data || !data.user_email) return Response.json({ success: true });
+  try {
+    const base44 = createClientFromRequest(req);
+    const payload = await req.json().catch(() => ({}));
+    const enrollmentId = payload?.event?.entity_id || payload?.data?.id;
+    if (!enrollmentId) return Response.json({ success: true, skipped: 'missing_enrollment_id' });
+    const enrollment = await base44.asServiceRole.entities.LearningEnrollment.get(enrollmentId).catch(() => null);
+    if (!enrollment?.user_email || enrollment.program_type !== 'rootscamp') return Response.json({ success: true, skipped: 'not_rootscamp_enrollment' });
 
-        if (data.program_type === "rootscamp") {
-            await awardBadge(base44, {
-                user_email: data.user_email,
-                badge_name: "RootsCamper",
-                badge_icon: "⛺",
-                category: "program_completion",
-                description: "You're part of the RootsCamp community."
-            });
-        }
-        
-        return Response.json({ success: true });
-    } catch (error) {
-        return Response.json({ error: error.message }, { status: 500 });
+    const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: enrollment.user_email, badge_name: 'RootsCamper' });
+    if (!existing.length) {
+      await base44.asServiceRole.entities.Badge.create({ user_email: enrollment.user_email, badge_name: 'RootsCamper', badge_icon: '⛺', category: 'program_completion', description: "You're part of the RootsCamp community.", status: 'pending', earned_at: new Date().toISOString() });
+      await base44.asServiceRole.entities.Notification.create({ user_email: enrollment.user_email, type: 'badge', title: 'You earned a new badge!', message: "You earned the 'RootsCamper' badge. You're part of the RootsCamp community.", link: `/member/${encodeURIComponent(enrollment.user_email)}`, is_read: false, actor_name: 'System', actor_avatar: '⛺' });
     }
+    return Response.json({ success: true });
+  } catch (error) {
+    return Response.json({ error: error?.message || 'Unable to process learning badge' }, { status: 500 });
+  }
 });
