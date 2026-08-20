@@ -14,6 +14,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
+import PersonalProfileRequired from "@/components/onboarding/PersonalProfileRequired";
 
 const VENDOR_ORG_TYPES = new Set([
   "political_consulting", "tech_data_vendor", "creative_media_vendor",
@@ -272,6 +273,7 @@ export default function OrgEdit() {
   }
 
   return (
+    <PersonalProfileRequired purpose={orgId ? "manage this organization" : "create an organization"}>
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back
@@ -693,5 +695,6 @@ export default function OrgEdit() {
         </Button>
       </div>
     </div>
+    </PersonalProfileRequired>
   );
 }
