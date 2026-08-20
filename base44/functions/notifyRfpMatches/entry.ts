@@ -11,8 +11,10 @@ Deno.serve(async (req) => {
       return Response.json({ message: 'RFP is not active' });
     }
 
-    if (event.type === 'update' && old_data?.status === 'active') {
-      return Response.json({ message: 'RFP was already active' });
+    // Canonical idempotency marker: do not trust caller-supplied old_data to decide
+    // whether this RFP has already been broadcast.
+    if (rfp.broadcast_notified_at) {
+      return Response.json({ message: 'RFP broadcast already processed' });
     }
 
     const targetOrgTypes = rfp.target_org_types || [];
@@ -94,9 +96,10 @@ Deno.serve(async (req) => {
       totalNotified++;
     }
 
-    // Update RFP broadcast_count
+    // Mark the canonical RFP as processed so replayed triggers cannot re-email providers.
     await base44.asServiceRole.entities.RFP.update(rfp.id, {
-      broadcast_count: (rfp.broadcast_count || 0) + totalNotified
+      broadcast_count: totalNotified,
+      broadcast_notified_at: new Date().toISOString()
     });
 
     return Response.json({ 
