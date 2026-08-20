@@ -3,15 +3,21 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 // Built-in / internal fields stripped from every public response
 const STRIP_ALWAYS = new Set(["created_by", "created_by_id", "is_sample"]);
 
-// Entity-specific sensitive fields (CRM / billing) stripped from public responses
-const STRIP_BY_ENTITY = {
-  Organization: new Set([
-    "crm_status", "crm_account_owner", "lifetime_value", "total_spend",
-    "stripe_customer_id", "stripe_subscription_id", "click_count",
-    "boost_credits", "claimed_by_gain_id", "claimed_by_email", "contact_email",
-    "engagement_score", "crm_tags"
-  ])
-};
+// Service-role reads bypass field RLS. For organizations, expose only an explicit
+// public projection rather than trying to keep a growing blacklist of private fields.
+const PUBLIC_ORG_FIELDS = new Set([
+  'id','org_name','org_type','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image',
+  'culture_video_url','tagline','about','website','donate_url','scheduling_link','primary_location','staff_locations','remote_only',
+  'geography_scope','states_served','issue_focus','program_tactic_focus','social_linkedin','social_twitter','social_bluesky','social_instagram',
+  'social_youtube','social_other','categories','tags','values_pro_democracy','values_reproductive_freedom','values_union_friendly',
+  'values_climate_action','values_racial_justice','values_gender_equity','women_owned','black_owned','latino_owned','aapi_owned',
+  'indigenous_owned','lgbtq_owned','veteran_owned','disability_owned','immigrant_owned','worker_owned','majority_minority_owned',
+  'unionized_workforce','progressive_clients_only','is_verified','verification_status','listing_status','organization_status','status','featured',
+  'availability_status','pricing_narrative','pricing_models','pricing_transparent','pricing_summary','open_to_selling_online','join_marketplace',
+  'election_date','target_constituencies','endorses_candidates','donates_to_candidates','makes_independent_expenditures','electoral_focus',
+  'election_cycles','geography_regions','org_values','training_focus','offers_fellowships','offers_grants','is_membership_org','accepts_volunteers',
+  'languages_served','hiring_status','annual_report_url'
+]);
 
 // Whitelist of entities this public function may serve, with the public-status filter
 // that is ALWAYS forced regardless of what the caller passes — this is the security boundary.
@@ -26,9 +32,11 @@ const PUBLIC_ENTITIES = {
 
 function sanitizeRecord(entity, record) {
   if (!record || typeof record !== "object") return record;
-  const strip = new Set([...STRIP_ALWAYS, ...(STRIP_BY_ENTITY[entity] || [])]);
+  if (entity === 'Organization') {
+    return Object.fromEntries(Object.entries(record).filter(([key]) => PUBLIC_ORG_FIELDS.has(key)));
+  }
   const clean = { ...record };
-  for (const f of strip) {
+  for (const f of STRIP_ALWAYS) {
     if (f in clean) delete clean[f];
   }
   return clean;
@@ -39,6 +47,7 @@ export default async function(req) {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
     const { entity, mode = "list", filter, sort, limit, id } = body;
+    const safeLimit = Math.max(1, Math.min(Number(limit) || 100, 100));
 
     if (!entity || !PUBLIC_ENTITIES[entity]) {
       return Response.json({ error: "Unsupported entity" }, { status: 400 });
@@ -63,18 +72,18 @@ export default async function(req) {
 
     if (entity === "Organization") {
       const [explicitPublic, legacyApproved] = await Promise.all([
-        svc.filter({ ...safeFilter, listing_status: "public" }, sort, limit || 100),
-        svc.filter({ ...safeFilter, status: "approved" }, sort, limit || 100),
+        svc.filter({ ...safeFilter, listing_status: "public" }, sort, safeLimit),
+        svc.filter({ ...safeFilter, status: "approved" }, sort, safeLimit),
       ]);
       const deduped = new Map();
       [...explicitPublic, ...legacyApproved]
         .filter((record) => record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed")
         .forEach((record) => deduped.set(record.id, record));
-      return Response.json({ results: Array.from(deduped.values()).slice(0, limit || 100).map((r) => sanitizeRecord(entity, r)) });
+      return Response.json({ results: Array.from(deduped.values()).slice(0, safeLimit).map((r) => sanitizeRecord(entity, r)) });
     }
 
     safeFilter[cfg.statusField] = cfg.publicValue;
-    const results = await svc.filter(safeFilter, sort, limit || 100);
+    const results = await svc.filter(safeFilter, sort, safeLimit);
     return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
