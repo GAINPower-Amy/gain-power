@@ -1,1126 +1,838 @@
 # GAIN Security Sentinel
 
+Generated: 2026-08-20T15:10:22.510Z
+
 Mode: full
 
-Scanned files: 613
+Scanned files: 606
 
-- CRITICAL: 40
-- HIGH: 1405
-- MEDIUM: 87
+- CRITICAL: 0
+- HIGH: 1152
+- MEDIUM: 81
 - LOW: 0
 
-- **CRITICAL** `base44/functions/autoAwardBadges/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/awardReferral/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_Connection/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_EventRSVP/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_LearningEnrollment/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_MemberProfile/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_Referral/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_SkillEndorsement/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badge_ThoughtLeadership/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/badgeProcessor/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/checkRegistrationEligibility/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/contactUs/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/enforceJobPublishCredit/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/eventReminder/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/getPublicContent/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/memberProfileNotify/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/moderateMemberPost/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyEventRSVP/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyJobApplication/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyNewMessage/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyNominationApproved/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyOnComment/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyOnOrgContent/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyProposal/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyRfpMatches/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/notifyWaitlistSignup/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/onJobOrderCompleted/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/onMemberApproved/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/onSkillEndorsement/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/postToSlack/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/processAwardWinner/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/requestEmailVerification/entry.ts:1` `DIRECT_CALLER_WRITE` — Caller-controlled object appears to be written directly. Construct an allowlisted safe object instead.
-- **CRITICAL** `base44/functions/sendEventReminders/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/sendExpiryReminder/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/sendPaymentReceipt/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/sendSubstackJobDraft/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/socialShare/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/submitAccessApplication/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/submitContactForm/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **CRITICAL** `base44/functions/verifyGAINIDAccess/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user or signed-webhook trust check.
-- **HIGH** `base44/entities/AccessApplication.jsonc:117` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AdviceSession.jsonc:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AdviceSession.jsonc:78` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AdviceSession.jsonc:81` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AdviceSession.jsonc:93` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AdviceSession.jsonc:96` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AwardNomination.jsonc:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AwardNomination.jsonc:131` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AwardVote.jsonc:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AwardVote.jsonc:46` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/AwardVote.jsonc:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Badge.jsonc:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Bookmark.jsonc:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Bookmark.jsonc:63` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Bookmark.jsonc:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Bookmark.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/CaseStudy.jsonc:128` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/CaseStudy.jsonc:192` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/CaseStudy.jsonc:253` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/CaseStudy.jsonc:308` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:77` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:80` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Connection.jsonc:95` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Conversation.jsonc:46` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Conversation.jsonc:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Conversation.jsonc:63` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/CreditTransaction.jsonc:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:56` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:110` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:123` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:164` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:177` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:218` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Deliverable.jsonc:231` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResource.jsonc:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResource.jsonc:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResource.jsonc:79` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResource.jsonc:96` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResource.jsonc:108` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResourcePurchase.jsonc:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/DigitalResourcePurchase.jsonc:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EmployerBrandProfile.jsonc:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EmployerBrandProfile.jsonc:153` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EmployerBrandProfile.jsonc:198` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EmployerBrandProfile.jsonc:239` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Endorsement.jsonc:96` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Endorsement.jsonc:142` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:75` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:152` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:198` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventRSVP.jsonc:227` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventTicketType.jsonc:95` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventTicketType.jsonc:172` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventTicketType.jsonc:246` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/EventTicketType.jsonc:320` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GAINAuditEvent.jsonc:61` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GAINConsentGrant.jsonc:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GAINIdentity.jsonc:67` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GAINIdentityLink.jsonc:56` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Gig.jsonc:138` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Gig.jsonc:150` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Gig.jsonc:162` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GigOrder.jsonc:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GigOrder.jsonc:104` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GigOrder.jsonc:116` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/GigOrder.jsonc:119` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:91` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:152` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:228` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:289` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:361` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:422` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:432` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:486` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Interview.jsonc:541` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewFeedback.jsonc:116` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewFeedback.jsonc:135` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewFeedback.jsonc:174` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewFeedback.jsonc:193` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewPractice.jsonc:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewPractice.jsonc:39` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewPractice.jsonc:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/InterviewPractice.jsonc:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Job.jsonc:261` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Job.jsonc:314` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Job.jsonc:374` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Job.jsonc:424` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobAlertSubscription.jsonc:56` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobAlertSubscription.jsonc:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobAlertSubscription.jsonc:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobAlertSubscription.jsonc:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:79` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:177` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:222` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:281` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:326` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:380` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:425` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:476` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:521` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:575` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:620` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:649` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:661` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:706` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobApplication.jsonc:767` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/JobOrder.jsonc:76` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningEnrollment.jsonc:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningEnrollment.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningEnrollment.jsonc:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningEnrollment.jsonc:75` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningProgress.jsonc:39` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningProgress.jsonc:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningProgress.jsonc:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/LearningProgress.jsonc:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberFollow.jsonc:23` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberFollow.jsonc:26` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberFollow.jsonc:29` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberFollow.jsonc:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberPost.jsonc:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:22` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:67` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:95` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:107` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:136` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:148` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:167` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:179` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:347` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:371` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:417` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:429` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:446` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:458` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:475` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:487` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:510` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:570` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:593` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:791` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:824` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:849` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:864` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberProfile.jsonc:876` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MembershipRecord.jsonc:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberTraining.jsonc:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberTraining.jsonc:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberTraining.jsonc:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/MemberTraining.jsonc:54` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Message.jsonc:39` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Message.jsonc:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Message.jsonc:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Message.jsonc:67` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Message.jsonc:89` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Notification.jsonc:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Notification.jsonc:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Notification.jsonc:84` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Organization.jsonc:1344` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Organization.jsonc:1381` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrganizationClaim.jsonc:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgImpactMetric.jsonc:73` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgImpactMetric.jsonc:134` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgImpactMetric.jsonc:195` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgImpactMetric.jsonc:256` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:135` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:152` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:172` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:215` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/OrgMembership.jsonc:258` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:133` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:162` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:184` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:197` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:216` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:243` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PersonOrganizationRelationship.jsonc:262` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PollVote.jsonc:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Post.jsonc:109` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Post.jsonc:141` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Post.jsonc:202` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Post.jsonc:257` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/PostComment.jsonc:44` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementProject.jsonc:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementProject.jsonc:100` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementProject.jsonc:155` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementProject.jsonc:196` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementVendor.jsonc:81` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementVendor.jsonc:129` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementVendor.jsonc:203` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProcurementVendor.jsonc:277` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProfileReview.jsonc:86` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProfileReview.jsonc:111` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:54` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:82` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:104` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:117` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Project.jsonc:139` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Proposal.jsonc:141` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Proposal.jsonc:165` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Proposal.jsonc:173` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Proposal.jsonc:190` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:115` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:144` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:166` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:179` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:198` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderClientRelationship.jsonc:225` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:102` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:131` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:153` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:166` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:185` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:214` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:233` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ProviderService.jsonc:260` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/QA.jsonc:63` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/QAAnswer.jsonc:39` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Referral.jsonc:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ReferralRedemption.jsonc:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Report.jsonc:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Report.jsonc:78` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Resource.jsonc:158` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Resource.jsonc:190` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Resource.jsonc:251` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Resource.jsonc:306` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Review.jsonc:145` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPRequest.jsonc:76` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPRequest.jsonc:83` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPRequest.jsonc:96` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPRequest.jsonc:115` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPResponse.jsonc:116` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPResponse.jsonc:135` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPResponse.jsonc:143` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/RFPResponse.jsonc:160` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SavedList.jsonc:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SavedList.jsonc:39` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SavedList.jsonc:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SavedList.jsonc:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ServiceInquiry.jsonc:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ServiceInquiry.jsonc:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ServiceInquiry.jsonc:75` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ServiceInquiry.jsonc:118` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SiteFeedback.jsonc:99` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillEndorsement.jsonc:19` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillEndorsement.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillEndorsement.jsonc:76` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillValidation.jsonc:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillValidation.jsonc:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SkillValidation.jsonc:85` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/SlackWorkspace.jsonc:120` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TeamMember.jsonc:90` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TeamMember.jsonc:122` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TeamMember.jsonc:183` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TeamMember.jsonc:238` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TechnologyProduct.jsonc:213` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/TechnologyProduct.jsonc:228` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Testimonial.jsonc:100` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Testimonial.jsonc:164` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/Testimonial.jsonc:219` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ThoughtLeadershipBookmark.jsonc:29` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ThoughtLeadershipBookmark.jsonc:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ThoughtLeadershipBookmark.jsonc:35` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/ThoughtLeadershipBookmark.jsonc:38` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
 - **HIGH** `base44/entities/User.jsonc:1` `SENSITIVE_ENTITY_NO_RLS` — Sensitive-looking entity has no obvious entity-level RLS declaration.
-- **HIGH** `base44/entities/VendorService.jsonc:80` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/VendorService.jsonc:112` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/VendorService.jsonc:173` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/VendorService.jsonc:228` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/entities/VerifiedEmail.jsonc:86` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:5` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:5` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeJobApplication/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/analyzeJobApplication/entry.ts:68` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/analyzeResumeFeedback/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:26` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:4` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:6` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:75` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:117` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:38` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/awardReferral/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:4` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:6` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:75` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/autoAwardBadges/entry.ts:117` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/awardReferral/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/awardReferral/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/awardReferral/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/awardReferral/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/awardReferral/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/awardReferral/entry.ts:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/awardReferral/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/awardReferral/entry.ts:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:9` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:12` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:32` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:81` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:30` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:20` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:34` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:39` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:36` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:29` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:17` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Connection/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_Referral/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:12` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/badgeProcessor/entry.ts:81` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:30` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:20` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:34` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:29` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:17` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/confirmEmailVerification/entry.ts:28` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/confirmEmailVerification/entry.ts:37` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/confirmEmailVerification/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/confirmEmailVerification/entry.ts:53` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/consumeJobPostCredit/entry.ts:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/contactUs/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/contactUs/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/contactUs/entry.ts:19` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/contactUs/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/contactUs/entry.ts:22` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/contactUs/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:53` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/createPaymentIntent/entry.ts:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createStripePortalSession/entry.ts:39` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/contactUs/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/contactUs/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/contactUs/entry.ts:19` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/contactUs/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/contactUs/entry.ts:22` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/contactUs/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:53` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/createPaymentIntent/entry.ts:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createStripePortalSession/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/enrichOrgData/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:11` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/enrichOrgData/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:11` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:32` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:42` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:53` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/eventReminder/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/eventReminder/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/eventReminder/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/expireOldJobs/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/expireOldJobs/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:42` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/ensureGAINIdentity/entry.ts:53` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/eventReminder/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/eventReminder/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/eventReminder/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/expireOldJobs/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/expireOldJobs/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/expireOldJobs/entry.ts:35` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/extractDocx/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/extractDocxData/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:52` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:64` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/getActivitySignals/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getActivitySignals/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:5` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:35` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getJobViewCategories/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getJobViewCategories/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:59` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/extractDocx/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/extractDocxData/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:52` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:64` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/getActivitySignals/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getActivitySignals/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:5` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:35` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/getApplicationResumeUrl/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getJobViewCategories/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getJobViewCategories/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyMemberProfile/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrgAccess/entry.ts:59` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyOrgAccess/entry.ts:59` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyOrganizations/entry.ts:45` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/getMyOrganizations/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getPublicContent/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getRecommendations/entry.ts:9` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/getSlackChannels/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getStripeInvoices/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/inviteOrgManager/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMyOrganizations/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getPublicContent/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/getPublicContent/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getRecommendations/entry.ts:9` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/getSlackChannels/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getStripeInvoices/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/inviteOrgManager/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/manageGAINConsent/entry.ts:58` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:60` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/manageGAINConsent/entry.ts:63` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/memberProfileNotify/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/memberProfileNotify/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/memberProfileNotify/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/memberProfileNotify/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:60` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/manageGAINConsent/entry.ts:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/memberProfileNotify/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/memberProfileNotify/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/memberProfileNotify/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/memberProfileNotify/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/memberProfileNotify/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/moderateMemberPost/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/moderateMemberPost/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/moderateMemberPost/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/moderateMemberPost/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/moderateMemberPost/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/moderateMemberPost/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/moderateMemberPost/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/moderateMemberPost/entry.ts:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:41` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:36` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:33` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:15` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:41` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyJobApplication/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:33` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyNewMessage/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:15` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:22` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:47` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:39` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnComment/entry.ts:47` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:27` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:33` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:33` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyProposal/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:77` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:77` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:77` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:77` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:98` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:31` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:31` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:42` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:47` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:47` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:27` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:76` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:16` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:36` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:45` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onMemberApproved/entry.ts:76` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:16` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:45` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onSkillEndorsement/entry.ts:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/parseResume/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/parseResume/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/parseResume/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToLinkedIn/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/parseResume/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/parseResume/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/parseResume/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToLinkedIn/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToSlack/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/postToSlack/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToSlack/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToSlack/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToSlack/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/postToSlack/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAccessApplication/entry.ts:16` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:38` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAccessApplication/entry.ts:47` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:50` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:68` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:50` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:68` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAccessApplication/entry.ts:79` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:85` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:85` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:97` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:97` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:107` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAccessApplication/entry.ts:124` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:19` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:26` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/readDocx/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:14` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:65` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:70` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:78` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:88` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:102` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:85` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:85` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:97` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:97` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:107` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAccessApplication/entry.ts:124` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:19` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/processAwardWinner/entry.ts:26` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/readDocx/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:14` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:46` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:65` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:70` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:78` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:88` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:102` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:102` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:115` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:115` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:115` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:125` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:125` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:140` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:144` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:144` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:164` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:125` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:125` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:140` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:144` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:144` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:164` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reconcileUserIdentity/entry.ts:164` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:56` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:60` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:73` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:73` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:76` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:84` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:56` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:60` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:73` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:73` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:76` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:84` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/redeemFreeJobCoupon/entry.ts:84` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:18` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:18` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/requestEmailVerification/entry.ts:51` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/requestEmailVerification/entry.ts:52` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/requestEmailVerification/entry.ts:52` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:17` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/saveMyOnboarding/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/saveMyOnboarding/entry.ts:28` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/searchEverything/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:90` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:110` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:130` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/searchEverything/entry.ts:150` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/secureResourceDownload/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/secureResourceDownload/entry.ts:22` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/secureResourceDownload/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/secureResourceDownload/entry.ts:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/secureResourceDownload/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:119` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendEventReminders/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendEventReminders/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendEventReminders/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:73` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:84` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:90` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:110` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:130` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/searchEverything/entry.ts:150` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/secureResourceDownload/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/secureResourceDownload/entry.ts:22` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/secureResourceDownload/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/secureResourceDownload/entry.ts:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/secureResourceDownload/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendCandidateEmail/entry.ts:119` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendEventReminders/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendEventReminders/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendEventReminders/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendExpiryReminder/entry.ts:82` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInterviewEmail/entry.ts:84` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:84` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/sendJobDigests/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendJobDigests/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendJobDigests/entry.ts:94` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:99` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendJobDigests/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendJobDigests/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendJobDigests/entry.ts:94` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:99` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendReengagementEmails/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendReengagementEmails/entry.ts:56` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/socialShare/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/socialShare/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/spiderDncJobs/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/spiderDncJobs/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:49` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeCheckout/entry.ts:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:45` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/socialShare/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:88` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/socialShare/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/spiderDncJobs/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/spiderDncJobs/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:49` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeCheckout/entry.ts:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:45` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:19` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:87` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:112` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:87` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:112` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:112` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:134` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:151` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:157` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:134` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:151` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:157` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:157` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:183` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:185` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:183` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:185` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:185` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:190` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:195` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:190` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:195` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:195` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:216` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:218` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:216` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:218` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:218` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:230` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:233` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:230` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:233` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:233` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:264` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:266` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:264` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:266` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:266` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:43` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:58` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:77` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:81` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:95` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:99` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:43` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:58` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:58` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:77` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:81` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:95` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:99` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitAccessApplication/entry.ts:99` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:105` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:130` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:139` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:139` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:28` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:31` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitContactForm/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:20` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:62` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:105` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:130` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:139` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:139` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:28` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:31` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitContactForm/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:20` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:62` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:79` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitOrganizationClaim/entry.ts:79` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:52` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:193` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:194` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:197` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:198` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:200` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:202` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:209` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:216` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:240` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:268` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:271` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:193` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:194` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:197` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:198` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:200` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:202` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:209` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:216` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:240` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:268` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:271` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncOrgJobs/entry.ts:271` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/syncOrgJobs/entry.ts:278` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncOrgJobs/entry.ts:278` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncOrgJobs/entry.ts:278` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/trackJobView/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/trackJobView/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/trackJobView/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/trackJobView/entry.ts:19` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/trackJobView/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/trackJobView/entry.ts:30` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/trackJobView/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/trackJobView/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/trackJobView/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/trackJobView/entry.ts:19` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/trackJobView/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/trackJobView/entry.ts:30` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/updateMyMemberProfile/entry.ts:36` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/updateOrgData/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/updateOrgData/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/updateOrgData/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateOrgData/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateOrgData/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/updateOrgData/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/updateOrgData/entry.ts:66` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/weeklyDigest/entry.ts:231` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `src/components/dashboard/AIMatchmaker.jsx:93` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:15` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:40` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:13` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:27` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/weeklyDigest/entry.ts:231` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `src/components/dashboard/AIMatchmaker.jsx:93` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:15` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/ImpactDashboardTab.jsx:40` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:13` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/dashboard/JobAlertsTab.jsx:20` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/dashboard/JobAlertsTab.jsx:31` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/dashboard/MyLists.jsx:35` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/dashboard/JobAlertsTab.jsx:32` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/dashboard/MyLists.jsx:35` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/dashboard/MyLists.jsx:46` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/dashboard/MyLists.jsx:55` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/dashboard/MyLists.jsx:66` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/dashboard/OnboardingSurveyModal.jsx:37` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/directory/DirectoryMap.jsx:295` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
+- **HIGH** `src/components/directory/DirectoryMap.jsx:295` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
 - **HIGH** `src/components/directory/DirectoryOnboardingWizard.jsx:78` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/directory/RequestIntroDialog.jsx:29` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/directory/RFPRequestDialog.jsx:31` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/directory/RFPRequestDialog.jsx:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/directory/RFPRequestDialog.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/directory/RFPRequestDialog.jsx:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/directory/RequestIntroDialog.jsx:29` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/directory/RFPRequestDialog.jsx:31` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/directory/RFPRequestDialog.jsx:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/directory/RFPRequestDialog.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/directory/RFPRequestDialog.jsx:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/events/AttendeeList.jsx:32` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/events/PendingEventsSection.jsx:24` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/events/PendingEventsSection.jsx:37` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/feed/CommentsThread.jsx:20` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/feed/CommentsThread.jsx:20` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/feed/CommentsThread.jsx:32` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/feed/QuickPostComposer.jsx:29` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/feed/QuickPostComposer.jsx:30` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/feed/RecommendedForYou.jsx:27` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/feed/RecommendedForYou.jsx:27` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/jobs/JobAlertModal.jsx:24` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/jobs/JobAlertModal.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/jobs/JobAlertModal.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/feed/QuickPostComposer.jsx:29` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/feed/QuickPostComposer.jsx:30` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/feed/RecommendedForYou.jsx:27` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/feed/RecommendedForYou.jsx:27` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/jobs/JobAlertModal.jsx:24` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/jobs/JobAlertModal.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/jobs/JobAlertModal.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/kanban/DeliverablesKanbanBoard.jsx:57` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/kanban/KanbanBoard.jsx:71` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/members/ConnectionButton.jsx:50` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/members/ConnectionButton.jsx:50` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/members/ConnectionButton.jsx:66` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/members/ProfileReviews.jsx:46` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/members/ProfileReviews.jsx:46` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/members/ProfileReviewsSection.jsx:42` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/members/ProfileReviewsSection.jsx:53` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/members/ProfileReviewsSection.jsx:78` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/members/ProfileReviewsSection.jsx:78` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/members/ProfileReviewsSection.jsx:106` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/members/ProfileReviewsSection.jsx:118` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/members/SkillEndorsements.jsx:22` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/members/ProfileReviewsSection.jsx:118` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/members/SkillEndorsements.jsx:22` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/members/SkillEndorsements.jsx:37` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/members/TrainingEditor.jsx:36` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/members/TrainingEditor.jsx:51` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/members/TrainingEditor.jsx:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/members/TrainingEditor.jsx:51` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/members/TrainingEditor.jsx:65` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:109` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:110` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:109` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:110` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/members/WorkHistoryEditor.jsx:121` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:122` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:125` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:122` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:125` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/members/WorkHistoryEditor.jsx:135` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/members/WorkHistoryEditor.jsx:136` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/messages/MessageNotificationBell.jsx:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/messages/MessageNotificationBell.jsx:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/onboarding/PersonalProfileRequired.jsx:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/members/WorkHistoryEditor.jsx:136` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/messages/MessageNotificationBell.jsx:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/messages/MessageNotificationBell.jsx:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/onboarding/PersonalProfileRequired.jsx:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/org/ImpactDashboardTab.jsx:23` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/org/ImpactDashboardTab.jsx:25` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/org/ImpactDashboardTab.jsx:25` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/org/ImpactDashboardTab.jsx:36` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/org/SlackIntegrationCard.jsx:30` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/org/SlackIntegrationCard.jsx:30` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/org/SlackIntegrationCard.jsx:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/org/SlackIntegrationCard.jsx:61` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/org/SlackIntegrationCard.jsx:67` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/resources/PollWidget.jsx:39` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/resources/QABoard.jsx:31` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/resources/QABoard.jsx:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/resources/QABoard.jsx:168` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/resources/QABoard.jsx:179` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/resources/PollWidget.jsx:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/resources/QABoard.jsx:31` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/resources/QABoard.jsx:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/resources/QABoard.jsx:168` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/resources/QABoard.jsx:179` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/reviews/ReviewCard.jsx:18` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/reviews/ReviewCard.jsx:29` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/reviews/ReviewForm.jsx:40` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/reviews/ReviewForm.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/reviews/ReviewForm.jsx:40` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/reviews/ReviewForm.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/rfp/RFPMessageThread.jsx:51` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/rfp/RFPMessageThread.jsx:63` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/rfp/RFPMessageThread.jsx:79` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/rfp/RFPMessageThread.jsx:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/rfp/RFPMessageThread.jsx:79` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/rfp/RFPMessageThread.jsx:86` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:48` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:55` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:55` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/roadmap/FeatureRequestCard.jsx:60` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:42` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:42` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/roadmap/FeatureRequestForm.jsx:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:98` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:99` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:101` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:101` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:102` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:109` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/AdBanner.jsx:31` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/AdBanner.jsx:38` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/BoostContentModal.jsx:46` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/BoostContentModal.jsx:58` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/shared/BoostContentModal.jsx:63` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/shared/BoostContentModal.jsx:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/shared/EventCard.jsx:39` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/EventCard.jsx:40` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/shared/EventCard.jsx:42` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/shared/EventCard.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/shared/FeedbackWidget.jsx:51` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/shared/NotificationBell.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/shared/EventCard.jsx:42` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/shared/EventCard.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/shared/FeedbackWidget.jsx:51` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/shared/NotificationBell.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/shared/NotificationBell.jsx:52` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/NotificationBell.jsx:61` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/shared/OrgCard.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/shared/OrgCard.jsx:82` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/shared/OrgCard.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/shared/OrgCard.jsx:82` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/shared/OrgCard.jsx:97` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/shared/OrgCard.jsx:107` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/shared/OrgCard.jsx:108` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/shared/ReportModal.jsx:22` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/components/shared/OrgCard.jsx:107` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/shared/OrgCard.jsx:108` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/shared/ReportModal.jsx:22` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/shared/SaveButton.jsx:23` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/shared/SaveButton.jsx:27` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/shared/SaveButton.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/components/ui/chart.jsx:61` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
+- **HIGH** `src/components/shared/SaveButton.jsx:27` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/shared/SaveButton.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/ui/chart.jsx:61` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
 - **HIGH** `src/components/ui/use-toast.jsx:29` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/ui/use-toast.jsx:43` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/components/vendor/RFPResponseDialog.jsx:21` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/components/waitlist/WaitlistHero.jsx:21` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/Layout.jsx:147` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/components/vendor/RFPResponseDialog.jsx:21` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/waitlist/WaitlistHero.jsx:21` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/Layout.jsx:147` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/lib/app-params.js:17` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/lib/authReturnTo.js:25` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/ActivityFeed.jsx:211` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/ActivityFeed.jsx:257` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/ActivityFeed.jsx:340` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ActivityFeed.jsx:340` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/AdminAccessCodes.jsx:32` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/ActivityFeed.jsx:211` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/ActivityFeed.jsx:257` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/ActivityFeed.jsx:340` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ActivityFeed.jsx:340` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/AdminAccessCodes.jsx:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAccessCodes.jsx:45` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAccessCodes.jsx:50` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminAccessCodes.jsx:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAds.jsx:31` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminAds.jsx:32` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminAds.jsx:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAds.jsx:42` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminAds.jsx:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAdvisors.jsx:35` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -1130,20 +842,20 @@ Scanned files: 613
 - **HIGH** `src/pages/AdminAdvisors.jsx:118` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAdvisors.jsx:121` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminApplications.jsx:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminAwards.jsx:65` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminAwards.jsx:65` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAwards.jsx:83` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminAwards.jsx:91` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminAwards.jsx:91` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAwards.jsx:99` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAwards.jsx:105` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminAwards.jsx:114` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminAwards.jsx:114` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAwards.jsx:144` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminBadges.jsx:56` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminBadges.jsx:65` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminBadges.jsx:67` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdminBadges.jsx:85` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdminBadges.jsx:95` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdminContentTemplates.jsx:278` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdminContentTemplates.jsx:311` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminBadges.jsx:67` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminBadges.jsx:85` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminBadges.jsx:95` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminContentTemplates.jsx:278` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminContentTemplates.jsx:311` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminDashboard.jsx:219` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminDashboard.jsx:226` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminDashboard.jsx:232` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -1160,384 +872,375 @@ Scanned files: 613
 - **HIGH** `src/pages/AdminDashboard.jsx:362` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminDashboard.jsx:368` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminDigitalResources.jsx:15` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminDomainAllowlist.jsx:29` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminDomainAllowlist.jsx:29` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminDomainAllowlist.jsx:39` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminEmailTemplates.jsx:43` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminEmailTemplates.jsx:45` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminEmailTemplates.jsx:45` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminEmailTemplates.jsx:58` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminFeedback.jsx:37` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminGuides.jsx:63` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminGuides.jsx:66` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminGuides.jsx:66` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminGuides.jsx:94` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminHomepage.jsx:19` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/AdminHomepage.jsx:24` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminHomepage.jsx:24` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminJobProducts.jsx:29` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminJobProducts.jsx:32` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminJobProducts.jsx:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminJobProducts.jsx:42` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminJobs.jsx:31` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminJobs.jsx:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminMembers.jsx:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminMembers.jsx:57` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminMembers.jsx:74` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdminMembers.jsx:82` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminMembers.jsx:74` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminMembers.jsx:82` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminMembers.jsx:103` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminModeration.jsx:24` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminModeration.jsx:33` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminModeration.jsx:39` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminModeration.jsx:44` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminOrgEnricher.jsx:93` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminOrgEnricher.jsx:93` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminOrgEnricher.jsx:139` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminOrgFeeds.jsx:44` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminOrgs.jsx:36` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminOrgs.jsx:45` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminPolls.jsx:36` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminPolls.jsx:41` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/AdminPolls.jsx:190` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminPolls.jsx:190` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminPosts.jsx:62` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminPosts.jsx:65` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminPosts.jsx:65` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminPosts.jsx:91` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminTestimonials.jsx:72` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminTestimonials.jsx:74` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/AdminTestimonials.jsx:74` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminTestimonials.jsx:84` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/AdvisorDetail.jsx:32` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdvisorDetail.jsx:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/AdvisorOnboarding.jsx:70` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AdvisorOnboarding.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/AdvisorDetail.jsx:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdvisorDetail.jsx:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/AdvisorOnboarding.jsx:70` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdvisorOnboarding.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Apply.jsx:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Apply.jsx:94` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/AwardNominate.jsx:67` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AwardNominate.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/AwardVote.jsx:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/AwardVote.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Apply.jsx:94` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/AwardNominate.jsx:67` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AwardNominate.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/AwardVote.jsx:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/AwardVote.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/AwardVote.jsx:63` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/AwardVote.jsx:66` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/AwardVote.jsx:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/CandidateProfile.jsx:77` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/CandidateProfile.jsx:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/AwardVote.jsx:66` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AwardVote.jsx:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/CandidateProfile.jsx:77` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/CandidateProfile.jsx:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/CandidateProfile.jsx:98` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/ConsultantCompare.jsx:76` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/DigitalResourceDetail.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/DigitalResourceDetail.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/DigitalResourceDetail.jsx:71` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/DigitalResourceDetail.jsx:73` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/DigitalResourceDetail.jsx:74` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/DigitalResourceDetail.jsx:97` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/DigitalResourceDetail.jsx:100` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/EcosystemMap.jsx:260` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
-- **HIGH** `src/pages/EmployerBrandEdit.jsx:100` `PROTECTED_FIELD_INPUT` — Potential caller-controlled protected field. Verify server derives/allowlists this value.
+- **HIGH** `src/pages/DigitalResourceDetail.jsx:73` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/DigitalResourceDetail.jsx:74` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/DigitalResourceDetail.jsx:97` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/DigitalResourceDetail.jsx:100` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/EcosystemMap.jsx:260` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
 - **HIGH** `src/pages/EmployerBrandEdit.jsx:106` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/EmployerBrandEdit.jsx:107` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/EmployerBrandEdit.jsx:110` `PROTECTED_FIELD_INPUT` — Potential caller-controlled protected field. Verify server derives/allowlists this value.
+- **HIGH** `src/pages/EmployerBrandEdit.jsx:107` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/EmployerBrandEdit.jsx:111` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/EventCreate.jsx:61` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/EventDetail.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/EventDetail.jsx:107` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/EventCreate.jsx:61` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/EventDetail.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/EventDetail.jsx:107` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/EventDetail.jsx:117` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/EventDetail.jsx:119` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/EventDetail.jsx:119` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/EventDetail.jsx:121` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/GettingStarted.jsx:86` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/GigCreate.jsx:106` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/GigCreate.jsx:110` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/GigCreate.jsx:111` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/GettingStarted.jsx:86` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/GigCreate.jsx:106` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/GigCreate.jsx:110` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/GigCreate.jsx:111` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/GigCreate.jsx:118` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/GigCreate.jsx:120` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/GigDetail.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/GigManage.jsx:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/GigManage.jsx:35` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/GigCreate.jsx:120` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/GigDetail.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/GigManage.jsx:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/GigManage.jsx:35` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/GigManage.jsx:47` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/GigManage.jsx:53` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/GigManage.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/GigManage.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/GigManage.jsx:66` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/GigManage.jsx:68` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/GigManage.jsx:91` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/GuideDetail.jsx:134` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
-- **HIGH** `src/pages/InterviewFeedback.jsx:78` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/InterviewFeedback.jsx:84` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/InterviewScheduler.jsx:64` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/GuideDetail.jsx:134` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `src/pages/InterviewFeedback.jsx:78` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/InterviewFeedback.jsx:84` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/InterviewScheduler.jsx:64` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/InterviewScheduler.jsx:79` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/InterviewSimulator.jsx:75` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/InterviewSimulator.jsx:135` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/InterviewSimulator.jsx:136` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/InterviewSimulator.jsx:75` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/InterviewSimulator.jsx:135` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/InterviewSimulator.jsx:136` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/JobApplications.jsx:315` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/JobApplications.jsx:320` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/JobApplications.jsx:325` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/JobDetail.jsx:87` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/JobDetail.jsx:132` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/JobDetail.jsx:87` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/JobDetail.jsx:132` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/JobDetail.jsx:141` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/JobDetail.jsx:144` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/JobDetail.jsx:144` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/JobDetail.jsx:199` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/JobDetail.jsx:204` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/JobDetail.jsx:320` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/JobDetail.jsx:325` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/JobDetail.jsx:380` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
-- **HIGH** `src/pages/JobDetail.jsx:387` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
-- **HIGH** `src/pages/LearningDashboard.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/LearningDashboard.jsx:43` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/LearningDashboard.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberPerks.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberPerks.jsx:152` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileEdit.jsx:420` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileEdit.jsx:422` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MemberProfileEdit.jsx:423` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileEdit.jsx:430` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MemberProfileEdit.jsx:431` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:93` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/JobDetail.jsx:144` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/JobDetail.jsx:144` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/JobDetail.jsx:199` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/JobDetail.jsx:204` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/JobDetail.jsx:320` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/JobDetail.jsx:325` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/JobDetail.jsx:380` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `src/pages/JobDetail.jsx:387` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `src/pages/LearningDashboard.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/LearningDashboard.jsx:43` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/LearningDashboard.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberPerks.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberPerks.jsx:152` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileEdit.jsx:420` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileEdit.jsx:422` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MemberProfileEdit.jsx:423` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileEdit.jsx:430` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MemberProfileEdit.jsx:431` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:93` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MemberProfileView.jsx:140` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/MemberProfileView.jsx:143` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MemberProfileView.jsx:143` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:156` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:162` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MemberProfileView.jsx:163` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:169` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MemberProfileView.jsx:171` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MemberProfileView.jsx:174` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MemberProfileView.jsx:143` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MemberProfileView.jsx:143` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:156` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:162` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MemberProfileView.jsx:163` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:169` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MemberProfileView.jsx:171` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MemberProfileView.jsx:174` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MemberProfileView.jsx:177` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/MemberProfileView.jsx:180` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MembershipManagement.jsx:90` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MembershipManagement.jsx:104` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MembershipManagement.jsx:105` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MemberProfileView.jsx:180` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MembershipManagement.jsx:90` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MembershipManagement.jsx:104` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MembershipManagement.jsx:105` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MembershipManagement.jsx:115` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Messages.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Messages.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Messages.jsx:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Messages.jsx:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:119` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/Messages.jsx:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Messages.jsx:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:119` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/Messages.jsx:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Messages.jsx:127` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Messages.jsx:130` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:154` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/Messages.jsx:155` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:167` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:169` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:170` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Messages.jsx:130` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:154` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/Messages.jsx:155` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:167` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:169` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:170` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Messages.jsx:171` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Messages.jsx:240` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:270` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:272` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Messages.jsx:281` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyConnections.jsx:24` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyConnections.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Messages.jsx:240` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:270` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:272` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Messages.jsx:281` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyConnections.jsx:24` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyConnections.jsx:25` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MyConnections.jsx:33` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/MyConnections.jsx:40` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyCredits.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyDigitalProducts.jsx:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyDigitalProducts.jsx:22` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyGigOrders.jsx:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MyConnections.jsx:40` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyCredits.jsx:42` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyDigitalProducts.jsx:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyDigitalProducts.jsx:22` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyGigOrders.jsx:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MyGigOrders.jsx:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/MyGigOrders.jsx:57` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/MyGigOrders.jsx:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyGigOrders.jsx:66` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MyGigOrders.jsx:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyGigOrders.jsx:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MyGigOrders.jsx:64` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyGigOrders.jsx:66` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MyGigOrders.jsx:69` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyGigOrders.jsx:70` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MyGigOrders.jsx:81` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/MySessions.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MySessions.jsx:29` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MySessions.jsx:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MySessions.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MySessions.jsx:29` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MySessions.jsx:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MySessions.jsx:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/MySessions.jsx:61` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/MySessions.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MySessions.jsx:131` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/MyTickets.jsx:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/MySessions.jsx:61` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/MySessions.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MySessions.jsx:131` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MyTickets.jsx:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/OrgEdit.jsx:228` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgEventEdit.jsx:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgEventEdit.jsx:52` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgEventEdit.jsx:52` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgEventEdit.jsx:75` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgEventEdit.jsx:85` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgEventEdit.jsx:85` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgEventEdit.jsx:99` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/OrgEventTickets.jsx:54` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgEventTickets.jsx:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgJobEdit.jsx:119` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgJobEdit.jsx:124` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgJobEdit.jsx:124` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgJobEdit.jsx:150` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgJobEdit.jsx:493` `DANGEROUS_HTML` — Potential XSS surface. Confirm content sanitization and trusted source.
-- **HIGH** `src/pages/OrgPostEdit.jsx:58` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgJobEdit.jsx:493` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `src/pages/OrgPostEdit.jsx:58` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgPostEdit.jsx:97` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgPostEdit.jsx:100` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgPostEdit.jsx:100` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgPostEdit.jsx:116` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgPremiumEdit.jsx:63` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgPremiumEdit.jsx:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgPremiumEdit.jsx:63` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgPremiumEdit.jsx:99` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgPremiumEdit.jsx:127` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgPremiumEdit.jsx:127` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgPremiumEdit.jsx:127` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgPremiumEdit.jsx:139` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgProfile.jsx:262` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/OrgProfile.jsx:320` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/OrgProfile.jsx:333` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/OrgProfile.jsx:351` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgProfile.jsx:262` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/OrgProfile.jsx:320` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgProfile.jsx:333` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/OrgProfile.jsx:351` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgProfile.jsx:362` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgProfile.jsx:365` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/OrgProfile.jsx:365` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/OrgProfile.jsx:368` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/OrgProfile.jsx:375` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/OrgProfile.jsx:376` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/OrgProfile.jsx:365` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgProfile.jsx:365` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/OrgProfile.jsx:368` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/OrgProfile.jsx:375` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgProfile.jsx:376` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/OrgProfile.jsx:387` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgProfile.jsx:390` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/OrgProfile.jsx:554` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/OrgProfile.jsx:567` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/OrgProfile.jsx:580` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgProfile.jsx:390` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/OrgProfile.jsx:554` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgProfile.jsx:567` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgProfile.jsx:580` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgRelationshipReview.jsx:77` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgTeamEdit.jsx:103` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/OrgTeamEdit.jsx:103` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgTeamEdit.jsx:131` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/People.jsx:344` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/PersonalizedFeed.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/People.jsx:344` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/PersonalizedFeed.jsx:28` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/ProcurementProjectDetail.jsx:62` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/ProcurementProjectDetail.jsx:70` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/ProcurementProjectDetail.jsx:79` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/ProcurementProjects.jsx:91` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ProjectDashboard.jsx:26` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ProjectDashboard.jsx:31` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ProjectDashboard.jsx:38` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ProjectDashboard.jsx:46` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ProjectDashboard.jsx:54` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/ProcurementProjects.jsx:91` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ProjectDashboard.jsx:26` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ProjectDashboard.jsx:31` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ProjectDashboard.jsx:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ProjectDashboard.jsx:46` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ProjectDashboard.jsx:54` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/RecruiterDashboard.jsx:33` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/RecruiterDashboard.jsx:44` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/Referral.jsx:53` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Referral.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Referral.jsx:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/Referral.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Referral.jsx:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Referral.jsx:82` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Referral.jsx:88` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/Referral.jsx:89` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Referral.jsx:98` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/Referral.jsx:99` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/RequestTraining.jsx:61` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/Referral.jsx:88` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/Referral.jsx:89` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Referral.jsx:98` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/Referral.jsx:99` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/RequestTraining.jsx:61` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/RFPCreate.jsx:104` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/RFPCreate.jsx:106` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/RFPDetail.jsx:99` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/RFPDetail.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/RFPCreate.jsx:106` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/RFPDetail.jsx:99` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/RFPDetail.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/RFPDetail.jsx:109` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/RFPDetail.jsx:126` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/RFPDetail.jsx:135` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/Roadmap.jsx:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/SalaryBenchmarking.jsx:51` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SkillMarketplace.jsx:196` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/SkillMarketplace.jsx:198` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/SubmitDigitalResource.jsx:38` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SubmitDigitalResource.jsx:43` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/SubmitFeedback.jsx:41` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SubmitProposal.jsx:64` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SubmitProposal.jsx:68` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/SubmitResource.jsx:48` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SubmitSpotlight.jsx:41` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/SubmitTestimonial.jsx:75` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ThoughtLeadership.jsx:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/RFPDetail.jsx:135` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Roadmap.jsx:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/SalaryBenchmarking.jsx:51` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SkillMarketplace.jsx:196` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/SkillMarketplace.jsx:198` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/SubmitDigitalResource.jsx:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SubmitDigitalResource.jsx:43` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/SubmitFeedback.jsx:41` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SubmitProposal.jsx:64` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SubmitProposal.jsx:68` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/SubmitResource.jsx:48` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SubmitSpotlight.jsx:41` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/SubmitTestimonial.jsx:75` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ThoughtLeadership.jsx:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/ThoughtLeadership.jsx:68` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/ThoughtLeadership.jsx:70` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ThoughtLeadership.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/ThoughtLeadership.jsx:70` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ThoughtLeadership.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:94` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:96` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:96` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:119` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:122` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
-- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:87` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:94` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:120` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:234` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:309` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserDashboard.jsx:328` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserSettings.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserSettings.jsx:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserSettings.jsx:79` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **HIGH** `src/pages/UserSettings.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
+- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:122` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:87` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:94` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:120` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:234` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:309` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:328` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserSettings.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserSettings.jsx:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserSettings.jsx:79` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserSettings.jsx:103` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/VendorDashboard.jsx:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/VendorDashboard.jsx:44` `CREATE_REVIEW` — Create operation: verify caller cannot spoof owner/identity/org/status and RLS is appropriate.
+- **HIGH** `src/pages/VendorDashboard.jsx:44` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/VendorDashboard.jsx:57` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/VendorDashboard.jsx:64` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/VendorDashboard.jsx:145` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/VendorDashboard.jsx:772` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/SECURITY_SWEEP_2026-08-17.md:19` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is not being used as permanent identity/ownership when gain_id is required.
-- **MEDIUM** `base44/functions/checkoutBoostCredits/entry.ts:28` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutDigitalResource/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutEventTicket/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:53` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:54` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:67` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/checkoutGig/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/confirmEmailVerification/entry.ts:58` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/contactUs/entry.ts:26` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/createPaymentIntent/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:41` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:46` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/expireOldJobs/entry.ts:7` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/finalizePaidJobOrder/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/getStripeAccountInfo/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/getStripeConfig/entry.ts:11` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:86` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/requestEmailVerification/entry.ts:61` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/sendCandidateEmail/entry.ts:128` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:33` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:59` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/sendInterviewEmail/entry.ts:90` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/sendJobDigests/entry.ts:39` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/sendSubstackJobDraft/entry.ts:16` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:60` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:61` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:64` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:77` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:58` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:62` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:72` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:83` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:77` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:145` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:189` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:244` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:271` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/submitContactForm/entry.ts:14` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:22` `SENSITIVE_LOGGING` — Logging may include sensitive context. Confirm no secrets/PII are emitted.
-- **MEDIUM** `base44/functions/weeklyDigest/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned/logged/exposed to client.
-- **MEDIUM** `src/components/messages/MessageNotificationBell.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/Layout.jsx:120` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/lib/PageNotFound.jsx:62` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/AdminAds.jsx:25` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/AdminAdvisors.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/AdminAdvisors.jsx:30` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/AdminBadges.jsx:44` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/AdminBadges.jsx:51` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/AdminGuides.jsx:29` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/AdminPosts.jsx:29` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/AdminProfileCompleteness.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Analytics.jsx:14` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Analytics.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Analytics.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Apply.jsx:101` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/CareerPath.jsx:65` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/DigitalResourceDetail.jsx:115` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/EventDetail.jsx:95` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/GigDetail.jsx:55` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/JobProducts.jsx:42` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/Login.jsx:25` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/MemberProfileView.jsx:154` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Messages.jsx:43` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/MyCredits.jsx:54` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/MySessions.jsx:191` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OAuthConsent.jsx:123` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OrgInvoices.jsx:46` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OrgJobDashboard.jsx:100` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OrgJobEdit.jsx:512` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:65` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:75` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/ProjectDashboard.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/Register.jsx:58` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/ResetPassword.jsx:29` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/UserDashboard.jsx:112` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
-- **MEDIUM** `src/pages/VendorDashboard.jsx:655` `REDIRECT_REVIEW` — Redirect/navigation assignment. Confirm destination is constrained and not attacker-controlled.
-- **MEDIUM** `src/pages/WinnersGallery.jsx:13` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents data enumeration.
+- **MEDIUM** `base44/functions/checkoutBoostCredits/entry.ts:28` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutDigitalResource/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutEventTicket/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:53` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:54` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:67` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/checkoutGig/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/contactUs/entry.ts:26` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/createPaymentIntent/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:41` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:46` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/eventReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/expireOldJobs/entry.ts:7` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/finalizePaidJobOrder/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/getStripeAccountInfo/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/getStripeConfig/entry.ts:11` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:86` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/sendEventReminders/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendExpiryReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:33` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:59` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendJobDigests/entry.ts:39` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendSubstackJobDraft/entry.ts:16` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:60` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:61` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:64` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:77` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:58` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:62` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:72` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:83` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/submitContactForm/entry.ts:14` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:22` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/weeklyDigest/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `src/components/messages/MessageNotificationBell.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/Layout.jsx:120` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/lib/PageNotFound.jsx:62` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/AdminAds.jsx:25` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/AdminAdvisors.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/AdminAdvisors.jsx:30` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/AdminBadges.jsx:44` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/AdminBadges.jsx:51` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/AdminGuides.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/AdminPosts.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/AdminProfileCompleteness.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Analytics.jsx:14` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Analytics.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Analytics.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Apply.jsx:101` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/CareerPath.jsx:65` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/DigitalResourceDetail.jsx:115` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/EventDetail.jsx:95` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/GigDetail.jsx:55` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/JobProducts.jsx:42` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/Login.jsx:25` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/MemberProfileView.jsx:154` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Messages.jsx:43` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/MyCredits.jsx:54` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/MySessions.jsx:191` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OAuthConsent.jsx:123` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgInvoices.jsx:46` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgJobDashboard.jsx:100` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgJobEdit.jsx:512` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:65` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:75` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/ProjectDashboard.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/Register.jsx:58` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/ResetPassword.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/UserDashboard.jsx:112` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/VendorDashboard.jsx:655` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/WinnersGallery.jsx:13` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
