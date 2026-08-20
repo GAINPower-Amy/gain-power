@@ -208,6 +208,23 @@
       "type": "string",
       "format": "date-time",
       "description": "When the boost expires"
+    },
+    "publish_credit_consumed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for paid publish-credit consumption",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
