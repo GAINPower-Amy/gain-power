@@ -1,25 +1,19 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
-// Entity automation on MemberPost create.
-// Auto-flags new feed posts via AI: spam, scams, harassment, hate, threats,
-// explicit content, or doxxing. Flagged posts are hidden (status -> pending_approval)
-// with a moderation_reason, so the admin review queue can act on them. Clean posts
-// stay published. Political opinions and normal discussion are NOT flagged.
+// Entity automation on MemberPost create/update. The request body is treated only
+// as a pointer to the record; moderation decisions are always based on canonical data.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data } = await req.json();
+    const payload = await req.json().catch(() => ({}));
+    const postId = payload?.event?.entity_id || payload?.data?.id;
+    if (!postId) return Response.json({ skipped: true, reason: 'missing_post_id' });
 
-    let post = data;
-    if ((!post || !post.body) && event?.entity_id) {
-      try { post = await base44.asServiceRole.entities.MemberPost.get(event.entity_id); } catch (e) {}
-    }
-    if (!post || !post.body) return Response.json({ skipped: true, reason: 'no_body' });
-    // Only moderate posts that are currently live (drafts/pending need no check)
+    const post = await base44.asServiceRole.entities.MemberPost.get(postId).catch(() => null);
+    if (!post?.body) return Response.json({ skipped: true, reason: 'post_not_found_or_no_body' });
     if (post.status !== 'published') return Response.json({ skipped: true, reason: 'not_published' });
 
-    const body = String(post.body || '').slice(0, 2000);
-
+    const body = String(post.body).slice(0, 2000);
     const result = await base44.asServiceRole.integrations.Core.InvokeLLM({
       prompt:
         'You are a content moderator for a professional pro-democracy community network. ' +
@@ -39,13 +33,19 @@ Deno.serve(async (req) => {
       }
     });
 
-    const verdict = (result && result.data) ? result.data : result;
-    const flag = !!(verdict && verdict.flag);
-    const category = (verdict && verdict.category && verdict.category !== 'none') ? verdict.category : '';
-    const reason = (verdict && verdict.reason) || '';
+    const verdict = result?.data || result;
+    const flag = !!verdict?.flag;
+    const category = verdict?.category && verdict.category !== 'none' ? verdict.category : '';
+    const reason = verdict?.reason || '';
 
     if (flag) {
       const moderationReason = (category ? category.toUpperCase() + ': ' : '') + (reason || 'Auto-flagged by AI moderation');
+      // Re-read immediately before the privileged state change so a concurrent edit
+      // cannot cause us to moderate a stale draft/unpublished record.
+      const latest = await base44.asServiceRole.entities.MemberPost.get(post.id).catch(() => null);
+      if (!latest || latest.status !== 'published' || latest.body !== post.body) {
+        return Response.json({ skipped: true, reason: 'post_changed_during_moderation' });
+      }
       await base44.asServiceRole.entities.MemberPost.update(post.id, {
         status: 'pending_approval',
         moderation_reason: moderationReason
