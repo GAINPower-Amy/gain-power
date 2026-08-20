@@ -61,6 +61,13 @@ assert('Resume feedback binds URI to member profile', resumeFeedback.includes('p
 const socialShare = read('base44/functions/socialShare/entry.ts');
 assert('Social share renderer escapes HTML', socialShare.includes('function escapeHtml') && socialShare.includes('safeTitle'), 'socialShare may interpolate unescaped record content');
 
+const publishCredit = read('base44/functions/enforceJobPublishCredit/entry.ts');
+assert('Job credit enforcement re-reads canonical Job', publishCredit.includes('entities.Job.get(jobId)') && publishCredit.includes('publish_credit_consumed_at'), 'job credit enforcement is not canonical/idempotent');
+const rfpBroadcast = read('base44/functions/notifyRfpMatches/entry.ts');
+assert('RFP broadcast uses canonical idempotency marker', rfpBroadcast.includes('rfp.broadcast_notified_at') && rfpBroadcast.includes('broadcast_notified_at: new Date().toISOString()'), 'RFP broadcast can be replayed');
+const badgeAutomation = read('base44/functions/autoAwardBadges/entry.ts');
+assert('Badge automation re-reads canonical entities', badgeAutomation.includes('entityId') && badgeAutomation.includes('entities.MemberProfile.get(entityId)') && !badgeAutomation.includes('const { event, data, old_data }'), 'badge automation still trusts caller payload for privileged writes');
+
 console.log('\nGAIN Power security regression checks\n');
 for (const check of checks) {
   console.log(`${check.ok ? 'PASS' : 'FAIL'}  ${check.name}${check.detail ? ` -- ${check.detail}` : ''}`);
