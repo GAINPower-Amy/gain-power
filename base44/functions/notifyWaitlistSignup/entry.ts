@@ -16,9 +16,8 @@ export default async function(req) {
     }
 
     const adminEmail = secrets.get('ADMIN_EMAIL');
-    // BASE44_APP_URL is the app's public frontend domain (not the internal dispatcher).
-    const origin = (Deno.env.get('BASE44_APP_URL') || `https://${req.headers.get('host')}`).replace(/\/$/, '');
-    const REVIEW_URL = `${origin}/AdminApplications`;
+    // Beta app domain (gainpower.org still points to the legacy marketing site).
+    const REVIEW_URL = 'https://gainpower.app/AdminApplications';
 
     const source = app.how_heard || (app.why_join === 'Joined from the waitlist landing page'
       ? 'Waitlist landing page'
