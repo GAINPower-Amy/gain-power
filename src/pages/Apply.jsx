@@ -253,50 +253,103 @@ export default function Apply() {
 
             {mode === "org" && (
               <div>
+                {showPersonalOnboarding && isAuth && (
+                  <OnboardingWizard
+                    user={user}
+                    memberProfile={gainAccount?.profile || null}
+                    allowSkip={false}
+                    onComplete={async () => {
+                      setShowPersonalOnboarding(false);
+                      await checkAppState();
+                      window.location.reload();
+                    }}
+                  />
+                )}
                 <button onClick={() => setMode("choose")} className="text-white/35 text-xs mb-6 hover:text-white transition-colors">← Back</button>
-                <h2 className="text-2xl font-black mb-1">Create Organization</h2>
-                <p className="text-white/40 text-sm mb-6">Create your organization profile. If you offer services, technology, or products for hire, you can add those separately in the Marketplace.</p>
-                <form onSubmit={handleOrgSubmit} className="space-y-4">
-                  <div>
-                    <Label className="text-white/50 text-xs mb-1.5 block">Organization Name *</Label>
-                    <input value={orgForm.org_name} onChange={e => setOrgForm({...orgForm, org_name: e.target.value})} required placeholder="e.g. Acme Campaigns" className={INPUT} />
+                <h2 className="text-2xl font-black mb-1">Add Your Organization</h2>
+                <p className="text-white/40 text-sm mb-5">GAIN organization pages are managed by people. First establish your personal GAIN profile; then create or claim the organization you represent.</p>
+
+                {!isAuth ? (
+                  <div className="space-y-4">
+                    <div className="rounded-2xl border border-white/10 bg-white/5 p-5 space-y-4">
+                      {[
+                        ["1", "Create or sign in to your personal account", "Every organization manager starts as a person on GAIN."],
+                        ["2", "Set up your personal profile", "Tell us who you are so your organization permissions are connected to one identity."],
+                        ["3", "Create or claim your organization", "Then add organization details, team members, jobs, events, or Marketplace services."],
+                      ].map(([n, title, desc], index) => (
+                        <div key={n} className="flex gap-3 items-start">
+                          <div className={`w-7 h-7 rounded-full font-black text-xs flex items-center justify-center shrink-0 ${index === 0 ? "bg-[#bffa30] text-black" : "border border-white/20 text-white/60"}`}>{n}</div>
+                          <div><p className="font-bold text-sm">{title}</p><p className="text-xs text-white/40 mt-1">{desc}</p></div>
+                        </div>
+                      ))}
+                    </div>
+                    <Button onClick={() => base44.auth.redirectToLogin(window.location.href)} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm">
+                      Start With My Personal Account <ArrowRight className="w-4 h-4 ml-1" />
+                    </Button>
                   </div>
-                  <div>
-                    <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
-                    <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
-                      <option value="" disabled>Select a type...</option>
-                      <option value="political_consulting">Consulting Firm / Agency</option>
-                      <option value="tech_data_vendor">Technology Company / Platform</option>
-                      <option value="creative_media_vendor">Creative / Media Company</option>
-                      <option value="legal_compliance_accounting">Legal / Compliance / Accounting Firm</option>
-                      <option value="fundraising_vendor">Fundraising Firm / Consultancy</option>
-                      <option value="field_organizing_vendor">Field / Organizing Firm</option>
-                      <option value="training_coaching">Training / Leadership Organization</option>
-                      <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
-                      <option value="party_committee">Party / Party Committee</option>
-                      <option value="pac_super_pac">PAC / Super PAC</option>
-                      <option value="voter_education_registration">Voting / Civic Engagement Organization</option>
-                      <option value="labor_union">Labor Organization</option>
-                      <option value="candidate_campaign">Candidate Campaign</option>
-                      <option value="ballot_measure">Ballot Measure Campaign</option>
-                      <option value="other">Other Organization</option>
-                    </select>
+                ) : !personalProfileReady ? (
+                  <div className="space-y-4">
+                    <div className="rounded-2xl border border-[#12ccf7]/30 bg-[#12ccf7]/10 p-5">
+                      <div className="flex gap-3 items-start">
+                        <UserRound className="w-5 h-5 text-[#12ccf7] shrink-0 mt-0.5" />
+                        <div>
+                          <p className="font-bold text-sm">You’re signed in. One required step remains.</p>
+                          <p className="text-xs text-white/50 mt-1">Complete your personal profile before creating or claiming an organization. You do not need to log out and back in.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <Button onClick={() => setShowPersonalOnboarding(true)} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3 text-sm">
+                      Set Up My Personal Profile <ArrowRight className="w-4 h-4 ml-1" />
+                    </Button>
                   </div>
-                  <div>
-                    <Label className="text-white/50 text-xs mb-1.5 block">Website</Label>
-                    <input type="url" value={orgForm.website} onChange={e => setOrgForm({...orgForm, website: e.target.value})} placeholder="https://..." className={INPUT} />
-                  </div>
-                  
-                  <div className="flex items-start gap-2 mt-4 mb-2">
-                    <input type="checkbox" id="org_nda" required checked={orgForm.agreed_to_nda} onChange={e => setOrgForm({...orgForm, agreed_to_nda: e.target.checked})} className="mt-1" />
-                    <Label htmlFor="org_nda" className="text-white/70 text-xs leading-relaxed">
-                      I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential. *
-                    </Label>
-                  </div>
-                  <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
-                    {orgSubmitting ? "Creating..." : isAuth ? "Create Organization →" : "Sign In to Create →"}
-                  </Button>
-                </form>
+                ) : (
+                  <>
+                    <div className="flex items-center gap-2 rounded-xl border border-green-400/20 bg-green-400/10 px-4 py-3 mb-5 text-xs text-green-200">
+                      <CheckCircle2 className="w-4 h-4" /> Personal profile ready — now add the organization you represent.
+                    </div>
+                    <form onSubmit={handleOrgSubmit} className="space-y-4">
+                      <div>
+                        <Label className="text-white/50 text-xs mb-1.5 block">Organization Name *</Label>
+                        <input value={orgForm.org_name} onChange={e => setOrgForm({...orgForm, org_name: e.target.value})} required placeholder="e.g. Acme Campaigns" className={INPUT} />
+                      </div>
+                      <div>
+                        <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
+                        <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
+                          <option value="" disabled>Select a type...</option>
+                          <option value="political_consulting">Consulting Firm / Agency</option>
+                          <option value="tech_data_vendor">Technology Company / Platform</option>
+                          <option value="creative_media_vendor">Creative / Media Company</option>
+                          <option value="legal_compliance_accounting">Legal / Compliance / Accounting Firm</option>
+                          <option value="fundraising_vendor">Fundraising Firm / Consultancy</option>
+                          <option value="field_organizing_vendor">Field / Organizing Firm</option>
+                          <option value="training_coaching">Training / Leadership Organization</option>
+                          <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
+                          <option value="party_committee">Party / Party Committee</option>
+                          <option value="pac_super_pac">PAC / Super PAC</option>
+                          <option value="voter_education_registration">Voting / Civic Engagement Organization</option>
+                          <option value="labor_union">Labor Organization</option>
+                          <option value="candidate_campaign">Candidate Campaign</option>
+                          <option value="ballot_measure">Ballot Measure Campaign</option>
+                          <option value="other">Other Organization</option>
+                        </select>
+                      </div>
+                      <div>
+                        <Label className="text-white/50 text-xs mb-1.5 block">Website</Label>
+                        <input type="url" value={orgForm.website} onChange={e => setOrgForm({...orgForm, website: e.target.value})} placeholder="https://..." className={INPUT} />
+                      </div>
+                      <div className="flex items-start gap-2 mt-4 mb-2">
+                        <input type="checkbox" id="org_nda" required checked={orgForm.agreed_to_nda} onChange={e => setOrgForm({...orgForm, agreed_to_nda: e.target.checked})} className="mt-1" />
+                        <Label htmlFor="org_nda" className="text-white/70 text-xs leading-relaxed">
+                          I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential. *
+                        </Label>
+                      </div>
+                      <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
+                        {orgSubmitting ? "Creating..." : "Create Organization →"}
+                      </Button>
+                    </form>
+                    <p className="text-[11px] text-white/35 mt-4 leading-relaxed">Already see your organization in the directory? Search for it and use <strong className="text-white/55">Claim &amp; Verify</strong> instead of creating a duplicate.</p>
+                  </>
+                )}
               </div>
             )}
 
