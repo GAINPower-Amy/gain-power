@@ -18,6 +18,7 @@ Deno.serve(async (req) => {
             last_name: String(rawForm.last_name || '').trim().slice(0, 80),
             email: String(rawForm.email || '').trim().toLowerCase().slice(0, 254),
             phone_number: String(rawForm.phone_number || '').trim().slice(0, 40),
+            sms_opt_in: rawForm.sms_opt_in === true,
             current_role: String(rawForm.current_role || '').trim().slice(0, 200),
             organization: String(rawForm.organization || '').trim().slice(0, 200),
             state: String(rawForm.state || '').trim().slice(0, 80),

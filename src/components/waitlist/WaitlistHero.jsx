@@ -50,20 +50,31 @@ export default function WaitlistHero() {
     }
     setLoading(true);
     try {
-      await base44.entities.AccessApplication.create({
-        full_name: `${form.first_name} ${form.last_name}`.trim(),
-        first_name: form.first_name.trim(),
-        last_name: form.last_name.trim(),
-        email: form.email.trim(),
-        phone_number: form.phone_number.trim(),
-        sms_opt_in: form.sms_opt_in,
-        organization: form.organization.trim(),
-        state: form.state.trim(),
-        wants_beta_invite: form.wants_beta_invite,
-        status: "pending",
-        why_join: "Joined from the waitlist landing page",
+      const res = await base44.functions.invoke("submitAccessApplication", {
+        form: {
+          first_name: form.first_name.trim(),
+          last_name: form.last_name.trim(),
+          full_name: `${form.first_name} ${form.last_name}`.trim(),
+          email: form.email.trim(),
+          phone_number: form.phone_number.trim(),
+          sms_opt_in: form.sms_opt_in,
+          organization: form.organization.trim(),
+          state: form.state.trim(),
+          wants_beta_invite: form.wants_beta_invite,
+          why_join: "Joined from the waitlist landing page",
+        },
+        honeypot: "",
       });
-      setSubmitted(true);
+      const data = res?.data || {};
+      if (data.success === false) {
+        if (data.geo_blocked) {
+          setFormError(data.message || "GAIN Power is currently only available in the United States.");
+        } else {
+          setFormError(data.message || "Please double-check your name, email, and phone number and try again.");
+        }
+      } else {
+        setSubmitted(true);
+      }
     } catch (err) {
       const msg = (err?.message || err?.error || "").toLowerCase();
       if (msg.includes("duplicate") || msg.includes("already") || msg.includes("exists")) {
@@ -72,8 +83,10 @@ export default function WaitlistHero() {
         setFormError("That email looks invalid. Please double-check it.");
       } else if (msg.includes("phone")) {
         setFormError("That phone number looks invalid. Please double-check it.");
+      } else if (msg.includes("geo")) {
+        setFormError("GAIN Power is currently only available in the United States.");
       } else {
-        setFormError("We couldn't submit your application. Please try again in a moment.");
+        setFormError("Something went wrong on our end. Please try again, or email us at hello@gainpower.org.");
       }
     }
     setLoading(false);
