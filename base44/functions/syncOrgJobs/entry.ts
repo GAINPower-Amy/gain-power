@@ -209,9 +209,12 @@ export default async function(req) {
       const org = await base44.asServiceRole.entities.Organization.get(singleOrgId);
       orgs = [org];
     } else {
-      // Bulk runs are admin/system only. Unauthenticated calls may be used by Base44's scheduler,
-      // but authenticated non-admin users cannot trigger a platform-wide sync.
-      if (user && user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+      // Platform-wide sync is privileged: require a GAIN admin or explicit system key.
+      const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+      const suppliedKey = req.headers.get('x-gain-system-key');
+      const isAdmin = user?.role === 'admin';
+      const isSystem = !!systemKey && suppliedKey === systemKey;
+      if (!isAdmin && !isSystem) return Response.json({ error: 'Forbidden' }, { status: 403 });
       // Scheduled run: only paid-tier orgs with an approved feed.
       const all = await base44.asServiceRole.entities.Organization.filter(
         { careers_feed_status: 'approved' }, '-created_date', 500
