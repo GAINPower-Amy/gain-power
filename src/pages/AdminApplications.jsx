@@ -140,9 +140,9 @@ export default function AdminApplications() {
                     </td>
                     <td className="px-6 py-4 align-top text-right whitespace-nowrap">
                       <div className="flex justify-end gap-2 mb-2">
-                          <Button 
-                            size="sm" 
-                            variant="outline" 
+                          <Button
+                            size="sm"
+                            variant="outline"
                             className="text-green-600 border-green-200 hover:bg-green-50"
                             onClick={() => {
                                 const note = window.prompt("Optional note for approval:");
@@ -150,11 +150,13 @@ export default function AdminApplications() {
                             }}
                             disabled={processMutation.isPending}
                           >
-                            <Check className="w-4 h-4 mr-1" /> Approve
+                            {processMutation.isPending && processMutation.variables?.applicationId === app.id && processMutation.variables?.action === 'approve'
+                              ? <><span className="w-4 h-4 mr-1 border-2 border-green-600 border-t-transparent rounded-full animate-spin" /> Approving…</>
+                              : <><Check className="w-4 h-4 mr-1" /> Approve</>}
                           </Button>
-                          <Button 
-                            size="sm" 
-                            variant="outline" 
+                          <Button
+                            size="sm"
+                            variant="outline"
                             className="text-red-600 border-red-200 hover:bg-red-50"
                             onClick={() => {
                                 const note = window.prompt("Optional note for denial:");
@@ -162,7 +164,9 @@ export default function AdminApplications() {
                             }}
                             disabled={processMutation.isPending}
                           >
-                            <X className="w-4 h-4 mr-1" /> Deny
+                            {processMutation.isPending && processMutation.variables?.applicationId === app.id && processMutation.variables?.action === 'deny'
+                              ? <><span className="w-4 h-4 mr-1 border-2 border-red-600 border-t-transparent rounded-full animate-spin" /> Denying…</>
+                              : <><X className="w-4 h-4 mr-1" /> Deny</>}
                           </Button>
                       </div>
                       {(app.domain_triggered || app.bypass_code_used) && (
