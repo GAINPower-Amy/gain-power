@@ -68,6 +68,21 @@ assert('RFP broadcast uses canonical idempotency marker', rfpBroadcast.includes(
 const badgeAutomation = read('base44/functions/autoAwardBadges/entry.ts');
 assert('Badge automation re-reads canonical entities', badgeAutomation.includes('entityId') && badgeAutomation.includes('entities.MemberProfile.get(entityId)') && !badgeAutomation.includes('const { event, data, old_data }'), 'badge automation still trusts caller payload for privileged writes');
 
+const canonicalBadgeHandlers = [
+  ['badge_Connection', 'Connection'],
+  ['badge_EventRSVP', 'EventRSVP'],
+  ['badge_LearningEnrollment', 'LearningEnrollment'],
+  ['badge_MemberProfile', 'MemberProfile'],
+  ['badge_Referral', 'Referral'],
+  ['badge_SkillEndorsement', 'SkillEndorsement'],
+  ['badge_ThoughtLeadership', 'ThoughtLeadership'],
+  ['badgeProcessor', 'MemberProfile'],
+];
+for (const [name, entity] of canonicalBadgeHandlers) {
+  const source = read(`base44/functions/${name}/entry.ts`);
+  assert(`${name} derives eligibility from canonical records`, source.includes(`entities.${entity}.get(`) && !source.includes('const { event, data } = await req.json()'), 'legacy badge handler still trusts caller-supplied event data');
+}
+
 console.log('\nGAIN Power security regression checks\n');
 for (const check of checks) {
   console.log(`${check.ok ? 'PASS' : 'FAIL'}  ${check.name}${check.detail ? ` -- ${check.detail}` : ''}`);
