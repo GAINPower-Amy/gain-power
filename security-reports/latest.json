@@ -1,0 +1,41 @@
+{
+  "generated_at": "2026-08-20T15:07:11.398Z",
+  "mode": "changed",
+  "scanned_files": 1,
+  "counts": {
+    "CRITICAL": 0,
+    "HIGH": 2,
+    "MEDIUM": 2,
+    "LOW": 0
+  },
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
+      "line": 71,
+      "message": "Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
+      "line": 107,
+      "message": "Service-role usage requires explicit auth/trust verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
+      "line": 33,
+      "message": "Secret access present. Confirm secret is never returned/logged/exposed to client.",
+      "rule": "SECRET_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
+      "line": 59,
+      "message": "Secret access present. Confirm secret is never returned/logged/exposed to client.",
+      "rule": "SECRET_REVIEW"
+    }
+  ]
+}
