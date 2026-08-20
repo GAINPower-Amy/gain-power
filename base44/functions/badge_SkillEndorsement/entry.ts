@@ -1,39 +1,27 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
-async function awardBadge(base44, params) {
-    const { user_email, badge_name, badge_icon, category, description } = params;
-    if (!user_email) return;
-    const existing = await base44.asServiceRole.entities.Badge.filter({ user_email, badge_name });
-    if (existing.length > 0) return false;
-    
-    await base44.asServiceRole.entities.Badge.create({
-        user_email, badge_name, badge_icon: badge_icon || "🏆", category, description, earned_at: new Date().toISOString()
-    });
-    await base44.asServiceRole.entities.Notification.create({
-        user_email, type: "badge", title: "You earned a new badge!", message: `You earned the '${badge_name}' badge. ${description}`, link: `/member/${encodeURIComponent(user_email)}`, is_read: false, actor_name: "System", actor_avatar: badge_icon || "🏆"
-    });
-    return true;
+async function awardBadge(base44, userEmail) {
+  if (!userEmail) return false;
+  const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: userEmail, badge_name: 'Skill Magnet' });
+  if (existing.length) return false;
+  await base44.asServiceRole.entities.Badge.create({ user_email: userEmail, badge_name: 'Skill Magnet', badge_icon: '🧲', category: 'skill_achievement', description: 'Your peers recognize your skills.', status: 'pending', earned_at: new Date().toISOString() });
+  await base44.asServiceRole.entities.Notification.create({ user_email: userEmail, type: 'badge', title: 'You earned a new badge!', message: "You earned the 'Skill Magnet' badge. Your peers recognize your skills.", link: `/member/${encodeURIComponent(userEmail)}`, is_read: false, actor_name: 'System', actor_avatar: '🧲' });
+  return true;
 }
 
 Deno.serve(async (req) => {
-    try {
-        const base44 = createClientFromRequest(req);
-        const { event, data } = await req.json();
-        if (!data || !data.endorsed_user_email) return Response.json({ success: true });
-
-        const endorsements = await base44.asServiceRole.entities.SkillEndorsement.filter({ endorsed_user_email: data.endorsed_user_email });
-        if (endorsements.length >= 3) {
-            await awardBadge(base44, {
-                user_email: data.endorsed_user_email,
-                badge_name: "Skill Magnet",
-                badge_icon: "🧲",
-                category: "skill_achievement",
-                description: "Your peers recognize your skills."
-            });
-        }
-        
-        return Response.json({ success: true });
-    } catch (error) {
-        return Response.json({ error: error.message }, { status: 500 });
-    }
+  try {
+    const base44 = createClientFromRequest(req);
+    const payload = await req.json().catch(() => ({}));
+    const endorsementId = payload?.event?.entity_id || payload?.data?.id;
+    if (!endorsementId) return Response.json({ success: true, skipped: 'missing_endorsement_id' });
+    const endorsement = await base44.asServiceRole.entities.SkillEndorsement.get(endorsementId).catch(() => null);
+    const userEmail = endorsement?.endorsed_user_email || endorsement?.recipient_email;
+    if (!userEmail) return Response.json({ success: true, skipped: 'endorsement_not_found' });
+    const endorsements = await base44.asServiceRole.entities.SkillEndorsement.filter({ endorsed_user_email: userEmail });
+    if (endorsements.length >= 3) await awardBadge(base44, userEmail);
+    return Response.json({ success: true });
+  } catch (error) {
+    return Response.json({ error: error?.message || 'Unable to process endorsement badge' }, { status: 500 });
+  }
 });
