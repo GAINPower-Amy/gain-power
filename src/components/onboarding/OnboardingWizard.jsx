@@ -50,7 +50,7 @@ const HERE_TO_OPTIONS = [
   { value: 'issue_collaboration', icon: Lightbulb, label: 'Issue Collaboration' },
 ];
 
-export default function OnboardingWizard({ user, memberProfile, onComplete }) {
+export default function OnboardingWizard({ user, memberProfile, onComplete, allowSkip = true }) {
   const [step, setStep] = useState(0);
   const [experience, setExperience] = useState(memberProfile?.experience_level || '');
   const [hereTo, setHereTo] = useState(memberProfile?.here_to || []);
@@ -264,7 +264,7 @@ export default function OnboardingWizard({ user, memberProfile, onComplete }) {
           )}
 
           {/* Skip link */}
-          {step < 3 && (
+          {allowSkip && step < 3 && (
             <button
               onClick={async () => {
                 try {
