@@ -3,6 +3,15 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 const DEFAULT_IMAGE = "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/feb690fdd_generated_image.png";
 const SITE_NAME = "GAIN Power";
 
+function escapeHtml(value) {
+  return String(value || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
 Deno.serve(async (req) => {
   try {
     const url = new URL(req.url);
@@ -98,39 +107,46 @@ Deno.serve(async (req) => {
       }
     }
 
+    const safeTitle = escapeHtml(title);
+    const safeDescription = escapeHtml(description);
+    const safeImage = escapeHtml(image);
+    const safeImageAlt = escapeHtml(imageAlt);
+    const safeRedirectUrl = escapeHtml(redirectUrl);
+    const redirectScriptValue = JSON.stringify(redirectUrl).replace(/</g, '\\u003c');
+
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>${title}</title>
+    <title>${safeTitle}</title>
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content="${redirectUrl}" />
-    <meta property="og:title" content="${title.replace(/"/g, '&quot;')}" />
-    <meta property="og:description" content="${description.replace(/"/g, '&quot;')}" />
-    <meta property="og:image" content="${image}" />
-    <meta property="og:image:alt" content="${imageAlt.replace(/"/g, '&quot;')}" />
+    <meta property="og:url" content="${safeRedirectUrl}" />
+    <meta property="og:title" content="${safeTitle}" />
+    <meta property="og:description" content="${safeDescription}" />
+    <meta property="og:image" content="${safeImage}" />
+    <meta property="og:image:alt" content="${safeImageAlt}" />
     <meta property="og:site_name" content="${SITE_NAME}" />
 
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:domain" content="${url.hostname}" />
-    <meta name="twitter:url" content="${redirectUrl}" />
-    <meta name="twitter:title" content="${title.replace(/"/g, '&quot;')}" />
-    <meta name="twitter:description" content="${description.replace(/"/g, '&quot;')}" />
-    <meta name="twitter:image" content="${image}" />
-    <meta name="twitter:image:alt" content="${imageAlt.replace(/"/g, '&quot;')}" />
+    <meta name="twitter:url" content="${safeRedirectUrl}" />
+    <meta name="twitter:title" content="${safeTitle}" />
+    <meta name="twitter:description" content="${safeDescription}" />
+    <meta name="twitter:image" content="${safeImage}" />
+    <meta name="twitter:image:alt" content="${safeImageAlt}" />
     
     <!-- Redirect -->
-    <meta http-equiv="refresh" content="0;url=${redirectUrl}">
+    <meta http-equiv="refresh" content="0;url=${safeRedirectUrl}">
     <script>
-      window.location.replace("${redirectUrl}");
+      window.location.replace(${redirectScriptValue});
     </script>
 </head>
 <body>
-    <p>Redirecting you to <a href="${redirectUrl}">${title}</a>...</p>
+    <p>Redirecting you to <a href="${safeRedirectUrl}">${safeTitle}</a>...</p>
 </body>
 </html>`;
 
