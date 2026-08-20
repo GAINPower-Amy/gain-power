@@ -68,6 +68,23 @@
     "proposal_count": {
       "type": "number",
       "default": 0
+    },
+    "broadcast_notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for RFP provider broadcast",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
