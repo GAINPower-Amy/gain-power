@@ -14,7 +14,7 @@
     "verify": "npm run build && npm run security",
     "verify:full": "npm run build && npm run security:full",
     "preview": "vite preview"
-  }
+  },
   "dependencies": {
     "@base44/sdk": "^0.8.43",
     "@base44/vite-plugin": "^1.0.30",
