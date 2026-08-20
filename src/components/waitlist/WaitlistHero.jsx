@@ -6,17 +6,49 @@ import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#12ccf7]/60 placeholder:text-white/25 transition-colors";
 
+const REQUIRED_FIELDS = [
+  { key: "first_name", label: "First name" },
+  { key: "last_name", label: "Last name" },
+  { key: "email", label: "Email address" },
+  { key: "phone_number", label: "Phone number" },
+];
+
+const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const PHONE_RE = /^[+\d][\d\s().-]{6,}$/;
+
+function validate(form) {
+  const errors = {};
+  for (const f of REQUIRED_FIELDS) {
+    if (!String(form[f.key] || "").trim()) errors[f.key] = `${f.label} is required.`;
+  }
+  if (form.email && !EMAIL_RE.test(form.email.trim())) errors.email = "Enter a valid email address.";
+  if (form.phone_number && !PHONE_RE.test(form.phone_number.trim())) errors.phone_number = "Enter a valid phone number.";
+  return errors;
+}
+
 export default function WaitlistHero() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
-  const [error, setError] = useState("");
+  const [formError, setFormError] = useState("");
+  const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false });
+
+  const setField = (key, value) => {
+    setForm((prev) => ({ ...prev, [key]: value }));
+    // Clear that field's error as the user corrects it
+    if (fieldErrors[key]) setFieldErrors((prev) => ({ ...prev, [key]: undefined }));
+  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!form.first_name || !form.last_name || !form.email || !form.phone_number) return;
+    setFormError("");
+    const errors = validate(form);
+    setFieldErrors(errors);
+    if (Object.keys(errors).length > 0) {
+      setFormError("Please fill in the required fields to join the waitlist.");
+      return;
+    }
     setLoading(true);
-    setError("");
     try {
       await base44.entities.AccessApplication.create({
         full_name: `${form.first_name} ${form.last_name}`.trim(),
@@ -32,9 +64,16 @@ export default function WaitlistHero() {
       });
       setSubmitted(true);
     } catch (err) {
-      setError(err.message?.includes("duplicate") || err.message?.includes("already")
-        ? "You're already on the waitlist!"
-        : "Something went wrong. Please try again.");
+      const msg = (err?.message || err?.error || "").toLowerCase();
+      if (msg.includes("duplicate") || msg.includes("already") || msg.includes("exists")) {
+        setFormError("You're already on the waitlist with this email.");
+      } else if (msg.includes("email")) {
+        setFormError("That email looks invalid. Please double-check it.");
+      } else if (msg.includes("phone")) {
+        setFormError("That phone number looks invalid. Please double-check it.");
+      } else {
+        setFormError("We couldn't submit your application. Please try again in a moment.");
+      }
     }
     setLoading(false);
   };
@@ -110,48 +149,63 @@ export default function WaitlistHero() {
           transition={{ duration: 0.5, delay: 0.15 }}
           className="max-w-md mx-auto"
         >
-          <form onSubmit={handleSubmit} className="bg-white/[0.04] border border-white/10 rounded-2xl p-5 space-y-3 backdrop-blur-sm">
+          <form onSubmit={handleSubmit} className="bg-white/[0.04] border border-white/10 rounded-2xl p-5 space-y-3 backdrop-blur-sm" noValidate>
+            <div className="flex items-center justify-between text-[11px] mb-1">
+              <span className="text-white/40 font-medium">Fields marked <span className="text-[#12ccf7]">*</span> are required</span>
+            </div>
             <div className="grid grid-cols-2 gap-3">
+              <div>
+                <input
+                  value={form.first_name}
+                  onChange={(e) => setField("first_name", e.target.value)}
+                  placeholder="First name *"
+                  className={`${INPUT} ${fieldErrors.first_name ? "border-red-400/70 focus:border-red-400" : ""}`}
+                  aria-invalid={!!fieldErrors.first_name}
+                />
+                {fieldErrors.first_name && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.first_name}</p>}
+              </div>
+              <div>
+                <input
+                  value={form.last_name}
+                  onChange={(e) => setField("last_name", e.target.value)}
+                  placeholder="Last name *"
+                  className={`${INPUT} ${fieldErrors.last_name ? "border-red-400/70 focus:border-red-400" : ""}`}
+                  aria-invalid={!!fieldErrors.last_name}
+                />
+                {fieldErrors.last_name && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.last_name}</p>}
+              </div>
+            </div>
+            <div>
               <input
-                value={form.first_name}
-                onChange={(e) => setForm({ ...form, first_name: e.target.value })}
-                placeholder="First name"
-                className={INPUT}
-                required
+                type="email"
+                value={form.email}
+                onChange={(e) => setField("email", e.target.value)}
+                placeholder="Email address *"
+                className={`${INPUT} ${fieldErrors.email ? "border-red-400/70 focus:border-red-400" : ""}`}
+                aria-invalid={!!fieldErrors.email}
               />
+              {fieldErrors.email && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.email}</p>}
+            </div>
+            <div>
               <input
-                value={form.last_name}
-                onChange={(e) => setForm({ ...form, last_name: e.target.value })}
-                placeholder="Last name"
-                className={INPUT}
-                required
+                type="tel"
+                value={form.phone_number}
+                onChange={(e) => setField("phone_number", e.target.value)}
+                placeholder="Phone number *"
+                className={`${INPUT} ${fieldErrors.phone_number ? "border-red-400/70 focus:border-red-400" : ""}`}
+                aria-invalid={!!fieldErrors.phone_number}
               />
+              {fieldErrors.phone_number && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.phone_number}</p>}
             </div>
             <input
-              type="email"
-              value={form.email}
-              onChange={(e) => setForm({ ...form, email: e.target.value })}
-              placeholder="Email address"
-              className={INPUT}
-              required
-            />
-            <input
-              type="tel"
-              value={form.phone_number}
-              onChange={(e) => setForm({ ...form, phone_number: e.target.value })}
-              placeholder="Phone number"
-              className={INPUT}
-              required
-            />
-            <input
               value={form.organization}
-              onChange={(e) => setForm({ ...form, organization: e.target.value })}
+              onChange={(e) => setField("organization", e.target.value)}
               placeholder="Organization (campaign, nonprofit, PAC, etc.)"
               className={INPUT}
             />
             <input
               value={form.state}
-              onChange={(e) => setForm({ ...form, state: e.target.value })}
+              onChange={(e) => setField("state", e.target.value)}
               placeholder="State (e.g. NY, CA, TX)"
               className={INPUT}
             />
@@ -159,14 +213,18 @@ export default function WaitlistHero() {
               <input
                 type="checkbox"
                 checked={form.wants_beta_invite}
-                onChange={(e) => setForm({ ...form, wants_beta_invite: e.target.checked })}
+                onChange={(e) => setField("wants_beta_invite", e.target.checked)}
                 className="mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#12ccf7] shrink-0"
               />
               <span className="text-white/60 text-xs leading-relaxed">
                 Yes — invite me to the beta site so I can start exploring and testing early.
               </span>
             </label>
-            {error && <p className="text-red-400 text-xs text-center font-medium">{error}</p>}
+            {formError && (
+              <p className="text-red-400 text-xs text-center font-medium bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2">
+                {formError}
+              </p>
+            )}
             <button
               type="submit"
               disabled={loading}
