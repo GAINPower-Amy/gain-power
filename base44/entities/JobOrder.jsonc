@@ -51,6 +51,23 @@
     },
     "coupon_code": {
       "type": "string"
+    },
+    "receipt_sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for the payment receipt automation",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
