@@ -75,7 +75,7 @@ const FAQ_SECTIONS = [
     questions: [
       {
         q: "How do I add my organization to the directory?",
-        a: "Go to 'My Dashboard' and click 'Create Organization'. Fill in your organization's details including name, type, description, services, and location. Once submitted, an admin will review and approve your listing."
+        a: "Start with yourself: create or sign in to your personal GAIN account and complete your personal profile. Organization management is attached to a person. Then search the Organization Directory first. If your organization already has a GAIN page, claim it; if it does not, create a new organization page. Once you have access, you can add organization details, team members, jobs, events, and—if applicable—separate Marketplace services."
       },
       {
         q: "What types of organizations can be listed?",
@@ -83,7 +83,7 @@ const FAQ_SECTIONS = [
       },
       {
         q: "How do I claim an existing organization profile?",
-        a: "If your organization is already in the directory (added by GAIN staff), you can claim it by visiting the profile and clicking 'Claim & Verify'. Your email domain must match the organization's website domain. Claim requests are reviewed by admins."
+        a: "First complete your personal GAIN profile. Then visit the existing organization page and click 'Claim & Verify'. Use a verified email you control; a matching organization domain can strengthen verification, while legitimate domain differences can be explained for manual review. Claiming grants approved management rights—it does not transfer ownership of GAIN's canonical organization record."
       },
       {
         q: "How do I manage my organization's profile after it's approved?",
