@@ -9,18 +9,17 @@ Deno.serve(async (req) => {
     const org_id = body.org_id || body.event?.entity_id;
     if (!org_id) return Response.json({ error: 'org_id is required' }, { status: 400 });
 
-    // Manual calls require admin; automations run as service role
-    const isAutomation = !!body.event;
-    if (!isAutomation) {
-      const user = await base44.auth.me();
-      if (!user || user.role !== 'admin') {
-        return Response.json({ error: 'Admin only' }, { status: 403 });
-      }
+    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const suppliedKey = req.headers.get('x-gain-system-key');
+    let user = null;
+    try { user = await base44.auth.me(); } catch (_) {}
+    const isAdmin = user?.role === 'admin';
+    const isSystem = !!systemKey && suppliedKey === systemKey;
+    if (!isAdmin && !isSystem) {
+      return Response.json({ error: 'Admin or system authorization required' }, { status: 403 });
     }
 
-    const org = isAutomation
-      ? await base44.asServiceRole.entities.Organization.get(org_id)
-      : await base44.entities.Organization.get(org_id);
+    const org = await base44.asServiceRole.entities.Organization.get(org_id);
 
     if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
 
