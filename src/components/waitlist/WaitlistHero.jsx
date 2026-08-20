@@ -31,7 +31,7 @@ export default function WaitlistHero() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false });
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -56,6 +56,7 @@ export default function WaitlistHero() {
         last_name: form.last_name.trim(),
         email: form.email.trim(),
         phone_number: form.phone_number.trim(),
+        sms_opt_in: form.sms_opt_in,
         organization: form.organization.trim(),
         state: form.state.trim(),
         wants_beta_invite: form.wants_beta_invite,
@@ -197,6 +198,17 @@ export default function WaitlistHero() {
               />
               {fieldErrors.phone_number && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.phone_number}</p>}
             </div>
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={form.sms_opt_in}
+                onChange={(e) => setField("sms_opt_in", e.target.checked)}
+                className="mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#12ccf7] shrink-0"
+              />
+              <span className="text-white/60 text-xs leading-relaxed">
+                Yes — text me updates about my application and access. (Optional. Message frequency varies. Reply STOP to opt out.)
+              </span>
+            </label>
             <input
               value={form.organization}
               onChange={(e) => setField("organization", e.target.value)}

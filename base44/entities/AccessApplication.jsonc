@@ -24,6 +24,11 @@
     "phone_number": {
       "type": "string"
     },
+    "sms_opt_in": {
+      "type": "boolean",
+      "default": false,
+      "description": "Applicant opted in to receive SMS/text messages from GAIN Power"
+    },
     "current_role": {
       "type": "string"
     },
