@@ -343,6 +343,11 @@ export default function Layout({ children, currentPageName }) {
                       <div className="border-l border-black/5 pl-6">
                         <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">Settings &amp; More</h3>
                         <div className="space-y-4">
+                          <Link to="/GettingStarted" className="block group">
+                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Sparkles className="w-4 h-4" /> Getting Started</h4>
+                            <p className="text-xs text-black/45 mt-1">What to do first and what you can do next</p>
+                          </Link>
+
                           <Link to="/MembershipManagement" className="block group">
                             <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Crown className="w-4 h-4" /> Membership</h4>
                           </Link>
@@ -531,6 +536,7 @@ export default function Layout({ children, currentPageName }) {
                   </div>
                   <div className="pt-3 border-t border-black/5">
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">My Account</p>
+                    <Link to="/GettingStarted" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-black/5 rounded-lg pl-6">Getting Started</Link>
                     <Link to="/UserDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Dashboard</Link>
                     <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Profile &amp; Bookmarks</Link>
                     <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Network</Link>
