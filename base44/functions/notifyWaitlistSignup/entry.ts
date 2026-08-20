@@ -16,8 +16,8 @@ export default async function(req) {
     }
 
     const adminEmail = secrets.get('ADMIN_EMAIL');
-    // Derive the app's own origin so links land in THIS app, not an external marketing site.
-    const origin = new URL(req.url).origin;
+    // BASE44_APP_URL is the app's public frontend domain (not the internal dispatcher).
+    const origin = (Deno.env.get('BASE44_APP_URL') || `https://${req.headers.get('host')}`).replace(/\/$/, '');
     const REVIEW_URL = `${origin}/AdminApplications`;
 
     const source = app.how_heard || (app.why_join === 'Joined from the waitlist landing page'
