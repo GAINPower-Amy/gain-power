@@ -79,7 +79,11 @@ export default function Apply() {
   const handleOrgSubmit = async (e) => {
     e.preventDefault();
     if (!isAuth) {
-      base44.auth.redirectToLogin(window.location.href.split('?')[0] + "?intent=org");
+      base44.auth.redirectToLogin(window.location.href);
+      return;
+    }
+    if (!personalProfileReady) {
+      setShowPersonalOnboarding(true);
       return;
     }
     setOrgSubmitting(true);
@@ -97,7 +101,12 @@ export default function Apply() {
       window.location.href = "/OrgDashboard"; // full redirect to refresh auth/layout states
     } catch (err) {
       console.error(err);
-      alert("Failed to create organization.");
+      const code = err?.response?.data?.code || err?.data?.code;
+      if (code === "PERSON_PROFILE_REQUIRED") {
+        setShowPersonalOnboarding(true);
+      } else {
+        alert(err?.response?.data?.error || err?.data?.error || "Failed to create organization.");
+      }
     } finally {
       setOrgSubmitting(false);
     }
