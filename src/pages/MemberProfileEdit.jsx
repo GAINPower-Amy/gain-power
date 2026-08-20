@@ -245,6 +245,8 @@ export default function MemberProfileEdit() {
         throw new Error("Failed to upload file");
       }
       
+      await base44.functions.invoke("updateMyMemberProfile", { resume_url: uploadRes.file_uri });
+      setProfile(p => ({ ...p, resume_url: uploadRes.file_uri }));
       const parseRes = await base44.functions.invoke("parseResume", { file_uri: uploadRes.file_uri });
       const data = parseRes.data?.data;
       if (data) {
@@ -371,6 +373,7 @@ export default function MemberProfileEdit() {
     try {
       const res = await base44.integrations.Core.UploadPrivateFile({ file });
       if (res && res.file_uri) {
+         await base44.functions.invoke("updateMyMemberProfile", { resume_url: res.file_uri });
          setProfile(p => ({ ...p, resume_url: res.file_uri }));
          toast.success("Resume uploaded securely!", { id: toastId });
       } else {
