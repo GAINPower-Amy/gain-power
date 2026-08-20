@@ -66,21 +66,21 @@ Deno.serve(async (req) => {
         // Duplicate check
         const existingMembers = await base44.asServiceRole.entities.MemberProfile.filter({ user_email: form.email });
         if (existingMembers.length > 0) {
-            return Response.json({ success: false, duplicate: true, message: "This email is already associated with a member account." });
+            return Response.json({ success: true, message: "If an application is needed for this address, we have received your request." });
         }
         const existingApps = await base44.asServiceRole.entities.AccessApplication.filter({ email: form.email });
         if (existingApps.length > 0) {
-            return Response.json({ success: false, duplicate: true, message: "An application for this email is already pending." });
+            return Response.json({ success: true, message: "If an application is needed for this address, we have received your request." });
         }
 
         if (form.linkedin_url) {
             const existingLinkedin = await base44.asServiceRole.entities.MemberProfile.filter({ linkedin_url: form.linkedin_url });
             if (existingLinkedin.length > 0) {
-                return Response.json({ success: false, duplicate: true, message: "This LinkedIn URL is already associated with a member account." });
+                return Response.json({ success: true, message: "If an application is needed, we have received your request." });
             }
             const existingLinkedinApps = await base44.asServiceRole.entities.AccessApplication.filter({ linkedin_url: form.linkedin_url });
             if (existingLinkedinApps.length > 0) {
-                return Response.json({ success: false, duplicate: true, message: "An application with this LinkedIn URL is already pending." });
+                return Response.json({ success: true, message: "If an application is needed, we have received your request." });
             }
         }
 
