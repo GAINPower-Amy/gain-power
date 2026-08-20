@@ -151,15 +151,26 @@ function validateFeedUrl(rawUrl) {
 
 async function fetchFeed(rawUrl) {
   const url = validateFeedUrl(rawUrl);
-  const res = await fetch(url, {
-    redirect: 'error',
-    headers: {
-      'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
-      'Accept': 'text/html,application/json,application/rss+xml,application/atom+xml,application/xml,text/xml'
-    }
-  });
-  if (!res.ok) throw new Error(`Feed fetch failed: ${res.status} ${res.statusText}`);
-  return await res.text();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 15000);
+  try {
+    const res = await fetch(url, {
+      redirect: 'error',
+      signal: controller.signal,
+      headers: {
+        'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
+        'Accept': 'text/html,application/json,application/rss+xml,application/atom+xml,application/xml,text/xml'
+      }
+    });
+    if (!res.ok) throw new Error(`Feed fetch failed: ${res.status} ${res.statusText}`);
+    const declaredLength = Number(res.headers.get('content-length') || 0);
+    if (declaredLength > 5_000_000) throw new Error('Feed response is too large');
+    const text = await res.text();
+    if (text.length > 5_000_000) throw new Error('Feed response is too large');
+    return text;
+  } finally {
+    clearTimeout(timeout);
+  }
 }
 
 // ---- Handler --------------------------------------------------------------
