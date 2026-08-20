@@ -23,7 +23,7 @@ Deno.serve(async (req) => {
         });
 
         const recipientEmails = memberships
-            .filter((m) => ['primary_admin', 'owner', 'admin', 'editor'].includes(m.org_role))
+            .filter((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role))
             .map((m) => m.user_email)
             .filter(Boolean);
 
