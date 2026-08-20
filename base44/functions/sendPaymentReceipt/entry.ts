@@ -11,7 +11,7 @@ Deno.serve(async (req) => {
       return Response.json({ success: true, skipped: true });
     }
     const jobOrder = await base44.asServiceRole.entities.JobOrder.get(orderId).catch(() => null);
-    if (!jobOrder || jobOrder.status !== 'completed') {
+    if (!jobOrder || jobOrder.status !== 'completed' || jobOrder.receipt_sent_at) {
       return Response.json({ success: true, skipped: true });
     }
 
@@ -95,12 +95,20 @@ Deno.serve(async (req) => {
 </html>
     `;
 
-    // Send receipt email
+    // Re-read immediately before sending so replays/races cannot send duplicate receipts.
+    const latestOrder = await base44.asServiceRole.entities.JobOrder.get(jobOrder.id).catch(() => null);
+    if (!latestOrder || latestOrder.status !== 'completed' || latestOrder.receipt_sent_at) {
+      return Response.json({ success: true, skipped: true });
+    }
+
     await base44.asServiceRole.integrations.Core.SendEmail({
       to: org.contact_email,
       subject: `Payment Received: ${jobOrder.product_title} Job Posting`,
       body: emailBody,
       from_name: 'GAIN Power',
+    });
+    await base44.asServiceRole.entities.JobOrder.update(jobOrder.id, {
+      receipt_sent_at: new Date().toISOString()
     });
 
     return Response.json({ success: true, email_sent: org.contact_email });
