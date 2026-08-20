@@ -25,6 +25,15 @@ Deno.serve(async (req) => {
     const identity = identities[0];
     if (!identity?.gain_id) return Response.json({ error: "GAIN identity not initialized" }, { status: 409 });
 
+    const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: identity.gain_id });
+    const profile = profiles[0];
+    if (!profile?.onboarding_complete) {
+      return Response.json({
+        error: "Complete your personal GAIN profile before claiming an organization.",
+        code: "PERSON_PROFILE_REQUIRED"
+      }, { status: 409 });
+    }
+
     const verified = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, email: claimEmail, status: "verified" });
     const currentLoginRows = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, email: accountEmail, status: "verified" });
     const isPrimary = claimEmail === accountEmail && currentLoginRows.length > 0;
