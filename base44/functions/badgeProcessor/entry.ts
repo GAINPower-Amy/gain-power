@@ -1,99 +1,72 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 
-export const BADGES = {
-  WELCOME: { name: "Welcome to the Movement", icon: "⭐", category: "program_completion", desc: "You're officially part of the GAIN Power community." },
-  PROFILE: { name: "Profile Complete", icon: "✅", category: "skill_achievement", desc: "Your profile is fully set up and ready to be found." },
-  CONNECTOR: { name: "Connector", icon: "🤝", category: "community_contribution", desc: "You made your first connection on GAIN Power." },
-  RECRUITER: { name: "Recruiter", icon: "📣", category: "community_contribution", desc: "You brought someone new into the movement." },
-  MOVEMENT_BUILDER: { name: "Movement Builder", icon: "🔥", category: "leadership", desc: "You've recruited 5 people into GAIN Power. The movement is stronger because of you." },
-  EVENT_GOER: { name: "Event Goer", icon: "🎟️", category: "program_completion", desc: "You showed up. That's how movements are built." },
-  THOUGHT_LEADER: { name: "Thought Leader", icon: "💡", category: "skill_achievement", desc: "You shared your expertise with the GAIN Power community." },
-  SKILL_MAGNET: { name: "Skill Magnet", icon: "🧲", category: "skill_achievement", desc: "Your peers recognize your skills." },
-  ROOTSCAMPER: { name: "RootsCamper", icon: "⛺", category: "program_completion", desc: "You're part of the RootsCamp community." }
+const BADGES = {
+  WELCOME: { name: 'Welcome to the Movement', icon: '⭐', category: 'program_completion', desc: "You're officially part of the GAIN Power community." },
+  PROFILE: { name: 'Profile Complete', icon: '✅', category: 'skill_achievement', desc: 'Your profile is fully set up and ready to be found.' },
+  CONNECTOR: { name: 'Connector', icon: '🤝', category: 'community_contribution', desc: 'You made your first connection on GAIN Power.' },
+  RECRUITER: { name: 'Recruiter', icon: '📣', category: 'community_contribution', desc: 'You brought someone new into the movement.' },
+  MOVEMENT_BUILDER: { name: 'Movement Builder', icon: '🔥', category: 'leadership', desc: "You've recruited 5 people into GAIN Power. The movement is stronger because of you." },
+  EVENT_GOER: { name: 'Event Goer', icon: '🎟️', category: 'program_completion', desc: "You showed up. That's how movements are built." },
+  THOUGHT_LEADER: { name: 'Thought Leader', icon: '💡', category: 'skill_achievement', desc: 'You shared your expertise with the GAIN Power community.' },
+  SKILL_MAGNET: { name: 'Skill Magnet', icon: '🧲', category: 'skill_achievement', desc: 'Your peers recognize your skills.' },
+  ROOTSCAMPER: { name: 'RootsCamper', icon: '⛺', category: 'program_completion', desc: "You're part of the RootsCamp community." }
 };
+
+async function award(base44, userEmail, badgeKey) {
+  if (!userEmail) return;
+  const b = BADGES[badgeKey];
+  const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: userEmail, badge_name: b.name });
+  if (existing.length) return;
+  await base44.asServiceRole.entities.Badge.create({ user_email: userEmail, badge_name: b.name, badge_icon: b.icon, category: b.category, description: b.desc, status: 'pending', earned_at: new Date().toISOString() });
+}
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const payload = await req.json();
-    const { event, data } = payload;
-    
-    if (!event || !data) return new Response("OK");
+    const payload = await req.json().catch(() => ({}));
+    const entityName = payload?.event?.entity_name;
+    const entityId = payload?.event?.entity_id || payload?.data?.id;
+    if (!entityName || !entityId) return Response.json({ success: true, skipped: 'missing_event_identity' });
 
-    const entityName = event.entity_name;
-
-    async function award(userEmail, badgeKey) {
-      if (!userEmail) return;
-      const bInfo = BADGES[badgeKey];
-      
-      const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: userEmail, badge_name: bInfo.name });
-      if (existing.length > 0) return;
-      
-      await base44.asServiceRole.entities.Badge.create({
-        user_email: userEmail,
-        badge_name: bInfo.name,
-        badge_icon: bInfo.icon,
-        category: bInfo.category,
-        description: bInfo.desc,
-        status: "pending",
-        earned_at: new Date().toISOString()
-      });
-    }
-
-    if (entityName === "MemberProfile") {
-      if (data.status === "approved") {
-        await award(data.user_email, 'WELCOME');
+    // The payload identifies the record only. All badge eligibility is derived from canonical data.
+    if (entityName === 'MemberProfile') {
+      const profile = await base44.asServiceRole.entities.MemberProfile.get(entityId).catch(() => null);
+      if (!profile) return Response.json({ success: true, skipped: 'record_not_found' });
+      if (profile.status === 'approved') await award(base44, profile.user_email, 'WELCOME');
+      if (profile.headshot && profile.bio && profile.current_title && profile.current_employer && profile.linkedin_url && profile.skills?.length && profile.location) await award(base44, profile.user_email, 'PROFILE');
+    } else if (entityName === 'Connection') {
+      const connection = await base44.asServiceRole.entities.Connection.get(entityId).catch(() => null);
+      if (connection?.status === 'accepted') {
+        await award(base44, connection.requester_email, 'CONNECTOR');
+        await award(base44, connection.recipient_email, 'CONNECTOR');
       }
-      if (data.headshot && data.bio && data.current_title && data.current_employer && data.linkedin_url && data.skills && data.skills.length > 0 && data.location) {
-        await award(data.user_email, 'PROFILE');
+    } else if (entityName === 'Referral') {
+      const referral = await base44.asServiceRole.entities.Referral.get(entityId).catch(() => null);
+      if (referral?.status === 'approved') {
+        await award(base44, referral.referrer_email, 'RECRUITER');
+        const refs = await base44.asServiceRole.entities.Referral.filter({ referrer_email: referral.referrer_email, status: 'approved' });
+        if (refs.length >= 5) await award(base44, referral.referrer_email, 'MOVEMENT_BUILDER');
       }
-    }
-    
-    if (entityName === "Connection") {
-      if (data.status === "accepted") {
-        await award(data.requester_email, 'CONNECTOR');
-        await award(data.recipient_email, 'CONNECTOR');
+    } else if (entityName === 'EventRSVP') {
+      const rsvp = await base44.asServiceRole.entities.EventRSVP.get(entityId).catch(() => null);
+      if (rsvp) await award(base44, rsvp.user_email, 'EVENT_GOER');
+    } else if (entityName === 'ThoughtLeadership') {
+      const article = await base44.asServiceRole.entities.ThoughtLeadership.get(entityId).catch(() => null);
+      if (article?.status === 'published') await award(base44, article.author_email || article.user_email, 'THOUGHT_LEADER');
+    } else if (entityName === 'SkillEndorsement') {
+      const endorsement = await base44.asServiceRole.entities.SkillEndorsement.get(entityId).catch(() => null);
+      const email = endorsement?.endorsed_user_email || endorsement?.recipient_email;
+      if (email) {
+        const ends = await base44.asServiceRole.entities.SkillEndorsement.filter({ endorsed_user_email: email });
+        if (ends.length >= 3) await award(base44, email, 'SKILL_MAGNET');
       }
+    } else if (entityName === 'LearningEnrollment') {
+      const enrollment = await base44.asServiceRole.entities.LearningEnrollment.get(entityId).catch(() => null);
+      if (enrollment?.program_type === 'rootscamp') await award(base44, enrollment.user_email, 'ROOTSCAMPER');
     }
 
-    if (entityName === "Referral") {
-      if (data.status === "approved" && data.referrer_email) {
-        await award(data.referrer_email, 'RECRUITER');
-        const refs = await base44.asServiceRole.entities.Referral.filter({ referrer_email: data.referrer_email, status: "approved" });
-        if (refs.length >= 5) {
-          await award(data.referrer_email, 'MOVEMENT_BUILDER');
-        }
-      }
-    }
-
-    if (entityName === "EventRSVP") {
-      await award(data.user_email, 'EVENT_GOER');
-    }
-
-    if (entityName === "ThoughtLeadership") {
-      if (data.status === "published" || !data.status) {
-        await award(data.author_email || data.user_email, 'THOUGHT_LEADER');
-      }
-    }
-
-    if (entityName === "SkillEndorsement") {
-      if (data.recipient_email) {
-        const ends = await base44.asServiceRole.entities.SkillEndorsement.filter({ recipient_email: data.recipient_email });
-        if (ends.length >= 3) {
-          await award(data.recipient_email, 'SKILL_MAGNET');
-        }
-      }
-    }
-
-    if (entityName === "LearningEnrollment") {
-      if (data.program_type === "rootscamp") {
-        await award(data.user_email, 'ROOTSCAMPER');
-      }
-    }
-
-    return new Response("OK");
+    return Response.json({ success: true });
   } catch (error) {
-    console.error(error);
-    return new Response(error.message, { status: 500 });
+    return Response.json({ error: error?.message || 'Unable to process badges' }, { status: 500 });
   }
 });
