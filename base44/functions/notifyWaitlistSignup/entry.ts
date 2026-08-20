@@ -4,7 +4,6 @@ import { secrets } from 'base44:runtime';
 const CHANNEL = '#waitlist-signups';
 const BOT_USERNAME = 'GAIN Power Waitlist';
 const BOT_ICON_EMOJI = ':mailbox_with_mail:';
-const REVIEW_URL = 'https://gainpower.org/AdminApplications';
 
 export default async function(req) {
   try {
@@ -17,6 +16,9 @@ export default async function(req) {
     }
 
     const adminEmail = secrets.get('ADMIN_EMAIL');
+    // Derive the app's own origin so links land in THIS app, not an external marketing site.
+    const origin = new URL(req.url).origin;
+    const REVIEW_URL = `${origin}/AdminApplications`;
 
     const source = app.how_heard || (app.why_join === 'Joined from the waitlist landing page'
       ? 'Waitlist landing page'
