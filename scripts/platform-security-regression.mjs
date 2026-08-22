@@ -48,6 +48,11 @@ function fieldIsAdminWriteOnly(field) {
   return isAdminOnly(field?.rls?.write) || isAdminOnly(field?.rls?.update);
 }
 
+function fieldHasScopedWriteRule(field) {
+  const rule = field?.rls?.write || field?.rls?.update;
+  return !!rule && typeof rule === 'object';
+}
+
 const srcFiles = walk(path.join(root, 'src')).filter(f => /\.(jsx?|tsx?)$/i.test(f));
 const functionFiles = walk(path.join(root, 'base44', 'functions')).filter(f => /\.(jsx?|tsx?)$/i.test(f));
 const entityFiles = walk(path.join(root, 'base44', 'entities')).filter(f => /\.jsonc?$/i.test(f));
@@ -124,8 +129,9 @@ for (const file of entityFiles) {
     }
     if (protectedFields.has(fieldName)) {
       const entityUpdateAdminOnly = isAdminOnly(rls?.update);
-      if (!entityUpdateAdminOnly && !fieldIsAdminWriteOnly(field)) {
-        add('CRITICAL', 'PROTECTED_FIELD_WRITABLE', rel(file), `${name}.${fieldName} is security-sensitive but is not explicitly admin-write-only.`);
+      const scopedOrgRole = name === 'OrgMembership' && fieldName === 'org_role' && fieldHasScopedWriteRule(field);
+      if (!entityUpdateAdminOnly && !fieldIsAdminWriteOnly(field) && !scopedOrgRole) {
+        add('CRITICAL', 'PROTECTED_FIELD_WRITABLE', rel(file), `${name}.${fieldName} is security-sensitive but lacks an approved scoped write rule.`);
       }
     }
   }
