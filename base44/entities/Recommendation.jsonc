@@ -1,0 +1,238 @@
+{
+  "name": "Recommendation",
+  "type": "object",
+  "properties": {
+    "org_id": {
+      "type": "string",
+      "description": "Organization/provider being recommended"
+    },
+    "headline": {
+      "type": "string",
+      "maxLength": 180
+    },
+    "recommendation_text": {
+      "type": "string",
+      "maxLength": 4000
+    },
+    "relationship_type": {
+      "type": "string",
+      "enum": [
+        "paid_client",
+        "organization_hired",
+        "collaborator",
+        "partner",
+        "subcontractor",
+        "colleague",
+        "used_product",
+        "other"
+      ]
+    },
+    "project_name": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "project_type": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "client_type": {
+      "type": "string",
+      "enum": [
+        "federal_candidate",
+        "statewide_candidate",
+        "state_legislative_candidate",
+        "local_candidate",
+        "ballot_measure",
+        "party_committee",
+        "pac_super_pac",
+        "independent_expenditure",
+        "nonprofit_501c3",
+        "nonprofit_501c4",
+        "labor_union",
+        "advocacy_organization",
+        "foundation_funder",
+        "government_office",
+        "coalition",
+        "membership_organization",
+        "other"
+      ]
+    },
+    "cycle_year": {
+      "type": "number"
+    },
+    "project_date": {
+      "type": "string",
+      "maxLength": 100
+    },
+    "region": {
+      "type": "string",
+      "maxLength": 150
+    },
+    "service_category_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "strength_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "engagement_size": {
+      "type": "string",
+      "enum": [
+        "under_10k",
+        "10k_50k",
+        "50k_250k",
+        "250k_1m",
+        "1m_plus",
+        "prefer_not_to_say"
+      ]
+    },
+    "repeat_client": {
+      "type": "boolean",
+      "default": false
+    },
+    "would_serve_as_reference": {
+      "type": "boolean",
+      "default": false
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "members_only",
+        "verified_anonymous"
+      ],
+      "default": "public"
+    },
+    "public_recommender_name": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "public_recommender_org": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "public_recommender_title": {
+      "type": "string",
+      "maxLength": 250
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "published",
+        "rejected",
+        "removed"
+      ],
+      "default": "pending"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "verified",
+        "rejected"
+      ],
+      "default": "pending"
+    },
+    "verification_method": {
+      "type": "string",
+      "enum": [
+        "self_attested",
+        "gain_relationship",
+        "evidence_review",
+        "admin_verified"
+      ],
+      "default": "self_attested"
+    },
+    "published_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "response_text": {
+      "type": "string",
+      "maxLength": 2000
+    },
+    "response_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "dispute_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "open",
+        "resolved"
+      ],
+      "default": "none"
+    },
+    "legacy_endorsement_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "org_id",
+    "recommendation_text",
+    "relationship_type",
+    "visibility"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "$and": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.status": "pending"
+            }
+          ]
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "$and": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.status": "pending"
+            }
+          ]
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
