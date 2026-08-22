@@ -117,7 +117,13 @@ for (const file of entityFiles) {
     add('HIGH', 'SENSITIVE_ENTITY_NO_RLS', rel(file), `${name} contains sensitive-looking fields but has no entity-level RLS.`);
   }
   if (sensitive && rls?.read === true) {
-    add('HIGH', 'SENSITIVE_ENTITY_PUBLIC_READ', rel(file), `${name} contains sensitive-looking fields and allows public read; confirm the public projection intentionally includes each sensitive field.`);
+    const exposedSensitiveFields = Object.entries(props)
+      .filter(([fieldName]) => sensitiveField.test(fieldName))
+      .filter(([, field]) => !field?.rls?.read)
+      .map(([fieldName]) => fieldName);
+    if (exposedSensitiveFields.length > 0) {
+      add('HIGH', 'SENSITIVE_ENTITY_PUBLIC_READ', rel(file), `${name} allows public read and exposes sensitive-looking fields without field-level read protection: ${exposedSensitiveFields.join(', ')}.`);
+    }
   }
   if (rls?.update === true || rls?.delete === true) {
     add('CRITICAL', 'PUBLIC_MUTATION', rel(file), `${name} permits public update/delete.`);
