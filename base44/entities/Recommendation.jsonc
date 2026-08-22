@@ -128,7 +128,14 @@
         "rejected",
         "removed"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "verification_status": {
       "type": "string",
@@ -137,7 +144,14 @@
         "verified",
         "rejected"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "verification_method": {
       "type": "string",
@@ -147,11 +161,25 @@
         "evidence_review",
         "admin_verified"
       ],
-      "default": "self_attested"
+      "default": "self_attested",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "published_at": {
       "type": "string",
-      "format": "date-time"
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "response_text": {
       "type": "string",
@@ -168,10 +196,24 @@
         "open",
         "resolved"
       ],
-      "default": "none"
+      "default": "none",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "legacy_endorsement_id": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
