@@ -8,7 +8,7 @@ import { Badge } from "@/components/ui/badge";
 
 export default function AdminModeration() {
   const qc = useQueryClient();
-  const [tab, setTab] = useState("flagged");
+  const [tab, setTab] = useState("recommendations");
 
   const flaggedQ = useQuery({
     queryKey: ["mod-flagged-posts"],
@@ -18,6 +18,22 @@ export default function AdminModeration() {
   const reportsQ = useQuery({
     queryKey: ["mod-reports"],
     queryFn: () => base44.entities.Report.filter({ status: "pending" }, "-created_date", 100),
+  });
+
+  const recommendationsQ = useQuery({
+    queryKey: ["mod-recommendations"],
+    queryFn: () => base44.entities.Recommendation.filter({ status: "pending" }, "-created_date", 100),
+  });
+
+  const recommendationIds = (recommendationsQ.data || []).map((r) => r.id);
+  const verificationsQ = useQuery({
+    queryKey: ["mod-recommendation-verifications", recommendationIds.join(",")],
+    queryFn: async () => {
+      if (!recommendationIds.length) return [];
+      const lists = await Promise.all(recommendationIds.map((id) => base44.entities.RecommendationVerification.filter({ recommendation_id: id }, null, 1)));
+      return lists.flat();
+    },
+    enabled: recommendationIds.length > 0,
   });
 
   const approvePost = async (id) => {
@@ -46,8 +62,24 @@ export default function AdminModeration() {
     toast.success("Report marked " + status);
   };
 
+  const moderateRecommendation = async (recommendation, action) => {
+    const verification = (verificationsQ.data || []).find((v) => v.recommendation_id === recommendation.id);
+    if (action === "publish") {
+      await base44.entities.Recommendation.update(recommendation.id, { status: "published", verification_status: "verified", verification_method: "admin_verified", published_at: new Date().toISOString() });
+      if (verification) await base44.entities.RecommendationVerification.update(verification.id, { verification_status: "verified" });
+      toast.success("Recommendation verified and published");
+    } else {
+      await base44.entities.Recommendation.update(recommendation.id, { status: "rejected", verification_status: "rejected" });
+      if (verification) await base44.entities.RecommendationVerification.update(verification.id, { verification_status: "rejected" });
+      toast.success("Recommendation rejected");
+    }
+    qc.invalidateQueries({ queryKey: ["mod-recommendations"] });
+    qc.invalidateQueries({ queryKey: ["mod-recommendation-verifications"] });
+  };
+
   const flagged = flaggedQ.data || [];
   const reports = reportsQ.data || [];
+  const recommendations = recommendationsQ.data || [];
 
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
@@ -61,22 +93,29 @@ export default function AdminModeration() {
         </div>
       </div>
 
-      <div className="flex gap-2 mb-6">
-        <button
-          onClick={() => setTab("flagged")}
-          className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "flagged" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}
-        >
-          AI-Flagged ({flagged.length})
-        </button>
-        <button
-          onClick={() => setTab("reports")}
-          className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "reports" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}
-        >
-          Member Reports ({reports.length})
-        </button>
+      <div className="flex flex-wrap gap-2 mb-6">
+        <button onClick={() => setTab("recommendations")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "recommendations" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>Recommendations ({recommendations.length})</button>
+        <button onClick={() => setTab("flagged")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "flagged" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>AI-Flagged ({flagged.length})</button>
+        <button onClick={() => setTab("reports")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "reports" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>Member Reports ({reports.length})</button>
       </div>
 
-      {tab === "flagged" ? (
+      {tab === "recommendations" ? (
+        recommendationsQ.isLoading ? <div className="text-black/30 py-10">Loading…</div> : recommendations.length === 0 ? <div className="text-center py-20 text-black/30">No recommendations awaiting review.</div> : (
+          <div className="space-y-4">
+            {recommendations.map((r) => {
+              const v = (verificationsQ.data || []).find((item) => item.recommendation_id === r.id);
+              return <div key={r.id} className="border border-blue-200 bg-blue-50/20 rounded-2xl p-5">
+                <div className="flex flex-wrap gap-2 mb-2"><Badge className="bg-blue-100 text-blue-800">Pending recommendation</Badge><Badge variant="outline">{r.relationship_type?.replace(/_/g, " ")}</Badge><Badge variant="outline">{r.visibility?.replace(/_/g, " ")}</Badge></div>
+                {v && <div className="text-xs text-black/55 mb-3"><strong>{v.recommender_name || v.recommender_email}</strong>{v.recommender_title ? ` · ${v.recommender_title}` : ""}{v.recommender_org ? ` · ${v.recommender_org}` : ""}<br/><span className="text-black/40">{v.recommender_email}</span></div>}
+                {r.headline && <h3 className="font-semibold mb-1">{r.headline}</h3>}
+                <p className="text-sm text-black/75 whitespace-pre-wrap">{r.recommendation_text}</p>
+                <p className="text-xs text-black/45 mt-3">{[r.project_type, r.client_type?.replace(/_/g, " "), r.cycle_year, r.region].filter(Boolean).join(" · ")}</p>
+                <div className="flex flex-wrap gap-2 mt-4"><Button size="sm" onClick={() => moderateRecommendation(r, "publish")} className="bg-green-600 hover:bg-green-700 text-white"><CheckCircle2 className="w-3.5 h-3.5 mr-1"/>Verify &amp; Publish</Button><Button size="sm" variant="outline" onClick={() => moderateRecommendation(r, "reject")}><XCircle className="w-3.5 h-3.5 mr-1"/>Reject</Button></div>
+              </div>;
+            })}
+          </div>
+        )
+      ) : tab === "flagged" ? (
         flaggedQ.isLoading ? (
           <div className="text-black/30 py-10">Loading…</div>
         ) : flagged.length === 0 ? (
