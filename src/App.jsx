@@ -11,8 +11,6 @@ import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
-import ForgotPassword from '@/pages/ForgotPassword';
-import ResetPassword from '@/pages/ResetPassword';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
 import VideoHub from './pages/VideoHub';
@@ -174,7 +172,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 ]);
 
 const PUBLIC_PATHS = new Set([
-  '/', '/waitlist', '/login', '/register', '/forgot-password', '/reset-password',
+  '/', '/waitlist', '/login', '/register',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines'
@@ -212,8 +210,6 @@ const AuthenticatedApp = () => {
     <Routes>
       <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
-      <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/reset-password" element={<ResetPassword />} />
 
       {/* Public routes — accessible without authentication */}
       <Route path="/Waitlist" element={<Waitlist />} />
