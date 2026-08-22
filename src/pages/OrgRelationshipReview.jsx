@@ -74,7 +74,10 @@ export default function OrgRelationshipReview() {
 
   const setVerified = async (rel, value) => {
     try {
-      await base44.entities.PersonOrganizationRelationship.update(rel.id, { is_verified: value });
+      await base44.functions.invoke("setOrgRelationshipVerification", {
+        relationship_id: rel.id,
+        is_verified: value,
+      });
       qc.invalidateQueries({ queryKey: ["org-relationship-review", orgId] });
       qc.invalidateQueries({ queryKey: ["person-org-relationships", orgId] });
       toast.success(value ? "Relationship verified" : "Verification removed");
