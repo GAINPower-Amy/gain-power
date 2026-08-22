@@ -634,9 +634,10 @@ export default function Layout({ children, currentPageName }) {
           <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/30">© 2026 GAINPower. All rights reserved.</p>
             <div className="flex gap-6">
-              <Link to="/About" className="text-xs text-white/30 hover:text-white/60">Terms</Link>
-              <Link to="/About" className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
-              <Link to="/CookiePolicy" className="text-xs text-white/30 hover:text-white/60">Cookie Policy</Link>
+              <Link to="/terms" className="text-xs text-white/30 hover:text-white/60">Terms</Link>
+              <Link to="/privacy" className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
+              <Link to="/recommendation-guidelines" className="text-xs text-white/30 hover:text-white/60">Recommendation Guidelines</Link>
+              <Link to="/cookie-policy" className="text-xs text-white/30 hover:text-white/60">Cookie Policy</Link>
             </div>
           </div>
         </div>
