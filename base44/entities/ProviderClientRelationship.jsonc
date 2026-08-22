@@ -81,7 +81,14 @@
         "state_finance",
         "public_data"
       ],
-      "default": "provider_submitted"
+      "default": "provider_submitted",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "source_url": {
       "type": "string"
@@ -93,7 +100,14 @@
         "verified",
         "disputed"
       ],
-      "default": "unverified"
+      "default": "unverified",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "is_public": {
       "type": "boolean",
