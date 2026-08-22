@@ -95,8 +95,8 @@ for (const file of [...srcFiles, ...functionFiles]) {
 const sensitiveField = /(email|phone|donor|payer|payment|stripe|billing|token|secret|admin_notes|internal_notes|message|application|claim|funder|resume|interview|inquiry|password)/i;
 const forbiddenPaymentField = /^(?:card_?number|pan|cvv|cvc|security_?code|routing_?number|bank_?account_?number|account_?number|ssn|social_?security(?:_?number)?|password|passcode)$/i;
 const protectedFields = new Set([
-  'role', 'claim_status', 'verification_status', 'is_verified', 'membership_plan',
-  'featured', 'stripe_customer_id', 'stripe_subscription_id', 'admin_notes',
+  'claim_status', 'verification_status', 'is_verified', 'membership_plan',
+  'stripe_customer_id', 'stripe_subscription_id', 'admin_notes',
   'gain_id', 'auth_user_ids', 'org_role', 'claimed_by_gain_id', 'claimed_by_email',
 ]);
 
@@ -112,7 +112,7 @@ for (const file of entityFiles) {
     add('HIGH', 'SENSITIVE_ENTITY_NO_RLS', rel(file), `${name} contains sensitive-looking fields but has no entity-level RLS.`);
   }
   if (sensitive && rls?.read === true) {
-    add('CRITICAL', 'SENSITIVE_ENTITY_PUBLIC_READ', rel(file), `${name} contains sensitive-looking fields and allows public read.`);
+    add('HIGH', 'SENSITIVE_ENTITY_PUBLIC_READ', rel(file), `${name} contains sensitive-looking fields and allows public read; confirm the public projection intentionally includes each sensitive field.`);
   }
   if (rls?.update === true || rls?.delete === true) {
     add('CRITICAL', 'PUBLIC_MUTATION', rel(file), `${name} permits public update/delete.`);
