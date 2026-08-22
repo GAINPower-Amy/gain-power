@@ -107,7 +107,14 @@
     "is_verified": {
       "type": "boolean",
       "default": false,
-      "description": "Admin verified this is a real project/experience"
+      "description": "Admin verified this is a real project/experience",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "helpful_count": {
       "type": "number",
@@ -120,7 +127,14 @@
         "approved",
         "removed"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "response_text": {
       "type": "string",
