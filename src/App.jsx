@@ -75,6 +75,9 @@ import AdminDigitalResources from './pages/AdminDigitalResources';
 import AdminTestimonials from './pages/AdminTestimonials';
 import SubmitTestimonial from './pages/SubmitTestimonial';
 import CookiePolicy from './pages/CookiePolicy';
+import PrivacyPolicy from './pages/PrivacyPolicy';
+import TermsOfService from './pages/TermsOfService';
+import RecommendationGuidelines from './pages/RecommendationGuidelines';
 import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
@@ -167,14 +170,14 @@ const PUBLIC_PAGE_KEYS = new Set([
   "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
   "MemberProfileView", "JobDetail", "Events", "EventDetail", "About",
-  "Contact", "OurStory", "Pricing", "WhyListYourOrg"
+  "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines"
 ]);
 
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/login', '/register', '/forgot-password', '/reset-password',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
-  '/our-story', '/pricing', '/why-list-your-org', '/testimonials'
+  '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines'
 ]);
 
 const isPublicRoute = (pathname) => {
@@ -252,6 +255,10 @@ const AuthenticatedApp = () => {
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
       <Route path="/testimonials" element={<SubmitTestimonial />} />
       <Route path="/Testimonials" element={<SubmitTestimonial />} />
+      <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
+      <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
+      <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
+      <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
       {/* Protected workflows — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
