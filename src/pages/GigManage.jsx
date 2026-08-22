@@ -88,11 +88,11 @@ export default function GigManage() {
   };
 
   const sendDelivery = async () => {
-    await base44.entities.GigOrder.update(deliverOrder.id, {
-      status: 'delivered',
+    await base44.functions.invoke('transitionGigOrder', {
+      order_id: deliverOrder.id,
+      action: 'deliver',
       delivery_message: deliveryMessage,
       delivery_files: deliveryFiles,
-      delivered_at: new Date().toISOString()
     });
     setDeliverOrder(null);
     setDeliveryMessage('');
