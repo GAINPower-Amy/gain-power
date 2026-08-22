@@ -1,13 +1,13 @@
 # GAIN Security Sentinel
 
-Generated: 2026-08-22T00:30:44.676Z
+Generated: 2026-08-22T00:32:25.250Z
 
 Mode: full
 
-Scanned files: 613
+Scanned files: 614
 
 - CRITICAL: 0
-- HIGH: 1203
+- HIGH: 1208
 - MEDIUM: 84
 - LOW: 0
 
@@ -702,6 +702,14 @@ Scanned files: 613
 - **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitOrgCareersFeed/entry.ts:52` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:43` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:68` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitRecommendation/entry.ts:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncOrgJobs/entry.ts:193` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -818,9 +826,6 @@ Scanned files: 613
 - **HIGH** `src/components/resources/QABoard.jsx:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/resources/QABoard.jsx:168` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/resources/QABoard.jsx:179` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/components/reviews/ReviewForm.jsx:62` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/components/reviews/ReviewForm.jsx:85` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/components/reviews/ReviewForm.jsx:88` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/rfp/RFPMessageThread.jsx:51` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/rfp/RFPMessageThread.jsx:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/rfp/RFPMessageThread.jsx:79` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.

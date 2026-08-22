@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-08-22T00:30:44.676Z",
+  "generated_at": "2026-08-22T00:32:25.250Z",
   "mode": "full",
-  "scanned_files": 613,
+  "scanned_files": 614,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1203,
+    "HIGH": 1208,
     "MEDIUM": 84,
     "LOW": 0
   },
@@ -4848,6 +4848,62 @@
     },
     {
       "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 25,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 31,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 32,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 43,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 43,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 68,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 68,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitRecommendation/entry.ts",
+      "line": 72,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
       "line": 23,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
@@ -5655,27 +5711,6 @@
       "severity": "HIGH",
       "file": "src/components/resources/QABoard.jsx",
       "line": 179,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/components/reviews/ReviewForm.jsx",
-      "line": 62,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/components/reviews/ReviewForm.jsx",
-      "line": 85,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/components/reviews/ReviewForm.jsx",
-      "line": 88,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
