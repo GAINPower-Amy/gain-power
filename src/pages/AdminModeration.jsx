@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Shield, Flag, CheckCircle2, XCircle, Trash2 } from "lucide-react";
@@ -9,20 +9,34 @@ import { Badge } from "@/components/ui/badge";
 export default function AdminModeration() {
   const qc = useQueryClient();
   const [tab, setTab] = useState("recommendations");
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    base44.auth.me().then((me) => {
+      if (me?.role !== "admin") {
+        base44.auth.redirectToLogin();
+        return;
+      }
+      setUser(me);
+    }).catch(() => base44.auth.redirectToLogin());
+  }, []);
 
   const flaggedQ = useQuery({
     queryKey: ["mod-flagged-posts"],
     queryFn: () => base44.entities.MemberPost.filter({ status: "pending_approval" }, "-created_date", 100),
+    enabled: user?.role === "admin",
   });
 
   const reportsQ = useQuery({
     queryKey: ["mod-reports"],
     queryFn: () => base44.entities.Report.filter({ status: "pending" }, "-created_date", 100),
+    enabled: user?.role === "admin",
   });
 
   const recommendationsQ = useQuery({
     queryKey: ["mod-recommendations"],
     queryFn: () => base44.entities.Recommendation.filter({ status: "pending" }, "-created_date", 100),
+    enabled: user?.role === "admin",
   });
 
   const recommendationIds = (recommendationsQ.data || []).map((r) => r.id);
@@ -33,7 +47,7 @@ export default function AdminModeration() {
       const lists = await Promise.all(recommendationIds.map((id) => base44.entities.RecommendationVerification.filter({ recommendation_id: id }, null, 1)));
       return lists.flat();
     },
-    enabled: recommendationIds.length > 0,
+    enabled: user?.role === "admin" && recommendationIds.length > 0,
   });
 
   const approvePost = async (id) => {
@@ -76,6 +90,8 @@ export default function AdminModeration() {
     qc.invalidateQueries({ queryKey: ["mod-recommendations"] });
     qc.invalidateQueries({ queryKey: ["mod-recommendation-verifications"] });
   };
+
+  if (!user) return null;
 
   const flagged = flaggedQ.data || [];
   const reports = reportsQ.data || [];
