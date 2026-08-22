@@ -1,12 +1,55 @@
 {
-  "generated_at": "2026-08-22T17:09:14.728Z",
+  "generated_at": "2026-08-22T19:48:17.279Z",
   "mode": "changed",
-  "scanned_files": 0,
+  "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 6,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 31,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 67,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 69,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 72,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 73,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MyGigOrders.jsx",
+      "line": 84,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    }
+  ]
 }
