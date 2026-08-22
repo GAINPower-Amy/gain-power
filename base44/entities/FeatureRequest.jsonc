@@ -35,7 +35,14 @@
         "urgent"
       ],
       "default": "medium",
-      "description": "Priority level for tracking and planning"
+      "description": "Priority level for tracking and planning",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "author_email": {
       "type": "string"
@@ -54,20 +61,53 @@
         "declined"
       ],
       "default": "idea",
-      "description": "Admin-set status for the roadmap"
+      "description": "Admin-set status for the roadmap",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "vote_count": {
       "type": "number",
       "default": 0,
-      "description": "Denormalized count of upvotes for sorting"
+      "description": "Denormalized count of upvotes for sorting",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "admin_notes": {
       "type": "string",
-      "description": "Internal notes for the team"
+      "description": "Internal notes for the team",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "admin_response": {
       "type": "string",
-      "description": "Public response shown to the community"
+      "description": "Public response shown to the community",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
