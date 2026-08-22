@@ -87,15 +87,15 @@ const FAQ_SECTIONS = [
       },
       {
         q: "How do I manage my organization's profile after it's approved?",
-        a: "Go to 'My Dashboard' and select your organization. You'll find options to edit your profile, manage team members, post jobs, post events, and access the Vendor Dashboard for RFP responses and endorsement management."
+        a: "Go to 'My Dashboard' and select your organization. You'll find options to edit your profile, manage team members, post jobs, post events, and access the Vendor Dashboard for RFP responses and recommendation management."
       },
       {
         q: "What is the Vendor Dashboard?",
-        a: "The Vendor Dashboard is a management hub for service provider organizations. It lets you view incoming RFP requests, submit proposals, manage endorsements from clients, review analytics, and update your availability status."
+        a: "The Vendor Dashboard is a management hub for service provider organizations. It lets you view incoming RFP requests, submit proposals, see published professional recommendations, respond to recommendations, review analytics, and update your availability status."
       },
       {
-        q: "How do endorsements work for organizations?",
-        a: "Clients and collaborators can leave endorsements (reviews with star ratings) on your organization's profile. As an org owner, you can review incoming endorsements in your Vendor Dashboard and choose to approve or decline them before they appear publicly."
+        q: "How do recommendations work for organizations?",
+        a: "People with direct professional experience can submit recommendations with structured context about the relationship, services and project. GAIN reviews and verifies recommendations before publication. Providers cannot approve or suppress recommendations, but they can respond publicly or privately dispute a factual issue with GAIN. GAIN does not use star ratings for professional recommendations."
       },
       {
         q: "What are the paid membership tiers for organizations?",
