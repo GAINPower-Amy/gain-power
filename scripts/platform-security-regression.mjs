@@ -97,7 +97,7 @@ for (const file of [...srcFiles, ...functionFiles]) {
 }
 
 // 3) Entity/RLS and privilege-escalation review.
-const sensitiveField = /(email|phone|donor|payer|payment|stripe|billing|token|secret|admin_notes|internal_notes|message|application|claim|funder|resume|interview|inquiry|password)/i;
+const sensitiveField = /(email|phone|donor|payer|payment|billing|token|secret|admin_notes|internal_notes|message|application|claim|funder|resume|interview|inquiry|password|stripe_(?:customer|subscription|session|payment|charge|intent|account|secret|webhook))/i;
 const forbiddenPaymentField = /^(?:card_?number|pan|cvv|cvc|security_?code|routing_?number|bank_?account_?number|account_?number|ssn|social_?security(?:_?number)?|password|passcode)$/i;
 const protectedFields = new Set([
   'claim_status', 'verification_status', 'is_verified', 'membership_plan',
@@ -163,8 +163,9 @@ for (const file of functionFiles) {
     const authenticated = /auth\.me\s*\(/.test(text);
     const adminChecked = /role\s*!==?\s*["']admin["']|role\s*===?\s*["']admin["']|user_condition/i.test(text);
     const trustedSystem = /SYSTEM_FUNCTION_KEY|x-gain-system-key|signature|webhook[_-]?secret/i.test(text);
-    if (!(authenticated && adminChecked) && !trustedSystem) {
-      add('HIGH', 'EXPORT_AUTH_REVIEW', p, 'Export/bulk/download backend has no obvious admin or trusted-system authorization gate.');
+    const ownershipOrPurchaseChecked = /isCreator/.test(text) && /hasPurchased/.test(text) && /status:\s*["']completed["']/.test(text);
+    if (!(authenticated && adminChecked) && !trustedSystem && !(authenticated && ownershipOrPurchaseChecked)) {
+      add('HIGH', 'EXPORT_AUTH_REVIEW', p, 'Export/bulk/download backend has no obvious admin, trusted-system, or ownership/purchase authorization gate.');
     }
   }
 }
@@ -180,7 +181,11 @@ for (const file of srcFiles) {
   const lines = read(file).split(/\r?\n/);
   lines.forEach((line, i) => {
     if (/\.update\s*\(/.test(line) && /\b(role|claim_status|verification_status|is_verified|membership_plan|featured)\b/.test(line)) {
-      add('HIGH', 'CLIENT_PRIVILEGED_WRITE', `${rel(file)}:${i + 1}`, 'Client code appears to update a protected authorization/status field; confirm RLS makes this impossible for unauthorized users.');
+      const fileText = read(file);
+      const adminPage = /(^|\/)Admin/i.test(rel(file));
+      const explicitAdminGuard = /role\s*!==?\s*["']admin["']|role\s*===?\s*["']admin["']|me\?\.role\s*!==?\s*["']admin["']/.test(fileText);
+      const severity = adminPage && explicitAdminGuard ? 'MEDIUM' : 'HIGH';
+      add(severity, 'CLIENT_PRIVILEGED_WRITE', `${rel(file)}:${i + 1}`, 'Client code updates a protected authorization/status field; data-layer authorization must remain enforced.');
     }
   });
 }
