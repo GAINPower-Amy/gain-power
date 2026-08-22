@@ -5,7 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, Users, Star, CheckCircle2, ThumbsUp, XCircle, Plus, Edit2, Trash2, Eye, Activity } from "lucide-react";
+import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, Users, CheckCircle2, ThumbsUp, Plus, Edit2, Trash2, Eye, Activity } from "lucide-react";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
@@ -13,7 +13,7 @@ import RFPResponseDialog from "../components/vendor/RFPResponseDialog";
 import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import RatingDisplay from "../components/reviews/RatingDisplay";
+import ReviewCard from "../components/reviews/ReviewCard";
 
 export default function VendorDashboard() {
   const navigate = useNavigate();
@@ -112,15 +112,12 @@ export default function VendorDashboard() {
     enabled: !!selectedOrg,
   });
 
-  const { data: endorsements = [] } = useQuery({
-    queryKey: ["org-endorsements", selectedOrg?.id],
-    queryFn: () => base44.entities.Review.filter({ org_id: selectedOrg.id, status: "approved" }),
-    enabled: !!selectedOrg,
-  });
-
-  const { data: pendingEndorsements = [] } = useQuery({
-    queryKey: ["pending-endorsements", selectedOrg?.id],
-    queryFn: () => base44.entities.Endorsement.filter({ org_id: selectedOrg.id, status: "pending" }, "-created_date"),
+  const { data: recommendations = [] } = useQuery({
+    queryKey: ["recommendations", selectedOrg?.id, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getOrgRecommendations", { org_id: selectedOrg.id });
+      return response?.data?.results || [];
+    },
     enabled: !!selectedOrg,
   });
 
@@ -140,13 +137,6 @@ export default function VendorDashboard() {
     queryFn: () => base44.entities.ServiceInquiry.filter({ org_id: selectedOrg.id }, "-created_date"),
     enabled: !!selectedOrg,
   });
-
-  const handleEndorsementAction = async (id, action) => {
-    await base44.entities.Endorsement.update(id, { status: action === "approve" ? "approved" : "removed" });
-    queryClient.invalidateQueries({ queryKey: ["pending-endorsements", selectedOrg?.id] });
-    queryClient.invalidateQueries({ queryKey: ["endorsements", selectedOrg?.id] });
-    toast.success(action === "approve" ? "Endorsement approved and published" : "Endorsement declined");
-  };
 
   useEffect(() => {
     if (organizations.length > 0 && !selectedOrg) {
@@ -241,12 +231,7 @@ export default function VendorDashboard() {
                   <Badge variant="secondary" className="ml-2 bg-[#bffa30] text-black">{inquiries.filter(i => i.status === "unread").length}</Badge>
                 )}
               </TabsTrigger>
-              <TabsTrigger value="endorsements">
-                Endorsements
-                {pendingEndorsements.length > 0 && (
-                  <Badge variant="secondary" className="ml-2 bg-amber-100 text-amber-700">{pendingEndorsements.length}</Badge>
-                )}
-              </TabsTrigger>
+              <TabsTrigger value="endorsements">Recommendations</TabsTrigger>
               <TabsTrigger value="profile">Profile Settings</TabsTrigger>
             </TabsList>
 
@@ -723,11 +708,11 @@ export default function VendorDashboard() {
                 </Card>
                 <Card>
                   <CardHeader className="pb-2">
-                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><Star className="w-3.5 h-3.5" /> Endorsements</CardTitle>
+                    <CardTitle className="text-xs font-medium text-black/50 flex items-center gap-1.5"><ThumbsUp className="w-3.5 h-3.5" /> Recommendations</CardTitle>
                   </CardHeader>
                   <CardContent>
-                    <div className="text-3xl font-black">{endorsements.length}</div>
-                    <p className="text-xs text-black/30 mt-1">Approved client reviews</p>
+                    <div className="text-3xl font-black">{recommendations.length}</div>
+                    <p className="text-xs text-black/30 mt-1">Published professional recommendations</p>
                   </CardContent>
                 </Card>
                 <Card>
@@ -813,62 +798,15 @@ export default function VendorDashboard() {
               </Card>
             </TabsContent>
 
-            {/* Endorsements Tab */}
+            {/* Recommendations Tab */}
             <TabsContent value="endorsements" className="space-y-4">
               <Card>
                 <CardHeader>
-                  <CardTitle>Pending Endorsements</CardTitle>
-                  <CardDescription>Review and approve endorsements before they appear publicly on your profile</CardDescription>
+                  <CardTitle>Professional Recommendations</CardTitle>
+                  <CardDescription>GAIN verifies and moderates recommendations. Your organization cannot approve or suppress them, but you can respond or privately dispute a factual issue.</CardDescription>
                 </CardHeader>
                 <CardContent>
-                  {pendingEndorsements.length === 0 ? (
-                    <div className="text-center py-12">
-                      <ThumbsUp className="w-10 h-10 text-black/15 mx-auto mb-3" />
-                      <p className="text-black/40">No pending endorsements</p>
-                    </div>
-                  ) : (
-                    <div className="space-y-4">
-                      {pendingEndorsements.map((e) => (
-                        <div key={e.id} className="border border-black/8 rounded-xl p-5">
-                          <div className="flex items-start justify-between gap-4 flex-wrap">
-                            <div className="flex-1 min-w-0">
-                              <div className="flex items-center gap-2 flex-wrap mb-1">
-                                <p className="font-semibold text-sm">{e.endorser_name || e.endorser_email}</p>
-                                {e.endorser_org && <span className="text-xs text-black/40">{e.endorser_org}</span>}
-                                {e.relationship_type && (
-                                  <span className={`text-[10px] px-2 py-0.5 rounded-full font-semibold ${
-                                    e.relationship_type === "paid_client"
-                                      ? "bg-green-100 text-green-700"
-                                      : "bg-blue-100 text-blue-700"
-                                  }`}>
-                                    {e.relationship_type === "paid_client" ? "Paid Client" : "Collaborator"}
-                                  </span>
-                                )}
-                              </div>
-                              {e.star_rating && (
-                                <div className="mb-2">
-                                  <RatingDisplay count={1} avgRating={e.star_rating} size="xs" showCount={false} />
-                                </div>
-                              )}
-                              {e.title && <p className="text-sm font-medium text-black/70 mb-1">{e.title}</p>}
-                              <p className="text-sm text-black/60 leading-relaxed">{e.endorsement_text}</p>
-                              {e.project_type && (
-                                <p className="text-xs text-black/30 mt-2">Project: {e.project_type}{e.project_date ? ` · ${e.project_date}` : ""}</p>
-                              )}
-                            </div>
-                            <div className="flex gap-2 shrink-0">
-                              <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => handleEndorsementAction(e.id, "approve")}>
-                                <CheckCircle2 className="w-4 h-4 mr-1" /> Approve
-                              </Button>
-                              <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => handleEndorsementAction(e.id, "deny")}>
-                                <XCircle className="w-4 h-4 mr-1" /> Decline
-                              </Button>
-                            </div>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  )}
+                  {recommendations.length === 0 ? <div className="text-center py-12"><ThumbsUp className="w-10 h-10 text-black/15 mx-auto mb-3"/><p className="text-black/40">No published recommendations yet</p></div> : <div className="space-y-4">{recommendations.map((recommendation) => <ReviewCard key={recommendation.id} review={recommendation} canRespond />)}</div>}
                 </CardContent>
               </Card>
             </TabsContent>
