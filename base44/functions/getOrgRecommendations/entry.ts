@@ -19,6 +19,11 @@ export default async function(req: Request) {
     const orgId = String(body.org_id || '').trim();
     if (!orgId) return Response.json({ error: 'org_id is required' }, { status: 400 });
 
+    const org = await base44.asServiceRole.entities.Organization.get(orgId);
+    if (!org || org.status === 'archived' || org.listing_status === 'archived' || org.listing_status === 'removed') {
+      return Response.json({ error: 'Not found' }, { status: 404 });
+    }
+
     let user: any = null;
     let approvedMember = false;
     try {
