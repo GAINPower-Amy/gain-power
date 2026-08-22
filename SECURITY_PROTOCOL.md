@@ -4,15 +4,16 @@ This file is a standing development rule for GAINPower.app. Security is part of 
 
 ## Non-negotiable invariants
 
-1. **Person = `gain_id`. Email is not identity.** Email is a credential/contact/verification method only.
-2. **GAIN stewards the canonical Organization record.** Claiming grants management rights; it does not transfer ownership of the canonical record.
-3. **Staff relationship != organization management permission.** Employment/founder/consultant relationships and admin/editor permissions are separate.
-4. **Archived/removed records stay unavailable until explicit admin restoration.** They must not become public, claimable, importable, enriched, recommended, or silently recreated.
-5. **The browser is untrusted.** Frontend hiding, disabled buttons, route guards, and client-side validation are UX, not authorization.
-6. **RLS and backend authorization are both required for sensitive workflows.** Neither replaces the other.
-7. **Service role never means trusted input.** Service-role functions must authenticate/verify the caller or trusted external event, reload canonical records, verify authorization, and allowlist writable fields.
-8. **Public data is allowlisted.** Do not expose a raw entity simply because most fields appear harmless.
-9. **Fail closed.** Missing identity, ambiguous permission, unknown organization state, stale ownership, invalid payment state, or incomplete verification must block privileged action.
+1. **GAIN ID / Auth0 is the only approved authentication path.** Base44-native email/password, direct Google login, native registration/OTP, and native password recovery are migration blockers and must not be reintroduced once removed. Dedicated Auth0 test identities must be used for adversarial role testing.
+2. **Person = `gain_id`. Email is not identity.** Email is a credential/contact/verification method only.
+3. **GAIN stewards the canonical Organization record.** Claiming grants management rights; it does not transfer ownership of the canonical record.
+4. **Staff relationship != organization management permission.** Employment/founder/consultant relationships and admin/editor permissions are separate.
+5. **Archived/removed records stay unavailable until explicit admin restoration.** They must not become public, claimable, importable, enriched, recommended, or silently recreated.
+6. **The browser is untrusted.** Frontend hiding, disabled buttons, route guards, and client-side validation are UX, not authorization.
+7. **RLS and backend authorization are both required for sensitive workflows.** Neither replaces the other.
+8. **Service role never means trusted input.** Service-role functions must authenticate/verify the caller or trusted external event, reload canonical records, verify authorization, and allowlist writable fields.
+9. **Public data is allowlisted.** Do not expose a raw entity simply because most fields appear harmless.
+10. **Fail closed.** Missing identity, ambiguous permission, unknown organization state, stale ownership, invalid payment state, or incomplete verification must block privileged action.
 
 ## Mandatory workflow for every meaningful change
 
@@ -42,7 +43,7 @@ Run:
 npm run verify
 ```
 
-This performs a build and a changed-files Security Sentinel scan.
+This performs a build, the changed-files Security Sentinel scan, and the shared platform security regression scan (Auth0-only paths, protected roles/claims, secrets, sensitive payment fields, RLS, and admin/export surfaces).
 
 For a release, broad permission change, new entity, new service-role function, payment change, public endpoint, webhook, organization-management change, or identity change, also run:
 
