@@ -54,7 +54,6 @@ export default function TermsOfService() {
           <h2>13. Contact</h2>
           <p>Questions about these Terms can be submitted through our <Link className="text-blue-700 underline" to="/contact">Contact page</Link>.</p>
 
-          <div className="mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950"><strong>Launch note:</strong> These Terms are a product-aligned draft and should be reviewed by legal counsel before final production launch.</div>
         </div>
       </div>
     </div>
