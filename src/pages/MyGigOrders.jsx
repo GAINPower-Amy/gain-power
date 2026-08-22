@@ -46,15 +46,18 @@ export default function MyGigOrders() {
   useEffect(() => { loadOrders(); }, [user]);
 
   const acceptDelivery = async (order) => {
-    await base44.entities.GigOrder.update(order.id, {
-      status: 'completed',
-      completed_at: new Date().toISOString()
+    await base44.functions.invoke('transitionGigOrder', {
+      order_id: order.id,
+      action: 'accept_delivery',
     });
     loadOrders();
   };
 
   const requestRevision = async (order) => {
-    await base44.entities.GigOrder.update(order.id, { status: 'revision_requested' });
+    await base44.functions.invoke('transitionGigOrder', {
+      order_id: order.id,
+      action: 'request_revision',
+    });
     loadOrders();
   };
 
