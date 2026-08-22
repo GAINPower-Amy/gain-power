@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
-import { Star, MessageSquarePlus, FileText, X } from "lucide-react";
+import { MessageSquarePlus, FileText, X } from "lucide-react";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 
@@ -60,7 +60,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
 
   // State for Review Form
   const [reviewForm, setReviewForm] = useState({
-    rating: 5,
     feedback_text: "",
     endorsement_tags: "",
   });
@@ -106,7 +105,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
         await base44.entities.ProfileReview.update(reviewTarget.id, {
           status: "completed",
           feedback_text: reviewForm.feedback_text,
-          rating: reviewForm.rating,
           endorsement_tags: tags,
           reviewer_headshot: currentUserProfile?.headshot || "",
           reviewer_title: currentUserProfile?.current_title || "",
@@ -125,7 +123,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
           status: "completed",
           review_type: "profile",
           feedback_text: reviewForm.feedback_text,
-          rating: reviewForm.rating,
           endorsement_tags: tags,
         });
         toast.success("Recommendation submitted! It will appear on their profile once they approve it.");
@@ -133,7 +130,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
       }
       setShowReviewModal(false);
       setReviewTarget(null);
-      setReviewForm({ rating: 5, feedback_text: "", endorsement_tags: "" });
+      setReviewForm({ feedback_text: "", endorsement_tags: "" });
     } catch (e) {
       toast.error("Failed to submit review.");
     }
@@ -204,13 +201,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
                     <p className="text-xs text-slate-500">{req.reviewer_title}</p>
                   </div>
                 </div>
-                {req.rating > 0 && (
-                  <div className="flex text-yellow-400 mb-2">
-                    {Array.from({ length: 5 }).map((_, i) => (
-                      <Star key={i} className={`w-3.5 h-3.5 ${i < req.rating ? "fill-current" : "text-slate-300"}`} />
-                    ))}
-                  </div>
-                )}
                 <p className="text-sm text-slate-700 whitespace-pre-wrap mb-3">"{req.feedback_text}"</p>
                 {req.endorsement_tags?.length > 0 && (
                   <div className="flex flex-wrap gap-1.5 mb-3">
@@ -251,11 +241,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
                     <p className="text-xs text-slate-500">{review.reviewer_title}</p>
                   </div>
                 </div>
-                <div className="flex text-yellow-400">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <Star key={i} className={`w-4 h-4 ${i < review.rating ? "fill-current" : "text-slate-300"}`} />
-                  ))}
-                </div>
               </div>
               
               <div className="mb-3">
@@ -286,17 +271,6 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
             
             <div className="space-y-4">
               <div>
-                <Label>Rating</Label>
-                <div className="flex gap-1 mt-1">
-                  {Array.from({ length: 5 }).map((_, i) => (
-                    <button key={i} onClick={() => setReviewForm(prev => ({ ...prev, rating: i + 1 }))} className="p-1 hover:scale-110 transition-transform">
-                      <Star className={`w-6 h-6 ${i < reviewForm.rating ? "fill-yellow-400 text-yellow-400" : "text-slate-300"}`} />
-                    </button>
-                  ))}
-                </div>
-              </div>
-              
-              <div>
                 <Label>Feedback</Label>
                 <Textarea 
                   rows={4} 
@@ -319,7 +293,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
 
               <div className="flex justify-end gap-2 pt-4">
                 <Button variant="outline" onClick={() => { setShowReviewModal(false); setReviewTarget(null); }}>Cancel</Button>
-                <Button onClick={handleSubmitReview}>Submit Review</Button>
+                <Button onClick={handleSubmitReview}>Submit Recommendation</Button>
               </div>
             </div>
           </div>
