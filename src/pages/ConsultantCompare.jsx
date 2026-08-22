@@ -9,7 +9,6 @@ import { Badge } from "@/components/ui/badge";
 import {
   CheckCircle2, X, ArrowLeft, Building2, ExternalLink, Mail, Globe, Users
 } from "lucide-react";
-import RatingDisplay from "@/components/reviews/RatingDisplay";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Political Consulting",
@@ -50,17 +49,28 @@ export default function ConsultantCompare() {
     enabled: compareIds.length > 0,
   });
 
-  const { data: endorsementsByOrg = {} } = useQuery({
-    queryKey: ["compare-endorsements", compareIds],
+  const { data: recommendationsByOrg = {} } = useQuery({
+    queryKey: ["compare-recommendations", compareIds],
     queryFn: async () => {
       if (compareIds.length === 0) return {};
-      const endorsements = await Promise.all(
-        compareIds.map((id) => base44.entities.Endorsement.filter({ org_id: id, status: "approved" }))
-      );
+      const lists = await Promise.all(compareIds.map(async (id) => {
+        const response = await base44.functions.invoke("getOrgRecommendations", { org_id: id });
+        return response?.data?.results || [];
+      }));
       const map = {};
-      compareIds.forEach((id, index) => {
-        map[id] = endorsements[index] || [];
-      });
+      compareIds.forEach((id, index) => { map[id] = lists[index] || []; });
+      return map;
+    },
+    enabled: compareIds.length > 0,
+  });
+
+  const { data: relationshipsByOrg = {} } = useQuery({
+    queryKey: ["compare-verified-relationships", compareIds],
+    queryFn: async () => {
+      if (compareIds.length === 0) return {};
+      const lists = await Promise.all(compareIds.map((id) => base44.entities.ProviderClientRelationship.filter({ provider_org_id: id, verification_status: "verified", is_public: true }, "-cycle_year", 200)));
+      const map = {};
+      compareIds.forEach((id, index) => { map[id] = lists[index] || []; });
       return map;
     },
     enabled: compareIds.length > 0,
@@ -297,9 +307,10 @@ export default function ConsultantCompare() {
               <tr className="hover:bg-slate-50/50 transition-colors">
                 <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Client History</td>
                 {orgs.map(org => {
-                  const endorsements = endorsementsByOrg[org.id] || [];
-                  const clients = new Set(endorsements.filter(e => e.endorser_org).map(e => e.endorser_org));
-                  const projectTypes = new Set(endorsements.filter(e => e.project_type).map(e => e.project_type));
+                  const relationships = relationshipsByOrg[org.id] || [];
+                  const recommendations = recommendationsByOrg[org.id] || [];
+                  const clients = new Set(relationships.filter(r => r.client_name).map(r => r.client_name));
+                  const projectTypes = new Set([...relationships.filter(r => r.project_name).map(r => r.project_name), ...recommendations.filter(r => r.project_type).map(r => r.project_type)]);
                   
                   return (
                     <td key={org.id} className="p-6 border-b border-slate-200 align-top">
@@ -332,43 +343,28 @@ export default function ConsultantCompare() {
                 })}
               </tr>
 
-              {/* Endorsements */}
+              {/* Recommendations & evidence */}
               <tr className="hover:bg-slate-50/50 transition-colors">
-                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">User Endorsements</td>
+                <td className="p-6 border-b border-r border-slate-200 font-semibold bg-slate-50/80 text-slate-900 align-top sticky left-0 z-10 backdrop-blur-sm">Recommendations &amp; Verified Experience</td>
                 {orgs.map(org => {
-                  const endorsements = endorsementsByOrg[org.id] || [];
-                  const avgRating = endorsements.filter(e => e.star_rating).length > 0
-                    ? endorsements.filter(e => e.star_rating).reduce((sum, e) => sum + e.star_rating, 0) / endorsements.filter(e => e.star_rating).length
-                    : null;
-
+                  const recommendations = recommendationsByOrg[org.id] || [];
+                  const relationships = relationshipsByOrg[org.id] || [];
+                  const verifiedRecommendations = recommendations.filter(r => r.verification_status === "verified").length;
+                  const repeatClients = recommendations.filter(r => r.repeat_client).length;
+                  const references = recommendations.filter(r => r.would_serve_as_reference).length;
                   return (
                     <td key={org.id} className="p-6 border-b border-slate-200 align-top">
-                      {endorsements.length > 0 ? (
-                        <div className="space-y-4">
-                          <div className="flex items-center gap-2 bg-slate-50 p-3 rounded-xl border border-slate-100">
-                            <RatingDisplay count={endorsements.length} avgRating={avgRating} size="sm" />
-                          </div>
-                          <div className="space-y-3">
-                            {endorsements.slice(0, 2).map((e) => (
-                              <div key={e.id} className="bg-white border border-slate-200 shadow-sm p-4 rounded-xl relative">
-                                {e.title && <p className="font-bold text-xs mb-2 text-slate-900 line-clamp-1 pr-6">{e.title}</p>}
-                                <p className="text-xs text-slate-600 italic line-clamp-3 leading-relaxed">"{e.endorsement_text}"</p>
-                                <p className="text-[10px] text-slate-400 mt-3 font-semibold tracking-wide uppercase">— {e.endorser_name}</p>
-                              </div>
-                            ))}
-                          </div>
-                          {endorsements.length > 2 && (
-                            <Link to={createPageUrl("OrgProfile") + `?id=${org.id}#endorsements`} className="text-xs text-[#144fd9] hover:text-[#144fd9]/80 font-bold inline-flex items-center gap-1 group">
-                              View all {endorsements.length} endorsements
-                              <ExternalLink className="w-3 h-3 group-hover:translate-x-0.5 transition-transform" />
-                            </Link>
-                          )}
-                        </div>
-                      ) : (
-                        <p className="text-xs text-slate-400 italic">No endorsements yet.</p>
-                      )}
+                      <div className="grid grid-cols-2 gap-2 mb-4">
+                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-3"><p className="text-xl font-black">{recommendations.length}</p><p className="text-[10px] uppercase tracking-wide text-slate-500">Recommendations</p></div>
+                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-3"><p className="text-xl font-black">{relationships.length}</p><p className="text-[10px] uppercase tracking-wide text-slate-500">Verified engagements</p></div>
+                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-3"><p className="text-xl font-black">{repeatClients}</p><p className="text-[10px] uppercase tracking-wide text-slate-500">Repeat relationships</p></div>
+                        <div className="bg-slate-50 border border-slate-100 rounded-xl p-3"><p className="text-xl font-black">{references}</p><p className="text-[10px] uppercase tracking-wide text-slate-500">References available</p></div>
+                      </div>
+                      {verifiedRecommendations > 0 && <p className="text-xs text-green-700 font-semibold mb-3"><CheckCircle2 className="w-3.5 h-3.5 inline mr-1" />{verifiedRecommendations} recommendation{verifiedRecommendations !== 1 ? "s" : ""} tied to verified experience</p>}
+                      <div className="space-y-3">{recommendations.slice(0, 2).map((r) => <div key={r.id} className="bg-white border border-slate-200 shadow-sm p-4 rounded-xl"><p className="text-xs text-slate-600 italic line-clamp-3 leading-relaxed">“{r.recommendation_text}”</p><p className="text-[10px] text-slate-400 mt-3 font-semibold uppercase">{[r.relationship_type?.replace(/_/g, " "), r.project_type, r.cycle_year].filter(Boolean).join(" · ")}</p></div>)}</div>
+                      {recommendations.length === 0 && relationships.length === 0 && <p className="text-xs text-slate-400 italic">No verified experience or recommendations yet.</p>}
                     </td>
-                  )
+                  );
                 })}
               </tr>
 
