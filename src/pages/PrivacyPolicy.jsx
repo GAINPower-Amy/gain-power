@@ -61,9 +61,6 @@ export default function PrivacyPolicy() {
           <h2>14. Contact us</h2>
           <p>For privacy questions or requests, please use our <Link className="text-blue-700 underline" to="/contact">Contact page</Link>.</p>
 
-          <div className="mt-10 rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm text-amber-950">
-            <strong>Launch note:</strong> This policy is intended to accurately describe the current GAIN Power product and should be reviewed by legal counsel before final production launch, particularly for state-specific privacy requirements and any future evidence-retention commitments.
-          </div>
         </div>
       </div>
     </div>
