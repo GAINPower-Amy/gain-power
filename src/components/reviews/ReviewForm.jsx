@@ -58,39 +58,24 @@ export default function ReviewForm({ orgId, onSuccess }) {
       if (!user) throw new Error("Please sign in to recommend a provider");
       if (!formData.relationship_type) throw new Error("Please tell us how you worked with this provider");
       if (!formData.recommendation_text.trim()) throw new Error("Please write your recommendation");
-      const publicIdentity = formData.visibility === "public";
-      const recommendation = await base44.entities.Recommendation.create({
+      await base44.functions.invoke("submitRecommendation", {
         org_id: orgId,
-        headline: formData.headline.trim() || null,
-        recommendation_text: formData.recommendation_text.trim(),
+        headline: formData.headline,
+        recommendation_text: formData.recommendation_text,
         relationship_type: formData.relationship_type,
-        project_name: formData.project_name.trim() || null,
-        project_type: formData.project_type.trim() || null,
-        client_type: formData.client_type || null,
-        cycle_year: formData.cycle_year ? Number(formData.cycle_year) : null,
-        region: formData.region.trim() || null,
+        recommender_org: formData.recommender_org,
+        recommender_title: formData.recommender_title,
+        project_name: formData.project_name,
+        project_type: formData.project_type,
+        client_type: formData.client_type,
+        cycle_year: formData.cycle_year,
+        region: formData.region,
         service_category_slugs: formData.service_category_slugs,
         strength_tags: formData.strength_tags.split(",").map((s) => s.trim()).filter(Boolean),
-        engagement_size: formData.engagement_size || null,
+        engagement_size: formData.engagement_size,
         repeat_client: formData.repeat_client,
         would_serve_as_reference: formData.would_serve_as_reference,
         visibility: formData.visibility,
-        public_recommender_name: publicIdentity ? user.full_name : null,
-        public_recommender_org: publicIdentity ? formData.recommender_org.trim() || null : null,
-        public_recommender_title: publicIdentity ? formData.recommender_title.trim() || null : null,
-        status: "pending",
-        verification_status: "pending",
-        verification_method: "self_attested",
-      });
-      await base44.entities.RecommendationVerification.create({
-        recommendation_id: recommendation.id,
-        recommender_user_id: user.id,
-        recommender_email: user.email,
-        recommender_name: user.full_name,
-        recommender_org: formData.recommender_org.trim() || null,
-        recommender_title: formData.recommender_title.trim() || null,
-        evidence_type: "none",
-        verification_status: "pending",
       });
     },
     onSuccess: () => {
