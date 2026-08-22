@@ -26,7 +26,6 @@ import SocialFeedTab from "../components/org/SocialFeedTab";
 import ClientsTab from "../components/org/ClientsTab";
 import ContactTab from "../components/org/ContactTab";
 import PageMeta from "../components/shared/PageMeta";
-import RatingDisplay from "../components/reviews/RatingDisplay";
 import ReviewCard from "../components/reviews/ReviewCard";
 import ReviewForm from "../components/reviews/ReviewForm";
 import ClaimOrgButton from "../components/org/ClaimOrgButton";
@@ -284,9 +283,18 @@ export default function OrgProfile() {
     enabled: !!resolvedOrgId,
   });
 
-  const { data: reviews = [] } = useQuery({
-    queryKey: ["reviews", resolvedOrgId],
-    queryFn: () => base44.entities.Review.filter({ org_id: resolvedOrgId, status: "approved" }, "-created_date"),
+  const { data: recommendations = [] } = useQuery({
+    queryKey: ["recommendations", resolvedOrgId, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getOrgRecommendations", { org_id: resolvedOrgId });
+      return response?.data?.results || [];
+    },
+    enabled: !!resolvedOrgId,
+  });
+
+  const { data: verifiedRelationships = [] } = useQuery({
+    queryKey: ["verified-provider-relationships", resolvedOrgId],
+    queryFn: () => base44.entities.ProviderClientRelationship.filter({ provider_org_id: resolvedOrgId, verification_status: "verified", is_public: true }, "-cycle_year", 200),
     enabled: !!resolvedOrgId,
   });
 
@@ -518,9 +526,11 @@ export default function OrgProfile() {
                 <div className="mt-3">
                   <ActivitySignals orgId={resolvedOrgId} />
                 </div>
-                {reviews.length > 0 && (
-                  <div className="mt-3">
-                    <RatingDisplay count={reviews.length} size="sm" />
+                {(recommendations.length > 0 || verifiedRelationships.length > 0) && (
+                  <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-black/60">
+                    {recommendations.length > 0 && <span>{recommendations.length} recommendation{recommendations.length !== 1 ? "s" : ""}</span>}
+                    {recommendations.length > 0 && verifiedRelationships.length > 0 && <span>·</span>}
+                    {verifiedRelationships.length > 0 && <span>{verifiedRelationships.length} verified engagement{verifiedRelationships.length !== 1 ? "s" : ""}</span>}
                   </div>
                 )}
               </div>
@@ -633,7 +643,7 @@ export default function OrgProfile() {
             { value: "jobs", label: "Jobs", icon: Briefcase, count: jobs.length, isEmpty: jobs.length === 0 },
             { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length, isEmpty: providerServices.length === 0 && !isOrgMember },
             { value: "impact", label: "Impact", icon: TrendingUp, count: impactMetrics.length, isEmpty: impactMetrics.length === 0 && !isOrgMember },
-            { value: "reviews", label: "Endorsements", icon: Star, count: reviews.length, isEmpty: reviews.length === 0 },
+            { value: "reviews", label: "Recommendations", icon: ThumbsUp, count: recommendations.length, isEmpty: recommendations.length === 0 && !user },
             { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
             { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
             { value: "contact", label: "Contact", icon: Phone, premium: true },
@@ -664,51 +674,25 @@ export default function OrgProfile() {
             ))}
           </TabsList>
 
-          {/* Endorsements */}
+          {/* Recommendations */}
           <TabsContent value="reviews" className="py-8">
             <div className="space-y-8">
-              {/* Endorsement Summary */}
-              {reviews.length > 0 && (
+              {(recommendations.length > 0 || verifiedRelationships.length > 0) && (
                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 text-center">
-                  <div className="flex items-center justify-center gap-3 mb-2">
-                    <div className="w-16 h-16 rounded-full bg-[#00bf63] text-white flex items-center justify-center">
-                      <ThumbsUp className="w-8 h-8" />
-                    </div>
+                  <div className="flex items-center justify-center gap-3 mb-3"><div className="w-16 h-16 rounded-full bg-[#00bf63] text-white flex items-center justify-center"><ThumbsUp className="w-8 h-8" /></div></div>
+                  <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
+                    <div><p className="text-3xl font-bold">{recommendations.length}</p><p className="text-sm text-black/55">GAIN recommendation{recommendations.length !== 1 ? "s" : ""}</p></div>
+                    <div><p className="text-3xl font-bold">{verifiedRelationships.length}</p><p className="text-sm text-black/55">Verified engagement{verifiedRelationships.length !== 1 ? "s" : ""}</p></div>
+                    <div><p className="text-3xl font-bold">{recommendations.filter(r => r.would_serve_as_reference).length}</p><p className="text-sm text-black/55">Reference{recommendations.filter(r => r.would_serve_as_reference).length !== 1 ? "s" : ""} available</p></div>
                   </div>
-                  <p className="text-3xl font-bold text-black mt-2">
-                    {reviews.length} {reviews.length === 1 ? "Endorsement" : "Endorsements"}
-                  </p>
-                  <p className="text-black/60 mt-1">
-                    From clients who recommend this organization
-                  </p>
                 </div>
               )}
 
-              {/* Write Endorsement */}
-              {user && (
-                <ReviewForm orgId={resolvedOrgId} />
-              )}
+              {user && <ReviewForm orgId={resolvedOrgId} />}
 
-              {/* Endorsements List */}
               <div>
-                <h3 className="text-lg font-semibold mb-4">
-                  {reviews.length > 0 ? "Client Endorsements" : "No Endorsements Yet"}
-                </h3>
-                {reviews.length === 0 ? (
-                  <p className="text-center py-12 text-black/40">
-                    Be the first to endorse this organization
-                  </p>
-                ) : (
-                  <div className="space-y-4">
-                    {reviews.map((review) => (
-                      <ReviewCard
-                        key={review.id}
-                        review={review}
-                        canRespond={isOrgMember}
-                      />
-                    ))}
-                  </div>
-                )}
+                <h3 className="text-lg font-semibold mb-4">{recommendations.length > 0 ? "Professional Recommendations" : "No Recommendations Yet"}</h3>
+                {recommendations.length === 0 ? <p className="text-center py-12 text-black/40">Be the first to recommend this provider based on direct professional experience.</p> : <div className="space-y-4">{recommendations.map((review) => <ReviewCard key={review.id} review={review} canRespond={isOrgMember} />)}</div>}
               </div>
             </div>
           </TabsContent>
