@@ -97,6 +97,7 @@ const forbiddenPaymentField = /^(?:card_?number|pan|cvv|cvc|security_?code|routi
 const protectedFields = new Set([
   'role', 'claim_status', 'verification_status', 'is_verified', 'membership_plan',
   'featured', 'stripe_customer_id', 'stripe_subscription_id', 'admin_notes',
+  'gain_id', 'auth_user_ids', 'org_role', 'claimed_by_gain_id', 'claimed_by_email',
 ]);
 
 for (const file of entityFiles) {
