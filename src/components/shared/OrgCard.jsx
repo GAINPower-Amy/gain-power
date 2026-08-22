@@ -6,7 +6,6 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import RatingDisplay from "../reviews/RatingDisplay";
 import RequestIntroDialog from "../directory/RequestIntroDialog";
 import ActivitySignals from "../directory/ActivitySignals";
 import {
@@ -48,9 +47,12 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
-  const { data: reviews = [] } = useQuery({
-    queryKey: ["endorsements", org.id],
-    queryFn: () => base44.entities.Endorsement.filter({ org_id: org.id, status: "approved" }),
+  const { data: recommendations = [] } = useQuery({
+    queryKey: ["recommendations", org.id, user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getOrgRecommendations", { org_id: org.id });
+      return response?.data?.results || [];
+    },
     enabled: !!org.id,
   });
 
@@ -283,15 +285,10 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
               <ActivitySignals orgId={org.id} />
             </div>
 
-            {reviews.length > 0 && (
-              <div className="mt-2">
-                <RatingDisplay
-                  count={reviews.length}
-                  avgRating={reviews.filter(r => r.star_rating).length > 0
-                    ? reviews.filter(r => r.star_rating).reduce((s, r) => s + r.star_rating, 0) / reviews.filter(r => r.star_rating).length
-                    : null}
-                  size="xs"
-                />
+            {recommendations.length > 0 && (
+              <div className="mt-2 text-xs font-semibold text-black/55">
+                {recommendations.length} GAIN recommendation{recommendations.length !== 1 ? "s" : ""}
+                {recommendations.some(r => r.verification_status === "verified") && <span className="ml-2 text-green-700">· verified experience</span>}
               </div>
             )}
 
