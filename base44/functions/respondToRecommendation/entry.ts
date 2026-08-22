@@ -31,7 +31,7 @@ export default async function(req: Request) {
       return Response.json({ error: 'recommendation_id and a valid action are required' }, { status: 400 });
     }
     const recommendation = await base44.asServiceRole.entities.Recommendation.get(recommendationId);
-    if (!recommendation?.org_id) return Response.json({ error: 'Recommendation not found' }, { status: 404 });
+    if (!recommendation?.org_id || recommendation.status !== 'published') return Response.json({ error: 'Recommendation not found' }, { status: 404 });
     if (!(await canManageOrg(base44, user, recommendation.org_id))) {
       return Response.json({ error: 'You do not manage this organization' }, { status: 403 });
     }
