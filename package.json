@@ -9,8 +9,8 @@
     "lint": "eslint . --quiet",
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
-    "security": "node scripts/security-sentinel.mjs",
-    "security:full": "node scripts/security-sentinel.mjs --full",
+    "security": "node scripts/security-sentinel.mjs && node scripts/platform-security-regression.mjs",
+    "security:full": "node scripts/security-sentinel.mjs --full && node scripts/security-regression.mjs && node scripts/platform-security-regression.mjs",
     "verify": "npm run build && npm run security",
     "verify:full": "npm run build && npm run security:full",
     "preview": "vite preview"
