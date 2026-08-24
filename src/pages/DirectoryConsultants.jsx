@@ -217,6 +217,11 @@ export default function DirectoryConsultants() {
     if (selectedTactics.length > 0) result = result.filter((o) => Array.isArray(o.tactics_programs) && o.tactics_programs.some((t) => selectedTactics.includes(t)));
     if (remoteOnly) result = result.filter((o) => o.remote_only);
     if (verifiedOnly) result = result.filter((o) => o.is_verified);
+    // Ownership and Dem/Progressive filters only apply to claimed companies —
+    // these attributes are self-declared by the org when they claim their profile,
+    // not set on admin-seeded records.
+    const ownershipActive = progressiveClientsOnly || womenOwned || bipocOwned || unionizedWorkforce;
+    if (ownershipActive) result = result.filter((o) => o.claim_status === "approved");
     if (progressiveClientsOnly) result = result.filter((o) => o.progressive_clients_only);
     if (womenOwned) result = result.filter((o) => o.women_owned);
     if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
