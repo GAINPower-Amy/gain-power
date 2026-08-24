@@ -279,15 +279,6 @@ export default function FilterSidebar({
               </label>
             </>
           )}
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={offersFellowships} onCheckedChange={onOffersFellowshipsChange} />
-            <span className="text-black/70">Offers Fellowships</span>
-          </label>
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={offersGrants} onCheckedChange={onOffersGrantsChange} />
-            <span className="text-black/70">Offers Grants</span>
-          </label>
-
           {showVendorFilters && (
             <label className="flex items-center gap-2.5 text-sm cursor-pointer">
               <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
