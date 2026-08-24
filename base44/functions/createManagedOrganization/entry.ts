@@ -30,9 +30,25 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Organization name and type are required' }, { status: 400 });
     }
 
+    const normalizeDomain = (url: unknown): string => {
+      const raw = String(url || '').trim().toLowerCase();
+      if (!raw) return '';
+      try {
+        const s = /^https?:\/\//.test(raw) || raw.startsWith('//') ? raw : 'https://' + raw;
+        return new URL(s).hostname.replace(/^www\./, '');
+      } catch {
+        return raw.replace(/^https?:\/\//, '').replace(/^www\./, '').replace(/\/.*$/, '');
+      }
+    };
+
+    let domain = '';
     if (data.website) {
-      const existing = await base44.asServiceRole.entities.Organization.filter({ website: data.website });
-      if (existing.length) return Response.json({ error: 'An organization with this website already exists', existing_org_id: existing[0].id }, { status: 409 });
+      domain = normalizeDomain(data.website);
+      if (domain) {
+        const existing = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+        const dup = existing.find(o => normalizeDomain(o.website) === domain);
+        if (dup) return Response.json({ error: 'An organization with this website domain already exists', existing_org_id: dup.id, existing_org_name: dup.org_name }, { status: 409 });
+      }
     }
 
     // Service-role writes bypass entity RLS, so never spread caller-controlled data here.
