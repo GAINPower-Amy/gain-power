@@ -1,6 +1,6 @@
 # GAIN Security Sentinel
 
-Generated: 2026-08-23T15:02:23.548Z
+Generated: 2026-08-25T23:46:44.127Z
 
 Mode: full
 
@@ -174,12 +174,12 @@ Scanned files: 616
 - **HIGH** `base44/functions/createManagedOrganization/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createManagedOrganization/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createManagedOrganization/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:52` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:53` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/createManagedOrganization/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:68` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:69` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/createManagedOrganization/entry.ts:73` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/createPaymentIntent/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createPaymentIntent/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createPaymentIntent/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.

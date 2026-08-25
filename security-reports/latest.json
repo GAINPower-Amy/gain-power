@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-08-23T15:02:23.548Z",
+  "generated_at": "2026-08-25T23:46:44.127Z",
   "mode": "full",
   "scanned_files": 616,
   "counts": {
@@ -1153,42 +1153,42 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 34,
+      "line": 48,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 52,
+      "line": 68,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 52,
+      "line": 68,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 53,
+      "line": 69,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 53,
+      "line": 69,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/createManagedOrganization/entry.ts",
-      "line": 57,
+      "line": 73,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
