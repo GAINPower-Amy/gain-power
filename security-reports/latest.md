@@ -1,14 +1,14 @@
 # GAIN Security Sentinel
 
-Generated: 2026-08-29T17:37:57.782Z
+Generated: 2026-08-29T18:26:49.357Z
 
 Mode: full
 
-Scanned files: 616
+Scanned files: 617
 
 - CRITICAL: 0
-- HIGH: 1219
-- MEDIUM: 82
+- HIGH: 1228
+- MEDIUM: 83
 - LOW: 0
 
 - **HIGH** `base44/entities/User.jsonc:1` `SENSITIVE_ENTITY_NO_RLS` — Sensitive-looking entity has no obvious entity-level RLS declaration.
@@ -374,6 +374,15 @@ Scanned files: 616
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:90` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:100` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:57` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:65` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:72` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:72` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
@@ -1252,6 +1261,7 @@ Scanned files: 616
 - **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:86` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
 - **MEDIUM** `base44/functions/inviteOrgManager/entry.ts:12` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/notifyServiceInquiry/entry.ts:36` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/notifyWaitlistSignup/entry.ts:18` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendEventReminders/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendExpiryReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
