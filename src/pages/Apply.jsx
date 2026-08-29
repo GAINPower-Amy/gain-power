@@ -24,7 +24,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", agreed_to_nda: false });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -32,7 +32,7 @@ export default function Apply() {
   const [submitError, setSubmitError] = useState("");
 
   // New Org States
-  const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "", agreed_to_nda: false });
+  const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [orgSubmitting, setOrgSubmitting] = useState(false);
 
   const { user, isAuthenticated: isAuth, gainAccount, checkAppState } = useAuth();
@@ -340,7 +340,13 @@ export default function Apply() {
                       <div className="flex items-start gap-2 mt-4 mb-2">
                         <input type="checkbox" id="org_nda" required checked={orgForm.agreed_to_nda} onChange={e => setOrgForm({...orgForm, agreed_to_nda: e.target.checked})} className="mt-1" />
                         <Label htmlFor="org_nda" className="text-white/70 text-xs leading-relaxed">
-                          I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential. *
+                          I agree to the <a href="/nda" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential. *
+                        </Label>
+                      </div>
+                      <div className="flex items-start gap-2 mt-2 mb-2">
+                        <input type="checkbox" id="org_coc" required checked={orgForm.agreed_to_code_of_conduct} onChange={e => setOrgForm({...orgForm, agreed_to_code_of_conduct: e.target.checked})} className="mt-1" />
+                        <Label htmlFor="org_coc" className="text-white/70 text-xs leading-relaxed">
+                          I have read and agree to the <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Code of Conduct</a>. *
                         </Label>
                       </div>
                       <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
@@ -459,7 +465,13 @@ export default function Apply() {
                   <div className="flex items-start gap-2 mt-4 mb-2">
                     <input type="checkbox" id="nda" required checked={form.agreed_to_nda} onChange={e => setForm({...form, agreed_to_nda: e.target.checked})} className="mt-1" />
                     <Label htmlFor="nda" className="text-white/70 text-xs leading-relaxed">
-                      I agree to the <a href="#" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential and must not be shared. *
+                      I agree to the <a href="/nda" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Non-Disclosure Agreement (NDA)</a>. I understand that the information and features within this private beta are confidential and must not be shared. *
+                    </Label>
+                  </div>
+                  <div className="flex items-start gap-2 mt-2 mb-2">
+                    <input type="checkbox" id="coc" required checked={form.agreed_to_code_of_conduct} onChange={e => setForm({...form, agreed_to_code_of_conduct: e.target.checked})} className="mt-1" />
+                    <Label htmlFor="coc" className="text-white/70 text-xs leading-relaxed">
+                      I have read and agree to the <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Code of Conduct</a>. *
                     </Label>
                   </div>
 

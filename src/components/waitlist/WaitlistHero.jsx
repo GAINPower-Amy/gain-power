@@ -24,6 +24,7 @@ function validate(form) {
   if (form.email && !EMAIL_RE.test(form.email.trim())) errors.email = "Enter a valid email address.";
   if (form.phone_number && !PHONE_RE.test(form.phone_number.trim())) errors.phone_number = "Enter a valid phone number.";
   if (!form.agreed_to_nda) errors.agreed_to_nda = "You must agree to the NDA to join the waitlist.";
+  if (!form.agreed_to_code_of_conduct) errors.agreed_to_code_of_conduct = "You must agree to the Code of Conduct to join the waitlist.";
   return errors;
 }
 
@@ -32,7 +33,7 @@ export default function WaitlistHero() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false });
+  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false, agreed_to_code_of_conduct: false });
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -63,6 +64,7 @@ export default function WaitlistHero() {
           state: form.state.trim(),
           wants_beta_invite: form.wants_beta_invite,
           agreed_to_nda: form.agreed_to_nda,
+          agreed_to_code_of_conduct: form.agreed_to_code_of_conduct,
           why_join: "Joined from the waitlist landing page",
         },
         honeypot: "",
@@ -264,10 +266,23 @@ export default function WaitlistHero() {
                 className={`mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#12ccf7] shrink-0 ${fieldErrors.agreed_to_nda ? "border-red-400/70" : ""}`}
               />
               <span className="text-white/60 text-xs leading-relaxed">
-                I agree to the GAIN Power <span className="text-white/80 font-medium">Non-Disclosure Agreement</span> and will keep platform content, member information, and pre-launch materials confidential. <span className="text-[#12ccf7]">*</span>
+                I agree to the GAIN Power <Link to="/nda" target="_blank" className="text-[#12ccf7] underline hover:text-white font-medium">Non-Disclosure Agreement</Link> and will keep platform content, member information, and pre-launch materials confidential. <span className="text-[#12ccf7]">*</span>
               </span>
             </label>
             {fieldErrors.agreed_to_nda && <p className="text-red-400 text-[11px] text-left">{fieldErrors.agreed_to_nda}</p>}
+            <label className="flex items-start gap-3 cursor-pointer select-none">
+              <input
+                type="checkbox"
+                checked={form.agreed_to_code_of_conduct}
+                onChange={(e) => setField("agreed_to_code_of_conduct", e.target.checked)}
+                required
+                className={`mt-0.5 w-4 h-4 rounded border-white/30 bg-white/5 accent-[#12ccf7] shrink-0 ${fieldErrors.agreed_to_code_of_conduct ? "border-red-400/70" : ""}`}
+              />
+              <span className="text-white/60 text-xs leading-relaxed">
+                I have read and agree to the GAIN Power <Link to="/code-of-conduct" target="_blank" className="text-[#12ccf7] underline hover:text-white font-medium">Code of Conduct</Link>. <span className="text-[#12ccf7]">*</span>
+              </span>
+            </label>
+            {fieldErrors.agreed_to_code_of_conduct && <p className="text-red-400 text-[11px] text-left">{fieldErrors.agreed_to_code_of_conduct}</p>}
             {formError && (
               <p className="text-red-400 text-xs text-center font-medium bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2">
                 {formError}

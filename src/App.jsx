@@ -76,6 +76,8 @@ import CookiePolicy from './pages/CookiePolicy';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
 import RecommendationGuidelines from './pages/RecommendationGuidelines';
+import CodeOfConduct from './pages/CodeOfConduct';
+import NDA from './pages/NDA';
 import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
@@ -175,7 +177,8 @@ const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/login', '/register',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
-  '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines'
+  '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
+  '/code-of-conduct', '/nda'
 ]);
 
 const isPublicRoute = (pathname) => {
@@ -254,6 +257,8 @@ const AuthenticatedApp = () => {
       <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
+      <Route path="/code-of-conduct" element={<LayoutWrapper currentPageName="CodeOfConduct"><CodeOfConduct /></LayoutWrapper>} />
+      <Route path="/nda" element={<LayoutWrapper currentPageName="NDA"><NDA /></LayoutWrapper>} />
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
       {/* Protected workflows — authentication required */}
