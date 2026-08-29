@@ -18,6 +18,7 @@
         "org_event",
         "org_article",
         "rfp_match",
+        "service_inquiry",
         "badge"
       ],
       "description": "Notification type"

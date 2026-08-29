@@ -30,6 +30,30 @@
         "replied"
       ],
       "default": "unread"
+    },
+    "notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for the service inquiry notification automation",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.sender_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
