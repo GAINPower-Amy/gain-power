@@ -17,12 +17,20 @@ export const CATEGORY_LABELS = {
 
 export const CATEGORIES = Object.entries(CATEGORY_LABELS).map(([value, label]) => ({ value, label }));
 
+export function getCategoryLabel(slug) {
+  if (!slug) return '';
+  return CATEGORY_LABELS[slug] || slug
+    .split('-')
+    .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+    .join(' ');
+}
+
 export function getMinPrice(gig) {
   if (!gig.packages?.length) return 0;
   return Math.min(...gig.packages.map(p => p.price || 0));
 }
 
-export default function GigCard({ gig }) {
+export default function GigCard({ gig, categoryLabel }) {
   const minPrice = getMinPrice(gig);
   const image = gig.gallery_images?.[0];
   const isBoosted = gig.boosted_until && new Date(gig.boosted_until) > new Date();
@@ -65,7 +73,7 @@ export default function GigCard({ gig }) {
           </div>
           <div className="flex items-center justify-between pt-2 border-t border-black/5">
             <span className="text-[10px] text-black/40 uppercase tracking-wider font-semibold">
-              {CATEGORY_LABELS[gig.category] || gig.category}
+              {categoryLabel || getCategoryLabel(gig.category)}
             </span>
             <span className="text-xs text-black/50">
               From <span className="font-bold text-black text-base">${minPrice}</span>
