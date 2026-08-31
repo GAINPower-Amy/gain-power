@@ -1,0 +1,103 @@
+{
+  "name": "MarketplaceTag",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "tag_family": {
+      "type": "string",
+      "enum": [
+        "capability",
+        "specialty",
+        "provider_type",
+        "delivery_type",
+        "professional_role",
+        "client_experience",
+        "political_market",
+        "geography",
+        "constituency_expertise",
+        "issue_expertise",
+        "language_capability",
+        "creative_format",
+        "technology_function",
+        "technology_integration",
+        "engagement_model"
+      ]
+    },
+    "service_category_slug": {
+      "type": "string",
+      "description": "Optional top-level marketplace category this tag belongs under"
+    },
+    "service_family_slug": {
+      "type": "string",
+      "description": "Optional Level 2 service family this capability or specialty belongs under"
+    },
+    "parent_tag_slug": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "applies_to": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "organization",
+          "individual",
+          "technology_product",
+          "gig"
+        ]
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    },
+    "sort_order": {
+      "type": "number",
+      "default": 0
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "default": "2026.1"
+    }
+  },
+  "required": [
+    "name",
+    "slug",
+    "tag_family"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
