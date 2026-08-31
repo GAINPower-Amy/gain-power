@@ -3,7 +3,7 @@ import { useParams, Link } from 'react-router-dom';
 import { Star, Check, Clock, Briefcase, ChevronDown, ChevronUp } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import { CATEGORY_LABELS } from '@/components/gigs/GigCard';
+import { getCategoryLabel } from '@/components/gigs/GigCard';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/button';
 
@@ -116,7 +116,7 @@ export default function GigDetail() {
 
           {/* Title + Seller */}
           <div>
-            <span className="text-xs font-bold uppercase tracking-wider text-[#12ccf7]">{CATEGORY_LABELS[gig.category]}</span>
+            <span className="text-xs font-bold uppercase tracking-wider text-[#12ccf7]">{getCategoryLabel(gig.category)}</span>
             <h1 className="text-3xl font-black uppercase tracking-tight mt-2 mb-4">{gig.title}</h1>
             <div className="flex items-center gap-3">
               {gig.seller_headshot ? (
