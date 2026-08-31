@@ -1,9 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useMemo } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Plus, X, Upload, Trash2, ArrowLeft } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import { CATEGORIES } from '@/components/gigs/GigCard';
+import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
 
 const EMPTY_GIG = {
@@ -29,6 +29,24 @@ export default function GigCreate() {
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
   const [editId, setEditId] = useState(null);
+
+  const { data: serviceCategories = [] } = useQuery({
+    queryKey: ['gig-service-categories'],
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: 'active' }, 'sort_order', 500),
+  });
+
+  const topCategories = useMemo(
+    () => serviceCategories.filter(item => item.level === 'marketplace_category' || !item.parent_slug),
+    [serviceCategories]
+  );
+  const familiesByParent = useMemo(() => {
+    const grouped = new Map();
+    serviceCategories.filter(item => item.level === 'service_family' && item.parent_slug).forEach(item => {
+      if (!grouped.has(item.parent_slug)) grouped.set(item.parent_slug, []);
+      grouped.get(item.parent_slug).push(item);
+    });
+    return grouped;
+  }, [serviceCategories]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -155,8 +173,14 @@ export default function GigCreate() {
           onChange={e => update('category', e.target.value)}
           className="w-full border border-black/10 rounded-lg px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#12ccf7]"
         >
-          <option value="">Select a category...</option>
-          {CATEGORIES.map(c => <option key={c.value} value={c.value}>{c.label}</option>)}
+          <option value="">Select a service...</option>
+          {topCategories.map(parent => (
+            <optgroup key={parent.slug} label={parent.name}>
+              {(familiesByParent.get(parent.slug) || []).map(family => (
+                <option key={family.slug} value={family.slug}>{family.name}</option>
+              ))}
+            </optgroup>
+          ))}
         </select>
       </div>
 
