@@ -1,0 +1,111 @@
+{
+  "name": "ProviderTagAssignment",
+  "type": "object",
+  "properties": {
+    "provider_type": {
+      "type": "string",
+      "enum": [
+        "organization",
+        "individual",
+        "technology_product",
+        "gig"
+      ]
+    },
+    "provider_org_id": {
+      "type": "string"
+    },
+    "provider_gain_id": {
+      "type": "string",
+      "description": "Canonical GAIN identity for an individual provider; email is not identity"
+    },
+    "technology_product_id": {
+      "type": "string"
+    },
+    "gig_id": {
+      "type": "string"
+    },
+    "provider_name": {
+      "type": "string"
+    },
+    "tag_slug": {
+      "type": "string",
+      "description": "Canonical MarketplaceTag slug"
+    },
+    "classification_status": {
+      "type": "string",
+      "enum": [
+        "verified",
+        "inferred",
+        "self_reported",
+        "needs_review"
+      ],
+      "default": "needs_review"
+    },
+    "classification_source": {
+      "type": "string",
+      "enum": [
+        "provider_profile",
+        "provider_website",
+        "client_reference",
+        "admin_research",
+        "directory_import",
+        "legacy_mapping",
+        "other"
+      ]
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "Classification confidence from 0 to 1"
+    },
+    "evidence_url": {
+      "type": "string"
+    },
+    "source_notes": {
+      "type": "string"
+    },
+    "last_verified_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "removed"
+      ],
+      "default": "active"
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "default": "2026.1"
+    }
+  },
+  "required": [
+    "provider_type",
+    "provider_name",
+    "tag_slug",
+    "classification_status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
