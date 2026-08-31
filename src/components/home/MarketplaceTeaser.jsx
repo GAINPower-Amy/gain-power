@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight, Sparkles, Star } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
-import { CATEGORY_LABELS } from '@/components/gigs/GigCard';
+import { getCategoryLabel } from '@/components/gigs/GigCard';
 
 export default function MarketplaceTeaser() {
   const [gigs, setGigs] = useState([]);
@@ -62,7 +62,7 @@ export default function MarketplaceTeaser() {
                     </div>
                     <div className="p-3">
                       <p className="text-[10px] font-bold uppercase tracking-wider text-[#12ccf7] mb-1">
-                        {CATEGORY_LABELS[gig.category] || gig.category}
+                        {getCategoryLabel(gig.category)}
                       </p>
                       <h3 className="font-semibold text-xs text-black line-clamp-2 min-h-[2rem] group-hover:text-[#144fd9] transition-colors">
                         {gig.title}
