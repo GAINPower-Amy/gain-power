@@ -3,7 +3,8 @@ import { Link } from 'react-router-dom';
 import { Search, Sparkles, Plus } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
-import GigCard, { CATEGORIES } from '@/components/gigs/GigCard';
+import GigCard from '@/components/gigs/GigCard';
+import { useQuery } from '@tanstack/react-query';
 
 export default function GigMarketplace() {
   const { user } = useAuth();
@@ -12,6 +13,19 @@ export default function GigMarketplace() {
   const [search, setSearch] = useState('');
   const [category, setCategory] = useState('all');
   const [sort, setSort] = useState('recommended');
+
+  const { data: serviceCategories = [] } = useQuery({
+    queryKey: ['gig-service-categories'],
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: 'active' }, 'sort_order', 500),
+  });
+  const categoryMap = useMemo(
+    () => new Map(serviceCategories.map(item => [item.slug, item])),
+    [serviceCategories]
+  );
+  const topCategories = useMemo(
+    () => serviceCategories.filter(item => item.level === 'marketplace_category' || !item.parent_slug),
+    [serviceCategories]
+  );
 
   useEffect(() => {
     (async () => {
@@ -25,7 +39,12 @@ export default function GigMarketplace() {
 
   const filtered = useMemo(() => {
     let result = [...gigs];
-    if (category !== 'all') result = result.filter(g => g.category === category);
+    if (category !== 'all') {
+      result = result.filter(g => {
+        const service = categoryMap.get(g.category);
+        return (service?.parent_slug || g.category) === category;
+      });
+    }
     if (search.trim()) {
       const q = search.toLowerCase();
       result = result.filter(g =>
@@ -46,7 +65,7 @@ export default function GigMarketplace() {
     }
     result.sort((a, b) => isBoosted(b) - isBoosted(a));
     return result;
-  }, [gigs, search, category, sort]);
+  }, [gigs, search, category, sort, categoryMap]);
 
   const getMin = g => g.packages?.length ? Math.min(...g.packages.map(p => p.price || 0)) : 0;
 
@@ -90,15 +109,15 @@ export default function GigMarketplace() {
             >
               All
             </button>
-            {CATEGORIES.map(cat => (
+            {topCategories.map(cat => (
               <button
-                key={cat.value}
-                onClick={() => setCategory(cat.value)}
+                key={cat.slug}
+                onClick={() => setCategory(cat.slug)}
                 className={`px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider whitespace-nowrap transition-colors ${
-                  category === cat.value ? 'bg-black text-white' : 'bg-black/5 text-black/60 hover:bg-black/10'
+                  category === cat.slug ? 'bg-black text-white' : 'bg-black/5 text-black/60 hover:bg-black/10'
                 }`}
               >
-                {cat.label}
+                {cat.name}
               </button>
             ))}
           </div>
@@ -131,7 +150,7 @@ export default function GigMarketplace() {
         ) : (
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
             {filtered.map(gig => (
-              <GigCard key={gig.id} gig={gig} />
+              <GigCard key={gig.id} gig={gig} categoryLabel={categoryMap.get(gig.category)?.name} />
             ))}
           </div>
         )}
