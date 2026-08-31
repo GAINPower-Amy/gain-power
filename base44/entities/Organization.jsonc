@@ -236,14 +236,14 @@
       "items": {
         "type": "string"
       },
-      "description": "Multi-select categories"
+      "description": "Legacy organization directory descriptors. Not a marketplace services taxonomy; use ProviderService for services."
     },
     "tags": {
       "type": "array",
       "items": {
         "type": "string"
       },
-      "description": "Services/tags"
+      "description": "Legacy organization directory tags. Not authoritative for marketplace classification; use ProviderTagAssignment."
     },
     "values_pro_democracy": {
       "type": "boolean",
