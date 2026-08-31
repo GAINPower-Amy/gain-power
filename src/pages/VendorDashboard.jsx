@@ -129,7 +129,7 @@ export default function VendorDashboard() {
 
   const { data: serviceCategories = [] } = useQuery({
     queryKey: ["provider-service-categories"],
-    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 100),
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
 
   const { data: inquiries = [], refetch: refetchInquiries } = useQuery({
@@ -513,7 +513,16 @@ export default function VendorDashboard() {
                         <Input placeholder="Service Title" value={serviceForm.title} onChange={e => setServiceForm({...serviceForm, title: e.target.value})} />
                         <select className="w-full border rounded-md p-2 text-sm h-10 border-input bg-white" value={serviceForm.service_category_slug} onChange={e => setServiceForm({...serviceForm, service_category_slug: e.target.value})}>
                           <option value="">Select service category</option>
-                          {serviceCategories.filter(c => !c.applies_to || c.applies_to.includes("organization")).map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
+                          {serviceCategories
+                            .filter(c => (c.level === "marketplace_category" || !c.parent_slug) && (!c.applies_to || c.applies_to.includes("organization")))
+                            .map(top => (
+                              <optgroup key={top.id} label={top.name}>
+                                <option value={top.slug}>All {top.name} (broad)</option>
+                                {serviceCategories
+                                  .filter(c => c.parent_slug === top.slug && (!c.applies_to || c.applies_to.includes("organization")))
+                                  .map(c => <option key={c.id} value={c.slug}>{c.name}</option>)}
+                              </optgroup>
+                            ))}
                         </select>
                         <textarea placeholder="Describe what clients can hire you to do" className="w-full border rounded-md p-3 text-sm min-h-[100px] border-input" value={serviceForm.description} onChange={e => setServiceForm({...serviceForm, description: e.target.value})} />
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
