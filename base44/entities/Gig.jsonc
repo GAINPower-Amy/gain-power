@@ -22,18 +22,18 @@
     },
     "category": {
       "type": "string",
-      "enum": [
-        "graphic_design",
-        "copywriting",
-        "video_editing",
-        "data_analytics",
-        "web_development",
-        "social_media",
-        "research",
-        "digital_ads",
-        "fundraising",
-        "translation"
-      ]
+      "description": "Canonical ServiceCategory slug. Uses the same marketplace taxonomy as firms and technology products."
+    },
+    "marketplace_tag_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Controlled MarketplaceTag capability, format, language and engagement slugs"
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "default": "2026.1"
     },
     "description": {
       "type": "string"
