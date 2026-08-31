@@ -43,7 +43,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
 
   const { data: serviceCategories = [] } = useQuery({
     queryKey: ["recommendation-service-categories"],
-    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 100),
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
 
   const toggleService = (slug) => setFormData((prev) => ({
@@ -126,7 +126,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
           </div>
         </div>
 
-        {serviceCategories.length > 0 && <div><Label>Services you actually used</Label><div className="flex flex-wrap gap-2 mt-2">{serviceCategories.slice(0, 30).map((c) => <button type="button" key={c.id} onClick={() => toggleService(c.slug)} className={`text-xs px-3 py-1.5 rounded-full border ${formData.service_category_slugs.includes(c.slug) ? "bg-[#144fd9] text-white border-[#144fd9]" : "border-black/15 text-black/60"}`}>{c.name}</button>)}</div></div>}
+        {serviceCategories.length > 0 && <div><Label>Services you actually used</Label><div className="flex flex-wrap gap-2 mt-2">{serviceCategories.filter((c) => c.level === "marketplace_category" || !c.parent_slug).map((c) => <button type="button" key={c.id} onClick={() => toggleService(c.slug)} className={`text-xs px-3 py-1.5 rounded-full border ${formData.service_category_slugs.includes(c.slug) ? "bg-[#144fd9] text-white border-[#144fd9]" : "border-black/15 text-black/60"}`}>{c.name}</button>)}</div></div>}
         <div><Label>What are they especially strong at?</Label><Input value={formData.strength_tags} onChange={(e) => setFormData({ ...formData, strength_tags: e.target.value })} placeholder="Comma separated: strategy, fast turnaround, bilingual creative" /></div>
 
         <div className="grid sm:grid-cols-2 gap-3">
