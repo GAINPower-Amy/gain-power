@@ -40,25 +40,18 @@
     },
     "category": {
       "type": "string",
-      "enum": [
-        "crm_voter_data",
-        "fundraising_platform",
-        "email_communications",
-        "digital_advertising",
-        "field_organizing",
-        "data_analytics",
-        "social_media_management",
-        "texting_sms",
-        "website_builder",
-        "compliance_reporting",
-        "phone_systems",
-        "event_management",
-        "volunteer_management",
-        "content_creation",
-        "security_it",
-        "other"
-      ],
-      "description": "Primary product category"
+      "description": "Canonical ServiceCategory slug. Uses the same marketplace taxonomy as firms and independent professionals."
+    },
+    "marketplace_tag_slugs": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Controlled MarketplaceTag slugs, including technology functions and integrations"
+    },
+    "taxonomy_version": {
+      "type": "string",
+      "default": "2026.1"
     },
     "features": {
       "type": "array",
