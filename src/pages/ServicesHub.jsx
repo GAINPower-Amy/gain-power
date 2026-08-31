@@ -48,7 +48,7 @@ export default function ServicesHub() {
 
   const { data: categories = [] } = useQuery({
     queryKey: ["marketplace-service-categories"],
-    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 100),
+    queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
 
   const { data: orgs = [] } = useQuery({
@@ -70,6 +70,18 @@ export default function ServicesHub() {
   const peopleMap = useMemo(() => new Map(people.map((person) => [person.user_email, person])), [people]);
   const techMap = useMemo(() => new Map(tech.map((product) => [product.id, product])), [tech]);
   const categoryMap = useMemo(() => new Map(categories.map((item) => [item.slug, item])), [categories]);
+  const topCategories = useMemo(
+    () => categories.filter((item) => item.level === "marketplace_category" || !item.parent_slug),
+    [categories]
+  );
+  const serviceFamiliesByParent = useMemo(() => {
+    const grouped = new Map();
+    categories.filter((item) => item.level === "service_family" && item.parent_slug).forEach((item) => {
+      if (!grouped.has(item.parent_slug)) grouped.set(item.parent_slug, []);
+      grouped.get(item.parent_slug).push(item);
+    });
+    return grouped;
+  }, [categories]);
 
   const providers = useMemo(() => {
     const grouped = new Map();
@@ -96,14 +108,22 @@ export default function ServicesHub() {
     const q = search.trim().toLowerCase();
     return providers.map((entry) => {
       let matchingServices = entry.services;
-      if (category) matchingServices = matchingServices.filter((service) => service.service_category_slug === category);
+      if (category) matchingServices = matchingServices.filter((service) => {
+        if (service.service_category_slug === category) return true;
+        const selectedCategory = categoryMap.get(category);
+        const serviceCategory = categoryMap.get(service.service_category_slug);
+        return selectedCategory?.level === "marketplace_category" && serviceCategory?.parent_slug === category;
+      });
       if (availability) matchingServices = matchingServices.filter((service) => service.availability_status === availability);
       if (q) {
         matchingServices = matchingServices.filter((service) => {
-          const categoryName = categoryMap.get(service.service_category_slug)?.name || "";
+          const serviceCategory = categoryMap.get(service.service_category_slug);
+          const categoryName = serviceCategory?.name || "";
+          const parentCategoryName = categoryMap.get(serviceCategory?.parent_slug)?.name || "";
           return service.title?.toLowerCase().includes(q) ||
             service.description?.toLowerCase().includes(q) ||
             categoryName.toLowerCase().includes(q) ||
+            parentCategoryName.toLowerCase().includes(q) ||
             service.provider_name?.toLowerCase().includes(q);
         });
       }
@@ -196,7 +216,14 @@ export default function ServicesHub() {
             </div>
             <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="">All service categories</option>
-              {categories.filter((item) => !item.applies_to || item.applies_to.includes(mode)).map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
+              {topCategories.filter((item) => !item.applies_to || item.applies_to.includes(mode)).map((top) => (
+                <optgroup key={top.id} label={top.name}>
+                  <option value={top.slug}>All {top.name}</option>
+                  {(serviceFamiliesByParent.get(top.slug) || [])
+                    .filter((item) => !item.applies_to || item.applies_to.includes(mode))
+                    .map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
+                </optgroup>
+              ))}
             </select>
             <select value={availability} onChange={(e) => setAvailability(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="">Any availability</option>
