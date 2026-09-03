@@ -1,0 +1,87 @@
+{
+  "name": "TransactionalEmail",
+  "type": "object",
+  "properties": {
+    "template_key": {
+      "type": "string",
+      "description": "Stable key the sending backend function looks up (e.g. application_approved)"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable email name shown in the admin library"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "access_membership",
+        "marketplace",
+        "messaging",
+        "jobs",
+        "events",
+        "billing",
+        "engagement"
+      ],
+      "description": "Grouping for the admin library"
+    },
+    "trigger_description": {
+      "type": "string",
+      "description": "When this email is sent"
+    },
+    "variables": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Merge variables available in subject/body as {{variable}}"
+    },
+    "default_subject": {
+      "type": "string",
+      "description": "Platform default subject line"
+    },
+    "default_body": {
+      "type": "string",
+      "description": "Platform default email body"
+    },
+    "custom_subject": {
+      "type": "string",
+      "description": "Admin override for the subject; empty or missing means use the default"
+    },
+    "custom_body": {
+      "type": "string",
+      "description": "Admin override for the body; empty or missing means use the default"
+    },
+    "is_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "When disabled, the sending flow skips this email entirely"
+    }
+  },
+  "required": [
+    "template_key",
+    "name",
+    "default_subject",
+    "default_body"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

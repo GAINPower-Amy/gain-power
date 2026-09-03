@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
+import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -40,10 +41,11 @@ Deno.serve(async (req) => {
         actor_avatar: null
       });
 
-      await base44.asServiceRole.integrations.Core.SendEmail({
+      await sendTransactionalEmail(base44, 'rfp_proposal_received', {
         to: rfp.created_by,
-        subject: `New Proposal for RFP: ${rfp.title}`,
-        body: `Hello,\n\nYou have received a new proposal for your RFP "${rfp.title}" from ${proposal.vendor_org_name}.\n\nLog in to your dashboard to review it.\n\nBest,\nThe Team`
+        vars: { rfp_title: rfp.title, vendor_org_name: proposal.vendor_org_name },
+        fallbackSubject: 'New Proposal for RFP: {{rfp_title}}',
+        fallbackBody: 'Hello,\n\nYou have received a new proposal for your RFP "{{rfp_title}}" from {{vendor_org_name}}.\n\nLog in to your dashboard to review it.\n\nBest,\nThe Team',
       });
     }
 

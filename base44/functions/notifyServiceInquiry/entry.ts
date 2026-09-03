@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 // Fires on ServiceInquiry create (entity automation). Notifies the org's
 // management team by email + in-app Notification so directory "Request Intro"
@@ -36,20 +37,7 @@ export default async function (req) {
     const appUrl = Deno.env.get('BASE44_APP_URL') || '';
     const dashboardLink = appUrl ? appUrl + dashboardPath : dashboardPath;
 
-    const subject = `New Service Inquiry for ${org.org_name}`;
-    const emailBody = `Hello,
 
-Your organization ${org.org_name} received a new service inquiry via the GAIN Power directory.
-
-From: ${senderLine}
-
-Message:
-${messageBody}
-
-View and reply in your Vendor Dashboard:
-${dashboardLink}
-
-— GAIN Power`;
 
     const summary = `Inquiry from ${senderLine}`;
 
@@ -62,10 +50,11 @@ ${dashboardLink}
         link: dashboardPath,
         actor_name: inquiry.sender_name || inquiry.sender_email,
       });
-      await base44.asServiceRole.integrations.Core.SendEmail({
+      await sendTransactionalEmail(base44, 'service_inquiry_alert', {
         to: admin.user_email,
-        subject,
-        body: emailBody,
+        vars: { org_name: org.org_name, sender: senderLine, message: messageBody, dashboard_link: dashboardLink },
+        fallbackSubject: 'New Service Inquiry for {{org_name}}',
+        fallbackBody: 'Hello,\n\nYour organization {{org_name}} received a new service inquiry via the GAIN Power directory.\n\nFrom: {{sender}}\n\nMessage:\n{{message}}\n\nView and reply in your Vendor Dashboard:\n{{dashboard_link}}\n\n— GAIN Power',
       }).catch((e) => console.error('SendEmail failed for', admin.user_email, e?.message));
     }
 

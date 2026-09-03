@@ -409,6 +409,7 @@ export default function Layout({ children, currentPageName }) {
                                       <DropdownMenuItem asChild><Link to="/AdminBadges" className="cursor-pointer">Badges</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminPolls" className="cursor-pointer">Polls</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminEmailTemplates" className="cursor-pointer">Email Templates</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminTransactionalEmails" className="cursor-pointer">Transactional Emails</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminEcosystemGaps" className="cursor-pointer">Ecosystem Gaps</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminProfileCompleteness" className="cursor-pointer">Member Profile Completeness</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminOrgCompleteness" className="cursor-pointer">Org Profile Completeness</Link></DropdownMenuItem>

@@ -65,6 +65,7 @@ import AdminPosts from './pages/AdminPosts';
 import AdminJobs from './pages/AdminJobs';
 import AdminOrgFeeds from './pages/AdminOrgFeeds';
 import AdminEmailTemplates from './pages/AdminEmailTemplates';
+import AdminTransactionalEmails from './pages/AdminTransactionalEmails';
 import DigitalMarketplace from './pages/DigitalMarketplace';
 import DigitalResourceDetail from './pages/DigitalResourceDetail';
 import SubmitDigitalResource from './pages/SubmitDigitalResource';
@@ -598,6 +599,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminEmailTemplates" element={
           <LayoutWrapper currentPageName="AdminEmailTemplates">
             <AdminOnly><AdminEmailTemplates /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminTransactionalEmails" element={
+          <LayoutWrapper currentPageName="AdminTransactionalEmails">
+            <AdminOnly><AdminTransactionalEmails /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/Posts" element={

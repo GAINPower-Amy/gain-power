@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -39,11 +40,16 @@ Deno.serve(async (req) => {
                     is_read: false,
                 });
                 
-                await base44.asServiceRole.integrations.Core.SendEmail({
+                await sendTransactionalEmail(base44, 'new_message', {
                     to: email,
-                    from_name: "GAIN Power",
-                    subject: `New message from ${message.sender_name || message.sender_email}`,
-                    body: `You have received a new message from ${message.sender_name || message.sender_email} on GAIN Power.\n\nMessage preview:\n"${message.content ? message.content.substring(0, 200) : ''}..."\n\nView and reply here: https://gainpower.app${notificationLink}`
+                    from_name: 'GAIN Power',
+                    vars: {
+                        sender_name: message.sender_name || message.sender_email,
+                        message_preview: message.content ? message.content.substring(0, 200) : '',
+                        link: `https://gainpower.app${notificationLink}`
+                    },
+                    fallbackSubject: 'New message from {{sender_name}}',
+                    fallbackBody: 'You have received a new message from {{sender_name}} on GAIN Power.\n\nMessage preview:\n"{{message_preview}}..."\n\nView and reply here: {{link}}',
                 });
             })
         );

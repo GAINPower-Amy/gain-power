@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -115,16 +116,16 @@ Deno.serve(async (req) => {
             }
         }
 
-        // Send email notification
-        const subject = action === 'approve' ? 'Your GAIN Power Application has been Approved!' : 'Update on your GAIN Power Application';
-        const body = action === 'approve' ? 
-            `Hi ${application.full_name},\n\nGreat news! Your application to join GAIN Power has been approved. If you already created your GAIN Power login, sign in and your approved member profile will be connected automatically. If you have not created a login yet, complete registration using this email address.\n\nBest,\nThe GAIN Power Team` :
-            `Hi ${application.full_name},\n\nThank you for applying to GAIN Power. Unfortunately, we are unable to approve your application at this time.\n\nBest,\nThe GAIN Power Team`;
-
-        await base44.asServiceRole.integrations.Core.SendEmail({
+        // Send email notification — copy lives in the Transactional Emails admin library
+        await sendTransactionalEmail(base44, action === 'approve' ? 'application_approved' : 'application_denied', {
             to: application.email,
-            subject,
-            body
+            vars: { full_name: application.full_name },
+            fallbackSubject: action === 'approve' ? 'Your GAIN Power Application has been Approved!' : 'Update on your GAIN Power Application',
+            fallbackBody: 'Hi {{full_name}},\n\n' +
+                (action === 'approve'
+                    ? 'Great news! Your application to join GAIN Power has been approved. If you already created your GAIN Power login, sign in and your approved member profile will be connected automatically. If you have not created a login yet, complete registration using this email address.'
+                    : 'Thank you for applying to GAIN Power. Unfortunately, we are unable to approve your application at this time.') +
+                '\n\nBest,\nThe GAIN Power Team'
         });
 
         return Response.json({ success: true, application });
