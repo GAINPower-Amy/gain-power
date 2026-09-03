@@ -34,9 +34,18 @@
       "default": "pending_approval",
       "rls": {
         "write": {
-          "user_condition": {
-            "role": "admin"
-          }
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "moderator"
+              }
+            }
+          ]
         }
       }
     },
@@ -49,9 +58,18 @@
       "description": "Why this post was held for review (AI auto-flag reason or admin note)",
       "rls": {
         "write": {
-          "user_condition": {
-            "role": "admin"
-          }
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "moderator"
+              }
+            }
+          ]
         }
       }
     }
@@ -81,6 +99,11 @@
         },
         {
           "user_condition": {
+            "role": "moderator"
+          }
+        },
+        {
+          "user_condition": {
             "role": "admin"
           }
         }
@@ -90,6 +113,11 @@
       "$or": [
         {
           "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "moderator"
+          }
         },
         {
           "user_condition": {

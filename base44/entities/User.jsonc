@@ -2,6 +2,16 @@
   "name": "User",
   "type": "object",
   "properties": {
+    "role": {
+      "type": "string",
+      "enum": [
+        "admin",
+        "moderator",
+        "user"
+      ],
+      "default": "user",
+      "description": "Access level: admin (staff), moderator (community moderation only), user"
+    },
     "phone": {
       "type": "string"
     },
