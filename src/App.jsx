@@ -94,6 +94,7 @@ import AdminAds from './pages/AdminAds';
 import SubmitFeedback from './pages/SubmitFeedback';
 import ProjectDashboard from './pages/ProjectDashboard';
 import AdminApplications from './pages/AdminApplications';
+import AdminWaitlist from './pages/AdminWaitlist';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
 import MobileJobDiscover from './pages/MobileJobDiscover';
@@ -723,6 +724,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminApplications" element={
           <LayoutWrapper currentPageName="AdminApplications">
             <AdminOnly><AdminApplications /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminWaitlist" element={
+          <LayoutWrapper currentPageName="AdminWaitlist">
+            <AdminOnly><AdminWaitlist /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/OrgInvoices" element={
