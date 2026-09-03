@@ -124,8 +124,8 @@ export default function Layout({ children, currentPageName }) {
       return;
     }
 
-    // Authenticated — skip profile gate for admins and public pages
-    if (user.role === 'admin' || PUBLIC_PAGES.includes(currentPageName)) {
+    // Authenticated — skip profile gate for admins, moderators, and public pages
+    if (user.role === 'admin' || user.role === 'moderator' || PUBLIC_PAGES.includes(currentPageName)) {
       setIsCheckingProfile(false);
       return;
     }
@@ -343,6 +343,12 @@ export default function Layout({ children, currentPageName }) {
                       <div className="border-l border-black/5 pl-6">
                         <h3 className="font-bold text-xs uppercase tracking-wider text-black/40 mb-4">Settings &amp; More</h3>
                         <div className="space-y-4">
+                          {user?.role === "moderator" && (
+                            <Link to="/AdminModeration" className="block group">
+                              <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Shield className="w-4 h-4" /> Moderation Queue</h4>
+                              <p className="text-xs text-black/45 mt-1">Review flagged posts and member reports</p>
+                            </Link>
+                          )}
                           <Link to="/GettingStarted" className="block group">
                             <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Sparkles className="w-4 h-4" /> Getting Started</h4>
                             <p className="text-xs text-black/45 mt-1">What to do first and what you can do next</p>
@@ -537,6 +543,9 @@ export default function Layout({ children, currentPageName }) {
                   <div className="pt-3 border-t border-black/5">
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">My Account</p>
                     <Link to="/GettingStarted" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm font-semibold text-blue-600 hover:bg-black/5 rounded-lg pl-6">Getting Started</Link>
+                    {user?.role === "moderator" && (
+                      <Link to="/AdminModeration" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Moderation Queue</Link>
+                    )}
                     <Link to="/UserDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Dashboard</Link>
                     <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Profile &amp; Bookmarks</Link>
                     <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Network</Link>

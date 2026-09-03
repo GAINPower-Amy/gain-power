@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save } from "lucide-react";
@@ -17,7 +18,9 @@ export default function AdminOrgs() {
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({});
-  
+
+  const { data: tierData } = useAdminTier();
+
   const queryClient = useQueryClient();
 
   useEffect(() => {
@@ -186,9 +189,11 @@ export default function AdminOrgs() {
               <option value="-engagement_score">Highest Engagement</option>
               <option value="-lifetime_value">Highest LTV</option>
             </select>
-            <Button variant="outline" onClick={exportCSV} className="gap-2">
-              <Download className="w-4 h-4" /> Export
-            </Button>
+            {isSuperAdmin(tierData) && (
+              <Button variant="outline" onClick={exportCSV} className="gap-2">
+                <Download className="w-4 h-4" /> Export
+              </Button>
+            )}
           </div>
         </div>
 

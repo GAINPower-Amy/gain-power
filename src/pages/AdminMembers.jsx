@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle, Award, Ban, ShieldOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -15,6 +16,9 @@ export default function AdminMembers() {
   const [selectedMember, setSelectedMember] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
   const [editForm, setEditForm] = useState({});
+
+  const { data: tierData } = useAdminTier();
+  const isSuper = isSuperAdmin(tierData);
 
   const { data: members = [], isLoading } = useQuery({
     queryKey: ["admin-members"],
@@ -328,7 +332,7 @@ export default function AdminMembers() {
                         </Button>
                       </div>
                     )}
-                    {usersByEmail[member.user_email?.toLowerCase()]?.is_banned ? (
+                    {isSuper && (usersByEmail[member.user_email?.toLowerCase()]?.is_banned ? (
                       <Button
                         variant="outline"
                         size="sm"
@@ -347,7 +351,7 @@ export default function AdminMembers() {
                       >
                         <Ban className="w-4 h-4 mr-2"/> Block
                       </Button>
-                    )}
+                    ))}
                     <Button variant="ghost" size="sm" onClick={() => handleEdit(member)}>
                       <Edit className="w-4 h-4 mr-2"/> CRM View
                     </Button>

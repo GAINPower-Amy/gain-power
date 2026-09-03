@@ -167,6 +167,20 @@ const AdminOnly = ({ children }) => {
   return user?.role === "admin" ? children : <Navigate to="/" replace />;
 };
 
+const AdminOrModeratorOnly = ({ children }) => {
+  const { user, isLoadingAuth } = useAuth();
+
+  if (isLoadingAuth) {
+    return (
+      <div className="fixed inset-0 flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  return user?.role === "admin" || user?.role === "moderator" ? children : <Navigate to="/" replace />;
+};
+
 const PUBLIC_PAGE_KEYS = new Set([
   "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
@@ -474,7 +488,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/AdminModeration" element={
           <LayoutWrapper currentPageName="AdminModeration">
-            <AdminOnly><AdminModeration /></AdminOnly>
+            <AdminOrModeratorOnly><AdminModeration /></AdminOrModeratorOnly>
           </LayoutWrapper>
         } />
         <Route path="/ActivityFeed" element={

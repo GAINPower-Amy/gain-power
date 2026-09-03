@@ -13,7 +13,7 @@ export default function AdminModeration() {
 
   useEffect(() => {
     base44.auth.me().then((me) => {
-      if (me?.role !== "admin") {
+      if (me?.role !== "admin" && me?.role !== "moderator") {
         base44.auth.redirectToLogin();
         return;
       }
@@ -24,19 +24,19 @@ export default function AdminModeration() {
   const flaggedQ = useQuery({
     queryKey: ["mod-flagged-posts"],
     queryFn: () => base44.entities.MemberPost.filter({ status: "pending_approval" }, "-created_date", 100),
-    enabled: user?.role === "admin",
+    enabled: !!user,
   });
 
   const reportsQ = useQuery({
     queryKey: ["mod-reports"],
     queryFn: () => base44.entities.Report.filter({ status: "pending" }, "-created_date", 100),
-    enabled: user?.role === "admin",
+    enabled: !!user,
   });
 
   const recommendationsQ = useQuery({
     queryKey: ["mod-recommendations"],
     queryFn: () => base44.entities.Recommendation.filter({ status: "pending" }, "-created_date", 100),
-    enabled: user?.role === "admin",
+    enabled: !!user,
   });
 
   const recommendationIds = (recommendationsQ.data || []).map((r) => r.id);
@@ -47,7 +47,7 @@ export default function AdminModeration() {
       const lists = await Promise.all(recommendationIds.map((id) => base44.entities.RecommendationVerification.filter({ recommendation_id: id }, null, 1)));
       return lists.flat();
     },
-    enabled: user?.role === "admin" && recommendationIds.length > 0,
+    enabled: !!user && recommendationIds.length > 0,
   });
 
   const approvePost = async (id) => {
@@ -155,9 +155,11 @@ export default function AdminModeration() {
                   <Button size="sm" variant="outline" onClick={() => denyPost(p.id)} className="h-8 border-black/15">
                     <XCircle className="w-3.5 h-3.5 mr-1" /> Deny
                   </Button>
-                  <Button size="sm" variant="ghost" onClick={() => deletePost(p.id)} className="h-8 text-red-600 hover:bg-red-50">
-                    <Trash2 className="w-3.5 h-3.5 mr-1" /> Delete
-                  </Button>
+                  {user?.role === "admin" && (
+                    <Button size="sm" variant="ghost" onClick={() => deletePost(p.id)} className="h-8 text-red-600 hover:bg-red-50">
+                      <Trash2 className="w-3.5 h-3.5 mr-1" /> Delete
+                    </Button>
+                  )}
                 </div>
               </div>
             ))}
