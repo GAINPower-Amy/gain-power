@@ -106,6 +106,7 @@ import AdminDashboard from './pages/AdminDashboard';
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
 import FunderPlan from './pages/FunderPlan';
+import FunderSummary from './pages/FunderSummary';
 import AdminBadges from './pages/AdminBadges';
 import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
@@ -258,6 +259,7 @@ const AuthenticatedApp = () => {
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
       <Route path="/code-of-conduct" element={<LayoutWrapper currentPageName="CodeOfConduct"><CodeOfConduct /></LayoutWrapper>} />
+      <Route path="/funder-summary" element={<FunderSummary />} />
       <Route path="/nda" element={<LayoutWrapper currentPageName="NDA"><NDA /></LayoutWrapper>} />
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
