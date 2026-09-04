@@ -1,0 +1,116 @@
+{
+  "name": "AgentDefinition",
+  "type": "object",
+  "properties": {
+    "agent_key": {
+      "type": "string",
+      "description": "Stable machine key matching the agent configuration when live"
+    },
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "agent_type": {
+      "type": "string",
+      "enum": [
+        "router",
+        "chief_of_staff",
+        "domain",
+        "research",
+        "quality",
+        "relationship",
+        "taxonomy",
+        "jobs",
+        "curriculum",
+        "intake",
+        "archive"
+      ],
+      "default": "domain"
+    },
+    "workspace_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Workspaces this agent may operate within"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pilot",
+        "active",
+        "paused",
+        "retired"
+      ],
+      "default": "draft"
+    },
+    "autonomy": {
+      "type": "string",
+      "enum": [
+        "recommend_only",
+        "draft_only",
+        "limited_write",
+        "automatic"
+      ],
+      "default": "recommend_only"
+    },
+    "input_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "output_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "requires_human_review": {
+      "type": "boolean",
+      "default": true
+    },
+    "can_send_external": {
+      "type": "boolean",
+      "default": false
+    },
+    "instructions_summary": {
+      "type": "string"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "agent_key",
+    "name",
+    "agent_type",
+    "status",
+    "autonomy"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
