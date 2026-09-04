@@ -1,0 +1,108 @@
+{
+  "name": "AgentWorkspace",
+  "type": "object",
+  "properties": {
+    "workspace_key": {
+      "type": "string",
+      "description": "Stable machine key for routing, e.g. gainpower or democracy_university"
+    },
+    "name": {
+      "type": "string"
+    },
+    "workspace_type": {
+      "type": "string",
+      "enum": [
+        "platform",
+        "program",
+        "event",
+        "awards",
+        "client",
+        "internal"
+      ],
+      "default": "program"
+    },
+    "base44_app_id": {
+      "type": "string",
+      "description": "Base44 app ID when this workspace has its own app"
+    },
+    "legal_owner": {
+      "type": "string"
+    },
+    "political_context": {
+      "type": "string",
+      "enum": [
+        "professional",
+        "nonpartisan",
+        "partisan",
+        "mixed",
+        "internal"
+      ],
+      "default": "professional"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pilot",
+        "active",
+        "paused",
+        "retired"
+      ],
+      "default": "pilot"
+    },
+    "routing_keywords": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "restricted",
+        "client_confidential"
+      ],
+      "default": "restricted"
+    },
+    "allow_cross_workspace": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether intelligence may be intentionally routed to more than one workspace"
+    },
+    "notes": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "workspace_key",
+    "name",
+    "workspace_type",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
