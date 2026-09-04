@@ -1,0 +1,127 @@
+{
+  "name": "AgentSourceRecord",
+  "type": "object",
+  "properties": {
+    "source_type": {
+      "type": "string",
+      "enum": [
+        "otter",
+        "gmail",
+        "manual",
+        "form",
+        "base44",
+        "airtable",
+        "slack",
+        "calendar",
+        "web",
+        "other"
+      ]
+    },
+    "external_id": {
+      "type": "string"
+    },
+    "external_url": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "occurred_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "workspace_hints": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "source_summary": {
+      "type": "string"
+    },
+    "content_excerpt": {
+      "type": "string",
+      "description": "Optional limited excerpt. Full sensitive source content should remain in the source system when possible."
+    },
+    "classification": {
+      "type": "string",
+      "enum": [
+        "meeting",
+        "voice_note",
+        "brainstorm",
+        "dictation",
+        "client_call",
+        "internal_meeting",
+        "personal",
+        "other"
+      ],
+      "default": "other"
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "restricted",
+        "client_confidential",
+        "personal"
+      ],
+      "default": "restricted"
+    },
+    "ingest_status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "processed",
+        "review",
+        "ignored",
+        "error"
+      ],
+      "default": "new"
+    },
+    "processed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "metadata": {
+      "type": "object"
+    },
+    "ingested_by": {
+      "type": "string",
+      "description": "Agent, automation, or admin that created this source record"
+    }
+  },
+  "required": [
+    "source_type",
+    "title",
+    "ingest_status",
+    "sensitivity"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
