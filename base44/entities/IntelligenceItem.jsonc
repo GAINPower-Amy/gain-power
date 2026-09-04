@@ -1,0 +1,152 @@
+{
+  "name": "IntelligenceItem",
+  "type": "object",
+  "properties": {
+    "source_record_id": {
+      "type": "string"
+    },
+    "kind": {
+      "type": "string",
+      "enum": [
+        "task",
+        "decision",
+        "idea",
+        "commitment",
+        "person",
+        "organization",
+        "opportunity",
+        "question",
+        "resource",
+        "product_feature",
+        "risk",
+        "lesson",
+        "content_idea",
+        "follow_up",
+        "relationship_note"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    },
+    "workspace_keys": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "primary_workspace_key": {
+      "type": "string"
+    },
+    "agent_key": {
+      "type": "string"
+    },
+    "subject_name": {
+      "type": "string",
+      "description": "Optional person, organization, campaign, or product this item concerns"
+    },
+    "owner_name": {
+      "type": "string"
+    },
+    "owner_gain_id": {
+      "type": "string"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "urgent"
+      ],
+      "default": "medium"
+    },
+    "confidence": {
+      "type": "number",
+      "description": "Agent confidence from 0 to 1"
+    },
+    "review_status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "needs_review",
+        "approved",
+        "rejected",
+        "acted_on",
+        "archived"
+      ],
+      "default": "needs_review"
+    },
+    "action_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "todo",
+        "in_progress",
+        "waiting",
+        "done"
+      ],
+      "default": "none"
+    },
+    "duplicate_of_id": {
+      "type": "string"
+    },
+    "proposed_action": {
+      "type": "string",
+      "description": "Draft action or follow-up; never sent externally without explicit human approval"
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": [
+        "standard",
+        "restricted",
+        "client_confidential",
+        "personal"
+      ],
+      "default": "restricted"
+    },
+    "human_notes": {
+      "type": "string"
+    },
+    "external_refs": {
+      "type": "object",
+      "description": "Optional IDs/URLs in Airtable, Base44 apps, CRM, Otter, etc."
+    }
+  },
+  "required": [
+    "kind",
+    "title",
+    "primary_workspace_key",
+    "review_status",
+    "action_status",
+    "sensitivity"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
