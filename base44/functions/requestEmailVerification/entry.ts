@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
     if (existing[0]) await base44.asServiceRole.entities.VerifiedEmail.update(existing[0].id, data);
     else await base44.asServiceRole.entities.VerifiedEmail.create(data);
 
-    await base44.integrations.Core.SendEmail({
+    await base44.asServiceRole.integrations.Core.SendEmail({
       to: target,
       subject: "Verify this email for your GAIN Power account",
       body: `Your GAIN Power verification code is: ${code}\n\nThis code expires in 15 minutes. If you did not request it, you can ignore this email. This verifies control of the email address only; organization access still requires GAIN Power administrator approval.`

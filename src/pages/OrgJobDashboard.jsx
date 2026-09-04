@@ -80,12 +80,8 @@ export default function OrgJobDashboard() {
     setLoadingInsights(true);
     try {
       const jobsSummary = jobs.map(j => `${j.title} (${j.status}) - ${appCountByJob[j.id] || 0} apps`).join("\n");
-      const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are an expert recruiter. Given this data about an organization's current job postings and application counts:
-${jobsSummary || "No jobs posted yet."}
-
-Provide a short, 3-bullet insight on optimal posting times, candidate engagement strategies, or how to write better job descriptions.`
-      });
+      const insRes = await base44.functions.invoke("generatePostingInsights", { orgId, jobsSummary: jobsSummary || "No jobs posted yet." });
+      const res = insRes?.data?.text;
       setAiInsights(res);
     } catch(e) {
       console.error(e);

@@ -34,7 +34,8 @@ Requirements:
 - Do NOT use generic filler phrases like "passionate about" or "dedicated to"
 - Output only the final text, no preamble or explanation`;
 
-    const text = await base44.integrations.Core.InvokeLLM({ prompt });
+    const aiRes = await base44.functions.invoke("generateCopy", { label, context, notes, promptHint });
+    const text = aiRes?.data?.text;
     setResult(text);
     setLoading(false);
   };

@@ -20,11 +20,7 @@ export default function ContactTab({ org, user }) {
     e.preventDefault();
     if (!org.contact_email) return;
     setSending(true);
-    await base44.integrations.Core.SendEmail({
-      to: org.contact_email,
-      subject: `New inquiry from ${form.name} via GAINPower`,
-      body: `Name: ${form.name}\nEmail: ${form.email}\n\nMessage:\n${form.message}`,
-    });
+    await base44.functions.invoke("sendOrgInquiry", { org_id: org.id, name: form.name, email: form.email, message: form.message });
     setSent(true);
     setSending(false);
   };

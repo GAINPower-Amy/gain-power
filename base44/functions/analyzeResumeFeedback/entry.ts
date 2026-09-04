@@ -26,7 +26,7 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Resume is not attached to your member profile' }, { status: 403 });
         }
 
-        const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
+        const { signed_url } = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
             file_uri,
             expires_in: 600
         });
@@ -41,7 +41,7 @@ Provide specific, actionable feedback on how they can tailor their resume to bet
 Include strengths, areas for improvement, and specific wording or structural changes they could make to increase their chances of landing their target roles.
 Format your response as markdown.`;
 
-        const res = await base44.integrations.Core.InvokeLLM({
+        const res = await base44.asServiceRole.integrations.Core.InvokeLLM({
             prompt: prompt,
             model: "automatic",
             file_urls: [signed_url]

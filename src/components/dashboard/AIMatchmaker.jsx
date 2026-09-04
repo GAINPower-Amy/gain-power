@@ -156,18 +156,8 @@ Rules:
 - Only return IDs from the lists provided above
 - No markdown, only valid JSON`;
 
-    const result = await base44.integrations.Core.InvokeLLM({
-      prompt,
-      response_json_schema: {
-        type: "object",
-        properties: {
-          top_orgs: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
-          top_jobs: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
-          top_connections: { type: "array", items: { type: "object", properties: { id: { type: "string" }, reason: { type: "string" } } } },
-          summary: { type: "string" },
-        },
-      },
-    });
+    const mmRes = await base44.functions.invoke("runMatchmaker", { userContext, orgList, jobList, memberList });
+    const result = mmRes?.data?.result;
 
     // Hydrate with full objects
     const matchedOrgs = (result.top_orgs || [])

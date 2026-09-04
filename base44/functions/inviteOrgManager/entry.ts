@@ -33,7 +33,7 @@ Deno.serve(async (req) => {
 
     const orgUrl = `https://gainpower.app/org/${org.slug}`;
 
-    await base44.integrations.Core.SendEmail({
+    await base44.asServiceRole.integrations.Core.SendEmail({
       to: contactEmail,
       subject: `${org.org_name} has been added to GAIN Power — claim your profile`,
       body: `Hi there,

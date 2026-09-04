@@ -55,13 +55,8 @@ export default function JobDetail() {
       const profileText = `Title: ${memberProfile.current_title}, Bio: ${memberProfile.bio}, Skills: ${memberProfile.skills?.join(", ")}, Experience: ${memberProfile.experience_level}`;
       const jobText = `Title: ${job.title}, Requirements: ${job.job_requirements?.replace(/<[^>]*>?/gm, '')}`;
       
-      const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `You are an expert career coach. Compare the candidate's profile to the job requirements.
-Candidate Profile: ${profileText}
-Job Requirements: ${jobText}
-
-Provide 3 brief, actionable suggestions on how the candidate can improve their profile or what to highlight in their application to better match this job. Keep it concise, friendly, and output as a markdown list.`
-      });
+      const fbRes = await base44.functions.invoke("getJobMatchFeedback", { profile: { current_title: memberProfile.current_title, bio: memberProfile.bio, skills: memberProfile.skills, experience_level: memberProfile.experience_level }, job: { title: job.title, job_requirements: job.job_requirements } });
+      const res = fbRes?.data?.text;
       setAiFeedback(res);
     } catch (e) {
       toast.error("Failed to generate feedback");

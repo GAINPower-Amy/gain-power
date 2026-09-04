@@ -38,37 +38,15 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
       });
 
       // Send notification emails to vendors
-      for (const vendor of selectedVendors) {
-        if (vendor.contact_email) {
-          await base44.integrations.Core.SendEmail({
-            to: vendor.contact_email,
-            subject: `New RFP: ${data.project_title}`,
-            body: `
-Hello ${vendor.org_name} team,
-
-You've received a new request for proposal from ${user.full_name}${data.requester_org ? ` at ${data.requester_org}` : ""}.
-
-**Project:** ${data.project_title}
-
-**Description:**
-${data.project_description}
-
-**Budget Range:** ${data.budget_range || "Not specified"}
-**Timeline:** ${data.timeline || "Not specified"}
-**Proposal Deadline:** ${data.deadline ? new Date(data.deadline).toLocaleDateString() : "Not specified"}
-
-**Contact Information:**
-${user.full_name}
-${user.email}
-
-Please respond directly to ${user.email} with your proposal.
-
----
-This RFP was sent via GAINPower Directory
-            `.trim(),
-          });
-        }
-      }
+      await base44.functions.invoke("sendRfpRequests", {
+        vendors: selectedVendors.map(v => ({ contact_email: v.contact_email, org_name: v.org_name })),
+        project_title: data.project_title,
+        project_description: data.project_description,
+        budget_range: data.budget_range,
+        timeline: data.timeline,
+        deadline: data.deadline,
+        requester_org: data.requester_org,
+      });
 
       return rfp;
     },

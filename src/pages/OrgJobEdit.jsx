@@ -51,16 +51,8 @@ export default function OrgJobEdit() {
     if (!form.title) { toast.error("Enter a job title first"); return; }
     setGeneratingDesc(true);
     try {
-      const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `Write a compelling, professional job description for a ${form.employment_type?.replace('_', ' ') || "full time"} "${form.title}" role${form.job_function ? ` in ${form.job_function}` : ""}${form.organization_type ? ` at a ${form.organization_type}` : ""}.
-
-Include:
-- A brief role overview (2-3 sentences)
-- Key responsibilities (4-5 bullet points)
-- What success looks like (1-2 sentences)
-
-Write in HTML format using <p>, <ul>, <li> tags. Keep it concise and inclusive. Do not include salary, requirements, or application instructions.`
-      });
+      const genRes = await base44.functions.invoke("generateJobContent", { mode: "description", title: form.title, employment_type: form.employment_type, job_function: form.job_function, organization_type: form.organization_type });
+      const res = genRes?.data?.text;
       setForm(prev => ({ ...prev, description: res }));
       toast.success("Description generated — review and edit as needed");
     } catch (e) {
@@ -364,9 +356,8 @@ Write in HTML format using <p>, <ul>, <li> tags. Keep it concise and inclusive. 
                           if (!form.title && !form.description) { toast.error("Please enter a title and description first"); return; }
                           toast.info("Generating suggestions...");
                           try {
-                            const res = await base44.integrations.Core.InvokeLLM({
-                              prompt: `Based on this job title: "${form.title}" and description: "${form.description.replace(/<[^>]*>?/gm, '')}", suggest a comma-separated list of 5-8 relevant professional skills or tags. Only output the comma-separated list, nothing else.`
-                            });
+                            const tagRes = await base44.functions.invoke("generateJobContent", { mode: "tags", title: form.title, description: form.description });
+                            const res = tagRes?.data?.text;
                             setForm(prev => ({...prev, tags: res}));
                             toast.success("Tags generated!");
                           } catch (e) { toast.error("Failed to generate tags"); }

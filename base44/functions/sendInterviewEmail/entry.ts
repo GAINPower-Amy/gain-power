@@ -75,7 +75,7 @@ Please let us know if you have any questions.
 Best regards,
 GAIN Power Recruitment Team`;
 
-    await base44.integrations.Core.SendEmail({
+    await base44.asServiceRole.integrations.Core.SendEmail({
       to: interview.candidate_email,
       subject: 'Interview Invitation',
       body: emailBody,

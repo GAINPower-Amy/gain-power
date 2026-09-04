@@ -27,12 +27,12 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Resume is not attached to your member profile' }, { status: 403 });
         }
 
-        const { signed_url } = await base44.integrations.Core.CreateFileSignedUrl({
+        const { signed_url } = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
             file_uri,
             expires_in: 600
         });
         
-        const res = await base44.integrations.Core.ExtractDataFromUploadedFile({
+        const res = await base44.asServiceRole.integrations.Core.ExtractDataFromUploadedFile({
             file_url: signed_url,
             json_schema: {
                 type: "object",

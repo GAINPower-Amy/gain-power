@@ -48,7 +48,7 @@ export default async function(req) {
           <p style="font-size:12px;color:#999;margin-top:16px;">Or paste this link: ${REVIEW_URL}</p>
         </div>`;
       try {
-        await base44.integrations.Core.SendEmail({
+        await base44.asServiceRole.integrations.Core.SendEmail({
           to: adminEmail,
           subject,
           body: html,

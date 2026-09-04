@@ -58,7 +58,7 @@ For each, write a SHORT (max 12 words) personalized reason referencing something
 Return JSON: { "recommendations": [{ "id": "...", "type": "job"|"event", "match_reason": "..." }] }
 Order by best match first.`;
 
-  const result = await base44.integrations.Core.InvokeLLM({
+  const result = await base44.asServiceRole.integrations.Core.InvokeLLM({
     prompt,
     response_json_schema: {
       type: 'object',

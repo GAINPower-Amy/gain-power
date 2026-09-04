@@ -171,25 +171,8 @@ export default function MemberProfileEdit() {
     const toastId = toast.loading("Importing profile from LinkedIn (this uses more AI credits)...");
     
     try {
-      const res = await base44.integrations.Core.InvokeLLM({
-        prompt: `Extract information from this LinkedIn profile URL: ${url}. Return the data to populate a user profile.`,
-        add_context_from_internet: true,
-        model: "gemini_3_1_pro",
-        response_json_schema: {
-          type: "object",
-          properties: {
-            full_name: { type: "string" },
-            current_title: { type: "string" },
-            current_employer: { type: "string" },
-            location: { type: "string" },
-            bio: { type: "string", description: "A professional summary or bio" },
-            skillsInput: { type: "string", description: "Comma separated list of skills" },
-            experience_level: { type: "string", enum: ["entry", "mid", "senior", "director", "executive"] }
-          }
-        }
-      });
-      
-      const data = typeof res === "string" ? JSON.parse(res) : res;
+      const liRes = await base44.functions.invoke("importLinkedInProfile", { linkedin_url: url });
+      const data = liRes?.data?.data;
       
       if (data) {
         if (!data.full_name && !data.current_title && !data.bio && !data.current_employer) {

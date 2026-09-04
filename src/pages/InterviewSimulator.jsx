@@ -126,7 +126,8 @@ Evaluate their response and provide constructive feedback. Use the following mar
 
 Keep your tone encouraging and professional.`;
 
-      const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
+      const coachRes = await base44.functions.invoke("careerCoach", { mode: "answer_feedback", trackName, roleName, question: questionText, responseText });
+      const aiResponse = coachRes?.data?.text;
       const feedback = aiResponse || "Feedback generated successfully.";
       
       setCurrentFeedback(feedback);
@@ -163,7 +164,8 @@ Keep your tone encouraging and professional.`;
       
 Generate 4-5 thoughtful, strategic questions that the candidate should ask the interviewer to stand out and gather important information about the role/organization. Include a brief sentence on WHY each question is good to ask. Use markdown format.`;
 
-      const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
+      const coachRes = await base44.functions.invoke("careerCoach", { mode: "generate_questions", trackName, roleName });
+      const aiResponse = coachRes?.data?.text;
       setAskFeedback(aiResponse);
     } catch (error) {
       console.error(error);
@@ -197,7 +199,8 @@ Evaluate their questions and provide constructive feedback. Use the following ma
 
 Keep your tone encouraging and professional.`;
 
-      const aiResponse = await base44.integrations.Core.InvokeLLM({ prompt });
+      const coachRes = await base44.functions.invoke("careerCoach", { mode: "ask_feedback", trackName, roleName, askText });
+      const aiResponse = coachRes?.data?.text;
       setAskFeedback(aiResponse);
     } catch (error) {
       console.error(error);

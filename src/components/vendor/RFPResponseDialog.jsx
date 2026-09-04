@@ -24,27 +24,14 @@ export default function RFPResponseDialog({ isOpen, onClose, rfp, vendorOrg }) {
       });
 
       // Notify the requester
-      await base44.integrations.Core.SendEmail({
-        to: rfp.requester_email,
-        subject: `Proposal Received: ${rfp.project_title}`,
-        body: `
-Hello ${rfp.requester_name},
-
-${vendorOrg.org_name} has submitted a proposal for your project: "${rfp.project_title}"
-
-**From:** ${vendorOrg.org_name}
-**Contact:** ${data.vendor_email}
-
-**Message:**
-${data.message}
-
-${data.proposal_files?.length > 0 ? `\n**Attached Files:** ${data.proposal_files.length} document${data.proposal_files.length !== 1 ? 's' : ''}` : ''}
-
-Please reply directly to ${data.vendor_email} to discuss next steps.
-
----
-Sent via GAINPower Vendor Portal
-        `.trim(),
+      await base44.functions.invoke("sendRfpResponse", {
+        requester_email: rfp.requester_email,
+        requester_name: rfp.requester_name,
+        project_title: rfp.project_title,
+        vendor_org_name: vendorOrg.org_name,
+        vendor_email: data.vendor_email,
+        message: data.message,
+        proposal_files_count: data.proposal_files?.length || 0,
       });
 
       return response;
