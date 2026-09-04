@@ -94,7 +94,27 @@ Deno.serve(async (req) => {
       ingested_by: text(body?.ingested_by, 200) || "agentIntakeWebhook",
     });
 
-    return Response.json({ success: true, duplicate: false, source_id: source.id, ingest_status: source.ingest_status });
+    let processing = null;
+    if (body?.process_now !== false) {
+      try {
+        processing = await base44.asServiceRole.functions.invoke("processAgentSource", {
+          source_id: source.id,
+          system_key: req.headers.get("x-gain-agent-key") || undefined,
+          trigger: "agentIntakeWebhook",
+        });
+      } catch (processingError) {
+        console.error("agentIntakeWebhook processing error", processingError);
+        await base44.asServiceRole.entities.AgentSourceRecord.update(source.id, { ingest_status: "error" });
+      }
+    }
+
+    return Response.json({
+      success: true,
+      duplicate: false,
+      source_id: source.id,
+      ingest_status: processing ? "processed_or_review" : "new",
+      processing,
+    });
   } catch (error) {
     console.error("agentIntakeWebhook error", error);
     return Response.json({ error: "intake_failed" }, { status: 500 });
