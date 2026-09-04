@@ -10,7 +10,14 @@
         "user"
       ],
       "default": "user",
-      "description": "Access level: admin (staff), moderator (community moderation only), user"
+      "description": "Access level: admin (staff), moderator (community moderation only), user",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "phone": {
       "type": "string"
