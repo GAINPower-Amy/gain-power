@@ -50,6 +50,19 @@ export default function AdminAgentControlCenter() {
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["intelligence-items"] }),
   });
 
+  const processSource = useMutation({
+    mutationFn: ({ id, force = false }) => base44.functions.invoke("processAgentSource", {
+      source_id: id,
+      force,
+      trigger: "admin_agent_control_center",
+    }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["agent-sources"] });
+      queryClient.invalidateQueries({ queryKey: ["intelligence-items"] });
+      queryClient.invalidateQueries({ queryKey: ["agent-runs"] });
+    },
+  });
+
   const stats = useMemo(() => ({
     pilotAgents: agents.filter(a => a.status === "pilot" || a.status === "active").length,
     needsReview: items.filter(i => i.review_status === "needs_review" || i.review_status === "new").length,
@@ -228,11 +241,22 @@ export default function AdminAgentControlCenter() {
                   </div>
                   <h3 className="font-semibold mt-2">{source.title}</h3>
                   {source.source_summary && <p className="text-sm text-black/60 mt-1">{source.source_summary}</p>}
-                  {source.external_url && (
-                    <a href={source.external_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline mt-2">
-                      Open source <ExternalLink className="w-3 h-3" />
-                    </a>
-                  )}
+                  <div className="flex items-center gap-2 flex-wrap mt-2">
+                    {source.external_url && (
+                      <a href={source.external_url} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs text-blue-600 hover:underline">
+                        Open source <ExternalLink className="w-3 h-3" />
+                      </a>
+                    )}
+                    {source.ingest_status === "new" || source.ingest_status === "error" || source.ingest_status === "review" ? (
+                      <Button size="sm" variant="outline" onClick={() => processSource.mutate({ id: source.id })} disabled={processSource.isPending}>
+                        <Bot className="w-4 h-4 mr-1" /> Process
+                      </Button>
+                    ) : (
+                      <Button size="sm" variant="ghost" onClick={() => processSource.mutate({ id: source.id, force: true })} disabled={processSource.isPending}>
+                        Reprocess
+                      </Button>
+                    )}
+                  </div>
                 </div>
                 {source.occurred_at && <span className="text-xs text-black/45">{new Date(source.occurred_at).toLocaleString()}</span>}
               </div>
