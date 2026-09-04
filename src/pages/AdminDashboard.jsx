@@ -215,6 +215,23 @@ export default function AdminDashboard() {
     return Object.values(months).sort((a, b) => a.timestamp - b.timestamp).slice(-6);
   }, [applications, eventRsvps, jobApplications]);
 
+  const signupDaily = useMemo(() => {
+    const days = [];
+    const now = new Date();
+    for (let i = 13; i >= 0; i--) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() - i);
+      days.push({ name: d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' }), signups: 0, ts: d.getTime() });
+    }
+    const byDay = new Map(days.map((d) => [d.ts, d]));
+    applications.forEach((a) => {
+      const d = new Date(a.created_date);
+      if (isNaN(d.getTime())) return;
+      const day = new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+      if (byDay.has(day)) byDay.get(day).signups++;
+    });
+    return days;
+  }, [applications]);
+
   const handleApprove = async (orgId) => {
     await base44.entities.Organization.update(orgId, { status: "approved" });
     queryClient.invalidateQueries({ queryKey: ["admin-pending"] });
@@ -330,6 +347,9 @@ export default function AdminDashboard() {
   const publishedJobs = allJobs.filter((j) => j.status === "published").length;
   const totalPending = pendingOrgs.length + pendingMembers.length + pendingMemberPosts.length + pendingResources.length + trainingRequests.length + pendingSpotlights.length + pendingClaims.length;
 
+  const signupsToday = signupDaily[signupDaily.length - 1]?.signups || 0;
+  const signups7Days = signupDaily.slice(-7).reduce((sum, d) => sum + d.signups, 0);
+  const activeJobPostings = allJobs.filter((j) => j.status === "published" && (!j.expires_at || new Date(j.expires_at) > new Date())).length;
   const activeMembers = allMembers.filter((m) => m.status === "approved").length;
   const last30Days = new Date(Date.now() - 30 * 24 * 60 * 60 * 1000);
   const recentJobApps = jobApplications.filter((a) => new Date(a.created_date) >= last30Days).length;
@@ -376,6 +396,52 @@ export default function AdminDashboard() {
         <Shield className="w-6 h-6" />
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Admin Dashboard</h1>
       </div>
+
+      {/* Growth Metrics — Daily Signups, Org Profiles, Active Jobs */}
+      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
+        <div className="border-2 border-black rounded-xl p-5 bg-[#12ccf7]/5">
+          <div className="flex items-center gap-2 mb-1">
+            <Users className="w-5 h-5 text-[#144fd9]" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Signups Today</p>
+          </div>
+          <p className="text-4xl font-black text-black">{signupsToday.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{signups7Days.toLocaleString()} in the last 7 days</p>
+        </div>
+        <div className="border-2 border-black rounded-xl p-5 bg-[#12ccf7]/5">
+          <div className="flex items-center gap-2 mb-1">
+            <Building2 className="w-5 h-5 text-[#144fd9]" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Organization Profiles</p>
+          </div>
+          <p className="text-4xl font-black text-black">{allOrgs.length.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{approvedOrgs.toLocaleString()} approved · {pendingOrgs.length.toLocaleString()} pending review</p>
+        </div>
+        <div className="border-2 border-black rounded-xl p-5 bg-[#12ccf7]/5">
+          <div className="flex items-center gap-2 mb-1">
+            <Briefcase className="w-5 h-5 text-[#144fd9]" />
+            <p className="text-xs font-bold uppercase tracking-wider text-black/40">Active Job Postings</p>
+          </div>
+          <p className="text-4xl font-black text-black">{activeJobPostings.toLocaleString()}</p>
+          <p className="text-xs text-black/40 mt-1">{allJobs.length.toLocaleString()} total · published &amp; unexpired</p>
+        </div>
+      </div>
+
+      {/* Daily Signups Chart */}
+      {signupDaily.some((d) => d.signups > 0) && (
+        <div className="border border-black/8 rounded-xl p-6 mb-6 bg-white">
+          <h2 className="text-lg font-bold mb-4">New Signups (Last 14 Days)</h2>
+          <div className="h-56 w-full">
+            <ResponsiveContainer width="100%" height="100%">
+              <BarChart data={signupDaily}>
+                <CartesianGrid strokeDasharray="3 3" vertical={false} stroke="#e5e7eb" />
+                <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 11, fill: '#6b7280' }} dy={10} />
+                <YAxis axisLine={false} tickLine={false} tick={{ fontSize: 12, fill: '#6b7280' }} dx={-10} allowDecimals={false} />
+                <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
+                <Bar dataKey="signups" name="Signups" fill="#12ccf7" radius={[4, 4, 0, 0]} maxBarSize={32} />
+              </BarChart>
+            </ResponsiveContainer>
+          </div>
+        </div>
+      )}
 
       {/* Key Metrics — Members, Job Apps, Event RSVPs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
