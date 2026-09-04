@@ -132,6 +132,7 @@ import EditProfile from './pages/EditProfile';
 import Resources from './pages/Resources';
 import Waitlist from './pages/Waitlist';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
+import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import GigMarketplace from './pages/GigMarketplace';
@@ -813,6 +814,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminHomepage" element={
           <LayoutWrapper currentPageName="AdminHomepage">
             <AdminOnly><AdminHomepage /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminCRM" element={
+          <LayoutWrapper currentPageName="AdminCRM">
+            <AdminOnly><AdminCRM /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SubmitFeedback" element={
