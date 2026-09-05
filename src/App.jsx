@@ -234,28 +234,28 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
 
       {/* Public routes — accessible without authentication */}
-      <Route path="/Waitlist" element={<Waitlist />} />
+      <Route path="/Waitlist" element={<Navigate to="/waitlist" replace />} />
       <Route path="/waitlist" element={<Waitlist />} />
 
       {/* Public discovery routes — approved/published records only.
           Note: "/" is intentionally NOT public — unauthenticated visitors fall through
           to the ProtectedRoute below, which redirects them to /waitlist (the front door). */}
-      <Route path="/Jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
+      <Route path="/Jobs" element={<Navigate to="/jobs" replace />} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
-      <Route path="/Directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/Directory" element={<Navigate to="/directory" replace />} />
       <Route path="/directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
-      <Route path="/People" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
+      <Route path="/People" element={<Navigate to="/people" replace />} />
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
-      <Route path="/Resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
+      <Route path="/Resources" element={<Navigate to="/resources" replace />} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
-      <Route path="/ThoughtLeadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadership" element={<Navigate to="/thought-leadership" replace />} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
       <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
       <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
-      <Route path="/Posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
+      <Route path="/Posts" element={<Navigate to="/posts" replace />} />
       <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
       <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
-      <Route path="/Events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
+      <Route path="/Events" element={<Navigate to="/events" replace />} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
       <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
       <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
@@ -264,15 +264,15 @@ const AuthenticatedApp = () => {
       <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
       <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
       <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><Pages.JobDetail /></LayoutWrapper>} />
-      <Route path="/About" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      <Route path="/About" element={<Navigate to="/about" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
-      <Route path="/Contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
+      <Route path="/Contact" element={<Navigate to="/contact" replace />} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
       <Route path="/testimonials" element={<SubmitTestimonial />} />
-      <Route path="/Testimonials" element={<SubmitTestimonial />} />
+      <Route path="/Testimonials" element={<Navigate to="/testimonials" replace />} />
       <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
