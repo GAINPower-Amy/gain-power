@@ -180,8 +180,8 @@ Deduped case-variants are noted under each section. **Consolidation candidates**
 | `/democracy-activists-news` | DemocracyActivistsNews (alias) |
 | `/career-fairs`, `/employer-services`, `/rootscamp`, `/getting-started`, `/rate-sheet`, `/roadmap`, `/prospectus` | lowercase aliases |
 
-## J. Admin Tools (33 routes, all `AdminOnly` or `AdminOrModerator`)
-**CRM & Users:** AdminDashboard, AdminAgentControlCenter, AdminCRM, AdminMembers, AdminOrgs, AdminApplications, AdminWaitlist, AdminAdvisors, RecruiterDashboard
+## J. Admin Tools (32 routes, all `AdminOnly` or `AdminOrModerator`)
+**CRM & Users:** AdminDashboard, AdminCRM, AdminMembers, AdminOrgs, AdminApplications, AdminWaitlist, AdminAdvisors, RecruiterDashboard
 **Content & Site:** AdminHomepage, AdminOrgFeeds, AdminDigitalResources, AdminContentTemplates, AdminAds, AdminBadges, AdminPolls, AdminEmailTemplates, AdminTransactionalEmails, AdminEcosystemGaps, AdminProfileCompleteness, AdminOrgCompleteness, AdminGuides, AdminPosts, AdminJobs, AdminJobProducts, AdminJobOrders, AdminTestimonials, LinkedInAgent
 **System & Security:** AdminAccessCodes, AdminDomainAllowlist, AdminSpamLog, AdminFeedback, AdminModeration
 
