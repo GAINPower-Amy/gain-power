@@ -335,16 +335,8 @@ const AuthenticatedApp = () => {
             {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
-        <Route path="/DirectoryConsultants" element={
-          <LayoutWrapper currentPageName="DirectoryConsultants">
-            <DirectoryConsultants />
-          </LayoutWrapper>
-        } />
-        <Route path="/marketplace" element={
-          <LayoutWrapper currentPageName="DirectoryConsultants">
-            <DirectoryConsultants />
-          </LayoutWrapper>
-        } />
+        <Route path="/DirectoryConsultants" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
+        <Route path="/marketplace" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
