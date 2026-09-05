@@ -6,6 +6,8 @@ import { useAuth } from '@/lib/AuthContext';
 import GigCard from '@/components/gigs/GigCard';
 import { useQuery } from '@tanstack/react-query';
 
+const GIG_TAG_FAMILIES = ['capability', 'professional_role', 'client_experience', 'political_market', 'geography', 'constituency_expertise', 'issue_expertise', 'language_capability', 'creative_format', 'technology_function', 'technology_integration', 'engagement_model'];
+
 export default function GigMarketplace() {
   const { user } = useAuth();
   const [gigs, setGigs] = useState([]);
@@ -22,6 +24,16 @@ export default function GigMarketplace() {
     () => new Map(serviceCategories.map(item => [item.slug, item])),
     [serviceCategories]
   );
+  const { data: marketplaceTags = [] } = useQuery({
+    queryKey: ['gig-marketplace-tags'],
+    queryFn: async () => {
+      const groups = await Promise.all(GIG_TAG_FAMILIES.map(tag_family =>
+        base44.entities.MarketplaceTag.filter({ status: 'active', tag_family }, 'name', 500)
+      ));
+      return groups.flat();
+    },
+  });
+  const tagMap = useMemo(() => new Map(marketplaceTags.map(tag => [tag.slug, tag])), [marketplaceTags]);
   const topCategories = useMemo(
     () => serviceCategories.filter(item => item.level === 'marketplace_category' || !item.parent_slug),
     [serviceCategories]
@@ -49,7 +61,7 @@ export default function GigMarketplace() {
       const q = search.toLowerCase();
       result = result.filter(g =>
         g.title?.toLowerCase().includes(q) ||
-        g.tags?.some(t => t.toLowerCase().includes(q)) ||
+        g.tags?.some(t => t.toLowerCase().includes(q) || tagMap.get(t)?.name?.toLowerCase().includes(q)) ||
         g.description?.toLowerCase().includes(q)
       );
     }
@@ -65,7 +77,7 @@ export default function GigMarketplace() {
     }
     result.sort((a, b) => isBoosted(b) - isBoosted(a));
     return result;
-  }, [gigs, search, category, sort, categoryMap]);
+  }, [gigs, search, category, sort, categoryMap, tagMap]);
 
   const getMin = g => g.packages?.length ? Math.min(...g.packages.map(p => p.price || 0)) : 0;
 
