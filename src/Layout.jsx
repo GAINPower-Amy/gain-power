@@ -44,8 +44,7 @@ const NAV_ITEMS = [
       { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
       { label: "Nonprofits, PACs & Committees", path: "/DirectoryNonprofits" },
       { label: "Candidate Campaigns", path: "/DirectoryCampaigns" },
-      { label: "Services Marketplace", path: "/ServicesHub" },
-      { label: "Compare Consultants", path: "/ConsultantCompare" }
+      { label: "Services Marketplace", path: "/ServicesHub" }
     ]
   },
   {

@@ -53,7 +53,6 @@ import CheckoutPage from './pages/CheckoutPage';
 import CheckoutSuccess from './pages/CheckoutSuccess';
 import OrgJobDashboard from './pages/OrgJobDashboard';
 import OrgMembershipUpgrade from './pages/OrgMembershipUpgrade';
-import ConsultantCompare from './pages/ConsultantCompare';
 import RateSheet from './pages/RateSheet';
 import WhyListYourOrg from './pages/WhyListYourOrg';
 import JobApplications from './pages/JobApplications';
@@ -342,11 +341,6 @@ const AuthenticatedApp = () => {
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
-          </LayoutWrapper>
-        } />
-        <Route path="/ConsultantCompare" element={
-          <LayoutWrapper currentPageName="ConsultantCompare">
-            <ConsultantCompare />
           </LayoutWrapper>
         } />
         <Route path="/VendorDashboard" element={

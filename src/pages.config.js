@@ -82,7 +82,6 @@ import ProgramRootsCamp from './pages/ProgramRootsCamp';
 import TeamPage from './pages/TeamPage';
 import UserDashboard from './pages/UserDashboard';
 import MemberPerks from './pages/MemberPerks';
-import ConsultantCompare from './pages/ConsultantCompare';
 import RFPCreate from './pages/RFPCreate';
 import RFPDetail from './pages/RFPDetail';
 import Deck from './pages/Deck';
@@ -126,7 +125,6 @@ export const PAGES = {
     "TeamPage": TeamPage,
     "UserDashboard": UserDashboard,
     "MemberPerks": MemberPerks,
-    "ConsultantCompare": ConsultantCompare,
     "RFPCreate": RFPCreate,
     "RFPDetail": RFPDetail,
     "Deck": Deck,
