@@ -266,6 +266,9 @@ const AuthenticatedApp = () => {
       <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><Pages.JobDetail /></LayoutWrapper>} />
       <Route path="/About" element={<Navigate to="/about" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      <Route path="/Pricing" element={<Navigate to="/pricing" replace />} />
+      <Route path="/WhyListYourOrg" element={<Navigate to="/why-list-your-org" replace />} />
+      <Route path="/CookiePolicy" element={<Navigate to="/cookie-policy" replace />} />
       <Route path="/Contact" element={<Navigate to="/contact" replace />} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
@@ -314,23 +317,15 @@ const AuthenticatedApp = () => {
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
-        <Route path="/CookiePolicy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
-        <Route path="/ThoughtLeadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
         <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
         <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
-        <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
         <Route path="/directory/consultants" element={<Navigate to="/DirectoryConsultants" replace />} />
         <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
-        <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
         <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
-        <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
         <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
-        <Route path="/Posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
-        <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
-        <Route path="/People" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/networking-guide" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/Programs/RootsCamp" element={<LayoutWrapper currentPageName="ProgramRootsCamp">{Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/rootscamp" element={<LayoutWrapper currentPageName="ProgramRootsCamp">{Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}</LayoutWrapper>} />
@@ -338,26 +333,11 @@ const AuthenticatedApp = () => {
         <Route path="/career-fairs" element={<LayoutWrapper currentPageName="ProgramCareerFairs">{Pages.ProgramCareerFairs ? <Pages.ProgramCareerFairs /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/ProgramMPX" element={<LayoutWrapper currentPageName="ProgramMPX">{Pages.ProgramMPX ? <Pages.ProgramMPX /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/employer-services" element={<LayoutWrapper currentPageName="ProgramMPX">{Pages.ProgramMPX ? <Pages.ProgramMPX /> : <div>Loading...</div>}</LayoutWrapper>} />
-        <Route path="/Pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
-        <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
         <Route path="/RateSheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
         <Route path="/rate-sheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
-        <Route path="/WhyListYourOrg" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
-        <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
-
-        <Route path="/ThoughtLeadershipDetail" element={
-          <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
-            <ThoughtLeadershipDetail />
-          </LayoutWrapper>
-        } />
         <Route path="/VideoHub" element={
           <LayoutWrapper currentPageName="VideoHub">
             <VideoHub />
-          </LayoutWrapper>
-        } />
-        <Route path="/article/:id" element={
-          <LayoutWrapper currentPageName="ThoughtLeadershipDetail">
-            <ThoughtLeadershipDetail />
           </LayoutWrapper>
         } />
         <Route path="/LearningDashboard" element={
@@ -365,44 +345,9 @@ const AuthenticatedApp = () => {
             <LearningDashboard />
           </LayoutWrapper>
         } />
-        <Route path="/org/:slug" element={
-          <LayoutWrapper currentPageName="OrgProfile">
-            {Pages.OrgProfile ? <Pages.OrgProfile /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/profile/:slug" element={
-          <LayoutWrapper currentPageName="MemberProfileView">
-            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/user/:slug" element={
-          <LayoutWrapper currentPageName="MemberProfileView">
-            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/member/:slug" element={
-          <LayoutWrapper currentPageName="MemberProfileView">
-            {Pages.MemberProfileView ? <Pages.MemberProfileView /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/job/:slug" element={
-          <LayoutWrapper currentPageName="JobDetail">
-            {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
         <Route path="/:orgSlug/:dateStr/:slug" element={
           <LayoutWrapper currentPageName="JobDetail">
             {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/:orgSlug/events/:dateStr/:slug" element={
-          <LayoutWrapper currentPageName="EventDetail">
-            {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
-          </LayoutWrapper>
-        } />
-        <Route path="/event/:id" element={
-          <LayoutWrapper currentPageName="EventDetail">
-            {Pages.EventDetail ? <Pages.EventDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
         <Route path="/DirectoryConsultants" element={
@@ -583,11 +528,6 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminPosts /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/post/:id" element={
-          <LayoutWrapper currentPageName="PostDetail">
-            {Pages.PostDetail ? <Pages.PostDetail /> : <PostDetail />}
-          </LayoutWrapper>
-        } />
         <Route path="/AdminJobs" element={
           <LayoutWrapper currentPageName="AdminJobs">
             <AdminOnly><AdminJobs /></AdminOnly>
@@ -606,11 +546,6 @@ const AuthenticatedApp = () => {
         <Route path="/AdminTransactionalEmails" element={
           <LayoutWrapper currentPageName="AdminTransactionalEmails">
             <AdminOnly><AdminTransactionalEmails /></AdminOnly>
-          </LayoutWrapper>
-        } />
-        <Route path="/Posts" element={
-          <LayoutWrapper currentPageName="Posts">
-            <Posts />
           </LayoutWrapper>
         } />
         <Route path="/DigitalMarketplace" element={
@@ -879,11 +814,6 @@ const AuthenticatedApp = () => {
         <Route path="/RecruiterDashboard" element={
           <LayoutWrapper currentPageName="RecruiterDashboard">
             <RecruiterDashboard />
-          </LayoutWrapper>
-        } />
-        <Route path="/Resources" element={
-          <LayoutWrapper currentPageName="Resources">
-            <Resources />
           </LayoutWrapper>
         } />
         <Route path="/AdminContentTemplates" element={
