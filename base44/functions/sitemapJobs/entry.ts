@@ -1,51 +1,123 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 
-// Public jobs sitemap for search engines (Google for Jobs discovery).
-// Serves XML of all published job detail pages plus key landing pages.
-// No auth: exposes only public, published job URLs — nothing sensitive.
-// Submit this function's URL in Google Search Console as the jobs sitemap,
-// and/or reference it from robots.txt via a Sitemap: line.
+// Career Center → Job Board sync, rebuilt on the YM Careers Job Search API
+// (replaces the old HTML-feed scraper that broke when the RSS/distrib feed changed).
+// Pulls every live job on careercenter.gainpower.org (site 22759) with full details:
+// salary, description, function, dates, canonical URLs. Dedupes by external_id.
+// Also expires mirrored jobs that have passed off the live board.
+// Admin-invoked; safe to run repeatedly. NOT scheduled — runs only when invoked.
 
-const SITE = "https://gainpower.app";
-
-function esc(s: string): string {
-  return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");
-}
+const API_KEY = "gZo4hJuC53vhq2A9jJ8FzomonRq0y3u4E9e21cn0gOcxvADe95bfTavC6kJEG6uuuOXZyewF"; // PROD, Job Search scope (Momentive/Stacy Scofield 9/2/26)
+const SITE_ID = "22759";
+const API_BASE = "https://api.careerwebsite.com/v1/gateway/job-search";
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const jobs = await base44.asServiceRole.entities.Job.filter({ status: "published" }, "-published_at", 1000);
+    const user = await base44.auth.me();
+    if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
 
-    const now = new Date().toISOString();
-    const staticUrls = [
-      { loc: `${SITE}/Jobs`, priority: "0.9", changefreq: "hourly" },
-      { loc: `${SITE}/FindYourLane`, priority: "0.7", changefreq: "weekly" },
-    ];
-
-    const urls: string[] = [];
-    for (const u of staticUrls) {
-      urls.push(`<url><loc>${esc(u.loc)}</loc><lastmod>${now}</lastmod><changefreq>${u.changefreq}</changefreq><priority>${u.priority}</priority></url>`);
+    // --- 1. Pull every live job (q=space returns the whole board, paginated) ---
+    let start = 0;
+    const rows = 100;
+    let total: number | null = null;
+    const docs: any[] = [];
+    while (total === null || start < total) {
+      const url = `${API_BASE}?site_id=${SITE_ID}&q=%20&rows=${rows}&start=${start}`;
+      const resp = await fetch(url, { headers: { "X-API-KEY": API_KEY } });
+      if (!resp.ok) throw new Error(`Career center API HTTP ${resp.status}`);
+      const d = await resp.json();
+      if (d.status !== "success") throw new Error(`Career center API: ${d.message || "unknown error"}`);
+      const data = d.data || {};
+      total = data.num_found || 0;
+      const page = data.docs || [];
+      docs.push(...page);
+      if (page.length === 0) break;
+      start += rows;
     }
-    for (const j of jobs) {
-      const path = j.slug ? `/job/${encodeURIComponent(j.slug)}` : `/job/${encodeURIComponent(j.id)}`;
-      const lastmod = j.updated_date || j.published_at || j.created_date || now;
-      urls.push(`<url><loc>${esc(SITE + path)}</loc><lastmod>${esc(String(lastmod).slice(0, 10))}</lastmod><changefreq>daily</changefreq><priority>0.8</priority></url>`);
+
+    // --- 2. Existing mirrored jobs, by external_id ---
+    const existingJobs = await base44.asServiceRole.entities.Job.filter({ source: "career_center" });
+    const existingById = new Map(existingJobs.map((j: any) => [String(j.external_id), j]));
+    const liveIds = new Set<string>();
+
+    // --- 3. Build new records with full detail ---
+    const jobsToInsert: any[] = [];
+    for (const doc of docs) {
+      const externalId = String(doc.id || "").trim();
+      if (!externalId) continue;
+      liveIds.add(externalId);
+      if (existingById.has(externalId)) continue;
+
+      const position = (doc.position || "").trim();
+      const company = (doc.company || "").trim();
+      if (!position) continue;
+
+      const loc = Array.isArray(doc.location) ? doc.location[0] : doc.location;
+      const locText = (loc || "").trim();
+      const locationType = /remote/i.test(locText) ? "remote" : /hybrid/i.test(locText) ? "hybrid" : "on_site";
+
+      const fn = Array.isArray(doc.function) ? doc.function[0] : doc.function;
+      const jobType = Array.isArray(doc.job_type) ? doc.job_type[0] : doc.job_type;
+      const employmentType = /part/i.test(jobType || "") ? "part_time"
+        : /intern/i.test(jobType || "") ? "intern"
+        : /fellow/i.test(jobType || "") ? "fellowship"
+        : /contract|temp/i.test(jobType || "") ? "contract"
+        : "full_time";
+
+      const canonicalUrl = `https://careercenter.gainpower.org/jobseeker/job/${externalId}/`;
+
+      const record: any = {
+        title: position,
+        org_name: company || "GAIN Power Career Center",
+        employment_type: employmentType,
+        location_type: locationType,
+        location_text: locText || "United States",
+        external_url: doc.apply_url || doc.web_url || canonicalUrl,
+        source: "career_center",
+        external_id: externalId,
+        status: "published",
+        published_at: doc.posted_date || new Date().toISOString(),
+        description: doc.description || `To read the full job description and apply, please visit: ${canonicalUrl}`,
+      };
+      if (doc.expire_date) record.expires_at = doc.expire_date;
+      if (fn) record.job_function = fn;
+      const salLo = Number(String(doc.salary_low ?? "").replace(/[^0-9.]/g, ""));
+      const salHi = Number(String(doc.salary_high ?? "").replace(/[^0-9.]/g, ""));
+      if (salLo > 0) record.salary_range_from = String(salLo);
+      if (salHi > 0) record.salary_range_to = String(salHi);
+      const salType = Array.isArray(doc.salary_type) ? doc.salary_type[0] : doc.salary_type;
+      if (salType) record.pay_type = /hour/i.test(salType) ? "hourly" : "yearly";
+
+      jobsToInsert.push(record);
     }
 
-    const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls.join("\n")}\n</urlset>`;
+    let addedCount = 0;
+    while (jobsToInsert.length > 0) {
+      const batch = jobsToInsert.splice(0, 50);
+      await base44.asServiceRole.entities.Job.bulkCreate(batch);
+      addedCount += batch.length;
+    }
 
-    return new Response(xml, {
-      headers: {
-        "Content-Type": "application/xml; charset=utf-8",
-        "Cache-Control": "public, max-age=1800",
-      },
+    // --- 4. Expire mirrored jobs no longer live on the career center ---
+    let expiredCount = 0;
+    for (const [extId, job] of existingById) {
+      if (!liveIds.has(extId) && (job as any).status === "published") {
+        await base44.asServiceRole.entities.Job.update((job as any).id, { status: "expired" });
+        expiredCount++;
+      }
+    }
+
+    return Response.json({
+      success: true,
+      live_on_career_center: total || 0,
+      added: addedCount,
+      expired: expiredCount,
+      message: `Synced ${addedCount} new jobs; expired ${expiredCount} no-longer-live jobs.`,
     });
   } catch (error) {
-    console.error("sitemapJobs error:", error);
-    return new Response("<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"></urlset>", {
-      status: 200,
-      headers: { "Content-Type": "application/xml; charset=utf-8" },
-    });
+    console.error("Error in career center sync:", error);
+    return Response.json({ error: (error as Error).message }, { status: 500 });
   }
 });
