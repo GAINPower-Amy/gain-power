@@ -360,7 +360,6 @@ export default function Layout({ children, currentPageName }) {
                               <h3 className="font-bold text-sm text-black mb-4 flex items-center gap-2"><Shield className="w-4 h-4" /> Admin Center</h3>
                               <div className="space-y-3">
                                 <Link to="/AdminDashboard" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Admin Dashboard</Link>
-                                <Link to="/AdminAgentControlCenter" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Agent Control Center</Link>
                                 
                                 <DropdownMenuSub>
                                   <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">
@@ -548,7 +547,6 @@ export default function Layout({ children, currentPageName }) {
                     {isAdmin && (
                       <>
                         <Link to="/AdminDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-blue-600 font-semibold hover:bg-black/5 rounded-lg pl-6">Admin Dashboard</Link>
-                        <Link to="/AdminAgentControlCenter" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-blue-600 font-semibold hover:bg-black/5 rounded-lg pl-6">Agent Control Center</Link>
                       </>
                     )}
                     <button onClick={() => base44.auth.logout()} className="block w-full text-left px-3 py-2 text-sm text-red-500 font-semibold hover:bg-black/5 rounded-lg pl-6">Sign Out</button>
