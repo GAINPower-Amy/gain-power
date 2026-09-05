@@ -23,7 +23,7 @@ export default function GigMarketplace() {
     () => new Map(serviceCategories.map(item => [item.slug, item])),
     [serviceCategories]
   );
-  const referencedTagSlugs = useMemo(() => [...new Set(gigs.flatMap(gig => gig.tags || []))], [gigs]);
+  const referencedTagSlugs = useMemo(() => [...new Set(gigs.flatMap(gig => gig.marketplace_tag_slugs || gig.tags || []))], [gigs]);
   const { data: marketplaceTags = [] } = useQuery({
     queryKey: ['gig-marketplace-tags', referencedTagSlugs.join('|')],
     queryFn: () => referencedTagSlugs.length
@@ -58,7 +58,7 @@ export default function GigMarketplace() {
       const q = search.toLowerCase();
       result = result.filter(g =>
         g.title?.toLowerCase().includes(q) ||
-        g.tags?.some(t => t.toLowerCase().includes(q) || tagMap.get(t)?.name?.toLowerCase().includes(q)) ||
+        (g.marketplace_tag_slugs || g.tags || []).some(t => t.toLowerCase().includes(q) || tagMap.get(t)?.name?.toLowerCase().includes(q)) ||
         g.description?.toLowerCase().includes(q)
       );
     }
