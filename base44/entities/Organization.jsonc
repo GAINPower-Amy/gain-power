@@ -1,342 +1,99 @@
 {
   "name": "Organization",
-  "type": "object",
   "properties": {
-    "org_name": {
-      "type": "string",
-      "description": "Organization name"
+    "aapi_owned": {
+      "default": false,
+      "description": "Majority Asian American/Pacific Islander-owned",
+      "type": "boolean"
     },
-    "org_type": {
-      "type": "string",
+    "about": {
+      "description": "Rich text about section",
+      "type": "string"
+    },
+    "accepts_volunteers": {
+      "default": false,
+      "description": "Does this org actively recruit volunteers?",
+      "type": "boolean"
+    },
+    "affiliated_org_ids": {
+      "description": "Organization record IDs of affiliated legal entities (e.g., c3/c4/PAC family). Links entity families in the directory.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "annual_report_url": {
+      "description": "Link to most recent public annual report",
+      "type": "string"
+    },
+    "availability_status": {
+      "description": "Current client availability status for vendors",
       "enum": [
-        "political_consulting",
-        "tech_data_vendor",
-        "creative_media_vendor",
-        "legal_compliance_accounting",
-        "fundraising_vendor",
-        "field_organizing_vendor",
-        "training_coaching",
-        "nonprofit_advocacy",
-        "party_committee",
-        "pac_super_pac",
-        "voter_education_registration",
-        "labor_union",
-        "candidate_campaign",
-        "ballot_measure",
-        "other"
+        "accepting_clients",
+        "limited_availability",
+        "at_capacity"
       ],
-      "description": "Organization type"
+      "type": "string"
     },
-    "legal_structure": {
-      "type": "string",
-      "enum": [
-        "501c3",
-        "501c4",
-        "501c5",
-        "501c6",
-        "federal_superpac",
-        "federal_pac",
-        "state_pac",
-        "other_nonprofit",
-        "for_profit",
-        "other"
-      ],
-      "description": "Legal structure of the organization"
+    "black_owned": {
+      "default": false,
+      "description": "Majority Black-owned",
+      "type": "boolean"
     },
-    "founding_year": {
-      "type": "string",
-      "description": "Year the organization was founded"
+    "boost_credits": {
+      "default": 0,
+      "description": "Credits available for boosting content",
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
-    "team_size": {
+    "boosted_until": {
+      "description": "When the boost expires",
+      "format": "date-time",
       "type": "string",
-      "enum": [
-        "solo",
-        "small",
-        "medium",
-        "large"
-      ],
-      "description": "Team size at peak of election cycle (solo=1, small=2-10, medium=11-25, large=26+)"
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "budget_scale": {
-      "type": "string",
+      "description": "Approximate annual budget / revenue scale",
       "enum": [
         "under_1m",
         "1m_to_5m",
         "5m_to_20m",
         "20m_plus"
       ],
-      "description": "Approximate annual budget / revenue scale"
-    },
-    "slug": {
-      "type": "string",
-      "description": "URL-friendly slug"
-    },
-    "logo": {
-      "type": "string",
-      "description": "Logo image URL"
-    },
-    "cover_image": {
-      "type": "string",
-      "description": "Cover image URL"
-    },
-    "share_image": {
-      "type": "string",
-      "description": "Social share image URL (1200x627px recommended)"
-    },
-    "culture_video_url": {
-      "type": "string",
-      "description": "Promotional or Meet the Team video URL"
-    },
-    "tagline": {
-      "type": "string",
-      "description": "Short tagline (max 120 chars)"
-    },
-    "about": {
-      "type": "string",
-      "description": "Rich text about section"
-    },
-    "website": {
-      "type": "string",
-      "description": "Organization website URL"
-    },
-    "donate_url": {
-      "type": "string",
-      "description": "Donation page URL (for nonprofits, campaigns, PACs)"
-    },
-    "scheduling_link": {
-      "type": "string",
-      "description": "Scheduling link for paid members (e.g. Calendly)"
-    },
-    "primary_location": {
-      "type": "string",
-      "description": "City/State/Country of headquarters"
-    },
-    "staff_locations": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "US states where the organization has offices or staff based"
-    },
-    "remote_only": {
-      "type": "boolean",
-      "default": false
-    },
-    "geography_scope": {
-      "type": "string",
-      "enum": [
-        "national",
-        "state",
-        "district",
-        "county",
-        "city"
-      ],
-      "description": "Geographic scope of work"
-    },
-    "states_served": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "US states where organization operates (multi-select)"
-    },
-    "constituencies_served": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Communities/constituencies served (deprecated)"
-    },
-    "tactics_programs": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Tactics and programs (deprecated)"
-    },
-    "issue_focus": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "voting_rights",
-          "reproductive_freedom",
-          "climate_action",
-          "racial_justice",
-          "immigration",
-          "labor_workers_rights",
-          "housing",
-          "healthcare",
-          "lgbtq_rights",
-          "democracy_reform",
-          "campaign_finance",
-          "criminal_justice",
-          "education",
-          "economic_justice",
-          "gun_violence_prevention",
-          "foreign_policy",
-          "other"
-        ]
-      }
-    },
-    "program_tactic_focus": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "field_organizing",
-          "digital_advocacy",
-          "legal_litigation",
-          "policy_research",
-          "communications_pr",
-          "voter_registration",
-          "gotv",
-          "training_coaching",
-          "direct_mail",
-          "paid_media",
-          "data_analytics",
-          "fundraising",
-          "coalition_building",
-          "community_organizing",
-          "electoral",
-          "lobbying",
-          "advocacy",
-          "other"
-        ]
-      }
-    },
-    "contact_email": {
       "type": "string"
     },
-    "show_contact_email": {
-      "type": "boolean",
-      "default": false
-    },
-    "social_linkedin": {
-      "type": "string"
-    },
-    "social_twitter": {
-      "type": "string"
-    },
-    "social_bluesky": {
-      "type": "string",
-      "description": "Bluesky profile URL"
-    },
-    "social_instagram": {
-      "type": "string"
-    },
-    "social_youtube": {
-      "type": "string"
-    },
-    "social_other": {
-      "type": "string"
-    },
-    "categories": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Legacy organization directory descriptors. Not a marketplace services taxonomy; use ProviderService for services."
-    },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Legacy organization directory tags. Not authoritative for marketplace classification; use ProviderTagAssignment."
-    },
-    "values_pro_democracy": {
-      "type": "boolean",
-      "default": false
-    },
-    "values_reproductive_freedom": {
-      "type": "boolean",
-      "default": false
-    },
-    "values_union_friendly": {
-      "type": "boolean",
-      "default": false
-    },
-    "values_climate_action": {
-      "type": "boolean",
-      "default": false
-    },
-    "values_racial_justice": {
-      "type": "boolean",
-      "default": false
-    },
-    "values_gender_equity": {
-      "type": "boolean",
-      "default": false
-    },
-    "women_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority women-owned"
-    },
-    "black_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority Black-owned"
-    },
-    "latino_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority Latino/Hispanic-owned"
-    },
-    "aapi_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority Asian American/Pacific Islander-owned"
-    },
-    "indigenous_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority Indigenous/Native-owned"
-    },
-    "lgbtq_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority LGBTQ+-owned"
-    },
-    "veteran_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority veteran-owned"
-    },
-    "disability_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority owned by people with disabilities"
-    },
-    "immigrant_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority immigrant-owned"
-    },
-    "worker_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Worker-owned co-op"
-    },
-    "majority_minority_owned": {
-      "type": "boolean",
-      "default": false,
-      "description": "Majority-minority / mixed-race ownership"
-    },
-    "unionized_workforce": {
-      "type": "boolean",
-      "default": false
-    },
-    "progressive_clients_only": {
-      "type": "boolean",
-      "default": false,
-      "description": "Works only with Democratic and progressive clients"
-    },
-    "is_verified": {
-      "type": "boolean",
-      "default": false,
+    "careers_feed_job_count": {
+      "default": 0,
+      "description": "Number of jobs attributable to this feed at last sync",
+      "type": "number",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -344,16 +101,15 @@
         }
       }
     },
-    "verification_status": {
+    "careers_feed_last_error": {
+      "description": "Last sync error or admin rejection reason, if any",
       "type": "string",
-      "enum": [
-        "unverified",
-        "verified",
-        "rejected"
-      ],
-      "default": "unverified",
-      "description": "Admin verification status",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -361,11 +117,16 @@
         }
       }
     },
-    "verified_at": {
-      "type": "string",
+    "careers_feed_last_sync_at": {
+      "description": "When the feed was last synced",
       "format": "date-time",
-      "description": "When the organization was verified",
+      "type": "string",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -373,27 +134,16 @@
         }
       }
     },
-    "claim_status": {
-      "type": "string",
+    "careers_feed_status": {
+      "default": "none",
+      "description": "Approval status of the careers feed submission",
       "enum": [
-        "unclaimed",
+        "none",
         "pending",
         "approved",
-        "denied"
+        "rejected"
       ],
-      "default": "unclaimed",
-      "description": "Status of the org claim request",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "claimed_by_gain_id": {
       "type": "string",
-      "description": "Canonical GAIN identity of the approved primary organization administrator; management access only, not record ownership",
       "rls": {
         "read": {
           "user_condition": {
@@ -407,9 +157,10 @@
         }
       }
     },
-    "claimed_by_email": {
+    "careers_feed_submitted_at": {
+      "description": "When the org last submitted the feed for approval",
+      "format": "date-time",
       "type": "string",
-      "description": "Verified email used as claim evidence; retained for audit/display and never used as the ownership key",
       "rls": {
         "read": {
           "user_condition": {
@@ -423,237 +174,35 @@
         }
       }
     },
-    "listing_status": {
-      "type": "string",
+    "careers_feed_type": {
+      "default": "none",
+      "description": "ATS provider / feed format used to parse the careers feed",
       "enum": [
-        "public",
-        "unlisted",
-        "archived",
-        "removed"
+        "none",
+        "greenhouse",
+        "lever",
+        "rippling",
+        "ym_careers",
+        "workable",
+        "custom_html"
       ],
-      "default": "unlisted",
-      "description": "Canonical directory visibility. Public pages may be unclaimed; only GAIN administrators control this field.",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "organization_status": {
       "type": "string",
-      "enum": [
-        "active",
-        "inactive",
-        "closed",
-        "unknown"
-      ],
-      "default": "unknown",
-      "description": "Real-world operating status of the organization, independent of directory visibility and claim state."
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
-    "status": {
+    "careers_feed_url": {
+      "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)",
       "type": "string",
-      "enum": [
-        "draft",
-        "pending_approval",
-        "approved",
-        "denied",
-        "suspended",
-        "archived"
-      ],
-      "default": "pending_approval",
-      "description": "Legacy publication/workflow status retained for compatibility during migration; listing_status is the canonical visibility field.",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "featured": {
-      "type": "boolean",
-      "default": false,
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "extra_fields": {
-      "type": "object",
-      "description": "Type-specific fields"
-    },
-    "job_post_credits": {
-      "type": "number",
-      "default": 0,
-      "description": "Unused standard-job credits in the current membership term",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "job_discount_pct": {
-      "type": "number",
-      "default": 0,
-      "description": "Member discount applied after included job credits are exhausted",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "job_credits_granted": {
-      "type": "number",
-      "default": 0,
-      "description": "Standard-job credits granted at the start of the current membership term",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "membership_started_at": {
-      "type": "string",
-      "format": "date-time",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "membership_expires_at": {
-      "type": "string",
-      "format": "date-time",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "nomination_credits": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "vcf_booth_credits": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "nomination_discount_pct": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "spider_included": {
-      "type": "boolean",
-      "default": false,
-      "description": "Legacy alias for Careers Page Sync eligibility",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "careers_sync_started_at": {
-      "type": "string",
-      "format": "date-time",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "careers_sync_expires_at": {
-      "type": "string",
-      "format": "date-time",
       "rls": {
         "read": {
           "user_condition": {
@@ -668,8 +217,8 @@
       }
     },
     "careers_sync_active_job_limit": {
-      "type": "number",
       "default": 0,
+      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -683,21 +232,15 @@
         }
       }
     },
-    "membership_plan": {
+    "careers_sync_expires_at": {
+      "format": "date-time",
       "type": "string",
-      "enum": [
-        "none",
-        "small",
-        "medium",
-        "large",
-        "organization_member",
-        "talent_partner",
-        "leadership_partner",
-        "leadership_circle",
-        "infrastructure_partner"
-      ],
-      "default": "none",
       "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -705,72 +248,50 @@
         }
       }
     },
-    "availability_status": {
+    "careers_sync_started_at": {
+      "format": "date-time",
       "type": "string",
-      "enum": [
-        "accepting_clients",
-        "limited_availability",
-        "at_capacity"
-      ],
-      "description": "Current client availability status for vendors"
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
-    "pricing_narrative": {
-      "type": "string",
-      "description": "Narrative description of how the organization charges"
-    },
-    "rate_sheet_url": {
-      "type": "string",
-      "description": "URL to the uploaded rate sheet document"
-    },
-    "pricing_models": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "retainer",
-          "commission_percentage",
-          "hourly",
-          "fixed_project",
-          "custom_proposal"
-        ]
-      },
-      "description": "How the organization charges for services"
-    },
-    "pricing_transparent": {
-      "type": "boolean",
-      "default": false,
-      "description": "Is pricing listed publicly on the profile?"
-    },
-    "pricing_summary": {
-      "type": "string",
-      "description": "One-sentence summary of pricing approach (required to publish)"
-    },
-    "open_to_selling_online": {
-      "type": "boolean",
-      "default": false,
-      "description": "Are you open to selling services online?"
-    },
-    "join_marketplace": {
-      "type": "boolean",
-      "default": false,
-      "description": "Do you want to be listed in our marketplace?"
-    },
-    "hidden_tabs": {
-      "type": "array",
+    "categories": {
+      "description": "Legacy organization directory descriptors. Not a marketplace services taxonomy; use ProviderService for services.",
       "items": {
         "type": "string"
       },
-      "description": "Tabs to hide on the organization profile"
+      "type": "array"
     },
-    "crm_status": {
-      "type": "string",
+    "claim_status": {
+      "default": "unclaimed",
+      "description": "Status of the org claim request",
       "enum": [
-        "prospect",
-        "active",
-        "at_risk",
-        "churned"
+        "unclaimed",
+        "pending",
+        "approved",
+        "denied"
       ],
-      "default": "active",
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "claimed_by_email": {
+      "description": "Verified email used as claim evidence; retained for audit/display and never used as the ownership key",
+      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -783,6 +304,51 @@
           }
         }
       }
+    },
+    "claimed_by_gain_id": {
+      "description": "Canonical GAIN identity of the approved primary organization administrator; management access only, not record ownership",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "click_count": {
+      "default": 0,
+      "type": "number"
+    },
+    "community_size": {
+      "description": "Members, supporters, or list size (self-defined, self-reported scale)",
+      "enum": [
+        "under_10k",
+        "10k_to_100k",
+        "100k_to_1m",
+        "1m_plus",
+        "prefer_not_to_say"
+      ],
+      "type": "string"
+    },
+    "constituencies_served": {
+      "description": "Communities/constituencies served (deprecated)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "cover_image": {
+      "description": "Cover image URL",
+      "type": "string"
     },
     "crm_account_owner": {
       "type": "string",
@@ -799,149 +365,82 @@
         }
       }
     },
+    "crm_status": {
+      "default": "active",
+      "enum": [
+        "prospect",
+        "active",
+        "at_risk",
+        "churned"
+      ],
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "crm_tags": {
-      "type": "array",
       "items": {
         "type": "string"
       },
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "engagement_score": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "lifetime_value": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "total_spend": {
-      "type": "number",
-      "default": 0,
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "view_count": {
-      "type": "number",
-      "default": 0
-    },
-    "click_count": {
-      "type": "number",
-      "default": 0
-    },
-    "election_date": {
-      "type": "string",
-      "format": "date",
-      "description": "Date of the election for campaigns and ballot measures"
-    },
-    "is_beta": {
-      "type": "boolean",
-      "default": false,
-      "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later"
-    },
-    "target_constituencies": {
       "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "women",
-          "bipoc",
-          "black_community",
-          "latino_hispanic",
-          "asian_pacific_islander",
-          "native_indigenous",
-          "lgbtq",
-          "youth_gen_z",
-          "seniors",
-          "veterans",
-          "working_class",
-          "rural_communities",
-          "urban_communities",
-          "suburban_communities",
-          "immigrants",
-          "people_with_disabilities",
-          "faith_communities",
-          "students",
-          "low_income",
-          "small_business_owners",
-          "general_public"
-        ]
-      },
-      "description": "Target groups, identities, and communities this org focuses on"
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
-    "endorses_candidates": {
-      "type": "boolean",
+    "culture_video_url": {
+      "description": "Promotional or Meet the Team video URL",
+      "type": "string"
+    },
+    "currently_seeking": {
+      "description": "What the org wants to be found for right now. Tier 3 volatile field: auto-expires 90 days after seeking_last_confirmed.",
+      "items": {
+        "enum": [
+          "staff",
+          "volunteers",
+          "donors_funders",
+          "coalition_partners",
+          "vendors_consultants",
+          "board_members"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "disability_owned": {
       "default": false,
-      "description": "Does this organization formally endorse candidates?"
+      "description": "Majority owned by people with disabilities",
+      "type": "boolean"
+    },
+    "donate_url": {
+      "description": "Donation page URL (for nonprofits, campaigns, PACs)",
+      "type": "string"
     },
     "donates_to_candidates": {
-      "type": "boolean",
       "default": false,
-      "description": "Does this org make direct contributions to candidates?"
-    },
-    "makes_independent_expenditures": {
-      "type": "boolean",
-      "default": false,
-      "description": "Does this org run independent expenditure campaigns (ads, mail, etc.) for or against candidates?"
-    },
-    "electoral_focus": {
-      "type": "string",
-      "enum": [
-        "nonpartisan",
-        "partisan_electoral",
-        "issue_advocacy_only",
-        "mixed"
-      ],
-      "description": "How focused is this org on electoral work vs. issue advocacy?"
+      "description": "Does this org make direct contributions to candidates?",
+      "type": "boolean"
     },
     "election_cycles": {
-      "type": "array",
+      "description": "Which types of elections this org participates in",
       "items": {
-        "type": "string",
         "enum": [
           "federal",
           "statewide",
@@ -950,14 +449,73 @@
           "ballot_measures",
           "primaries",
           "school_board"
-        ]
+        ],
+        "type": "string"
       },
-      "description": "Which types of elections this org participates in"
+      "type": "array"
+    },
+    "election_date": {
+      "description": "Date of the election for campaigns and ballot measures",
+      "format": "date",
+      "type": "string"
+    },
+    "electoral_focus": {
+      "description": "How focused is this org on electoral work vs. issue advocacy?",
+      "enum": [
+        "nonpartisan",
+        "partisan_electoral",
+        "issue_advocacy_only",
+        "mixed"
+      ],
+      "type": "string"
+    },
+    "endorses_candidates": {
+      "default": false,
+      "description": "Does this organization formally endorse candidates?",
+      "type": "boolean"
+    },
+    "engagement_score": {
+      "default": 0,
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "extra_fields": {
+      "description": "Type-specific fields",
+      "type": "object"
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "fiscal_sponsor_name": {
+      "description": "Name of fiscal sponsor, if fiscally sponsored",
+      "type": "string"
+    },
+    "founding_year": {
+      "description": "Year the organization was founded",
+      "type": "string"
     },
     "geography_regions": {
-      "type": "array",
+      "description": "Broader regions where this org operates (complements states_served)",
       "items": {
-        "type": "string",
         "enum": [
           "northeast",
           "mid_atlantic",
@@ -975,74 +533,165 @@
           "great_lakes",
           "national",
           "international"
-        ]
+        ],
+        "type": "string"
       },
-      "description": "Broader regions where this org operates (complements states_served)"
+      "type": "array"
     },
-    "org_values": {
-      "type": "array",
+    "geography_scope": {
+      "description": "Geographic scope of work",
+      "enum": [
+        "national",
+        "state",
+        "district",
+        "county",
+        "city"
+      ],
+      "type": "string"
+    },
+    "hidden_tabs": {
+      "description": "Tabs to hide on the organization profile",
       "items": {
-        "type": "string",
-        "enum": [
-          "women_led",
-          "bipoc_led",
-          "lgbtq_led",
-          "union_shop",
-          "worker_owned",
-          "immigrant_led",
-          "youth_led",
-          "faith_based",
-          "secular",
-          "intersectional",
-          "grassroots",
-          "nonpartisan_501c3"
-        ]
+        "type": "string"
       },
-      "description": "Organizational identity and values markers"
+      "type": "array"
     },
-    "training_focus": {
-      "type": "array",
-      "items": {
-        "type": "string",
-        "enum": [
-          "candidate_training",
-          "campaign_staff_training",
-          "organizer_training",
-          "communications_training",
-          "digital_training",
-          "fundraising_training",
-          "leadership_development",
-          "civic_education",
-          "policy_training",
-          "other"
-        ]
-      },
-      "description": "If this org does training or leadership development, what kind?"
+    "hiring_status": {
+      "default": "unknown",
+      "description": "Current general hiring status",
+      "enum": [
+        "actively_hiring",
+        "occasionally_hiring",
+        "not_hiring",
+        "unknown"
+      ],
+      "type": "string"
     },
-    "offers_fellowships": {
-      "type": "boolean",
+    "immigrant_owned": {
       "default": false,
-      "description": "Does this org offer fellowships or internship programs?"
+      "description": "Majority immigrant-owned",
+      "type": "boolean"
     },
-    "offers_grants": {
-      "type": "boolean",
+    "impact_definition": {
+      "description": "Open-ended: how does this org define its impact?",
+      "type": "string"
+    },
+    "indigenous_owned": {
       "default": false,
-      "description": "Does this org offer grants to other orgs or individuals?"
+      "description": "Majority Indigenous/Native-owned",
+      "type": "boolean"
+    },
+    "is_beta": {
+      "default": false,
+      "description": "Flag to mark profiles imported during beta testing so they can be easily deleted later",
+      "type": "boolean"
     },
     "is_membership_org": {
-      "type": "boolean",
       "default": false,
-      "description": "Is this a membership-based organization with dues-paying members?"
+      "description": "Is this a membership-based organization with dues-paying members?",
+      "type": "boolean"
     },
-    "accepts_volunteers": {
-      "type": "boolean",
+    "is_verified": {
       "default": false,
-      "description": "Does this org actively recruit volunteers?"
+      "type": "boolean",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "issue_focus": {
+      "description": "Core issues with active, resourced programs. Discipline rule (enforced in UI): pick up to 3 core issues OR multi_issue, not both.",
+      "items": {
+        "enum": [
+          "multi_issue",
+          "voting_rights",
+          "reproductive_freedom",
+          "climate_action",
+          "racial_justice",
+          "immigration",
+          "labor_workers_rights",
+          "housing",
+          "healthcare",
+          "lgbtq_rights",
+          "democracy_reform",
+          "campaign_finance",
+          "criminal_justice",
+          "education",
+          "economic_justice",
+          "gun_violence_prevention",
+          "foreign_policy",
+          "technology_ai_privacy",
+          "rural_agriculture",
+          "disability_rights",
+          "youth_children_families",
+          "other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "job_credits_granted": {
+      "default": 0,
+      "description": "Standard-job credits granted at the start of the current membership term",
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "job_discount_pct": {
+      "default": 0,
+      "description": "Member discount applied after included job credits are exhausted",
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "job_post_credits": {
+      "default": 0,
+      "description": "Unused standard-job credits in the current membership term",
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "join_marketplace": {
+      "default": false,
+      "description": "Do you want to be listed in our marketplace?",
+      "type": "boolean"
     },
     "languages_served": {
-      "type": "array",
+      "description": "Languages in which this org operates or serves constituents",
       "items": {
-        "type": "string",
         "enum": [
           "english",
           "spanish",
@@ -1057,28 +706,440 @@
           "portuguese",
           "hindi",
           "other"
-        ]
+        ],
+        "type": "string"
       },
-      "description": "Languages in which this org operates or serves constituents"
+      "type": "array"
     },
-    "hiring_status": {
-      "type": "string",
+    "latino_owned": {
+      "default": false,
+      "description": "Majority Latino/Hispanic-owned",
+      "type": "boolean"
+    },
+    "legal_structure": {
+      "description": "Legal structure of the organization",
       "enum": [
-        "actively_hiring",
-        "occasionally_hiring",
-        "not_hiring",
+        "501c3",
+        "501c4",
+        "501c5",
+        "501c6",
+        "federal_superpac",
+        "federal_pac",
+        "hybrid_pac",
+        "state_pac",
+        "527",
+        "fiscally_sponsored_project",
+        "association",
+        "other_nonprofit",
+        "for_profit",
+        "other"
+      ],
+      "type": "string"
+    },
+    "lgbtq_owned": {
+      "default": false,
+      "description": "Majority LGBTQ+-owned",
+      "type": "boolean"
+    },
+    "lifetime_value": {
+      "default": 0,
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "listing_status": {
+      "default": "unlisted",
+      "description": "Canonical directory visibility. Public pages may be unclaimed; only GAIN administrators control this field.",
+      "enum": [
+        "public",
+        "unlisted",
+        "archived",
+        "removed"
+      ],
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "logo": {
+      "description": "Logo image URL",
+      "type": "string"
+    },
+    "majority_minority_owned": {
+      "default": false,
+      "description": "Majority-minority / mixed-race ownership",
+      "type": "boolean"
+    },
+    "makes_independent_expenditures": {
+      "default": false,
+      "description": "Does this org run independent expenditure campaigns (ads, mail, etc.) for or against candidates?",
+      "type": "boolean"
+    },
+    "membership_expires_at": {
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "membership_plan": {
+      "default": "none",
+      "enum": [
+        "none",
+        "small",
+        "medium",
+        "large",
+        "organization_member",
+        "talent_partner",
+        "leadership_partner",
+        "leadership_circle",
+        "infrastructure_partner"
+      ],
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "membership_started_at": {
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "nomination_credits": {
+      "default": 0,
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "nomination_discount_pct": {
+      "default": 0,
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "offers_fellowships": {
+      "default": false,
+      "description": "Does this org offer fellowships or internship programs?",
+      "type": "boolean"
+    },
+    "offers_grants": {
+      "default": false,
+      "description": "Does this org offer grants to other orgs or individuals?",
+      "type": "boolean"
+    },
+    "open_to_selling_online": {
+      "default": false,
+      "description": "Are you open to selling services online?",
+      "type": "boolean"
+    },
+    "org_family_name": {
+      "description": "Shared family/brand name grouping affiliated legal entities in search results",
+      "type": "string"
+    },
+    "org_name": {
+      "description": "Organization name",
+      "type": "string"
+    },
+    "org_type": {
+      "description": "Organization type",
+      "enum": [
+        "political_consulting",
+        "tech_data_vendor",
+        "creative_media_vendor",
+        "legal_compliance_accounting",
+        "fundraising_vendor",
+        "field_organizing_vendor",
+        "training_coaching",
+        "nonprofit_advocacy",
+        "party_committee",
+        "pac_super_pac",
+        "voter_education_registration",
+        "labor_union",
+        "candidate_campaign",
+        "ballot_measure",
+        "coalition_table",
+        "academic_institute",
+        "other"
+      ],
+      "type": "string"
+    },
+    "org_values": {
+      "description": "Organizational identity and values markers",
+      "items": {
+        "enum": [
+          "women_led",
+          "bipoc_led",
+          "lgbtq_led",
+          "union_shop",
+          "worker_owned",
+          "immigrant_led",
+          "youth_led",
+          "faith_based",
+          "secular",
+          "intersectional",
+          "grassroots",
+          "nonpartisan_501c3"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "organization_status": {
+      "default": "unknown",
+      "description": "Real-world operating status of the organization, independent of directory visibility and claim state.",
+      "enum": [
+        "active",
+        "inactive",
+        "closed",
         "unknown"
       ],
-      "default": "unknown",
-      "description": "Current general hiring status"
+      "type": "string"
     },
-    "annual_report_url": {
+    "pricing_models": {
+      "description": "How the organization charges for services",
+      "items": {
+        "enum": [
+          "retainer",
+          "commission_percentage",
+          "hourly",
+          "fixed_project",
+          "custom_proposal"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "pricing_narrative": {
+      "description": "Narrative description of how the organization charges",
+      "type": "string"
+    },
+    "pricing_summary": {
+      "description": "One-sentence summary of pricing approach (required to publish)",
+      "type": "string"
+    },
+    "pricing_transparent": {
+      "default": false,
+      "description": "Is pricing listed publicly on the profile?",
+      "type": "boolean"
+    },
+    "primary_location": {
+      "description": "City/State/Country of headquarters",
+      "type": "string"
+    },
+    "profile_last_verified": {
+      "description": "When the org last reconfirmed the full profile. Drives freshness badge and 18-month outdated flag.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "program_tactic_focus": {
+      "description": "Tactics and programs this org actively runs. Electoral tactics conditionally shown by legal_structure (UI logic).",
+      "items": {
+        "enum": [
+          "field_organizing",
+          "digital_advocacy",
+          "legal_litigation",
+          "policy_research",
+          "communications_pr",
+          "voter_registration",
+          "voter_education",
+          "gotv",
+          "persuasion",
+          "election_protection",
+          "canvassing",
+          "phone_banking",
+          "texting_p2p",
+          "relational_organizing",
+          "training_coaching",
+          "direct_mail",
+          "paid_media",
+          "tv_streaming_ads",
+          "digital_ads",
+          "radio_audio",
+          "data_analytics",
+          "fundraising",
+          "coalition_building",
+          "community_organizing",
+          "electoral",
+          "ballot_measure_campaigns",
+          "public_opinion_research",
+          "lobbying",
+          "advocacy",
+          "other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "progressive_clients_only": {
+      "default": false,
+      "description": "Works only with Democratic and progressive clients",
+      "type": "boolean"
+    },
+    "rate_sheet_url": {
+      "description": "URL to the uploaded rate sheet document",
+      "type": "string"
+    },
+    "remote_only": {
+      "default": false,
+      "type": "boolean"
+    },
+    "reports_metrics_publicly": {
+      "default": false,
+      "description": "Does this org publish metrics/impact reporting publicly?",
+      "type": "boolean"
+    },
+    "scheduling_link": {
+      "description": "Scheduling link for paid members (e.g. Calendly)",
+      "type": "string"
+    },
+    "seeking_last_confirmed": {
+      "description": "When currently_seeking and hiring_status were last confirmed. Drives 90-day auto-expiry.",
+      "format": "date-time",
+      "type": "string"
+    },
+    "share_image": {
+      "description": "Social share image URL (1200x627px recommended)",
+      "type": "string"
+    },
+    "show_contact_email": {
+      "default": false,
+      "type": "boolean"
+    },
+    "slug": {
+      "description": "URL-friendly slug",
+      "type": "string"
+    },
+    "social_bluesky": {
+      "description": "Bluesky profile URL",
+      "type": "string"
+    },
+    "social_instagram": {
+      "type": "string"
+    },
+    "social_linkedin": {
+      "type": "string"
+    },
+    "social_other": {
+      "type": "string"
+    },
+    "social_twitter": {
+      "type": "string"
+    },
+    "social_youtube": {
+      "type": "string"
+    },
+    "spider_included": {
+      "default": false,
+      "description": "Legacy alias for Careers Page Sync eligibility",
+      "type": "boolean",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "staff_locations": {
+      "description": "US states where the organization has offices or staff based",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "states_served": {
+      "description": "US states where organization operates (multi-select)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "status": {
+      "default": "pending_approval",
+      "description": "Legacy publication/workflow status retained for compatibility during migration; listing_status is the canonical visibility field.",
+      "enum": [
+        "draft",
+        "pending_approval",
+        "approved",
+        "denied",
+        "suspended",
+        "archived"
+      ],
       "type": "string",
-      "description": "Link to most recent public annual report"
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "stripe_customer_id": {
-      "type": "string",
       "description": "Stripe customer ID for billing",
+      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -1093,42 +1154,8 @@
       }
     },
     "stripe_subscription_id": {
-      "type": "string",
       "description": "Stripe active subscription ID",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "boost_credits": {
-      "type": "number",
-      "default": 0,
-      "description": "Credits available for boosting content",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "boosted_until": {
       "type": "string",
-      "format": "date-time",
-      "description": "When the boost expires",
       "rls": {
         "read": {
           "user_condition": {
@@ -1142,35 +1169,70 @@
         }
       }
     },
-    "careers_feed_url": {
-      "type": "string",
-      "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
+    "tactics_programs": {
+      "description": "Tactics and programs (deprecated)",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
-    "careers_feed_type": {
-      "type": "string",
+    "tagline": {
+      "description": "Short tagline (max 120 chars)",
+      "type": "string"
+    },
+    "tags": {
+      "description": "Legacy organization directory tags. Not authoritative for marketplace classification; use ProviderTagAssignment.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "target_constituencies": {
+      "description": "Target groups, identities, and communities this org focuses on",
+      "items": {
+        "enum": [
+          "women",
+          "black_women",
+          "bipoc",
+          "black_community",
+          "latino_hispanic",
+          "asian_pacific_islander",
+          "native_indigenous",
+          "lgbtq",
+          "youth_gen_z",
+          "seniors",
+          "veterans",
+          "working_class",
+          "union_members",
+          "rural_communities",
+          "urban_communities",
+          "suburban_communities",
+          "immigrants",
+          "people_with_disabilities",
+          "faith_communities",
+          "students",
+          "low_income",
+          "low_propensity_voters",
+          "small_business_owners",
+          "general_public"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "team_size": {
+      "description": "Team size at peak of election cycle (solo=1, small=2-10, medium=11-25, large=26+)",
       "enum": [
-        "none",
-        "greenhouse",
-        "lever",
-        "rippling",
-        "ym_careers",
-        "workable",
-        "custom_html"
+        "solo",
+        "small",
+        "medium",
+        "large"
       ],
-      "default": "none",
-      "description": "ATS provider / feed format used to parse the careers feed",
+      "type": "string"
+    },
+    "total_spend": {
+      "default": 0,
+      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -1184,22 +1246,79 @@
         }
       }
     },
-    "careers_feed_status": {
-      "type": "string",
+    "training_focus": {
+      "description": "If this org does training or leadership development, what kind?",
+      "items": {
+        "enum": [
+          "candidate_training",
+          "campaign_staff_training",
+          "organizer_training",
+          "communications_training",
+          "digital_training",
+          "fundraising_training",
+          "leadership_development",
+          "civic_education",
+          "policy_training",
+          "other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "unionized_workforce": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_climate_action": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_gender_equity": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_pro_democracy": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_racial_justice": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_reproductive_freedom": {
+      "default": false,
+      "type": "boolean"
+    },
+    "values_union_friendly": {
+      "default": false,
+      "type": "boolean"
+    },
+    "vcf_booth_credits": {
+      "default": 0,
+      "type": "number",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verification_status": {
+      "default": "unverified",
+      "description": "Admin verification status",
       "enum": [
-        "none",
-        "pending",
-        "approved",
+        "unverified",
+        "verified",
         "rejected"
       ],
-      "default": "none",
-      "description": "Approval status of the careers feed submission",
+      "type": "string",
       "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -1207,33 +1326,11 @@
         }
       }
     },
-    "careers_feed_submitted_at": {
-      "type": "string",
+    "verified_at": {
+      "description": "When the organization was verified",
       "format": "date-time",
-      "description": "When the org last submitted the feed for approval",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "careers_feed_last_sync_at": {
       "type": "string",
-      "format": "date-time",
-      "description": "When the feed was last synced",
       "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
         "write": {
           "user_condition": {
             "role": "admin"
@@ -1241,44 +1338,35 @@
         }
       }
     },
-    "careers_feed_last_error": {
-      "type": "string",
-      "description": "Last sync error or admin rejection reason, if any",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
+    "veteran_owned": {
+      "default": false,
+      "description": "Majority veteran-owned",
+      "type": "boolean"
     },
-    "careers_feed_job_count": {
-      "type": "number",
+    "view_count": {
       "default": 0,
-      "description": "Number of jobs attributable to this feed at last sync",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
+      "type": "number"
+    },
+    "website": {
+      "description": "Organization website URL",
+      "type": "string"
+    },
+    "women_owned": {
+      "default": false,
+      "description": "Majority women-owned",
+      "type": "boolean"
+    },
+    "worker_owned": {
+      "default": false,
+      "description": "Worker-owned co-op",
+      "type": "boolean"
     }
   },
   "required": [
     "org_name",
     "org_type"
   ],
+  "type": "object",
   "rls": {
     "create": {
       "user_condition": {
