@@ -26,7 +26,7 @@
           "with": {
             "function_name": "syncMemberProfileToGainiverse",
             "args": {
-              "member_id": "${ .trigger.id }"
+              "member_id": "${ .trigger.id }", "data_id": "${ .trigger.data.id }"
             }
           },
           "then": "end",

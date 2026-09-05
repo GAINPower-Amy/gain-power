@@ -26,7 +26,7 @@
           "with": {
             "function_name": "syncOrganizationToGainiverse",
             "args": {
-              "org_id": "${ .trigger.id }"
+              "org_id": "${ .trigger.id }", "data_id": "${ .trigger.data.id }"
             }
           },
           "then": "end",
