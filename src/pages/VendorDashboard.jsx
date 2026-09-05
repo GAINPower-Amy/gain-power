@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { useNavigate } from "react-router-dom";
@@ -14,6 +14,9 @@ import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import ReviewCard from "../components/reviews/ReviewCard";
+import MarketplaceTagPicker from "../components/marketplace/MarketplaceTagPicker";
+
+const CROSS_TAG_FAMILIES = ["provider_type", "delivery_type", "client_experience", "political_market", "geography", "constituency_expertise", "issue_expertise", "language_capability", "creative_format", "technology_function", "technology_integration", "engagement_model"];
 
 export default function VendorDashboard() {
   const navigate = useNavigate();
@@ -24,7 +27,7 @@ export default function VendorDashboard() {
   const [selectedRFP, setSelectedRFP] = useState(null);
   const [messagingRFP, setMessagingRFP] = useState(null);
   const [editingService, setEditingService] = useState(null);
-  const [serviceForm, setServiceForm] = useState({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" });
+  const [serviceForm, setServiceForm] = useState({ title: "", description: "", service_category_slug: "", capability_tag_slugs: [], marketplace_tag_slugs: [], pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active", taxonomy_version: "2026.2" });
 
   const handleSaveService = async () => {
     if (!serviceForm.title) return toast.error("Title is required");
@@ -45,7 +48,7 @@ export default function VendorDashboard() {
         toast.success("Service created");
       }
       setEditingService(null);
-      setServiceForm({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" });
+      setServiceForm({ title: "", description: "", service_category_slug: "", capability_tag_slugs: [], marketplace_tag_slugs: [], pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active", taxonomy_version: "2026.2" });
       refetchServices();
     } catch (e) {
       toast.error(e.message);
@@ -131,6 +134,24 @@ export default function VendorDashboard() {
     queryKey: ["provider-service-categories"],
     queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
+
+  const { data: capabilityTags = [] } = useQuery({
+    queryKey: ["provider-capability-tags", serviceForm.service_category_slug],
+    queryFn: () => base44.entities.MarketplaceTag.filter({ status: "active", tag_family: "capability", service_family_slug: serviceForm.service_category_slug }, "name", 500),
+    enabled: !!serviceForm.service_category_slug,
+  });
+
+  const { data: crossTags = [] } = useQuery({
+    queryKey: ["provider-cross-marketplace-tags"],
+    queryFn: async () => {
+      const groups = await Promise.all(CROSS_TAG_FAMILIES.map(tag_family =>
+        base44.entities.MarketplaceTag.filter({ status: "active", tag_family }, "name", 500)
+      ));
+      return groups.flat();
+    },
+  });
+
+  const applicableCrossTags = useMemo(() => crossTags.filter(tag => !tag.applies_to || tag.applies_to.includes("organization")), [crossTags]);
 
   const { data: inquiries = [], refetch: refetchInquiries } = useQuery({
     queryKey: ["service-inquiries", selectedOrg?.id],
@@ -501,7 +522,7 @@ export default function VendorDashboard() {
                     <CardTitle>My Services</CardTitle>
                     <CardDescription>Manage the services your organization offers</CardDescription>
                   </div>
-                  <Button onClick={() => { setEditingService({}); setServiceForm({ title: "", description: "", service_category_slug: "", pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active" }); }}>
+                  <Button onClick={() => { setEditingService({}); setServiceForm({ title: "", description: "", service_category_slug: "", capability_tag_slugs: [], marketplace_tag_slugs: [], pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active", taxonomy_version: "2026.2" }); }}>
                     <Plus className="w-4 h-4 mr-1" /> Add Service
                   </Button>
                 </CardHeader>
@@ -525,6 +546,20 @@ export default function VendorDashboard() {
                             ))}
                         </select>
                         <textarea placeholder="Describe what clients can hire you to do" className="w-full border rounded-md p-3 text-sm min-h-[100px] border-input" value={serviceForm.description} onChange={e => setServiceForm({...serviceForm, description: e.target.value})} />
+                        {serviceForm.service_category_slug && <MarketplaceTagPicker
+                          label="Capabilities"
+                          helpText="Choose the specific things a client can hire you to do. These are controlled terms tied to the selected service family."
+                          tags={capabilityTags}
+                          selected={serviceForm.capability_tag_slugs || []}
+                          onChange={capability_tag_slugs => setServiceForm({...serviceForm, capability_tag_slugs})}
+                        />}
+                        <MarketplaceTagPicker
+                          label="Marketplace expertise and attributes"
+                          helpText="Add only terms that accurately describe this offering, such as client experience, political market, constituency, issue, language, format, technology or engagement model."
+                          tags={applicableCrossTags}
+                          selected={serviceForm.marketplace_tag_slugs || []}
+                          onChange={marketplace_tag_slugs => setServiceForm({...serviceForm, marketplace_tag_slugs})}
+                        />
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                           <div>
                             <label className="text-xs font-medium mb-1 block">Pricing model</label>
