@@ -340,6 +340,11 @@ const AuthenticatedApp = () => {
             <DirectoryConsultants />
           </LayoutWrapper>
         } />
+        <Route path="/marketplace" element={
+          <LayoutWrapper currentPageName="DirectoryConsultants">
+            <DirectoryConsultants />
+          </LayoutWrapper>
+        } />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
