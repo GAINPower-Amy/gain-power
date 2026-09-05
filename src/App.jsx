@@ -124,6 +124,7 @@ import AdvisorDetail from './pages/AdvisorDetail';
 import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
+import FindYourLane from './pages/FindYourLane';
 import Deck from './pages/Deck';
 import OurStory from './pages/OurStory';
 import RecruiterDashboard from './pages/RecruiterDashboard';
@@ -303,6 +304,8 @@ const AuthenticatedApp = () => {
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
         <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
         <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
+        <Route path="/FindYourLane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
+        <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
         <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
         <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
