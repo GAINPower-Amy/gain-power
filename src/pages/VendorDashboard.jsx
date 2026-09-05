@@ -39,6 +39,9 @@ export default function VendorDashboard() {
         provider_org_id: selectedOrg.id,
         provider_name: selectedOrg.org_name,
         starting_price: serviceForm.starting_price === "" ? undefined : Number(serviceForm.starting_price),
+        capability_tag_slugs: serviceForm.capability_tag_slugs || [],
+        marketplace_tag_slugs: serviceForm.marketplace_tag_slugs || [],
+        taxonomy_version: "2026.2",
       };
       if (editingService?.id) {
         await base44.entities.ProviderService.update(editingService.id, payload);
