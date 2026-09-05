@@ -40,7 +40,8 @@ export default function ServicesHub() {
   const requestedMode = new URLSearchParams(window.location.search).get("mode");
   const [mode, setMode] = useState(PROVIDER_MODES.some(item => item.value === requestedMode) ? requestedMode : "organization");
   const [search, setSearch] = useState("");
-  const [category, setCategory] = useState("");
+  const [topCategory, setTopCategory] = useState("");
+  const [serviceFamily, setServiceFamily] = useState("");
   const [availability, setAvailability] = useState("");
   const [selectedTags, setSelectedTags] = useState([]);
   const [selectedIntro, setSelectedIntro] = useState(null);
@@ -98,6 +99,12 @@ export default function ServicesHub() {
     return grouped;
   }, [categories]);
 
+  const visibleServiceFamilies = useMemo(
+    () => (serviceFamiliesByParent.get(topCategory) || [])
+      .filter((item) => !item.applies_to || item.applies_to.includes(mode)),
+    [serviceFamiliesByParent, topCategory, mode]
+  );
+
   const tagMap = useMemo(() => new Map(marketplaceTags.map(tag => [tag.slug, tag])), [marketplaceTags]);
   const assignedTagSlugs = useMemo(() => new Set(services.flatMap(service => [
     ...(service.capability_tag_slugs || []),
@@ -131,12 +138,14 @@ export default function ServicesHub() {
     const q = search.trim().toLowerCase();
     return providers.map((entry) => {
       let matchingServices = entry.services;
-      if (category) matchingServices = matchingServices.filter((service) => {
-        if (service.service_category_slug === category) return true;
-        const selectedCategory = categoryMap.get(category);
-        const serviceCategory = categoryMap.get(service.service_category_slug);
-        return selectedCategory?.level === "marketplace_category" && serviceCategory?.parent_slug === category;
-      });
+      if (serviceFamily) {
+        matchingServices = matchingServices.filter((service) => service.service_category_slug === serviceFamily);
+      } else if (topCategory) {
+        matchingServices = matchingServices.filter((service) => {
+          if (service.service_category_slug === topCategory) return true;
+          return categoryMap.get(service.service_category_slug)?.parent_slug === topCategory;
+        });
+      }
       if (availability) matchingServices = matchingServices.filter((service) => service.availability_status === availability);
       if (selectedTags.length) matchingServices = matchingServices.filter(service => selectedTags.every(slug => serviceTags(service).includes(slug)));
       if (q) {
@@ -159,11 +168,12 @@ export default function ServicesHub() {
         const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
         return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
-  }, [providers, category, availability, selectedTags, search, categoryMap, tagMap]);
+  }, [providers, topCategory, serviceFamily, availability, selectedTags, search, categoryMap, tagMap]);
 
   const clearFilters = () => {
     setSearch("");
-    setCategory("");
+    setTopCategory("");
+    setServiceFamily("");
     setAvailability("");
     setSelectedTags([]);
   };
@@ -235,21 +245,38 @@ export default function ServicesHub() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
         <div className="bg-[#fbf7f1] border border-[#ded8cf] rounded-[22px] p-4 md:p-5 shadow-sm mb-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1fr_260px_220px] gap-3">
+          <div className="mb-4">
+            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40">Browse the taxonomy</p>
+            <p className="text-sm text-black/50 mt-1">Choose a marketplace category, narrow to a service family, then refine by capabilities and expertise.</p>
+          </div>
+          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_240px_260px_210px] gap-3">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
               <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${activeModeLabel.toLowerCase()} by service or expertise...`} className="w-full h-[50px] pl-11 pr-4 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30" />
             </div>
-            <select value={category} onChange={(e) => setCategory(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
-              <option value="">All service categories</option>
-              {topCategories.filter((item) => !item.applies_to || item.applies_to.includes(mode)).map((top) => (
-                <optgroup key={top.id} label={top.name}>
-                  <option value={top.slug}>All {top.name}</option>
-                  {(serviceFamiliesByParent.get(top.slug) || [])
-                    .filter((item) => !item.applies_to || item.applies_to.includes(mode))
-                    .map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
-                </optgroup>
-              ))}
+            <select
+              aria-label="Marketplace category"
+              value={topCategory}
+              onChange={(e) => {
+                setTopCategory(e.target.value);
+                setServiceFamily("");
+              }}
+              className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
+            >
+              <option value="">All categories</option>
+              {topCategories
+                .filter((item) => !item.applies_to || item.applies_to.includes(mode))
+                .map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
+            </select>
+            <select
+              aria-label="Service family"
+              value={serviceFamily}
+              onChange={(e) => setServiceFamily(e.target.value)}
+              disabled={!topCategory}
+              className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none disabled:bg-black/[0.03] disabled:text-black/35"
+            >
+              <option value="">{topCategory ? "All service families" : "Choose a category first"}</option>
+              {visibleServiceFamilies.map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
             </select>
             <select value={availability} onChange={(e) => setAvailability(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="">Any availability</option>
@@ -265,7 +292,7 @@ export default function ServicesHub() {
             onChange={setSelectedTags}
             maxVisible={24}
           /></div>}
-          {(search || category || availability || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+          {(search || topCategory || serviceFamily || availability || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
         <div className="flex items-center justify-between gap-4 mb-5">
