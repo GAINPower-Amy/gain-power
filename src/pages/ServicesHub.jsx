@@ -8,6 +8,9 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
+import MarketplaceTagPicker from "@/components/marketplace/MarketplaceTagPicker";
+
+const MARKETPLACE_TAG_FAMILIES = ["capability", "provider_type", "delivery_type", "professional_role", "client_experience", "political_market", "geography", "constituency_expertise", "issue_expertise", "language_capability", "creative_format", "technology_function", "technology_integration", "engagement_model"];
 
 const PROVIDER_MODES = [
   { value: "organization", label: "Consultants & Firms", icon: Building2 },
@@ -35,10 +38,12 @@ const PRICING_LABELS = {
 
 export default function ServicesHub() {
   const { user } = useAuth();
-  const [mode, setMode] = useState("organization");
+  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  const [mode, setMode] = useState(PROVIDER_MODES.some(item => item.value === requestedMode) ? requestedMode : "organization");
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("");
   const [availability, setAvailability] = useState("");
+  const [selectedTags, setSelectedTags] = useState([]);
   const [selectedIntro, setSelectedIntro] = useState(null);
 
   const { data: services = [], isLoading: servicesLoading } = useQuery({
@@ -49,6 +54,16 @@ export default function ServicesHub() {
   const { data: categories = [] } = useQuery({
     queryKey: ["marketplace-service-categories"],
     queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
+  });
+
+  const { data: marketplaceTags = [] } = useQuery({
+    queryKey: ["marketplace-controlled-tags"],
+    queryFn: async () => {
+      const groups = await Promise.all(MARKETPLACE_TAG_FAMILIES.map(tag_family =>
+        base44.entities.MarketplaceTag.filter({ status: "active", tag_family }, "name", 500)
+      ));
+      return groups.flat();
+    },
   });
 
   const { data: orgs = [] } = useQuery({
@@ -83,6 +98,14 @@ export default function ServicesHub() {
     return grouped;
   }, [categories]);
 
+  const tagMap = useMemo(() => new Map(marketplaceTags.map(tag => [tag.slug, tag])), [marketplaceTags]);
+  const assignedTagSlugs = useMemo(() => new Set(services.flatMap(service => [
+    ...(service.capability_tag_slugs || []),
+    ...(service.marketplace_tag_slugs || []),
+  ])), [services]);
+  const availableTags = useMemo(() => marketplaceTags.filter(tag => assignedTagSlugs.has(tag.slug) && (!tag.applies_to || tag.applies_to.includes(mode))), [marketplaceTags, assignedTagSlugs, mode]);
+  const serviceTags = service => [...(service.capability_tag_slugs || []), ...(service.marketplace_tag_slugs || [])];
+
   const providers = useMemo(() => {
     const grouped = new Map();
     services
@@ -115,6 +138,7 @@ export default function ServicesHub() {
         return selectedCategory?.level === "marketplace_category" && serviceCategory?.parent_slug === category;
       });
       if (availability) matchingServices = matchingServices.filter((service) => service.availability_status === availability);
+      if (selectedTags.length) matchingServices = matchingServices.filter(service => selectedTags.every(slug => serviceTags(service).includes(slug)));
       if (q) {
         matchingServices = matchingServices.filter((service) => {
           const serviceCategory = categoryMap.get(service.service_category_slug);
@@ -124,7 +148,8 @@ export default function ServicesHub() {
             service.description?.toLowerCase().includes(q) ||
             categoryName.toLowerCase().includes(q) ||
             parentCategoryName.toLowerCase().includes(q) ||
-            service.provider_name?.toLowerCase().includes(q);
+            service.provider_name?.toLowerCase().includes(q) ||
+            serviceTags(service).some(slug => tagMap.get(slug)?.name?.toLowerCase().includes(q));
         });
       }
       return { ...entry, matchingServices };
@@ -134,12 +159,13 @@ export default function ServicesHub() {
         const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
         return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
-  }, [providers, category, availability, search, categoryMap]);
+  }, [providers, category, availability, selectedTags, search, categoryMap, tagMap]);
 
   const clearFilters = () => {
     setSearch("");
     setCategory("");
     setAvailability("");
+    setSelectedTags([]);
   };
 
   const getProviderMeta = (entry) => {
@@ -231,7 +257,15 @@ export default function ServicesHub() {
               <option value="limited">Limited availability</option>
             </select>
           </div>
-          {(search || category || availability) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+          {availableTags.length > 0 && <div className="mt-4"><MarketplaceTagPicker
+            label="Refine by capability or expertise"
+            helpText="Only tags currently attached to active marketplace services are shown."
+            tags={availableTags}
+            selected={selectedTags}
+            onChange={setSelectedTags}
+            maxVisible={24}
+          /></div>}
+          {(search || category || availability || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
         <div className="flex items-center justify-between gap-4 mb-5">
