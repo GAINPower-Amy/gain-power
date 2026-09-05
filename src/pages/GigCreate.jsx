@@ -13,7 +13,7 @@ const EMPTY_GIG = {
   title: '',
   category: '',
   description: '',
-  tags: [],
+  marketplace_tag_slugs: [],
   packages: [
     { name: 'Basic', description: '', price: 50, delivery_days: 3, revisions: '1' },
     { name: 'Standard', description: '', price: 100, delivery_days: 5, revisions: '2' },
@@ -79,7 +79,7 @@ export default function GigCreate() {
             title: g.title || '',
             category: g.category || '',
             description: g.description || '',
-            tags: g.tags || [],
+            marketplace_tag_slugs: g.marketplace_tag_slugs || g.tags || [],
             packages: g.packages?.length ? g.packages : EMPTY_GIG.packages,
             gallery_images: g.gallery_images || [],
             faq: g.faq || []
@@ -142,7 +142,8 @@ export default function GigCreate() {
         seller_headshot: profile?.headshot || '',
         seller_title: profile?.current_title || '',
         slug: editId ? form.slug || generateSlug(form.title) : generateSlug(form.title),
-        status
+        status,
+        taxonomy_version: '2026.2'
       };
       if (editId) {
         await base44.entities.Gig.update(editId, payload);
@@ -214,8 +215,8 @@ export default function GigCreate() {
           label="Capabilities and expertise"
           helpText={form.category ? "Choose from GAIN Power’s controlled marketplace vocabulary. Free-form tags are no longer accepted." : "Select a service category first to see its capabilities."}
           tags={availableGigTags}
-          selected={form.tags || []}
-          onChange={tags => update('tags', tags)}
+          selected={form.marketplace_tag_slugs || []}
+          onChange={marketplace_tag_slugs => update('marketplace_tag_slugs', marketplace_tag_slugs)}
         />
       </div>
 
