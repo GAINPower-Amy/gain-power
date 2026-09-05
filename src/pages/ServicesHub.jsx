@@ -330,6 +330,9 @@ export default function ServicesHub() {
                               {service.pricing_model && <span className="text-[10px] text-black/40 shrink-0">{PRICING_LABELS[service.pricing_model] || service.pricing_model}</span>}
                             </div>
                             {service.description && <p className="text-xs text-black/50 mt-2 line-clamp-2 leading-relaxed">{service.description}</p>}
+                            {serviceTags(service).length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">
+                              {serviceTags(service).slice(0, 4).map(slug => <span key={slug} className="rounded-full bg-[#eef3ff] text-[#144fd9] px-2 py-0.5 text-[10px]">{tagMap.get(slug)?.name || slug}</span>)}
+                            </div>}
                           </div>
                         ))}
                       </div>
