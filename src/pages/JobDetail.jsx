@@ -220,27 +220,63 @@ export default function JobDetail() {
         imageAlt={job.share_image_alt || job.title}
       />
       <script type="application/ld+json">
-        {JSON.stringify({
-          "@context": "https://schema.org/",
-          "@type": "JobPosting",
-          "title": job.title,
-          "description": job.description || job.job_requirements || job.title,
-          "datePosted": job.published_at || job.created_date,
-          "validThrough": job.expires_at || moment(job.published_at || job.created_date).add(6, 'months').toISOString(),
-          "hiringOrganization": {
-            "@type": "Organization",
-            "name": job.org_name,
-            "logo": job.org_logo
-          },
-          "jobLocation": {
-            "@type": "Place",
-            "address": {
-              "@type": "PostalAddress",
-              "addressLocality": job.location_text || "Remote"
-            }
-          },
-          "jobLocationType": job.location_type === 'remote' ? 'TELECOMMUTE' : undefined
-        })}
+        {JSON.stringify((() => {
+          const parseMoney = (v) => {
+            if (v === null || v === undefined) return null;
+            const n = Number(String(v).replace(/[^0-9.]/g, ""));
+            return isNaN(n) || n <= 0 ? null : n;
+          };
+          const salMin = parseMoney(job.salary_range_from);
+          const salMax = parseMoney(job.salary_range_to);
+          const payUnit = /hour/i.test(job.pay_type || "") ? "HOUR" : /month/i.test(job.pay_type || "") ? "MONTH" : /week/i.test(job.pay_type || "") ? "WEEK" : /day/i.test(job.pay_type || "") ? "DAY" : "YEAR";
+          const EMP_MAP = { full_time: "FULL_TIME", part_time: "PART_TIME", contract: "CONTRACTOR", fellowship: "OTHER", intern: "INTERN" };
+          const ld = {
+            "@context": "https://schema.org/",
+            "@type": "JobPosting",
+            "title": job.title,
+            "description": job.description || job.job_requirements || job.title,
+            "datePosted": job.published_at || job.created_date,
+            "validThrough": job.expires_at || moment(job.published_at || job.created_date).add(6, 'months').toISOString(),
+            "identifier": {
+              "@type": "PropertyValue",
+              "name": job.org_name || "GAIN Power",
+              "value": job.external_id || job.id
+            },
+            "hiringOrganization": {
+              "@type": "Organization",
+              "name": job.use_different_company_name && job.custom_company_name ? job.custom_company_name : job.org_name,
+              "logo": job.org_logo
+            },
+            "directApply": !!(job.allow_online_applications || !job.external_url)
+          };
+          if (EMP_MAP[job.employment_type]) ld.employmentType = EMP_MAP[job.employment_type];
+          if (salMin || salMax) {
+            ld.baseSalary = {
+              "@type": "MonetaryAmount",
+              "currency": "USD",
+              "value": {
+                "@type": "QuantitativeValue",
+                ...(salMin ? { minValue: salMin } : {}),
+                ...(salMax ? { maxValue: salMax } : {}),
+                "unitText": payUnit
+              }
+            };
+          }
+          if (job.location_type === "remote") {
+            ld.jobLocationType = "TELECOMMUTE";
+            ld.applicantLocationRequirements = { "@type": "Country", "name": "USA" };
+          } else {
+            ld.jobLocation = {
+              "@type": "Place",
+              "address": {
+                "@type": "PostalAddress",
+                "addressLocality": job.location_text || "United States",
+                "addressCountry": "US"
+              }
+            };
+          }
+          return ld;
+        })())}
       </script>
       <Link to={createPageUrl("Jobs")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
