@@ -6,7 +6,6 @@ import { useAuth } from '@/lib/AuthContext';
 import GigCard from '@/components/gigs/GigCard';
 import { useQuery } from '@tanstack/react-query';
 
-const GIG_TAG_FAMILIES = ['capability', 'professional_role', 'client_experience', 'political_market', 'geography', 'constituency_expertise', 'issue_expertise', 'language_capability', 'creative_format', 'technology_function', 'technology_integration', 'engagement_model'];
 
 export default function GigMarketplace() {
   const { user } = useAuth();
@@ -24,14 +23,12 @@ export default function GigMarketplace() {
     () => new Map(serviceCategories.map(item => [item.slug, item])),
     [serviceCategories]
   );
+  const referencedTagSlugs = useMemo(() => [...new Set(gigs.flatMap(gig => gig.tags || []))], [gigs]);
   const { data: marketplaceTags = [] } = useQuery({
-    queryKey: ['gig-marketplace-tags'],
-    queryFn: async () => {
-      const groups = await Promise.all(GIG_TAG_FAMILIES.map(tag_family =>
-        base44.entities.MarketplaceTag.filter({ status: 'active', tag_family }, 'name', 500)
-      ));
-      return groups.flat();
-    },
+    queryKey: ['gig-marketplace-tags', referencedTagSlugs.join('|')],
+    queryFn: () => referencedTagSlugs.length
+      ? base44.entities.MarketplaceTag.filter({ status: 'active', slug: { $in: referencedTagSlugs } }, 'name', 500)
+      : [],
   });
   const tagMap = useMemo(() => new Map(marketplaceTags.map(tag => [tag.slug, tag])), [marketplaceTags]);
   const topCategories = useMemo(
