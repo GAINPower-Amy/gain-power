@@ -1,20 +1,12 @@
 {
-  "generated_at": "2026-09-04T04:17:18.106Z",
+  "generated_at": "2026-09-05T17:31:25.649Z",
   "mode": "changed",
-  "scanned_files": 1,
+  "scanned_files": 0,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1,
+    "HIGH": 0,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": [
-    {
-      "severity": "HIGH",
-      "file": "src/pages/AdminAgentControlCenter.jsx",
-      "line": 49,
-      "message": "Update operation: verify ownership/org authorization and protected fields.",
-      "rule": "UPDATE_REVIEW"
-    }
-  ]
+  "findings": []
 }
