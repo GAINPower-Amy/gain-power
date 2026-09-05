@@ -5,6 +5,9 @@ import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
+import MarketplaceTagPicker from '@/components/marketplace/MarketplaceTagPicker';
+
+const GIG_CROSS_TAG_FAMILIES = ['professional_role', 'client_experience', 'political_market', 'geography', 'constituency_expertise', 'issue_expertise', 'language_capability', 'creative_format', 'technology_function', 'technology_integration', 'engagement_model'];
 
 const EMPTY_GIG = {
   title: '',
@@ -24,7 +27,6 @@ export default function GigCreate() {
   const { user } = useAuth();
   const navigate = useNavigate();
   const [form, setForm] = useState(EMPTY_GIG);
-  const [tagInput, setTagInput] = useState('');
   const [uploading, setUploading] = useState(false);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState('');
@@ -47,6 +49,23 @@ export default function GigCreate() {
     });
     return grouped;
   }, [serviceCategories]);
+
+  const { data: capabilityTags = [] } = useQuery({
+    queryKey: ['gig-capability-tags', form.category],
+    queryFn: () => base44.entities.MarketplaceTag.filter({ status: 'active', tag_family: 'capability', service_family_slug: form.category }, 'name', 500),
+    enabled: !!form.category,
+  });
+
+  const { data: crossTags = [] } = useQuery({
+    queryKey: ['gig-cross-marketplace-tags'],
+    queryFn: async () => {
+      const groups = await Promise.all(GIG_CROSS_TAG_FAMILIES.map(tag_family =>
+        base44.entities.MarketplaceTag.filter({ status: 'active', tag_family }, 'name', 500)
+      ));
+      return groups.flat().filter(tag => !tag.applies_to || tag.applies_to.includes('gig'));
+    },
+  });
+  const availableGigTags = useMemo(() => [...capabilityTags, ...crossTags], [capabilityTags, crossTags]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -77,13 +96,6 @@ export default function GigCreate() {
       packages: prev.packages.map((p, idx) => idx === i ? { ...p, [field]: value } : p)
     }));
   };
-  const addTag = () => {
-    const t = tagInput.trim();
-    if (t && !form.tags.includes(t)) update('tags', [...form.tags, t]);
-    setTagInput('');
-  };
-  const removeTag = (t) => update('tags', form.tags.filter(x => x !== t));
-
   const handleUpload = async (e) => {
     const files = Array.from(e.target.files);
     if (!files.length) return;
@@ -196,27 +208,15 @@ export default function GigCreate() {
         />
       </div>
 
-      {/* Tags */}
+      {/* Controlled taxonomy tags */}
       <div className="mb-6">
-        <label className="text-sm font-semibold mb-2 block">Tags</label>
-        <div className="flex gap-2 mb-2">
-          <input
-            value={tagInput}
-            onChange={e => setTagInput(e.target.value)}
-            onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addTag(); } }}
-            placeholder="Type a tag and press Enter..."
-            className="flex-1 border border-black/10 rounded-lg px-4 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#12ccf7]"
-          />
-          <Button onClick={addTag} variant="outline" size="icon"><Plus className="w-4 h-4" /></Button>
-        </div>
-        <div className="flex flex-wrap gap-2">
-          {form.tags.map(t => (
-            <span key={t} className="bg-black/5 text-black/60 px-3 py-1 rounded-full text-xs font-medium flex items-center gap-1">
-              {t}
-              <button onClick={() => removeTag(t)}><X className="w-3 h-3" /></button>
-            </span>
-          ))}
-        </div>
+        <MarketplaceTagPicker
+          label="Capabilities and expertise"
+          helpText={form.category ? "Choose from GAIN Power’s controlled marketplace vocabulary. Free-form tags are no longer accepted." : "Select a service category first to see its capabilities."}
+          tags={availableGigTags}
+          selected={form.tags || []}
+          onChange={tags => update('tags', tags)}
+        />
       </div>
 
       {/* Gallery */}
