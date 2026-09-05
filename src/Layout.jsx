@@ -26,69 +26,57 @@ import {
 
 const NAV_ITEMS = [
   {
-    label: "Careers",
+    label: "Jobs & Careers",
     children: [
-      { label: "Find Jobs", path: "/Jobs" },
+      { label: "Find Jobs", path: "/jobs" },
       { label: "Career Center", path: "/CareersHub" },
       { label: "AI Career Agent", path: "/CareerAgent" },
       { label: "Interview Simulator", path: "/InterviewSimulator" },
-      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
       { label: "AI Resume Review", path: "/ResumeReview" },
+      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
       { label: "Career Path", path: "/CareerPath" }
-    ]
-  },
-  {
-    label: "Consultants",
-    children: [
-      { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
-      { label: "Browse Services", path: "/ServicesHub" }
     ]
   },
   {
     label: "Organizations",
     children: [
-      { label: "All Organizations", path: "/Directory" },
-      { label: "Nonprofits, PACs & Party Committees", path: "/DirectoryNonprofits" },
-      { label: "Candidate Campaigns", path: "/DirectoryCampaigns" }
+      { label: "All Organizations", path: "/directory" },
+      { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
+      { label: "Nonprofits, PACs & Committees", path: "/DirectoryNonprofits" },
+      { label: "Candidate Campaigns", path: "/DirectoryCampaigns" },
+      { label: "Services Marketplace", path: "/ServicesHub" },
+      { label: "Compare Consultants", path: "/ConsultantCompare" }
     ]
   },
   {
     label: "Community",
     children: [
       { label: "Activity Feed", path: "/ActivityFeed" },
-      { label: "People", path: "/People" },
-      { label: "Advisors", path: "/People?tab=advisors" },
-      { label: "Events", path: "/Events" },
+      { label: "People", path: "/people" },
+      { label: "Advisors", path: "/people?tab=advisors" },
+      { label: "Events", path: "/events" },
       { label: "Ecosystem Map", path: "/EcosystemMap" }
     ]
   },
   {
-    label: "Learning",
+    label: "Learn",
     children: [
-      { label: "Thought Leadership", path: "/ThoughtLeadership" },
+      { label: "Thought Leadership", path: "/thought-leadership" },
       { label: "Video Hub & Masterclasses", path: "/VideoHub" },
       { label: "Trainings", path: "/LearningDashboard" },
-      { label: "Resources Hub", path: "/Resources" }
-    ]
-  },
-  {
-    label: "Newsletters",
-    children: [
+      { label: "Resources Hub", path: "/resources" },
       { label: "Democracy Activists News", path: "/DemocracyActivistsNews" },
-      { label: "GAIN Power Newsletter", path: "https://gainpower.substack.com" },
-      { label: "JobsThatAreLeft", path: "https://www.jobsthatareleft.org" },
-      { label: "RootsCamp", path: "https://www.rootscamp.com" },
-      { label: "ConsultantClass", path: "https://consultantclass.substack.com" },
-      { label: "Democracy University", path: "https://democracyuniversity.substack.com" }
+      { label: "GAIN Power Newsletter ↗", path: "https://gainpower.substack.com" }
     ]
   },
   {
     label: "About",
     children: [
       { label: "Our Story", path: "/our-story" },
-      { label: "About GAIN Power", path: "/About" },
+      { label: "About GAIN Power", path: "/about" },
+      { label: "Pricing & Plans", path: "/pricing" },
       { label: "Help Center", path: "/Help" },
-      { label: "Contact Us", path: "/Contact" },
+      { label: "Contact Us", path: "/contact" },
       { label: "Pitch Deck", path: "/deck" }
     ]
   }
@@ -258,7 +246,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Right Side */}
             <div className="flex items-center gap-1.5">
               <ThemeToggle />
-              <Link to="/Join" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
+              <Link to="/waitlist" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
                 Join
               </Link>
               <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#bffa30]/90 transition-colors shrink-0">
@@ -609,10 +597,10 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Explore</h4>
               <div className="space-y-2">
-                <Link to="/DirectoryConsultants" className="block text-sm text-white/50 hover:text-white">Pages</Link>
-                <Link to="/Jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
-                <Link to="/Events" className="block text-sm text-white/50 hover:text-white">Events</Link>
-                <Link to="/Posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
+                <Link to="/directory" className="block text-sm text-white/50 hover:text-white">Organizations</Link>
+                <Link to="/jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
+                <Link to="/events" className="block text-sm text-white/50 hover:text-white">Events</Link>
+                <Link to="/posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
                 <Link to="/ServicesHub" className="block text-sm text-white/50 hover:text-white">Services Marketplace</Link>
               </div>
             </div>
@@ -631,19 +619,19 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
                 <Link to="/JobProducts" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
                 <Link to="/DirectoryConsultants" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
-                <Link to="/People" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
+                <Link to="/people" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
             </div>
             <div>
               <h4 className="font-semibold text-sm mb-3">Organization</h4>
               <div className="space-y-2">
-                <Link to="/About" className="block text-sm text-white/50 hover:text-white">About</Link>
+                <Link to="/about" className="block text-sm text-white/50 hover:text-white">About</Link>
                 <Link to="/WhyListYourOrg" className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
-                <Link to="/Contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
-                <Link to="/Pricing" className="block text-sm text-white/50 hover:text-white">Pricing</Link>
+                <Link to="/contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
+                <Link to="/pricing" className="block text-sm text-white/50 hover:text-white">Pricing</Link>
                 <Link to="/RateSheet" className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
-                <Link to="/Join" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
+                <Link to="/waitlist" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
                 <Link to="/FunderPlan2026" className="block text-sm text-white/50 hover:text-white">Prospectus (Private)</Link>
               </div>
             </div>
