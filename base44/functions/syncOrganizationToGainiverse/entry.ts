@@ -16,7 +16,7 @@ export default async function(req: Request) {
   const base44 = createClientFromRequest(req);
   try {
     const body = await req.json().catch(() => ({}));
-    const orgId = clean(body.org_id, 200);
+    const orgId = clean(body.org_id, 200) || clean(body.data_id, 200);
     if (!orgId) return Response.json({ error: "org_id_required" }, { status: 400 });
     const org = await base44.asServiceRole.entities.Organization.get(orgId);
     if (!org) return Response.json({ error: "org_not_found" }, { status: 404 });
