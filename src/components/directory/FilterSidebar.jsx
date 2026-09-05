@@ -195,9 +195,6 @@ export default function FilterSidebar({
         {programTacticFocus.length > 0 && (
           <FilterSection title="How They Work" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
         )}
-        {tactics.length > 0 && (
-          <FilterSection title="Engagement Tactics" items={tactics} selected={selectedTactics} onToggle={onTacticChange} />
-        )}
 
         {/* Geography */}
         {geographyScopes.length > 0 && (
@@ -230,18 +227,6 @@ export default function FilterSidebar({
         {/* Legal Structure */}
         {legalStructures && legalStructures.length > 0 && (
           <FilterSection title="Legal Structure" items={legalStructures} selected={selectedLegalStructures} onToggle={onLegalStructureChange} />
-        )}
-
-        {/* Location Filter */}
-        {locations.length > 0 && (
-          <>
-            <FilterSection title="Location" items={displayedLocations} selected={selectedLocations} onToggle={onLocationChange} />
-            {locations.length > 5 && !showAllLocations && (
-              <button onClick={() => setShowAllLocations(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors">
-                Show {locations.length - 5} more locations...
-              </button>
-            )}
-          </>
         )}
 
         {/* States Served */}
