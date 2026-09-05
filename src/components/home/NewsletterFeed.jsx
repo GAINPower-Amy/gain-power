@@ -5,9 +5,11 @@ import { ArrowRight, ExternalLink } from "lucide-react";
 import { format } from "date-fns";
 
 const NEWSLETTER_META = {
+  gainpower: { accent: "#144fd9", label: "GAIN Power" },
   jobs: { accent: "#12ccf7", label: "Jobs That Are Left" },
-  rootscamp: { accent: "#22b370", label: "RootsCamp" },
+  democracyuniversity: { accent: "#00bf63", label: "Democracy University" },
   consultantclass: { accent: "#eb00b0", label: "Consultant Class" },
+  rootscamp: { accent: "#bffa30", label: "RootsCamp" },
 };
 
 function NewsletterPostCard({ item, accent, sourceName }) {

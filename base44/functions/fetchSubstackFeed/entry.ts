@@ -2,6 +2,13 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
 
 const FEEDS = [
   {
+    key: "gainpower",
+    name: "GAIN Power",
+    url: "https://gainpower.substack.com/feed",
+    color: "#144fd9",
+    homeUrl: "https://gainpower.substack.com",
+  },
+  {
     key: "jobs",
     name: "Jobs That Are Left",
     url: "https://www.jobsthatareleft.org/feed",
@@ -9,11 +16,11 @@ const FEEDS = [
     homeUrl: "https://www.jobsthatareleft.org",
   },
   {
-    key: "rootscamp",
-    name: "RootsCamp",
-    url: "https://www.rootscamp.com/feed",
-    color: "#bffa30",
-    homeUrl: "https://www.rootscamp.com",
+    key: "democracyuniversity",
+    name: "Democracy University",
+    url: "https://democracyuniversity.substack.com/feed",
+    color: "#00bf63",
+    homeUrl: "https://democracyuniversity.substack.com",
   },
   {
     key: "consultantclass",
@@ -21,6 +28,13 @@ const FEEDS = [
     url: "https://consultantclass.substack.com/feed",
     color: "#eb00b0",
     homeUrl: "https://consultantclass.substack.com",
+  },
+  {
+    key: "rootscamp",
+    name: "RootsCamp",
+    url: "https://www.rootscamp.com/feed",
+    color: "#bffa30",
+    homeUrl: "https://www.rootscamp.com",
   },
 ];
 
