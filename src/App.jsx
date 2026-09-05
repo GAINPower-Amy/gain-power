@@ -106,8 +106,7 @@ import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
-import FunderPlan from './pages/FunderPlan';
-import FunderSummary from './pages/FunderSummary';
+
 import AdminBadges from './pages/AdminBadges';
 import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
@@ -146,7 +145,7 @@ import ConsultantsHub from './pages/ConsultantsHub';
 import OrgsHub from './pages/OrgsHub';
 import CommunityHub from './pages/CommunityHub';
 import Roadmap from './pages/Roadmap';
-import Prospectus from './pages/Prospectus';
+
 
 const { Pages, Layout, mainPage } = pagesConfig;
 const mainPageKey = mainPage ?? Object.keys(Pages)[0];
@@ -265,7 +264,7 @@ const AuthenticatedApp = () => {
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
       <Route path="/code-of-conduct" element={<LayoutWrapper currentPageName="CodeOfConduct"><CodeOfConduct /></LayoutWrapper>} />
-      <Route path="/funder-summary" element={<FunderSummary />} />
+
       <Route path="/nda" element={<LayoutWrapper currentPageName="NDA"><NDA /></LayoutWrapper>} />
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
@@ -295,8 +294,7 @@ const AuthenticatedApp = () => {
         <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
         <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
         <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
-        <Route path="/Prospectus" element={<Prospectus />} />
-        <Route path="/prospectus" element={<Prospectus />} />
+
         <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
@@ -626,11 +624,7 @@ const AuthenticatedApp = () => {
             <ResumeReview />
           </LayoutWrapper>
         } />
-        <Route path="/FunderPlan2026" element={
-          <LayoutWrapper currentPageName="FunderPlan2026">
-            <FunderPlan />
-          </LayoutWrapper>
-        } />
+
         <Route path="/Analytics" element={
           <LayoutWrapper currentPageName="Analytics">
             <Analytics />
