@@ -104,7 +104,6 @@ import GettingStarted from './pages/GettingStarted';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
-import AdminAgentControlCenter from './pages/AdminAgentControlCenter';
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
 import FunderPlan from './pages/FunderPlan';
@@ -686,12 +685,6 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminDashboard /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/AdminAgentControlCenter" element={
-          <LayoutWrapper currentPageName="AdminAgentControlCenter">
-            <AdminOnly><AdminAgentControlCenter /></AdminOnly>
-          </LayoutWrapper>
-        } />
-
         <Route path="/AdminJobOrders" element={
           <LayoutWrapper currentPageName="AdminJobOrders">
             <AdminOnly><AdminJobOrders /></AdminOnly>
