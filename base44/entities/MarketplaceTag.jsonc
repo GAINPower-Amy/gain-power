@@ -25,8 +25,17 @@
         "creative_format",
         "technology_function",
         "technology_integration",
-        "engagement_model"
+        "engagement_model",
+        "job_function",
+        "employer_type",
+        "career_level",
+        "employment_rhythm",
+        "career_world"
       ]
+    },
+    "democracy_pillar": {
+      "type": "string",
+      "description": "For career_world tags: which pillar of democracy this world belongs to (Political Parties & Campaigns, Government, Civil Society, The Fourth Estate, Business)"
     },
     "service_category_slug": {
       "type": "string",
