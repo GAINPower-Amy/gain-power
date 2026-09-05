@@ -61,10 +61,7 @@ const NAV_ITEMS = [
     label: "Learn",
     children: [
       { label: "Thought Leadership", path: "/thought-leadership" },
-      { label: "Video Hub & Masterclasses", path: "/VideoHub" },
-      { label: "Trainings", path: "/LearningDashboard" },
       { label: "Resources Hub", path: "/resources" },
-      { label: "Democracy Activists News", path: "/DemocracyActivistsNews" },
       { label: "GAIN Power Newsletter ↗", path: "https://gainpower.substack.com" }
     ]
   },
