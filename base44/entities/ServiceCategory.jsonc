@@ -36,7 +36,7 @@
     },
     "taxonomy_version": {
       "type": "string",
-      "default": "2026.1"
+      "default": "2026.2"
     },
     "description": {
       "type": "string"
