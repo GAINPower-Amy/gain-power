@@ -10,7 +10,6 @@ import { Badge } from "@/components/ui/badge";
 import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
 import MarketplaceTagPicker from "@/components/marketplace/MarketplaceTagPicker";
 
-const MARKETPLACE_TAG_FAMILIES = ["capability", "provider_type", "delivery_type", "professional_role", "client_experience", "political_market", "geography", "constituency_expertise", "issue_expertise", "language_capability", "creative_format", "technology_function", "technology_integration", "engagement_model"];
 
 const PROVIDER_MODES = [
   { value: "organization", label: "Consultants & Firms", icon: Building2 },
@@ -56,14 +55,15 @@ export default function ServicesHub() {
     queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
 
+  const referencedTagSlugs = useMemo(() => [...new Set(services.flatMap(service => [
+    ...(service.capability_tag_slugs || []),
+    ...(service.marketplace_tag_slugs || []),
+  ]))], [services]);
   const { data: marketplaceTags = [] } = useQuery({
-    queryKey: ["marketplace-controlled-tags"],
-    queryFn: async () => {
-      const groups = await Promise.all(MARKETPLACE_TAG_FAMILIES.map(tag_family =>
-        base44.entities.MarketplaceTag.filter({ status: "active", tag_family }, "name", 500)
-      ));
-      return groups.flat();
-    },
+    queryKey: ["marketplace-controlled-tags", referencedTagSlugs.join("|")],
+    queryFn: () => referencedTagSlugs.length
+      ? base44.entities.MarketplaceTag.filter({ status: "active", slug: { $in: referencedTagSlugs } }, "name", 500)
+      : [],
   });
 
   const { data: orgs = [] } = useQuery({
