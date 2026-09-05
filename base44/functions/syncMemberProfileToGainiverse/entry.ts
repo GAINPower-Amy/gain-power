@@ -32,7 +32,7 @@ export default async function(req: Request) {
   const base44 = createClientFromRequest(req);
   try {
     const body = await req.json().catch(() => ({}));
-    const memberId = clean(body.member_id, 200);
+    const memberId = clean(body.member_id, 200) || clean(body.data_id, 200);
     if (!memberId) return Response.json({ error: "member_id_required" }, { status: 400 });
 
     const profile = await base44.asServiceRole.entities.MemberProfile.get(memberId);
