@@ -137,17 +137,40 @@ export default function Jobs() {
     return Array.from(tags).sort().map(t => ({ value: t, label: t }));
   }, [internalJobs]);
 
+  // Governed vocabulary from the GAIN Power Career Taxonomy 2026.2 (MarketplaceTag families).
+  // Filter options come from the taxonomy first; values found on posted jobs that aren't in the
+  // taxonomy yet are appended so legacy posts stay filterable.
+  const { data: careerTags = [] } = useQuery({
+    queryKey: ["career-taxonomy-tags"],
+    queryFn: () => publicList("MarketplaceTag", { taxonomy_version: "2026.2", status: "active" }, "sort_order", 200),
+    staleTime: 300000,
+  });
+
+  const tagsByFamily = useMemo(() => {
+    const fam = {};
+    careerTags.forEach(t => {
+      if (!fam[t.tag_family]) fam[t.tag_family] = [];
+      fam[t.tag_family].push(t);
+    });
+    Object.values(fam).forEach(list => list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)));
+    return fam;
+  }, [careerTags]);
+
   const allJobFunctions = useMemo(() => {
-    const fns = new Set();
-    internalJobs.forEach(j => j.job_function && fns.add(j.job_function));
-    return Array.from(fns).sort().map(f => ({ value: f, label: f }));
-  }, [internalJobs]);
+    const canonical = (tagsByFamily.job_function || []).map(t => ({ value: t.name, label: t.name }));
+    const known = new Set(canonical.map(o => o.value));
+    const legacy = new Set();
+    internalJobs.forEach(j => j.job_function && !known.has(j.job_function) && legacy.add(j.job_function));
+    return [...canonical, ...Array.from(legacy).sort().map(f => ({ value: f, label: f }))];
+  }, [tagsByFamily, internalJobs]);
 
   const allOrgTypes = useMemo(() => {
-    const orgs = new Set();
-    internalJobs.forEach(j => j.organization_type && orgs.add(j.organization_type));
-    return Array.from(orgs).sort().map(o => ({ value: o, label: o }));
-  }, [internalJobs]);
+    const canonical = (tagsByFamily.employer_type || []).map(t => ({ value: t.name, label: t.name }));
+    const known = new Set(canonical.map(o => o.value));
+    const legacy = new Set();
+    internalJobs.forEach(j => j.organization_type && !known.has(j.organization_type) && legacy.add(j.organization_type));
+    return [...canonical, ...Array.from(legacy).sort().map(o => ({ value: o, label: o }))];
+  }, [tagsByFamily, internalJobs]);
 
   const locationOptions = [
     { value: "remote", label: "Remote" },
