@@ -250,7 +250,7 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Political Marketplace</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
-                  Hire consultants and services.
+                  Consultants, products and services, tools, technology, vendors.
                 </p>
                 <Link to="/DirectoryConsultants" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                   Browse Services
