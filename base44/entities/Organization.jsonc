@@ -438,6 +438,10 @@
       "description": "Does this org make direct contributions to candidates?",
       "type": "boolean"
     },
+    "ein": {
+      "description": "IRS Employer Identification Number (digits only; permanent join key for verification)",
+      "type": "string"
+    },
     "election_cycles": {
       "description": "Which types of elections this org participates in",
       "items": {
@@ -1309,6 +1313,34 @@
         }
       }
     },
+    "verification_checked_at": {
+      "description": "When verification data was last checked against the external source",
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "verification_source": {
+      "description": "External source used to verify this organization",
+      "enum": [
+        "propublica_irs",
+        "fec",
+        "manual"
+      ],
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
     "verification_status": {
       "default": "unverified",
       "description": "Admin verification status",
@@ -1337,6 +1369,17 @@
           }
         }
       }
+    },
+    "verified_legal_structure": {
+      "description": "Legal structure per IRS/ProPublica or FEC records; may differ from self-reported legal_structure",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
     },
     "veteran_owned": {
       "default": false,
