@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound } from "lucide-react";
+import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/AuthContext";
@@ -304,8 +304,12 @@ export default function Apply() {
                   </div>
                 ) : (
                   <>
-                    <div className="flex items-center gap-2 rounded-xl border border-green-400/20 bg-green-400/10 px-4 py-3 mb-5 text-xs text-green-200">
+                    <div className="flex items-center gap-2 rounded-xl border border-green-400/20 bg-green-400/10 px-4 py-3 mb-4 text-xs text-green-200">
                       <CheckCircle2 className="w-4 h-4" /> Personal profile ready — now add the organization you represent.
+                    </div>
+                    <div className="flex items-start gap-2 rounded-xl border border-amber-400/25 bg-amber-400/10 px-4 py-3 mb-5 text-xs text-amber-200">
+                      <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
+                      <span>New organizations require <strong className="text-amber-100">GAIN Power admin approval</strong> before appearing in the public directory or marketplace. You'll be able to edit your profile while it's pending review.</span>
                     </div>
                     <form onSubmit={handleOrgSubmit} className="space-y-4">
                       <div>
