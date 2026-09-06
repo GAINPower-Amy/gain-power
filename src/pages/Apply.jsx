@@ -13,6 +13,26 @@ const PERKS = [
   { icon: Zap, label: "GAIN Exchange", desc: "Offer mentorship or find collaborators in your field" },
 ];
 
+const MARKETPLACE_TYPES = [
+  ["political_consulting", "Consulting Firm / Agency"],
+  ["tech_data_vendor", "Technology Company / Platform"],
+  ["creative_media_vendor", "Creative / Media Company"],
+  ["legal_compliance_accounting", "Legal / Compliance / Accounting Firm"],
+  ["fundraising_vendor", "Fundraising Firm / Consultancy"],
+  ["field_organizing_vendor", "Field / Organizing Firm"],
+  ["training_coaching", "Training / Leadership Organization"],
+];
+
+const DIRECTORY_TYPES = [
+  ["nonprofit_advocacy", "Nonprofit / Advocacy Organization"],
+  ["party_committee", "Party / Party Committee"],
+  ["pac_super_pac", "PAC / Super PAC"],
+  ["voter_education_registration", "Voting / Civic Engagement Organization"],
+  ["labor_union", "Labor Organization"],
+  ["candidate_campaign", "Candidate Campaign"],
+  ["ballot_measure", "Ballot Measure Campaign"],
+];
+
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
 
 export default function Apply() {
@@ -34,6 +54,7 @@ export default function Apply() {
   // New Org States
   const [orgForm, setOrgForm] = useState({ org_name: "", org_type: "", website: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [orgSubmitting, setOrgSubmitting] = useState(false);
+  const [orgIntent, setOrgIntent] = useState("");
 
   const { user, isAuthenticated: isAuth, gainAccount, checkAppState } = useAuth();
   const [showPersonalOnboarding, setShowPersonalOnboarding] = useState(false);
@@ -317,25 +338,27 @@ export default function Apply() {
                         <input value={orgForm.org_name} onChange={e => setOrgForm({...orgForm, org_name: e.target.value})} required placeholder="e.g. Acme Campaigns" className={INPUT} />
                       </div>
                       <div>
-                        <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
-                        <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
-                          <option value="" disabled>Select a type...</option>
-                          <option value="political_consulting">Consulting Firm / Agency</option>
-                          <option value="tech_data_vendor">Technology Company / Platform</option>
-                          <option value="creative_media_vendor">Creative / Media Company</option>
-                          <option value="legal_compliance_accounting">Legal / Compliance / Accounting Firm</option>
-                          <option value="fundraising_vendor">Fundraising Firm / Consultancy</option>
-                          <option value="field_organizing_vendor">Field / Organizing Firm</option>
-                          <option value="training_coaching">Training / Leadership Organization</option>
-                          <option value="nonprofit_advocacy">Nonprofit / Advocacy Organization</option>
-                          <option value="party_committee">Party / Party Committee</option>
-                          <option value="pac_super_pac">PAC / Super PAC</option>
-                          <option value="voter_education_registration">Voting / Civic Engagement Organization</option>
-                          <option value="labor_union">Labor Organization</option>
-                          <option value="candidate_campaign">Candidate Campaign</option>
-                          <option value="ballot_measure">Ballot Measure Campaign</option>
-                          <option value="other">Other Organization</option>
-                        </select>
+                        <Label className="text-white/50 text-xs mb-1.5 block">Where are you listing? *</Label>
+                        <div className="grid grid-cols-2 gap-2 mb-4">
+                          <button type="button" onClick={() => { setOrgIntent("marketplace"); setOrgForm({...orgForm, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "marketplace" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-white/15 hover:border-white/30"}`}>
+                            <p className="font-bold text-sm text-white">Marketplace</p>
+                            <p className="text-white/40 text-xs mt-0.5">I sell services to clients — consultants, vendors, firms</p>
+                          </button>
+                          <button type="button" onClick={() => { setOrgIntent("directory"); setOrgForm({...orgForm, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "directory" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-white/15 hover:border-white/30"}`}>
+                            <p className="font-bold text-sm text-white">Directory</p>
+                            <p className="text-white/40 text-xs mt-0.5">I run an org or cause — nonprofit, campaign, PAC</p>
+                          </button>
+                        </div>
+                        {orgIntent && (
+                          <div>
+                            <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
+                            <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
+                              <option value="" disabled>Select a type...</option>
+                              {(orgIntent === "marketplace" ? MARKETPLACE_TYPES : DIRECTORY_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
+                              <option value="other">Other Organization</option>
+                            </select>
+                          </div>
+                        )}
                       </div>
                       <div>
                         <Label className="text-white/50 text-xs mb-1.5 block">Website</Label>
@@ -353,7 +376,7 @@ export default function Apply() {
                           I have read and agree to the <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="underline hover:text-white">Code of Conduct</a>. *
                         </Label>
                       </div>
-                      <Button type="submit" disabled={orgSubmitting} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
+                      <Button type="submit" disabled={orgSubmitting || !orgIntent || !orgForm.org_type} className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full font-bold py-3 text-sm mt-2">
                         {orgSubmitting ? "Creating..." : "Create Organization →"}
                       </Button>
                     </form>
