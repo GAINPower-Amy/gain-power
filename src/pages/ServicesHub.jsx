@@ -243,6 +243,16 @@ export default function ServicesHub() {
               <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
                 Find the people, firms, and tools you can hire. Providers appear only when they have an active service offering for clients.
               </p>
+              <div className="flex flex-col sm:flex-row gap-4 mb-8">
+                <Link to="/Apply?intent=org">
+                  <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto shadow-[0_0_20px_rgba(18,204,247,0.3)]">
+                    List Your Firm
+                  </Button>
+                </Link>
+                <Button onClick={() => window.scrollTo({ top: 700, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
+                  Browse Marketplace
+                </Button>
+              </div>
               <div className="flex flex-wrap gap-2">
                 {PROVIDER_MODES.map((item) => {
                   const Icon = item.icon;
