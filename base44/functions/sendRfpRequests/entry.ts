@@ -1,6 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
 // Sends RFP notification emails to a selected set of vendors from the directory.
+// Recipient emails are sourced from trusted Organization records (looked up by ID),
+// never from caller-supplied email strings, to prevent open-mail-relay abuse.
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -8,7 +10,7 @@ export default async function (req) {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json().catch(() => ({}));
-    const vendors = Array.isArray(body?.vendors) ? body.vendors : [];
+    const vendor_ids = Array.isArray(body?.vendor_ids) ? body.vendor_ids.map(String) : [];
     const project_title = String(body?.project_title || '').trim();
     const project_description = String(body?.project_description || '').trim();
     const budget_range = String(body?.budget_range || 'Not specified');
@@ -18,14 +20,23 @@ export default async function (req) {
     const requester_name = user.full_name || user.email;
     const requester_email = user.email;
 
-    if (!project_title || vendors.length === 0) {
+    if (!project_title || vendor_ids.length === 0) {
       return Response.json({ error: 'Project title and at least one vendor are required' }, { status: 400 });
     }
 
+    // Fetch vendor organizations from the database by trusted IDs only.
+    const orgs = await base44.asServiceRole.entities.Organization.filter({
+      id: { $in: vendor_ids },
+    });
+    const orgById = new Map((orgs || []).map((o) => [o.id, o]));
+
     let sent = 0;
-    for (const vendor of vendors) {
-      const to = String(vendor?.contact_email || '').trim();
+    for (const id of vendor_ids) {
+      const vendor = orgById.get(id);
+      if (!vendor) continue;
+      const to = String(vendor.contact_email || '').trim();
       if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) continue;
+
       const body_text = `Hello ${vendor.org_name || 'there'} team,
 
 You've received a new request for proposal from ${requester_name}${requester_org ? ` at ${requester_org}` : ''}.

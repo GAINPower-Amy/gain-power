@@ -23,11 +23,9 @@ export default function RFPResponseDialog({ isOpen, onClose, rfp, vendorOrg }) {
         submitted_at: new Date().toISOString(),
       });
 
-      // Notify the requester
+      // Notify the requester (server looks up recipient + project title from the RFP record by ID)
       await base44.functions.invoke("sendRfpResponse", {
-        requester_email: rfp.requester_email,
-        requester_name: rfp.requester_name,
-        project_title: rfp.project_title,
+        rfp_id: rfp.id,
         vendor_org_name: vendorOrg.org_name,
         vendor_email: data.vendor_email,
         message: data.message,

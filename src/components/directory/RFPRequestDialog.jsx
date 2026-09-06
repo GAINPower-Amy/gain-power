@@ -37,9 +37,9 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
         sent_at: new Date().toISOString(),
       });
 
-      // Send notification emails to vendors
+      // Send notification emails to vendors (server looks up contact emails by org ID)
       await base44.functions.invoke("sendRfpRequests", {
-        vendors: selectedVendors.map(v => ({ contact_email: v.contact_email, org_name: v.org_name })),
+        vendor_ids: selectedVendors.map(v => v.id),
         project_title: data.project_title,
         project_description: data.project_description,
         budget_range: data.budget_range,
