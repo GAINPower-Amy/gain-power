@@ -27,6 +27,8 @@ New fields:
 - `currently_seeking` (array: staff / volunteers / donors_funders / coalition_partners / vendors_consultants / board_members)
 - `profile_last_verified` (date-time)
 - `seeking_last_confirmed` (date-time)
+- `ein` (string, digits only) — permanent join key for verification
+- `verified_legal_structure`, `verification_source`, `verification_checked_at` — what the external source says, recorded separately from self-reported `legal_structure` (admin-write RLS)
 
 ---
 
@@ -79,11 +81,27 @@ Soft warning copy (c3 selecting partisan tactic): "501(c)(3) organizations must 
 
 ---
 
-## 4. Open items
+## 4. IRS/ProPublica verification (built 2026-09-05)
+
+Backend function: `base44/functions/verifyOrganization/entry.ts` (admin-only).
+
+**Per-org flow:** admin adds org → call `{action: "search", query: name}` → returns up to 10 ProPublica candidates (name, EIN, subsection, city/state, income) → admin picks the match → call `{action: "confirm", org_id, ein}` → writes ein + verified fields, marks verified, returns mismatch flag and suggested budget_scale from latest 990 revenue.
+
+Rules encoded in the function:
+- `verified_legal_structure` records what the IRS says; self-reported `legal_structure` is auto-filled only when empty, never overwritten. Mismatches are flagged for admin review.
+- `suggested_budget_scale` is returned, never auto-written (anti-hallucination).
+- PAC/Super PAC/527/state PAC orgs are rejected with code `FEC_REQUIRED` — FEC API verification is Phase 2 (needs an FEC API key stored as a secret).
+- Batch mode = loop the same confirm call over the seed list once EINs are matched.
+
+Visual editor work needed: admin "Verify org" panel on org profiles — search box, candidate picker, confirm button, mismatch/budget-suggestion display.
+
+## 5. Open items
 - [ ] Build form conditional logic (2.1, 2.2) in visual editor
 - [ ] Entity family strip on org profile pages (2.3)
 - [ ] Freshness badge + derived status display (3.2)
 - [ ] Automations: 90-day Tier 3 expiry, nudge emails, 18-month flag
 - [ ] Directory search: add filters for new fields (currently_seeking, community_size, org_family_name grouping); ranking boost for fresh profiles
-- [ ] Decide verification workflow: spot-check tax status against IRS/ProPublica for `is_verified` badge
+- [x] Verification workflow: ProPublica function built (see section 4)
+- [ ] Admin "Verify org" UI panel (visual editor)
+- [ ] FEC verification for PACs/527s/party committees (Phase 2; needs FEC API key)
 - [ ] Tag governance owner for issue/tactic/constituency vocabularies
