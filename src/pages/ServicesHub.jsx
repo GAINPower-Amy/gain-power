@@ -225,30 +225,38 @@ export default function ServicesHub() {
 
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
-      <section className="border-b border-[#ded8cf] bg-[#fbf7f1]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 md:py-16">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#144fd9] mb-3">GAIN Marketplace</p>
-          <div className="max-w-4xl">
-            <h1 className="text-4xl md:text-6xl font-semibold tracking-[-0.04em] leading-[0.98]">Find the people, firms and tools you can hire.</h1>
-            <p className="text-base md:text-lg text-black/55 mt-5 max-w-3xl leading-relaxed">The Marketplace is for services offered to clients. An organization may work in field, data or communications without appearing here. Providers appear only when they have an active service offering.</p>
-          </div>
-
-          <div className="flex flex-wrap gap-2 mt-8">
-            {PROVIDER_MODES.map((item) => {
-              const Icon = item.icon;
-              const active = mode === item.value;
-              return <button key={item.value} onClick={() => { setMode(item.value); clearFilters(); }} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all ${active ? "bg-black text-white border-black" : "bg-white border-[#d8d1c7] text-black/60 hover:border-black/30"}`}><Icon className="w-4 h-4" />{item.label}</button>;
-            })}
+      <section>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
+          <div className="relative bg-slate-900 rounded-3xl overflow-hidden mb-10 p-8 md:p-12 lg:p-16 shadow-2xl">
+            <div className="absolute inset-0">
+              <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover opacity-20 mix-blend-overlay" />
+              <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent" />
+            </div>
+            <div className="relative z-10 max-w-3xl">
+              <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
+                <Building2 className="w-4 h-4 text-[#12ccf7]" />
+                GAIN Marketplace
+              </div>
+              <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
+                The GAIN Power <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">Marketplace</span>.
+              </h1>
+              <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
+                Find the people, firms, and tools you can hire. Providers appear only when they have an active service offering for clients.
+              </p>
+              <div className="flex flex-wrap gap-2">
+                {PROVIDER_MODES.map((item) => {
+                  const Icon = item.icon;
+                  const active = mode === item.value;
+                  return <button key={item.value} onClick={() => { setMode(item.value); clearFilters(); }} className={`inline-flex items-center gap-2 rounded-full border px-4 py-2.5 text-sm font-semibold transition-all ${active ? "bg-[#12ccf7] text-black border-[#12ccf7]" : "bg-white/5 border-white/20 text-white/80 hover:border-white/40"}`}><Icon className="w-4 h-4" />{item.label}</button>;
+                })}
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
         <div className="bg-[#fbf7f1] border border-[#ded8cf] rounded-[22px] p-4 md:p-5 shadow-sm mb-7">
-          <div className="mb-4">
-            <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40">Browse the taxonomy</p>
-            <p className="text-sm text-black/50 mt-1">Choose a marketplace category, narrow to a service family, then refine by capabilities and expertise.</p>
-          </div>
           <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_240px_260px_210px] gap-3">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
