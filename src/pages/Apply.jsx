@@ -29,6 +29,8 @@ const DIRECTORY_TYPES = [
   ["pac_super_pac", "PAC / Super PAC"],
   ["voter_education_registration", "Voting / Civic Engagement Organization"],
   ["labor_union", "Labor Organization"],
+  ["coalition_table", "Coalition / Coalition Table"],
+  ["academic_institute", "Academic / Research Institute"],
   ["candidate_campaign", "Candidate Campaign"],
   ["ballot_measure", "Ballot Measure Campaign"],
 ];
