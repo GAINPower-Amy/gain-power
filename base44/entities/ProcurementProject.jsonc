@@ -32,50 +32,7 @@
     "create": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -87,24 +44,7 @@
     "read": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -116,50 +56,7 @@
     "update": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -171,36 +68,7 @@
     "delete": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner"
-                        ]
-                      },
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner"
-                        ]
-                      },
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {

@@ -79,38 +79,7 @@
           "data.sender_email": "{{user.email}}"
         },
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}",
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      }
-                    },
-                    {
-                      "data.user_email": "{{user.email}}",
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -122,38 +91,7 @@
     "update": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}",
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      }
-                    },
-                    {
-                      "data.user_email": "{{user.email}}",
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "data.sender_email": "{{user.email}}"
         },
         {
           "user_condition": {

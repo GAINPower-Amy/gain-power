@@ -112,55 +112,24 @@
       ]
     },
     "read": {
-      "data.status": "approved"
+      "$or": [
+        {
+          "data.status": "approved"
+        },
+        {
+          "data.endorser_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "update": {
       "$or": [
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        }
-                      ],
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "data.endorser_email": "{{user.email}}"
         },
         {
           "user_condition": {

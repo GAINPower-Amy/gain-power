@@ -39,17 +39,7 @@
           "data.sender_email": "{{user.email}}"
         },
         {
-          "data.conversation_id": {
-            "$in": {
-              "$query": {
-                "collection": "Conversation",
-                "filter": {
-                  "data.participant_emails": "{{user.email}}"
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         }
       ]
     },
@@ -59,17 +49,7 @@
           "data.sender_email": "{{user.email}}"
         },
         {
-          "data.conversation_id": {
-            "$in": {
-              "$query": {
-                "collection": "Conversation",
-                "filter": {
-                  "data.participant_emails": "{{user.email}}"
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -81,17 +61,7 @@
     "update": {
       "$or": [
         {
-          "data.conversation_id": {
-            "$in": {
-              "$query": {
-                "collection": "Conversation",
-                "filter": {
-                  "data.participant_emails": "{{user.email}}"
-                }
-              },
-              "field": "id"
-            }
-          }
+          "data.sender_email": "{{user.email}}"
         },
         {
           "user_condition": {

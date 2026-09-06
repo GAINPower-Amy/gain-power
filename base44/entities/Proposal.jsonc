@@ -96,56 +96,7 @@
     "create": {
       "$or": [
         {
-          "data.vendor_org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        },
-                        {
-                          "data.org_role": "editor"
-                        }
-                      ],
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "$or": [
-                        {
-                          "data.org_role": {
-                            "$in": [
-                              "primary_admin",
-                              "owner"
-                            ]
-                          }
-                        },
-                        {
-                          "data.org_role": "admin"
-                        },
-                        {
-                          "data.org_role": "editor"
-                        }
-                      ],
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "data.vendor_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -157,24 +108,14 @@
     "read": {
       "$or": [
         {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        {
           "data.vendor_email": "{{user.email}}"
         },
         {
-          "data.rfp_id": {
-            "$in": {
-              "$query": {
-                "collection": "RFP",
-                "filter": {
-                  "created_by": "{{user.email}}"
-                }
-              },
-              "field": "id"
-            }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
           }
         }
       ]
@@ -182,12 +123,12 @@
     "update": {
       "$or": [
         {
+          "data.vendor_email": "{{user.email}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
           }
-        },
-        {
-          "data.vendor_email": "{{user.email}}"
         }
       ]
     },

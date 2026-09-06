@@ -35,69 +35,7 @@
     "create": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "ProcurementProject",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "OrgMembership",
-                            "filter": {
-                              "$or": [
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.auth_user_ids": "{{user.id}}"
-                                },
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.user_email": "{{user.email}}"
-                                }
-                              ]
-                            }
-                          },
-                          "field": "data.org_id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -109,43 +47,7 @@
     "read": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "ProcurementProject",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "OrgMembership",
-                            "filter": {
-                              "$or": [
-                                {
-                                  "data.auth_user_ids": "{{user.id}}"
-                                },
-                                {
-                                  "data.user_email": "{{user.email}}"
-                                }
-                              ]
-                            }
-                          },
-                          "field": "data.org_id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -157,69 +59,7 @@
     "update": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "ProcurementProject",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "OrgMembership",
-                            "filter": {
-                              "$or": [
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.auth_user_ids": "{{user.id}}"
-                                },
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.user_email": "{{user.email}}"
-                                }
-                              ]
-                            }
-                          },
-                          "field": "data.org_id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
@@ -231,69 +71,7 @@
     "delete": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "ProcurementProject",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "OrgMembership",
-                            "filter": {
-                              "$or": [
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.auth_user_ids": "{{user.id}}"
-                                },
-                                {
-                                  "$or": [
-                                    {
-                                      "data.org_role": {
-                                        "$in": [
-                                          "primary_admin",
-                                          "owner"
-                                        ]
-                                      }
-                                    },
-                                    {
-                                      "data.org_role": "admin"
-                                    }
-                                  ],
-                                  "data.user_email": "{{user.email}}"
-                                }
-                              ]
-                            }
-                          },
-                          "field": "data.org_id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {

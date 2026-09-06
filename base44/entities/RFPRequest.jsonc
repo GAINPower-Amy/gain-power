@@ -83,26 +83,6 @@
           "data.requester_email": "{{user.email}}"
         },
         {
-          "data.vendor_ids": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                },
-                "field": "data.org_id"
-              }
-            }
-          }
-        },
-        {
           "user_condition": {
             "role": "admin"
           }
@@ -122,9 +102,16 @@
       ]
     },
     "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.requester_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     }
   }
 }

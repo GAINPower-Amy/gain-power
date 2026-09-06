@@ -41,49 +41,10 @@
     "create": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "Project",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.rfp_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPRequest",
-                            "filter": {
-                              "data.requester_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "data.rfp_response_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPResponse",
-                            "filter": {
-                              "data.vendor_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.assigned_to": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -95,49 +56,10 @@
     "read": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "Project",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.rfp_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPRequest",
-                            "filter": {
-                              "data.requester_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "data.rfp_response_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPResponse",
-                            "filter": {
-                              "data.vendor_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.assigned_to": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -149,49 +71,10 @@
     "update": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "Project",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.rfp_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPRequest",
-                            "filter": {
-                              "data.requester_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "data.rfp_response_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPResponse",
-                            "filter": {
-                              "data.vendor_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.assigned_to": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -203,49 +86,7 @@
     "delete": {
       "$or": [
         {
-          "data.project_id": {
-            "$in": {
-              "$query": {
-                "collection": "Project",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.rfp_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPRequest",
-                            "filter": {
-                              "data.requester_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "data.rfp_response_id": {
-                        "$in": {
-                          "$query": {
-                            "collection": "RFPResponse",
-                            "filter": {
-                              "data.vendor_email": "{{user.email}}"
-                            }
-                          },
-                          "field": "id"
-                        }
-                      }
-                    },
-                    {
-                      "user_condition": {
-                        "role": "admin"
-                      }
-                    }
-                  ]
-                }
-              },
-              "field": "id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
         },
         {
           "user_condition": {
