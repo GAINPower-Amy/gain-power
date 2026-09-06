@@ -18,6 +18,7 @@ import moment from "moment";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import VideoInput from "../components/shared/VideoInput";
 import { publicList } from "@/lib/publicContent";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -408,14 +409,14 @@ export default function JobDetail() {
       {job.description && (
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">Job Description</h2>
-          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: job.description }} />
+          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.description) }} />
         </div>
       )}
 
       {job.job_requirements && (
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">Job Requirements</h2>
-          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: job.job_requirements }} />
+          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.job_requirements) }} />
         </div>
       )}
 
