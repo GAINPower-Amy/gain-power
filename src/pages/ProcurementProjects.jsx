@@ -116,8 +116,8 @@ export default function ProcurementProjects() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6">
         <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-slate-900">Procurement Workspace</h1>
-            <p className="text-slate-500 mt-2">Manage RFPs, track vendor evaluations, and coordinate hiring for your campaigns.</p>
+            <h1 className="text-3xl font-bold text-slate-900">Hiring & Team Building</h1>
+            <p className="text-slate-500 mt-2">Shortlist consultants, track evaluations, and coordinate hiring for your campaigns.</p>
           </div>
           <Button 
             id="new-project-btn"
@@ -134,7 +134,7 @@ export default function ProcurementProjects() {
           <div className="bg-white p-8 rounded-2xl border border-slate-200 text-center">
             <Briefcase className="w-12 h-12 text-slate-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold text-slate-900 mb-2">No Organizations Found</h3>
-            <p className="text-slate-500 mb-6">You need to be part of an organization to create procurement projects.</p>
+            <p className="text-slate-500 mb-6">You need to be part of an organization to create hiring projects.</p>
             <Link to={createPageUrl("Apply")}>
               <Button>Create an Organization</Button>
             </Link>
@@ -146,7 +146,7 @@ export default function ProcurementProjects() {
           <div className="bg-white p-12 rounded-2xl border border-slate-200 text-center">
             <FolderOpen className="w-16 h-16 text-slate-200 mx-auto mb-4" />
             <h3 className="text-xl font-bold text-slate-900 mb-2">No Projects Yet</h3>
-            <p className="text-slate-500 mb-6 max-w-md mx-auto">Create a shared workspace to start shortlisting consultants, tracking RFPs, and adding private notes.</p>
+            <p className="text-slate-500 mb-6 max-w-md mx-auto">Create a shared workspace to start shortlisting consultants, tracking evaluations, and adding private notes.</p>
             <Button onClick={() => setIsNewProjectOpen(true)} className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full">
               <Plus className="w-4 h-4 mr-2" /> Start First Project
             </Button>
@@ -199,12 +199,12 @@ export default function ProcurementProjects() {
           {
             target: '#new-project-btn',
             title: 'Start a New Project',
-            content: 'Click here to create a workspace for your next vendor search or RFP process.'
+            content: 'Click here to create a workspace for your next hire or team-building search.'
           },
           {
             target: '#project-list-section',
             title: 'Manage Your Projects',
-            content: 'Your active and completed procurement projects will appear here. Click into any project to manage shortlisted vendors and notes.'
+            content: 'Your active and completed hiring projects will appear here. Click into any project to manage shortlisted candidates and notes.'
           }
         ]}
       />
@@ -214,7 +214,7 @@ export default function ProcurementProjects() {
       <Dialog open={isNewProjectOpen} onOpenChange={setIsNewProjectOpen}>
         <DialogContent>
           <DialogHeader>
-            <DialogTitle>Create Procurement Project</DialogTitle>
+            <DialogTitle>Create Hiring Project</DialogTitle>
           </DialogHeader>
           <div className="space-y-4 py-4">
             <div className="space-y-2">
@@ -241,7 +241,7 @@ export default function ProcurementProjects() {
             <div className="space-y-2">
               <label className="text-sm font-semibold">Description</label>
               <Textarea 
-                placeholder="Details about what services you're procuring..." 
+                placeholder="Details about what roles or services you're hiring for..." 
                 value={newProjectDesc} 
                 onChange={(e) => setNewProjectDesc(e.target.value)}
                 className="h-24"

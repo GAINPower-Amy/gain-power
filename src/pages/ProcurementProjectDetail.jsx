@@ -134,17 +134,17 @@ export default function ProcurementProjectDetail() {
         </div>
 
         <div className="flex items-center justify-between mb-4">
-          <h2 className="text-xl font-bold text-slate-900">Vendors in Evaluation ({projectVendors.length})</h2>
+          <h2 className="text-xl font-bold text-slate-900">Candidates in Evaluation ({projectVendors.length})</h2>
           <Link to="/DirectoryConsultants">
-            <Button variant="outline" className="rounded-full bg-white">Add Vendors from Directory</Button>
+            <Button variant="outline" className="rounded-full bg-white">Add Candidates from Directory</Button>
           </Link>
         </div>
 
         {projectVendors.length === 0 && !isVendorsLoading ? (
           <div className="bg-white p-12 text-center rounded-2xl border border-slate-200">
             <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-4" />
-            <h3 className="text-lg font-semibold mb-2">No vendors added yet</h3>
-            <p className="text-slate-500 mb-6">Go to the directory to find and add consultants to this project workspace.</p>
+            <h3 className="text-lg font-semibold mb-2">No candidates added yet</h3>
+            <p className="text-slate-500 mb-6">Go to the directory to find and add consultants to this hiring workspace.</p>
             <Link to="/DirectoryConsultants">
               <Button>Browse Directory</Button>
             </Link>
@@ -205,13 +205,13 @@ export default function ProcurementProjectDetail() {
                     
                     <button 
                       onClick={() => {
-                        if(window.confirm("Are you sure you want to remove this vendor from the project?")) {
+                        if(window.confirm("Are you sure you want to remove this candidate from the project?")) {
                           removeVendorMutation.mutate(vendor.id);
                         }
                       }}
                       className="text-xs font-medium text-red-500 hover:text-red-700 flex items-center justify-end w-full"
                     >
-                      <Trash2 className="w-3.5 h-3.5 mr-1" /> Remove from project
+                      <Trash2 className="w-3.5 h-3.5 mr-1" /> Remove candidate
                     </button>
                   </div>
                 </div>
