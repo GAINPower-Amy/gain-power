@@ -546,10 +546,14 @@
       "description": "Geographic scope of work",
       "enum": [
         "national",
+        "multi_state",
+        "regional",
         "state",
         "district",
         "county",
-        "city"
+        "city",
+        "local",
+        "international"
       ],
       "type": "string"
     },
