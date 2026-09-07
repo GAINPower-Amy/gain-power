@@ -1037,6 +1037,15 @@
       "description": "Works only with Democratic and progressive clients",
       "type": "boolean"
     },
+    "provider_market_position": {
+      "description": "How closely the provider's core business is tied to political work. Leave blank until reviewed.",
+      "enum": [
+        "politically_specialized",
+        "politically_experienced",
+        "general_market_supplier"
+      ],
+      "type": "string"
+    },
     "rate_sheet_url": {
       "description": "URL to the uploaded rate sheet document",
       "type": "string"
