@@ -121,7 +121,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "", culture_video_url: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
+    women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -517,9 +517,16 @@ export default function OrgEdit() {
         {/* Identity */}
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Identity</h2>
-          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.women_owned} onCheckedChange={(v) => updateField("women_owned", v)} /> Women-Owned</label>
-          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.bipoc_owned} onCheckedChange={(v) => updateField("bipoc_owned", v)} /> BIPOC-Owned</label>
-          <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce} onCheckedChange={(v) => updateField("unionized_workforce", v)} /> Unionized Workforce</label>
+          <p className="text-xs text-black/40">Select each ownership designation that applies. These are searchable marketplace attributes and are separate from service categories.</p>
+          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.women_owned} onCheckedChange={(v) => updateField("women_owned", v)} /> Women-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.veteran_owned} onCheckedChange={(v) => updateField("veteran_owned", v)} /> Veteran-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.black_owned} onCheckedChange={(v) => updateField("black_owned", v)} /> Black-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.latino_owned} onCheckedChange={(v) => updateField("latino_owned", v)} /> Latino-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.lgbtq_owned} onCheckedChange={(v) => updateField("lgbtq_owned", v)} /> LGBTQ+-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.bipoc_owned} onCheckedChange={(v) => updateField("bipoc_owned", v)} /> Other BIPOC-Owned</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce} onCheckedChange={(v) => updateField("unionized_workforce", v)} /> Unionized Workforce</label>
+          </div>
         </div>
 
         {/* Issue & Program Focus (Non-Vendors) */}
