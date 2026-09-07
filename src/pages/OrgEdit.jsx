@@ -121,7 +121,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "", culture_video_url: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, unionized_workforce: false, progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
+    women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, unionized_workforce: false, provider_market_position: "", progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -581,6 +581,19 @@ export default function OrgEdit() {
         {/* Vendor Client Preferences & Availability */}
         {VENDOR_ORG_TYPES.has(form.org_type) && (
           <div className="space-y-6">
+            <div>
+              <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Provider Market Position</h2>
+              <Label>Relationship to political work</Label>
+              <p className="text-xs text-black/40 mt-0.5 mb-2">Choose one after reviewing the provider's actual body of work. This is separate from political alignment.</p>
+              <Select value={form.provider_market_position || ""} onValueChange={(v) => updateField("provider_market_position", v)}>
+                <SelectTrigger className="rounded-lg"><SelectValue placeholder="Not yet classified" /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="politically_specialized">Politically specialized provider</SelectItem>
+                  <SelectItem value="politically_experienced">Politically experienced provider</SelectItem>
+                  <SelectItem value="general_market_supplier">General-market supplier</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
             <div>
               <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Democratic &amp; Progressive Only</h2>
               <label className="flex items-center gap-2 text-sm bg-blue-50/50 p-3 rounded-xl border border-blue-100">
