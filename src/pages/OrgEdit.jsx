@@ -479,10 +479,14 @@ export default function OrgEdit() {
               <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select scope" /></SelectTrigger>
               <SelectContent>
                 <SelectItem value="national">National</SelectItem>
+                <SelectItem value="multi_state">Multi-state</SelectItem>
+                <SelectItem value="regional">Regional</SelectItem>
                 <SelectItem value="state">State</SelectItem>
                 <SelectItem value="district">District</SelectItem>
                 <SelectItem value="county">County</SelectItem>
-                <SelectItem value="city">City / Local</SelectItem>
+                <SelectItem value="city">City</SelectItem>
+                <SelectItem value="local">Local</SelectItem>
+                <SelectItem value="international">International</SelectItem>
               </SelectContent>
             </Select>
           </div>
