@@ -23,6 +23,12 @@ const AVAILABILITY_LABELS = {
   paused: "Not Currently Accepting",
 };
 
+const PROVIDER_POSITION_LABELS = {
+  politically_specialized: "Politically Specialized",
+  politically_experienced: "Politically Experienced",
+  general_market_supplier: "General-Market Supplier",
+};
+
 const OWNERSHIP_FILTERS = [
   { field: "women_owned", label: "Women-Owned" },
   { field: "veteran_owned", label: "Veteran-Owned" },
@@ -52,6 +58,7 @@ export default function ServicesHub() {
   const [serviceFamily, setServiceFamily] = useState("");
   const [availability, setAvailability] = useState("");
   const [geography, setGeography] = useState("");
+  const [providerMarketPosition, setProviderMarketPosition] = useState("");
   const [selectedOwnership, setSelectedOwnership] = useState([]);
   const [exclusiveOnly, setExclusiveOnly] = useState(false);
   const [selectedTags, setSelectedTags] = useState([]);
@@ -159,6 +166,7 @@ export default function ServicesHub() {
           org.remote_only ? "remote" : "",
         ].filter(Boolean).join(" ").toLowerCase();
         if (geography.trim() && !geographyHaystack.includes(geography.trim().toLowerCase())) matchingServices = [];
+        if (providerMarketPosition && org.provider_market_position !== providerMarketPosition) matchingServices = [];
         if (selectedOwnership.length && !selectedOwnership.some((field) => org[field])) matchingServices = [];
         if (exclusiveOnly && !org.progressive_clients_only) matchingServices = [];
       }
@@ -192,7 +200,7 @@ export default function ServicesHub() {
         const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
         return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
-  }, [providers, mode, topCategory, serviceFamily, availability, geography, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap]);
+  }, [providers, mode, topCategory, serviceFamily, availability, geography, providerMarketPosition, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap]);
 
   const clearFilters = () => {
     setSearch("");
@@ -200,6 +208,7 @@ export default function ServicesHub() {
     setServiceFamily("");
     setAvailability("");
     setGeography("");
+    setProviderMarketPosition("");
     setSelectedOwnership([]);
     setExclusiveOnly(false);
     setSelectedTags([]);
@@ -225,6 +234,7 @@ export default function ServicesHub() {
           org.aapi_owned && "AAPI-Owned",
           org.lgbtq_owned && "LGBTQ+-Owned",
         ].filter(Boolean),
+        marketPosition: PROVIDER_POSITION_LABELS[org.provider_market_position] || "",
         exclusiveFocus: !!org.progressive_clients_only,
       };
     }
@@ -240,6 +250,7 @@ export default function ServicesHub() {
         website: person.website,
         vendor: { id: person.user_email, org_name: person.full_name },
         ownership: [],
+        marketPosition: "",
         exclusiveFocus: false,
       };
     }
@@ -254,6 +265,7 @@ export default function ServicesHub() {
       website: product.website || product.website_url,
       vendor: { id: product.id, org_name: product.name || product.product_name },
       ownership: [],
+      marketPosition: "",
       exclusiveFocus: false,
     };
   };
@@ -345,7 +357,7 @@ export default function ServicesHub() {
                 <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40">Provider details</p>
                 <p className="text-xs text-black/45 mt-1">These filters describe the provider—not the services taxonomy.</p>
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
+              <div className="grid grid-cols-1 lg:grid-cols-[280px_280px_1fr] gap-4">
                 <div>
                   <label htmlFor="marketplace-geography" className="text-xs font-semibold text-black/60">Location or geography</label>
                   <div className="relative mt-2">
@@ -358,6 +370,20 @@ export default function ServicesHub() {
                       className="w-full h-11 pl-10 pr-3 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30"
                     />
                   </div>
+                </div>
+                <div>
+                  <label htmlFor="provider-market-position" className="text-xs font-semibold text-black/60">Provider market position</label>
+                  <select
+                    id="provider-market-position"
+                    value={providerMarketPosition}
+                    onChange={(e) => setProviderMarketPosition(e.target.value)}
+                    className="w-full h-11 mt-2 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
+                  >
+                    <option value="">All provider types</option>
+                    <option value="politically_specialized">Politically specialized</option>
+                    <option value="politically_experienced">Politically experienced</option>
+                    <option value="general_market_supplier">General-market supplier</option>
+                  </select>
                 </div>
                 <div>
                   <p className="text-xs font-semibold text-black/60">Ownership <span className="font-normal text-black/40">(match any selected)</span></p>
@@ -395,7 +421,7 @@ export default function ServicesHub() {
             onChange={setSelectedTags}
             maxVisible={24}
           /></div>}
-          {(search || topCategory || serviceFamily || availability || geography || selectedOwnership.length > 0 || exclusiveOnly || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+          {(search || topCategory || serviceFamily || availability || geography || providerMarketPosition || selectedOwnership.length > 0 || exclusiveOnly || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
         <div className="flex items-center justify-between gap-4 mb-5">
@@ -443,6 +469,7 @@ export default function ServicesHub() {
                       {meta.subtitle && <p className="text-sm text-black/50 mt-1.5 line-clamp-2 leading-relaxed">{meta.subtitle}</p>}
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs text-black/40">
                         {meta.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" />{meta.location}</span>}
+                        {meta.marketPosition && <span className="font-semibold text-black/55">{meta.marketPosition}</span>}
                         {meta.ownership.map((label) => <span key={label}>{label}</span>)}
                         {meta.exclusiveFocus && <span className="text-[#144fd9] font-semibold">Democratic &amp; Progressive Only</span>}
                       </div>
