@@ -123,6 +123,7 @@ import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
 import FindYourLane from './pages/FindYourLane';
+import CareerExplorer from './pages/CareerExplorer';
 import Deck from './pages/Deck';
 import OurStory from './pages/OurStory';
 import RecruiterDashboard from './pages/RecruiterDashboard';
@@ -302,6 +303,8 @@ const AuthenticatedApp = () => {
         <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
         <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/FindYourLane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
+        <Route path="/CareerExplorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
+        <Route path="/careers-explorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
         <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
         <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
