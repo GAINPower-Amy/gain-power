@@ -23,6 +23,14 @@ const AVAILABILITY_LABELS = {
   paused: "Not Currently Accepting",
 };
 
+const OWNERSHIP_FILTERS = [
+  { field: "women_owned", label: "Women-Owned" },
+  { field: "veteran_owned", label: "Veteran-Owned" },
+  { field: "black_owned", label: "Black-Owned" },
+  { field: "latino_owned", label: "Latino-Owned" },
+  { field: "lgbtq_owned", label: "LGBTQ+-Owned" },
+];
+
 const PRICING_LABELS = {
   retainer: "Retainer",
   commission_percentage: "Commission",
@@ -43,6 +51,9 @@ export default function ServicesHub() {
   const [topCategory, setTopCategory] = useState("");
   const [serviceFamily, setServiceFamily] = useState("");
   const [availability, setAvailability] = useState("");
+  const [geography, setGeography] = useState("");
+  const [selectedOwnership, setSelectedOwnership] = useState([]);
+  const [exclusiveOnly, setExclusiveOnly] = useState(false);
   const [selectedTags, setSelectedTags] = useState([]);
   const [selectedIntro, setSelectedIntro] = useState(null);
 
@@ -138,6 +149,19 @@ export default function ServicesHub() {
     const q = search.trim().toLowerCase();
     return providers.map((entry) => {
       let matchingServices = entry.services;
+      if (mode === "organization") {
+        const org = entry.provider;
+        const geographyHaystack = [
+          org.primary_location,
+          org.geography_scope,
+          ...(org.states_served || []),
+          ...(org.geography_regions || []),
+          org.remote_only ? "remote" : "",
+        ].filter(Boolean).join(" ").toLowerCase();
+        if (geography.trim() && !geographyHaystack.includes(geography.trim().toLowerCase())) matchingServices = [];
+        if (selectedOwnership.length && !selectedOwnership.some((field) => org[field])) matchingServices = [];
+        if (exclusiveOnly && !org.progressive_clients_only) matchingServices = [];
+      }
       if (serviceFamily) {
         matchingServices = matchingServices.filter((service) => service.service_category_slug === serviceFamily);
       } else if (topCategory) {
@@ -168,13 +192,16 @@ export default function ServicesHub() {
         const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
         return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
-  }, [providers, topCategory, serviceFamily, availability, selectedTags, search, categoryMap, tagMap]);
+  }, [providers, mode, topCategory, serviceFamily, availability, geography, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap]);
 
   const clearFilters = () => {
     setSearch("");
     setTopCategory("");
     setServiceFamily("");
     setAvailability("");
+    setGeography("");
+    setSelectedOwnership([]);
+    setExclusiveOnly(false);
     setSelectedTags([]);
   };
 
@@ -190,7 +217,15 @@ export default function ServicesHub() {
         profileUrl: `/org/${org.slug || org.id}`,
         website: org.website,
         vendor: org,
-        ownership: [org.women_owned && "Women-Owned", org.black_owned && "Black-Owned", org.latino_owned && "Latino-Owned", org.aapi_owned && "AAPI-Owned", org.lgbtq_owned && "LGBTQ+-Owned"].filter(Boolean),
+        ownership: [
+          org.women_owned && "Women-Owned",
+          org.veteran_owned && "Veteran-Owned",
+          org.black_owned && "Black-Owned",
+          org.latino_owned && "Latino-Owned",
+          org.aapi_owned && "AAPI-Owned",
+          org.lgbtq_owned && "LGBTQ+-Owned",
+        ].filter(Boolean),
+        exclusiveFocus: !!org.progressive_clients_only,
       };
     }
     if (mode === "individual") {
@@ -205,6 +240,7 @@ export default function ServicesHub() {
         website: person.website,
         vendor: { id: person.user_email, org_name: person.full_name },
         ownership: [],
+        exclusiveFocus: false,
       };
     }
     const product = entry.provider;
@@ -218,6 +254,7 @@ export default function ServicesHub() {
       website: product.website || product.website_url,
       vendor: { id: product.id, org_name: product.name || product.product_name },
       ownership: [],
+      exclusiveFocus: false,
     };
   };
 
@@ -302,6 +339,54 @@ export default function ServicesHub() {
               <option value="limited">Limited availability</option>
             </select>
           </div>
+          {mode === "organization" && (
+            <div className="mt-5 pt-5 border-t border-[#ded8cf]">
+              <div className="mb-3">
+                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40">Provider details</p>
+                <p className="text-xs text-black/45 mt-1">These filters describe the provider—not the services taxonomy.</p>
+              </div>
+              <div className="grid grid-cols-1 lg:grid-cols-[280px_1fr] gap-4">
+                <div>
+                  <label htmlFor="marketplace-geography" className="text-xs font-semibold text-black/60">Location or geography</label>
+                  <div className="relative mt-2">
+                    <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+                    <input
+                      id="marketplace-geography"
+                      value={geography}
+                      onChange={(e) => setGeography(e.target.value)}
+                      placeholder="City, state, region, national, or remote"
+                      className="w-full h-11 pl-10 pr-3 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30"
+                    />
+                  </div>
+                </div>
+                <div>
+                  <p className="text-xs font-semibold text-black/60">Ownership <span className="font-normal text-black/40">(match any selected)</span></p>
+                  <div className="flex flex-wrap gap-2 mt-2">
+                    {OWNERSHIP_FILTERS.map((item) => {
+                      const active = selectedOwnership.includes(item.field);
+                      return (
+                        <button
+                          key={item.field}
+                          type="button"
+                          aria-pressed={active}
+                          onClick={() => setSelectedOwnership(active
+                            ? selectedOwnership.filter((field) => field !== item.field)
+                            : [...selectedOwnership, item.field])}
+                          className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${active ? "bg-black text-white border-black" : "bg-white text-black/55 border-[#d8d1c7] hover:border-black/30"}`}
+                        >
+                          {item.label}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+              <label className="flex items-start gap-2.5 mt-4 rounded-xl bg-[#eef3ff] border border-[#d8e3ff] px-3.5 py-3 text-sm text-[#123b9f] cursor-pointer">
+                <input type="checkbox" checked={exclusiveOnly} onChange={(e) => setExclusiveOnly(e.target.checked)} className="mt-0.5 accent-[#144fd9]" />
+                <span><strong>Exclusive Democratic &amp; progressive focus</strong><span className="block text-xs font-normal text-[#123b9f]/70 mt-0.5">Only show firms that report working exclusively with Democratic and progressive campaigns and organizations.</span></span>
+              </label>
+            </div>
+          )}
           {availableTags.length > 0 && <div className="mt-4"><MarketplaceTagPicker
             label="Refine by capability or expertise"
             helpText="Only tags currently attached to active marketplace services are shown."
@@ -310,7 +395,7 @@ export default function ServicesHub() {
             onChange={setSelectedTags}
             maxVisible={24}
           /></div>}
-          {(search || topCategory || serviceFamily || availability || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+          {(search || topCategory || serviceFamily || availability || geography || selectedOwnership.length > 0 || exclusiveOnly || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
         <div className="flex items-center justify-between gap-4 mb-5">
@@ -359,6 +444,7 @@ export default function ServicesHub() {
                       <div className="flex flex-wrap gap-x-3 gap-y-1 mt-3 text-xs text-black/40">
                         {meta.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" />{meta.location}</span>}
                         {meta.ownership.map((label) => <span key={label}>{label}</span>)}
+                        {meta.exclusiveFocus && <span className="text-[#144fd9] font-semibold">Democratic &amp; Progressive Only</span>}
                       </div>
                     </div>
 
