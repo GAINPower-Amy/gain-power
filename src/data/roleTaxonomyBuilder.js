@@ -62,7 +62,7 @@ const TAX_LABEL = {
 };
 
 // Departments with descriptions and their role lists, by taxonomy — mirrors Airtable 2026.2.
-const SOURCE = /* TAXONOMY_SOURCE */ null;
+import SOURCE from "./roleTaxonomySource.json";
 
 export function buildTaxonomy(source) {
   const departments = [];
