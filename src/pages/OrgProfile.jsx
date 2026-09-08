@@ -496,11 +496,23 @@ export default function OrgProfile() {
       <div className="max-w-5xl mx-auto px-4 sm:px-6">
         {/* Header */}
         <div className="relative -mt-16 mb-6">
-          <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mb-4">
+          <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mb-4 group/logo">
             {org.logo ? (
               <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
             ) : (
               <span className="text-3xl font-bold text-black/10">{org.org_name?.[0]}</span>
+            )}
+            {(user?.role === "admin" || isOrgMember) && (
+              <div className="absolute inset-0 opacity-0 group-hover/logo:opacity-100 transition-opacity">
+                <OrgPhotoEditOverlay
+                  orgId={resolvedOrgId}
+                  field="logo"
+                  align="center"
+                  compact
+                  onSaved={() => queryClient.invalidateQueries({ queryKey: ["org", slug, orgId] })}
+                  onCleared={() => queryClient.invalidateQueries({ queryKey: ["org", slug, orgId] })}
+                />
+              </div>
             )}
           </div>
           <div className="bg-white rounded-2xl shadow-lg p-6">
