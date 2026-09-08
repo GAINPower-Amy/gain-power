@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
+import { base44 } from "@/api/base44Client";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
@@ -17,6 +18,16 @@ export default function Waitlist() {
       if (localStorage.getItem("gainpower_bypass_code")) {
         setGeoStatus("allowed");
         return;
+      }
+      // Authenticated users (members/admins) never hit the geo gate.
+      try {
+        const isAuth = await base44.auth.isAuthenticated();
+        if (isAuth) {
+          setGeoStatus("allowed");
+          return;
+        }
+      } catch {
+        // proceed to geo check if auth lookup fails
       }
       try {
         const res = await fetch("https://ipwho.is/");
