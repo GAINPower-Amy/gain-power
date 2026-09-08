@@ -36,6 +36,7 @@ import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import OrgGigsTab from "@/components/org/OrgGigsTab";
+import OrgPhotoEditOverlay from "@/components/org/OrgPhotoEditOverlay";
 import { publicList } from "@/lib/publicContent";
 
 const ORG_TYPE_LABELS = {
@@ -467,8 +468,19 @@ export default function OrgProfile() {
         imageAlt={org.share_image_alt || org.org_name}
       />
       {/* Cover */}
-      <div className="h-48 md:h-64 bg-black/5 relative">
+      <div className="h-48 md:h-64 bg-black/5 relative group/cover">
         <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover" />
+        {(user?.role === "admin" || isOrgMember) && (
+          <div className="absolute inset-0 opacity-0 group-hover/cover:opacity-100 transition-opacity">
+            <OrgPhotoEditOverlay
+              orgId={resolvedOrgId}
+              field="cover_image"
+              align="bottom-right"
+              onSaved={() => queryClient.invalidateQueries({ queryKey: ["org", slug, orgId] })}
+              onCleared={() => queryClient.invalidateQueries({ queryKey: ["org", slug, orgId] })}
+            />
+          </div>
+        )}
         {paid && (
           <div className="absolute top-4 right-4 bg-black/80 text-white text-[10px] font-bold uppercase tracking-wider px-3 py-1.5 rounded-full flex items-center gap-1.5">
             <Star className="w-3 h-3 text-yellow-400 fill-yellow-400" /> Premium Member
