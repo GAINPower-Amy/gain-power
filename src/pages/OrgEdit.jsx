@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { ArrowLeft, Save } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import ShareImageTips from "@/components/shared/ShareImageTips";
+import ImageUploadField from "@/components/shared/ImageUploadField";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -375,33 +376,45 @@ export default function OrgEdit() {
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Images</h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div>
-              <Label>Logo</Label>
-              {form.logo && <img src={form.logo} className="w-16 h-16 rounded-xl object-cover mt-2 mb-2" />}
-              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "logo")} className="mt-1" />
-              <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
-                <strong>Recommended:</strong> 400×400px, square format (1:1 ratio). PNG or SVG with transparent background preferred. Max 2MB. Your logo appears as a small square thumbnail throughout the directory.
-              </p>
-            </div>
-            <div>
-              <Label>Cover Image</Label>
-              <ShareImageTips variant="cover" size="1500×500px" />
-              {form.cover_image && <img src={form.cover_image} className="w-full h-20 rounded-xl object-cover mt-2 mb-2" />}
-              <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "cover_image")} className="mt-1" />
-              <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
-                <strong>Recommended:</strong> 1500×500px, wide banner format (3:1 ratio). JPG or PNG. Max 5MB. Appears as a full-width banner at the top of your organization profile page. Avoid placing important content near the edges.
-              </p>
-            </div>
+            <ImageUploadField
+              label="Logo"
+              value={form.logo || ""}
+              onChange={(url) => updateField("logo", url)}
+              previewClassName="w-full aspect-square rounded-xl object-contain bg-black/[0.02]"
+              emptyClassName="w-full aspect-square rounded-xl"
+              helper={(
+                <>
+                  <strong>Recommended:</strong> 400×400px, square format (1:1 ratio). PNG or SVG with transparent background preferred. Max 2MB. Your logo appears as a small square thumbnail throughout the directory.
+                </>
+              )}
+            />
+            <ImageUploadField
+              label="Cover Image"
+              value={form.cover_image || ""}
+              onChange={(url) => updateField("cover_image", url)}
+              tips={<ShareImageTips variant="cover" size="1500×500px" />}
+              previewClassName="w-full h-32 rounded-xl object-cover"
+              emptyClassName="w-full h-32 rounded-xl"
+              helper={(
+                <>
+                  <strong>Recommended:</strong> 1500×500px, wide banner format (3:1 ratio). JPG or PNG. Max 5MB. Appears as a full-width banner at the top of your organization profile page. Avoid placing important content near the edges.
+                </>
+              )}
+            />
           </div>
-          <div>
-            <Label>Social Share Image</Label>
-            <ShareImageTips variant="share" />
-            {form.share_image && <img src={form.share_image} className="w-48 h-24 rounded-xl object-cover mt-2 mb-2" />}
-            <Input type="file" accept="image/*" onChange={(e) => handleFileUpload(e, "share_image")} className="mt-1" />
-            <p className="text-xs text-black/40 mt-1.5 leading-relaxed">
-              <strong>Recommended:</strong> 1200×627px. Used when your profile is shared on LinkedIn, Twitter, Slack, etc. Falls back to your cover image if not set.
-            </p>
-          </div>
+          <ImageUploadField
+            label="Social Share Image"
+            value={form.share_image || ""}
+            onChange={(url) => updateField("share_image", url)}
+            tips={<ShareImageTips variant="share" />}
+            previewClassName="w-full max-w-md h-32 rounded-xl object-cover"
+            emptyClassName="w-full max-w-md h-32 rounded-xl"
+            helper={(
+              <>
+                <strong>Recommended:</strong> 1200×627px. Used when your profile is shared on LinkedIn, Twitter, Slack, etc. Falls back to your cover image if not set.
+              </>
+            )}
+          />
           <div>
             <Label>Culture / Meet the Team Video URL</Label>
             <Input value={form.culture_video_url || ""} onChange={(e) => updateField("culture_video_url", e.target.value)} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1 rounded-lg" />
