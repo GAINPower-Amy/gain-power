@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import CampaignCategoryGrid from "../components/directory/CampaignCategoryGrid";
+import { orgCompletenessScore } from "@/utils/orgCompletion";
 
 const CAMPAIGN_TYPES = [
   { value: "candidate_campaign", label: "Candidate Campaign" },
@@ -232,7 +233,12 @@ export default function DirectoryCampaigns() {
       const aTier = membershipOrder[a.membership_plan] || 0;
       const bTier = membershipOrder[b.membership_plan] || 0;
       if (aTier !== bTier) return bTier - aTier;
-      
+
+      // Within the same tier, more complete profiles rank higher than sparse ones
+      const aComplete = orgCompletenessScore(a);
+      const bComplete = orgCompletenessScore(b);
+      if (aComplete !== bComplete) return bComplete - aComplete;
+
       // Then apply user-selected sort
       if (sortBy === "featured") {
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
