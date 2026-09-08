@@ -1,0 +1,37 @@
+{
+  "name": "Auto-flag new feed posts (AI moderation)",
+  "description": "On every new MemberPost, run AI moderation. Flagged posts are hidden (status -> pending_approval) for the admin review queue.",
+  "trigger": {
+    "condition": "${ (.trigger.data.status == \"published\") }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "MemberPost"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "auto_flag_new_feed_posts_ai_moderation",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "moderateMemberPost",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  },
+  "x-base44-migrated-from-automation": {
+    "legacy_payload_function": "moderateMemberPost"
+  }
+}
