@@ -130,6 +130,21 @@ export default function AdminOrgEnricher() {
         }
     };
 
+    const handleUploadPreCreate = async (type, file) => {
+        if (!file || !orgData) return;
+        const setter = type === "logo" ? setIsUploadingLogo : setIsUploadingCover;
+        setter(true);
+        try {
+            const { file_url } = await base44.integrations.Core.UploadFile({ file });
+            setOrgData(prev => ({ ...prev, [type]: file_url }));
+            toast({ title: type === "logo" ? "Logo uploaded" : "Cover image uploaded" });
+        } catch (error) {
+            toast({ title: "Upload failed", description: error.message, variant: "destructive" });
+        } finally {
+            setter(false);
+        }
+    };
+
     const handleUploadImage = async (type, file) => {
         if (!file || !createdOrg) return;
         const setter = type === "logo" ? setIsUploadingLogo : setIsUploadingCover;
@@ -319,19 +334,45 @@ export default function AdminOrgEnricher() {
 
                             <div className="space-y-2">
                                 <Label>Logo URL</Label>
-                                <Input 
-                                    value={orgData.logo} 
-                                    onChange={e => setOrgData({...orgData, logo: e.target.value})} 
-                                    placeholder="https://..."
-                                />
+                                <div className="flex gap-2">
+                                    <Input 
+                                        value={orgData.logo} 
+                                        onChange={e => setOrgData({...orgData, logo: e.target.value})} 
+                                        placeholder="https://..."
+                                    />
+                                    <label className="flex items-center justify-center gap-2 cursor-pointer border border-input rounded-md px-3 hover:bg-accent transition-colors text-sm font-medium whitespace-nowrap shrink-0">
+                                        {isUploadingLogo ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                                        {isUploadingLogo ? "..." : "Upload"}
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            className="hidden"
+                                            onChange={(e) => handleUploadPreCreate("logo", e.target.files?.[0])}
+                                            disabled={isUploadingLogo || isUploadingCover}
+                                        />
+                                    </label>
+                                </div>
                             </div>
                             <div className="space-y-2">
                                 <Label>Cover Image URL</Label>
-                                <Input 
-                                    value={orgData.cover_image} 
-                                    onChange={e => setOrgData({...orgData, cover_image: e.target.value})} 
-                                    placeholder="https://..."
-                                />
+                                <div className="flex gap-2">
+                                    <Input 
+                                        value={orgData.cover_image} 
+                                        onChange={e => setOrgData({...orgData, cover_image: e.target.value})} 
+                                        placeholder="https://..."
+                                    />
+                                    <label className="flex items-center justify-center gap-2 cursor-pointer border border-input rounded-md px-3 hover:bg-accent transition-colors text-sm font-medium whitespace-nowrap shrink-0">
+                                        {isUploadingCover ? <Loader2 className="w-4 h-4 animate-spin" /> : <Upload className="w-4 h-4" />}
+                                        {isUploadingCover ? "..." : "Upload"}
+                                        <input
+                                            type="file"
+                                            accept="image/*"
+                                            className="hidden"
+                                            onChange={(e) => handleUploadPreCreate("cover_image", e.target.files?.[0])}
+                                            disabled={isUploadingLogo || isUploadingCover}
+                                        />
+                                    </label>
+                                </div>
                             </div>
 
                             <div className="space-y-2 col-span-2">
