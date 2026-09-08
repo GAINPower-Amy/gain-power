@@ -128,6 +128,9 @@ import Deck from './pages/Deck';
 import OurStory from './pages/OurStory';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
+import OrgEdit from './pages/OrgEdit';
+import OrgDashboard from './pages/OrgDashboard';
+import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import Resources from './pages/Resources';
 import Waitlist from './pages/Waitlist';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
@@ -782,6 +785,21 @@ const AuthenticatedApp = () => {
         <Route path="/RecruiterDashboard" element={
           <LayoutWrapper currentPageName="RecruiterDashboard">
             <RecruiterDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgEdit" element={
+          <LayoutWrapper currentPageName="OrgEdit">
+            <OrgEdit />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgDashboard" element={
+          <LayoutWrapper currentPageName="OrgDashboard">
+            <OrgDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgPremiumEdit" element={
+          <LayoutWrapper currentPageName="OrgPremiumEdit">
+            <OrgPremiumEdit />
           </LayoutWrapper>
         } />
         <Route path="/AdminContentTemplates" element={

@@ -535,6 +535,13 @@ export default function OrgProfile() {
                 )}
               </div>
               <div className="flex items-center gap-2 flex-wrap">
+                {user?.role === "admin" && (
+                  <Link to={`/OrgEdit?id=${resolvedOrgId}`}>
+                    <Button variant="outline" size="sm" className="rounded-full border-black/30 text-black hover:bg-black/5">
+                      <Settings className="w-4 h-4 mr-1.5" /> Edit Org Details
+                    </Button>
+                  </Link>
+                )}
                 {isOrgMember && (
                   <Link to={`/EmployerBrandEdit?org_id=${resolvedOrgId}`}>
                     <Button variant="outline" size="sm" className="rounded-full">
