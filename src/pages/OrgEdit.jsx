@@ -698,7 +698,7 @@ export default function OrgEdit() {
               { id: "events", label: "Events" },
               { id: "jobs", label: "Jobs" },
               { id: "social", label: "Social" },
-              { id: "pricing", label: "Pricing &amp; Rates" },
+              { id: "pricing", label: "Pricing model / rates" },
             ].map((tab) => (
               <label key={tab.id} className="flex items-center gap-2 text-sm">
                 <Checkbox 
