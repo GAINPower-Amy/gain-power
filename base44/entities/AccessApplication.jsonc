@@ -1,75 +1,63 @@
 {
   "name": "AccessApplication",
-  "type": "object",
   "properties": {
-    "description": {
-      "type": "string",
-      "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
-    "full_name": {
+    "admin_notes": {
+      "description": "Internal review notes \u2014 admin only",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
-    "first_name": {
-      "type": "string",
-      "description": "Parsed first name"
-    },
-    "last_name": {
-      "type": "string",
-      "description": "Parsed last name"
-    },
-    "email": {
-      "type": "string"
-    },
-    "phone_number": {
-      "type": "string"
-    },
-    "sms_opt_in": {
-      "type": "boolean",
+    "agreed_to_code_of_conduct": {
       "default": false,
-      "description": "Applicant opted in to receive SMS/text messages from GAIN Power"
+      "type": "boolean"
+    },
+    "agreed_to_nda": {
+      "default": false,
+      "type": "boolean"
+    },
+    "bypass_code_used": {
+      "description": "Access code used to bypass, if any",
+      "type": "string"
     },
     "current_role": {
       "type": "string"
     },
-    "organization": {
-      "type": "string"
-    },
-    "state": {
-      "type": "string",
-      "description": "US state the applicant is based in"
-    },
     "democracy_involvement": {
       "type": "string"
     },
-    "why_join": {
-      "type": "string",
-      "description": "Why do you want to join GAIN Power?"
-    },
-    "how_heard": {
+    "description": {
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000,
       "type": "string"
     },
-    "referred_by": {
-      "type": "string",
-      "description": "Referral code of the member who referred this applicant"
+    "email": {
+      "type": "string"
     },
-    "status": {
-      "type": "string",
+    "experience_level": {
       "enum": [
-        "pending",
-        "approved",
-        "denied"
+        "entry",
+        "mid",
+        "senior",
+        "director",
+        "executive"
       ],
-      "default": "pending"
-    },
-    "admin_notes": {
       "type": "string"
     },
-    "bypass_code_used": {
-      "type": "string",
-      "description": "Access code used to bypass, if any"
+    "first_name": {
+      "description": "Parsed first name",
+      "type": "string"
     },
-    "linkedin_url": {
+    "full_name": {
       "type": "string"
     },
     "gain_looking_for": {
@@ -78,31 +66,55 @@
     "gain_offering": {
       "type": "string"
     },
-    "experience_level": {
-      "type": "string",
-      "enum": [
-        "entry",
-        "mid",
-        "senior",
-        "director",
-        "executive"
-      ]
+    "how_heard": {
+      "type": "string"
+    },
+    "last_name": {
+      "description": "Parsed last name",
+      "type": "string"
+    },
+    "linkedin_url": {
+      "type": "string"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "phone_number": {
+      "type": "string"
+    },
+    "referred_by": {
+      "description": "Referral code of the member who referred this applicant",
+      "type": "string"
     },
     "skills_text": {
       "type": "string"
     },
-    "wants_beta_invite": {
-      "type": "boolean",
+    "sms_opt_in": {
       "default": false,
-      "description": "Applicant opted in to be invited to the beta site"
+      "description": "Applicant opted in to receive SMS/text messages from GAIN Power",
+      "type": "boolean"
     },
-    "agreed_to_nda": {
-      "type": "boolean",
-      "default": false
+    "state": {
+      "description": "US state the applicant is based in",
+      "type": "string"
     },
-    "agreed_to_code_of_conduct": {
-      "type": "boolean",
-      "default": false
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "approved",
+        "denied"
+      ],
+      "type": "string"
+    },
+    "wants_beta_invite": {
+      "default": false,
+      "description": "Applicant opted in to be invited to the beta site",
+      "type": "boolean"
+    },
+    "why_join": {
+      "description": "Why do you want to join GAIN Power?",
+      "type": "string"
     }
   },
   "required": [
@@ -112,6 +124,11 @@
   ],
   "rls": {
     "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
       "user_condition": {
         "role": "admin"
       }
@@ -132,11 +149,7 @@
       "user_condition": {
         "role": "admin"
       }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
