@@ -634,7 +634,7 @@ const AuthenticatedApp = () => {
 
         <Route path="/Analytics" element={
           <LayoutWrapper currentPageName="Analytics">
-            <Analytics />
+            <AdminOnly><Analytics /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminAds" element={
