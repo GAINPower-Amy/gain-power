@@ -30,17 +30,22 @@ export default function Waitlist() {
         // proceed to geo check if auth lookup fails
       }
       try {
-        const res = await fetch("https://ipwho.is/");
+        // Fail open if the geo lookup is slow or unreachable (e.g. preview crawlers,
+        // restricted networks) rather than trapping the visitor behind the block screen.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        clearTimeout(timeout);
         const data = await res.json();
-        if (data && data.country_code) {
+        if (data && data.success !== false && data.country_code) {
           setCountryCode(data.country_code);
           // Allowed regions: United States and Rwanda (staff exceptions).
           setGeoStatus(["US", "RW"].includes(data.country_code) ? "allowed" : "blocked");
         } else {
-          setGeoStatus("allowed"); // fail open if lookup returns no country
+          setGeoStatus("allowed"); // fail open if lookup returns no usable country
         }
       } catch {
-        setGeoStatus("allowed"); // fail open on network error
+        setGeoStatus("allowed"); // fail open on network error or timeout
       }
     })();
   }, []);
