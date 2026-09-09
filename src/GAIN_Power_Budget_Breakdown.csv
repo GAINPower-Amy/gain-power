@@ -1,0 +1,37 @@
+Category,Line Item,Headcount,Annual Budget (USD),Monthly Avg (USD),% of Total,Notes/Priority
+Staff & Personnel,Executive Director / Head of Community,1,240000,20000,18.2%,Owns member growth + partnerships — highest priority hire
+Staff & Personnel,Community & Partnerships Manager,1,77500,6458,5.9%,Onboards orgs + runs approval queue
+Staff & Personnel,Full-Stack Developer (Senior),1,135000,11250,10.2%,Continues product development
+Staff & Personnel,Full-Stack Developer (Junior/Mid),1,120000,10000,9.1%,Feature development support
+Staff & Personnel,Content & Marketing Lead,1,80000,6667,6.1%,Newsletter + thought leadership + social
+Staff & Personnel,Moderator / Trust & Safety (Part-time),1,47500,3958,3.6%,Review queue + spam + reports
+Staff & Personnel,Operations / Admin (Part-time),1,40000,3333,3%,Billing support + member issues
+Staff & Personnel,Contractors (Legal/Bookkeeping/Design),—,20000,1667,1.5%,Specialized contract support
+Development & Product,Platform infrastructure (hosting/Stripe/email/domains),—,36000,3000,2.7%,Base44 + Stripe fees + email delivery + storage
+Development & Product,Feature development (staff dev time allocated),—,120000,10000,9.1%,Revenue-generating features prioritized
+Development & Product,Accessibility & performance audit (one-time),—,20000,1667,1.5%,One-time third-party audit
+Development & Product,Mobile app packaging + store submissions,—,10000,833,0.8%,PWA → native iOS/Android + dev accounts
+Development & Product,Integrations (LinkedIn/Slack/CRM connectors),—,14000,1167,1.1%,Ongoing connector maintenance
+Advertising,Google Ads (intent keywords),—,84000,7000,6.4%,Via Marketing dashboard — democracy/political job keywords
+Advertising,LinkedIn Ads (title/industry targeting),—,60000,5000,4.5%,Campaign managers + organizers + nonprofit EDs
+Advertising,Newsletter sponsorships,—,18000,1500,1.4%,Politico Playbook + The Appeal + Popular Info
+Advertising,ActBlue / progressive list sponsorship,—,12000,1000,0.9%,Co-promote with aligned orgs
+Advertising,Retargeting (waitlist visitors),—,9000,750,0.7%,Convert /waitlist drop-offs
+Advertising,Event sponsorship (Netroots/RootsCamp/state parties),—,10000,833,0.8%,Brand presence at movement events
+Social Media & Content,Short-form video (videographer + editing),—,22500,1875,1.7%,TikTok/Reels/Shorts — member testimonials
+Social Media & Content,Newsletter growth (cross-promo + guest essays),—,12500,1042,0.9%,Substack flywheel acceleration
+Social Media & Content,Podcast production,—,12500,1042,0.9%,Democracy leader interviews + membership upsell
+Social Media & Content,Conference & event travel,—,27500,2292,2.1%,RootsCamp + Netroots + state conventions
+Social Media & Content,Community engagement misc (meetups/swag),—,10000,833,0.8%,Local gatherings + member gifts
+Security & Compliance,Third-party penetration testing (quarterly),—,25000,2083,1.9%,Quarterly pen test
+Security & Compliance,Bug bounty / responsible disclosure program,—,7500,625,0.6%,Small HackerOne program
+Security & Compliance,SOC 2 / data processing audit,—,32500,2708,2.5%,Year 1 readiness for B2B/campaign sales
+Security & Compliance,Backup & disaster recovery verification,—,5000,417,0.4%,Redundant export of critical entities
+Security & Compliance,Legal retainer (election law + privacy),—,17500,1458,1.3%,Election law + ToS/Privacy + state privacy laws
+Security & Compliance,Monitoring & abuse detection,—,0,0,0%,Staffed by Moderator role above
+Community & Events,In-person regional meetups (DC + state capitols),—,20000,1667,1.5%,Low-budget high-loyalty network building
+Community & Events,Virtual events (RootsCamp/career fairs/MPX),—,15000,1250,1.1%,Event ticketing + sponsorship
+Community & Events,Member perks & partnerships,—,15000,1250,1.1%,Discounts that add membership value
+Community & Events,Event production (AV/platform/recording),—,10000,833,0.8%,Production costs for virtual + hybrid
+Reserve / Contingency,Operating reserve (seasonal buffer),—,25000,2083,1.9%,2-3 months runway — election cycle seasonality
+,TOTAL,—,1320000,110000,100%,Adjust to actual runway
