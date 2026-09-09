@@ -1,5 +1,5 @@
 # Base44 Security & Anti-Abuse Playbook
-_App-agnostic standard for all APC / GAIN Power Base44 apps. v1.0 — 2026-09-09._
+_App-agnostic standard for all APC / GAIN Power Base44 apps. v1.1 — 2026-09-09 (added §4.5 mission-alignment layer)._
 _This is the portable version of gainpower.app's ANTI_SPAM_AND_PLATFORM_TRUST_PLAN.md. Drop this file into the `src/` of any Base44 app and it becomes the working standard for that app. Any Claude session can execute the audit in §5 against any appId._
 
 ---
@@ -11,6 +11,7 @@ _This is the portable version of gainpower.app's ANTI_SPAM_AND_PLATFORM_TRUST_PL
 - **Make spam unprofitable, not impossible.** Spammers want links and reach. Remove the payoff (held links, probation, no feed placement) and imperfect defenses are enough.
 - **The manual-review queue is a feature.** Human approval scales fine if the machine does triage first (verification, scoring, rate limits).
 - **No real PII in prototypes.** Synthetic data only, flagged for bulk deletion (`is_beta: true` pattern, `@<app>demo.test` emails).
+- **Mission fit is a screening axis, not just bot-ness.** Every community app defines what it's *for*; admission and content screening test relevance to that mission. Screen on mission and behavior, never ideology interrogation. Off-topic-but-harmless ≠ off-mission.
 
 ## 1. Entity rules (apply to every entity, every app)
 
@@ -47,9 +48,16 @@ In priority order; 3a–3d are backend-only and Claude-buildable in any app:
 
 - **Probation window** for new accounts (default 7 days / first 3 posts): content held from global surfaces, links stripped or nofollowed.
 - **Per-account rate caps** on create paths (defaults: 10 posts, 30 comments, 20 DMs, 15 connection/contact requests per hour). Generous for humans, fatal for bots.
-- **AI spam screen** on probation-account content: backend LLM call classifies (commercial spam / off-topic solicitation likelihood); high score → moderation hold + log. The model classifies only — it never rewrites user content.
+- **AI screen on probation-account content, two axes:** spam-likelihood AND mission-germaneness. Four buckets, four handlings: `germane` → publish; `off_topic_benign` → publish (community glue); `off_mission_commercial` → hold for moderation; `spam` → hold + log. The model classifies only — it never rewrites user content.
 - **Report → moderation loop:** report affordance on all UGC feeding a moderation queue; repeat-reported accounts re-enter probation.
 - **Security event log entity:** failed function auth, rate-limit hits, spam holds, admin destructive actions. Admin-read-only.
+
+## 4.5 Mission-alignment layer (any values-based community app)
+
+- **Written values/mission statement + affirmation at signup** (an `agreed_to_values` field). Short, plain language: who this is for, what belongs here, what doesn't. It becomes the citable basis for every moderation decision — enforcement references a document the member agreed to.
+- **Relevance scoring at the gate.** Application/signup scoring carries two axes: `{spam_score, relevance_score, reasons[]}` in an admin-only field, shown in the review UI. High spam → flag. Low relevance + low spam → a distinct "curious newcomer" flag defaulting toward welcome, not suspicion — lumping newcomers with bots kills community growth.
+- **Why this doubles as spam defense:** bots can fake an email address; they can't fake a coherent, specific answer about work in the community's domain. Mission-fit questions are the most bot-hostile friction that's simultaneously the most human-friendly.
+- **Self-attestation + operator-issued verification** for org/vendor values claims: entities attest, the platform verifies, the badge is platform-issued (never self-granted).
 
 ## 5. The monthly sweep (runnable by any Claude session against any appId)
 
@@ -75,4 +83,5 @@ When spinning up any new Base44 app, before real features:
 - [ ] Set `SYSTEM_FUNCTION_KEY` env var; adopt the signed-header pattern for any automation.
 - [ ] Seed-data convention: `is_beta: true` + `@<app>demo.test` emails.
 - [ ] Public forms get 3a–3c on day one.
+- [ ] If it's a community app: write the values/mission statement and add the affirmation field before opening signups (§4.5).
 - [ ] Schedule the first monthly sweep.
