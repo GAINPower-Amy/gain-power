@@ -28,31 +28,21 @@ function matchesFilters(job, alert) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const payload = await req.json();
+    const { event, data } = await req.json();
 
-    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
-    const suppliedKey = req.headers.get('x-gain-system-key');
-    let user = null;
-    try { user = await base44.auth.me(); } catch (_) {}
-    const isAdmin = user?.role === 'admin';
-    const isSystem = !!systemKey && suppliedKey === systemKey;
-    if (!isAdmin && !isSystem) {
-      return Response.json({ error: 'Forbidden' }, { status: 403 });
-    }
-
-    // Triggered by entity automation on create or update→published
-    const eventType = payload.event?.type;
-    const entityName = payload.event?.entity_name;
+    // Triggered by entity workflow on create or update→published
+    const eventType = event?.type;
+    const entityName = event?.entity_name;
 
     if (entityName !== 'Job') return Response.json({ status: 'ignored', reason: 'Not a Job event' });
 
-    const job = payload.data;
+    const job = data;
     if (!job || job.status !== 'published') {
       return Response.json({ status: 'skipped', reason: 'Job not published' });
     }
 
     // Avoid re-alerting on non-status updates
-    if (eventType === 'update' && payload.old_data?.status === 'published') {
+    if (eventType === 'update' && job.old_data?.status === 'published') {
       return Response.json({ status: 'skipped', reason: 'Already was published' });
     }
 

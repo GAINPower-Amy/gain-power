@@ -9,13 +9,19 @@ export default function WelcomeVideoModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    if (localStorage.getItem(STORAGE_KEY)) return;
+    // Only show on the home page, and only if not already dismissed this session
+    // or permanently. sessionStorage catches preview environments where localStorage
+    // gets cleared between page loads (preventing the modal from re-appearing
+    // on every navigation).
+    if (window.location.pathname !== '/') return;
+    if (localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)) return;
     const t = setTimeout(() => setOpen(true), 1500);
     return () => clearTimeout(t);
   }, []);
 
   const close = () => {
     localStorage.setItem(STORAGE_KEY, 'true');
+    sessionStorage.setItem(STORAGE_KEY, 'true');
     setOpen(false);
   };
 
