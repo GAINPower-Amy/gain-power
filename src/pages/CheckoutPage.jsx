@@ -43,21 +43,17 @@ function CheckoutForm({ product, org, user }) {
     setCouponError('');
     setCouponLoading(true);
     try {
-      const coupons = await base44.entities.Coupon.filter({ code: couponCode, status: 'active' });
-      if (!coupons.length) {
-        setCouponError('Invalid or expired coupon code.');
+      const response = await base44.functions.invoke('validateCoupon', { code: couponCode });
+      const result = response.data || response;
+      if (!result.valid) {
+        setCouponError(result.reason || 'Invalid or expired coupon code.');
         return;
       }
-      const coupon = coupons[0];
-      if (coupon.max_uses && coupon.current_uses >= coupon.max_uses) {
-        setCouponError('Coupon has reached its usage limit.');
-        return;
-      }
-      if (coupon.discount_type !== 'free') {
+      if (result.coupon.discount_type !== 'free') {
         setCouponError('Only free job coupons are supported here right now.');
         return;
       }
-      setAppliedCoupon(coupon);
+      setAppliedCoupon(result.coupon);
     } catch (err) {
       setCouponError('Failed to apply coupon.');
     } finally {
