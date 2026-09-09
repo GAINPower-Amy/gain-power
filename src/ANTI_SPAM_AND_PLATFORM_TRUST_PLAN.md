@@ -40,6 +40,24 @@ Additions, in priority order:
 
 **2d. Report + moderation loop.** AdminModeration queue and moderator role already exist; add a visible "report" affordance on posts/comments/profiles that feeds it. Repeat-reported accounts auto-enter probation. _Build: Report entity + UI buttons (visual editor)._
 
+## Layer 2.5 — Values alignment & germaneness (added 2026-09-09)
+
+GAIN Power is a values-shared community for the progressive / pro-democracy professional ecosystem. Membership and content screening should test for **mission fit**, not just bot-ness. Design rule: screen on mission and behavior, never ideology interrogation — an affirmation plus relevance scoring, not a political quiz. Off-topic-but-harmless content (career milestones, community chat) is glue, not a violation; the target is off-*mission* content.
+
+**V1. Community Values Statement + affirmation at the gate.** A short, plain-language statement of what this community is for (pro-democracy, progressive ecosystem, inclusive, professional) with a required affirmation checkbox on Apply — alongside the existing code-of-conduct and NDA agreements (`agreed_to_values` field on AccessApplication). Draft statement below for Amy's edit. This also becomes the citable basis for moderation decisions: enforcement references a document everyone agreed to.
+
+**V2. Mission-relevance dimension in signal scoring (extends 1d).** The application score gains a second axis: spam-likelihood AND mission-relevance, using democracy_involvement, why_join, organization, current_role, and linkedin_url. Output per application: `{spam_score, relevance_score, reasons[]}` in the admin-only `spam_signals` field. High spam → flag. Low relevance + low spam → "curious newcomer?" flag — Amy explicitly wants these people in, so the queue distinguishes them from bots rather than lumping them together. This is also the strongest spam defense in the whole plan: bots can fake an email, not a coherent answer about their democracy work.
+
+**V3. Germaneness axis in the content AI screen (extends 2c).** The screen classifies probation-account content into four buckets with different handling: `germane` → publish; `off_topic_benign` → publish (community glue); `off_mission_commercial` (MLM, generic B2B sales, unrelated promotion) → hold for moderation; `spam` → hold + SpamLog. Anti-hallucination rule stands: classify only, never rewrite.
+
+**V4. Org directory values attestation.** The brief already promises a Democratic & Progressive values filter for consulting/vendor orgs (§3.3). Implement as self-attested field + the existing admin-controlled verification badge architecture: orgs attest, GAIN Power verifies, badge is GAIN-issued. Slots into the existing org taxonomy spec as a discovery field.
+
+**Draft Community Values Statement (for Amy to edit — this is a starting point, not final language):**
+
+> GAIN Power is a professional community for people who power progressive change — campaign staff, organizers, advocates, nonprofit professionals, consultants, and the vendors who serve them. We share a commitment to democracy, to progressive values, and to building a political ecosystem where underrepresented communities lead. This is a working community: what we post, sell, and promote here serves that mission. We welcome newcomers who are curious about this work. We don't welcome those who would use this space to sell unrelated products, harvest contacts, or work against the values that bring us together. By joining, you affirm that you're here for this mission and agree to our Code of Conduct.
+
+---
+
 ## Layer 3 — Base44 platform trust (getting off the leak-fix-leak treadmill)
 
 The August sweep is now fully closed except H3 (see decisions). The pattern going forward:
@@ -64,11 +82,14 @@ The August sweep is now fully closed except H3 (see decisions). The pattern goin
 2. **Turnstile on Apply/Waitlist?** (Recommended yes — free, global, invisible to most humans.)
 3. **Probation window defaults:** 7 days / 3 posts / links stripped — approve or adjust?
 4. **Rate limit defaults:** 5 applications per IP/hour; per-account hourly caps of 10 posts, 30 comments, 20 DMs, 15 connection requests — approve or adjust?
+5. **Community Values Statement:** edit/approve the draft in Layer 2.5 (V1). Once approved: add affirmation to Apply flow + `agreed_to_values` field.
+6. **Curious-newcomer stance:** confirm that low-relevance + low-spam applicants get a distinct "newcomer" flag and default toward approval (Amy's stated preference), rather than treatment as suspicious.
 
 ## Build sequence (once decisions land)
 
 1. 1a email verification + 1c disposable blocklist + 1e rate limits (backend, Claude-buildable)
-2. 1d signal scoring + AdminApplications score column (backend Claude / UI visual editor)
-3. 2a probation + 2b rate limits + 2c AI screen (backend, Claude-buildable)
-4. 1b honeypot + 2d report buttons (visual editor / Polito bucket)
-5. 3b first monthly sweep: October 2026
+2. 1d + V2 signal scoring with spam AND relevance axes + AdminApplications score column (backend Claude / UI visual editor)
+3. 2a probation + 2b rate limits + 2c/V3 four-bucket AI screen (backend, Claude-buildable)
+4. V1 values affirmation field + Apply form checkbox; V4 org attestation field per taxonomy spec (schema Claude / form visual editor)
+5. 1b honeypot + 2d report buttons (visual editor / Polito bucket)
+6. 3b first monthly sweep: October 2026
