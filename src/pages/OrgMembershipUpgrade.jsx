@@ -9,19 +9,19 @@ import { toast } from "sonner";
 
 const TIERS = [
   {
-    id: "organization_member", name: "Organization Member", annualLabel: "$1,000/year", seats: "Up to 3 Page administrators",
+    id: "organization_member", name: "Organization Member", annualLabel: "$1,000/year", monthlyLabel: "$100/mo", seats: "Up to 3 Page administrators",
     features: ["6 standard job credits", "10% off additional jobs", "60-day Careers Page Sync (up to 5 active jobs)", "Enhanced organization Page", "Basic analytics and member recognition"]
   },
   {
-    id: "talent_partner", name: "Talent Partner", annualLabel: "$2,500/year", seats: "Up to 10 Page administrators",
+    id: "talent_partner", name: "Talent Partner", annualLabel: "$2,500/year", monthlyLabel: "$250/mo", seats: "Up to 10 Page administrators",
     features: ["16 standard job credits", "15% off additional jobs", "90-day Careers Page Sync (up to 10 active jobs)", "Featured directory placement", "Recruiting, content, and event benefits"]
   },
   {
-    id: "leadership_partner", name: "Leadership Partner", annualLabel: "$5,000/year", seats: "Up to 25 Page administrators",
+    id: "leadership_partner", name: "Leadership Partner", annualLabel: "$5,000/year", monthlyLabel: "$500/mo", seats: "Up to 25 Page administrators",
     features: ["35 standard job credits", "20% off additional jobs", "180-day Careers Page Sync (up to 25 active jobs)", "Résumé search and career-fair benefit", "Enhanced analytics and talent support"]
   },
   {
-    id: "leadership_circle", name: "Leadership Circle", annualLabel: "$10,000/year", seats: "Expanded team access",
+    id: "leadership_circle", name: "Leadership Circle", annualLabel: "$10,000/year", monthlyLabel: "$1,000/mo", seats: "Expanded team access",
     features: ["60 standard job credits with fair-use controls", "25% off additional jobs and upgrades", "Annual Careers Page Sync (up to 50 active jobs)", "Priority support and strategic consultation", "Major visibility, content, and event benefits"]
   }
 ];
@@ -33,6 +33,7 @@ export default function OrgMembershipUpgrade() {
   const [user, setUser] = useState(null);
   const [loadingTier, setLoadingTier] = useState("");
   const [portalLoading, setPortalLoading] = useState(false);
+  const [billingCycle, setBillingCycle] = useState("annual");
 
   useEffect(() => {
     (async () => {
@@ -61,7 +62,7 @@ export default function OrgMembershipUpgrade() {
   const handleCheckout = async (tier) => {
     setLoadingTier(tier);
     try {
-      const res = await base44.functions.invoke("stripeOrgCheckout", { orgId, tier, billing_cycle: "annual" });
+      const res = await base44.functions.invoke("stripeOrgCheckout", { orgId, tier, billing_cycle: billingCycle });
       if (res.data.url) window.location.href = res.data.url;
       else toast.error(res.data.error || "Could not start checkout.");
     } catch { toast.error("Failed to start checkout session."); }
@@ -90,20 +91,24 @@ export default function OrgMembershipUpgrade() {
       <div className="text-center mb-10">
         <Star className="w-12 h-12 text-yellow-400 fill-yellow-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold">Recruit better. Participate year-round.</h2>
-        <p className="text-black/50 mt-2 max-w-2xl mx-auto">Every paid plan includes annual job credits, an automatic discount after credits are used, and a fixed-term Careers Page Sync benefit subject to approval and technical compatibility.</p>
+        <p className="text-black/50 mt-2 max-w-2xl mx-auto">Every paid plan includes job credits, an automatic discount after credits are used, and a fixed-term Careers Page Sync benefit subject to approval and technical compatibility.</p>
+        <div className="mt-5 inline-flex items-center gap-1 p-1 bg-black/5 rounded-full">
+          <button onClick={() => setBillingCycle("annual")} className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${billingCycle === "annual" ? "bg-black text-white" : "text-black/60 hover:text-black"}`}>Annual <span className="text-[10px] opacity-70">save ~17%</span></button>
+          <button onClick={() => setBillingCycle("monthly")} className={`px-5 py-2 rounded-full text-sm font-semibold transition-colors ${billingCycle === "monthly" ? "bg-black text-white" : "text-black/60 hover:text-black"}`}>Monthly</button>
+        </div>
         {org.membership_plan !== "none" && <div className="mt-4 flex flex-col items-center gap-3"><div className="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">Current Plan: {PLAN_LABELS[org.membership_plan] || org.membership_plan.replaceAll("_", " ")}</div><Button variant="outline" onClick={handleManageBilling} disabled={portalLoading} className="rounded-full">{portalLoading ? "Loading..." : "Manage Billing"}</Button></div>}
       </div>
       <div className="grid md:grid-cols-2 xl:grid-cols-4 gap-6">
         {TIERS.map(tier => <div key={tier.id} className={`border rounded-2xl p-6 flex flex-col bg-white ${tier.id === "talent_partner" ? "border-black shadow-lg" : "border-black/10"}`}>
           {tier.id === "talent_partner" && <div className="mb-2"><span className="text-[10px] font-semibold bg-[#bffa30] px-2 py-0.5 rounded-full uppercase">Most Popular</span></div>}
           <h3 className="text-lg font-bold">{tier.name}</h3><p className="text-xs text-black/50 mt-1">{tier.seats}</p>
-          <div className="my-6"><span className="text-3xl font-black">{tier.annualLabel}</span></div>
+          <div className="my-6"><span className="text-3xl font-black">{billingCycle === "monthly" ? tier.monthlyLabel : tier.annualLabel}</span></div>
           <ul className="space-y-3 mb-8 flex-1">{tier.features.map(f => <li key={f} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />{f}</li>)}</ul>
-          <Button onClick={() => handleCheckout(tier.id)} disabled={!!loadingTier || org.membership_plan === tier.id} className={`w-full rounded-full ${tier.id === "talent_partner" ? "bg-black text-white" : "bg-white text-black border border-black/20"}`}>{org.membership_plan === tier.id ? "Current Plan" : loadingTier === tier.id ? "Loading..." : "Select Annual Plan"}</Button>
+          <Button onClick={() => handleCheckout(tier.id)} disabled={!!loadingTier || org.membership_plan === tier.id} className={`w-full rounded-full ${tier.id === "talent_partner" ? "bg-black text-white" : "bg-white text-black border border-black/20"}`}>{org.membership_plan === tier.id ? "Current Plan" : loadingTier === tier.id ? "Loading..." : billingCycle === "monthly" ? "Select Monthly Plan" : "Select Annual Plan"}</Button>
         </div>)}
       </div>
       <div className="mt-8 rounded-2xl bg-black text-white p-6 text-center"><h3 className="font-bold text-lg">Infrastructure Partner — $25,000+</h3><p className="text-white/70 text-sm mt-2">Custom credits, 30% additional-job discount, annual Careers Page Sync, multi-Page support, and institution-level partnership. Contact GAIN Power for a tailored agreement.</p></div>
-      <p className="text-xs text-black/45 text-center mt-6">Job credits expire at the end of the annual term. Careers Page Sync requires an approved, technically compatible source and is subject to the active-job limit shown above.</p>
+      <p className="text-xs text-black/45 text-center mt-6">Job credits renew at the start of each billing term ({billingCycle === "monthly" ? "monthly" : "annual"}). Careers Page Sync requires an approved, technically compatible source and is subject to the active-job limit shown above.</p>
     </div>
   );
 }

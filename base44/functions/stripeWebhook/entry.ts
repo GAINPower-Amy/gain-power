@@ -50,7 +50,12 @@ Deno.serve(async (req) => {
           if (plan) {
             const now = new Date();
             const membershipExpires = new Date(now);
-            membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+            const billingCycle = subscription.metadata.billing_cycle || 'annual';
+            if (billingCycle === 'monthly') {
+              membershipExpires.setMonth(membershipExpires.getMonth() + 1);
+            } else {
+              membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+            }
             const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
             await base44.asServiceRole.entities.Organization.update(subscription.metadata.org_id, {
               membership_plan: tier,
@@ -65,7 +70,7 @@ Deno.serve(async (req) => {
               membership_expires_at: membershipExpires.toISOString(),
               stripe_subscription_id: subscription.id
             });
-            console.log(`Renewed annual benefits for org ${subscription.metadata.org_id}`);
+            console.log(`Renewed ${billingCycle} benefits for org ${subscription.metadata.org_id}`);
           }
         }
       }
@@ -106,7 +111,12 @@ Deno.serve(async (req) => {
 
         const now = new Date();
         const membershipExpires = new Date(now);
-        membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+        const billingCycle = session.metadata?.billing_cycle || 'annual';
+        if (billingCycle === 'monthly') {
+          membershipExpires.setMonth(membershipExpires.getMonth() + 1);
+        } else {
+          membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+        }
         const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
 
         await base44.asServiceRole.entities.Organization.update(org_id, {
@@ -126,9 +136,10 @@ Deno.serve(async (req) => {
           membership_started_at: now.toISOString(),
           membership_expires_at: membershipExpires.toISOString()
         });
-        console.log(`Org ${org_id} upgraded to ${tier}; publication approval remains admin-controlled`);
+        console.log(`Org ${org_id} upgraded to ${tier} (${billingCycle}); publication approval remains admin-controlled`);
         const tierLabel = tier.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-        await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — Annual Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: 'Annual' }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your annual benefits are now active.`);
+        const cycleLabel = billingCycle === 'monthly' ? 'Monthly' : 'Annual';
+        await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — ${cycleLabel} Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: cycleLabel }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your ${cycleLabel.toLowerCase()} benefits are now active.`);
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
         const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);
