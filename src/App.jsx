@@ -9,6 +9,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
+import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import ThoughtLeadership from './pages/ThoughtLeadership';
@@ -247,18 +248,18 @@ const AuthenticatedApp = () => {
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
-      <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
-      <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><MemberGate contentLabel="this article"><ThoughtLeadershipDetail /></MemberGate></LayoutWrapper>} />
+      <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><MemberGate contentLabel="this article"><ThoughtLeadershipDetail /></MemberGate></LayoutWrapper>} />
       <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
-      <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
+      <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><MemberGate contentLabel="this post"><PostDetail /></MemberGate></LayoutWrapper>} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
-      <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
-      <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><Pages.EventDetail /></LayoutWrapper>} />
+      <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><MemberGate contentLabel="this event">{Pages.EventDetail ? <Pages.EventDetail /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><MemberGate contentLabel="this event">{Pages.EventDetail ? <Pages.EventDetail /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
-      <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
-      <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
-      <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><Pages.MemberProfileView /></LayoutWrapper>} />
-      <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><Pages.JobDetail /></LayoutWrapper>} />
+      <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><MemberGate contentLabel="full job details">{Pages.JobDetail ? <Pages.JobDetail /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
