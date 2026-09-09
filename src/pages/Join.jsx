@@ -85,33 +85,16 @@ export default function Join() {
     
     setCheckingCode(true);
     try {
-      const coupons = await base44.entities.Coupon.filter({ 
-        code: promoCode.trim().toUpperCase(),
-        status: "active"
-      });
-      
-      if (coupons.length === 0) {
-        toast.error("Invalid promo code");
+      const response = await base44.functions.invoke('validateCoupon', { code: promoCode });
+      const result = response.data || response;
+
+      if (!result.valid) {
+        toast.error(result.reason || "Invalid promo code");
         setCheckingCode(false);
         return;
       }
 
-      const coupon = coupons[0];
-      
-      // Check expiration
-      if (coupon.expires_at && new Date(coupon.expires_at) < new Date()) {
-        toast.error("This promo code has expired");
-        setCheckingCode(false);
-        return;
-      }
-
-      // Check usage limit
-      if (coupon.max_uses && coupon.current_uses >= coupon.max_uses) {
-        toast.error("This promo code has reached its usage limit");
-        setCheckingCode(false);
-        return;
-      }
-
+      const coupon = result.coupon;
       setAppliedCoupon(coupon);
       toast.success(`Promo code applied: ${coupon.description || coupon.code}`);
     } catch (error) {
