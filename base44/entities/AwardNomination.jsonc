@@ -1,98 +1,7 @@
 {
   "name": "AwardNomination",
-  "type": "object",
   "properties": {
-    "description": {
-      "type": "string",
-      "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
-    "program_id": {
-      "type": "string"
-    },
-    "category_id": {
-      "type": "string"
-    },
-    "category_name": {
-      "type": "string"
-    },
-    "nominee_type": {
-      "type": "string",
-      "enum": [
-        "member",
-        "organization"
-      ]
-    },
-    "nominee_id": {
-      "type": "string",
-      "description": "MemberProfile or Organization ID"
-    },
-    "nominee_name": {
-      "type": "string"
-    },
-    "nominee_email": {
-      "type": "string"
-    },
-    "nominee_org": {
-      "type": "string",
-      "description": "Org/employer of nominee if member"
-    },
-    "nominee_headshot": {
-      "type": "string"
-    },
-    "statement": {
-      "type": "string",
-      "description": "Why this person/org deserves the award"
-    },
-    "nominator_email": {
-      "type": "string",
-      "rls": {
-        "write": {
-          "data.nominator_email": "{{user.email}}"
-        }
-      }
-    },
-    "nominator_name": {
-      "type": "string"
-    },
-    "is_self_nomination": {
-      "type": "boolean",
-      "default": false
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "pending",
-        "approved",
-        "rejected"
-      ],
-      "default": "pending",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
     "admin_notes": {
-      "type": "string",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "vote_count": {
-      "type": "number",
-      "default": 0
-    },
-    "automation_notified_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Internal idempotency marker for nomination notification automation",
       "rls": {
         "read": {
           "user_condition": {
@@ -104,13 +13,108 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "automation_notified_at": {
+      "description": "Internal idempotency marker for nomination notification automation",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "category_id": {
+      "type": "string"
+    },
+    "category_name": {
+      "type": "string"
+    },
+    "description": {
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000,
+      "type": "string"
+    },
+    "is_self_nomination": {
+      "default": false,
+      "type": "boolean"
+    },
+    "nominator_email": {
+      "rls": {
+        "write": {
+          "data.nominator_email": "{{user.email}}"
+        }
+      },
+      "type": "string"
+    },
+    "nominator_name": {
+      "type": "string"
+    },
+    "nominee_email": {
+      "type": "string"
+    },
+    "nominee_headshot": {
+      "type": "string"
+    },
+    "nominee_id": {
+      "description": "MemberProfile or Organization ID",
+      "type": "string"
+    },
+    "nominee_name": {
+      "type": "string"
+    },
+    "nominee_org": {
+      "description": "Org/employer of nominee if member",
+      "type": "string"
+    },
+    "nominee_type": {
+      "enum": [
+        "member",
+        "organization"
+      ],
+      "type": "string"
+    },
+    "program_id": {
+      "type": "string"
+    },
+    "statement": {
+      "description": "Why this person/org deserves the award",
+      "type": "string"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
     },
     "supporting_evidence_urls": {
-      "type": "array",
       "items": {
         "type": "string"
-      }
+      },
+      "type": "array"
+    },
+    "vote_count": {
+      "default": 0,
+      "type": "number"
     }
   },
   "required": [
@@ -131,6 +135,11 @@
           "data.nominator_email": "{{user.email}}"
         }
       ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -158,11 +167,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
