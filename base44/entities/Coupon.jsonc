@@ -1,26 +1,9 @@
 {
   "name": "Coupon",
-  "type": "object",
   "properties": {
-    "code": {
-      "type": "string",
-      "description": "Coupon code (e.g., BETA2026)"
-    },
-    "discount_type": {
-      "type": "string",
-      "enum": [
-        "percentage",
-        "fixed_amount",
-        "free"
-      ],
-      "description": "Type of discount"
-    },
-    "discount_value": {
-      "type": "number",
-      "description": "Percentage (0-100) or fixed dollar amount"
-    },
     "applies_to": {
-      "type": "string",
+      "default": "all",
+      "description": "Which membership type this coupon applies to",
       "enum": [
         "individual_monthly",
         "individual_annual",
@@ -29,35 +12,51 @@
         "org_large",
         "all"
       ],
-      "default": "all",
-      "description": "Which membership type this coupon applies to"
+      "type": "string"
     },
-    "max_uses": {
-      "type": "number",
-      "description": "Maximum number of times this coupon can be used"
+    "code": {
+      "description": "Coupon code (e.g., BETA2026)",
+      "type": "string"
     },
     "current_uses": {
-      "type": "number",
       "default": 0,
-      "description": "How many times this coupon has been used"
+      "description": "How many times this coupon has been used",
+      "type": "number"
+    },
+    "description": {
+      "description": "Internal description (e.g., 'Beta user promotion')",
+      "type": "string"
+    },
+    "discount_type": {
+      "description": "Type of discount",
+      "enum": [
+        "percentage",
+        "fixed_amount",
+        "free"
+      ],
+      "type": "string"
+    },
+    "discount_value": {
+      "description": "Percentage (0-100) or fixed dollar amount",
+      "type": "number"
     },
     "expires_at": {
-      "type": "string",
+      "description": "Expiration date/time",
       "format": "date-time",
-      "description": "Expiration date/time"
+      "type": "string"
+    },
+    "max_uses": {
+      "description": "Maximum number of times this coupon can be used",
+      "type": "number"
     },
     "status": {
-      "type": "string",
+      "default": "active",
       "enum": [
         "active",
         "expired",
         "disabled"
       ],
-      "default": "active"
-    },
-    "description": {
-      "type": "string",
-      "description": "Internal description (e.g., 'Beta user promotion')"
+      "type": "string"
     }
   },
   "required": [
@@ -70,16 +69,21 @@
         "role": "admin"
       }
     },
-    "read": true,
-    "update": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
     "delete": {
       "user_condition": {
         "role": "admin"
       }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
     }
-  }
+  },
+  "type": "object"
 }
