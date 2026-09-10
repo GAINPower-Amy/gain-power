@@ -8,7 +8,8 @@ const PLANS = {
   organization_member: { annual: 100000, monthly: 10000, name: 'Organization Member' },
   talent_partner: { annual: 250000, monthly: 25000, name: 'Talent Partner' },
   leadership_partner: { annual: 500000, monthly: 50000, name: 'Leadership Partner' },
-  leadership_circle: { annual: 1000000, monthly: 100000, name: 'Leadership Circle' }
+  leadership_circle: { annual: 1000000, monthly: 100000, name: 'Leadership Circle' },
+  job_spiders: { annual: 1500000, monthly: 150000, name: 'Job Spiders' }
 };
 
 Deno.serve(async (req) => {

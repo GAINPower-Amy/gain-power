@@ -824,6 +824,7 @@
         "talent_partner",
         "leadership_partner",
         "leadership_circle",
+        "job_spiders",
         "infrastructure_partner"
       ],
       "type": "string",

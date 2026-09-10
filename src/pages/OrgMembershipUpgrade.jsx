@@ -23,6 +23,10 @@ const TIERS = [
   {
     id: "leadership_circle", name: "Leadership Circle", annualLabel: "$10,000/year", monthlyLabel: "$1,000/mo", seats: "Expanded team access",
     features: ["60 standard job credits with fair-use controls", "25% off additional jobs and upgrades", "Annual Careers Page Sync (up to 50 active jobs)", "Priority support and strategic consultation", "Major visibility, content, and event benefits"]
+  },
+  {
+    id: "job_spiders", name: "Job Spiders", annualLabel: "$15,000/year", monthlyLabel: "$1,500/mo", seats: "Unlimited team administrators",
+    features: ["Unlimited standard job postings (fair-use)", "30% off upgrades and boosts", "Annual Careers Page Sync (up to 100 active jobs)", "Dedicated account manager", "API access and bulk-posting tools"]
   }
 ];
 
@@ -133,6 +137,7 @@ export default function OrgMembershipUpgrade() {
           <Button onClick={() => handleCheckout(tier.id)} disabled={!!loadingTier || org.membership_plan === tier.id} className={`w-full rounded-full ${tier.id === "talent_partner" ? "bg-black text-white" : "bg-white text-black border border-black/20"}`}>{org.membership_plan === tier.id ? "Current Plan" : loadingTier === tier.id ? "Loading..." : billingCycle === "monthly" ? "Select Monthly Plan" : "Select Annual Plan"}</Button>
         </div>)}
       </div>
+      <div className="mt-8 rounded-2xl bg-amber-50 border border-amber-200 p-6"><details><summary className="cursor-pointer font-bold text-sm text-amber-900">What does "fair-use controls" mean?</summary><p className="text-sm text-black/70 mt-3 leading-relaxed">Job credits and unlimited-posting tiers are generous allocations intended for legitimate hiring by your organization. Fair-use controls prevent abuse — such as mass-duplicate postings, low-quality or fraudulent listings, automated spam, or reselling credits to third parties. Posts that violate these standards may be removed; repeated violations may result in credit suspension or plan review.</p></details></div>
       <div className="mt-8 rounded-2xl bg-black text-white p-6 text-center"><h3 className="font-bold text-lg">Infrastructure Partner — $25,000+</h3><p className="text-white/70 text-sm mt-2">Custom credits, 30% additional-job discount, annual Careers Page Sync, multi-Page support, and institution-level partnership. Contact GAIN Power for a tailored agreement.</p></div>
       <p className="text-xs text-black/45 text-center mt-6">Job credits renew at the start of each billing term ({billingCycle === "monthly" ? "monthly" : "annual"}). Careers Page Sync requires an approved, technically compatible source and is subject to the active-job limit shown above.</p>
     </div>
