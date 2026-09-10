@@ -4,7 +4,7 @@ import { publicList } from "@/lib/publicContent";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Share2, Bell, CreditCard, Zap, PlayCircle } from "lucide-react";
+import { Bookmark, Heart, Calendar, Briefcase, Building2, FileText, MapPin, FolderOpen, Sparkles, Trophy, Share2, Bell, CreditCard, Zap, PlayCircle, User } from "lucide-react";
 import AIMatchmaker from "../components/dashboard/AIMatchmaker";
 
 import OnboardingSurveyModal from "../components/dashboard/OnboardingSurveyModal";
@@ -19,6 +19,7 @@ import JobCard from "../components/shared/JobCard";
 import EventCard from "../components/shared/EventCard";
 import MyLists from "../components/dashboard/MyLists";
 import NextStepsWidget from "../components/dashboard/NextStepsWidget";
+import MemberProfileCard from "../components/dashboard/MemberProfileCard";
 import { MessageSquare } from "lucide-react";
 import ConversationList from "../components/messages/ConversationList";
 import { useNavigate } from "react-router-dom";
@@ -442,19 +443,30 @@ export default function UserDashboard() {
         <TabsContent value="my-pages" className="py-6">
           <div className="flex justify-end mb-4">
             <Link to={createPageUrl("WhyListYourOrg")}>
-              <Button size="sm" className="bg-black text-white hover:bg-black/80">Add Your Page</Button>
+              <Button size="sm" className="bg-black text-white hover:bg-black/80">Add Org Page</Button>
             </Link>
           </div>
-          {myOrgs.length === 0 ? (
-            <div className="text-center py-12 text-black/30">
-              <Building2 className="w-10 h-10 mx-auto mb-3 opacity-20" />
-              <p>You don't have any directory pages yet.</p>
-            </div>
-          ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {myOrgs.map((org) => <OrgCard key={org.id} org={org} />)}
+          {myProfile && (
+            <div className="mb-8">
+              <h3 className="font-semibold mb-3 flex items-center gap-2"><User className="w-4 h-4" /> Personal Profile</h3>
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <MemberProfileCard profile={myProfile} />
+              </div>
             </div>
           )}
+          <div>
+            <h3 className="font-semibold mb-3 flex items-center gap-2"><Building2 className="w-4 h-4" /> Organization Pages ({myOrgs.length})</h3>
+            {myOrgs.length === 0 ? (
+              <div className="text-center py-12 text-black/30">
+                <Building2 className="w-10 h-10 mx-auto mb-3 opacity-20" />
+                <p>You don't have any organization pages yet.</p>
+              </div>
+            ) : (
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                {myOrgs.map((org) => <OrgCard key={org.id} org={org} />)}
+              </div>
+            )}
+          </div>
         </TabsContent>
 
         <TabsContent value="purchases" className="py-6">
