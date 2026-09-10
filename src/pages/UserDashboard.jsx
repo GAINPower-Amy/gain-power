@@ -256,12 +256,15 @@ export default function UserDashboard() {
       )}
 
       <Tabs defaultValue={defaultTab}>
-        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0">
+        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
           <TabsTrigger value="matches" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Sparkles className="w-4 h-4 mr-1.5" /> AI Matches
           </TabsTrigger>
           <TabsTrigger value="impact" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Zap className="w-4 h-4 mr-1.5" /> Impact
+          </TabsTrigger>
+          <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
+            <Building2 className="w-4 h-4 mr-1.5" /> My Pages
           </TabsTrigger>
           <TabsTrigger value="lists" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <FolderOpen className="w-4 h-4 mr-1.5" /> My Lists
@@ -286,9 +289,6 @@ export default function UserDashboard() {
           </TabsTrigger>
           <TabsTrigger value="referrals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Share2 className="w-4 h-4 mr-1.5" /> Refer &amp; Earn
-          </TabsTrigger>
-          <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Building2 className="w-4 h-4 mr-1.5" /> My Directory Pages
           </TabsTrigger>
           <TabsTrigger value="purchases" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <CreditCard className="w-4 h-4 mr-1.5" /> Purchases
