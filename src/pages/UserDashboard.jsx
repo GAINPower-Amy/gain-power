@@ -77,7 +77,7 @@ export default function UserDashboard() {
     queryKey: ["user-memberships", user?.id],
     queryFn: async () => {
       const response = await base44.functions.invoke("getMyOrganizations", {});
-      return (response?.data?.organizations || []).map(item => item.membership).filter(Boolean);
+      return response?.data?.organizations || [];
     },
     enabled: !!user,
   });
@@ -100,7 +100,7 @@ export default function UserDashboard() {
     queryKey: ["user-job-orders", user?.email],
     queryFn: async () => {
       if (myMemberships.length === 0) return [];
-      const ordersPromises = myMemberships.map(m => base44.entities.JobOrder.filter({ org_id: m.org_id }));
+      const ordersPromises = myMemberships.map(m => base44.entities.JobOrder.filter({ org_id: m.membership?.org_id || m.org_id }));
       const ordersArrays = await Promise.all(ordersPromises);
       return ordersArrays.flat();
     },
@@ -160,7 +160,7 @@ export default function UserDashboard() {
 
   const followedOrgs = allOrgs.filter((o) => follows.some((f) => f.org_id === o.id));
   const bookmarkedOrgs = allOrgs.filter((o) => orgBookmarks.some((b) => b.org_id === o.id));
-  const myOrgs = allOrgs.filter((o) => myMemberships.some((m) => m.org_id === o.id));
+  const myOrgs = myMemberships.map(item => item.organization).filter(Boolean);
   const savedJobs = allJobs.filter((j) => jobBookmarks.some((b) => b.job_id === j.id));
   const rsvpEvents = allEvents.filter((e) => rsvps.some((r) => r.event_id === e.id));
 
