@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ChevronLeft, Building2, Check, Star } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -29,7 +29,8 @@ const TIERS = [
 const PLAN_LABELS = Object.fromEntries(TIERS.map(t => [t.id, t.name]));
 
 export default function OrgMembershipUpgrade() {
-  const orgId = new URLSearchParams(window.location.search).get("org_id");
+  const [searchParams, setSearchParams] = useSearchParams();
+  const orgId = searchParams.get("org_id");
   const [user, setUser] = useState(null);
   const [loadingTier, setLoadingTier] = useState("");
   const [portalLoading, setPortalLoading] = useState(false);
@@ -42,6 +43,23 @@ export default function OrgMembershipUpgrade() {
       setUser(await base44.auth.me());
     })();
   }, []);
+
+  // When no org_id is provided, fetch the user's organizations so they can pick one
+  const { data: myOrgsData, isLoading: myOrgsLoading } = useQuery({
+    queryKey: ["my-organizations-for-upgrade", user?.id],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      return response?.data?.organizations || [];
+    },
+    enabled: !orgId && !!user
+  });
+
+  // Auto-select if the user manages exactly one organization
+  useEffect(() => {
+    if (!orgId && myOrgsData?.length === 1) {
+      setSearchParams({ org_id: myOrgsData[0].organization.id }, { replace: true });
+    }
+  }, [orgId, myOrgsData, setSearchParams]);
 
   const { data: org, isLoading: orgLoading } = useQuery({
     queryKey: ["org", orgId],
@@ -79,7 +97,15 @@ export default function OrgMembershipUpgrade() {
     setPortalLoading(false);
   };
 
-  if (orgLoading || memLoading || !user) return <div className="flex justify-center py-20"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+  if (!user || (orgId && (orgLoading || memLoading)) || (!orgId && myOrgsLoading)) return <div className="flex justify-center py-20"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+
+  // No org_id provided — show a picker (or helpful message if they manage none)
+  if (!orgId) {
+    const myOrgs = myOrgsData || [];
+    if (myOrgs.length === 0) return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">No organization linked yet</p><p className="text-black/40 text-sm mb-6">You need to manage an organization before upgrading its membership.</p><Link to="/Apply?intent=org"><Button className="rounded-full">Create an Organization</Button></Link></div>;
+    return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">Select an organization</p><p className="text-black/40 text-sm mb-6">Choose which organization to upgrade.</p><div className="space-y-3 max-w-md mx-auto">{myOrgs.map(({ organization }) => <Link key={organization.id} to={`/OrgMembershipUpgrade?org_id=${organization.id}`}><div className="border border-black/10 rounded-2xl p-4 hover:border-black/30 transition-colors text-left flex items-center gap-3">{organization.logo && <img src={organization.logo} className="w-10 h-10 rounded-lg object-cover" alt="" />}<div><p className="font-semibold text-sm">{organization.org_name}</p><p className="text-xs text-black/40">{organization.org_type?.replaceAll("_", " ")}</p></div></div></Link>)}</div></div>;
+  }
+
   if (!org || !canEdit) return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">Access Denied</p><p className="text-black/40 text-sm">You must be an organization administrator to manage its membership.</p></div>;
 
   return (
