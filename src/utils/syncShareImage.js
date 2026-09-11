@@ -24,6 +24,28 @@ export async function syncOrgShareImage(org) {
   return url;
 }
 
+export async function syncJobShareImage(job) {
+  let logoUrl = job.org_logo || null;
+  let backgroundUrl = null;
+  if (job.org_id) {
+    try {
+      const org = await base44.entities.Organization.get(job.org_id);
+      logoUrl = logoUrl || org.logo || null;
+      backgroundUrl = org.cover_image || null;
+    } catch (e) {
+      /* fall back to cached fields */
+    }
+  }
+  const url = await generateAndUpload({
+    title: job.title || "Job",
+    subtitle: job.org_name || "GAIN Power Jobs",
+    logoUrl,
+    backgroundUrl
+  });
+  await base44.entities.Job.update(job.id, { share_image: url });
+  return url;
+}
+
 export async function syncPostShareImage(post) {
   const url = await generateAndUpload({
     title: post.title || "Article",

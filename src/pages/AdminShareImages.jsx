@@ -9,6 +9,7 @@ import { toast } from "sonner";
 import {
   syncOrgShareImage,
   syncPostShareImage,
+  syncJobShareImage,
   syncDirectoryShareImage,
   DIRECTORY_PAGES
 } from "@/utils/syncShareImage";
@@ -28,11 +29,17 @@ export default function AdminShareImages() {
     queryKey: ["share-img-posts"],
     queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 500)
   });
+  const jobsQ = useQuery({
+    queryKey: ["share-img-jobs"],
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 500)
+  });
 
   const orgs = orgsQ.data || [];
   const posts = postsQ.data || [];
+  const jobs = jobsQ.data || [];
   const orgsMissing = orgs.filter((o) => !o.share_image);
   const postsMissing = posts.filter((p) => !p.share_image);
+  const jobsMissing = jobs.filter((j) => !j.share_image);
 
   async function runBatch(items, syncFn, labelFn, doneMsg) {
     if (!items.length) {
@@ -54,6 +61,7 @@ export default function AdminShareImages() {
     setProgress({ active: false, done: items.length, total: items.length, current: "", errors });
     await queryClient.invalidateQueries({ queryKey: ["share-img-orgs"] });
     await queryClient.invalidateQueries({ queryKey: ["share-img-posts"] });
+    await queryClient.invalidateQueries({ queryKey: ["share-img-jobs"] });
     const ok = items.length - errors.length;
     toast.success(`${doneMsg}: ${ok}/${items.length} generated`);
   }
@@ -116,6 +124,7 @@ export default function AdminShareImages() {
       <Tabs defaultValue="orgs">
         <TabsList className="mb-6">
           <TabsTrigger value="orgs">Organizations</TabsTrigger>
+          <TabsTrigger value="jobs">Jobs</TabsTrigger>
           <TabsTrigger value="posts">News Posts</TabsTrigger>
           <TabsTrigger value="directory">Directory Pages</TabsTrigger>
         </TabsList>
@@ -133,6 +142,22 @@ export default function AdminShareImages() {
             labelFn={(o) => o.org_name}
             items={orgs}
             missingItems={orgsMissing}
+          />
+        </TabsContent>
+
+        <TabsContent value="jobs">
+          <SectionCard
+            title="Job Listings"
+            description="Published jobs missing a share image — uses the employer org's logo & cover."
+            total={jobs.length}
+            missing={jobsMissing.length}
+            loading={jobsQ.isLoading}
+            onGenerate={() => runBatch(jobsMissing, syncJobShareImage, (j) => j.title, "Job share images")}
+            onRegenerate={() => runBatch(jobs, syncJobShareImage, (j) => j.title, "Job share images")}
+            busy={progress.active}
+            labelFn={(j) => j.title}
+            items={jobs}
+            missingItems={jobsMissing}
           />
         </TabsContent>
 
