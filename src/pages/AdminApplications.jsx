@@ -5,6 +5,15 @@ import { Check, X, FileText, ClipboardCheck, AlertTriangle } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
+const ROLE_LABELS = {
+  consultant: "Consultant", freelancer_independent: "Freelancer", campaign_staff: "Campaign Staff", party_staff: "Party Staff",
+  nonprofit_staff: "Nonprofit Staff", advocacy_staff: "Advocacy Staff", government_staff: "Government Staff", union_staff: "Union Staff",
+  union_leadership: "Union Leadership", trainer: "Trainer", donor: "Donor", activist_volunteer: "Activist/Volunteer",
+  student_aspiring: "Student", journalist_press: "Journalist/Press", other: "Other",
+};
+const PRACTITIONER_LABELS = { full_time: "Full-time practitioner", aspiring: "Aspiring practitioner", activist_volunteer: "Activist / volunteer" };
+const SCOPE_LABELS = { domestic_us: "U.S.-wide", specific_states: "Specific states", global_international: "Global" };
+
 export default function AdminApplications() {
   const queryClient = useQueryClient();
   const [isAdmin, setIsAdmin] = useState(false);
@@ -108,6 +117,28 @@ export default function AdminApplications() {
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.current_role || "-"}</div>
                       <div className="text-slate-500">{app.organization || "-"}</div>
+                      {app.practitioner_status && (
+                        <div className={`text-[10px] font-bold px-2 py-0.5 mt-1.5 rounded-full w-fit uppercase tracking-wide ${app.practitioner_status === "full_time" ? "bg-[#12ccf7]/15 text-[#0b7a94]" : app.practitioner_status === "aspiring" ? "bg-purple-100 text-purple-700" : "bg-amber-100 text-amber-700"}`}>
+                          {PRACTITIONER_LABELS[app.practitioner_status]}
+                        </div>
+                      )}
+                      {app.press_pass_requested && (
+                        <div className="text-[10px] font-bold px-2 py-0.5 mt-1 rounded-full w-fit uppercase tracking-wide bg-slate-800 text-white" title={app.press_credentials || ""}>
+                          Press Pass Request
+                        </div>
+                      )}
+                      {Array.isArray(app.roles) && app.roles.length > 0 && (
+                        <div className="flex flex-wrap gap-1 mt-1.5 max-w-[180px]">
+                          {app.roles.map(r => (
+                            <span key={r} className="text-[10px] bg-slate-100 text-slate-600 px-1.5 py-0.5 rounded">{ROLE_LABELS[r] || r}</span>
+                          ))}
+                        </div>
+                      )}
+                      {app.geographic_scope && (
+                        <div className="text-[10px] text-slate-400 mt-1">
+                          {SCOPE_LABELS[app.geographic_scope]}{app.geographic_scope === "specific_states" && Array.isArray(app.work_states) && app.work_states.length > 0 ? `: ${app.work_states.join(", ")}` : ""}
+                        </div>
+                      )}
                     </td>
                     <td className="px-6 py-4 align-top">
                       {app.agreed_to_nda ? (
@@ -124,6 +155,9 @@ export default function AdminApplications() {
                       <p className="text-slate-600 line-clamp-3" title={app.why_join}>
                         {app.why_join || "-"}
                       </p>
+                      {app.linkedin_url && (
+                        <a href={app.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] underline mt-1 inline-block">Verify identity ↗</a>
+                      )}
                     </td>
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.how_heard || "-"}</div>
