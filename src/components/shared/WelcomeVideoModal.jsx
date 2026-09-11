@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, ArrowRight } from 'lucide-react';
+import { base44 } from '@/api/base44Client';
 
 const STORAGE_KEY = 'gainpower_welcome_video_seen';
 
@@ -9,14 +10,18 @@ export default function WelcomeVideoModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Only show on the home page, and only if not already dismissed this session
-    // or permanently. sessionStorage catches preview environments where localStorage
-    // gets cleared between page loads (preventing the modal from re-appearing
-    // on every navigation).
+    // Only show on the home page to first-time, unauthenticated visitors.
+    // Logged-in members land on "/" as their dashboard — never interrupt them
+    // with the welcome intro.
     if (window.location.pathname !== '/') return;
     if (localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)) return;
-    const t = setTimeout(() => setOpen(true), 1500);
-    return () => clearTimeout(t);
+    let cancelled = false;
+    let t;
+    base44.auth.isAuthenticated().then(authed => {
+      if (cancelled || authed) return;
+      t = setTimeout(() => setOpen(true), 1500);
+    });
+    return () => { cancelled = true; if (t) clearTimeout(t); };
   }, []);
 
   const close = () => {

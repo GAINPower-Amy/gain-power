@@ -28,7 +28,7 @@ function matchesFilters(job, alert) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data } = await req.json();
+    const { event, data, old_data } = await req.json();
 
     // Triggered by entity workflow on create or update→published
     const eventType = event?.type;
@@ -41,8 +41,9 @@ Deno.serve(async (req) => {
       return Response.json({ status: 'skipped', reason: 'Job not published' });
     }
 
-    // Avoid re-alerting on non-status updates
-    if (eventType === 'update' && job.old_data?.status === 'published') {
+    // Avoid re-alerting on updates that didn't change status to published.
+    // old_data is the previous record snapshot (sibling of data in the event payload).
+    if (eventType === 'update' && old_data?.status === 'published') {
       return Response.json({ status: 'skipped', reason: 'Already was published' });
     }
 
