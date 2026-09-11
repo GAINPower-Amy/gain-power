@@ -1,0 +1,38 @@
+{
+  "name": "Hub Sync \u2014 Membership Renewed",
+  "description": "Syncs a membership_renewed engagement event to the GAINiverse hub when a MembershipRecord billing period is extended.",
+  "trigger": {
+    "condition": "${ (.trigger.changed_fields | index(\"billing_period_end\") != null) and .trigger.data.status == \"active\" }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "update"
+      ],
+      "entity_name": "MembershipRecord"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_membership_renewed",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "membership_renewed",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "MembershipRecord"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}

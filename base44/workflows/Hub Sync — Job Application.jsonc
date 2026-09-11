@@ -1,0 +1,38 @@
+{
+  "description": "Syncs an applied_to_job engagement event to the GAINiverse hub when a JobApplication is submitted.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_job_application",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "applied_to_job",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "JobApplication"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  },
+  "name": "Hub Sync \u2014 Job Application",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "JobApplication"
+    }
+  }
+}

@@ -1,5 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
+import { waitUntil } from "base44:runtime";
+import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const WEBHOOK_SECRET = Deno.env.get('STRIPE_WEBHOOK_SECRET');
@@ -31,6 +33,11 @@ Deno.serve(async (req) => {
           stripe_subscription_id: null
         });
         console.log(`Org ${org_id} membership canceled`);
+        waitUntil((async () => {
+          try {
+            await syncToHub(base44, { action_type: "membership_lapsed", source_record_id: org_id, entity_name: "Organization", email: null, person_name: null, gain_id: null, event_name: "org_membership", action_detail: "canceled", payload: { org_id } });
+          } catch (e) { console.error("hub sync membership_lapsed error", e?.message || e); }
+        })());
       }
     } else if (event.type === 'invoice.paid') {
       const invoice = event.data.object;
@@ -71,6 +78,17 @@ Deno.serve(async (req) => {
               stripe_subscription_id: subscription.id
             });
             console.log(`Renewed ${billingCycle} benefits for org ${subscription.metadata.org_id}`);
+            waitUntil((async () => {
+              try {
+                let custEmail = null;
+                if (subscription.customer) {
+                  const customer = await stripe.customers.retrieve(String(subscription.customer)).catch(() => null);
+                  custEmail = customer?.email || null;
+                }
+                const identity = await resolveIdentity(base44, custEmail);
+                await syncToHub(base44, { action_type: "membership_renewed", source_record_id: subscription.metadata.org_id, entity_name: "Organization", email: custEmail, person_name: identity.person_name, gain_id: identity.gain_id, event_name: tier, action_detail: tier, amount: invoice.amount_paid ? invoice.amount_paid / 100 : null, payload: { org_id: subscription.metadata.org_id, tier, billing_cycle: billingCycle } });
+              } catch (e) { console.error("hub sync membership_renewed error", e?.message || e); }
+            })());
           }
         }
       }
@@ -140,6 +158,12 @@ Deno.serve(async (req) => {
         const tierLabel = tier.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
         const cycleLabel = billingCycle === 'monthly' ? 'Monthly' : 'Annual';
         await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — ${cycleLabel} Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: cycleLabel }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your ${cycleLabel.toLowerCase()} benefits are now active.`);
+        waitUntil((async () => {
+          try {
+            const identity = await resolveIdentity(base44, customerEmail);
+            await syncToHub(base44, { action_type: "became_member", source_record_id: org_id, entity_name: "Organization", email: customerEmail, person_name: identity.person_name, gain_id: identity.gain_id, event_name: tier, action_detail: tier, amount: session.amount_total ? session.amount_total / 100 : null, payload: { org_id, tier, billing_cycle: billingCycle } });
+          } catch (e) { console.error("hub sync became_member error", e?.message || e); }
+        })());
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
         const resource = await base44.asServiceRole.entities.DigitalResource.get(resource_id);

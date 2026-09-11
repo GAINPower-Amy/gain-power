@@ -1,0 +1,38 @@
+{
+  "name": "Hub Sync \u2014 Membership Created",
+  "description": "Syncs a became_member engagement event to the GAINiverse hub when a MembershipRecord is created.",
+  "trigger": {
+    "condition": "${ .trigger.data.status == \"active\" }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "MembershipRecord"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_membership_created",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "became_member",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "MembershipRecord"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}

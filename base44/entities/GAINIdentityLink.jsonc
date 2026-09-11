@@ -20,6 +20,10 @@
       "type": "string",
       "format": "email"
     },
+    "linked_source": {
+      "type": "string",
+      "description": "Source system that established this link (e.g. gainiverse_hub)"
+    },
     "status": {
       "type": "string",
       "enum": [

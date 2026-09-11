@@ -1,0 +1,38 @@
+{
+  "description": "Syncs a won_award engagement event to the GAINiverse hub when an AwardWinner is recorded.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_award_winner",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "won_award",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "AwardWinner"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  },
+  "name": "Hub Sync \u2014 Award Winner",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "AwardWinner"
+    }
+  }
+}

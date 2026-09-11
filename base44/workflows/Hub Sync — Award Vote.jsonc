@@ -1,0 +1,38 @@
+{
+  "description": "Syncs a voted engagement event to the GAINiverse hub when an AwardVote is cast.",
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_award_vote",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "voted",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "AwardVote"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  },
+  "name": "Hub Sync \u2014 Award Vote",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "AwardVote"
+    }
+  }
+}

@@ -1,0 +1,121 @@
+{
+  "name": "HubSyncAttempt",
+  "type": "object",
+  "properties": {
+    "action_type": {
+      "type": "string",
+      "description": "Engagement event type (posted_job, applied_to_job, became_member, membership_renewed, membership_lapsed, nominated, was_nominated, voted, won_award, registered, claimed_org, created_profile)"
+    },
+    "source_record_id": {
+      "type": "string",
+      "description": "Local record id that triggered the sync"
+    },
+    "entity_name": {
+      "type": "string",
+      "description": "Entity that owns the source record"
+    },
+    "gain_id": {
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "email": {
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "person_name": {
+      "type": "string"
+    },
+    "event_key": {
+      "type": "string"
+    },
+    "event_name": {
+      "type": "string"
+    },
+    "action_detail": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "success",
+        "failed",
+        "skipped"
+      ]
+    },
+    "error_message": {
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "response_gain_id": {
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "attempted_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "completed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "is_backfill": {
+      "type": "boolean",
+      "default": false
+    }
+  },
+  "required": [
+    "action_type",
+    "source_record_id",
+    "entity_name",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

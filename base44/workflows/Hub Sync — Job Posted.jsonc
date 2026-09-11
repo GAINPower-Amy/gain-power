@@ -1,0 +1,39 @@
+{
+  "name": "Hub Sync \u2014 Job Posted",
+  "description": "Syncs a posted_job engagement event to the GAINiverse hub when a Job is published.",
+  "trigger": {
+    "condition": "${ .trigger.data.status == \"published\" and (.trigger.event_type == \"create\" or .trigger.old_data.status != \"published\") }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create",
+        "update"
+      ],
+      "entity_name": "Job"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "hub_sync_job_posted",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "sync": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "hubSync",
+            "args": {
+              "action_type": "posted_job",
+              "source_record_id": "${ .trigger.entity_id }",
+              "entity_name": "Job"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}

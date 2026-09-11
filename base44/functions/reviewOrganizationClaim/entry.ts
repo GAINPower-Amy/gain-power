@@ -1,4 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
+import { waitUntil } from "base44:runtime";
+import { syncToHub } from "../../shared/gainSync.ts";
 
 Deno.serve(async (req) => {
   try {
@@ -43,6 +45,12 @@ Deno.serve(async (req) => {
         claimed_by_gain_id: identity.gain_id,
         claimed_by_email: claim.claim_email
       });
+      waitUntil((async () => {
+        try {
+          const claimantEmail = claim.claim_email || claim.claimant_account_email;
+          await syncToHub(base44, { action_type: "claimed_org", source_record_id: org.id, entity_name: "Organization", email: claimantEmail, person_name: identity.display_name, gain_id: identity.gain_id, event_key: org.id, event_name: org.org_name, action_detail: org.org_name, payload: { org_id: org.id, claim_id: claim.id } });
+        } catch (e) { console.error("hub sync claimed_org error", e?.message || e); }
+      })());
     } else {
       const others = await base44.asServiceRole.entities.OrganizationClaim.filter({ org_id: org.id, status: "pending" });
       await base44.asServiceRole.entities.Organization.update(org.id, { claim_status: others.length ? "pending" : "denied", claimed_by_email: others[0]?.claim_email || null });
