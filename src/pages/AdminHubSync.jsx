@@ -40,6 +40,35 @@ export default function AdminHubSync() {
     onError: (e) => toast.error("Retry failed: " + (e?.message || "unknown"))
   });
 
+  const { data: failedEvents = [], isLoading: loadingFailed } = useQuery({
+    queryKey: ["hub-sync-failed"],
+    queryFn: async () => {
+      const rows = await base44.entities.HubSyncAttempt.filter({ status: "failed" }, "-attempted_at", 50);
+      return rows;
+    }
+  });
+
+  const retryAllMutation = useMutation({
+    mutationFn: async () => {
+      const results = await Promise.allSettled(
+        failedEvents.map((a) =>
+          base44.functions.invoke("hubSync", {
+            action_type: a.action_type,
+            source_record_id: a.source_record_id,
+            entity_name: a.entity_name
+          })
+        )
+      );
+      return { total: results.length, fulfilled: results.filter((r) => r.status === "fulfilled").length };
+    },
+    onSuccess: (res) => {
+      toast.success(`Re-dispatched ${res.fulfilled} of ${res.total} failed events`);
+      queryClient.invalidateQueries({ queryKey: ["hub-sync-attempts"] });
+      queryClient.invalidateQueries({ queryKey: ["hub-sync-failed"] });
+    },
+    onError: (e) => toast.error("Retry all failed: " + (e?.message || "unknown"))
+  });
+
   const handleBackfill = async () => {
     setBackfilling(true);
     setBackfillResult(null);
@@ -88,6 +117,46 @@ export default function AdminHubSync() {
             </div>
           );
         })}
+      </div>
+
+      <div className="rounded-2xl border border-red-200 bg-red-50/40 overflow-hidden mb-8">
+        <div className="flex items-center justify-between px-5 py-3 border-b border-red-200 bg-red-50">
+          <div className="flex items-center gap-2">
+            <XCircle className="w-5 h-5 text-red-600" />
+            <h2 className="font-bold text-sm uppercase tracking-wide text-red-700">Failed Events</h2>
+            <span className="text-xs font-semibold text-red-600 bg-white px-2 py-0.5 rounded-full">{failedEvents.length}</span>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button variant="ghost" size="sm" onClick={() => queryClient.invalidateQueries({ queryKey: ["hub-sync-failed"] })}>
+              <RefreshCw className="w-4 h-4" />
+            </Button>
+            {failedEvents.length > 0 && (
+              <Button size="sm" variant="destructive" disabled={retryAllMutation.isPending} onClick={() => retryAllMutation.mutate()} className="rounded-full">
+                <RotateCcw className="w-3.5 h-3.5 mr-1" />Retry All Failed
+              </Button>
+            )}
+          </div>
+        </div>
+        {loadingFailed ? (
+          <div className="p-8 text-center text-black/40 text-sm">Loading failed events…</div>
+        ) : failedEvents.length === 0 ? (
+          <div className="p-8 text-center text-black/40 text-sm">No failed events — all synced. 🎉</div>
+        ) : (
+          <ul className="divide-y divide-red-100">
+            {failedEvents.map((a) => (
+              <li key={a.id} className="flex items-center justify-between gap-4 px-5 py-3">
+                <div className="min-w-0 flex-1">
+                  <p className="font-mono text-xs font-semibold text-black/80">{a.action_type}</p>
+                  <p className="text-xs text-black/50 truncate">{a.entity_name} · {a.email || "no email"} · {a.action_detail || a.error_message || "—"}</p>
+                  <p className="text-[11px] text-black/40 mt-0.5">{a.attempted_at ? new Date(a.attempted_at).toLocaleString() : ""}</p>
+                </div>
+                <Button size="sm" variant="outline" disabled={retryMutation.isPending} onClick={() => retryMutation.mutate(a)} className="rounded-full shrink-0">
+                  <RotateCcw className="w-3.5 h-3.5 mr-1" />Retry
+                </Button>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
 
       {backfillResult && (
