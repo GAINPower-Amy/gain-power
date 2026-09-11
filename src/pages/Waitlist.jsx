@@ -64,6 +64,18 @@ export default function Waitlist() {
 
   return (
     <div className="min-h-screen bg-black">
+      {/* Career center banner — the job board is live while the platform is built */}
+      <a
+        href="https://careercenter.gainpower.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block w-full bg-[#12ccf7] text-black text-center px-4 py-2.5 text-sm font-semibold hover:bg-[#12ccf7]/90 transition-colors"
+      >
+        🛠️ We're building something new here. In the meantime, our{" "}
+        <span className="underline font-bold">Career Center is live and fully functioning</span>
+        {" "}→
+      </a>
+
       {/* Employer + member entry — fixed top right */}
       <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
         <Link
