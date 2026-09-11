@@ -77,7 +77,7 @@ export default function Waitlist() {
       </a>
 
       {/* Employer + member entry — fixed top right */}
-      <div className="fixed top-4 right-4 z-50 flex items-center gap-2">
+      <div className="fixed top-12 right-4 z-50 flex items-center gap-2">
         <a
           href="https://careercenter.gainpower.org/"
           target="_blank"
