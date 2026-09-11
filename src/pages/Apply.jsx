@@ -35,6 +35,24 @@ const DIRECTORY_TYPES = [
   ["ballot_measure", "Ballot Measure Campaign"],
 ];
 
+const ROLE_OPTIONS = [
+  ["consultant", "Consultant"],
+  ["freelancer_independent", "Freelancer / Independent"],
+  ["campaign_staff", "Campaign Staff"],
+  ["party_staff", "Party Staff"],
+  ["nonprofit_staff", "Nonprofit Staff"],
+  ["advocacy_staff", "Advocacy Staff"],
+  ["government_staff", "Government Staff"],
+  ["union_staff", "Union Staff"],
+  ["union_leadership", "Union Leadership (elected)"],
+  ["trainer", "Trainer"],
+  ["donor", "Donor"],
+  ["activist_volunteer", "Activist / Volunteer"],
+  ["student_aspiring", "Student"],
+  ["journalist_press", "Journalist / Press"],
+  ["other", "Other"],
+];
+
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#bffa30]/60 placeholder:text-white/25 transition-colors";
 
 export default function Apply() {
@@ -46,7 +64,7 @@ export default function Apply() {
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", practitioner_status: "", roles: [], geographic_scope: "", work_states_text: "", press_credentials: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [honeypot, setHoneypot] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
@@ -80,7 +98,14 @@ export default function Apply() {
     setSubmitting(true);
     setSubmitError("");
     try {
-        const res = await base44.functions.invoke("submitAccessApplication", { form, honeypot });
+        const { work_states_text, ...rest } = form;
+        const payload = {
+          ...rest,
+          work_states: form.geographic_scope === "specific_states"
+            ? work_states_text.split(",").map(s => s.trim()).filter(Boolean)
+            : [],
+        };
+        const res = await base44.functions.invoke("submitAccessApplication", { form: payload, honeypot });
         if (res.data?.success === false && res.data?.duplicate) {
             setSubmitError(res.data.message);
             setSubmitting(false);
@@ -440,6 +465,55 @@ export default function Apply() {
                     </div>
                   </div>
                   <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">Which best describes you? *</Label>
+                    <select value={form.practitioner_status} onChange={e => setForm({...form, practitioner_status: e.target.value})} required className={INPUT + " appearance-none"}>
+                      <option value="" disabled>Select one...</option>
+                      <option value="full_time">Full-time political practitioner / democracy professional</option>
+                      <option value="aspiring">Aspiring political practitioner / democracy professional</option>
+                      <option value="activist_volunteer">I work outside politics but give my time as an activist or volunteer</option>
+                    </select>
+                  </div>
+                  <div>
+                    <Label className="text-white/50 text-xs mb-1.5 block">How do you show up in this space? Select all that apply. *</Label>
+                    <div className="flex flex-wrap gap-1.5">
+                      {ROLE_OPTIONS.map(([value, label]) => {
+                        const active = form.roles.includes(value);
+                        return (
+                          <button key={value} type="button"
+                            onClick={() => setForm({ ...form, roles: active ? form.roles.filter(r => r !== value) : [...form.roles, value] })}
+                            className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-colors ${active ? "bg-[#bffa30] text-black border-[#bffa30]" : "border-white/15 text-white/60 hover:border-white/35"}`}>
+                            {label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                    {form.roles.length === 0 && <p className="text-white/25 text-[11px] mt-1.5">Pick at least one — you can refine these later on your profile.</p>}
+                  </div>
+                  {form.roles.includes("journalist_press") && (
+                    <div className="rounded-xl border border-[#12ccf7]/30 bg-[#12ccf7]/10 p-3.5">
+                      <Label className="text-white/70 text-xs mb-1.5 block font-semibold">Press pass request — tell us about your credentials *</Label>
+                      <p className="text-white/40 text-[11px] mb-2 leading-relaxed">Journalists are welcome as identified, neutral press. Share your outlet, beat, and a link that verifies your press credentials. Press accounts are labeled and aren't contactable for work.</p>
+                      <textarea value={form.press_credentials} onChange={e => setForm({...form, press_credentials: e.target.value})} required rows={2} placeholder="Outlet, beat, and a verifying link..." className={INPUT + " resize-none"} />
+                    </div>
+                  )}
+                  <div className="grid grid-cols-2 gap-3">
+                    <div>
+                      <Label className="text-white/50 text-xs mb-1.5 block">Where do you work? *</Label>
+                      <select value={form.geographic_scope} onChange={e => setForm({...form, geographic_scope: e.target.value})} required className={INPUT + " appearance-none"}>
+                        <option value="" disabled>Select scope...</option>
+                        <option value="domestic_us">Across the U.S.</option>
+                        <option value="specific_states">Specific states</option>
+                        <option value="global_international">Globally / internationally</option>
+                      </select>
+                    </div>
+                    {form.geographic_scope === "specific_states" ? (
+                      <div>
+                        <Label className="text-white/50 text-xs mb-1.5 block">Which states? *</Label>
+                        <input value={form.work_states_text} onChange={e => setForm({...form, work_states_text: e.target.value})} required placeholder="e.g. MA, NH, PA" className={INPUT} />
+                      </div>
+                    ) : <div />}
+                  </div>
+                  <div>
                     <Label className="text-white/50 text-xs mb-1.5 block">How are you involved in democracy, elections, advocacy, or governing? *</Label>
                     <textarea value={form.democracy_involvement} onChange={e => setForm({...form, democracy_involvement: e.target.value})} required rows={2} placeholder="e.g. I organize local voter registration drives..."
                       className={INPUT + " resize-none"} />
@@ -450,8 +524,9 @@ export default function Apply() {
                       className={INPUT + " resize-none"} />
                   </div>
                   <div>
-                    <Label className="text-white/50 text-xs mb-1.5 block">LinkedIn URL or Resume Link *</Label>
-                    <input type="url" value={form.linkedin_url} onChange={e => setForm({...form, linkedin_url: e.target.value})} required placeholder="https://linkedin.com/in/..." className={INPUT} />
+                    <Label className="text-white/50 text-xs mb-1.5 block">Verify it's you: LinkedIn, resume, or a page with your name *</Label>
+                    <input type="url" value={form.linkedin_url} onChange={e => setForm({...form, linkedin_url: e.target.value})} required placeholder="https://linkedin.com/in/... or your org's staff page" className={INPUT} />
+                    <p className="text-white/25 text-[11px] mt-1">A public link where we can confirm who you are — this keeps our community real.</p>
                   </div>
                   <div className="grid grid-cols-2 gap-3">
                     <div>
