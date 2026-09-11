@@ -186,6 +186,14 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Top Bar */}
       <header className="sticky top-0 z-50 bg-white border-b border-black/10">
+        <a
+          href="https://careercenter.gainpower.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block w-full bg-[#12ccf7] text-black text-center px-4 py-2 text-xs font-semibold tracking-wide hover:bg-[#12ccf7]/90 transition-colors"
+        >
+          🛠️ We're building something new here. In the meantime, our <span className="underline font-bold">Career Center is live and fully functioning</span> →
+        </a>
         <div className="bg-yellow-400 text-black px-4 py-2 text-center text-xs font-semibold tracking-wide">
           ⚠️ BETA VERSION: This site is currently in beta. It contains bugs, test data, and AI-generated content that should not be treated as real. Most profiles are synthetic for testing.
           <Link to="/SubmitFeedback" className="ml-2 underline hover:text-black/70">Report a bug or share feedback.</Link>
