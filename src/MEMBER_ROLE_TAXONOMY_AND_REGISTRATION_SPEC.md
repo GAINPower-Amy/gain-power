@@ -1,6 +1,6 @@
 # Member Role Taxonomy & Registration Gating Spec
 
-**Status:** Draft v1.0 — structured from Amy's Otter dictation, September 11, 2026
+**Status:** Draft v1.1 — structured from Amy's Otter dictation, September 11, 2026. **Front-door subset implemented 2026-09-11** (see §9): practitioner status, role multi-select, geographic scope, identity-validation framing, and press pass request are live on the Apply/waitlist form, backend whitelist, and admin review queue. Per-role visibility toggles, member-profile fields, and directory filters remain for the member build.
 **Owner:** Amy Pritchard
 **Companion docs:** `src/ORG_DIRECTORY_TAXONOMY_SPEC.md` (org-side taxonomy), `src/ANTI_SPAM_AND_PLATFORM_TRUST_PLAN.md` (trust & gating layer)
 
@@ -135,8 +135,17 @@ Rules:
 
 ## 8. Open Questions for Amy
 
-1. Final enumerated role list (§2.1) — confirm and extend.
+1. Final enumerated role list (§2.1) — confirm and extend. **A provisional 15-value list is now live at the front door** (consultant, freelancer_independent, campaign_staff, party_staff, nonprofit_staff, advocacy_staff, government_staff, union_staff, union_leadership, trainer, donor, activist_volunteer, student_aspiring, journalist_press, other); extend additively.
 2. Public phrasing of values alignment / partisan boundary (§3.3) — blocks Values Statement (open decision #5).
 3. Democracy University trainer handoff mechanism: email, click-off, or both (§6).
 4. Confirm Democracy University's fiscal sponsor entity name ("RC three" in transcript).
-5. Should press pass requests launch with v1 registration or follow as fast-follow?
+5. ~~Should press pass requests launch with v1 registration or follow as fast-follow?~~ **Resolved 2026-09-11: launched at the front door** — selecting Journalist/Press on Apply reveals a required credentials field; `press_pass_requested` is derived server-side and badged in the admin queue. The full press account type (visible platform badge, marketplace exclusions) remains member-build work.
+
+## 9. Front-door implementation record (2026-09-11)
+
+- **AccessApplication schema (additive):** `practitioner_status` (enum), `roles` (array enum, 15 provisional values), `geographic_scope` (enum), `work_states` (array), `press_pass_requested` (bool, server-derived), `press_credentials` (string). Also formalized `tier`, `domain_triggered`, and `client_ip` (admin-only field RLS) which the submit function was already writing.
+- **`submitAccessApplication` function:** whitelist extended with server-side enum validation; press flag derived from role selection, never trusted from the client; work_states only persisted when scope = specific_states.
+- **`src/pages/Apply.jsx`:** practitioner-status select, role pill multi-select (required, client-validated), geo scope + conditional states input, press credentials panel, and the LinkedIn field relabeled as the identity-verification ask ("Verify it's you") per §3.1.
+- **`src/pages/AdminApplications.jsx`:** review queue now shows a color-coded practitioner-status badge, PRESS PASS REQUEST badge (credentials on hover), role chips, geo scope + states, and a "Verify identity ↗" link on the evidence URL.
+- **Vetting model:** practitioner_status gives the curious-newcomer signal for anti-spam decision #6 (aspiring/activist ≠ spam); roles + geo make relevance legible at a glance; identity link makes the §3.1 validation check one click. Existing pending applications (pre-change) simply lack the new fields — the admin UI renders them gracefully.
+- **Checkpoint:** "Front-door vetting fields" saved in Base44 for rollback.
