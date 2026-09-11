@@ -1,50 +1,35 @@
 {
   "name": "Resource",
-  "type": "object",
   "properties": {
-    "title": {
-      "type": "string",
-      "description": "Resource title \u2014 user-provided, never generated"
-    },
-    "type": {
-      "type": "string",
-      "enum": [
-        "training_course",
-        "report_research",
-        "toolkit_template",
-        "podcast_media",
-        "portfolio_case_study"
-      ],
-      "description": "Resource content type"
-    },
-    "description": {
-      "type": "string",
-      "description": "Short description (max 300 chars) \u2014 user-written only, never auto-generated. If empty, display nothing."
-    },
-    "external_url": {
-      "type": "string",
-      "description": "Required external link \u2014 always opens in new tab. We link out, never embed or host content."
-    },
-    "thumbnail_url": {
-      "type": "string",
-      "description": "Optional thumbnail image URL"
-    },
     "cost": {
-      "type": "string",
+      "default": "not_specified",
+      "description": "Cost model for this resource",
       "enum": [
         "free",
         "paid",
         "sliding_scale",
         "not_specified"
       ],
-      "default": "not_specified",
-      "description": "Cost model for this resource"
+      "type": "string"
+    },
+    "description": {
+      "description": "Short description (max 300 chars) \u2014 user-written only, never auto-generated. If empty, display nothing.",
+      "type": "string"
+    },
+    "external_url": {
+      "description": "Required external link \u2014 always opens in new tab. We link out, never embed or host content.",
+      "type": "string"
+    },
+    "featured": {
+      "default": false,
+      "description": "Featured resources appear at the top of the Resources browse section",
+      "type": "boolean"
     },
     "issue_tags": {
-      "type": "array",
+      "description": "Issue area tags \u2014 canonical issue vocabulary shared with Organization.issue_focus. Extended 2026-09-11 to match the full org list; crosswalk to MarketplaceTag issue_expertise family via aliases. See src/UNIFIED_TAXONOMY_CROSSWALK.md.",
       "items": {
-        "type": "string",
         "enum": [
+          "multi_issue",
           "voting_rights",
           "reproductive_freedom",
           "climate_action",
@@ -61,46 +46,65 @@
           "economic_justice",
           "gun_violence_prevention",
           "foreign_policy",
+          "technology_ai_privacy",
+          "rural_agriculture",
+          "disability_rights",
+          "youth_children_families",
           "other"
-        ]
+        ],
+        "type": "string"
       },
-      "description": "Issue area tags \u2014 same taxonomy as org issue_focus and job tags"
+      "type": "array"
     },
     "org_id": {
-      "type": "string",
-      "description": "ID of the associated Organization \u2014 required"
-    },
-    "org_name": {
-      "type": "string",
-      "description": "Cached org name for display without join"
+      "description": "ID of the associated Organization \u2014 required",
+      "type": "string"
     },
     "org_logo": {
-      "type": "string",
-      "description": "Cached org logo URL for display"
+      "description": "Cached org logo URL for display",
+      "type": "string"
+    },
+    "org_name": {
+      "description": "Cached org name for display without join",
+      "type": "string"
     },
     "published_date": {
-      "type": "string",
+      "description": "When the resource was published or last updated",
       "format": "date",
-      "description": "When the resource was published or last updated"
+      "type": "string"
     },
     "status": {
-      "type": "string",
+      "default": "draft",
+      "description": "Only published resources appear in directory and on org profiles",
       "enum": [
         "draft",
         "published",
         "archived"
       ],
-      "default": "draft",
-      "description": "Only published resources appear in directory and on org profiles"
+      "type": "string"
     },
     "submitter_email": {
-      "type": "string",
-      "description": "Email of the user who submitted this resource"
+      "description": "Email of the user who submitted this resource",
+      "type": "string"
     },
-    "featured": {
-      "type": "boolean",
-      "default": false,
-      "description": "Featured resources appear at the top of the Resources browse section"
+    "thumbnail_url": {
+      "description": "Optional thumbnail image URL",
+      "type": "string"
+    },
+    "title": {
+      "description": "Resource title \u2014 user-provided, never generated",
+      "type": "string"
+    },
+    "type": {
+      "description": "Resource content type",
+      "enum": [
+        "training_course",
+        "report_research",
+        "toolkit_template",
+        "podcast_media",
+        "portfolio_case_study"
+      ],
+      "type": "string"
     }
   },
   "required": [
@@ -109,6 +113,7 @@
     "external_url",
     "org_id"
   ],
+  "type": "object",
   "rls": {
     "create": {
       "$or": [
