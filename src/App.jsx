@@ -115,6 +115,7 @@ import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
 import AdminHubSync from './pages/AdminHubSync';
 import AdminShareImages from './pages/AdminShareImages';
+import ConsultantDirectoryEmbed from './pages/ConsultantDirectoryEmbed';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import AdminProfileCompleteness from './pages/AdminProfileCompleteness';
 import AdminHomepage from './pages/AdminHomepage';
@@ -200,6 +201,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/login', '/register',
+  '/embed/consultants',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
@@ -241,6 +243,7 @@ const AuthenticatedApp = () => {
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
+      <Route path="/embed/consultants" element={<ConsultantDirectoryEmbed />} />
 
       {/* Public discovery routes — approved/published records only.
           Note: "/" is intentionally NOT public — unauthenticated visitors fall through
