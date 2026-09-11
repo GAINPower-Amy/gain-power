@@ -84,10 +84,13 @@ Organization.`languages_served` (13 enum) ↔ MarketplaceTag `language_capabilit
 ### 3.9 Member roles (new — from member taxonomy spec)
 The registry's `professional_role` family is currently creator-economy-specific (Podcaster, UGC Creator…). The new self-defined member roles (consultant, party staff, union staff, union leadership, donor, activist, freelancer, trainer, press) should land as either an expanded `professional_role` family or a new `member_role` family — **Amy's call**, folded into the role-list confirmation already pending. Each role tag alias-maps to its parallel org_type per the people↔org table in the member spec.
 
-### 3.10 Content categories — LOW PRIORITY, ACKNOWLEDGED DRIFT
+### 3.10 Values booleans on profiles — DRIFT, FOLD INTO MEMBER BUILD
+MemberProfile and Organization carry hardcoded `values_*` boolean flags (values_pro_democracy, values_reproductive_freedom, values_union_friendly, values_climate_action, values_racial_justice, values_gender_equity) used in profile scoring (`src/lib/profileScore.js`, `src/utils/profileCompletion.js`) and People/Directory filters. This is a fourth issue-adjacent vocabulary. When the member role build happens, decide: keep as a small fixed "values" checklist (it's a values-alignment signal, not issue expertise — arguably fine) or map to issue_expertise slugs. Either way, document the choice here.
+
+### 3.11 Content categories — LOW PRIORITY, ACKNOWLEDGED DRIFT
 Training.category (8), ThoughtLeadership.category (8), Guide.category (9), QA.category (9), Tip.category (8) are similar-but-not-identical ad hoc lists. Harmonize into one `content_category` family when the LMS rebuild happens (project brief §3.6); not worth churn before then.
 
-### 3.11 Deprecation list (legacy free-text fields to retire)
+### 3.12 Deprecation list (legacy free-text fields to retire)
 - Organization: `categories`, `tags`, `tactics_programs` (superseded by `program_tactic_focus`), `constituencies_served` (superseded by `target_constituencies`)
 - Job: `organization_type` (free text — derive from the org record), `job_function` (free text — superseded by `job_function_slugs` after migration)
 
@@ -116,6 +119,7 @@ Retirement = stop writing in UI first, migrate any real values, then remove at p
 | 3 | Add org-only constituencies to registry; deprecate constituencies_served | data + UI | ☐ |
 | 3 | member_role vs professional_role family decision | Amy decision | ☐ |
 | 3 | Content category harmonization | schema | ☐ Defer to LMS rebuild |
+| 3 | UI forms hardcode option lists (OrgEdit, AdminContentTemplates ISSUE_TAGS, etc.) — new enum values invisible until forms updated; move to shared constants or registry-driven options at rebuild | code / visual editor | ☐ |
 | 3 | Shared US-states constants file | code | ☐ |
 
 ## 6. Open questions for Amy
