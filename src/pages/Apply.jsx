@@ -97,6 +97,11 @@ export default function Apply() {
     e.preventDefault();
     setSubmitting(true);
     setSubmitError("");
+    if (form.roles.length === 0) {
+        setSubmitError("Please select at least one role — tell us how you show up in this space.");
+        setSubmitting(false);
+        return;
+    }
     try {
         const { work_states_text, ...rest } = form;
         const payload = {
