@@ -116,6 +116,7 @@ import AdminSpamLog from './pages/AdminSpamLog';
 import AdminHubSync from './pages/AdminHubSync';
 import AdminShareImages from './pages/AdminShareImages';
 import ConsultantDirectoryEmbed from './pages/ConsultantDirectoryEmbed';
+import EmbedPartnerKit from './pages/EmbedPartnerKit';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import AdminProfileCompleteness from './pages/AdminProfileCompleteness';
 import AdminHomepage from './pages/AdminHomepage';
@@ -244,6 +245,8 @@ const AuthenticatedApp = () => {
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
       <Route path="/embed/consultants" element={<ConsultantDirectoryEmbed />} />
+      <Route path="/embed" element={<EmbedPartnerKit />} />
+      <Route path="/embed/partner-kit" element={<EmbedPartnerKit />} />
 
       {/* Public discovery routes — approved/published records only.
           Note: "/" is intentionally NOT public — unauthenticated visitors fall through
