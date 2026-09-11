@@ -3,6 +3,34 @@
   "properties": {
     "admin_notes": {
       "description": "Internal review notes \u2014 admin only",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "agreed_to_code_of_conduct": {
+      "default": false,
+      "type": "boolean"
+    },
+    "agreed_to_nda": {
+      "default": false,
+      "type": "boolean"
+    },
+    "bypass_code_used": {
+      "description": "Access code used to bypass, if any",
+      "type": "string"
+    },
+    "client_ip": {
+      "description": "Submitting IP captured by submitAccessApplication \u2014 admin only",
       "rls": {
         "read": {
           "user_condition": {
@@ -17,18 +45,6 @@
       },
       "type": "string"
     },
-    "agreed_to_code_of_conduct": {
-      "default": false,
-      "type": "boolean"
-    },
-    "agreed_to_nda": {
-      "default": false,
-      "type": "boolean"
-    },
-    "bypass_code_used": {
-      "description": "Access code used to bypass, if any",
-      "type": "string"
-    },
     "current_role": {
       "type": "string"
     },
@@ -38,6 +54,10 @@
     "description": {
       "description": "Optional description, up to 1000 characters",
       "maxLength": 1000,
+      "type": "string"
+    },
+    "domain_triggered": {
+      "description": "Email domain that triggered fast-track, if any",
       "type": "string"
     },
     "email": {
@@ -66,6 +86,15 @@
     "gain_offering": {
       "type": "string"
     },
+    "geographic_scope": {
+      "description": "Where the applicant works \u2014 vetting + directory signal (member taxonomy spec \u00a72.3)",
+      "enum": [
+        "domestic_us",
+        "global_international",
+        "specific_states"
+      ],
+      "type": "string"
+    },
     "how_heard": {
       "type": "string"
     },
@@ -74,6 +103,7 @@
       "type": "string"
     },
     "linkedin_url": {
+      "description": "Identity validation evidence: public LinkedIn, resume, org staff page, or personal site where the applicant's name appears (member taxonomy spec \u00a73.1)",
       "type": "string"
     },
     "organization": {
@@ -82,9 +112,51 @@
     "phone_number": {
       "type": "string"
     },
+    "practitioner_status": {
+      "description": "Engagement level self-declaration \u2014 key vetting signal; supports curious-newcomer handling (anti-spam decision #6)",
+      "enum": [
+        "full_time",
+        "aspiring",
+        "activist_volunteer"
+      ],
+      "type": "string"
+    },
+    "press_credentials": {
+      "description": "For press pass requests: outlet, beat, and credential evidence (member taxonomy spec \u00a75)",
+      "type": "string"
+    },
+    "press_pass_requested": {
+      "default": false,
+      "description": "Applicant identified as journalist/press \u2014 routes to the press pass review path, not regular membership",
+      "type": "boolean"
+    },
     "referred_by": {
       "description": "Referral code of the member who referred this applicant",
       "type": "string"
+    },
+    "roles": {
+      "description": "Self-defined roles in the democracy space \u2014 multi-select, people\u2194org parallel taxonomy (member taxonomy spec \u00a72.1). List provisional pending Amy's confirmation; extend additively.",
+      "items": {
+        "enum": [
+          "consultant",
+          "freelancer_independent",
+          "party_staff",
+          "nonprofit_staff",
+          "advocacy_staff",
+          "union_staff",
+          "union_leadership",
+          "campaign_staff",
+          "government_staff",
+          "donor",
+          "activist_volunteer",
+          "trainer",
+          "student_aspiring",
+          "journalist_press",
+          "other"
+        ],
+        "type": "string"
+      },
+      "type": "array"
     },
     "skills_text": {
       "type": "string"
@@ -107,6 +179,10 @@
       ],
       "type": "string"
     },
+    "tier": {
+      "description": "Approval tier computed at submission: Standard / Fast-track / Instant",
+      "type": "string"
+    },
     "wants_beta_invite": {
       "default": false,
       "description": "Applicant opted in to be invited to the beta site",
@@ -115,6 +191,13 @@
     "why_join": {
       "description": "Why do you want to join GAIN Power?",
       "type": "string"
+    },
+    "work_states": {
+      "description": "States the applicant works in, when geographic_scope = specific_states",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     }
   },
   "required": [
@@ -122,6 +205,7 @@
     "email",
     "phone_number"
   ],
+  "type": "object",
   "rls": {
     "create": {
       "user_condition": {
@@ -150,6 +234,5 @@
         "role": "admin"
       }
     }
-  },
-  "type": "object"
+  }
 }

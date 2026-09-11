@@ -416,6 +416,7 @@ export default function Layout({ children, currentPageName }) {
                                       <DropdownMenuItem asChild><Link to="/AdminDomainAllowlist" className="cursor-pointer">Domain Allowlist</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminSpamLog" className="cursor-pointer">Spam Log</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminHubSync" className="cursor-pointer">Hub Sync</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminShareImages" className="cursor-pointer">Share Images</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminFeedback" className="cursor-pointer">Feedback &amp; Reports</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminModeration" className="cursor-pointer">Moderation Queue</Link></DropdownMenuItem>
                                     </DropdownMenuSubContent>
