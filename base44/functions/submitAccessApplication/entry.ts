@@ -11,6 +11,14 @@ Deno.serve(async (req) => {
         const { form: rawForm = {}, honeypot } = await req.json();
         const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(',')[0].trim();
 
+        const VALID_ROLES = ['consultant','freelancer_independent','party_staff','nonprofit_staff','advocacy_staff','union_staff','union_leadership','campaign_staff','government_staff','donor','activist_volunteer','trainer','student_aspiring','journalist_press','other'];
+        const roles = Array.isArray(rawForm.roles)
+            ? rawForm.roles.filter((r) => VALID_ROLES.includes(r)).slice(0, VALID_ROLES.length)
+            : [];
+        const work_states = Array.isArray(rawForm.work_states)
+            ? rawForm.work_states.map((s) => String(s).trim().slice(0, 40)).filter(Boolean).slice(0, 56)
+            : [];
+
         // Service-role boundary: accept only fields users are allowed to submit.
         const form = {
             full_name: String(rawForm.full_name || '').trim().slice(0, 160),
@@ -30,6 +38,13 @@ Deno.serve(async (req) => {
             gain_looking_for: String(rawForm.gain_looking_for || '').trim().slice(0, 2000),
             gain_offering: String(rawForm.gain_offering || '').trim().slice(0, 2000),
             experience_level: ['entry','mid','senior','director','executive'].includes(rawForm.experience_level) ? rawForm.experience_level : undefined,
+            practitioner_status: ['full_time','aspiring','activist_volunteer'].includes(rawForm.practitioner_status) ? rawForm.practitioner_status : undefined,
+            roles,
+            geographic_scope: ['domestic_us','global_international','specific_states'].includes(rawForm.geographic_scope) ? rawForm.geographic_scope : undefined,
+            work_states: rawForm.geographic_scope === 'specific_states' ? work_states : [],
+            // Press path is derived from the role selection server-side, never trusted from the client directly.
+            press_pass_requested: roles.includes('journalist_press'),
+            press_credentials: roles.includes('journalist_press') ? String(rawForm.press_credentials || '').trim().slice(0, 2000) : '',
             skills_text: String(rawForm.skills_text || '').trim().slice(0, 3000),
             wants_beta_invite: rawForm.wants_beta_invite === true,
             agreed_to_nda: rawForm.agreed_to_nda === true,
