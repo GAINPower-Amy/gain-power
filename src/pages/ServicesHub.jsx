@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight } from "lucide-react";
+import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight, Bookmark } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useQuery } from "@tanstack/react-query";
@@ -70,6 +70,20 @@ export default function ServicesHub() {
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
   const [sortBy, setSortBy] = useState("best_match");
+
+  const { data: shortlist = { organization_ids: [], technology_product_ids: [] }, refetch: refetchShortlist } = useQuery({
+    queryKey: ["my-marketplace-shortlist"],
+    queryFn: async () => {
+      const response = await base44.functions.invoke("getMyMarketplaceShortlist", {});
+      return response?.data?.shortlist || { organization_ids: [], technology_product_ids: [] };
+    },
+  });
+
+  const shortlistIds = mode === "technology_product" ? shortlist.technology_product_ids || [] : shortlist.organization_ids || [];
+  const toggleShortlist = async (providerId) => {
+    await base44.functions.invoke("toggleMarketplaceShortlist", { mode, provider_id: providerId });
+    await refetchShortlist();
+  };
 
   const { data: services = [], isLoading: servicesLoading } = useQuery({
     queryKey: ["marketplace-provider-services"],
@@ -491,6 +505,7 @@ export default function ServicesHub() {
             <p className="text-xs text-black/40 mt-1">Marketplace results are based on active services, not organization activity tags.</p>
           </div>
           <div className="flex items-center gap-2">
+            <Link to="/marketplace/shortlist" className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d1c7] bg-white px-3 py-2 text-xs font-semibold text-black/55 hover:text-[#144fd9]"><Bookmark className="w-3.5 h-3.5" /> Shortlist</Link>
             {(mode === "organization" || mode === "technology_product") && compareList.length > 0 && <span className="text-xs font-semibold text-[#144fd9]">{compareList.length} selected</span>}
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="h-10 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="best_match">Best Match</option>
@@ -521,6 +536,7 @@ export default function ServicesHub() {
               const accepting = confirmed && entry.matchingServices.some((service) => service.availability_status === "accepting");
               const trust = mode === "organization" ? trustSignals[entry.key] || {} : {};
               const selectedForCompare = compareList.includes(entry.key);
+              const savedToShortlist = shortlistIds.includes(entry.key);
               return (
                 <article key={entry.key} className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
                   <div className="h-24 bg-[#ece6dc] relative overflow-hidden">
@@ -588,7 +604,10 @@ export default function ServicesHub() {
                         <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider <ChevronRight className="w-4 h-4 ml-1" /></Button></Link>
                         {mode === "organization" && confirmed && firstService?.public_contact_allowed !== false && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
                       </div>
-                      {(mode === "organization" || mode === "technology_product") && <button type="button" onClick={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)} className={`w-full rounded-full border px-4 py-2 text-xs font-semibold transition-all ${selectedForCompare ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Scale className="w-3.5 h-3.5 inline mr-1.5" />{selectedForCompare ? "Selected for comparison" : compareList.length >= 4 ? "Compare limit reached" : "Add to Compare"}</button>}
+                      {(mode === "organization" || mode === "technology_product") && <div className="grid grid-cols-2 gap-2">
+                        <button type="button" onClick={() => toggleShortlist(entry.key)} className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${savedToShortlist ? "border-[#315d31] bg-[#f4fbf3] text-[#315d31]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Bookmark className="w-3.5 h-3.5 inline mr-1.5" />{savedToShortlist ? "Saved" : "Shortlist"}</button>
+                        <button type="button" onClick={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)} className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${selectedForCompare ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Scale className="w-3.5 h-3.5 inline mr-1.5" />{selectedForCompare ? "Selected" : compareList.length >= 4 ? "Limit reached" : "Compare"}</button>
+                      </div>}
                     </div>
                     {!confirmed && mode === "organization" && <p className="text-xs text-amber-800 mt-3">This listing was added by GAIN Power and has not yet been confirmed by the provider.</p>}
                     {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
