@@ -1,0 +1,58 @@
+{
+  "name": "MarketplaceShortlist",
+  "type": "object",
+  "properties": {
+    "gain_id": {
+      "type": "string",
+      "description": "Permanent GAIN identity that owns this shortlist"
+    },
+    "list_name": {
+      "type": "string",
+      "default": "My Marketplace Shortlist"
+    },
+    "organization_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "technology_product_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "updated_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "gain_id",
+    "list_name"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
