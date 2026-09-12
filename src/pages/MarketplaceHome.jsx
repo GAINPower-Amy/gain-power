@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
+import { MARKETPLACE_INTENTS, marketplaceResultsUrl } from "@/lib/marketplaceDecisionFramework";
 import {
   Search, ArrowRight, Building2, UserRound, Monitor, HeartHandshake, BadgeCheck,
   Repeat2, Users, Megaphone, MessageSquareText, Palette, Radio, Share2, Mail,
@@ -124,6 +125,21 @@ export default function MarketplaceHome() {
               </div>
             </Link>
           ))}
+        </div>
+      </section>
+
+      <section className="max-w-7xl mx-auto px-4 sm:px-6 pb-10">
+        <div className="rounded-[26px] border border-[#ded8cf] bg-white p-6 md:p-8">
+          <p className="text-xs uppercase tracking-[0.16em] font-semibold text-black/35">Start with the job to be done</p>
+          <h2 className="text-2xl md:text-3xl font-black tracking-tight mt-2">I need to…</h2>
+          <p className="text-sm text-black/50 mt-2 max-w-2xl">You do not need to know GAIN's taxonomy. Choose the task and we will route you into the right category, service family and provider type.</p>
+          <div className="mt-5 flex flex-wrap gap-2.5">
+            {MARKETPLACE_INTENTS.map((intent) => (
+              <Link key={`${intent.mode}:${intent.service}`} to={marketplaceResultsUrl(intent)} className="rounded-full border border-[#d8d1c7] bg-[#fcfbf8] px-4 py-2.5 text-sm font-semibold text-black/65 hover:border-[#144fd9] hover:text-[#144fd9] transition-colors">
+                {intent.label}
+              </Link>
+            ))}
+          </div>
         </div>
       </section>
 
