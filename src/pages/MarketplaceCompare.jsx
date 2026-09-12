@@ -5,6 +5,7 @@ import { ArrowLeft, BadgeCheck, Building2, Check, HeartHandshake, MapPin, Monito
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import RFPRequestDialog from "@/components/directory/RFPRequestDialog";
+import { getComparisonLenses } from "@/lib/marketplaceDecisionFramework";
 
 const POSITION_LABELS = {
   politically_specialized: "Politically Specialized",
@@ -13,12 +14,27 @@ const POSITION_LABELS = {
 };
 
 const AVAILABILITY_LABELS = {
+  accepting: "Accepting Clients",
+  limited: "Limited Availability",
+  paused: "Not Currently Accepting",
   accepting_clients: "Accepting Clients",
   limited_availability: "Limited Availability",
   at_capacity: "At Capacity",
 };
 
-const PRICING_LABELS = {
+const SERVICE_PRICING_LABELS = {
+  retainer: "Retainer",
+  commission_percentage: "Commission / percentage",
+  hourly: "Hourly",
+  fixed_project: "Fixed project",
+  subscription: "Subscription",
+  usage_based: "Usage based",
+  custom_proposal: "Custom proposal",
+  free: "Free",
+  other: "Other / custom",
+};
+
+const PRODUCT_PRICING_LABELS = {
   flat_subscription: "Flat subscription",
   per_seat: "Per seat",
   tiered_plans: "Tiered plans",
@@ -33,16 +49,86 @@ const DEPLOYMENT_LABELS = {
   hybrid: "Hybrid",
 };
 
+const normalize = (value) => String(value || "").toLowerCase();
+const unique = (items) => [...new Set(items.filter(Boolean))];
 const formatList = (items, empty = "Not specified", limit = 8) => {
-  if (!Array.isArray(items) || !items.length) return empty;
-  const values = [...new Set(items.filter(Boolean))];
+  const values = unique(Array.isArray(items) ? items : []);
+  if (!values.length) return empty;
   return values.slice(0, limit).join(", ") + (values.length > limit ? "…" : "");
 };
+
+function inferComparisonContext(services, categories, requestedService, requestedCategory) {
+  const categoryBySlug = new Map(categories.map((category) => [category.slug, category]));
+  if (requestedService) {
+    const family = categoryBySlug.get(requestedService);
+    return {
+      service: requestedService,
+      category: requestedCategory || family?.parent_slug || "",
+      label: family?.name || requestedService,
+      inferred: false,
+    };
+  }
+
+  const serviceCounts = new Map();
+  for (const service of services) {
+    const slug = service.service_category_slug;
+    if (!slug) continue;
+    serviceCounts.set(slug, (serviceCounts.get(slug) || 0) + 1);
+  }
+  const sharedService = [...serviceCounts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0] || "";
+  const sharedRecord = categoryBySlug.get(sharedService);
+  const category = requestedCategory || sharedRecord?.parent_slug || (sharedRecord?.level === "marketplace_category" ? sharedService : "");
+
+  return {
+    service: sharedRecord?.level === "service_family" ? sharedService : "",
+    category,
+    label: sharedRecord?.name || categoryBySlug.get(category)?.name || "General marketplace comparison",
+    inferred: true,
+  };
+}
+
+function serviceEvidence(serviceItems, tagMap, keywords) {
+  if (!keywords?.length) {
+    const names = unique(serviceItems.map((service) => service.title));
+    return names.length ? names.join(", ") : "Not specified";
+  }
+
+  const evidence = [];
+  for (const service of serviceItems) {
+    const tagSlugs = [...(service.capability_tag_slugs || []), ...(service.marketplace_tag_slugs || [])];
+    const tagNames = tagSlugs.map((slug) => tagMap.get(slug)?.name || slug);
+    const haystack = normalize([service.title, service.description, ...tagNames].filter(Boolean).join(" "));
+    if (keywords.some((keyword) => haystack.includes(normalize(keyword)))) {
+      evidence.push(service.title);
+      for (const name of tagNames) {
+        if (keywords.some((keyword) => normalize(name).includes(normalize(keyword)))) evidence.push(name);
+      }
+    }
+  }
+  return formatList(evidence, "Not specified", 6);
+}
+
+function productEvidence(product, serviceItems, tagMap, keywords) {
+  const productTagNames = (product.marketplace_tag_slugs || []).map((slug) => tagMap.get(slug)?.name || slug);
+  const productValues = [...(product.features || []), ...productTagNames];
+  const serviceValues = serviceItems.flatMap((service) => [
+    service.title,
+    service.description,
+    ...(service.capability_tag_slugs || []).map((slug) => tagMap.get(slug)?.name || slug),
+    ...(service.marketplace_tag_slugs || []).map((slug) => tagMap.get(slug)?.name || slug),
+  ]).filter(Boolean);
+
+  if (!keywords?.length) return formatList([...productValues, ...serviceValues], "Not specified", 7);
+  const matches = [...productValues, ...serviceValues].filter((value) => keywords.some((keyword) => normalize(value).includes(normalize(keyword))));
+  return formatList(matches, "Not specified", 7);
+}
 
 export default function MarketplaceCompare() {
   const params = useMemo(() => new URLSearchParams(window.location.search), []);
   const mode = params.get("mode") === "technology_product" ? "technology_product" : "organization";
   const ids = useMemo(() => params.get("ids")?.split(",").map(id => id.trim()).filter(Boolean).slice(0, 4) || [], [params]);
+  const requestedCategory = params.get("category") || "";
+  const requestedService = params.get("service") || "";
   const [rfpOpen, setRfpOpen] = useState(false);
 
   const { data: categories = [] } = useQuery({
@@ -50,7 +136,13 @@ export default function MarketplaceCompare() {
     queryFn: () => base44.entities.ServiceCategory.filter({ status: "active" }, "sort_order", 500),
   });
 
+  const { data: tags = [] } = useQuery({
+    queryKey: ["marketplace-compare-tags"],
+    queryFn: () => base44.entities.MarketplaceTag.filter({ status: "active" }, "sort_order", 5000),
+  });
+
   const categoryMap = useMemo(() => new Map(categories.map(c => [c.slug, c.name])), [categories]);
+  const tagMap = useMemo(() => new Map(tags.map(tag => [tag.slug, tag])), [tags]);
 
   const { data: orgs = [], isLoading: orgLoading } = useQuery({
     queryKey: ["marketplace-compare-orgs", ids.join("|")],
@@ -75,8 +167,8 @@ export default function MarketplaceCompare() {
   const { data: services = [] } = useQuery({
     queryKey: ["marketplace-compare-services", mode, ids.join("|")],
     queryFn: () => mode === "organization"
-      ? base44.entities.ProviderService.filter({ provider_type: "organization", provider_org_id: { $in: ids }, status: "active" }, "provider_name", 500)
-      : base44.entities.ProviderService.filter({ provider_type: "technology_product", technology_product_id: { $in: ids }, status: "active" }, "provider_name", 500),
+      ? base44.entities.ProviderService.filter({ provider_type: "organization", provider_org_id: { $in: ids }, status: "active" }, "provider_name", 5000)
+      : base44.entities.ProviderService.filter({ provider_type: "technology_product", technology_product_id: { $in: ids }, status: "active" }, "provider_name", 5000),
     enabled: ids.length > 0,
   });
 
@@ -97,6 +189,15 @@ export default function MarketplaceCompare() {
     return map;
   }, [ids, services, mode]);
 
+  const comparisonContext = useMemo(
+    () => inferComparisonContext(services, categories, requestedService, requestedCategory),
+    [services, categories, requestedService, requestedCategory]
+  );
+  const lenses = useMemo(
+    () => getComparisonLenses(comparisonContext.service, comparisonContext.category),
+    [comparisonContext]
+  );
+
   const isLoading = mode === "organization" ? orgLoading : productLoading;
   const items = mode === "organization" ? orgs : products;
 
@@ -106,60 +207,95 @@ export default function MarketplaceCompare() {
     return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Choose at least two {mode === "organization" ? "providers" : "products"} to compare.</h1><Link to={`/ServicesHub?mode=${mode}`}><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
   }
 
+  const renderLens = (item, criterion) => {
+    const serviceItems = serviceMap.get(item.id) || [];
+    if (criterion.kind === "availability") {
+      const statuses = unique(serviceItems.map((service) => AVAILABILITY_LABELS[service.availability_status]).filter(Boolean));
+      return statuses.length ? statuses.join(" · ") : AVAILABILITY_LABELS[item.availability_status] || "Not specified";
+    }
+    if (criterion.kind === "geography") {
+      if (mode === "organization") return formatList([item.primary_location, ...(item.states_served || []), ...(item.geography_regions || [])], item.remote_only ? "Remote" : "Not specified");
+      return "Not specified";
+    }
+    if (criterion.kind === "service_pricing") {
+      const values = serviceItems.map((service) => {
+        const label = SERVICE_PRICING_LABELS[service.pricing_model] || service.pricing_model;
+        const price = Number.isFinite(service.starting_price) ? `$${service.starting_price.toLocaleString()}${service.price_unit || ""}` : "";
+        return [label, price].filter(Boolean).join(" · ");
+      });
+      return formatList(values, "Not specified", 5);
+    }
+    if (criterion.kind === "integrations") return mode === "technology_product" ? formatList(item.integrations, "Not specified", 10) : serviceEvidence(serviceItems, tagMap, ["integration", "api"]);
+    if (criterion.kind === "product_pricing") {
+      if (mode !== "technology_product") return "Not specified";
+      const models = (item.pricing_models || []).map((value) => PRODUCT_PRICING_LABELS[value] || value);
+      const start = item.pricing_transparent && Number.isFinite(item.pricing_starting_at) ? `$${item.pricing_starting_at.toLocaleString()}${item.pricing_unit || ""}` : "";
+      return [formatList(models, "", 5), start, item.pricing_summary].filter(Boolean).join(" · ") || "Not specified";
+    }
+    if (criterion.kind === "contract") {
+      if (mode !== "technology_product") return "Not specified";
+      return [item.requires_annual_contract ? "Annual contract required" : "Annual contract not indicated", item.minimum_commitment].filter(Boolean).join(" · ");
+    }
+    if (criterion.kind === "deployment") return mode === "technology_product" ? DEPLOYMENT_LABELS[item.deployment_type] || "Not specified" : "Not specified";
+    if (criterion.kind === "trial_demo") {
+      if (mode !== "technology_product") return "Not specified";
+      return [item.free_trial_available ? "Free trial available" : null, item.demo_available ? "Demo available" : null].filter(Boolean).join(" · ") || "Not listed";
+    }
+    return mode === "technology_product"
+      ? productEvidence(item, serviceItems, tagMap, criterion.keywords)
+      : serviceEvidence(serviceItems, tagMap, criterion.keywords);
+  };
+
+  const contextRows = lenses.map((criterion) => [criterion.label, (item) => renderLens(item, criterion)]);
+
   const organizationRows = [
+    ...contextRows,
     ["Political fit", (org) => POSITION_LABELS[org.provider_market_position] || "Not specified"],
     ["Democratic / progressive only", (org) => org.progressive_clients_only ? <Check className="w-4 h-4 inline" /> : "Not specified"],
-    ["Availability", (org) => AVAILABILITY_LABELS[org.availability_status] || "See services"],
-    ["Location", (org) => org.primary_location || (org.remote_only ? "Remote" : "Not specified")],
-    ["States served", (org) => formatList(org.states_served)],
     ["Ownership", (org) => [org.women_owned && "Women-Owned", org.black_owned && "Black-Owned", org.latino_owned && "Latino-Owned", org.aapi_owned && "AAPI-Owned", org.lgbtq_owned && "LGBTQ+-Owned", org.veteran_owned && "Veteran-Owned"].filter(Boolean).join(" · ") || "Not specified"],
     ["Recommendations", (org) => trustSignals[org.id]?.recommendation_count || 0],
     ["Verified experiences", (org) => trustSignals[org.id]?.verified_count || 0],
     ["Repeat relationships", (org) => trustSignals[org.id]?.repeat_relationship_count || 0],
     ["References available", (org) => trustSignals[org.id]?.reference_available_count || 0],
     ["Recommended for", (org) => trustSignals[org.id]?.top_strength_tags?.length ? trustSignals[org.id].top_strength_tags.join(", ") : "No recommendation themes yet"],
-    ["Services", (org) => {
-      const serviceItems = serviceMap.get(org.id) || [];
-      const names = [...new Set(serviceItems.map(s => categoryMap.get(s.service_category_slug) || s.title).filter(Boolean))];
-      return formatList(names);
-    }],
   ];
 
   const technologyRows = [
+    ...contextRows,
     ["Category", (product) => categoryMap.get(product.category) || product.category?.replace(/[-_]/g, " ") || "Not specified"],
-    ["Best described as", (product) => product.tagline || "Not specified"],
     ["Key features", (product) => formatList(product.features, "No features listed", 10)],
-    ["Integrations", (product) => formatList(product.integrations, "No integrations listed", 10)],
-    ["Deployment", (product) => DEPLOYMENT_LABELS[product.deployment_type] || "Not specified"],
-    ["Pricing model", (product) => Array.isArray(product.pricing_models) && product.pricing_models.length ? product.pricing_models.map(p => PRICING_LABELS[p] || p).join(" · ") : "Not specified"],
-    ["Starting price", (product) => product.pricing_transparent && Number.isFinite(product.pricing_starting_at) ? `$${product.pricing_starting_at.toLocaleString()}${product.pricing_unit || ""}` : product.pricing_summary || "See provider for pricing"],
-    ["Annual contract", (product) => product.requires_annual_contract ? "Required" : "Not indicated as required"],
-    ["Minimum commitment", (product) => product.minimum_commitment || "Not specified"],
-    ["Free trial", (product) => product.free_trial_available ? "Available" : "Not listed"],
-    ["Demo", (product) => product.demo_available ? "Available" : "Not listed"],
     ["Marketplace capabilities", (product) => {
       const serviceItems = serviceMap.get(product.id) || [];
-      const names = [...new Set(serviceItems.map(s => categoryMap.get(s.service_category_slug) || s.title).filter(Boolean))];
+      const names = unique(serviceItems.map(s => categoryMap.get(s.service_category_slug) || s.title).filter(Boolean));
       return formatList(names, "No additional capabilities listed");
     }],
   ];
 
   const rows = mode === "organization" ? organizationRows : technologyRows;
+  const backParams = new URLSearchParams({ mode });
+  if (comparisonContext.category) backParams.set("category", comparisonContext.category);
+  if (comparisonContext.service) backParams.set("service", comparisonContext.service);
 
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <Link to={`/ServicesHub?mode=${mode}`} className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to Marketplace</Link>
+        <Link to={`/ServicesHub?${backParams.toString()}`} className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to Marketplace</Link>
         <div className="mt-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#144fd9]">GAIN Marketplace</p>
-            <h1 className="text-3xl md:text-5xl font-black mt-2">Compare {mode === "organization" ? "providers" : "technology"}</h1>
-            <p className="text-black/50 mt-2 max-w-3xl">{mode === "organization" ? "Side-by-side comparison emphasizes fit and positive professional evidence. GAIN does not use public negative star scores for professional providers." : "Compare factual product differences side by side so similar tools can be evaluated on the dimensions that actually matter to a buyer."}</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#144fd9]">GAIN Marketplace · Context-aware comparison</p>
+            <h1 className="text-3xl md:text-5xl font-black mt-2">Compare {comparisonContext.label}</h1>
+            <p className="text-black/50 mt-2 max-w-3xl">{mode === "organization" ? "The rows below adapt to the work being compared and use only services, controlled tags, provider facts and positive professional evidence already in GAIN. Missing information stays marked as not specified." : "The rows below adapt to the product category and use only product facts, integrations, controlled tags and marketplace capabilities already in GAIN. Missing information stays marked as not specified."}</p>
+            {comparisonContext.inferred && <p className="mt-2 text-xs text-black/35">Comparison lens inferred from the selected providers' shared marketplace services.</p>}
           </div>
           {mode === "organization" && <Button onClick={() => setRfpOpen(true)} className="rounded-full bg-black text-white hover:bg-black/80">Request proposals from selected providers</Button>}
         </div>
 
-        <div className="mt-8 overflow-x-auto rounded-2xl border border-[#ded8cf] bg-white shadow-sm">
+        <div className="mt-6 rounded-2xl border border-[#d8e3ff] bg-[#eef3ff] p-4">
+          <p className="text-xs font-bold uppercase tracking-[0.12em] text-[#144fd9]">Decision lens</p>
+          <div className="mt-2 flex flex-wrap gap-2">{lenses.map((criterion) => <span key={criterion.label} className="rounded-full bg-white border border-[#d8e3ff] px-3 py-1.5 text-xs font-semibold text-[#123b9f]">{criterion.label}</span>)}</div>
+        </div>
+
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#ded8cf] bg-white shadow-sm">
           <table className="w-full min-w-[900px] border-collapse">
             <thead>
               <tr>
@@ -167,7 +303,7 @@ export default function MarketplaceCompare() {
                 {items.map(item => {
                   const isOrg = mode === "organization";
                   const name = isOrg ? item.org_name : item.name;
-                  const logo = isOrg ? item.logo : item.logo;
+                  const logo = item.logo;
                   const profileUrl = isOrg ? `/org/${item.slug || item.id}` : `/TechnologyProductDetail?id=${item.id}`;
                   return <th key={item.id} className="min-w-[220px] p-5 text-left align-top border-b border-r last:border-r-0 border-black/5">
                     <div className="flex items-start gap-3">
