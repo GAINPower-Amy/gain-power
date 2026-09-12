@@ -627,7 +627,7 @@ export default function ServicesHub() {
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" className="rounded-full" onClick={() => setCompareList([])}>Clear</Button>
-            <Link to={`/marketplace/compare?mode=${mode}&ids=${compareList.join(",")}`}><Button disabled={compareList.length < 2} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90"><Scale className="w-4 h-4 mr-1.5" /> Compare</Button></Link>
+            <Link to={`/marketplace/compare?mode=${mode}&ids=${compareList.join(",")}${topCategory ? `&category=${encodeURIComponent(topCategory)}` : ""}${serviceFamily ? `&service=${encodeURIComponent(serviceFamily)}` : ""}`}><Button disabled={compareList.length < 2} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90"><Scale className="w-4 h-4 mr-1.5" /> Compare</Button></Link>
             {mode === "organization" && <Button disabled={compareList.length < 1} onClick={() => setRfpDialogOpen(true)} className="rounded-full bg-black text-white hover:bg-black/80">Request Proposals</Button>}
           </div>
         </div>
