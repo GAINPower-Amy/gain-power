@@ -52,11 +52,15 @@ const PRICING_LABELS = {
 
 export default function ServicesHub() {
   const { user } = useAuth();
-  const requestedMode = new URLSearchParams(window.location.search).get("mode");
+  const urlParams = new URLSearchParams(window.location.search);
+  const requestedMode = urlParams.get("mode");
+  const requestedSearch = urlParams.get("q") || "";
+  const requestedCategory = urlParams.get("category") || "";
+  const requestedService = urlParams.get("service") || "";
   const [mode, setMode] = useState(PROVIDER_MODES.some(item => item.value === requestedMode) ? requestedMode : "organization");
-  const [search, setSearch] = useState("");
-  const [topCategory, setTopCategory] = useState("");
-  const [serviceFamily, setServiceFamily] = useState("");
+  const [search, setSearch] = useState(requestedSearch);
+  const [topCategory, setTopCategory] = useState(requestedCategory);
+  const [serviceFamily, setServiceFamily] = useState(requestedService);
   const [availability, setAvailability] = useState("");
   const [geography, setGeography] = useState("");
   const [providerMarketPosition, setProviderMarketPosition] = useState("");
