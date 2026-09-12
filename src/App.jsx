@@ -145,6 +145,8 @@ import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import GigMarketplace from './pages/GigMarketplace';
 import ServicesHub from './pages/ServicesHub';
+import MarketplaceHome from './pages/MarketplaceHome';
+import MarketplaceCategory from './pages/MarketplaceCategory';
 import MarketplaceCompare from './pages/MarketplaceCompare';
 import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
@@ -302,8 +304,11 @@ const AuthenticatedApp = () => {
           />
         ))}
 
+        <Route path="/marketplace" element={<LayoutWrapper currentPageName="MarketplaceHome"><MarketplaceHome /></LayoutWrapper>} />
+        <Route path="/marketplace/category/:slug" element={<LayoutWrapper currentPageName="MarketplaceCategory"><MarketplaceCategory /></LayoutWrapper>} />
+        <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
         <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
-        <Route path="/MarketplaceCompare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
+        <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
         <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
         <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
@@ -352,7 +357,6 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/DirectoryConsultants" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
-        <Route path="/marketplace" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
