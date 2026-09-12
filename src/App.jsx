@@ -113,6 +113,7 @@ import AdminBadges from './pages/AdminBadges';
 import AdminAdvisors from './pages/AdminAdvisors';
 import AdminDomainAllowlist from './pages/AdminDomainAllowlist';
 import AdminSpamLog from './pages/AdminSpamLog';
+import AdminOrgStatus from './pages/AdminOrgStatus';
 import AdminHubSync from './pages/AdminHubSync';
 import AdminShareImages from './pages/AdminShareImages';
 import ConsultantDirectoryEmbed from './pages/ConsultantDirectoryEmbed';
@@ -728,6 +729,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminSpamLog" element={
           <LayoutWrapper currentPageName="AdminSpamLog">
             <AdminOnly><AdminSpamLog /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminOrgStatus" element={
+          <LayoutWrapper currentPageName="AdminOrgStatus">
+            <AdminOnly><AdminOrgStatus /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminHubSync" element={
