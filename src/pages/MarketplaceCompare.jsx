@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, BadgeCheck, Building2, Check, HeartHandshake, MapPin, Monitor, Repeat2, UserRoundCheck } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { publicList } from "@/lib/publicContent";
 import { Button } from "@/components/ui/button";
 import RFPRequestDialog from "@/components/directory/RFPRequestDialog";
 
@@ -56,8 +55,9 @@ export default function MarketplaceCompare() {
   const { data: orgs = [], isLoading: orgLoading } = useQuery({
     queryKey: ["marketplace-compare-orgs", ids.join("|")],
     queryFn: async () => {
-      const all = await publicList("Organization", {}, "org_name", 500);
-      return ids.map(id => all.find(org => org.id === id)).filter(Boolean);
+      const response = await base44.functions.invoke("getMarketplaceProvidersByIds", { mode: "organization", ids });
+      const byId = new Map((response?.data?.providers || []).map((item) => [item.id, item]));
+      return ids.map(id => byId.get(id)).filter(Boolean);
     },
     enabled: mode === "organization" && ids.length > 0,
   });
@@ -65,8 +65,9 @@ export default function MarketplaceCompare() {
   const { data: products = [], isLoading: productLoading } = useQuery({
     queryKey: ["marketplace-compare-products", ids.join("|")],
     queryFn: async () => {
-      const all = await base44.entities.TechnologyProduct.filter({ status: "approved" }, "name", 500);
-      return ids.map(id => all.find(product => product.id === id)).filter(Boolean);
+      const response = await base44.functions.invoke("getMarketplaceProvidersByIds", { mode: "technology_product", ids });
+      const byId = new Map((response?.data?.providers || []).map((item) => [item.id, item]));
+      return ids.map(id => byId.get(id)).filter(Boolean);
     },
     enabled: mode === "technology_product" && ids.length > 0,
   });
