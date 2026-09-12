@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles } from "lucide-react";
+import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { publicList } from "@/lib/publicContent";
 import { useAuth } from "@/lib/AuthContext";
@@ -8,6 +8,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
+import RFPRequestDialog from "@/components/directory/RFPRequestDialog";
 import MarketplaceTagPicker from "@/components/marketplace/MarketplaceTagPicker";
 
 
@@ -63,6 +64,9 @@ export default function ServicesHub() {
   const [exclusiveOnly, setExclusiveOnly] = useState(false);
   const [selectedTags, setSelectedTags] = useState([]);
   const [selectedIntro, setSelectedIntro] = useState(null);
+  const [compareList, setCompareList] = useState([]);
+  const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
+  const [sortBy, setSortBy] = useState("best_match");
 
   const { data: services = [], isLoading: servicesLoading } = useQuery({
     queryKey: ["marketplace-provider-services"],
@@ -88,6 +92,21 @@ export default function ServicesHub() {
   const { data: orgs = [] } = useQuery({
     queryKey: ["marketplace-provider-orgs"],
     queryFn: () => publicList("Organization", {}, "org_name", 500),
+  });
+
+  const organizationIds = useMemo(
+    () => mode === "organization" ? [...new Set(services.filter(service => service.provider_type === "organization").map(service => service.provider_org_id).filter(Boolean))] : [],
+    [services, mode]
+  );
+
+  const { data: trustSignals = {} } = useQuery({
+    queryKey: ["marketplace-trust-signals", organizationIds.join("|")],
+    queryFn: async () => {
+      if (!organizationIds.length) return {};
+      const response = await base44.functions.invoke("getMarketplaceTrustSignals", { org_ids: organizationIds });
+      return response?.data?.signals || {};
+    },
+    enabled: mode === "organization" && organizationIds.length > 0,
   });
 
   const { data: people = [] } = useQuery({
@@ -196,11 +215,27 @@ export default function ServicesHub() {
       return { ...entry, matchingServices };
     }).filter((entry) => entry.matchingServices.length > 0)
       .sort((a, b) => {
-        const af = a.matchingServices.some((service) => service.featured) ? 1 : 0;
-        const bf = b.matchingServices.some((service) => service.featured) ? 1 : 0;
-        return bf - af || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
+        const aTrust = mode === "organization" ? trustSignals[a.key] || {} : {};
+        const bTrust = mode === "organization" ? trustSignals[b.key] || {} : {};
+        if (sortBy === "recommended") return (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0) || (bTrust.verified_count || 0) - (aTrust.verified_count || 0);
+        if (sortBy === "verified") return (bTrust.verified_count || 0) - (aTrust.verified_count || 0) || (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0);
+        if (sortBy === "repeat") return (bTrust.repeat_relationship_count || 0) - (aTrust.repeat_relationship_count || 0) || (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0);
+        if (sortBy === "accepting") {
+          const aAccepting = a.matchingServices.some(service => service.availability_status === "accepting") ? 1 : 0;
+          const bAccepting = b.matchingServices.some(service => service.availability_status === "accepting") ? 1 : 0;
+          if (aAccepting !== bAccepting) return bAccepting - aAccepting;
+        }
+        if (sortBy === "az") return a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
+
+        // Best Match: service relevance first, then positive trust signals. Paid membership never silently boosts rank.
+        const aMatch = a.matchingServices.length;
+        const bMatch = b.matchingServices.length;
+        if (aMatch !== bMatch) return bMatch - aMatch;
+        const aTrustScore = (aTrust.verified_count || 0) * 3 + (aTrust.repeat_relationship_count || 0) * 2 + (aTrust.reference_available_count || 0) + (aTrust.recommendation_count || 0);
+        const bTrustScore = (bTrust.verified_count || 0) * 3 + (bTrust.repeat_relationship_count || 0) * 2 + (bTrust.reference_available_count || 0) + (bTrust.recommendation_count || 0);
+        return bTrustScore - aTrustScore || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
-  }, [providers, mode, topCategory, serviceFamily, availability, geography, providerMarketPosition, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap]);
+  }, [providers, mode, topCategory, serviceFamily, availability, geography, providerMarketPosition, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap, trustSignals, sortBy]);
 
   const clearFilters = () => {
     setSearch("");
@@ -276,7 +311,7 @@ export default function ServicesHub() {
     <div className="min-h-screen bg-[#f7f4ef]">
       <section>
         <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-10">
-          <div className="relative bg-slate-900 rounded-3xl overflow-hidden mb-10 p-8 md:p-12 lg:p-16 shadow-2xl">
+          <div className="relative bg-slate-900 rounded-3xl overflow-hidden mb-6 p-8 md:p-12 lg:p-16 shadow-2xl">
             <div className="absolute inset-0">
               <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover opacity-20 mix-blend-overlay" />
               <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent" />
@@ -289,9 +324,13 @@ export default function ServicesHub() {
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
                 The GAIN Power <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">Marketplace</span>.
               </h1>
-              <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-                Find the people, firms, and tools you can hire. Providers appear only when they have an active service offering for clients.
+              <p className="text-lg text-slate-300 mb-4 max-w-2xl leading-relaxed">
+                Find the people, firms, and tools you can hire — with recommendations grounded in real professional experience.
               </p>
+              <div className="mb-8 inline-flex max-w-2xl items-start gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-slate-200 backdrop-blur-md">
+                <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-[#bffa30]" />
+                <p><strong className="text-white">Recommendation-first, not a complaint board.</strong> GAIN highlights who people recommend, what they hired them for, and the experience behind that recommendation. Serious concerns go through a separate moderation process.</p>
+              </div>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link to="/Apply?intent=org">
                   <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto shadow-[0_0_20px_rgba(18,204,247,0.3)]">
@@ -424,9 +463,22 @@ export default function ServicesHub() {
           {(search || topCategory || serviceFamily || availability || geography || providerMarketPosition || selectedOwnership.length > 0 || exclusiveOnly || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
-        <div className="flex items-center justify-between gap-4 mb-5">
-          <div><span className="font-semibold">{filteredProviders.length}</span> <span className="text-black/45 text-sm">{activeModeLabel.toLowerCase()}</span></div>
-          <div className="text-xs text-black/40">Marketplace results are based on active services, not organization activity tags.</div>
+        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
+          <div>
+            <span className="font-semibold">{filteredProviders.length}</span> <span className="text-black/45 text-sm">{activeModeLabel.toLowerCase()}</span>
+            <p className="text-xs text-black/40 mt-1">Marketplace results are based on active services, not organization activity tags.</p>
+          </div>
+          <div className="flex items-center gap-2">
+            {mode === "organization" && compareList.length > 0 && <span className="text-xs font-semibold text-[#144fd9]">{compareList.length} selected</span>}
+            <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="h-10 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
+              <option value="best_match">Best Match</option>
+              {mode === "organization" && <option value="recommended">Most Recommended</option>}
+              {mode === "organization" && <option value="verified">Most Verified Experiences</option>}
+              {mode === "organization" && <option value="repeat">Most Repeat Relationships</option>}
+              <option value="accepting">Accepting Clients First</option>
+              <option value="az">A–Z</option>
+            </select>
+          </div>
         </div>
 
         {servicesLoading ? (
@@ -445,6 +497,8 @@ export default function ServicesHub() {
               const firstService = visibleServices[0];
               const confirmed = entry.matchingServices.some((service) => service.provider_confirmation_status === "confirmed");
               const accepting = confirmed && entry.matchingServices.some((service) => service.availability_status === "accepting");
+              const trust = mode === "organization" ? trustSignals[entry.key] || {} : {};
+              const selectedForCompare = compareList.includes(entry.key);
               return (
                 <article key={entry.key} className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
                   <div className="h-24 bg-[#ece6dc] relative overflow-hidden">
@@ -475,6 +529,16 @@ export default function ServicesHub() {
                       </div>
                     </div>
 
+                    {mode === "organization" && (trust.recommendation_count > 0 || trust.verified_count > 0) && <div className="mt-5 rounded-xl border border-[#dcebdc] bg-[#f4fbf3] p-3.5">
+                      <div className="flex flex-wrap gap-x-4 gap-y-2 text-xs text-[#315d31]">
+                        {trust.recommendation_count > 0 && <span className="inline-flex items-center gap-1.5 font-semibold"><HeartHandshake className="w-3.5 h-3.5" /> {trust.recommendation_count} recommendation{trust.recommendation_count !== 1 ? "s" : ""}</span>}
+                        {trust.verified_count > 0 && <span className="inline-flex items-center gap-1.5"><BadgeCheck className="w-3.5 h-3.5" /> {trust.verified_count} verified</span>}
+                        {trust.repeat_relationship_count > 0 && <span className="inline-flex items-center gap-1.5"><Repeat2 className="w-3.5 h-3.5" /> {trust.repeat_relationship_count} repeat</span>}
+                        {trust.reference_available_count > 0 && <span className="inline-flex items-center gap-1.5"><UserRoundCheck className="w-3.5 h-3.5" /> {trust.reference_available_count} reference{trust.reference_available_count !== 1 ? "s" : ""}</span>}
+                      </div>
+                      {trust.top_strength_tags?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2.5">{trust.top_strength_tags.map(tag => <span key={tag} className="rounded-full bg-white border border-[#dcebdc] px-2 py-0.5 text-[10px] text-[#315d31]">Recommended for {tag}</span>)}</div>}
+                    </div>}
+
                     <div className="mt-5">
                       <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/35 mb-2">Services for hire</p>
                       <div className="space-y-3">
@@ -497,9 +561,12 @@ export default function ServicesHub() {
                       {entry.matchingServices.length > visibleServices.length && <p className="text-xs text-black/35 mt-2">+{entry.matchingServices.length - visibleServices.length} more service{entry.matchingServices.length - visibleServices.length === 1 ? "" : "s"}</p>}
                     </div>
 
-                    <div className="mt-auto pt-6 flex gap-2">
-                      <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider</Button></Link>
-                      {mode === "organization" && confirmed && firstService?.public_contact_allowed !== false && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
+                    <div className="mt-auto pt-6 space-y-2">
+                      <div className="flex gap-2">
+                        <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full">View Provider <ChevronRight className="w-4 h-4 ml-1" /></Button></Link>
+                        {mode === "organization" && confirmed && firstService?.public_contact_allowed !== false && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full bg-black text-white hover:bg-black/80"><MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro</Button>}
+                      </div>
+                      {mode === "organization" && <button type="button" onClick={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)} className={`w-full rounded-full border px-4 py-2 text-xs font-semibold transition-all ${selectedForCompare ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Scale className="w-3.5 h-3.5 inline mr-1.5" />{selectedForCompare ? "Selected for comparison" : compareList.length >= 4 ? "Compare limit reached" : "Add to Compare"}</button>}
                     </div>
                     {!confirmed && mode === "organization" && <p className="text-xs text-amber-800 mt-3">This listing was added by GAIN Power and has not yet been confirmed by the provider.</p>}
                     {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
@@ -511,7 +578,21 @@ export default function ServicesHub() {
         )}
       </main>
 
+      {mode === "organization" && compareList.length > 0 && <div className="fixed bottom-5 left-1/2 z-50 w-[min(920px,calc(100vw-24px))] -translate-x-1/2 rounded-2xl border border-black/10 bg-white p-4 shadow-2xl">
+        <div className="flex flex-col md:flex-row md:items-center gap-3">
+          <div className="flex-1">
+            <p className="text-sm font-semibold">Compare up to 4 providers</p>
+            <p className="text-xs text-black/45 mt-0.5">Compare services, availability, political fit, and positive recommendation signals side by side.</p>
+          </div>
+          <div className="flex flex-wrap gap-2">
+            <Button variant="outline" className="rounded-full" onClick={() => setCompareList([])}>Clear</Button>
+            <Link to={`/MarketplaceCompare?ids=${compareList.join(",")}`}><Button disabled={compareList.length < 2} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90"><Scale className="w-4 h-4 mr-1.5" /> Compare</Button></Link>
+            <Button disabled={compareList.length < 1} onClick={() => setRfpDialogOpen(true)} className="rounded-full bg-black text-white hover:bg-black/80">Request Proposals</Button>
+          </div>
+        </div>
+      </div>}
       <RequestIntroDialog isOpen={!!selectedIntro} onClose={() => setSelectedIntro(null)} vendor={selectedIntro?.vendor} service={selectedIntro?.service} user={user} />
+      <RFPRequestDialog isOpen={rfpDialogOpen} onClose={() => setRfpDialogOpen(false)} selectedVendors={orgs.filter(org => compareList.includes(org.id))} />
     </div>
   );
 }
