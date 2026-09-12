@@ -31,12 +31,18 @@ export default function JobCard({ job }) {
       className={`group block bg-white border ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : job.featured ? 'border-amber-400 bg-amber-50/30 shadow-sm' : 'border-black/8 hover:border-black/20 hover:shadow-md'} rounded-xl p-5 transition-all duration-300`}
     >
       <div className="flex gap-4">
-        <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden border border-black/5">
-          <img 
-            src={job.share_image || job.org_logo || "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=200&q=80&auto=format&fit=crop"} 
-            alt={job.org_name || "Company Logo"} 
-            className="w-full h-full object-cover" 
-          />
+        <div className="w-16 h-16 rounded-xl bg-[#12ccf7]/10 shrink-0 flex items-center justify-center overflow-hidden border border-black/5">
+          {job.share_image || job.org_logo ? (
+            <img
+              src={job.share_image || job.org_logo}
+              alt={job.org_name || "Company Logo"}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span className="text-xl font-black text-[#144fd9] uppercase">
+              {(job.org_name || "C").charAt(0)}
+            </span>
+          )}
         </div>
         <div className="min-w-0 flex-1">
           <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">

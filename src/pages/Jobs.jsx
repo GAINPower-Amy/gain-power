@@ -32,11 +32,19 @@ function JobCard({ job }) {
   return (
     <div onClick={handleClick} className={`bg-white border ${job.featured ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-black/10 hover:border-black/25 hover:shadow-sm'} rounded-2xl p-5 transition-all flex flex-col gap-3 cursor-pointer`}>
       <div className="flex items-start gap-4">
-        <img 
-          src={job.org_logo || job.share_image || "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=200&q=80&auto=format&fit=crop"} 
-          alt={job.org_name || "Company Logo"} 
-          className="w-16 h-16 rounded-xl object-cover border border-black/10 shrink-0 bg-white" 
-        />
+        <div className="w-16 h-16 rounded-xl border border-black/10 shrink-0 bg-[#12ccf7]/10 flex items-center justify-center overflow-hidden">
+          {job.org_logo || job.share_image ? (
+            <img
+              src={job.org_logo || job.share_image}
+              alt={job.org_name || "Company Logo"}
+              className="w-full h-full object-cover"
+            />
+          ) : (
+            <span className="text-xl font-black text-[#144fd9] uppercase">
+              {(job.org_name || "C").charAt(0)}
+            </span>
+          )}
+        </div>
         <div className="flex-1 min-w-0">
           <div className="flex items-start justify-between gap-2">
             <h3 className="font-semibold text-sm leading-snug line-clamp-2">
