@@ -74,7 +74,7 @@ export default function ServicesHub() {
 
   const { data: services = [], isLoading: servicesLoading } = useQuery({
     queryKey: ["marketplace-provider-services"],
-    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 500),
+    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 5000),
   });
 
   const { data: categories = [] } = useQuery({
@@ -89,38 +89,57 @@ export default function ServicesHub() {
   const { data: marketplaceTags = [] } = useQuery({
     queryKey: ["marketplace-controlled-tags", referencedTagSlugs.join("|")],
     queryFn: () => referencedTagSlugs.length
-      ? base44.entities.MarketplaceTag.filter({ status: "active", slug: { $in: referencedTagSlugs } }, "name", 500)
+      ? base44.entities.MarketplaceTag.filter({ status: "active", slug: { $in: referencedTagSlugs } }, "name", 5000)
       : [],
   });
 
+  const organizationIds = useMemo(
+    () => [...new Set(services.filter(service => service.provider_type === "organization").map(service => service.provider_org_id).filter(Boolean))],
+    [services]
+  );
+
+  const technologyIds = useMemo(
+    () => [...new Set(services.filter(service => service.provider_type === "technology_product").map(service => service.technology_product_id).filter(Boolean))],
+    [services]
+  );
+
   const { data: orgs = [] } = useQuery({
-    queryKey: ["marketplace-provider-orgs"],
-    queryFn: () => publicList("Organization", {}, "org_name", 500),
+    queryKey: ["marketplace-provider-orgs", organizationIds.join("|")],
+    queryFn: async () => {
+      if (!organizationIds.length) return [];
+      const response = await base44.functions.invoke("getMarketplaceProvidersByIds", { mode: "organization", ids: organizationIds });
+      return response?.data?.providers || [];
+    },
+    enabled: organizationIds.length > 0,
   });
 
-  const organizationIds = useMemo(
-    () => mode === "organization" ? [...new Set(services.filter(service => service.provider_type === "organization").map(service => service.provider_org_id).filter(Boolean))] : [],
-    [services, mode]
-  );
+  const { data: tech = [] } = useQuery({
+    queryKey: ["marketplace-provider-tech", technologyIds.join("|")],
+    queryFn: async () => {
+      if (!technologyIds.length) return [];
+      const response = await base44.functions.invoke("getMarketplaceProvidersByIds", { mode: "technology_product", ids: technologyIds });
+      return response?.data?.providers || [];
+    },
+    enabled: technologyIds.length > 0,
+  });
 
   const { data: trustSignals = {} } = useQuery({
     queryKey: ["marketplace-trust-signals", organizationIds.join("|")],
     queryFn: async () => {
       if (!organizationIds.length) return {};
-      const response = await base44.functions.invoke("getMarketplaceTrustSignals", { org_ids: organizationIds });
-      return response?.data?.signals || {};
+      const merged = {};
+      for (let i = 0; i < organizationIds.length; i += 200) {
+        const response = await base44.functions.invoke("getMarketplaceTrustSignals", { org_ids: organizationIds.slice(i, i + 200) });
+        Object.assign(merged, response?.data?.signals || {});
+      }
+      return merged;
     },
     enabled: mode === "organization" && organizationIds.length > 0,
   });
 
   const { data: people = [] } = useQuery({
     queryKey: ["marketplace-provider-people"],
-    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "full_name", 500),
-  });
-
-  const { data: tech = [] } = useQuery({
-    queryKey: ["marketplace-provider-tech"],
-    queryFn: () => base44.entities.TechnologyProduct.filter({ status: "approved" }, "name", 500),
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "full_name", 5000),
   });
 
   const orgMap = useMemo(() => new Map(orgs.map((org) => [org.id, org])), [orgs]);
