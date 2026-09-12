@@ -1,13 +1,13 @@
 # GAIN Security Sentinel
 
-Generated: 2026-09-08T20:45:26.737Z
+Generated: 2026-09-12T12:04:03.897Z
 
 Mode: full
 
-Scanned files: 659
+Scanned files: 674
 
 - CRITICAL: 0
-- HIGH: 1308
+- HIGH: 1316
 - MEDIUM: 88
 - LOW: 0
 
@@ -270,6 +270,7 @@ Scanned files: 659
 - **HIGH** `base44/functions/getJobMatchFeedback/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getJobViewCategories/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getJobViewCategories/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getMarketplaceTrustSignals/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyAdminTier/entry.ts:19` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/getMyMemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyMemberProfile/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -308,6 +309,7 @@ Scanned files: 659
 - **HIGH** `base44/functions/getStripeInvoices/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getStripeInvoices/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getStripeInvoices/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/hubBackfill/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/importLinkedInProfile/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/inviteOrgManager/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/inviteOrgManager/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -572,21 +574,21 @@ Scanned files: 659
 - **HIGH** `base44/functions/respondToRecommendation/entry.ts:42` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/respondToRecommendation/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/respondToRecommendation/entry.ts:47` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:16` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:17` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:18` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:19` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:33` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:35` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:43` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/reviewOrganizationClaim/entry.ts:56` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/runMatchmaker/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/saveMyOnboarding/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/saveMyOnboarding/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -621,8 +623,9 @@ Scanned files: 659
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:82` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:71` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -700,66 +703,66 @@ Scanned files: 659
 - **HIGH** `base44/functions/stripeCheckout/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeCheckout/entry.ts:49` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/stripeCheckout/entry.ts:62` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:45` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:19` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:55` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:87` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:112` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:112` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:134` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:135` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:151` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:157` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:157` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:168` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:183` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:185` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:185` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:190` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:195` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:195` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:205` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:216` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:54` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeOrgCheckout/entry.ts:68` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:21` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:67` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:110` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:140` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:140` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:169` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:170` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:170` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:186` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:192` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:192` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:203` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:203` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:218` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:218` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:220` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:220` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:225` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/stripeWebhook/entry.ts:230` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:233` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:233` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:237` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:250` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:264` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:266` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/stripeWebhook/entry.ts:266` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:44` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:44` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:230` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:240` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:240` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:251` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:253` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:253` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:265` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:268` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:268` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:272` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:272` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:285` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:285` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:299` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:301` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/stripeWebhook/entry.ts:301` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/submitAccessApplication/entry.ts:59` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitAccessApplication/entry.ts:59` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:72` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:82` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:96` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:100` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:106` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:131` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:140` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/submitAccessApplication/entry.ts:140` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:74` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:74` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:83` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:87` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:93` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:97` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:111` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:115` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:115` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:121` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:146` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:155` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitAccessApplication/entry.ts:155` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/submitContactForm/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitContactForm/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitContactForm/entry.ts:28` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -838,6 +841,7 @@ Scanned files: 659
 - **HIGH** `base44/functions/updateOrgData/entry.ts:50` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/updateOrgData/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/updateOrgData/entry.ts:66` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/validateCoupon/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/verifyGAINIDAccess/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -995,7 +999,7 @@ Scanned files: 659
 - **HIGH** `src/pages/AdminAdvisors.jsx:113` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAdvisors.jsx:118` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAdvisors.jsx:121` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/AdminApplications.jsx:50` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/pages/AdminApplications.jsx:59` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAwards.jsx:65` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdminAwards.jsx:83` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminAwards.jsx:91` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -1077,8 +1081,8 @@ Scanned files: 659
 - **HIGH** `src/pages/AdvisorDetail.jsx:34` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/AdvisorOnboarding.jsx:70` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AdvisorOnboarding.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/Apply.jsx:73` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/Apply.jsx:117` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/Apply.jsx:91` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/pages/Apply.jsx:147` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/AwardNominate.jsx:67` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/AwardNominate.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/AwardVote.jsx:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
@@ -1299,17 +1303,17 @@ Scanned files: 659
 - **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:119` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:122` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/ThoughtLeadershipDetail.jsx:124` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:47` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:59` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:65` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:71` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:87` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:94` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:120` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:234` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:309` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/UserDashboard.jsx:328` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:48` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:54` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:72` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:88` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:95` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:121` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:235` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:310` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/UserDashboard.jsx:329` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/UserSettings.jsx:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/UserSettings.jsx:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/UserSettings.jsx:79` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
@@ -1319,6 +1323,10 @@ Scanned files: 659
 - **HIGH** `src/pages/VendorDashboard.jsx:63` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/VendorDashboard.jsx:70` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/VendorDashboard.jsx:804` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/utils/syncShareImage.js:23` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/utils/syncShareImage.js:45` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/utils/syncShareImage.js:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/utils/syncShareImage.js:65` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **MEDIUM** `base44/functions/agentIntakeWebhook/entry.ts:32` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/checkoutBoostCredits/entry.ts:28` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/checkoutDigitalResource/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
@@ -1348,8 +1356,7 @@ Scanned files: 659
 - **MEDIUM** `base44/functions/processAgentSource/entry.ts:29` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendEventReminders/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendExpiryReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:33` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:59` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:50` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendJobDigests/entry.ts:39` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendSubstackJobDraft/entry.ts:16` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sitemapJobs/entry.ts:36` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
@@ -1360,13 +1367,13 @@ Scanned files: 659
 - **MEDIUM** `base44/functions/stripeCheckout/entry.ts:64` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeCheckout/entry.ts:77` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
 - **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:58` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:62` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:72` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:83` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:66` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:67` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:71` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:81` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:92` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/stripeWebhook/entry.ts:7` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/submitContactForm/entry.ts:14` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/syncOrgJobs/entry.ts:213` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
@@ -1381,12 +1388,13 @@ Scanned files: 659
 - **MEDIUM** `src/pages/AdminBadges.jsx:44` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/AdminBadges.jsx:51` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/AdminGuides.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/AdminHubSync.jsx:23` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/AdminPosts.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/AdminProfileCompleteness.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/Analytics.jsx:14` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/Analytics.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/Analytics.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
-- **MEDIUM** `src/pages/Apply.jsx:124` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/Apply.jsx:154` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/CareerPath.jsx:65` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/DigitalResourceDetail.jsx:115` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/EventDetail.jsx:95` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
@@ -1400,10 +1408,10 @@ Scanned files: 659
 - **MEDIUM** `src/pages/OrgInvoices.jsx:46` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgJobDashboard.jsx:96` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgJobEdit.jsx:503` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:65` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:75` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:88` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:98` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/ProjectDashboard.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/ResetPassword.jsx:29` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/UserDashboard.jsx:112` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
+- **MEDIUM** `src/pages/UserDashboard.jsx:113` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/VendorDashboard.jsx:687` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/WinnersGallery.jsx:13` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
