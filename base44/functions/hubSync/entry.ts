@@ -4,6 +4,10 @@ import { dispatchSync } from "../../shared/gainSync.ts";
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    const user = await base44.auth.me();
+    if (!user || user.role !== "admin") {
+      return Response.json({ error: "Administrator access required" }, { status: 403 });
+    }
     const body = await req.json().catch(() => ({}));
     const { action_type, source_record_id, entity_name, is_backfill } = body;
     if (!action_type || !source_record_id || !entity_name) {
