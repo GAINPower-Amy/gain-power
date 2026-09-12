@@ -148,6 +148,7 @@ import ServicesHub from './pages/ServicesHub';
 import MarketplaceHome from './pages/MarketplaceHome';
 import MarketplaceCategory from './pages/MarketplaceCategory';
 import MarketplaceCompare from './pages/MarketplaceCompare';
+import TechnologyProductDetail from './pages/TechnologyProductDetail';
 import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
@@ -307,6 +308,7 @@ const AuthenticatedApp = () => {
         <Route path="/marketplace" element={<LayoutWrapper currentPageName="MarketplaceHome"><MarketplaceHome /></LayoutWrapper>} />
         <Route path="/marketplace/category/:slug" element={<LayoutWrapper currentPageName="MarketplaceCategory"><MarketplaceCategory /></LayoutWrapper>} />
         <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
+        <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
         <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
