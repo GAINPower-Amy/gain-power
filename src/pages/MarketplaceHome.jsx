@@ -47,7 +47,7 @@ export default function MarketplaceHome() {
 
   const { data: services = [] } = useQuery({
     queryKey: ["marketplace-home-services"],
-    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 500),
+    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 5000),
   });
 
   const topCategories = useMemo(
