@@ -75,7 +75,7 @@ function JobCard({ job }) {
       </div>
 
       {job.compensation_range && <p className="text-xs text-black/50">{job.compensation_range}</p>}
-      {job.description && <p className="text-xs text-black/55 line-clamp-2 leading-relaxed">{job.description}</p>}
+      {job.description && <p className="text-xs text-black/55 line-clamp-2 leading-relaxed">{job.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
 
       <div className="flex items-center justify-between mt-auto pt-1">
         <span className="text-[10px] text-black/30">Posted on GAIN Power</span>
