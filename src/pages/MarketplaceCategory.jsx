@@ -23,7 +23,7 @@ export default function MarketplaceCategory() {
 
   const { data: services = [] } = useQuery({
     queryKey: ["marketplace-category-services", slug],
-    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 500),
+    queryFn: () => base44.entities.ProviderService.filter({ status: "active" }, "-featured", 5000),
   });
 
   const category = useMemo(() => categories.find((item) => item.slug === slug && (item.level === "marketplace_category" || !item.parent_slug)), [categories, slug]);
