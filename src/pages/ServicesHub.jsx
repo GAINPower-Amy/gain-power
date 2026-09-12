@@ -2,7 +2,6 @@ import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight } from "lucide-react";
 import { base44 } from "@/api/base44Client";
-import { publicList } from "@/lib/publicContent";
 import { useAuth } from "@/lib/AuthContext";
 import { useQuery } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
