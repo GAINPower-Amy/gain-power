@@ -42,8 +42,234 @@ export const CATEGORY_DECISION_CRITERIA = {
   "specialized-election-services": ["Election-service specialty", "State/jurisdiction experience", "Scale and surge capacity", "Legal/compliance coordination", "Timeline and field operations", "Comparable election experience"],
 };
 
+const lens = (label, keywords, kind = "evidence") => ({ label, keywords, kind });
+
+const CATEGORY_COMPARISON_LENSES = {
+  "strategy-campaign-management": [
+    lens("Campaign / organization fit", ["candidate", "campaign", "pac", "independent expenditure", "ballot", "advocacy"]),
+    lens("Strategy & management scope", ["strategy", "management", "operations", "planning"]),
+    lens("Availability", [], "availability"),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "communications-messaging-pr": [
+    lens("Messaging & narrative", ["messaging", "framing", "narrative", "storytelling"]),
+    lens("Press & earned media", ["press", "earned media", "media relations"]),
+    lens("Rapid response / crisis", ["rapid response", "crisis"]),
+    lens("Principal preparation", ["speech", "debate", "media training"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "creative-content-production": [
+    lens("Creative formats", ["writing", "design", "photography", "video", "film", "animation", "audio", "podcast"]),
+    lens("Creative direction / production", ["creative direction", "production"]),
+    lens("Delivery model", ["in-house", "production", "turnaround", "revision"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "advertising-paid-media": [
+    lens("Media channels", ["television", "streaming", "radio", "audio", "digital advertising", "out-of-home", "ctv"]),
+    lens("Media strategy & planning", ["media strategy", "media planning"]),
+    lens("Buying & placement", ["media buying", "placement", "buying"]),
+    lens("Measurement", ["measurement", "analytics", "ad operations", "reporting"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "digital-social-creators-influencers": [
+    lens("Digital specialty", ["digital strategy", "social media", "email", "website", "seo", "conversion"]),
+    lens("Creators / influencers", ["creator", "influencer", "talent", "marketplace"]),
+    lens("Content capabilities", ["content", "video", "graphics", "creative"]),
+    lens("Measurement", ["analytics", "measurement", "conversion"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "direct-mail-print-merchandise": [
+    lens("Political mail strategy / creative", ["political direct mail", "strategy", "creative", "copy", "design"]),
+    lens("Print & production", ["printing", "print", "production"]),
+    lens("Mail house / data", ["mail production", "mail house", "data", "presort", "postal"]),
+    lens("Merchandise / fulfillment", ["merchandise", "promotional", "fulfillment", "e-commerce"]),
+    lens("Pricing / pass-through model", [], "service_pricing"),
+  ],
+  fundraising: [
+    lens("Fundraising specialty", ["major donor", "call time", "digital fundraising", "email fundraising", "sms", "grassroots", "direct mail fundraising", "events", "sponsorship", "foundation"]),
+    lens("Donor research / prospecting", ["prospect", "research", "wealth", "donor"]),
+    lens("Analytics / operations", ["analytics", "operations", "reporting", "data"]),
+    lens("Pricing / fee model", [], "service_pricing"),
+  ],
+  "polling-public-opinion": [
+    lens("Research methodology", ["polling", "survey", "qualitative", "focus group", "panel"]),
+    lens("Message / creative testing", ["message testing", "creative testing", "testing"]),
+    lens("Quantitative capabilities", ["polling", "survey", "panel", "quantitative"]),
+    lens("Qualitative capabilities", ["qualitative", "focus group", "interview"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "research-political-intelligence": [
+    lens("Opposition / self research", ["opposition", "self-research", "self research"]),
+    lens("Investigative / public records", ["investigative", "public records", "records"]),
+    lens("Policy / legislative research", ["policy", "legislative"]),
+    lens("Monitoring / rapid response", ["monitoring", "rapid response", "fact checking"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "data-analytics-targeting": [
+    lens("Data sources / voter data", ["voter data", "data enhancement", "identity resolution"]),
+    lens("Targeting / modeling", ["targeting", "modeling", "model"]),
+    lens("Analytics / measurement", ["analytics", "measurement", "dashboard", "business intelligence"]),
+    lens("Mapping / GIS", ["mapping", "gis"]),
+    lens("Integration / data engineering", ["integration", "engineering", "api", "data management"]),
+  ],
+  "organizing-field-voter-contact": [
+    lens("Program type", ["field strategy", "organizing", "volunteer", "relational", "canvassing", "phones", "texting", "voter registration", "gotv"]),
+    lens("Voter contact channels", ["canvassing", "phones", "phone", "texting", "sms", "relational"]),
+    lens("Election-cycle operations", ["early vote", "vote by mail", "ballot chase", "gotv", "election day"]),
+    lens("Geographic footprint", [], "geography"),
+    lens("Availability", [], "availability"),
+  ],
+  "advocacy-public-affairs-government-relations": [
+    lens("Advocacy / public affairs", ["advocacy", "public affairs"]),
+    lens("Government relations / lobbying", ["government relations", "lobbying"]),
+    lens("Coalitions / stakeholders", ["coalition", "stakeholder", "grasstops", "grassroots"]),
+    lens("Policy / regulatory", ["policy", "regulatory", "appropriations"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "technology-software-ai": [
+    lens("Primary capabilities", ["technology", "software", "crm", "data", "fundraising", "organizing", "communications", "automation", "ai"]),
+    lens("Integrations / APIs", [], "integrations"),
+    lens("Pricing", [], "product_pricing"),
+    lens("Contract / commitment", [], "contract"),
+    lens("Deployment", [], "deployment"),
+    lens("Trial / demo", [], "trial_demo"),
+  ],
+  "talent-staffing-hr": [
+    lens("Recruiting / search specialty", ["recruitment", "executive search", "search"]),
+    lens("Staffing model", ["campaign staffing", "temporary", "seasonal", "freelance", "contract", "field staffing"]),
+    lens("HR / workplace services", ["hr", "compensation", "benefits", "payroll", "employer of record", "workplace"]),
+    lens("Geographic reach", [], "geography"),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "training-coaching-organizational-development": [
+    lens("Training / coaching specialty", ["candidate training", "staff training", "coaching", "leadership", "facilitation"]),
+    lens("Functional expertise", ["communications", "digital", "ai", "data", "organizing", "fundraising"]),
+    lens("Organization / team development", ["team development", "organizational", "board development"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "legal-compliance-accounting-operations": [
+    lens("Election law / compliance", ["election law", "campaign finance", "compliance", "pac", "lobbying"]),
+    lens("Treasury / reporting", ["treasury", "reporting"]),
+    lens("Accounting / tax", ["bookkeeping", "accounting", "tax"]),
+    lens("Operations specialty", ["administration", "office", "it operations", "procurement", "contract", "logistics", "events", "advance"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "specialized-election-services": [
+    lens("Election specialty", ["ballot access", "petition", "signature", "recount", "election protection", "voting rights", "redistricting", "election administration"]),
+    lens("Jurisdiction / geography", [], "geography"),
+    lens("Availability", [], "availability"),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+};
+
+export const SERVICE_COMPARISON_LENSES = {
+  "technology-fundraising-technology": [
+    lens("Donation & payment workflow", ["donation platform", "donation", "payment processor", "payment", "fundraising"]),
+    lens("Recurring giving", ["recurring giving", "recurring", "subscription donation"]),
+    lens("Donor data & portability", ["donor data", "data export", "export", "api", "integration"]),
+    lens("CRM & ecosystem integrations", [], "integrations"),
+    lens("Fees & pricing", [], "product_pricing"),
+    lens("Compliance & reporting", ["compliance", "reporting", "receipt", "fec", "disclosure"]),
+    lens("Implementation & support", ["implementation", "onboarding", "support", "training", "demo"]),
+    lens("Contract / commitment", [], "contract"),
+  ],
+  "technology-crm-technology": [
+    lens("CRM / relationship management", ["crm", "contact", "relationship", "constituent"]),
+    lens("Political / organizing data", ["voter data", "organizing", "campaign", "advocacy"]),
+    lens("Integrations / APIs", [], "integrations"),
+    lens("Automation", ["automation", "workflow", "api"]),
+    lens("Pricing", [], "product_pricing"),
+    lens("Contract / commitment", [], "contract"),
+    lens("Trial / demo", [], "trial_demo"),
+  ],
+  "polling-polling": [
+    lens("Polling methodology", ["polling", "methodology", "survey", "sample", "sampling"]),
+    lens("Quantitative research", ["quantitative", "survey", "polling", "panel"]),
+    lens("Qualitative research", ["qualitative", "focus group", "interview"]),
+    lens("Message / creative testing", ["message testing", "creative testing", "testing"]),
+    lens("Availability", [], "availability"),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "direct-mail-political-direct-mail": [
+    lens("Strategy & targeting", ["strategy", "targeting", "political direct mail"]),
+    lens("Creative / copy / design", ["creative", "copy", "writing", "design"]),
+    lens("Print production", ["print", "printing", "production"]),
+    lens("Mail house / postal", ["mail house", "mail production", "postal", "presort"]),
+    lens("Data processing", ["data", "list", "processing"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+    lens("Availability", [], "availability"),
+  ],
+  "fundraising-digital-fundraising": [
+    lens("Digital fundraising strategy", ["digital fundraising", "strategy"]),
+    lens("Email fundraising", ["email fundraising", "email"]),
+    lens("SMS / mobile fundraising", ["sms", "mobile", "text"]),
+    lens("Small-dollar program", ["small-dollar", "grassroots", "donor"]),
+    lens("Analytics & optimization", ["analytics", "optimization", "testing", "conversion"]),
+    lens("Pricing / fee model", [], "service_pricing"),
+  ],
+  "organizing-field-strategy-and-organizing": [
+    lens("Field strategy", ["field strategy", "organizing", "program"]),
+    lens("Volunteer program", ["volunteer", "relational"]),
+    lens("Canvass / phones / text", ["canvassing", "phones", "texting", "sms"]),
+    lens("GOTV / ballot chase", ["gotv", "ballot chase", "early vote", "vote by mail"]),
+    lens("Geographic footprint", [], "geography"),
+    lens("Availability", [], "availability"),
+  ],
+  "talent-campaign-staffing": [
+    lens("Campaign staffing", ["campaign staffing", "campaign"]),
+    lens("Roles / departments covered", ["field", "finance", "communications", "digital", "data", "operations", "management"]),
+    lens("Temporary / seasonal options", ["temporary", "seasonal", "contract", "freelance"]),
+    lens("Geographic reach", [], "geography"),
+    lens("Pricing / placement model", [], "service_pricing"),
+  ],
+  "legal-ops-campaign-finance-compliance": [
+    lens("Campaign finance compliance", ["campaign finance", "compliance"]),
+    lens("Treasury / reporting", ["treasury", "reporting", "filing"]),
+    lens("Entity / committee types", ["candidate", "pac", "independent expenditure", "nonprofit", "lobbying"]),
+    lens("Operations / accounting", ["accounting", "bookkeeping", "operations"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+    lens("Availability", [], "availability"),
+  ],
+  "advertising-digital-advertising": [
+    lens("Digital ad channels", ["digital advertising", "social", "display", "video", "streaming", "ctv"]),
+    lens("Media strategy / buying", ["media strategy", "media buying", "placement"]),
+    lens("Creative / production", ["creative", "production", "video", "design"]),
+    lens("Measurement / optimization", ["measurement", "analytics", "optimization", "ad operations"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "digital-website-and-web-development": [
+    lens("Website strategy / design", ["website", "web design", "ux", "design"]),
+    lens("Development", ["development", "web development", "cms"]),
+    lens("Fundraising / CRM integrations", ["fundraising", "crm", "integration", "api"]),
+    lens("SEO / conversion", ["seo", "conversion", "analytics"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "research-opposition-and-self-research": [
+    lens("Opposition research", ["opposition", "oppo"]),
+    lens("Self research", ["self-research", "self research"]),
+    lens("Public records / investigative", ["public records", "investigative", "records"]),
+    lens("Rapid response support", ["rapid response", "fact checking", "monitoring"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+  "training-campaign-staff-training": [
+    lens("Campaign staff audience", ["campaign staff", "staff training", "campaign"]),
+    lens("Functional areas", ["communications", "digital", "data", "organizing", "fundraising", "management"]),
+    lens("Leadership / management", ["leadership", "management", "team"]),
+    lens("Coaching / facilitation", ["coaching", "facilitation"]),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ],
+};
+
 export function getDecisionCriteria(categorySlug) {
   return CATEGORY_DECISION_CRITERIA[categorySlug] || DEFAULT_CRITERIA;
+}
+
+export function getComparisonLenses(serviceSlug, categorySlug) {
+  return SERVICE_COMPARISON_LENSES[serviceSlug] || CATEGORY_COMPARISON_LENSES[categorySlug] || [
+    lens("Relevant capabilities", []),
+    lens("Availability", [], "availability"),
+    lens("Pricing / engagement model", [], "service_pricing"),
+  ];
 }
 
 export function marketplaceResultsUrl({ mode = "organization", category, service, q } = {}) {
