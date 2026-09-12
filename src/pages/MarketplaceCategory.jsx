@@ -3,6 +3,7 @@ import { Link, useNavigate, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
+import { getDecisionCriteria } from "@/lib/marketplaceDecisionFramework";
 import { Search, ArrowLeft, ArrowRight, Building2, UserRound, Monitor, HeartHandshake, Layers3, Sparkles } from "lucide-react";
 
 const PROVIDER_TYPES = [
@@ -29,6 +30,7 @@ export default function MarketplaceCategory() {
   const category = useMemo(() => categories.find((item) => item.slug === slug && (item.level === "marketplace_category" || !item.parent_slug)), [categories, slug]);
   const families = useMemo(() => categories.filter((item) => item.parent_slug === slug && item.level === "service_family"), [categories, slug]);
   const familySlugs = useMemo(() => new Set(families.map((item) => item.slug)), [families]);
+  const decisionCriteria = useMemo(() => getDecisionCriteria(slug), [slug]);
 
   const categoryServices = useMemo(() => services.filter((service) => service.service_category_slug === slug || familySlugs.has(service.service_category_slug)), [services, slug, familySlugs]);
 
@@ -148,6 +150,20 @@ export default function MarketplaceCategory() {
               ))}
             </div>
           )}
+        </section>
+
+        <section className="mt-10 rounded-[26px] border border-[#ded8cf] bg-white p-6 md:p-8">
+          <p className="text-xs uppercase tracking-[0.15em] font-semibold text-black/35">Buyer decision guide</p>
+          <h2 className="mt-2 text-2xl md:text-3xl font-black tracking-tight">What should I compare?</h2>
+          <p className="mt-2 text-sm text-black/50 max-w-3xl">GAIN uses category-specific decision criteria so comparable providers can be evaluated on the dimensions that actually matter for this kind of work.</p>
+          <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {decisionCriteria.map((criterion, index) => (
+              <div key={criterion} className="rounded-2xl border border-[#ded8cf] bg-[#fcfbf8] p-4">
+                <span className="text-[11px] font-bold text-[#144fd9]">{String(index + 1).padStart(2, "0")}</span>
+                <p className="mt-2 text-sm font-semibold leading-snug">{criterion}</p>
+              </div>
+            ))}
+          </div>
         </section>
 
         <section className="mt-10 rounded-[26px] bg-slate-950 text-white p-6 md:p-8">
