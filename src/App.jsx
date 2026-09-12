@@ -145,6 +145,7 @@ import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import GigMarketplace from './pages/GigMarketplace';
 import ServicesHub from './pages/ServicesHub';
+import MarketplaceCompare from './pages/MarketplaceCompare';
 import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
@@ -302,6 +303,7 @@ const AuthenticatedApp = () => {
         ))}
 
         <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
+        <Route path="/MarketplaceCompare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
         <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
         <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
