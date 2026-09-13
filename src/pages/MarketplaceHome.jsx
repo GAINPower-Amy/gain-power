@@ -91,7 +91,7 @@ export default function MarketplaceHome() {
               <HeartHandshake className="w-4 h-4 text-[#bffa30]" /> GAIN Power Marketplace
             </div>
             <h1 className="mt-6 text-4xl md:text-6xl font-black tracking-tight leading-[0.98]">Who do you need to get the work done?</h1>
-            <p className="mt-5 max-w-3xl text-lg md:text-xl leading-relaxed text-white/70">Find political consultants, firms, independent specialists and technology by what you actually need — then evaluate them using real professional recommendations and experience.</p>
+            <p className="mt-5 max-w-3xl text-lg md:text-xl leading-relaxed text-white/70">Find political consultants, firms, independent specialists and technology by what you actually need — then evaluate them using factual marketplace information and member-submitted professional experience.</p>
 
             <form onSubmit={submitSearch} className="mt-8 flex flex-col sm:flex-row gap-3 max-w-3xl">
               <div className="relative flex-1">
@@ -180,15 +180,15 @@ export default function MarketplaceHome() {
         <div className="rounded-[28px] border border-[#dcebdc] bg-[#f4fbf3] p-6 md:p-8">
           <div className="grid lg:grid-cols-[1.1fr_1fr] gap-8 items-start">
             <div>
-              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#315d31]"><HeartHandshake className="w-4 h-4" /> Recommendation-first by design</div>
-              <h2 className="text-2xl md:text-3xl font-black mt-3 tracking-tight">Professional trust, not anonymous scoring.</h2>
-              <p className="mt-3 text-black/60 leading-relaxed">GAIN is built to answer who people recommend, what they hired them to do, and whether that experience is relevant to your decision. We do not turn professional providers into a public complaint scoreboard.</p>
+              <div className="inline-flex items-center gap-2 text-sm font-semibold text-[#315d31]"><HeartHandshake className="w-4 h-4" /> Member experience, clearly attributed</div>
+              <h2 className="text-2xl md:text-3xl font-black mt-3 tracking-tight">Professional context, not a GAIN endorsement score.</h2>
+              <p className="mt-3 text-black/60 leading-relaxed">GAIN helps you discover and compare options. Recommendations shown in the marketplace come from members or clients with relevant professional experience; they are not GAIN endorsements or anonymous star ratings.</p>
               <Link to="/recommendation-guidelines" className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9]">Read the recommendation guidelines <ArrowRight className="w-4 h-4" /></Link>
             </div>
             <div className="grid sm:grid-cols-3 gap-3">
               <div className="rounded-2xl border border-[#dcebdc] bg-white p-4"><BadgeCheck className="w-5 h-5 text-[#315d31]" /><p className="mt-3 font-semibold text-sm">Verified experience</p><p className="mt-1 text-xs text-black/45 leading-relaxed">Context matters more than anonymous opinion.</p></div>
               <div className="rounded-2xl border border-[#dcebdc] bg-white p-4"><Repeat2 className="w-5 h-5 text-[#315d31]" /><p className="mt-3 font-semibold text-sm">Repeat relationships</p><p className="mt-1 text-xs text-black/45 leading-relaxed">See who clients and partners chose to work with again.</p></div>
-              <div className="rounded-2xl border border-[#dcebdc] bg-white p-4"><HeartHandshake className="w-5 h-5 text-[#315d31]" /><p className="mt-3 font-semibold text-sm">Recommended for</p><p className="mt-1 text-xs text-black/45 leading-relaxed">Understand where a provider is especially strong.</p></div>
+              <div className="rounded-2xl border border-[#dcebdc] bg-white p-4"><HeartHandshake className="w-5 h-5 text-[#315d31]" /><p className="mt-3 font-semibold text-sm">Client themes</p><p className="mt-1 text-xs text-black/45 leading-relaxed">See what clients and members say they hired the provider to do well.</p></div>
             </div>
           </div>
         </div>
