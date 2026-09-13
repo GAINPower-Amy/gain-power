@@ -67,6 +67,17 @@ export default function About() {
           </div>
         </div>
 
+        {/* Diversity, Equity, Inclusion, Accessibility & Anti-Racism */}
+        <div className="bg-[#bffa30] border-2 border-black rounded-2xl p-8 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 mb-3">OUR COMMITMENT</p>
+          <h2 className="text-3xl font-black uppercase tracking-tight mb-4">We Are Intentionally Anti-Racist.</h2>
+          <p className="text-black/70 leading-relaxed mb-4">
+            GAIN Power is committed to diversity, equity, inclusion, accessibility, belonging, and anti-racism. At a moment when DEI and efforts to confront inequality are facing political attacks and institutional retreat, we are choosing the opposite direction: expanding who gets access, opportunity, visibility, work, contracts, leadership, and power across the democracy workforce.
+          </p>
+          <p className="font-bold text-black mb-5">Talent is everywhere. Opportunity is not. We are here to help close that gap.</p>
+          <a href="/diversity" className="inline-block bg-black text-white font-bold uppercase tracking-wider text-xs px-6 py-3 rounded-full hover:bg-[#144fd9] transition-colors">Read Our Full Commitment</a>
+        </div>
+
         {/* Programs */}
         <div>
           <h2 className="text-3xl font-bold text-center mb-10">Our Programs</h2>
