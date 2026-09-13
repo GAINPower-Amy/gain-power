@@ -77,16 +77,11 @@ export default function AdminModeration() {
   };
 
   const moderateRecommendation = async (recommendation, action) => {
-    const verification = (verificationsQ.data || []).find((v) => v.recommendation_id === recommendation.id);
-    if (action === "publish") {
-      await base44.entities.Recommendation.update(recommendation.id, { status: "published", verification_status: "verified", verification_method: "admin_verified", published_at: new Date().toISOString() });
-      if (verification) await base44.entities.RecommendationVerification.update(verification.id, { verification_status: "verified" });
-      toast.success("Recommendation verified and published");
-    } else {
-      await base44.entities.Recommendation.update(recommendation.id, { status: "rejected", verification_status: "rejected" });
-      if (verification) await base44.entities.RecommendationVerification.update(verification.id, { verification_status: "rejected" });
-      toast.success("Recommendation rejected");
-    }
+    await base44.functions.invoke("moderateRecommendation", {
+      recommendation_id: recommendation.id,
+      action,
+    });
+    toast.success(action === "publish" ? "Recommendation verified and published" : "Recommendation rejected");
     qc.invalidateQueries({ queryKey: ["mod-recommendations"] });
     qc.invalidateQueries({ queryKey: ["mod-recommendation-verifications"] });
   };
@@ -122,7 +117,7 @@ export default function AdminModeration() {
               const v = (verificationsQ.data || []).find((item) => item.recommendation_id === r.id);
               return <div key={r.id} className="border border-blue-200 bg-blue-50/20 rounded-2xl p-5">
                 <div className="flex flex-wrap gap-2 mb-2"><Badge className="bg-blue-100 text-blue-800">Pending recommendation</Badge><Badge variant="outline">{r.relationship_type?.replace(/_/g, " ")}</Badge><Badge variant="outline">{r.visibility?.replace(/_/g, " ")}</Badge></div>
-                {v && <div className="text-xs text-black/55 mb-3"><strong>{v.recommender_name || v.recommender_email}</strong>{v.recommender_title ? ` · ${v.recommender_title}` : ""}{v.recommender_org ? ` · ${v.recommender_org}` : ""}<br/><span className="text-black/40">{v.recommender_email}</span></div>}
+                {v && <div className="text-xs text-black/55 mb-3"><strong>{v.recommender_name || v.recommender_email}</strong>{v.recommender_title ? ` · ${v.recommender_title}` : ""}{v.recommender_org ? ` · ${v.recommender_org}` : ""}<br/><span className="text-black/40">{v.recommender_email}</span><div className="mt-2 flex flex-wrap gap-2"><Badge variant="outline">{v.direct_experience_attested ? "Direct experience attested" : "Attestation missing"}</Badge><Badge variant="outline">{v.verification_contact_allowed === false ? "Do not contact" : "Verification contact allowed"}</Badge></div></div>}
                 {r.headline && <h3 className="font-semibold mb-1">{r.headline}</h3>}
                 <p className="text-sm text-black/75 whitespace-pre-wrap">{r.recommendation_text}</p>
                 <p className="text-xs text-black/45 mt-3">{[r.project_type, r.client_type?.replace(/_/g, " "), r.cycle_year, r.region].filter(Boolean).join(" · ")}</p>
