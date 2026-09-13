@@ -162,6 +162,7 @@ import ConsultantsHub from './pages/ConsultantsHub';
 import OrgsHub from './pages/OrgsHub';
 import CommunityHub from './pages/CommunityHub';
 import Roadmap from './pages/Roadmap';
+import Diversity from './pages/Diversity';
 
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -203,7 +204,7 @@ const AdminOrModeratorOnly = ({ children }) => {
 const PUBLIC_PAGE_KEYS = new Set([
   "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
-  "MemberProfileView", "JobDetail", "Events", "EventDetail", "About",
+  "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
   "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines"
 ]);
 
@@ -276,6 +277,7 @@ const AuthenticatedApp = () => {
       <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><MemberGate contentLabel="full job details">{Pages.JobDetail ? <Pages.JobDetail /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
