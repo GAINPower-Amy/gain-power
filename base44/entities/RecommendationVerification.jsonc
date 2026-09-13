@@ -26,6 +26,16 @@
       "type": "string",
       "maxLength": 250
     },
+    "direct_experience_attested": {
+      "type": "boolean",
+      "default": false,
+      "description": "Private attestation that the recommendation is based on direct professional experience"
+    },
+    "verification_contact_allowed": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether GAIN may contact the recommender to verify the professional relationship or context"
+    },
     "evidence_url": {
       "type": "string"
     },
