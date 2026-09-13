@@ -501,7 +501,7 @@ export default function ServicesHub() {
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
           <div>
             <span className="font-semibold">{filteredProviders.length}</span> <span className="text-black/45 text-sm">{activeModeLabel.toLowerCase()}</span>
-            <p className="text-xs text-black/40 mt-1">Marketplace results are based on active services, not organization activity tags.</p>
+            <p className="text-xs text-black/40 mt-1">Most Relevant uses only the services and criteria in your search. GAIN does not boost firms for recommendations, profile completeness, claim status, or sponsorship.</p>
           </div>
           <div className="flex items-center gap-2">
             <Link to="/marketplace/shortlist" className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d1c7] bg-white px-3 py-2 text-xs font-semibold text-black/55 hover:text-[#144fd9]"><Bookmark className="w-3.5 h-3.5" /> Shortlist</Link>
@@ -573,7 +573,7 @@ export default function ServicesHub() {
                         {trust.repeat_relationship_count > 0 && <span className="inline-flex items-center gap-1.5"><Repeat2 className="w-3.5 h-3.5" /> {trust.repeat_relationship_count} repeat</span>}
                         {trust.reference_available_count > 0 && <span className="inline-flex items-center gap-1.5"><UserRoundCheck className="w-3.5 h-3.5" /> {trust.reference_available_count} reference{trust.reference_available_count !== 1 ? "s" : ""}</span>}
                       </div>
-                      {trust.top_strength_tags?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2.5">{trust.top_strength_tags.map(tag => <span key={tag} className="rounded-full bg-white border border-[#dcebdc] px-2 py-0.5 text-[10px] text-[#315d31]">Recommended for {tag}</span>)}</div>}
+                      {trust.top_strength_tags?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2.5">{trust.top_strength_tags.map(tag => <span key={tag} className="rounded-full bg-white border border-[#dcebdc] px-2 py-0.5 text-[10px] text-[#315d31]">Clients mention: {tag}</span>)}</div>}
                     </div>}
 
                     <div className="mt-5">
