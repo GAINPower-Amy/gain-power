@@ -541,7 +541,7 @@ export default function Directory() {
           {/* Main Content with Sidebar */}
         <div className="flex flex-col lg:flex-row gap-6">
           {/* Sidebar */}
-          <div className="space-y-6">
+          <div className="w-full lg:w-64 shrink-0 space-y-6">
           <FilterSidebar
             orgTypes={availableOrgTypes}
             budgetScales={availableBudgetScales}
