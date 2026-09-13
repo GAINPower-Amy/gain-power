@@ -138,9 +138,12 @@ export default function OrgDashboard() {
                   </div>
                 </div>
                 <div className="flex gap-2 mt-4 flex-wrap">
-                  {(org.claim_status === "approved" || org.marketplace_archived_for_staleness_at) && <Button onClick={() => confirmMarketplaceListing(org)} disabled={confirmingOrgId === org.id} variant="outline" size="sm" className="rounded-full text-xs border-green-200 bg-green-50 text-green-800 hover:bg-green-100">
-                    <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {confirmingOrgId === org.id ? "Confirming…" : "Everything is still accurate"}
-                  </Button>}
+                  {(org.claim_status === "approved" || org.marketplace_archived_for_staleness_at) && <>
+                    <Link to={`/marketplace/manage?org_id=${org.id}`}><Button variant="outline" size="sm" className="rounded-full text-xs border-[#144fd9]/20 text-[#144fd9]">Manage Marketplace Listing</Button></Link>
+                    <Button onClick={() => confirmMarketplaceListing(org)} disabled={confirmingOrgId === org.id} variant="outline" size="sm" className="rounded-full text-xs border-green-200 bg-green-50 text-green-800 hover:bg-green-100">
+                      <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {confirmingOrgId === org.id ? "Confirming…" : "Everything is still accurate"}
+                    </Button>
+                  </>}
                   {[
                     { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
                     { label: "Invoices", page: "OrgInvoices", icon: FileText },
