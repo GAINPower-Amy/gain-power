@@ -253,11 +253,11 @@ export default function MarketplaceCompare() {
     ["Political fit", (org) => POSITION_LABELS[org.provider_market_position] || "Not specified"],
     ["Democratic / progressive only", (org) => org.progressive_clients_only ? <Check className="w-4 h-4 inline" /> : "Not specified"],
     ["Ownership", (org) => [org.women_owned && "Women-Owned", org.black_owned && "Black-Owned", org.latino_owned && "Latino-Owned", org.aapi_owned && "AAPI-Owned", org.lgbtq_owned && "LGBTQ+-Owned", org.veteran_owned && "Veteran-Owned"].filter(Boolean).join(" · ") || "Not specified"],
-    ["Recommendations", (org) => trustSignals[org.id]?.recommendation_count || 0],
-    ["Verified experiences", (org) => trustSignals[org.id]?.verified_count || 0],
+    ["Member recommendations", (org) => trustSignals[org.id]?.recommendation_count || 0],
+    ["Verified client experiences", (org) => trustSignals[org.id]?.verified_count || 0],
     ["Repeat relationships", (org) => trustSignals[org.id]?.repeat_relationship_count || 0],
     ["References available", (org) => trustSignals[org.id]?.reference_available_count || 0],
-    ["Recommended for", (org) => trustSignals[org.id]?.top_strength_tags?.length ? trustSignals[org.id].top_strength_tags.join(", ") : "No recommendation themes yet"],
+    ["Client recommendation themes", (org) => trustSignals[org.id]?.top_strength_tags?.length ? trustSignals[org.id].top_strength_tags.join(", ") : "Not yet available"],
   ];
 
   const technologyRows = [
