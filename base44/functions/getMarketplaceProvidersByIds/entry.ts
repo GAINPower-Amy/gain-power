@@ -7,7 +7,7 @@ const ORG_FIELDS = new Set([
   'id','org_name','slug','logo','cover_image','tagline','website','primary_location','remote_only',
   'geography_scope','states_served','geography_regions','women_owned','black_owned','latino_owned','aapi_owned',
   'lgbtq_owned','veteran_owned','provider_market_position','progressive_clients_only','is_verified','verification_status',
-  'availability_status','status','listing_status','organization_status'
+  'availability_status','status','listing_status','organization_status','marketplace_last_confirmed_at','marketplace_last_updated_at'
 ]);
 
 const TECH_FIELDS = new Set([
