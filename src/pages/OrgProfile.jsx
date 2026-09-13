@@ -552,7 +552,7 @@ export default function OrgProfile() {
                 </div>
                 {(recommendations.length > 0 || verifiedRelationships.length > 0) && (
                   <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-black/60">
-                    {recommendations.length > 0 && <span>{recommendations.length} recommendation{recommendations.length !== 1 ? "s" : ""}</span>}
+                    {recommendations.length > 0 && <span>{recommendations.length} member recommendation{recommendations.length !== 1 ? "s" : ""}</span>}
                     {recommendations.length > 0 && verifiedRelationships.length > 0 && <span>·</span>}
                     {verifiedRelationships.length > 0 && <span>{verifiedRelationships.length} verified engagement{verifiedRelationships.length !== 1 ? "s" : ""}</span>}
                   </div>
@@ -712,7 +712,7 @@ export default function OrgProfile() {
                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 text-center">
                   <div className="flex items-center justify-center gap-3 mb-3"><div className="w-16 h-16 rounded-full bg-[#00bf63] text-white flex items-center justify-center"><ThumbsUp className="w-8 h-8" /></div></div>
                   <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
-                    <div><p className="text-3xl font-bold">{recommendations.length}</p><p className="text-sm text-black/55">GAIN recommendation{recommendations.length !== 1 ? "s" : ""}</p></div>
+                    <div><p className="text-3xl font-bold">{recommendations.length}</p><p className="text-sm text-black/55">Member recommendation{recommendations.length !== 1 ? "s" : ""}</p></div>
                     <div><p className="text-3xl font-bold">{verifiedRelationships.length}</p><p className="text-sm text-black/55">Verified engagement{verifiedRelationships.length !== 1 ? "s" : ""}</p></div>
                     <div><p className="text-3xl font-bold">{recommendations.filter(r => r.would_serve_as_reference).length}</p><p className="text-sm text-black/55">Reference{recommendations.filter(r => r.would_serve_as_reference).length !== 1 ? "s" : ""} available</p></div>
                   </div>
@@ -723,7 +723,7 @@ export default function OrgProfile() {
 
               <div>
                 <h3 className="text-lg font-semibold mb-4">{recommendations.length > 0 ? "Professional Recommendations" : "No Recommendations Yet"}</h3>
-                {recommendations.length === 0 ? <p className="text-center py-12 text-black/40">Be the first to recommend this provider based on direct professional experience.</p> : <div className="space-y-4">{recommendations.map((review) => <ReviewCard key={review.id} review={review} canRespond={isOrgMember} />)}</div>}
+                {recommendations.length === 0 ? <p className="text-center py-12 text-black/40">No member recommendations have been published yet. This does not affect the provider's marketplace relevance or standing.</p> : <div className="space-y-4">{recommendations.map((review) => <ReviewCard key={review.id} review={review} canRespond={isOrgMember} />)}</div>}
               </div>
             </div>
           </TabsContent>
