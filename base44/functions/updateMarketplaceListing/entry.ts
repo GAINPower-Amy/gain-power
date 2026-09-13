@@ -100,6 +100,21 @@ Deno.serve(async (req) => {
     const category = categories[0];
     if (!category || (Array.isArray(category.applies_to) && category.applies_to.length && !category.applies_to.includes('organization'))) return Response.json({ error: 'Invalid marketplace service category' }, { status: 400 });
 
+    const requestedTagSlugs = Array.from(new Set([
+      ...(Array.isArray(incoming.capability_tag_slugs) ? incoming.capability_tag_slugs : []),
+      ...(Array.isArray(incoming.marketplace_tag_slugs) ? incoming.marketplace_tag_slugs : []),
+    ].map((value: any) => String(value || '').trim()).filter(Boolean))).slice(0, 100);
+    if (requestedTagSlugs.length) {
+      const validTags = await base44.asServiceRole.entities.MarketplaceTag.filter({ slug: { $in: requestedTagSlugs }, status: 'active' }, null, 100);
+      const validTagSlugs = new Set(validTags
+        .filter((tag: any) => !Array.isArray(tag.applies_to) || !tag.applies_to.length || tag.applies_to.includes('organization'))
+        .map((tag: any) => tag.slug));
+      incoming.capability_tag_slugs = (Array.isArray(incoming.capability_tag_slugs) ? incoming.capability_tag_slugs : []).filter((slug: any) => validTagSlugs.has(slug));
+      incoming.marketplace_tag_slugs = (Array.isArray(incoming.marketplace_tag_slugs) ? incoming.marketplace_tag_slugs : []).filter((slug: any) => validTagSlugs.has(slug));
+    }
+    if (incoming.starting_price == null || Number.isNaN(Number(incoming.starting_price))) delete incoming.starting_price;
+    else incoming.starting_price = Math.max(0, Number(incoming.starting_price));
+
     const safeService: Record<string, unknown> = {
       ...incoming,
       provider_type: 'organization',
