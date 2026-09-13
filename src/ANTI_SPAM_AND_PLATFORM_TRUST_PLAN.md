@@ -80,14 +80,17 @@ The August sweep is now fully closed except H3 (see decisions). The pattern goin
 
 ---
 
-## Decisions needed from Amy
+## Decisions — status as of 2026-09-13
 
-1. **H3 (carried over, now the ONLY open sweep item):** 15 real access applications + 7 real member profiles are in the prototype, some waiting since April. (a) export+delete and hold for launch, (b) approve as early beta users, or (c) close the waitlist form until launch?
-2. **Turnstile on Apply/Waitlist?** (Recommended yes — free, global, invisible to most humans.)
-3. **Probation window defaults:** 7 days / 3 posts / links stripped — approve or adjust?
-4. **Rate limit defaults:** 5 applications per IP/hour; per-account hourly caps of 10 posts, 30 comments, 20 DMs, 15 connection requests — approve or adjust?
+**DECIDED (1–4 delegated to Claude by Amy, 2026-09-13):**
+1. **H3 → export and hold (a).** All 34 real applications (queue grew from 15 since the August sweep) exported to CSV (delivered to Amy) and imported into the GAINiverse CRM as Individuals tagged "GAIN Power Waitlist" (9 already existed — matched by email; one "Fake Org" test record skipped; one accidental Nicolás Macri duplicate marked ZZ-DUPLICATE for Amy to delete). Waitlist form STAYS OPEN; future applications get periodically swept to the CRM the same way. Remaining execution for the build session: purge AccessApplication records + the 7 real MemberProfiles from the prototype (no record-delete via MCP — use a one-off admin backend function or the dashboard; export is done, so deletion is safe any time). Outreach to waiting applicants (oldest: Darcy Burner, April) is Amy's call.
+2. **Turnstile → yes**, Apply + Waitlist forms only, never login. Needed from Amy before that piece ships: a free Cloudflare Turnstile site key + secret key (env var).
+3. **Probation → approved as proposed:** 7 days / first 3 posts / links stripped, content held from global feed.
+4. **Rate limits → approved as proposed:** 5 applications per IP/hour; per-account hourly caps 10 posts / 30 comments / 20 DMs / 15 connection requests.
+
+**STILL WITH AMY (5–6 — she has flagged these as the ones she personally cares about; do NOT build with placeholder language or assumed defaults):**
 5. **Community Values Statement:** edit/approve the draft in Layer 2.5 (V1). Once approved: add affirmation to Apply flow + `agreed_to_values` field.
-6. **Curious-newcomer stance:** confirm that low-relevance + low-spam applicants get a distinct "newcomer" flag and default toward approval (Amy's stated preference), rather than treatment as suspicious.
+6. **Curious-newcomer stance:** confirm that low-relevance + low-spam applicants get a distinct "newcomer" flag and default toward approval, rather than treatment as suspicious.
 
 ## Build sequence (once decisions land)
 
