@@ -34,6 +34,16 @@
       "type": "boolean",
       "default": false
     },
+    "authorized_representative_attested": {
+      "type": "boolean",
+      "default": false,
+      "description": "Claimant attested that they are a legal owner, officer, employee, or other authorized representative permitted to request management access"
+    },
+    "attested_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of authorized-representative attestation"
+    },
     "role_title": {
       "type": "string",
       "maxLength": 200
