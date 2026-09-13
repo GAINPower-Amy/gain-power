@@ -924,6 +924,8 @@ export default function AdminDashboard() {
                       <div className="flex items-center gap-2 flex-wrap"><p className="font-semibold">{claim.org_name || "Organization claim"}</p><Badge className={claim.domain_match ? "bg-green-50 text-green-700" : "bg-amber-50 text-amber-700"}>{claim.domain_match ? "Verified domain match" : "Manual verification"}</Badge></div>
                       <p className="text-xs text-black/50 mt-1">Claim email: <strong>{claim.claim_email}</strong></p>
                       <p className="text-xs text-black/40">Account: {claim.claimant_account_email}</p>
+                      <p className={`text-xs mt-2 font-semibold ${claim.authorized_representative_attested ? "text-green-700" : "text-red-600"}`}>{claim.authorized_representative_attested ? "✓ Claimant attested they are an authorized representative" : "⚠ Missing authorized-representative attestation"}</p>
+                      {claim.attested_at && <p className="text-[11px] text-black/40">Attested {new Date(claim.attested_at).toLocaleString()}</p>}
                       {claim.role_title && <p className="text-xs text-black/50 mt-2"><strong>Role:</strong> {claim.role_title}</p>}
                       {claim.relationship && <p className="text-xs text-black/50 mt-1"><strong>Relationship:</strong> {claim.relationship}</p>}
                       {claim.domain_difference_reason && <p className="text-xs text-black/50 mt-1"><strong>Different domain:</strong> {claim.domain_difference_reason}</p>}
@@ -932,7 +934,7 @@ export default function AdminDashboard() {
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <Link to={createPageUrl("OrgProfile") + `?id=${claim.org_id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
-                      <Button size="sm" className="bg-green-600 text-white hover:bg-green-700 rounded-full" onClick={() => reviewClaim(claim, "approve")}><CheckCircle2 className="w-4 h-4 mr-1" /> Approve</Button>
+                      <Button size="sm" disabled={!claim.authorized_representative_attested} className="bg-green-600 text-white hover:bg-green-700 rounded-full disabled:opacity-40" onClick={() => reviewClaim(claim, "approve")}><CheckCircle2 className="w-4 h-4 mr-1" /> Approve</Button>
                       <Button size="sm" variant="outline" className="rounded-full text-red-600 border-red-200 hover:bg-red-50" onClick={() => reviewClaim(claim, "deny")}><XCircle className="w-4 h-4 mr-1" /> Deny</Button>
                     </div>
                   </div>
