@@ -994,9 +994,33 @@
       "type": "string"
     },
     "profile_last_verified": {
-      "description": "When the org last reconfirmed the full profile. Drives freshness badge and 18-month outdated flag.",
+      "description": "Legacy full-profile reconfirmation timestamp. Marketplace freshness uses the dedicated marketplace fields below.",
       "format": "date-time",
       "type": "string"
+    },
+    "marketplace_last_confirmed_at": {
+      "description": "When an authorized organization manager last confirmed that the marketplace listing is still accurate. Missing values are neutral and do not affect default ranking.",
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "marketplace_last_updated_at": {
+      "description": "When an authorized organization manager last materially updated the marketplace listing. Missing values are neutral and do not affect default ranking.",
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "program_tactic_focus": {
       "description": "Tactics and programs this org actively runs. Electoral tactics conditionally shown by legal_structure (UI logic).",
