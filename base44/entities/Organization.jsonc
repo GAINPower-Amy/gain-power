@@ -1022,6 +1022,39 @@
         }
       }
     },
+    "marketplace_freshness_last_reminder_day": {
+      "description": "Highest freshness reminder threshold sent for the current confirmation cycle (15, 30, 45, 60, 90, 120, 150, 165, 175). Reset when a manager confirms or updates the listing.",
+      "type": "integer",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "marketplace_archived_for_staleness_at": {
+      "description": "When a managed marketplace listing was archived after 180 days without manager confirmation or update.",
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "program_tactic_focus": {
       "description": "Tactics and programs this org actively runs. Electoral tactics conditionally shown by legal_structure (UI logic).",
       "items": {
