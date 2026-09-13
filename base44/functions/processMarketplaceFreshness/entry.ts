@@ -99,11 +99,17 @@ export default async function(req: Request) {
           <p style="font-size:13px;color:#666;margin-top:28px">GAIN Power uses freshness confirmation to keep marketplace information useful. Freshness is not a quality score and does not affect the default relevance ranking.</p>
         </div>`;
 
+      let sentForOrg = 0;
       for (const email of managerEmails) {
-        await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject, body, from_name: 'GAIN Power' });
-        remindersSent++;
+        try {
+          await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject, body, from_name: 'GAIN Power' });
+          remindersSent++;
+          sentForOrg++;
+        } catch (_) {}
       }
-      await base44.asServiceRole.entities.Organization.update(org.id, { marketplace_freshness_last_reminder_day: dueThreshold });
+      if (sentForOrg > 0) {
+        await base44.asServiceRole.entities.Organization.update(org.id, { marketplace_freshness_last_reminder_day: dueThreshold });
+      }
     }
 
     return Response.json({ success: true, initialized, reminders_sent: remindersSent, archived });
