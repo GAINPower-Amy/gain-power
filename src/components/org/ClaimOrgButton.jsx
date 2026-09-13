@@ -26,7 +26,7 @@ export default function ClaimOrgButton({ org, user }) {
   const [verifiedEmails, setVerifiedEmails] = useState([]);
   const [myPending, setMyPending] = useState(false);
   const [profileReady, setProfileReady] = useState(null);
-  const [form, setForm] = useState({ email: normalize(user?.email), role_title: "", relationship: "", domain_difference_reason: "", supporting_url: "", note: "" });
+  const [form, setForm] = useState({ email: normalize(user?.email), role_title: "", relationship: "", domain_difference_reason: "", supporting_url: "", note: "", authorized_representative_attested: false });
   const [errorMsg, setErrorMsg] = useState("");
 
   useEffect(() => {
@@ -58,8 +58,12 @@ export default function ClaimOrgButton({ org, user }) {
 
   const submit = async () => {
     setErrorMsg("");
-    if (!domainMatch && (!form.relationship.trim() || !form.domain_difference_reason.trim())) {
-      setErrorMsg("Please describe your relationship and why your email domain differs.");
+    if (!form.authorized_representative_attested) {
+      setErrorMsg("Please confirm that you are authorized to represent this organization.");
+      return;
+    }
+    if (!domainMatch && (!form.relationship.trim() || !form.domain_difference_reason.trim() || !form.supporting_url.trim())) {
+      setErrorMsg("Please describe your relationship, explain why your email domain differs, and provide supporting evidence.");
       return;
     }
     setLoading(true);
@@ -105,7 +109,12 @@ export default function ClaimOrgButton({ org, user }) {
             <div className="space-y-2"><Label>Relationship to the organization *</Label><Textarea value={form.relationship} onChange={(e) => setForm({ ...form, relationship: e.target.value })} placeholder="Describe how you represent or work with this organization." /></div>
             <div className="space-y-2"><Label>Why does your email domain differ? *</Label><Textarea value={form.domain_difference_reason} onChange={(e) => setForm({ ...form, domain_difference_reason: e.target.value })} placeholder="For example: you manage several affiliated organizations from one primary company email." /></div>
           </>}
-          <div className="space-y-2"><Label>Supporting link (optional)</Label><Input type="url" value={form.supporting_url} onChange={(e) => setForm({ ...form, supporting_url: e.target.value })} placeholder="Staff page, LinkedIn profile, or other evidence" /></div>
+          <div className="space-y-2"><Label>Supporting link {domainMatch ? "(optional)" : "*"}</Label><Input type="url" value={form.supporting_url} onChange={(e) => setForm({ ...form, supporting_url: e.target.value })} placeholder="Staff page, LinkedIn profile, or other evidence" /></div>
+          <label className="flex items-start gap-2.5 rounded-lg border border-black/10 bg-black/[0.02] p-3 text-sm cursor-pointer">
+            <input type="checkbox" checked={form.authorized_representative_attested} onChange={(e) => setForm({ ...form, authorized_representative_attested: e.target.checked })} className="mt-0.5" />
+            <span>I confirm that I am a legal owner, officer, employee, or other authorized representative of this organization and that I am authorized to request management access to this page.</span>
+          </label>
+          <p className="text-xs text-slate-500">A matching verified email domain is preferred evidence, but every claim still requires GAIN Power administrator approval.</p>
           <div className="space-y-2"><Label>Note for GAIN Power (optional)</Label><Textarea value={form.note} onChange={(e) => setForm({ ...form, note: e.target.value })} /></div>
           {errorMsg && <p className="text-red-600 text-sm">{errorMsg}</p>}
         </div>
