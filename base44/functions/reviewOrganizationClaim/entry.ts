@@ -12,6 +12,9 @@ Deno.serve(async (req) => {
 
     const claim = await base44.asServiceRole.entities.OrganizationClaim.get(claim_id);
     if (!claim || claim.status !== "pending") return Response.json({ error: "Pending claim not found" }, { status: 404 });
+    if (action === "approve" && claim.authorized_representative_attested !== true) {
+      return Response.json({ error: "This claim cannot be approved without the claimant's authorized-representative attestation" }, { status: 409 });
+    }
     const org = await base44.asServiceRole.entities.Organization.get(claim.org_id);
     if (!org) return Response.json({ error: "Organization not found" }, { status: 404 });
 
