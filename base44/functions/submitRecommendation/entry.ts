@@ -18,8 +18,9 @@ export default async function(req: Request) {
     const relationshipType = cleanText(body.relationship_type, 50);
     const visibility = cleanText(body.visibility || 'public', 50);
     const recommendationText = cleanText(body.recommendation_text, 4000);
-    if (!orgId || !recommendationText || !RELATIONSHIPS.has(relationshipType) || !VISIBILITIES.has(visibility)) {
-      return Response.json({ error: 'Missing or invalid recommendation fields' }, { status: 400 });
+    const directExperienceAttested = body.direct_experience_attested === true;
+    if (!orgId || !recommendationText || !RELATIONSHIPS.has(relationshipType) || !VISIBILITIES.has(visibility) || !directExperienceAttested) {
+      return Response.json({ error: 'A valid professional relationship, recommendation, visibility choice, and direct-experience attestation are required' }, { status: 400 });
     }
 
     const org = await base44.asServiceRole.entities.Organization.get(orgId);
@@ -27,12 +28,13 @@ export default async function(req: Request) {
       return Response.json({ error: 'Provider is not available for recommendations' }, { status: 404 });
     }
 
-    let gainId: string | null = null;
-    let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
-    if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
-    if (identities[0]?.gain_id) gainId = identities[0].gain_id;
+    let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id }, null, 2);
+    if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id }, null, 2);
+    const identity = identities.find((item: any) => item?.gain_id && item?.status !== 'inactive' && item?.status !== 'archived') || identities[0];
+    const gainId = identity?.gain_id || null;
+    if (!gainId) return Response.json({ error: 'A valid GAIN ID is required to submit a recommendation' }, { status: 403 });
 
-    const publicIdentity = visibility === 'public';
+    const attributedIdentity = visibility !== 'verified_anonymous';
     const clientType = CLIENT_TYPES.has(body.client_type) ? body.client_type : null;
     const engagementSize = ENGAGEMENT_SIZES.has(body.engagement_size) ? body.engagement_size : null;
     const cycleYear = Number(body.cycle_year);
@@ -56,9 +58,9 @@ export default async function(req: Request) {
       repeat_client: body.repeat_client === true,
       would_serve_as_reference: body.would_serve_as_reference === true,
       visibility,
-      public_recommender_name: publicIdentity ? cleanText(user.full_name || user.name || '', 200) || null : null,
-      public_recommender_org: publicIdentity ? recommenderOrg || null : null,
-      public_recommender_title: publicIdentity ? recommenderTitle || null : null,
+      public_recommender_name: attributedIdentity ? cleanText(user.full_name || user.name || '', 200) || null : null,
+      public_recommender_org: attributedIdentity ? recommenderOrg || null : null,
+      public_recommender_title: attributedIdentity ? recommenderTitle || null : null,
       status: 'pending',
       verification_status: 'pending',
       verification_method: 'self_attested',
@@ -73,6 +75,8 @@ export default async function(req: Request) {
       recommender_name: cleanText(user.full_name || user.name || '', 200) || null,
       recommender_org: recommenderOrg || null,
       recommender_title: recommenderTitle || null,
+      direct_experience_attested: true,
+      verification_contact_allowed: body.verification_contact_allowed !== false,
       evidence_type: 'none',
       verification_status: 'pending',
     });
