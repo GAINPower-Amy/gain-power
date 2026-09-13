@@ -30,8 +30,10 @@ export default function DirectoryOrgCard({ org, jobCount = 0, serviceCount = 0, 
   return (
     <article className="group bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden shadow-[0_2px_8px_rgba(30,25,20,0.06)] hover:shadow-[0_10px_28px_rgba(30,25,20,0.11)] hover:-translate-y-0.5 transition-all duration-200 flex flex-col min-h-full">
       <Link to={`/org/${org.slug || org.id}`} className="block">
-        <div className="relative h-52 bg-[#eee9e1] overflow-hidden">
-          <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+        <div className="relative h-52 bg-[#eee9e1]">
+          <div className="absolute inset-0 overflow-hidden">
+            <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300" />
+          </div>
           {featured && (
             <div className="absolute top-4 right-4 bg-[#0d1117] text-white rounded-lg px-3 py-1.5 text-xs font-semibold shadow-sm">
               Featured
