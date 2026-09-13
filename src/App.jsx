@@ -150,6 +150,7 @@ import MarketplaceHome from './pages/MarketplaceHome';
 import MarketplaceCategory from './pages/MarketplaceCategory';
 import MarketplaceCompare from './pages/MarketplaceCompare';
 import MarketplaceShortlist from './pages/MarketplaceShortlist';
+import MarketplaceListingManager from './pages/MarketplaceListingManager';
 import TechnologyProductDetail from './pages/TechnologyProductDetail';
 import GigDetail from './pages/GigDetail';
 import GigCreate from './pages/GigCreate';
@@ -311,6 +312,7 @@ const AuthenticatedApp = () => {
         <Route path="/marketplace/category/:slug" element={<LayoutWrapper currentPageName="MarketplaceCategory"><MarketplaceCategory /></LayoutWrapper>} />
         <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
         <Route path="/marketplace/shortlist" element={<LayoutWrapper currentPageName="MarketplaceShortlist"><MarketplaceShortlist /></LayoutWrapper>} />
+        <Route path="/marketplace/manage" element={<LayoutWrapper currentPageName="MarketplaceListingManager"><MarketplaceListingManager /></LayoutWrapper>} />
         <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
         <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
