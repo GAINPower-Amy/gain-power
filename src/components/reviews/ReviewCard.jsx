@@ -66,7 +66,7 @@ export default function ReviewCard({ review, canRespond = false }) {
         )}
 
         {review.service_category_slugs?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-3">{review.service_category_slugs.map((s) => <Badge key={s} variant="secondary" className="text-[10px]">{s.replace(/[-_]/g, " ")}</Badge>)}</div>}
-        {review.strength_tags?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{review.strength_tags.map((s) => <span key={s} className="text-[10px] px-2 py-1 rounded-full bg-blue-50 text-blue-800">Strong at: {s}</span>)}</div>}
+        {review.strength_tags?.length > 0 && <div className="flex flex-wrap gap-1.5 mt-2">{review.strength_tags.map((s) => <span key={s} className="text-[10px] px-2 py-1 rounded-full bg-blue-50 text-blue-800">Client mentions: {s}</span>)}</div>}
 
         <p className="text-black/75 leading-relaxed mt-4 whitespace-pre-wrap">{review.recommendation_text}</p>
 
