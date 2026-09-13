@@ -16,7 +16,7 @@ const PUBLIC_ORG_FIELDS = new Set([
   'availability_status','pricing_narrative','pricing_models','pricing_transparent','pricing_summary','open_to_selling_online','join_marketplace',
   'election_date','target_constituencies','endorses_candidates','donates_to_candidates','makes_independent_expenditures','electoral_focus',
   'election_cycles','geography_regions','org_values','training_focus','offers_fellowships','offers_grants','is_membership_org','accepts_volunteers',
-  'languages_served','hiring_status','annual_report_url'
+  'languages_served','hiring_status','annual_report_url','marketplace_last_confirmed_at','marketplace_last_updated_at'
 ]);
 
 // Whitelist of entities this public function may serve, with the public-status filter
