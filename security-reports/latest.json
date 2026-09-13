@@ -1,104 +1,181 @@
 {
-  "generated_at": "2026-09-13T08:46:52.780Z",
+  "generated_at": "2026-09-13T09:02:09.995Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 12,
-    "MEDIUM": 1,
+    "HIGH": 24,
+    "MEDIUM": 0,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 18,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 19,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 22,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
       "line": 23,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 24,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 27,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 25,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 40,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 26,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 40,
-      "message": "Update operation: verify ownership/org authorization and protected fields.",
-      "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
       "line": 53,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 53,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 76,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 76,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 59,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 83,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 66,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 85,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 80,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 105,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 111,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 111,
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 85,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
-      "severity": "MEDIUM",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 13,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 86,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 86,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 99,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 108,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 131,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 133,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 133,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 135,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 135,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 138,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/updateMarketplaceListing/entry.ts",
+      "line": 138,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
     }
   ]
 }
