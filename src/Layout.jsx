@@ -72,6 +72,7 @@ const NAV_ITEMS = [
     children: [
       { label: "Our Story", path: "/our-story" },
       { label: "About GAIN Power", path: "/about" },
+      { label: "Diversity & Anti-Racism", path: "/diversity" },
       { label: "Pricing & Plans", path: "/pricing" },
       { label: "Help Center", path: "/Help" },
       { label: "Contact Us", path: "/contact" },
@@ -92,7 +93,7 @@ export default function Layout({ children, currentPageName }) {
   const PUBLIC_PAGES = [
     "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
-    "MemberProfileView", "JobDetail", "Events", "EventDetail", "About",
+    "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword"
   ];
@@ -635,6 +636,7 @@ export default function Layout({ children, currentPageName }) {
               <h4 className="font-semibold text-sm mb-3">Organization</h4>
               <div className="space-y-2">
                 <Link to="/about" className="block text-sm text-white/50 hover:text-white">About</Link>
+                <Link to="/diversity" className="block text-sm text-[#bffa30] hover:text-white">Diversity & Anti-Racism</Link>
                 <Link to="/WhyListYourOrg" className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
                 <Link to="/contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
                 <Link to="/pricing" className="block text-sm text-white/50 hover:text-white">Pricing</Link>
@@ -646,6 +648,7 @@ export default function Layout({ children, currentPageName }) {
           <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/30">© 2026 GAINPower. All rights reserved.</p>
             <div className="flex gap-6">
+              <Link to="/diversity" className="text-xs text-white/50 hover:text-white">Diversity · Equity · Inclusion · Accessibility · Anti-Racism</Link>
               <Link to="/terms" className="text-xs text-white/30 hover:text-white/60">Terms</Link>
               <Link to="/privacy" className="text-xs text-white/30 hover:text-white/60">Privacy</Link>
               <Link to="/recommendation-guidelines" className="text-xs text-white/30 hover:text-white/60">Recommendation Guidelines</Link>
