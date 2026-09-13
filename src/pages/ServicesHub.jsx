@@ -261,6 +261,16 @@ export default function ServicesHub() {
           const bAccepting = b.matchingServices.some(service => service.availability_status === "accepting") ? 1 : 0;
           if (aAccepting !== bAccepting) return bAccepting - aAccepting;
         }
+        if (sortBy === "recently_confirmed" && mode === "organization") {
+          const aTime = a.provider.marketplace_last_confirmed_at ? new Date(a.provider.marketplace_last_confirmed_at).getTime() : 0;
+          const bTime = b.provider.marketplace_last_confirmed_at ? new Date(b.provider.marketplace_last_confirmed_at).getTime() : 0;
+          if (aTime !== bTime) return bTime - aTime;
+        }
+        if (sortBy === "recently_updated" && mode === "organization") {
+          const aTime = a.provider.marketplace_last_updated_at ? new Date(a.provider.marketplace_last_updated_at).getTime() : 0;
+          const bTime = b.provider.marketplace_last_updated_at ? new Date(b.provider.marketplace_last_updated_at).getTime() : 0;
+          if (aTime !== bTime) return bTime - aTime;
+        }
         if (sortBy === "az") return a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
 
         // Relevance is intentionally neutral: taxonomy/service fit first, then A-Z.
@@ -511,6 +521,8 @@ export default function ServicesHub() {
               {mode === "organization" && <option value="recommended">Most Member Recommendations</option>}
               {mode === "organization" && <option value="verified">Most Verified Client Experiences</option>}
               {mode === "organization" && <option value="repeat">Most Repeat Relationships</option>}
+              {mode === "organization" && <option value="recently_confirmed">Recently Confirmed</option>}
+              {mode === "organization" && <option value="recently_updated">Recently Updated</option>}
               <option value="accepting">Confirmed Accepting Clients First</option>
               <option value="az">A–Z</option>
             </select>
@@ -564,6 +576,10 @@ export default function ServicesHub() {
                         {meta.ownership.map((label) => <span key={label}>{label}</span>)}
                         {meta.exclusiveFocus && <span className="text-[#144fd9] font-semibold">Democratic &amp; Progressive Only</span>}
                       </div>
+                      {mode === "organization" && (entry.provider.marketplace_last_confirmed_at || entry.provider.marketplace_last_updated_at) && <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-black/45">
+                        {entry.provider.marketplace_last_confirmed_at && <span>Last confirmed {new Date(entry.provider.marketplace_last_confirmed_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
+                        {entry.provider.marketplace_last_updated_at && <span>Last updated {new Date(entry.provider.marketplace_last_updated_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
+                      </div>}
                     </div>
 
                     {mode === "organization" && (trust.recommendation_count > 0 || trust.verified_count > 0) && <div className="mt-5 rounded-xl border border-[#dcebdc] bg-[#f4fbf3] p-3.5">
