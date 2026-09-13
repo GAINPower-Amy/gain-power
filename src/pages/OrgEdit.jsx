@@ -227,6 +227,9 @@ export default function OrgEdit() {
 
     if (orgId) {
       await base44.entities.Organization.update(orgId, data);
+      if (VENDOR_ORG_TYPES.has(form.org_type)) {
+        await base44.functions.invoke("markMarketplaceListingFresh", { org_id: orgId, action: "updated" });
+      }
       toast.success("Organization updated");
     } else {
       // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
