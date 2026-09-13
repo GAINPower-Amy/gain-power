@@ -36,16 +36,16 @@ export default async function(req: Request) {
       if (!isManaged || (!isPublic && !alreadyStaleArchived)) continue;
 
       // Migration safety: start a new freshness clock rather than treating old database timestamps as provider confirmation.
-      if (!org.marketplace_last_confirmed_at && !org.marketplace_last_updated_at && !alreadyStaleArchived) {
+      if (!org.marketplace_last_confirmed_at && !org.marketplace_last_updated_at && !org.marketplace_freshness_tracking_started_at && !alreadyStaleArchived) {
         await base44.asServiceRole.entities.Organization.update(org.id, {
-          marketplace_last_confirmed_at: nowIso,
+          marketplace_freshness_tracking_started_at: nowIso,
           marketplace_freshness_last_reminder_day: 0,
         });
         initialized++;
         continue;
       }
 
-      const freshnessIso = org.marketplace_last_confirmed_at || org.marketplace_last_updated_at;
+      const freshnessIso = org.marketplace_last_confirmed_at || org.marketplace_last_updated_at || org.marketplace_freshness_tracking_started_at;
       if (!freshnessIso) continue;
       const age = daysSince(freshnessIso, now);
 
