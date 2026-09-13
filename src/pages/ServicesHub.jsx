@@ -364,7 +364,7 @@ export default function ServicesHub() {
               </p>
               <div className="mb-8 inline-flex max-w-2xl items-start gap-3 rounded-2xl border border-white/15 bg-white/10 px-4 py-3 text-sm text-slate-200 backdrop-blur-md">
                 <HeartHandshake className="mt-0.5 h-5 w-5 shrink-0 text-[#bffa30]" />
-                <p><strong className="text-white">Recommendation-first, not a complaint board.</strong> GAIN highlights who people recommend, what they hired them for, and the experience behind that recommendation. Serious concerns go through a separate moderation process.</p>
+                <p><strong className="text-white">Member recommendations, not GAIN endorsements.</strong> GAIN can show what members and clients say they hired a provider to do, while keeping discovery and default ordering neutral. Serious concerns go through a separate moderation process.</p>
               </div>
               <div className="flex flex-col sm:flex-row gap-4 mb-8">
                 <Link to="/Apply?intent=org">
