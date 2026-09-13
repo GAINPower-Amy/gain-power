@@ -36,7 +36,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "",
     project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "",
     engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public",
-    service_category_slugs: [],
+    direct_experience_attested: false, verification_contact_allowed: true, service_category_slugs: [],
   });
 
   useEffect(() => { base44.auth.me().then(setUser).catch(() => {}); }, []);
@@ -58,6 +58,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
       if (!user) throw new Error("Please sign in to recommend a provider");
       if (!formData.relationship_type) throw new Error("Please tell us how you worked with this provider");
       if (!formData.recommendation_text.trim()) throw new Error("Please write your recommendation");
+      if (!formData.direct_experience_attested) throw new Error("Please confirm that this recommendation is based on direct professional experience");
       await base44.functions.invoke("submitRecommendation", {
         org_id: orgId,
         headline: formData.headline,
@@ -76,12 +77,14 @@ export default function ReviewForm({ orgId, onSuccess }) {
         repeat_client: formData.repeat_client,
         would_serve_as_reference: formData.would_serve_as_reference,
         visibility: formData.visibility,
+        direct_experience_attested: formData.direct_experience_attested,
+        verification_contact_allowed: formData.verification_contact_allowed,
       });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recommendations"] });
       toast.success("Recommendation submitted to GAIN for review.");
-      setFormData({ relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "", project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "", engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public", service_category_slugs: [] });
+      setFormData({ relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "", project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "", engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public", direct_experience_attested: false, verification_contact_allowed: true, service_category_slugs: [] });
       onSuccess?.();
     },
     onError: (error) => toast.error(error.message),
@@ -140,8 +143,13 @@ export default function ReviewForm({ orgId, onSuccess }) {
           ["verified_anonymous","Verified anonymous","GAIN verifies you; your identity is not published"],
         ].map(([v,l,d]) => <button type="button" key={v} onClick={() => setFormData({ ...formData, visibility: v })} className={`rounded-xl border-2 p-3 text-left ${formData.visibility === v ? "border-[#144fd9] bg-blue-50" : "border-black/10"}`}><p className="font-semibold text-sm">{l}</p><p className="text-xs text-black/50 mt-1">{d}</p></button>)}</div></div>
 
-        <div className="bg-slate-50 border rounded-xl p-4 flex gap-3"><Users className="w-5 h-5 shrink-0 text-[#144fd9]"/><p className="text-sm text-black/65"><strong>GAIN moderates recommendations.</strong> The provider does not approve or decline what you submit. It may respond publicly or privately dispute factual issues with GAIN. Verification information is kept separate from the published recommendation.</p></div>
-        <Button onClick={() => submitRecommendation.mutate()} disabled={submitRecommendation.isPending} className="w-full bg-black text-white hover:bg-black/80">{submitRecommendation.isPending ? "Submitting…" : "Submit Recommendation"}</Button>
+        <div className="space-y-3 rounded-xl border border-[#d8e3ff] bg-[#eef3ff] p-4">
+          <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={formData.direct_experience_attested} onChange={(e) => setFormData({ ...formData, direct_experience_attested: e.target.checked })} /><span><strong>I am recommending this provider based on direct professional experience.</strong><br/><span className="text-xs text-black/55">I directly hired, worked with, partnered with, observed, or used this provider in the relationship described above.</span></span></label>
+          <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={formData.verification_contact_allowed} onChange={(e) => setFormData({ ...formData, verification_contact_allowed: e.target.checked })} /><span><strong>GAIN may contact me to verify the relationship or context.</strong><br/><span className="text-xs text-black/55">Verification information stays separate from the published recommendation.</span></span></label>
+        </div>
+
+        <div className="bg-slate-50 border rounded-xl p-4 flex gap-3"><Users className="w-5 h-5 shrink-0 text-[#144fd9]"/><p className="text-sm text-black/65"><strong>GAIN moderates recommendations before publication.</strong> The provider does not approve or decline what you submit. It may respond publicly or privately dispute factual issues with GAIN. A verified label confirms relationship/context review, not a GAIN endorsement of the provider.</p></div>
+        <Button onClick={() => submitRecommendation.mutate()} disabled={submitRecommendation.isPending || !formData.direct_experience_attested} className="w-full bg-black text-white hover:bg-black/80">{submitRecommendation.isPending ? "Submitting…" : "Submit Recommendation for Review"}</Button>
       </CardContent>
     </Card>
   );
