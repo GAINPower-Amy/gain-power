@@ -18,7 +18,9 @@ Deno.serve(async (req) => {
     const orgId = String(body.org_id || "");
     const claimEmail = normalize(body.email);
     const accountEmail = normalize(user.email);
+    const authorizedRepresentativeAttested = body.authorized_representative_attested === true;
     if (!orgId || !claimEmail) return Response.json({ error: "Organization and verified email are required" }, { status: 400 });
+    if (!authorizedRepresentativeAttested) return Response.json({ error: "You must attest that you are authorized to represent this organization" }, { status: 400 });
 
     let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
     if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
@@ -55,8 +57,8 @@ Deno.serve(async (req) => {
     const emailDomain = claimEmail.split("@")[1] || "";
     const domainMatch = !!orgDomain && emailDomain === orgDomain;
 
-    if (!domainMatch && (!String(body.relationship || "").trim() || !String(body.domain_difference_reason || "").trim())) {
-      return Response.json({ error: "Explain your relationship and why the email domain differs" }, { status: 400 });
+    if (!domainMatch && (!String(body.relationship || "").trim() || !String(body.domain_difference_reason || "").trim() || !String(body.supporting_url || "").trim())) {
+      return Response.json({ error: "When your email domain does not match, describe your relationship, explain the difference, and provide supporting evidence" }, { status: 400 });
     }
 
     const claim = await base44.asServiceRole.entities.OrganizationClaim.create({
@@ -68,6 +70,8 @@ Deno.serve(async (req) => {
       claim_email: claimEmail,
       email_verified: true,
       domain_match: domainMatch,
+      authorized_representative_attested: true,
+      attested_at: new Date().toISOString(),
       role_title: String(body.role_title || "").trim(),
       relationship: String(body.relationship || "").trim(),
       domain_difference_reason: String(body.domain_difference_reason || "").trim(),
