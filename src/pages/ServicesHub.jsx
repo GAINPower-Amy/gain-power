@@ -69,7 +69,7 @@ export default function ServicesHub() {
   const [selectedIntro, setSelectedIntro] = useState(null);
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
-  const [sortBy, setSortBy] = useState("best_match");
+  const [sortBy, setSortBy] = useState("relevance");
 
   const { data: shortlist = { organization_ids: [], technology_product_ids: [] }, refetch: refetchShortlist } = useQuery({
     queryKey: ["my-marketplace-shortlist"],
@@ -263,13 +263,12 @@ export default function ServicesHub() {
         }
         if (sortBy === "az") return a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
 
-        // Best Match: service relevance first, then positive trust signals. Paid membership never silently boosts rank.
+        // Relevance is intentionally neutral: taxonomy/service fit first, then A-Z.
+        // Recommendations, profile completeness, claim status, sponsorship, and missing fields never boost or penalize default ranking.
         const aMatch = a.matchingServices.length;
         const bMatch = b.matchingServices.length;
         if (aMatch !== bMatch) return bMatch - aMatch;
-        const aTrustScore = (aTrust.verified_count || 0) * 3 + (aTrust.repeat_relationship_count || 0) * 2 + (aTrust.reference_available_count || 0) + (aTrust.recommendation_count || 0);
-        const bTrustScore = (bTrust.verified_count || 0) * 3 + (bTrust.repeat_relationship_count || 0) * 2 + (bTrust.reference_available_count || 0) + (bTrust.recommendation_count || 0);
-        return bTrustScore - aTrustScore || a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
+        return a.services[0]?.provider_name?.localeCompare(b.services[0]?.provider_name || "") || 0;
       });
   }, [providers, mode, topCategory, serviceFamily, availability, geography, providerMarketPosition, selectedOwnership, exclusiveOnly, selectedTags, search, categoryMap, tagMap, trustSignals, sortBy]);
 
@@ -508,11 +507,11 @@ export default function ServicesHub() {
             <Link to="/marketplace/shortlist" className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d1c7] bg-white px-3 py-2 text-xs font-semibold text-black/55 hover:text-[#144fd9]"><Bookmark className="w-3.5 h-3.5" /> Shortlist</Link>
             {(mode === "organization" || mode === "technology_product") && compareList.length > 0 && <span className="text-xs font-semibold text-[#144fd9]">{compareList.length} selected</span>}
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="h-10 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
-              <option value="best_match">Best Match</option>
-              {mode === "organization" && <option value="recommended">Most Recommended</option>}
-              {mode === "organization" && <option value="verified">Most Verified Experiences</option>}
+              <option value="relevance">Most Relevant</option>
+              {mode === "organization" && <option value="recommended">Most Member Recommendations</option>}
+              {mode === "organization" && <option value="verified">Most Verified Client Experiences</option>}
               {mode === "organization" && <option value="repeat">Most Repeat Relationships</option>}
-              <option value="accepting">Accepting Clients First</option>
+              <option value="accepting">Confirmed Accepting Clients First</option>
               <option value="az">A–Z</option>
             </select>
           </div>
@@ -550,7 +549,7 @@ export default function ServicesHub() {
                       <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center">
                         {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-7 h-7 text-black/20" />}
                       </div>
-                      {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-amber-50 text-amber-800 border border-amber-200 px-2.5 py-1">Unclaimed Listing</span> : null}
+                      {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2.5 py-1">GAIN Basic Listing</span> : null}
                     </div>
 
                     <div className="mt-4">
@@ -609,7 +608,7 @@ export default function ServicesHub() {
                         <button type="button" onClick={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)} className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${selectedForCompare ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Scale className="w-3.5 h-3.5 inline mr-1.5" />{selectedForCompare ? "Selected" : compareList.length >= 4 ? "Limit reached" : "Compare"}</button>
                       </div>}
                     </div>
-                    {!confirmed && mode === "organization" && <p className="text-xs text-amber-800 mt-3">This listing was added by GAIN Power and has not yet been confirmed by the provider.</p>}
+                    {!confirmed && mode === "organization" && <p className="text-xs text-black/45 mt-3">This is a basic GAIN directory listing. The provider has not yet claimed or expanded the profile, so additional information may not be available yet.</p>}
                     {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-xs text-black/40 hover:text-black mt-3 inline-flex items-center gap-1">Provider website <ExternalLink className="w-3 h-3" /></a>}
                   </div>
                 </article>
