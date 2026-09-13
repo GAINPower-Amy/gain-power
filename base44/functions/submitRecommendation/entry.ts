@@ -30,7 +30,7 @@ export default async function(req: Request) {
 
     let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id }, null, 2);
     if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id }, null, 2);
-    const identity = identities.find((item: any) => item?.gain_id && item?.status !== 'inactive' && item?.status !== 'archived') || identities[0];
+    const identity = identities.find((item: any) => item?.gain_id && item?.status !== 'inactive' && item?.status !== 'archived');
     const gainId = identity?.gain_id || null;
     if (!gainId) return Response.json({ error: 'A valid GAIN ID is required to submit a recommendation' }, { status: 403 });
 
