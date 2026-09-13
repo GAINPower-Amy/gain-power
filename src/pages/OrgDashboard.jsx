@@ -3,13 +3,14 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2, HeartHandshake, ShieldCheck } from "lucide-react";
+import { Plus, Building2, FileText, Calendar, Briefcase, Users, Edit, Eye, ChevronRight, Star, Ticket, BarChart2, HeartHandshake, ShieldCheck, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import MembershipCredits from "../components/org/MembershipCredits";
 import OrgCareersFeedCard from "@/components/org/OrgCareersFeedCard";
 import PhotoUploadPrompt from "../components/org/PhotoUploadPrompt";
 import OrgNextStepsWidget from "../components/dashboard/OrgNextStepsWidget";
+import { toast } from "sonner";
 
 const STATUS_COLORS = {
   draft: "bg-black/5 text-black/50",
@@ -21,6 +22,7 @@ const STATUS_COLORS = {
 
 export default function OrgDashboard() {
   const [user, setUser] = useState(null);
+  const [confirmingOrgId, setConfirmingOrgId] = useState(null);
 
   useEffect(() => {
     (async () => {
@@ -30,7 +32,7 @@ export default function OrgDashboard() {
     })();
   }, []);
 
-  const { data: managed = [] } = useQuery({
+  const { data: managed = [], refetch: refetchManaged } = useQuery({
     queryKey: ["my-managed-organizations", user?.id],
     queryFn: async () => {
       const response = await base44.functions.invoke("getMyOrganizations", {});
@@ -49,6 +51,19 @@ export default function OrgDashboard() {
   });
 
   const myOrgs = allOrgs;
+
+  const confirmMarketplaceListing = async (org) => {
+    setConfirmingOrgId(org.id);
+    try {
+      const response = await base44.functions.invoke("markMarketplaceListingFresh", { org_id: org.id, action: "confirmed" });
+      await refetchManaged();
+      toast.success(response?.data?.restored ? "Marketplace listing confirmed and restored." : "Marketplace listing confirmed as accurate.");
+    } catch (error) {
+      toast.error(error?.response?.data?.error || error?.message || "Unable to confirm the marketplace listing.");
+    } finally {
+      setConfirmingOrgId(null);
+    }
+  };
 
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
@@ -107,6 +122,11 @@ export default function OrgDashboard() {
                       {membership && <Badge variant="outline" className="text-[10px] border-black/10">{membership.org_role === "primary_admin" || membership.org_role === "owner" ? "Primary Admin" : membership.org_role}</Badge>}
                     </div>
                     {org.tagline && <p className="text-xs text-black/40 mt-0.5 line-clamp-1">{org.tagline}</p>}
+                    {(org.marketplace_last_confirmed_at || org.marketplace_last_updated_at) && <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-black/45">
+                      {org.marketplace_last_confirmed_at && <span>Last confirmed {new Date(org.marketplace_last_confirmed_at).toLocaleDateString()}</span>}
+                      {org.marketplace_last_updated_at && <span>Last updated {new Date(org.marketplace_last_updated_at).toLocaleDateString()}</span>}
+                    </div>}
+                    {org.marketplace_archived_for_staleness_at && <p className="mt-1.5 text-[11px] font-semibold text-amber-700">Marketplace listing archived for staleness. Confirm it to restore the listing.</p>}
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}>
@@ -118,6 +138,9 @@ export default function OrgDashboard() {
                   </div>
                 </div>
                 <div className="flex gap-2 mt-4 flex-wrap">
+                  {(org.claim_status === "approved" || org.marketplace_archived_for_staleness_at) && <Button onClick={() => confirmMarketplaceListing(org)} disabled={confirmingOrgId === org.id} variant="outline" size="sm" className="rounded-full text-xs border-green-200 bg-green-50 text-green-800 hover:bg-green-100">
+                    <CheckCircle2 className="w-3.5 h-3.5 mr-1" /> {confirmingOrgId === org.id ? "Confirming…" : "Everything is still accurate"}
+                  </Button>}
                   {[
                     { label: "Analytics", page: "OrgAnalytics", icon: BarChart2 },
                     { label: "Invoices", page: "OrgInvoices", icon: FileText },
