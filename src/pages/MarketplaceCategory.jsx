@@ -102,8 +102,8 @@ export default function MarketplaceCategory() {
               <div className="flex items-start gap-3">
                 <HeartHandshake className="w-5 h-5 text-[#315d31] mt-0.5" />
                 <div>
-                  <p className="font-semibold text-[#315d31]">Recommendation-first</p>
-                  <p className="mt-1 text-sm text-black/55 leading-relaxed">Use real professional experience to build a shortlist. GAIN emphasizes recommendations, verified engagements and repeat relationships—not anonymous negative scoring.</p>
+                  <p className="font-semibold text-[#315d31]">Member experience, not GAIN endorsement</p>
+                  <p className="mt-1 text-sm text-black/55 leading-relaxed">Use member and client professional experience as additional context when building a shortlist. GAIN does not endorse, score, or rank firms based on its own opinion.</p>
                   <Link to="/recommendation-guidelines" className="mt-3 inline-flex text-xs font-semibold text-[#144fd9] items-center gap-1">How recommendations work <ArrowRight className="w-3.5 h-3.5" /></Link>
                 </div>
               </div>
@@ -155,7 +155,7 @@ export default function MarketplaceCategory() {
         <section className="mt-10 rounded-[26px] border border-[#ded8cf] bg-white p-6 md:p-8">
           <p className="text-xs uppercase tracking-[0.15em] font-semibold text-black/35">Buyer decision guide</p>
           <h2 className="mt-2 text-2xl md:text-3xl font-black tracking-tight">What should I compare?</h2>
-          <p className="mt-2 text-sm text-black/50 max-w-3xl">GAIN uses category-specific decision criteria so comparable providers can be evaluated on the dimensions that actually matter for this kind of work.</p>
+          <p className="mt-2 text-sm text-black/50 max-w-3xl">These category-specific criteria are a comparison framework, not a GAIN recommendation or quality score. Missing information is neutral and does not count against a provider.</p>
           <div className="mt-5 grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
             {decisionCriteria.map((criterion, index) => (
               <div key={criterion} className="rounded-2xl border border-[#ded8cf] bg-[#fcfbf8] p-4">
@@ -171,7 +171,7 @@ export default function MarketplaceCategory() {
             <div className="max-w-2xl">
               <p className="text-xs uppercase tracking-[0.15em] font-semibold text-white/45">From discovery to decision</p>
               <h2 className="mt-2 text-2xl font-black">Build a shortlist, compare providers, then request proposals.</h2>
-              <p className="mt-2 text-sm text-white/60 leading-relaxed">The marketplace is designed as a decision workflow—not a static directory. Filter for fit, compare the strongest options side by side, then send the same project request to the providers you choose.</p>
+              <p className="mt-2 text-sm text-white/60 leading-relaxed">The marketplace is designed as a decision workflow—not a static directory. Filter by the criteria you care about, compare the options you choose side by side, then send the same project request to selected providers.</p>
             </div>
             <Link to={`/ServicesHub?mode=organization&category=${encodeURIComponent(slug)}`}><Button className="rounded-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 px-6">Start comparing providers <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
           </div>
