@@ -550,6 +550,12 @@ export default function OrgProfile() {
                 <div className="mt-3">
                   <ActivitySignals orgId={resolvedOrgId} />
                 </div>
+                {(org.marketplace_last_confirmed_at || org.marketplace_last_updated_at) && (
+                  <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-black/45">
+                    {org.marketplace_last_confirmed_at && <span>Last confirmed by provider: {new Date(org.marketplace_last_confirmed_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
+                    {org.marketplace_last_updated_at && <span>Last updated: {new Date(org.marketplace_last_updated_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
+                  </div>
+                )}
                 {(recommendations.length > 0 || verifiedRelationships.length > 0) && (
                   <div className="mt-3 flex flex-wrap gap-2 text-xs font-medium text-black/60">
                     {recommendations.length > 0 && <span>{recommendations.length} member recommendation{recommendations.length !== 1 ? "s" : ""}</span>}
