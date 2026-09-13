@@ -42,6 +42,7 @@ export default async function(req: Request) {
     const now = new Date().toISOString();
     const patch: Record<string, unknown> = {
       marketplace_last_confirmed_at: now,
+      marketplace_freshness_tracking_started_at: now,
       marketplace_freshness_last_reminder_day: 0,
     };
     if (action === 'updated') patch.marketplace_last_updated_at = now;
