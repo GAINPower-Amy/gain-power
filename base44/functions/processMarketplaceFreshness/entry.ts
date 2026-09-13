@@ -55,10 +55,27 @@ export default async function(req: Request) {
           marketplace_archived_for_staleness_at: nowIso,
         });
         archived++;
+
+        const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id }, null, 100);
+        const managerEmails = Array.from(new Set(memberships
+          .filter((m: any) => MANAGER_ROLES.has(m.org_role))
+          .map((m: any) => normalize(m.user_email))
+          .filter(Boolean)));
+        for (const email of managerEmails) {
+          try {
+            await base44.asServiceRole.integrations.Core.SendEmail({
+              to: email,
+              subject: `${org.org_name}'s GAIN marketplace page was archived for staleness`,
+              body: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:620px;margin:0 auto;padding:24px;color:#171717"><h2>Your marketplace page is archived</h2><p><strong>${org.org_name}</strong>'s marketplace listing went 180 days without a manager update or confirmation, so it has been removed from marketplace discovery until it is reconfirmed.</p><p>The underlying GAIN organization record has not been deleted.</p><p><a href="https://gainpower.app/OrgDashboard" style="display:inline-block;background:#111;color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Review and restore page</a></p></div>`,
+              from_name: 'GAIN Power',
+            });
+          } catch (_) {}
+        }
+        continue;
       }
 
       const dueThreshold = [...REMINDER_THRESHOLDS].reverse().find((threshold) => age >= threshold);
-      if (!dueThreshold || dueThreshold <= Number(org.marketplace_freshness_last_reminder_day || 0) || age >= 180) continue;
+      if (!dueThreshold || dueThreshold <= Number(org.marketplace_freshness_last_reminder_day || 0)) continue;
 
       const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id }, null, 100);
       const managerEmails = Array.from(new Set(memberships
