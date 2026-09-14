@@ -180,6 +180,20 @@ export default function Diversity() {
         </div>
       </section>
 
+      <section className="py-20 bg-white">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="max-w-4xl mx-auto">
+            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/40 mb-3">EQUAL EMPLOYMENT OPPORTUNITY</p>
+            <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight mb-6 border-b-4 border-black pb-4">EEO Statement.</h2>
+            <div className="space-y-4 text-black/70 leading-relaxed text-base md:text-lg">
+              <p>GAIN Power is an equal opportunity employer. We do not discriminate against employees, applicants, contractors, vendors, partners, or community members on the basis of race, color, religion, national origin, ancestry, sex, gender identity or expression, sexual orientation, age, disability, veteran status, marital status, pregnancy, genetic information, or any other characteristic protected by federal, state, or local law.</p>
+              <p>We are committed to providing equal access to employment, volunteer opportunities, contracts, mentorship, programs, and services. We actively work to build a workforce, membership, and supplier base that reflects the diversity of the communities our democracy serves, and to ensure that people historically excluded from political and civic professional life have real pathways to participate and lead.</p>
+              <p className="font-bold text-black">If you believe you have been discriminated against or denied equal access, please <Link to="/SubmitFeedback" className="text-[#144fd9] underline underline-offset-4">let us know</Link> or <Link to="/contact" className="text-[#144fd9] underline underline-offset-4">contact us</Link>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="bg-[#12ccf7] py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 mb-3">ACCOUNTABILITY</p>
