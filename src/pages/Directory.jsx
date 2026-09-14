@@ -429,7 +429,7 @@ export default function Directory() {
               </div>
             </div>
             <div className="flex flex-col sm:flex-row gap-3 shrink-0">
-              <Link to={createPageUrl("WhyListYourOrg")}>
+              <Link to="/why-list-your-org">
                 <Button className="bg-slate-900 text-white hover:bg-slate-800 rounded-full px-6 shadow-sm">
                   List Your Organization
                 </Button>

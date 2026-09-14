@@ -1,6 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Building2, Users, HeartHandshake, ArrowRight, ShieldCheck, Target, TrendingUp } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
@@ -27,12 +26,12 @@ export default function WhyListYourOrg() {
             Many organizations initially join our database as employers, but GAIN Power is a fully interconnected ecosystem. A complete directory page unlocks powerful ways to engage donors, recruit top talent, win clients, and mobilize volunteers and activists—all in one centralized platform.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <Link to={createPageUrl("Join")}>
+            <Link to="/Apply?intent=org">
               <Button size="lg" className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full w-full sm:w-auto font-bold px-8">
                 List Your Organization <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link to={createPageUrl("Directory")}>
+            <Link to="/directory">
               <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 bg-transparent rounded-full w-full sm:w-auto">
                 Explore the Directory
               </Button>
@@ -135,7 +134,7 @@ export default function WhyListYourOrg() {
           <p className="text-white/70 mb-8 max-w-xl mx-auto text-lg">
             Setting up your organization's profile takes just a few minutes. Join thousands of other progressive groups already leveraging the GAIN Power network.
           </p>
-          <Link to={createPageUrl("Join")}>
+          <Link to="/Apply?intent=org">
             <Button size="lg" className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold px-8">
               Get Started Now <ArrowRight className="w-4 h-4 ml-2" />
             </Button>
