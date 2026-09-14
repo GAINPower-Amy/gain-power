@@ -319,6 +319,7 @@ const AuthenticatedApp = () => {
         <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
         <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
+        <Route path="/ConsultantCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
         <Route path="/ConsultantsHub" element={<LayoutWrapper currentPageName="ConsultantsHub"><ConsultantsHub /></LayoutWrapper>} />
         <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />

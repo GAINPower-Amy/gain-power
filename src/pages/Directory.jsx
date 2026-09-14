@@ -405,7 +405,7 @@ export default function Directory() {
   };
 
   const goToCompare = () => {
-    navigate(createPageUrl("ConsultantCompare") + `?ids=${compareList.join(",")}`);
+    navigate(`/marketplace/compare?mode=organization&ids=${compareList.join(",")}`);
   };
 
   const selectedVendors = sourceList.filter((org) => compareList.includes(org.id));
