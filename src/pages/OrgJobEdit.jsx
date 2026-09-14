@@ -192,13 +192,15 @@ export default function OrgJobEdit() {
                   <Select value={form.product_selection} onValueChange={(v) => setForm({ ...form, product_selection: v })}>
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="featured">Featured Job</SelectItem>
                       <SelectItem value="regular">Regular Job Post (30 days)</SelectItem>
-                      <SelectItem value="job_flash">Job Flash™ Package</SelectItem>
-                      <SelectItem value="premium_job_flash">Premium Job Flash™ Package</SelectItem>
-                      <SelectItem value="ultimate_recruitment">Ultimate Recruitment Package</SelectItem>
+                      <SelectItem value="featured">Featured Job</SelectItem>
                     </SelectContent>
                   </Select>
+                  <p className="text-xs text-black/40">
+                    {form.product_selection === "featured"
+                      ? "Featured jobs get priority placement, newsletter promotion, and social sharing."
+                      : "Standard 30-day listing with Google syndication. Member discounts apply automatically."}
+                  </p>
                 </div>
 
                 {templates.length > 0 && (
