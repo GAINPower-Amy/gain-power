@@ -1,191 +1,33 @@
 {
   "name": "Job",
-  "type": "object",
   "properties": {
-    "org_id": {
-      "type": "string"
+    "allow_online_applications": {
+      "default": true,
+      "type": "boolean"
     },
-    "org_name": {
-      "type": "string"
+    "anonymous_posting": {
+      "default": false,
+      "type": "boolean"
     },
-    "org_logo": {
-      "type": "string"
-    },
-    "title": {
-      "type": "string"
-    },
-    "description": {
-      "type": "string"
-    },
-    "job_requirements": {
-      "type": "string"
-    },
-    "employment_type": {
-      "type": "string",
-      "enum": [
-        "full_time",
-        "part_time",
-        "contract",
-        "fellowship",
-        "intern"
-      ]
-    },
-    "location_type": {
-      "type": "string",
-      "enum": [
-        "remote",
-        "hybrid",
-        "on_site"
-      ]
-    },
-    "location_text": {
-      "type": "string"
-    },
-    "locations": {
-      "type": "array",
+    "application_recipients": {
       "items": {
         "type": "object"
-      }
+      },
+      "type": "array"
+    },
+    "boosted_until": {
+      "description": "When the boost expires",
+      "format": "date-time",
+      "type": "string"
+    },
+    "career_level_slug": {
+      "description": "Canonical MarketplaceTag seniority-level-* slug for this role's career level.",
+      "type": "string"
     },
     "compensation_range": {
       "type": "string"
     },
-    "salary_range_from": {
-      "type": "string"
-    },
-    "salary_range_to": {
-      "type": "string"
-    },
-    "pay_type": {
-      "type": "string"
-    },
-    "how_to_apply": {
-      "type": "string"
-    },
-    "external_url": {
-      "type": "string",
-      "description": "Link to apply on external site (e.g. career center)"
-    },
-    "source": {
-      "type": "string",
-      "enum": [
-        "internal",
-        "career_center"
-      ],
-      "default": "internal",
-      "description": "Whether job was posted internally or synced from career center"
-    },
-    "external_id": {
-      "type": "string",
-      "description": "ID from external source for deduplication"
-    },
-    "share_image": {
-      "type": "string",
-      "description": "Featured image for social sharing (LinkedIn, Twitter, etc.)"
-    },
-    "share_image_alt": {
-      "type": "string",
-      "description": "Alt text and image description for the share image"
-    },
-    "video_url": {
-      "type": "string",
-      "description": "Embedded video link for the job posting"
-    },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "published",
-        "expired"
-      ],
-      "default": "draft"
-    },
-    "published_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "expires_at": {
-      "type": "string",
-      "format": "date-time"
-    },
-    "featured": {
-      "type": "boolean",
-      "default": false
-    },
-    "slug": {
-      "type": "string"
-    },
-    "product_selection": {
-      "type": "string"
-    },
-    "internal_job_name": {
-      "type": "string"
-    },
-    "save_as_template": {
-      "type": "boolean",
-      "default": false
-    },
-    "anonymous_posting": {
-      "type": "boolean",
-      "default": false
-    },
-    "include_company_profile": {
-      "type": "boolean",
-      "default": true
-    },
-    "enable_ai_summary": {
-      "type": "boolean",
-      "default": false
-    },
-    "use_different_company_name": {
-      "type": "boolean",
-      "default": false
-    },
-    "custom_company_name": {
-      "type": "string"
-    },
-    "include_logo": {
-      "type": "boolean",
-      "default": true
-    },
-    "custom_logo": {
-      "type": "string"
-    },
-    "organization_type": {
-      "type": "string"
-    },
-    "job_function": {
-      "type": "string"
-    },
-    "job_duration": {
-      "type": "string"
-    },
-    "required_travel": {
-      "type": "string"
-    },
-    "minimum_education": {
-      "type": "string"
-    },
-    "minimum_experience": {
-      "type": "string"
-    },
-    "entry_level": {
-      "type": "boolean",
-      "default": false
-    },
-    "contact_person": {
-      "type": "string"
-    },
     "contact_email": {
-      "type": "string"
-    },
-    "contact_phone": {
       "type": "string"
     },
     "contact_extension": {
@@ -194,25 +36,130 @@
     "contact_fax": {
       "type": "string"
     },
-    "allow_online_applications": {
-      "type": "boolean",
-      "default": true
+    "contact_person": {
+      "type": "string"
     },
-    "application_recipients": {
-      "type": "array",
+    "contact_phone": {
+      "type": "string"
+    },
+    "custom_company_name": {
+      "type": "string"
+    },
+    "custom_logo": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "employment_type": {
+      "enum": [
+        "full_time",
+        "part_time",
+        "contract",
+        "fellowship",
+        "intern"
+      ],
+      "type": "string"
+    },
+    "enable_ai_summary": {
+      "default": false,
+      "type": "boolean"
+    },
+    "entry_level": {
+      "default": false,
+      "type": "boolean"
+    },
+    "expires_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "external_id": {
+      "description": "ID from external source for deduplication",
+      "type": "string"
+    },
+    "external_url": {
+      "description": "Link to apply on external site (e.g. career center)",
+      "type": "string"
+    },
+    "featured": {
+      "default": false,
+      "type": "boolean"
+    },
+    "how_to_apply": {
+      "type": "string"
+    },
+    "include_company_profile": {
+      "default": true,
+      "type": "boolean"
+    },
+    "include_logo": {
+      "default": true,
+      "type": "boolean"
+    },
+    "internal_job_name": {
+      "type": "string"
+    },
+    "job_duration": {
+      "type": "string"
+    },
+    "job_function": {
+      "description": "LEGACY free-text job function (feed-provided). Superseded by job_function_slugs; retained until production migration per UNIFIED_TAXONOMY_CROSSWALK.md 3.12.",
+      "type": "string"
+    },
+    "job_function_slugs": {
+      "description": "Canonical MarketplaceTag jobfn-* slugs classifying this job. Source of truth for job board filters, alerts, Career Coach matching, and ProgressiveATS syndication.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "job_requirements": {
+      "type": "string"
+    },
+    "location_text": {
+      "type": "string"
+    },
+    "location_type": {
+      "enum": [
+        "remote",
+        "hybrid",
+        "on_site"
+      ],
+      "type": "string"
+    },
+    "locations": {
       "items": {
         "type": "object"
-      }
+      },
+      "type": "array"
     },
-    "boosted_until": {
-      "type": "string",
-      "format": "date-time",
-      "description": "When the boost expires"
+    "minimum_education": {
+      "type": "string"
+    },
+    "minimum_experience": {
+      "type": "string"
+    },
+    "org_id": {
+      "type": "string"
+    },
+    "org_logo": {
+      "type": "string"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "organization_type": {
+      "type": "string"
+    },
+    "pay_type": {
+      "type": "string"
+    },
+    "product_selection": {
+      "type": "string"
     },
     "publish_credit_consumed_at": {
-      "type": "string",
-      "format": "date-time",
       "description": "Internal idempotency marker for paid publish-credit consumption",
+      "format": "date-time",
       "rls": {
         "read": {
           "user_condition": {
@@ -224,12 +171,91 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "published_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "required_travel": {
+      "type": "string"
+    },
+    "salary_range_from": {
+      "type": "string"
+    },
+    "salary_range_to": {
+      "type": "string"
+    },
+    "save_as_template": {
+      "default": false,
+      "type": "boolean"
+    },
+    "share_image": {
+      "description": "Featured image for social sharing (LinkedIn, Twitter, etc.)",
+      "type": "string"
+    },
+    "share_image_alt": {
+      "description": "Alt text and image description for the share image",
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
+    },
+    "source": {
+      "default": "internal",
+      "description": "Whether job was posted internally or synced from career center",
+      "enum": [
+        "internal",
+        "career_center"
+      ],
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "published",
+        "expired"
+      ],
+      "type": "string"
+    },
+    "tag_classification_source": {
+      "description": "Provenance of the classification, e.g. career_center_feed, title_keyword_v1, admin_manual, employer_selected.",
+      "type": "string"
+    },
+    "tag_classification_status": {
+      "description": "How job_function_slugs/career_level_slug were assigned. Follows the ProviderTagAssignment anti-hallucination pattern: inferences are always labeled, never silently written.",
+      "enum": [
+        "verified",
+        "inferred",
+        "self_reported",
+        "needs_review"
+      ],
+      "type": "string"
+    },
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "title": {
+      "type": "string"
+    },
+    "use_different_company_name": {
+      "default": false,
+      "type": "boolean"
+    },
+    "video_url": {
+      "description": "Embedded video link for the job posting",
+      "type": "string"
     }
   },
   "required": [
     "title"
   ],
+  "type": "object",
   "rls": {
     "create": {
       "$or": [
