@@ -103,7 +103,8 @@ export default function OrgJobEdit() {
       if (credits <= 0) { toast.error("No job post credits. Purchase a job post or a membership to publish."); return; }
       if (!editing) {
         data.published_at = new Date().toISOString();
-        data.expires_at = new Date(Date.now() + 30 * 24 * 60 * 60 * 1000).toISOString();
+        const days = form.product_selection === "featured" ? 60 : 30;
+        data.expires_at = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
       }
     }
 
@@ -193,12 +194,12 @@ export default function OrgJobEdit() {
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="regular">Regular Job Post (30 days)</SelectItem>
-                      <SelectItem value="featured">Featured Job</SelectItem>
+                      <SelectItem value="featured">Featured Job (60 days)</SelectItem>
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-black/40">
                     {form.product_selection === "featured"
-                      ? "Featured jobs get priority placement, newsletter promotion, and social sharing."
+                      ? "Featured jobs run for 60 days with priority placement, newsletter promotion, and social sharing."
                       : "Standard 30-day listing with Google syndication. Member discounts apply automatically."}
                   </p>
                 </div>
