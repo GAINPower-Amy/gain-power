@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, SlidersHorizontal, Building2, UserRound, Monitor, ShieldCheck, MapPin, ExternalLink, MessageSquare, Sparkles, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight, Bookmark } from "lucide-react";
+import { Search, SlidersHorizontal, Building2, UserRound, Monitor, MapPin, Sparkles, Scale, HeartHandshake, Bookmark, LayoutGrid, List } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useQuery } from "@tanstack/react-query";
@@ -9,6 +9,7 @@ import { Badge } from "@/components/ui/badge";
 import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
 import RFPRequestDialog from "@/components/directory/RFPRequestDialog";
 import MarketplaceTagPicker from "@/components/marketplace/MarketplaceTagPicker";
+import ProviderCard from "@/components/marketplace/ProviderCard";
 
 
 const PROVIDER_MODES = [
@@ -37,18 +38,6 @@ const OWNERSHIP_FILTERS = [
   { field: "lgbtq_owned", label: "LGBTQ+-Owned" },
 ];
 
-const PRICING_LABELS = {
-  retainer: "Retainer",
-  commission_percentage: "Commission",
-  hourly: "Hourly",
-  fixed_project: "Fixed Project",
-  subscription: "Subscription",
-  usage_based: "Usage Based",
-  custom_proposal: "Custom Proposal",
-  free: "Free",
-  other: "Custom Pricing",
-};
-
 export default function ServicesHub() {
   const { user } = useAuth();
   const urlParams = new URLSearchParams(window.location.search);
@@ -70,6 +59,7 @@ export default function ServicesHub() {
   const [compareList, setCompareList] = useState([]);
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
   const [sortBy, setSortBy] = useState("relevance");
+  const [cardView, setCardView] = useState("compact");
 
   const { data: shortlist = { organization_ids: [], technology_product_ids: [] }, refetch: refetchShortlist } = useQuery({
     queryKey: ["my-marketplace-shortlist"],
@@ -513,9 +503,27 @@ export default function ServicesHub() {
             <span className="font-semibold">{filteredProviders.length}</span> <span className="text-black/45 text-sm">{activeModeLabel.toLowerCase()}</span>
             <p className="text-xs text-black/40 mt-1">Most Relevant uses only the services and criteria in your search. GAIN does not boost firms for recommendations, profile completeness, claim status, or sponsorship.</p>
           </div>
-          <div className="flex items-center gap-2">
+          <div className="flex flex-wrap items-center justify-end gap-2">
             <Link to="/marketplace/shortlist" className="inline-flex items-center gap-1.5 rounded-full border border-[#d8d1c7] bg-white px-3 py-2 text-xs font-semibold text-black/55 hover:text-[#144fd9]"><Bookmark className="w-3.5 h-3.5" /> Shortlist</Link>
             {(mode === "organization" || mode === "technology_product") && compareList.length > 0 && <span className="text-xs font-semibold text-[#144fd9]">{compareList.length} selected</span>}
+            <div className="flex items-center rounded-xl border border-[#d8d1c7] bg-white p-0.5" role="group" aria-label="Card layout">
+              <button
+                type="button"
+                aria-pressed={cardView === "compact"}
+                onClick={() => setCardView("compact")}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all ${cardView === "compact" ? "bg-black text-white" : "text-black/50 hover:text-black"}`}
+              >
+                <LayoutGrid className="w-3.5 h-3.5" /> Compact
+              </button>
+              <button
+                type="button"
+                aria-pressed={cardView === "detailed"}
+                onClick={() => setCardView("detailed")}
+                className={`inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-semibold transition-all ${cardView === "detailed" ? "bg-black text-white" : "text-black/50 hover:text-black"}`}
+              >
+                <List className="w-3.5 h-3.5" /> Detailed
+              </button>
+            </div>
             <select value={sortBy} onChange={(e) => setSortBy(e.target.value)} className="h-10 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="relevance">Most Relevant</option>
               {mode === "organization" && <option value="recommended">Most Member Recommendations</option>}
@@ -530,7 +538,7 @@ export default function ServicesHub() {
         </div>
 
         {servicesLoading ? (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">{Array(8).fill(0).map((_, i) => <div key={i} className="h-[250px] bg-white border border-[#ded8cf] rounded-2xl animate-pulse" />)}</div>
+          <div className={cardView === "compact" ? "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" : "grid md:grid-cols-2 xl:grid-cols-3 gap-6"}>{Array(6).fill(0).map((_, i) => <div key={i} className={`${cardView === "compact" ? "h-[250px] rounded-2xl" : "h-[430px] rounded-[22px]"} bg-white border border-[#ded8cf] animate-pulse`} />)}</div>
         ) : filteredProviders.length === 0 ? (
           <div className="bg-white border border-[#ded8cf] rounded-[22px] py-20 px-6 text-center">
             <Sparkles className="w-10 h-10 text-black/15 mx-auto mb-4" />
@@ -538,81 +546,35 @@ export default function ServicesHub() {
             <p className="text-sm text-black/45 mt-2 max-w-lg mx-auto">This lane only includes providers with explicit active services for hire. That keeps organizational program work separate from commercial services.</p>
           </div>
         ) : (
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5">
+          <div className={cardView === "compact" ? "grid sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5" : "grid md:grid-cols-2 xl:grid-cols-3 gap-6"}>
             {filteredProviders.map((entry) => {
               const meta = getProviderMeta(entry);
-              const visibleServices = entry.matchingServices.slice(0, 3);
-              const firstService = visibleServices[0];
               const confirmed = entry.matchingServices.some((service) => service.provider_confirmation_status === "confirmed");
               const accepting = confirmed && entry.matchingServices.some((service) => service.availability_status === "accepting");
               const trust = mode === "organization" ? trustSignals[entry.key] || {} : {};
               const selectedForCompare = compareList.includes(entry.key);
               const savedToShortlist = shortlistIds.includes(entry.key);
               return (
-                <article key={entry.key} className="bg-white border border-[#ded8cf] rounded-2xl overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
-                  <div className="h-14 bg-[#ece6dc] relative overflow-hidden">
-                    {mode === "organization" && entry.provider.cover_image && <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />}
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
-                    {entry.matchingServices.some((service) => service.featured) && <Badge className="absolute top-2.5 right-2.5 bg-white text-black border-0 text-[10px] px-2 py-0.5">Featured</Badge>}
-                  </div>
-
-                  <div className="px-4 pb-4 flex flex-col flex-1">
-                    <div className="flex items-center justify-between gap-2 -mt-5 relative z-10">
-                      <div className="w-11 h-11 rounded-xl bg-white border-2 border-white shadow overflow-hidden flex items-center justify-center shrink-0">
-                        {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-5 h-5 text-black/20" />}
-                      </div>
-                      {accepting ? <span className="text-[10px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2 py-0.5">Accepting Clients</span> : !confirmed ? <span className="text-[10px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2 py-0.5">GAIN Basic Listing</span> : null}
-                    </div>
-
-                    <div className="mt-2.5">
-                      <div className="flex items-center gap-1.5">
-                        <h2 className="font-serif text-[19px] leading-tight font-semibold tracking-[-0.02em] truncate">{meta.name}</h2>
-                        {meta.verified && <ShieldCheck className="w-3.5 h-3.5 text-[#144fd9] shrink-0" />}
-                      </div>
-                      {meta.subtitle && <p className="text-xs text-black/50 mt-1 line-clamp-1 leading-snug">{meta.subtitle}</p>}
-                      <div className="flex flex-wrap gap-x-2.5 gap-y-1 mt-2 text-[11px] text-black/45">
-                        {meta.location && <span className="inline-flex items-center gap-1"><MapPin className="w-3 h-3" />{meta.location}</span>}
-                        {meta.marketPosition && <span className="font-semibold text-black/55">{meta.marketPosition}</span>}
-                        {meta.ownership.map((label) => <span key={label}>{label}</span>)}
-                        {meta.exclusiveFocus && <span className="text-[#144fd9] font-semibold">Democratic &amp; Progressive Only</span>}
-                      </div>
-                      {mode === "organization" && (entry.provider.marketplace_last_confirmed_at || entry.provider.marketplace_last_updated_at) && <div className="mt-1.5 flex flex-wrap gap-x-3 gap-y-1 text-[10px] text-black/45">
-                        {entry.provider.marketplace_last_confirmed_at && <span>Last confirmed {new Date(entry.provider.marketplace_last_confirmed_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
-                        {entry.provider.marketplace_last_updated_at && <span>Last updated {new Date(entry.provider.marketplace_last_updated_at).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}</span>}
-                      </div>}
-                    </div>
-
-                    {mode === "organization" && (trust.recommendation_count > 0 || trust.verified_count > 0) && <div className="mt-3 rounded-lg border border-[#dcebdc] bg-[#f4fbf3] px-3 py-2 flex flex-wrap gap-x-3 gap-y-1 text-[11px] text-[#315d31]">
-                      {trust.recommendation_count > 0 && <span className="inline-flex items-center gap-1 font-semibold"><HeartHandshake className="w-3 h-3" /> {trust.recommendation_count} recommendation{trust.recommendation_count !== 1 ? "s" : ""}</span>}
-                      {trust.verified_count > 0 && <span className="inline-flex items-center gap-1"><BadgeCheck className="w-3 h-3" /> {trust.verified_count} verified</span>}
-                      {trust.repeat_relationship_count > 0 && <span className="inline-flex items-center gap-1"><Repeat2 className="w-3 h-3" /> {trust.repeat_relationship_count} repeat</span>}
-                      {trust.reference_available_count > 0 && <span className="inline-flex items-center gap-1"><UserRoundCheck className="w-3 h-3" /> {trust.reference_available_count} reference{trust.reference_available_count !== 1 ? "s" : ""}</span>}
-                    </div>}
-
-                    <div className="mt-2.5">
-                      <p className="text-[11px] leading-snug text-black/70 line-clamp-2">
-                        <span className="font-semibold text-black/40">Services: </span>
-                        {visibleServices.map((service) => service.title).join(" · ")}
-                        {entry.matchingServices.length > visibleServices.length ? ` · +${entry.matchingServices.length - visibleServices.length} more` : ""}
-                      </p>
-                    </div>
-
-                    <div className="mt-auto pt-3.5 space-y-2">
-                      <div className="flex gap-2">
-                        <Link to={meta.profileUrl} className="flex-1"><Button variant="outline" className="w-full rounded-full h-8 text-xs">View Provider <ChevronRight className="w-3.5 h-3.5 ml-1" /></Button></Link>
-                        {mode === "organization" && confirmed && firstService?.public_contact_allowed !== false && firstService?.request_quote_enabled !== false && <Button onClick={() => setSelectedIntro({ vendor: meta.vendor, service: firstService })} className="flex-1 rounded-full h-8 text-xs bg-black text-white hover:bg-black/80"><MessageSquare className="w-3.5 h-3.5 mr-1" /> Request Intro</Button>}
-                      </div>
-                      {(mode === "organization" || mode === "technology_product") && <div className="grid grid-cols-2 gap-2">
-                        <button type="button" onClick={() => toggleShortlist(entry.key)} className={`rounded-full border px-2 py-1.5 text-[11px] font-semibold transition-all ${savedToShortlist ? "border-[#315d31] bg-[#f4fbf3] text-[#315d31]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Bookmark className="w-3 h-3 inline mr-1" />{savedToShortlist ? "Saved" : "Shortlist"}</button>
-                        <button type="button" onClick={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)} className={`rounded-full border px-2 py-1.5 text-[11px] font-semibold transition-all ${selectedForCompare ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]" : "border-black/10 text-black/55 hover:border-black/30"}`}><Scale className="w-3 h-3 inline mr-1" />{selectedForCompare ? "Selected" : compareList.length >= 4 ? "Limit reached" : "Compare"}</button>
-                      </div>}
-                    </div>
-                    <div className="mt-2 flex items-center justify-between gap-2">
-                      {!confirmed && mode === "organization" && <p className="text-[10px] text-black/40">Basic listing — not yet claimed.</p>}
-                      {meta.website && <a href={meta.website} target="_blank" rel="noopener noreferrer" className="text-[11px] text-black/45 hover:text-black inline-flex items-center gap-1 shrink-0 ml-auto">Website <ExternalLink className="w-3 h-3" /></a>}
-                    </div>
-                  </div>
-                </article>
+                <ProviderCard
+                  key={entry.key}
+                  entry={entry}
+                  mode={mode}
+                  meta={meta}
+                  trust={trust}
+                  confirmed={confirmed}
+                  accepting={accepting}
+                  compact={cardView === "compact"}
+                  visibleServices={entry.matchingServices.slice(0, cardView === "compact" ? 3 : 4)}
+                  categoryMap={categoryMap}
+                  tagMap={tagMap}
+                  serviceTags={serviceTags}
+                  savedToShortlist={savedToShortlist}
+                  selectedForCompare={selectedForCompare}
+                  compareListLength={compareList.length}
+                  onToggleShortlist={() => toggleShortlist(entry.key)}
+                  onToggleCompare={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)}
+                  onRequestIntro={(service) => setSelectedIntro({ vendor: meta.vendor, service })}
+                />
               );
             })}
           </div>
