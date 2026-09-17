@@ -66,11 +66,21 @@ export default function DirectoryNonprofits() {
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
 
   const { data: orgs = [], isLoading } = useQuery({
-    queryKey: ["nonprofits"],
+    queryKey: ["organizations-directory"],
     queryFn: () => base44.entities.Organization.filter({ 
       status: "approved",
-      org_type: { $in: ["nonprofit_advocacy", "party_committee", "pac_super_pac", "voter_education_registration", "labor_union"] }
-    }, "-created_date", 300),
+      org_type: { $in: [
+        "nonprofit_advocacy",
+        "party_committee",
+        "pac_super_pac",
+        "voter_education_registration",
+        "labor_union",
+        "candidate_campaign",
+        "ballot_measure",
+        "coalition_table",
+        "academic_institute"
+      ] }
+    }, "-created_date", 500),
   });
 
   const availableLocations = useMemo(() => {
@@ -350,7 +360,7 @@ export default function DirectoryNonprofits() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
             <Landmark className="w-4 h-4 text-[#12ccf7]" />
-            Nonprofits, PACs & Party Committees
+            Organization Directory
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
@@ -358,7 +368,7 @@ export default function DirectoryNonprofits() {
           </h1>
 
           <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-            Discover nonprofits, PACs, party committees, advocacy groups, and labor unions defending democracy and fighting for progressive values.
+            Discover nonprofits, advocacy groups, PACs, party committees, labor organizations, campaigns, ballot measures, coalitions, voter-engagement groups, and academic institutes.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -382,7 +392,7 @@ export default function DirectoryNonprofits() {
             type="text"
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
-            placeholder="Search nonprofits and advocacy organizations..."
+            placeholder="Search organizations by name, issue, type, or location..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
           {search && (
