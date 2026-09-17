@@ -38,12 +38,11 @@ const NAV_ITEMS = [
     ]
   },
   {
-    label: "Organizations",
+    label: "Directories",
     children: [
-      { label: "All Organizations", path: "/directory" },
-      { label: "Consultants & Vendors", path: "/DirectoryConsultants" },
-      { label: "Nonprofits, PACs & Committees", path: "/DirectoryNonprofits" },
-      { label: "Candidate Campaigns", path: "/DirectoryCampaigns" },
+      { label: "Directory Home", path: "/directory" },
+      { label: "Organizations", path: "/DirectoryNonprofits" },
+      { label: "Providers & Consultants", path: "/DirectoryConsultants" },
       { label: "Services Marketplace", path: "/ServicesHub" }
     ]
   },
