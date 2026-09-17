@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Building2, ShieldCheck, MapPin, ExternalLink, MessageSquare, BadgeCheck, Repeat2, UserRoundCheck, Scale, HeartHandshake, ChevronRight, Bookmark } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,40 @@ const PRICING_LABELS = {
   custom_proposal: "Custom Proposal",
   free: "Free",
   other: "Custom Pricing",
+};
+
+const TYPE_GRADIENTS = {
+  political_consulting: "linear-gradient(135deg, #8b5cf6, #7c3aed)",
+  tech_data_vendor: "linear-gradient(135deg, #3b82f6, #0891b2)",
+  creative_media_vendor: "linear-gradient(135deg, #ec4899, #e11d48)",
+  legal_compliance_accounting: "linear-gradient(135deg, #475569, #1e293b)",
+  fundraising_vendor: "linear-gradient(135deg, #10b981, #0d9488)",
+  field_organizing_vendor: "linear-gradient(135deg, #f97316, #d97706)",
+  training_coaching: "linear-gradient(135deg, #6366f1, #2563eb)",
+  other: "linear-gradient(135deg, #64748b, #334155)",
+};
+
+const ORG_TYPE_SHORT = {
+  political_consulting: "CONSULTING",
+  tech_data_vendor: "TECHNOLOGY",
+  creative_media_vendor: "CREATIVE",
+  legal_compliance_accounting: "LEGAL",
+  fundraising_vendor: "FUNDRAISING",
+  field_organizing_vendor: "FIELD",
+  training_coaching: "TRAINING",
+  other: "FIRM",
+};
+
+const getCoverGradient = (mode, org) => {
+  if (mode === "individual") return "linear-gradient(135deg, #f59e0b, #ea580c)";
+  if (mode === "technology_product") return "linear-gradient(135deg, #3b82f6, #0891b2)";
+  return TYPE_GRADIENTS[org?.org_type] || TYPE_GRADIENTS.other;
+};
+
+const getCoverLabel = (mode, org) => {
+  if (mode === "individual") return "FREELANCER";
+  if (mode === "technology_product") return "TECHNOLOGY";
+  return ORG_TYPE_SHORT[org?.org_type] || "FIRM";
 };
 
 /**
@@ -40,6 +74,7 @@ export default function ProviderCard({
   onToggleCompare,
   onRequestIntro,
 }) {
+  const [logoError, setLogoError] = useState(false);
   const firstService = visibleServices[0];
   const hasMoreServices = entry.matchingServices.length > visibleServices.length;
   const featured = entry.matchingServices.some((service) => service.featured);
@@ -69,16 +104,22 @@ export default function ProviderCard({
   if (compact) {
     return (
       <article className="bg-white border border-[#ded8cf] rounded-2xl overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
-        <div className="h-14 bg-[#ece6dc] relative overflow-hidden">
-          {mode === "organization" && entry.provider.cover_image && <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+        <div className="h-14 relative overflow-hidden">
+          {mode === "organization" && entry.provider.cover_image ? (
+            <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center" style={{ background: getCoverGradient(mode, entry.provider) }}>
+              <span className="text-white/20 text-xl font-black uppercase tracking-wider">{getCoverLabel(mode, entry.provider)}</span>
+            </div>
+          )}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
           {featured && <Badge className="absolute top-2.5 right-2.5 bg-white text-black border-0 text-[10px] px-2 py-0.5">Featured</Badge>}
         </div>
 
         <div className="px-4 pb-4 flex flex-col flex-1">
           <div className="flex items-center justify-between gap-2 -mt-5 relative z-10">
             <div className="w-11 h-11 rounded-xl bg-white border-2 border-white shadow overflow-hidden flex items-center justify-center shrink-0">
-              {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-5 h-5 text-black/20" />}
+              {meta.image && !logoError ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" onError={() => setLogoError(true)} /> : <span className="text-lg font-black text-slate-400 uppercase">{meta.name?.[0]}</span>}
             </div>
             {accepting ? <span className="text-[10px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2 py-0.5">Accepting Clients</span> : !confirmed ? <span className="text-[10px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2 py-0.5">GAIN Basic Listing</span> : null}
           </div>
@@ -137,16 +178,22 @@ export default function ProviderCard({
 
   return (
     <article className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
-      <div className="h-24 bg-[#ece6dc] relative overflow-hidden">
-        {mode === "organization" && entry.provider.cover_image && <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />}
-        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent" />
+      <div className="h-24 relative overflow-hidden">
+        {mode === "organization" && entry.provider.cover_image ? (
+          <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />
+        ) : (
+          <div className="w-full h-full flex items-center justify-center" style={{ background: getCoverGradient(mode, entry.provider) }}>
+            <span className="text-white/20 text-2xl font-black uppercase tracking-wider">{getCoverLabel(mode, entry.provider)}</span>
+          </div>
+        )}
+        <div className="absolute inset-0 bg-gradient-to-t from-black/20 to-transparent pointer-events-none" />
         {featured && <Badge className="absolute top-3 right-3 bg-white text-black border-0">Featured</Badge>}
       </div>
 
       <div className="p-6 pt-0 flex flex-col flex-1">
         <div className="flex items-end justify-between gap-3 -mt-8 relative z-10">
           <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center">
-            {meta.image ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" /> : <Building2 className="w-7 h-7 text-black/20" />}
+            {meta.image && !logoError ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" onError={() => setLogoError(true)} /> : <span className="text-2xl font-black text-slate-400 uppercase">{meta.name?.[0]}</span>}
           </div>
           {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2.5 py-1">GAIN Basic Listing</span> : null}
         </div>
