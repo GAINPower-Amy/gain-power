@@ -35,13 +35,32 @@ const ORG_TYPE_LABELS = {
   other: "Other",
 };
 
-const DEFAULT_COVER = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop";
+const TYPE_GRADIENTS = {
+  political_consulting: "linear-gradient(135deg, #8b5cf6, #7c3aed)",
+  tech_data_vendor: "linear-gradient(135deg, #3b82f6, #0891b2)",
+  creative_media_vendor: "linear-gradient(135deg, #ec4899, #e11d48)",
+  legal_compliance_accounting: "linear-gradient(135deg, #475569, #1e293b)",
+  fundraising_vendor: "linear-gradient(135deg, #10b981, #0d9488)",
+  field_organizing_vendor: "linear-gradient(135deg, #f97316, #d97706)",
+  training_coaching: "linear-gradient(135deg, #6366f1, #2563eb)",
+  nonprofit_advocacy: "linear-gradient(135deg, #14b8a6, #16a34a)",
+  party_committee: "linear-gradient(135deg, #2563eb, #4338ca)",
+  pac_super_pac: "linear-gradient(135deg, #ef4444, #f97316)",
+  voter_education_registration: "linear-gradient(135deg, #06b6d4, #2563eb)",
+  labor_union: "linear-gradient(135deg, #d97706, #b91c1c)",
+  candidate_campaign: "linear-gradient(135deg, #f43f5e, #ec4899)",
+  ballot_measure: "linear-gradient(135deg, #d946ef, #9333ea)",
+  coalition_table: "linear-gradient(135deg, #22c55e, #059669)",
+  academic_institute: "linear-gradient(135deg, #64748b, #1d4ed8)",
+  other: "linear-gradient(135deg, #64748b, #334155)",
+};
 
 export default function OrgCard({ org, showDonate = false, onTagClick }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [logoError, setLogoError] = useState(false);
 
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -154,7 +173,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
   const isBoosted = org.boosted_until && new Date(org.boosted_until) > new Date();
 
   return (
-    <div className={`group block bg-white border ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : 'border-slate-200'} rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative`}>
+    <div className={`group block bg-white border h-full ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : 'border-slate-200'} rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative`}>
       {user && (
         <div className="absolute top-3 left-3 z-20 flex gap-2">
           <DropdownMenu>
@@ -230,7 +249,13 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
       <Link to={`/org/${org.slug || org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
-          <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover" />
+          {org.cover_image ? (
+            <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <div className="w-full h-full flex items-center justify-center" style={{ background: TYPE_GRADIENTS[org.org_type] || TYPE_GRADIENTS.other }}>
+              <span className="text-white/20 text-3xl font-black uppercase tracking-wider">{ORG_TYPE_LABELS[org.org_type]?.split(" ")[0] || "ORG"}</span>
+            </div>
+          )}
           <div className="absolute top-3 right-3 flex gap-2">
             {org.membership_plan && org.membership_plan !== "none" && (
               <span className="text-[10px] font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
@@ -253,8 +278,8 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
         <div className="p-5 pt-0 relative">
           {/* Logo */}
           <div className={`w-16 h-16 rounded-xl border-[3px] border-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center ${org.logo ? "bg-white" : "bg-slate-100"}`}>
-            {org.logo ? (
-              <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
+            {org.logo && !logoError ? (
+              <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" onError={() => setLogoError(true)} />
             ) : (
               <span className="text-2xl font-black text-slate-400 uppercase">{org.org_name?.[0]}</span>
             )}
@@ -262,7 +287,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
           <div className="mt-4">
             <div className="flex items-center gap-1.5">
-              <h3 className="font-bold text-base text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-1">
+              <h3 className="font-bold text-base text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-2">
                 {org.org_name}
               </h3>
               {(org.is_verified || org.verification_status === 'verified') && <CheckCircle2 className="w-4 h-4 text-[#12ccf7] shrink-0" />}
