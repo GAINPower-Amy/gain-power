@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 async function awardBadge(base44, userEmail) {
   if (!userEmail) return false;
   const existing = await base44.asServiceRole.entities.Badge.filter({ user_email: userEmail, badge_name: 'Connector' });
@@ -29,6 +30,7 @@ async function awardBadge(base44, userEmail) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const payload = await req.json().catch(() => ({}));
     const connectionId = payload?.event?.entity_id || payload?.data?.id;
     if (!connectionId) return Response.json({ success: true, skipped: 'missing_connection_id' });

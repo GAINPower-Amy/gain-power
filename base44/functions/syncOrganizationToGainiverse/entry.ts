@@ -1,5 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
 
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 const BASE_ID = "appwfA65bXOqGK8Zl";
 const ORGS_TABLE = "tblile4GPUZmp8jMZ";
 function clean(v: unknown, max = 2000) { return typeof v === "string" ? v.trim().slice(0, max) : ""; }
@@ -14,6 +15,7 @@ async function airtable(base44: any, path: string, init: RequestInit = {}) {
 }
 export default async function(req: Request) {
   const base44 = createClientFromRequest(req);
+  if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
   try {
     const body = await req.json().catch(() => ({}));
     const orgId = clean(body.org_id, 200) || clean(body.data_id, 200);

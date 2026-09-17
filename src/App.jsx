@@ -64,6 +64,7 @@ import AdminGuides from './pages/AdminGuides';
 import AdminPosts from './pages/AdminPosts';
 import AdminJobs from './pages/AdminJobs';
 import AdminOrgFeeds from './pages/AdminOrgFeeds';
+import AdminFirmImport from './pages/AdminFirmImport';
 import AdminEmailTemplates from './pages/AdminEmailTemplates';
 import AdminTransactionalEmails from './pages/AdminTransactionalEmails';
 import DigitalMarketplace from './pages/DigitalMarketplace';
@@ -544,6 +545,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminOrgFeeds" element={
           <LayoutWrapper currentPageName="AdminOrgFeeds">
             <AdminOnly><AdminOrgFeeds /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminFirmImport" element={
+          <LayoutWrapper currentPageName="AdminFirmImport">
+            <AdminOnly><AdminFirmImport /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminEmailTemplates" element={

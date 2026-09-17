@@ -1,8 +1,10 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
+        if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
         const { event, data, old_data } = await req.json();
         const orderId = event?.entity_id || data?.id;
         if (!orderId) return Response.json({ skipped: true, reason: 'missing_order_id' });

@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 // Fires on ServiceInquiry create (entity automation). Notifies the org's
@@ -7,6 +8,7 @@ import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const body = await req.json();
     const event = body?.event;
     if (!event || event.type !== 'create') {

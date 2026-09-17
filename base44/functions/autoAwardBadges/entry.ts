@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 async function awardBadgeIfNotExists(base44, user_email, badge_name, badge_icon, category, description) {
   if (!user_email) return;
   const existing = await base44.asServiceRole.entities.Badge.filter({ user_email, badge_name });
@@ -19,6 +20,7 @@ async function awardBadgeIfNotExists(base44, user_email, badge_name, badge_icon,
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const payload = await req.json().catch(() => ({}));
     const entityName = payload?.event?.entity_name;
     const entityId = payload?.event?.entity_id || payload?.data?.id;

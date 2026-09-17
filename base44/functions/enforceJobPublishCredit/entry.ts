@@ -1,11 +1,13 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 // Entity automation on Job create/update.
 // Re-reads the canonical Job and uses an internal idempotency marker so forged or
 // replayed automation payloads cannot consume the same organization's credits repeatedly.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const payload = await req.json().catch(() => ({}));
     const jobId = payload?.event?.entity_id || payload?.data?.id;
     if (!jobId) return Response.json({ skipped: true, reason: 'missing_job_id' });

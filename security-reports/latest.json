@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-09-17T05:15:21.725Z",
+  "generated_at": "2026-09-17T12:24:29.570Z",
   "mode": "full",
-  "scanned_files": 693,
+  "scanned_files": 696,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1394,
+    "HIGH": 1397,
     "MEDIUM": 71,
     "LOW": 0
   },
@@ -194,70 +194,63 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 5,
+      "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 7,
+      "line": 8,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 7,
+      "line": 8,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 29,
+      "line": 31,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 34,
+      "line": 36,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 40,
+      "line": 42,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 43,
+      "line": 45,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 49,
+      "line": 51,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 54,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 59,
+      "line": 56,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -271,7 +264,14 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 67,
+      "line": 63,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/autoAwardBadges/entry.ts",
+      "line": 69,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -285,49 +285,49 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 13,
+      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 24,
+      "line": 26,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 32,
+      "line": 34,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 38,
+      "line": 40,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 38,
+      "line": 40,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 49,
+      "line": 51,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 49,
+      "line": 51,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -341,42 +341,42 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 5,
+      "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 7,
+      "line": 8,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 7,
+      "line": 8,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 16,
+      "line": 17,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 16,
+      "line": 17,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 37,
+      "line": 39,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -390,23 +390,9 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_EventRSVP/entry.ts",
-      "line": 5,
+      "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_EventRSVP/entry.ts",
-      "line": 7,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_EventRSVP/entry.ts",
-      "line": 7,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -425,28 +411,35 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_EventRSVP/entry.ts",
-      "line": 18,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
       "line": 9,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
+      "file": "base44/functions/badge_EventRSVP/entry.ts",
+      "line": 9,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_EventRSVP/entry.ts",
+      "line": 20,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "base44/functions/badge_LearningEnrollment/entry.ts",
-      "line": 12,
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
+      "line": 11,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -460,322 +453,329 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_LearningEnrollment/entry.ts",
+      "line": 16,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
+      "line": 16,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
+      "line": 17,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
+      "line": 17,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 6,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 8,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 8,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 9,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 9,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "line": 20,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 6,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 8,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 8,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 9,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 9,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 20,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_Referral/entry.ts",
+      "line": 24,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 6,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 8,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 8,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 9,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 9,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 20,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "line": 23,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 11,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
       "line": 14,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
-      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
-      "line": 15,
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 16,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 16,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 17,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
+      "line": 17,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/badgeProcessor/entry.ts",
       "line": 1,
       "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
       "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 5,
+      "file": "base44/functions/badgeProcessor/entry.ts",
+      "line": 19,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 7,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 7,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 8,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 8,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 18,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 5,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 7,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 7,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 8,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 8,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 18,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 22,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 5,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 7,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 7,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 8,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 8,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 18,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
+      "file": "base44/functions/badgeProcessor/entry.ts",
       "line": 21,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 9,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 12,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 14,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 14,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 15,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 15,
+      "file": "base44/functions/badgeProcessor/entry.ts",
+      "line": 21,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 18,
+      "line": 35,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 20,
+      "line": 40,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 20,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 33,
+      "line": 46,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 38,
+      "line": 49,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 44,
+      "line": 53,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 47,
+      "line": 56,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 51,
+      "line": 59,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 54,
+      "line": 62,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 57,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 60,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 64,
+      "line": 66,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -1377,91 +1377,91 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 13,
+      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 20,
+      "line": 22,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 20,
+      "line": 22,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 30,
+      "line": 32,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 35,
+      "line": 37,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 35,
+      "line": 37,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 40,
+      "line": 42,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 43,
+      "line": 45,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 43,
+      "line": 45,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 48,
+      "line": 50,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 48,
+      "line": 50,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 51,
+      "line": 53,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 51,
+      "line": 53,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -1595,6 +1595,13 @@
       "severity": "HIGH",
       "file": "base44/functions/extractDocxData/entry.ts",
       "line": 12,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/fetchProviderBrandAssets/entry.ts",
+      "line": 193,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -2371,35 +2378,35 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 12,
+      "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 21,
+      "line": 23,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 39,
+      "line": 41,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 55,
+      "line": 57,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 55,
+      "line": 57,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -2413,35 +2420,35 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 12,
+      "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 17,
+      "line": 19,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 45,
+      "line": 47,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 49,
+      "line": 51,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 49,
+      "line": 51,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -2532,336 +2539,336 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 12,
+      "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 16,
+      "line": 18,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 21,
+      "line": 23,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 35,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 41,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 41,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 12,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 16,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 30,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 36,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 36,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 13,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 17,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 27,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 34,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 34,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 10,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 15,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 15,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 22,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 22,
-      "message": "Update operation: verify ownership/org authorization and protected fields.",
-      "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 13,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 21,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 27,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 40,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 47,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 47,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
-      "line": 13,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
-      "line": 19,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
-      "line": 24,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
       "line": 37,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "file": "base44/functions/notifyEventRSVP/entry.ts",
       "line": 43,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "file": "base44/functions/notifyEventRSVP/entry.ts",
       "line": 43,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
       "line": 1,
       "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
       "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
+      "line": 14,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
+      "line": 18,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
+      "line": 32,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
+      "line": 38,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyJobApplication/entry.ts",
+      "line": 38,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
+      "line": 1,
+      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
+      "rule": "AUTOMATION_TRUST_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
+      "line": 19,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
+      "line": 29,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
+      "line": 36,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNewMessage/entry.ts",
+      "line": 36,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 1,
+      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
+      "rule": "AUTOMATION_TRUST_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 12,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 17,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 17,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 24,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyNominationApproved/entry.ts",
+      "line": 24,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 1,
+      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
+      "rule": "AUTOMATION_TRUST_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 15,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 23,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 29,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 42,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 49,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnComment/entry.ts",
+      "line": 49,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 15,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
       "line": 21,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 27,
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 26,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 28,
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 39,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 28,
-      "message": "Update operation: verify ownership/org authorization and protected fields.",
-      "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 34,
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 45,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 34,
+      "file": "base44/functions/notifyOnOrgContent/entry.ts",
+      "line": 45,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 52,
+      "line": 1,
+      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
+      "rule": "AUTOMATION_TRUST_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 17,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 52,
+      "line": 23,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 29,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 30,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 30,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 36,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 36,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 54,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyProposal/entry.ts",
+      "line": 54,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -2875,56 +2882,56 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 8,
+      "line": 10,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 28,
+      "line": 30,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 66,
+      "line": 68,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 79,
+      "line": 81,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 79,
+      "line": 81,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 90,
+      "line": 92,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 100,
+      "line": 102,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 100,
+      "line": 102,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -2938,49 +2945,49 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 20,
+      "line": 22,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 24,
+      "line": 26,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 27,
+      "line": 29,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 45,
+      "line": 47,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 45,
+      "line": 47,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 61,
+      "line": 63,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 61,
+      "line": 63,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -3015,28 +3022,21 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 10,
+      "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 16,
+      "line": 18,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 24,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 29,
+      "line": 26,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -3050,35 +3050,42 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 31,
+      "line": 33,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/onJobOrderCompleted/entry.ts",
+      "line": 33,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 42,
+      "line": 44,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 42,
+      "line": 44,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 47,
+      "line": 49,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 47,
+      "line": 49,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
@@ -3092,42 +3099,42 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 13,
+      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 27,
+      "line": 29,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 27,
+      "line": 29,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 31,
+      "line": 33,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 76,
+      "line": 78,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 76,
+      "line": 78,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
@@ -3141,77 +3148,77 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 10,
+      "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 16,
+      "line": 18,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 16,
+      "line": 18,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 25,
+      "line": 27,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 30,
+      "line": 32,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 36,
+      "line": 38,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 36,
+      "line": 38,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 45,
+      "line": 47,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 45,
+      "line": 47,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 55,
+      "line": 57,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 55,
+      "line": 57,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -3267,13 +3274,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/postToSlack/entry.ts",
-      "line": 11,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/postToSlack/entry.ts",
       "line": 13,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -3281,21 +3281,28 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/postToSlack/entry.ts",
-      "line": 67,
+      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/postToSlack/entry.ts",
-      "line": 71,
+      "line": 69,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/postToSlack/entry.ts",
-      "line": 76,
+      "line": 73,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/postToSlack/entry.ts",
+      "line": 78,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -3687,14 +3694,7 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 10,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 17,
+      "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -3708,21 +3708,28 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 19,
+      "line": 21,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAwardWinner/entry.ts",
+      "line": 21,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 26,
+      "line": 28,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 26,
+      "line": 28,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
@@ -4800,42 +4807,42 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 13,
+      "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 19,
+      "line": 21,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 99,
+      "line": 101,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 104,
+      "line": 106,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 110,
+      "line": 112,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 110,
+      "line": 112,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -4926,14 +4933,14 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/sendSubstackJobDraft/entry.ts",
-      "line": 11,
+      "line": 13,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendSubstackJobDraft/entry.ts",
-      "line": 58,
+      "line": 60,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -5885,14 +5892,14 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/syncMemberProfileToGainiverse/entry.ts",
-      "line": 20,
+      "line": 21,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncMemberProfileToGainiverse/entry.ts",
-      "line": 38,
+      "line": 40,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -5906,14 +5913,14 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/syncOrganizationToGainiverse/entry.ts",
-      "line": 8,
+      "line": 9,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncOrganizationToGainiverse/entry.ts",
-      "line": 21,
+      "line": 23,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -7757,6 +7764,20 @@
       "line": 37,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminFirmImport.jsx",
+      "line": 154,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminFirmImport.jsx",
+      "line": 178,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -9896,7 +9917,7 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/sendSubstackJobDraft/entry.ts",
-      "line": 16,
+      "line": 18,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },

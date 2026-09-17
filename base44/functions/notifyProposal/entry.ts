@@ -1,9 +1,11 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
 
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const { event, data } = await req.json();
 
     if (event.type !== 'create') {
