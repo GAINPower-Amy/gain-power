@@ -210,7 +210,7 @@ export default async function(req) {
       orgs = [org];
     } else {
       // Platform-wide sync is privileged: require a GAIN admin or explicit system key.
-      const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+      const systemKey = null; // scheduled runs authenticate as an admin session
       const suppliedKey = req.headers.get('x-gain-system-key');
       const isAdmin = user?.role === 'admin';
       const isSystem = !!systemKey && suppliedKey === systemKey;

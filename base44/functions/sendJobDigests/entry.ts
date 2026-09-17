@@ -36,7 +36,7 @@ Deno.serve(async (req) => {
       period = "weekly";
     }
 
-    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const systemKey = null; // scheduled runs authenticate as an admin session
     const suppliedKey = req.headers.get('x-gain-system-key');
     let user = null;
     try { user = await base44.auth.me(); } catch (_) {}

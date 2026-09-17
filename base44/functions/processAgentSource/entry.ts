@@ -26,7 +26,7 @@ function listStrings(value: unknown, allowed?: string[]) {
 }
 
 async function authorized(req: Request, base44: any, body: any) {
-  const expected = Deno.env.get("AGENT_INGEST_KEY") || "";
+  const expected = ""; // external intake authenticates as an admin session
   const supplied = clean(body?.system_key, 1000) || req.headers.get("x-gain-agent-key") || "";
   if (expected && supplied && secretsMatch(supplied, expected)) return true;
   try {

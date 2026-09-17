@@ -10,7 +10,7 @@ const daysSince = (iso: string, now: Date) => Math.max(0, Math.floor((now.getTim
 export default async function(req: Request) {
   try {
     const base44 = createClientFromRequest(req);
-    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const systemKey = null; // scheduled runs authenticate as an admin session
     const suppliedKey = req.headers.get('x-gain-system-key');
     let user: any = null;
     try { user = await base44.auth.me(); } catch (_) {}

@@ -63,8 +63,8 @@ Deno.serve(async (req) => {
         quantity: 1
       }],
       mode: 'subscription',
-      success_url: `${Deno.env.get('BASE44_APP_URL')}/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${Deno.env.get('BASE44_APP_URL')}/OrgMembershipUpgrade?org_id=${orgId}`,
+      success_url: `https://gain-org-link.base44.app/CheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `https://gain-org-link.base44.app/OrgMembershipUpgrade?org_id=${orgId}`,
       customer_email: user.email,
       subscription_data: {
         metadata: {

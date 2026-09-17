@@ -9,7 +9,7 @@ Deno.serve(async (req) => {
     const org_id = body.org_id || body.event?.entity_id;
     if (!org_id) return Response.json({ error: 'org_id is required' }, { status: 400 });
 
-    const systemKey = Deno.env.get('SYSTEM_FUNCTION_KEY');
+    const systemKey = null; // scheduled runs authenticate as an admin session
     const suppliedKey = req.headers.get('x-gain-system-key');
     let user = null;
     try { user = await base44.auth.me(); } catch (_) {}

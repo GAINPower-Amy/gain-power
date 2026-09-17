@@ -29,7 +29,7 @@ function stringList(value: unknown, maxItems = 50, maxLength = 300) {
 }
 
 async function authorized(req: Request, base44: any) {
-  const expected = Deno.env.get("AGENT_INGEST_KEY") || "";
+  const expected = ""; // external intake authenticates as an admin session
   const supplied = req.headers.get("x-gain-agent-key") || "";
   if (expected && supplied && secretsMatch(supplied, expected)) return true;
   try {
