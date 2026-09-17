@@ -324,7 +324,7 @@ const AuthenticatedApp = () => {
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/ConsultantCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
-        <Route path="/ConsultantsHub" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
+        
         <Route path="/OrgsHub" element={<LayoutWrapper currentPageName="OrgsHub"><OrgsHub /></LayoutWrapper>} />
         <Route path="/CommunityHub" element={<LayoutWrapper currentPageName="CommunityHub"><CommunityHub /></LayoutWrapper>} />
         <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
