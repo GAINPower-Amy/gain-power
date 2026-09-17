@@ -4,22 +4,20 @@ import { Monitor, Calendar, Users, Store, Sprout, UsersRound, Award, Mail, Arrow
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 
-function Path({ color, icon: Icon, tag, title, children, cta, to }) {
+function GridPath({ color, icon: Icon, tag, title, children, cta, to, external }) {
+  const CtaTag = external ? "a" : Link;
+  const ctaProps = external ? { href: to, target: "_blank", rel: "noopener noreferrer" } : { to };
   return (
-    <div className={`border border-black/8 rounded-2xl p-6 md:p-8 bg-gradient-to-br from-[${color}]/5 to-transparent flex flex-col md:flex-row md:items-center gap-5 justify-between`}>
-      <div>
-        <div className="flex items-center gap-2 mb-2">
-          <Icon className="w-4 h-4" style={{ color }} />
-          <span className="text-xs font-semibold uppercase tracking-wide" style={{ color }}>{tag}</span>
-        </div>
-        <h3 className="text-xl font-bold tracking-tight">{title}</h3>
-        <p className="text-black/50 mt-2 max-w-xl leading-relaxed">{children}</p>
+    <div className="border border-black/8 rounded-2xl p-6 h-full flex flex-col">
+      <div className="flex items-center gap-2 mb-2">
+        <Icon className="w-4 h-4" style={{ color }} />
+        <span className="text-xs font-semibold uppercase tracking-wide" style={{ color }}>{tag}</span>
       </div>
-      <Link to={to} className="shrink-0">
-        <Button variant="outline" className="rounded-full px-6 border-black/15 hover:bg-black/5">
-          {cta} <ArrowRight className="w-4 h-4 ml-1" />
-        </Button>
-      </Link>
+      <h3 className="text-lg font-bold tracking-tight">{title}</h3>
+      <p className="text-black/50 mt-2 leading-relaxed text-sm flex-1">{children}</p>
+      <CtaTag {...ctaProps} className="inline-flex items-center gap-1 mt-4 text-sm font-semibold hover:underline underline-offset-4" style={{ color }}>
+        {cta} <ArrowRight className="w-3.5 h-3.5" />
+      </CtaTag>
     </div>
   );
 }
@@ -62,33 +60,42 @@ export default function WaysToEngage() {
         </Link>
       </div>
 
-      {/* Ongoing paths */}
-      <div className="mb-3">
+      {/* Ongoing paths — grid, modeled on Democracy University's Get Involved page */}
+      <div className="mb-4">
         <h2 className="text-xl font-bold tracking-tight">Ongoing ways to help</h2>
         <p className="text-black/50 mt-1">
           Set your own pace. Most of these take a couple of hours a month, and if nobody signs up, you've lost nothing.
         </p>
       </div>
 
-      <div className="flex flex-col gap-4 mb-8">
-        <Path color="#48f1d0" icon={Users} tag="Career advising" title="Hold your own office hours" cta="Set up a profile" to="/OfficeHours">
-          Set a recurring time on your own calendar through the GAIN Power or Democracy University career hub.
-          Say what you're good at advising on — a state, a skill, a sector — so we match you with people who actually need that.
-        </Path>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-8">
+        <GridPath
+          color="#48f1d0"
+          icon={Users}
+          tag="Career advising"
+          title="Train or advise through Democracy University"
+          cta="Apply to train"
+          to="https://democracy.university/become-a-trainer"
+          external
+        >
+          Career and skills coaching runs through Democracy University's trainer program — say what
+          you're good at advising on, and set your own hours.
+        </GridPath>
 
-        <Path color="#144fd9" icon={Store} tag="Consultant Trust" title="Beta test the political marketplace" cta="Request access" to="/ConsultantsHub">
-          We're close to launching a marketplace connecting campaigns with vetted consultants. Get early access
-          under NDA, and help shape it — bugs, big ideas, all of it welcome.
-        </Path>
+        <GridPath color="#144fd9" icon={Store} tag="Consultant Trust" title="Beta test the political marketplace" cta="Request access" to="/ConsultantsHub">
+          We're close to launching a marketplace connecting campaigns with vetted consultants. Get early
+          access under NDA, and help shape it — bugs, big ideas, all of it welcome.
+        </GridPath>
 
-        <Path color="#00bf63" icon={Sprout} tag="RootsCamp" title="Join a regional organizing event" cta="See dates" to="/ProgramRootsCamp">
-          Six events this Nov–Jan, plus a national gathering in Virginia. Sign up to attend, lead a session, or help plan.
-        </Path>
+        <GridPath color="#00bf63" icon={Sprout} tag="RootsCamp" title="Join a regional organizing event" cta="See dates" to="/ProgramRootsCamp">
+          Six events this Nov–Jan, plus a national gathering in Virginia. Sign up to attend, lead a
+          session, or help plan.
+        </GridPath>
 
-        <Path color="#12ccf7" icon={UsersRound} tag="Working groups" title="Bring your ideas to a specific initiative" cta="Pick a group" to="/People">
-          Talent pipeline, Democracy Spaces, cross-sector coordination, fundraising strategy, and more — join the
-          group closest to what you already know.
-        </Path>
+        <GridPath color="#12ccf7" icon={UsersRound} tag="Working groups" title="Bring your ideas to a specific initiative" cta="Pick a group" to="/People">
+          Talent pipeline, Democracy Spaces, cross-sector coordination, fundraising strategy, and more —
+          join the group closest to what you already know.
+        </GridPath>
       </div>
 
       {/* Honorary Advisory */}
@@ -100,7 +107,9 @@ export default function WaysToEngage() {
         <p className="text-black/60 max-w-2xl leading-relaxed">
           If your time is limited but your name and credibility would help — the Honorary Advisory Committee is
           built for that. It's a light-touch role: no meetings required, no minimum hours. If this is the right
-          fit for you, reach out and we'll follow up directly rather than adding you to a general list.
+          fit for you, reach out and we'll follow up directly rather than adding you to a general list. (Note:
+          this is separate from Democracy University's own Advisory Council, which covers curriculum and
+          operations rather than career advising.)
         </p>
         <Link to="/HonoraryCouncil" className="inline-block mt-4 text-sm font-semibold text-black/70 hover:text-black underline underline-offset-4">
           Learn about the Honorary Advisory Committee →
