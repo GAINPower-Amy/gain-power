@@ -224,7 +224,13 @@ export default function DirectoryConsultants() {
     if (ownershipActive) result = result.filter((o) => o.claim_status === "approved");
     if (progressiveClientsOnly) result = result.filter((o) => o.progressive_clients_only);
     if (womenOwned) result = result.filter((o) => o.women_owned);
-    if (bipocOwned) result = result.filter((o) => o.bipoc_owned);
+    if (bipocOwned) result = result.filter((o) =>
+      o.black_owned ||
+      o.latino_owned ||
+      o.aapi_owned ||
+      o.indigenous_owned ||
+      o.majority_minority_owned
+    );
     if (unionizedWorkforce) result = result.filter((o) => o.unionized_workforce || o.values_union_friendly);
 
     if (selectedTargetConstituencies.length > 0) result = result.filter((o) => selectedTargetConstituencies.some((val) => Array.isArray(o.target_constituencies) && o.target_constituencies.includes(val)));
@@ -342,7 +348,7 @@ export default function DirectoryConsultants() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
             <Scale className="w-4 h-4 text-[#12ccf7]" />
-            Consultant &amp; Vendor Directory
+            Providers &amp; Consultants
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
@@ -350,13 +356,13 @@ export default function DirectoryConsultants() {
           </h1>
           
           <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-            Discover trusted consultants, firms, technology, products, and services for campaigns, advocacy organizations, unions, and progressive institutions.
+            Browse consultants, firms, technology providers, fundraising platforms, printers, merchandise vendors, and other campaign or advocacy suppliers. Listings describe providers; they are not endorsements or ratings by GAIN Power.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link to={createPageUrl("WhyListYourOrg")}>
               <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto shadow-[0_0_20px_rgba(18,204,247,0.3)]">
-                List Your Firm
+                List Your Business
               </Button>
             </Link>
             <Button onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
