@@ -1,6 +1,6 @@
 # GAIN Security Sentinel
 
-Generated: 2026-09-17T05:13:04.128Z
+Generated: 2026-09-17T05:15:21.725Z
 
 Mode: full
 
@@ -670,9 +670,9 @@ Scanned files: 693
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:31` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendExpiryReminder/entry.ts:82` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:98` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:75` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sendInstantJobAlerts/entry.ts:111` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendInterviewEmail/entry.ts:25` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.

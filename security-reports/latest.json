@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-17T05:13:04.128Z",
+  "generated_at": "2026-09-17T05:15:21.725Z",
   "mode": "full",
   "scanned_files": 693,
   "counts": {
@@ -4625,21 +4625,21 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/sendInstantJobAlerts/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
-      "line": 62,
+      "line": 52,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/sendInstantJobAlerts/entry.ts",
-      "line": 98,
+      "line": 75,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
+      "line": 111,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
