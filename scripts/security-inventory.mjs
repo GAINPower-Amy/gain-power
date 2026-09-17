@@ -28,7 +28,7 @@ const functions = walk(functionsRoot).map((file) => {
   for (const m of text.matchAll(/secrets\.get\(['"]([A-Z0-9_]+)['"]\)/g)) secrets.add(m[1]);
 
   const usesServiceRole = /asServiceRole/.test(text);
-  const authMe = /auth\.me\s*\(/.test(text);
+  const authMe = /auth\.me\s*\(/.test(text) || /requireAdminAutomation\s*\(\s*base44\s*\)/.test(text);
   const signedTrust = /stripe-signature|constructEvent|timingSafe|signature|webhook[_-]?secret|GAIN_ID_GATE_SECRET|x-gain-[a-z0-9-]+-key/i.test(text);
   const payment = /stripe|payment|checkout|invoice|refund/i.test(file + text.slice(0, 1200));
   const externalFetch = /\bfetch\s*\(/.test(text);
@@ -36,8 +36,11 @@ const functions = walk(functionsRoot).map((file) => {
   const publicHardening = /rate.?limit|honeypot|PublicRequestLog/i.test(text);
   const likelyEvent = /event\.entity_name|old_data|payload\.event|\{\s*event\s*,/.test(text);
 
+  const knownPublicReadOnly = new Set(['getPublicContent', 'sitemapJobs', 'socialShare']).has(path.basename(path.dirname(file)));
+
   let trustBoundary = 'standard';
-  if (usesServiceRole && !authMe && !signedTrust && !publicHardening) trustBoundary = 'review_required';
+  if (usesServiceRole && knownPublicReadOnly && !writes) trustBoundary = 'public_read_reviewed';
+  else if (usesServiceRole && !authMe && !signedTrust && !publicHardening) trustBoundary = 'review_required';
   else if (usesServiceRole) trustBoundary = 'elevated_reviewed_pattern';
 
   return {

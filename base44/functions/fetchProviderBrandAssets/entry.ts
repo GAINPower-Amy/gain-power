@@ -113,7 +113,7 @@ function readLogoImageTag(html, base) {
   return null;
 }
 
-const IMAGE_SKIP = /(logo|icon|favicon|sprite|avatar|placeholder|spinner|loader)/i;
+const IMAGE_SKIP = /(logo|icon|favicon|sprite|avatar|placeholder|spinner|loader|pixel|beacon|track)/i;
 
 function widthHint(value) {
   const match =
@@ -133,21 +133,25 @@ function collectWideImages(html, base) {
     if (!found.has(url) || width > found.get(url)) found.set(url, width);
   };
 
-  const tagRe = /<img\b[^>]*>/gi;
   let match;
-  while ((match = tagRe.exec(html))) {
-    const tag = match[0];
-    const src = (tag.match(/\bsrc\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
-    const srcset = (tag.match(/\bsrcset\s*=\s*["']([^"']+)["']/i) || [])[1] || '';
-    const widest = srcset.split(',').reduce((best, part) => Math.max(best, widthHint(part)), 0);
-    add(src, widest);
+  const attrRe = /(?:src|data-src|data-image|srcset|content)=["']([^"']+)["']/gi;
+  while ((match = attrRe.exec(html))) {
+    for (const part of match[1].split(',')) {
+      const candidate = part.trim().split(/\s+/)[0];
+      if (candidate) add(candidate, widthHint(part));
+    }
   }
 
   const styleRe = /url\((['"]?)([^'")]+)\1\)/gi;
   while ((match = styleRe.exec(html))) add(match[2], 0);
 
+  // Image URLs anywhere on the page — lazy-load manifests and embedded JSON keep
+  // the real hero images out of the visible markup.
+  const urlRe = /https?:\/\/[^"'\\\s)]+?\.(?:png|jpe?g|webp)(?:\?[^"'\\\s)]*)?/gi;
+  while ((match = urlRe.exec(html))) add(match[0], 0);
+
   return [...found.entries()]
-    .filter(([url, width]) => width >= 600 && !IMAGE_SKIP.test(url.split('?')[0]))
+    .filter(([, width]) => width >= 400)
     .sort((a, b) => b[1] - a[1]);
 }
 
