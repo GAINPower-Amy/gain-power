@@ -206,7 +206,8 @@ const PUBLIC_PAGE_KEYS = new Set([
   "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
   "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
-  "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines"
+  "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines",
+  "GetInvolved"
 ]);
 
 const PUBLIC_PATHS = new Set([
@@ -215,7 +216,7 @@ const PUBLIC_PATHS = new Set([
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
-  '/code-of-conduct', '/nda'
+  '/code-of-conduct', '/nda', '/getinvolved'
 ]);
 
 const isPublicRoute = (pathname) => {
@@ -284,6 +285,8 @@ const AuthenticatedApp = () => {
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
       <Route path="/WhyListYourOrg" element={<Navigate to="/why-list-your-org" replace />} />
+      <Route path="/getinvolved" element={<LayoutWrapper currentPageName="GetInvolved"><Pages.GetInvolved /></LayoutWrapper>} />
+      <Route path="/GetInvolved" element={<Navigate to="/getinvolved" replace />} />
       <Route path="/testimonials" element={<SubmitTestimonial />} />
       <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
