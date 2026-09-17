@@ -42,7 +42,7 @@ const NAV_ITEMS = [
     children: [
       { label: "Directory Home", path: "/directory" },
       { label: "Nonprofits & Political Groups", path: "/DirectoryNonprofits" },
-      { label: "Firms, Freelancers & Vendors", path: "/DirectoryConsultants" },
+      { label: "Firms & Freelancers", path: "/DirectoryConsultants" },
       { label: "Services Marketplace", path: "/ServicesHub" }
     ]
   },
