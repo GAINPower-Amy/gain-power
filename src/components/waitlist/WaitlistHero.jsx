@@ -33,7 +33,13 @@ export default function WaitlistHero() {
   const [loading, setLoading] = useState(false);
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
-  const [form, setForm] = useState({ first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false, agreed_to_code_of_conduct: false });
+  const [form, setForm] = useState(() => {
+    // Pre-fill bypass code from URL param (e.g. /waitlist?code=ADVISOR50)
+    const params = new URLSearchParams(window.location.search);
+    const code = params.get("code") || params.get("ref") || "";
+    if (code) localStorage.setItem("gainpower_bypass_code", code);
+    return { first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false, agreed_to_code_of_conduct: false, referred_by: code };
+  });
 
   const setField = (key, value) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -66,6 +72,7 @@ export default function WaitlistHero() {
           agreed_to_nda: form.agreed_to_nda,
           agreed_to_code_of_conduct: form.agreed_to_code_of_conduct,
           why_join: "Joined from the waitlist landing page",
+          referred_by: form.referred_by || "",
         },
         honeypot: "",
       });
@@ -244,6 +251,12 @@ export default function WaitlistHero() {
               value={form.state}
               onChange={(e) => setField("state", e.target.value)}
               placeholder="State (e.g. NY, CA, TX)"
+              className={INPUT}
+            />
+            <input
+              value={form.referred_by}
+              onChange={(e) => setField("referred_by", e.target.value)}
+              placeholder="Access code (if you have one)"
               className={INPUT}
             />
             <label className="flex items-start gap-3 cursor-pointer select-none">
