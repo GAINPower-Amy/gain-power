@@ -67,19 +67,25 @@ export default function DirectoryConsultants() {
 
   const { data: orgs = [], isLoading } = useQuery({
     queryKey: ["consultants"],
-    queryFn: () => base44.entities.Organization.filter({ 
-      status: "approved",
-      org_type: { $in: [
-        "political_consulting",
-        "tech_data_vendor",
-        "creative_media_vendor",
-        "legal_compliance_accounting",
-        "fundraising_vendor",
-        "field_organizing_vendor",
-        "training_coaching",
-        "other"
-      ]}
-    }, "-created_date", 300),
+    queryFn: async () => {
+      const rows = await base44.entities.Organization.filter({
+        status: "approved",
+        org_type: { $in: [
+          "political_consulting",
+          "tech_data_vendor",
+          "creative_media_vendor",
+          "legal_compliance_accounting",
+          "fundraising_vendor",
+          "field_organizing_vendor",
+          "training_coaching",
+          "other"
+        ]}
+      }, "-created_date", 500);
+
+      // "other" is intentionally conservative: it belongs in the provider
+      // marketplace only when the record explicitly opted into marketplace use.
+      return rows.filter((org) => org.org_type !== "other" || org.join_marketplace === true);
+    },
   });
 
   const availableSpecialties = [
@@ -137,7 +143,8 @@ export default function DirectoryConsultants() {
   const availableOrgValues = useMemo(() => getOptions("org_values"), [orgs]);
   const availableTrainingFocus = useMemo(() => getOptions("training_focus"), [orgs]);
   const availableLanguagesServed = useMemo(() => getOptions("languages_served"), [orgs]);
-  const availableHiringStatuses = useMemo(() => getOptions("hiring_status", false), [orgs]);
+  // Hiring discovery belongs to the Jobs layer. Do not expose the legacy
+  // organization-level hiring_status (especially "unknown") as a provider filter.
   // This directory is for consultants, vendors, and technology only.
   // Nonprofits, party committees, PACs, labor unions, campaigns, and ballot
   // measures live in the other directory (DirectoryNonprofits).
@@ -401,8 +408,7 @@ export default function DirectoryConsultants() {
           orgValues={availableOrgValues}
           trainingFocus={availableTrainingFocus}
           languagesServed={availableLanguagesServed}
-          hiringStatuses={availableHiringStatuses}
-          
+
           selectedOrgTypes={selectedOrgTypes}
           selectedTargetConstituencies={selectedTargetConstituencies}
           selectedProgramTacticFocus={selectedProgramTacticFocus}
@@ -410,7 +416,6 @@ export default function DirectoryConsultants() {
           selectedOrgValues={selectedOrgValues}
           selectedTrainingFocus={selectedTrainingFocus}
           selectedLanguagesServed={selectedLanguagesServed}
-          selectedHiringStatuses={selectedHiringStatuses}
 
           showPoliticalFilters={false}
           offersFellowships={offersFellowships}
@@ -422,9 +427,6 @@ export default function DirectoryConsultants() {
           onOrgValueChange={toggleOrgValue}
           onTrainingFocusChange={toggleTrainingFocus}
           onLanguageServedChange={toggleLanguageServed}
-          onHiringStatusChange={toggleHiringStatus}
-          
-
           onOffersFellowshipsChange={setOffersFellowships}
 
           sizes={[]}
