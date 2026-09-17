@@ -31,7 +31,7 @@ assert('Member gain_id is admin-write only', memberProfile.properties.gain_id?.r
 assert('OrgMembership gain_id is admin-write only', orgMembership.properties.gain_id?.rls?.write?.user_condition?.role === 'admin', 'OrgMembership.gain_id is not admin-write only');
 assert('OrgMembership auth_user_ids is admin-write only', orgMembership.properties.auth_user_ids?.rls?.write?.user_condition?.role === 'admin', 'OrgMembership.auth_user_ids is not admin-write only');
 
-const systemProtectedFunctions = [
+const automationProtectedFunctions = [
   'weeklyDigest',
   'sendJobDigests',
   'sendInstantJobAlerts',
@@ -42,10 +42,20 @@ const systemProtectedFunctions = [
   'inviteOrgManager',
   'syncOrgJobs',
 ];
-for (const name of systemProtectedFunctions) {
+for (const name of automationProtectedFunctions) {
   const source = read(`base44/functions/${name}/entry.ts`);
-  assert(`${name} requires explicit system authorization`, source.includes("SYSTEM_FUNCTION_KEY") && source.includes("x-gain-system-key"), 'missing explicit system-key boundary');
+  // Base44 scheduled/entity automations execute as the user who created the
+  // automation. Privileged automations therefore must resolve auth.me() and
+  // explicitly require/admin-check that authenticated automation identity.
+  assert(
+    `${name} requires authenticated admin automation authorization`,
+    source.includes('auth.me()') && /role\s*(?:===|!==)\s*['"]admin['"]/.test(source),
+    'missing authenticated admin automation boundary'
+  );
 }
+
+const instantAlerts = read('base44/functions/sendInstantJobAlerts/entry.ts');
+assert('Instant job alerts reload canonical Job', instantAlerts.includes('entities.Job.get(entityId)') && !instantAlerts.includes('const job = data'), 'instant job alert hook trusts caller-supplied Job data');
 
 const publicContent = read('base44/functions/getPublicContent/entry.ts');
 assert('Public Organization service-role read uses allowlist', publicContent.includes('PUBLIC_ORG_FIELDS') && publicContent.includes("entity === 'Organization'"), 'public organization projection is not allowlisted');
