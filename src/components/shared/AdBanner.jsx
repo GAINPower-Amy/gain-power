@@ -34,10 +34,27 @@ export default function AdBanner({ placement, className = "" }) {
 
   if (!ad) return null;
 
+  const isPlaceholder =
+    ad.link_url?.includes("example.com") ||
+    ad.title?.toLowerCase().includes("placeholder") ||
+    ad.partner_name?.toLowerCase().includes("placeholder");
+
   const handleClick = () => {
     base44.entities.Advertisement.update(ad.id, { clicks: (ad.clicks || 0) + 1 }).catch(() => {});
     window.open(ad.link_url, "_blank", "noopener,noreferrer");
   };
+
+  if (isPlaceholder) {
+    return (
+      <div className={`rounded-xl border-2 border-dashed border-amber-400 bg-amber-50 text-amber-900 flex items-center justify-center p-6 text-center ${className}`}>
+        <div>
+          <div className="text-[10px] font-black uppercase tracking-[0.2em] mb-2">Temporary Placeholder</div>
+          <div className="text-sm font-bold">Directory ad space — not live content</div>
+          <div className="text-xs mt-2 opacity-70">Replace or remove before production.</div>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <div 
