@@ -85,6 +85,7 @@ import MemberPerks from './pages/MemberPerks';
 import RFPCreate from './pages/RFPCreate';
 import RFPDetail from './pages/RFPDetail';
 import Deck from './pages/Deck';
+import WaysToEngage from './pages/WaysToEngage';
 
 import __Layout from './Layout.jsx';
 
@@ -128,6 +129,7 @@ export const PAGES = {
     "RFPCreate": RFPCreate,
     "RFPDetail": RFPDetail,
     "Deck": Deck,
+    "WaysToEngage": WaysToEngage,
 }
 
 export const pagesConfig = {
