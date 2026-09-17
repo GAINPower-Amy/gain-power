@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-09-13T09:02:41.593Z",
+  "generated_at": "2026-09-17T05:13:04.128Z",
   "mode": "full",
-  "scanned_files": 691,
+  "scanned_files": 693,
   "counts": {
     "CRITICAL": 0,
     "HIGH": 1394,
-    "MEDIUM": 89,
+    "MEDIUM": 71,
     "LOW": 0
   },
   "findings": [
@@ -789,63 +789,63 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutBoostCredits/entry.ts",
-      "line": 30,
+      "line": 32,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutBoostCredits/entry.ts",
-      "line": 50,
+      "line": 52,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutBoostCredits/entry.ts",
-      "line": 53,
+      "line": 55,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutDigitalResource/entry.ts",
-      "line": 20,
+      "line": 22,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutDigitalResource/entry.ts",
-      "line": 41,
+      "line": 43,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutEventTicket/entry.ts",
-      "line": 15,
+      "line": 18,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutEventTicket/entry.ts",
-      "line": 16,
+      "line": 19,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutEventTicket/entry.ts",
-      "line": 34,
+      "line": 37,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutEventTicket/entry.ts",
-      "line": 58,
+      "line": 61,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
@@ -915,28 +915,28 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutGig/entry.ts",
-      "line": 21,
+      "line": 24,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutGig/entry.ts",
-      "line": 36,
+      "line": 39,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutGig/entry.ts",
-      "line": 57,
+      "line": 60,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/checkoutGig/entry.ts",
-      "line": 58,
+      "line": 61,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
@@ -1909,7 +1909,7 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/getMyAdminTier/entry.ts",
-      "line": 19,
+      "line": 15,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
@@ -2126,7 +2126,7 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/getPublicContent/entry.ts",
-      "line": 56,
+      "line": 81,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -5045,7 +5045,7 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/sitemapJobs/entry.ts",
-      "line": 18,
+      "line": 32,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -5850,28 +5850,28 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 41,
+      "line": 44,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 99,
+      "line": 102,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 107,
+      "line": 110,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 107,
+      "line": 110,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -7159,7 +7159,7 @@
     {
       "severity": "HIGH",
       "file": "src/components/shared/AdBanner.jsx",
-      "line": 38,
+      "line": 43,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -9021,28 +9021,28 @@
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 111,
+      "line": 112,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 116,
+      "line": 117,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 142,
+      "line": 143,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
       "rule": "DELETE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 484,
+      "line": 487,
       "message": "Potential XSS surface. Confirm sanitization and trusted source.",
       "rule": "DANGEROUS_HTML"
     },
@@ -9769,29 +9769,22 @@
     },
     {
       "severity": "MEDIUM",
-      "file": "base44/functions/agentIntakeWebhook/entry.ts",
-      "line": 32,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
       "file": "base44/functions/checkoutBoostCredits/entry.ts",
-      "line": 28,
+      "line": 30,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
     {
       "severity": "MEDIUM",
       "file": "base44/functions/checkoutDigitalResource/entry.ts",
-      "line": 4,
+      "line": 5,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
     {
       "severity": "MEDIUM",
       "file": "base44/functions/checkoutEventTicket/entry.ts",
-      "line": 4,
+      "line": 5,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -9799,20 +9792,6 @@
       "severity": "MEDIUM",
       "file": "base44/functions/checkoutFeatureJob/entry.ts",
       "line": 4,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/checkoutFeatureJob/entry.ts",
-      "line": 53,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/checkoutFeatureJob/entry.ts",
-      "line": 54,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -9833,7 +9812,7 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/checkoutGig/entry.ts",
-      "line": 4,
+      "line": 5,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -9861,30 +9840,9 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/createStripePortalSession/entry.ts",
-      "line": 41,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/createStripePortalSession/entry.ts",
       "line": 46,
       "message": "Logging may include secret/payment context. Confirm no credentials are emitted.",
       "rule": "SENSITIVE_LOGGING"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/eventReminder/entry.ts",
-      "line": 6,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/expireOldJobs/entry.ts",
-      "line": 7,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
     },
     {
       "severity": "MEDIUM",
@@ -9896,7 +9854,7 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/getMyAdminTier/entry.ts",
-      "line": 20,
+      "line": 18,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -9930,64 +9888,8 @@
     },
     {
       "severity": "MEDIUM",
-      "file": "base44/functions/inviteOrgManager/entry.ts",
-      "line": 12,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 37,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
       "file": "base44/functions/notifyWaitlistSignup/entry.ts",
       "line": 47,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/processAgentSource/entry.ts",
-      "line": 29,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/processMarketplaceFreshness/entry.ts",
-      "line": 13,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/sendEventReminders/entry.ts",
-      "line": 6,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/sendExpiryReminder/entry.ts",
-      "line": 6,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/sendInstantJobAlerts/entry.ts",
-      "line": 50,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/sendJobDigests/entry.ts",
-      "line": 39,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -10001,14 +9903,21 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/sitemapJobs/entry.ts",
-      "line": 36,
+      "line": 26,
       "message": "Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.",
       "rule": "HTTP_URL"
     },
     {
       "severity": "MEDIUM",
       "file": "base44/functions/sitemapJobs/entry.ts",
-      "line": 46,
+      "line": 50,
+      "message": "Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.",
+      "rule": "HTTP_URL"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "base44/functions/sitemapJobs/entry.ts",
+      "line": 60,
       "message": "Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.",
       "rule": "HTTP_URL"
     },
@@ -10016,20 +9925,6 @@
       "severity": "MEDIUM",
       "file": "base44/functions/stripeCheckout/entry.ts",
       "line": 4,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/stripeCheckout/entry.ts",
-      "line": 60,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/stripeCheckout/entry.ts",
-      "line": 61,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -10051,20 +9946,6 @@
       "severity": "MEDIUM",
       "file": "base44/functions/stripeOrgCheckout/entry.ts",
       "line": 4,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/stripeOrgCheckout/entry.ts",
-      "line": 66,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/stripeOrgCheckout/entry.ts",
-      "line": 67,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -10112,8 +9993,8 @@
     },
     {
       "severity": "MEDIUM",
-      "file": "base44/functions/syncOrgJobs/entry.ts",
-      "line": 213,
+      "file": "base44/functions/syncCareerCenterJobs/entry.ts",
+      "line": 21,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -10130,13 +10011,6 @@
       "line": 22,
       "message": "Logging may include secret/payment context. Confirm no credentials are emitted.",
       "rule": "SENSITIVE_LOGGING"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/weeklyDigest/entry.ts",
-      "line": 6,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
     },
     {
       "severity": "MEDIUM",
@@ -10337,7 +10211,7 @@
     {
       "severity": "MEDIUM",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 503,
+      "line": 506,
       "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
       "rule": "REDIRECT_REVIEW"
     },

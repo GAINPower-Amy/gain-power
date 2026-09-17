@@ -1,14 +1,14 @@
 # GAIN Security Sentinel
 
-Generated: 2026-09-13T09:02:41.593Z
+Generated: 2026-09-17T05:13:04.128Z
 
 Mode: full
 
-Scanned files: 691
+Scanned files: 693
 
 - CRITICAL: 0
 - HIGH: 1394
-- MEDIUM: 89
+- MEDIUM: 71
 - LOW: 0
 
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -122,15 +122,15 @@ Scanned files: 691
 - **HIGH** `base44/functions/badgeProcessor/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badgeProcessor/entry.ts:64` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/careerCoach/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:30` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:50` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:53` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:20` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:41` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:34` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:32` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:52` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutBoostCredits/entry.ts:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:22` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutDigitalResource/entry.ts:43` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:37` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutEventTicket/entry.ts:61` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -140,10 +140,10 @@ Scanned files: 691
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/checkoutFeatureJob/entry.ts:55` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:57` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/checkoutGig/entry.ts:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:24` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:60` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/checkoutGig/entry.ts:61` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/checkRegistrationEligibility/entry.ts:24` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -282,7 +282,7 @@ Scanned files: 691
 - **HIGH** `base44/functions/getMarketplaceProvidersByIds/entry.ts:44` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMarketplaceProvidersByIds/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMarketplaceTrustSignals/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/getMyAdminTier/entry.ts:19` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `base44/functions/getMyAdminTier/entry.ts:15` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/getMyMarketplaceShortlist/entry.ts:4` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyMarketplaceShortlist/entry.ts:5` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getMyMarketplaceShortlist/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -313,7 +313,7 @@ Scanned files: 691
 - **HIGH** `base44/functions/getOrgRecommendations/entry.ts:33` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/getOrgRecommendations/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getPublicContent/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
-- **HIGH** `base44/functions/getPublicContent/entry.ts:56` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/getPublicContent/entry.ts:81` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getRecommendations/entry.ts:9` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `base44/functions/getRecommendations/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/getSlackChannels/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -730,7 +730,7 @@ Scanned files: 691
 - **HIGH** `base44/functions/setOrgRelationshipVerification/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/setOrgRelationshipVerification/entry.ts:48` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/sitemapJobs/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
-- **HIGH** `base44/functions/sitemapJobs/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/sitemapJobs/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/socialShare/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/socialShare/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/socialShare/entry.ts:48` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -845,10 +845,10 @@ Scanned files: 691
 - **HIGH** `base44/functions/submitRecommendation/entry.ts:70` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitRecommendation/entry.ts:70` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/submitRecommendation/entry.ts:74` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:99` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:107` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:107` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:44` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:102` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:110` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:110` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -1032,7 +1032,7 @@ Scanned files: 691
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:102` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/roadmap/FeatureRequestTable.jsx:109` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/AdBanner.jsx:31` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/components/shared/AdBanner.jsx:38` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/components/shared/AdBanner.jsx:43` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/BoostContentModal.jsx:46` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/BoostContentModal.jsx:58` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/components/shared/BoostContentModal.jsx:63` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -1298,10 +1298,10 @@ Scanned files: 691
 - **HIGH** `src/pages/OrgEventEdit.jsx:99` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/OrgEventTickets.jsx:54` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgEventTickets.jsx:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgJobEdit.jsx:111` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `src/pages/OrgJobEdit.jsx:116` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/pages/OrgJobEdit.jsx:142` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/OrgJobEdit.jsx:484` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `src/pages/OrgJobEdit.jsx:112` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/pages/OrgJobEdit.jsx:117` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/OrgJobEdit.jsx:143` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
+- **HIGH** `src/pages/OrgJobEdit.jsx:487` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
 - **HIGH** `src/pages/OrgPostEdit.jsx:58` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/OrgPostEdit.jsx:97` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/OrgPostEdit.jsx:100` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -1405,59 +1405,41 @@ Scanned files: 691
 - **HIGH** `src/utils/syncShareImage.js:45` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/utils/syncShareImage.js:55` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/utils/syncShareImage.js:65` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **MEDIUM** `base44/functions/agentIntakeWebhook/entry.ts:32` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/checkoutBoostCredits/entry.ts:28` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/checkoutDigitalResource/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/checkoutEventTicket/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutBoostCredits/entry.ts:30` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutDigitalResource/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutEventTicket/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:53` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:54` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:57` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/checkoutFeatureJob/entry.ts:67` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/checkoutGig/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/checkoutGig/entry.ts:5` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/contactUs/entry.ts:26` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createPaymentIntent/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:41` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:46` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/eventReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/expireOldJobs/entry.ts:7` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/finalizePaidJobOrder/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/getMyAdminTier/entry.ts:20` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/getMyAdminTier/entry.ts:18` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeAccountInfo/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeConfig/entry.ts:11` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeInvoices/entry.ts:86` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/inviteOrgManager/entry.ts:12` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/notifyServiceInquiry/entry.ts:37` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/notifyWaitlistSignup/entry.ts:47` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/processAgentSource/entry.ts:29` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/processMarketplaceFreshness/entry.ts:13` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendEventReminders/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendExpiryReminder/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendInstantJobAlerts/entry.ts:50` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sendJobDigests/entry.ts:39` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/sendSubstackJobDraft/entry.ts:16` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/sitemapJobs/entry.ts:36` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
-- **MEDIUM** `base44/functions/sitemapJobs/entry.ts:46` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
+- **MEDIUM** `base44/functions/sitemapJobs/entry.ts:26` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
+- **MEDIUM** `base44/functions/sitemapJobs/entry.ts:50` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
+- **MEDIUM** `base44/functions/sitemapJobs/entry.ts:60` `HTTP_URL` — Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.
 - **MEDIUM** `base44/functions/stripeCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:60` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeCheckout/entry.ts:61` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeCheckout/entry.ts:64` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeCheckout/entry.ts:77` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
 - **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:66` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:67` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:71` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:81` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeOrgCheckout/entry.ts:92` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
 - **MEDIUM** `base44/functions/stripeWebhook/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/stripeWebhook/entry.ts:7` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/submitContactForm/entry.ts:14` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/syncOrgJobs/entry.ts:213` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/syncCareerCenterJobs/entry.ts:21` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:22` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/weeklyDigest/entry.ts:6` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `src/components/messages/MessageNotificationBell.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/Layout.jsx:106` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/lib/PageNotFound.jsx:62` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
@@ -1486,7 +1468,7 @@ Scanned files: 691
 - **MEDIUM** `src/pages/OAuthConsent.jsx:123` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgInvoices.jsx:46` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgJobDashboard.jsx:96` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/OrgJobEdit.jsx:503` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/pages/OrgJobEdit.jsx:506` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:88` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:98` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/ProjectDashboard.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
