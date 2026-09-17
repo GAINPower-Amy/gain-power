@@ -1,10 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { secrets } from 'base44:runtime';
 
-// Accounts that hold full platform control (super admin tier).
-// Changing this list requires a code change — staff admins cannot grant it themselves.
-const SUPER_ADMIN_EMAILS = ['amy@apcampaigns.com', 'amy@gainpower.org'];
-
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -17,8 +13,13 @@ export default async function(req) {
     if (!user) return Response.json({ tier: 'user', role: null });
 
     const email = (user.email || '').toLowerCase();
-    const adminSecretEmail = (secrets.get('ADMIN_EMAIL') || '').toLowerCase();
-    const isSuper = SUPER_ADMIN_EMAILS.includes(email) || (adminSecretEmail && email === adminSecretEmail);
+    // Super-admin identities are configured in the ADMIN_EMAIL secret (comma-separated),
+    // never hardcoded in source.
+    const superAdminEmails = (secrets.get('ADMIN_EMAIL') || '')
+      .split(',')
+      .map((value) => value.trim().toLowerCase())
+      .filter(Boolean);
+    const isSuper = superAdminEmails.includes(email);
 
     if (user.role === 'admin') {
       return Response.json({ tier: isSuper ? 'super_admin' : 'staff', role: user.role, email });

@@ -7,7 +7,6 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 // Also expires mirrored jobs that have passed off the live board.
 // Admin-invoked; safe to run repeatedly. NOT scheduled — runs only when invoked.
 
-const API_KEY = "gZo4hJuC53vhq2A9jJ8FzomonRq0y3u4E9e21cn0gOcxvADe95bfTavC6kJEG6uuuOXZyewF"; // PROD, Job Search scope (Momentive/Stacy Scofield 9/2/26)
 const SITE_ID = "22759";
 const API_BASE = "https://api.careerwebsite.com/v1/gateway/job-search";
 
@@ -17,6 +16,10 @@ Deno.serve(async (req) => {
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
+
+    // The Career Center API credential lives in the app's secrets, never in source.
+    const API_KEY = Deno.env.get('YM_CAREERS_API_KEY');
+    if (!API_KEY) return Response.json({ error: 'YM_CAREERS_API_KEY is not configured' }, { status: 500 });
 
     // --- 1. Pull every live job (q=space returns the whole board, paginated) ---
     let start = 0;
