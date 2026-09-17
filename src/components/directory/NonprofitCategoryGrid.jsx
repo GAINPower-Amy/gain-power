@@ -32,9 +32,27 @@ const CATEGORIES = [
     span: "col-span-2",
   },
   {
-    value: "other",
-    label: "Other Organizations",
-    image: "https://images.unsplash.com/photo-1532629345422-7515f3d16bb6?q=80&w=800&auto=format&fit=crop",
+    value: "candidate_campaign",
+    label: "Candidate Campaigns",
+    image: "https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1",
+  },
+  {
+    value: "ballot_measure",
+    label: "Ballot Measures",
+    image: "https://images.unsplash.com/photo-1540910419892-4a36d2c3266c?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1",
+  },
+  {
+    value: "coalition_table",
+    label: "Coalitions & Tables",
+    image: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?q=80&w=800&auto=format&fit=crop",
+    span: "col-span-1",
+  },
+  {
+    value: "academic_institute",
+    label: "Academic Institutes",
+    image: "https://images.unsplash.com/photo-1523050854058-8df90110c9f1?q=80&w=800&auto=format&fit=crop",
     span: "col-span-1",
   },
 ];
@@ -77,7 +95,7 @@ export default function NonprofitCategoryGrid({ onSelectCategory }) {
           onClick={() => onSelectCategory(null)}
           className="text-sm text-black/40 hover:text-black underline underline-offset-4 transition-colors"
         >
-          Browse all nonprofits & advocacy orgs →
+          Browse all organizations →
         </button>
       </div>
     </div>
