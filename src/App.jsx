@@ -147,6 +147,7 @@ import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
+import AdminStandards from './pages/AdminStandards';
 import GigMarketplace from './pages/GigMarketplace';
 import ServicesHub from './pages/ServicesHub';
 import MarketplaceHome from './pages/MarketplaceHome';
@@ -869,6 +870,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminContentTemplates" element={
           <LayoutWrapper currentPageName="AdminContentTemplates">
             <AdminOnly><AdminContentTemplates /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminStandards" element={
+          <LayoutWrapper currentPageName="AdminStandards">
+            <AdminOnly><AdminStandards /></AdminOnly>
           </LayoutWrapper>
         } />
         {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}

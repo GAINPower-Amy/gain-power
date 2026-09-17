@@ -45,6 +45,23 @@
       "type": "string",
       "description": "GAIN standard this solicitation was posted from, if any. Solicitations posted from a standard appear in the standard catalog."
     },
+    "standard_alert_notified_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Internal idempotency marker for the standard solicitation alert to prepared vendors",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "questions": {
       "type": "array",
       "description": "Questions a respondent answers, in order. GAIN standards share one common set, so a vendor's standing answers carry across them.",
