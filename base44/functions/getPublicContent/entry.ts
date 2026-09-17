@@ -4,6 +4,17 @@ import { enforcePublicAccess, PUBLIC_DATA_HEADERS } from '../../shared/abuseGuar
 // Built-in / internal fields stripped from every public response
 const STRIP_ALWAYS = new Set(["created_by", "created_by_id", "is_sample"]);
 
+// Service-role reads bypass field-level RLS, so contact details and internal
+// bookkeeping fields are stripped explicitly per entity before anything goes out.
+// No public page renders these, so removing them changes nothing a visitor can see.
+const PRIVATE_FIELDS = {
+  Job: [
+    "contact_email", "contact_phone", "contact_extension", "contact_fax", "contact_person",
+    "application_recipients", "internal_job_name", "external_id", "publish_credit_consumed_at",
+  ],
+  Resource: ["submitter_email"],
+};
+
 // Service-role reads bypass field RLS. For organizations, expose only an explicit
 // public projection rather than trying to keep a growing blacklist of private fields.
 const PUBLIC_ORG_FIELDS = new Set([
@@ -38,6 +49,9 @@ function sanitizeRecord(entity, record) {
   }
   const clean = { ...record };
   for (const f of STRIP_ALWAYS) {
+    if (f in clean) delete clean[f];
+  }
+  for (const f of PRIVATE_FIELDS[entity] || []) {
     if (f in clean) delete clean[f];
   }
   return clean;

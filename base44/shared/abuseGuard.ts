@@ -96,7 +96,9 @@ export async function enforcePublicAccess(
 
   const since = Date.now() - windowMs;
   const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: requestType, ip_address: ip });
-  const recent = prior.filter((row: any) => new Date(row.created_date).getTime() > since);
+  // Only served pulls consume the budget — refused attempts are already turned away
+  // and must not eat into a legitimate caller's allowance.
+  const recent = prior.filter((row: any) => row.blocked !== true && new Date(row.created_date).getTime() > since);
   if (recent.length >= cap) {
     const identifier = restricted ? `rate-limited:${restricted}` : "rate-limited";
     await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier, blocked: true });
