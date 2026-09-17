@@ -1,13 +1,13 @@
 # GAIN Security Sentinel
 
-Generated: 2026-09-17T12:24:29.570Z
+Generated: 2026-09-17T12:26:36.608Z
 
 Mode: full
 
 Scanned files: 696
 
 - CRITICAL: 0
-- HIGH: 1397
+- HIGH: 1366
 - MEDIUM: 71
 - LOW: 0
 
@@ -36,7 +36,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/archiveOldCampaigns/entry.ts:26` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/autoAwardBadges/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -49,7 +48,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:63` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/autoAwardBadges/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/awardReferral/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/awardReferral/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/awardReferral/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/awardReferral/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -57,35 +55,30 @@ Scanned files: 696
 - **HIGH** `base44/functions/awardReferral/entry.ts:40` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/awardReferral/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/awardReferral/entry.ts:51` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/badge_Connection/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:17` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_Connection/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_EventRSVP/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_EventRSVP/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:16` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_LearningEnrollment/entry.ts:17` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/badge_MemberProfile/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_MemberProfile/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_Referral/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_Referral/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Referral/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Referral/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -93,7 +86,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/badge_Referral/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_Referral/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_Referral/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:6` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:8` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:8` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -101,14 +93,12 @@ Scanned files: 696
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:9` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_SkillEndorsement/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:11` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:16` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:16` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badge_ThoughtLeadership/entry.ts:17` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/badgeProcessor/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/badgeProcessor/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badgeProcessor/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/badgeProcessor/entry.ts:21` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -205,7 +195,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/createStripePortalSession/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createStripePortalSession/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/createStripePortalSession/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:22` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -238,7 +227,7 @@ Scanned files: 696
 - **HIGH** `base44/functions/expireOldJobs/entry.ts:35` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/extractDocx/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/extractDocxData/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/fetchProviderBrandAssets/entry.ts:193` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/fetchProviderBrandAssets/entry.ts:205` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:20` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/finalizePaidJobOrder/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -348,13 +337,11 @@ Scanned files: 696
 - **HIGH** `base44/functions/markMarketplaceListingFresh/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/markMarketplaceListingFresh/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/markMarketplaceListingFresh/entry.ts:54` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/memberProfileNotify/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/memberProfileNotify/entry.ts:57` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/moderateMemberPost/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/moderateMemberPost/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/moderateMemberPost/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/moderateMemberPost/entry.ts:47` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -371,46 +358,39 @@ Scanned files: 696
 - **HIGH** `base44/functions/moderateRecommendation/entry.ts:49` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/moderateRecommendation/entry.ts:53` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/moderateRecommendation/entry.ts:53` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyEventRSVP/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:37` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:43` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyEventRSVP/entry.ts:43` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/notifyJobApplication/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyJobApplication/entry.ts:14` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyJobApplication/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyJobApplication/entry.ts:32` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyJobApplication/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyJobApplication/entry.ts:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/notifyNewMessage/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyNewMessage/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNewMessage/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNewMessage/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNewMessage/entry.ts:36` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNewMessage/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/notifyNominationApproved/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:17` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyNominationApproved/entry.ts:24` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyOnComment/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:42` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnComment/entry.ts:49` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyOnOrgContent/entry.ts:45` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/notifyProposal/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:17` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -420,7 +400,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/notifyProposal/entry.ts:36` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyProposal/entry.ts:54` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:10` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:68` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -429,7 +408,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:92` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:102` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyRfpMatches/entry.ts:102` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyServiceInquiry/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -440,7 +418,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:41` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:90` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/notifyWaitlistSignup/entry.ts:103` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:26` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -451,14 +428,12 @@ Scanned files: 696
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:44` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:49` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onJobOrderCompleted/entry.ts:49` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/onMemberApproved/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:29` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:29` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:78` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onMemberApproved/entry.ts:78` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/onSkillEndorsement/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/onSkillEndorsement/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onSkillEndorsement/entry.ts:18` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/onSkillEndorsement/entry.ts:18` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -476,7 +451,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/parseResume/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/parseResume/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/postToLinkedIn/entry.ts:22` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/postToSlack/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/postToSlack/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/postToSlack/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/postToSlack/entry.ts:69` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -536,7 +510,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/processAgentSource/entry.ts:248` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/processAgentSource/entry.ts:256` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAgentSource/entry.ts:256` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/processAwardWinner/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/processAwardWinner/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAwardWinner/entry.ts:19` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/processAwardWinner/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -695,7 +668,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:30` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:39` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendOrgMonthlyRecap/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:1` `AUTOMATION_TRUST_REVIEW` — Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.
 - **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendPaymentReceipt/entry.ts:101` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -713,7 +685,6 @@ Scanned files: 696
 - **HIGH** `base44/functions/sendRfpRequests/entry.ts:62` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendRfpResponse/entry.ts:24` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendRfpResponse/entry.ts:52` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendSubstackJobDraft/entry.ts:60` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/sendWelcomeDrip/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -850,10 +821,8 @@ Scanned files: 696
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:102` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:110` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:110` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:21` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncMemberProfileToGainiverse/entry.ts:40` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/syncOrganizationToGainiverse/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
 - **HIGH** `base44/functions/syncOrganizationToGainiverse/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncOrganizationToGainiverse/entry.ts:23` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncOrgJobs/entry.ts:193` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.

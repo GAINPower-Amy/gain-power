@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-09-17T12:24:29.570Z",
+  "generated_at": "2026-09-17T12:26:36.608Z",
   "mode": "full",
   "scanned_files": 696,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1397,
+    "HIGH": 1366,
     "MEDIUM": 71,
     "LOW": 0
   },
@@ -187,13 +187,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/autoAwardBadges/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/autoAwardBadges/entry.ts",
       "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -278,13 +271,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/awardReferral/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/awardReferral/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -334,13 +320,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_Connection/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Connection/entry.ts",
       "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -383,13 +362,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_EventRSVP/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_EventRSVP/entry.ts",
       "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -428,13 +400,6 @@
       "line": 20,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_LearningEnrollment/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -481,13 +446,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_MemberProfile/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_MemberProfile/entry.ts",
       "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -526,13 +484,6 @@
       "line": 20,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_Referral/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -586,13 +537,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_SkillEndorsement/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_SkillEndorsement/entry.ts",
       "line": 6,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -642,13 +586,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badge_ThoughtLeadership/entry.ts",
       "line": 11,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -687,13 +624,6 @@
       "line": 17,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/badgeProcessor/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -1370,13 +1300,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/enforceJobPublishCredit/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/enforceJobPublishCredit/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -1601,7 +1524,7 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/fetchProviderBrandAssets/entry.ts",
-      "line": 193,
+      "line": 205,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -2371,13 +2294,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/memberProfileNotify/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/memberProfileNotify/entry.ts",
       "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -2409,13 +2325,6 @@
       "line": 57,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/moderateMemberPost/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -2532,13 +2441,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyEventRSVP/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyEventRSVP/entry.ts",
       "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -2581,13 +2483,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyJobApplication/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyJobApplication/entry.ts",
       "line": 14,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -2619,13 +2514,6 @@
       "line": 38,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNewMessage/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -2665,13 +2553,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyNominationApproved/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyNominationApproved/entry.ts",
       "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -2703,13 +2584,6 @@
       "line": 24,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnComment/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -2756,13 +2630,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/notifyOnOrgContent/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyOnOrgContent/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -2801,13 +2668,6 @@
       "line": 45,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyProposal/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -2871,13 +2731,6 @@
       "line": 54,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyRfpMatches/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -2934,13 +2787,6 @@
       "line": 102,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/notifyServiceInquiry/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -3015,13 +2861,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onJobOrderCompleted/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/onJobOrderCompleted/entry.ts",
       "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -3092,13 +2931,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/onMemberApproved/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/onMemberApproved/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -3137,13 +2969,6 @@
       "line": 78,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/onSkillEndorsement/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -3263,13 +3088,6 @@
       "line": 22,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/postToSlack/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -3683,13 +3501,6 @@
       "line": 256,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/processAwardWinner/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -4800,13 +4611,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/sendPaymentReceipt/entry.ts",
-      "line": 1,
-      "message": "Service-role event/automation function has no obvious cryptographic/internal trust gate. Confirm it cannot be invoked by an ordinary client with a spoofed event body.",
-      "rule": "AUTOMATION_TRUST_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/sendPaymentReceipt/entry.ts",
       "line": 15,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -4922,13 +4726,6 @@
       "line": 52,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/sendSubstackJobDraft/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
@@ -5885,13 +5682,6 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/syncMemberProfileToGainiverse/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/syncMemberProfileToGainiverse/entry.ts",
       "line": 21,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
@@ -5902,13 +5692,6 @@
       "line": 40,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/syncOrganizationToGainiverse/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
     },
     {
       "severity": "HIGH",
