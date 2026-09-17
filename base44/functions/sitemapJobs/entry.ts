@@ -19,7 +19,8 @@ Deno.serve(async (req) => {
 
     // Sitemaps are for search engines; refuse collectors and cap per-IP pulls.
     const guard = await enforcePublicAccess(base44, {
-      req, requestType: "sitemap", maxRequests: 30, windowMs: 10 * 60 * 1000, allowSearchCrawlers: true,
+      req, requestType: "sitemap", maxRequests: 30, windowMs: 10 * 60 * 1000,
+      restrictedMaxRequests: 5, allowSearchCrawlers: true,
     });
     if (!guard.allowed) {
       return new Response("<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"></urlset>", {

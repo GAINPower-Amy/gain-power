@@ -1,21 +1,32 @@
 // Shared anti-scraping guard for public (unauthenticated) backend endpoints.
-// Two layers: (1) refuse known AI-training / bulk-collection bot signatures,
-// (2) limit how many times a single IP can call a given public endpoint in a window.
+//
+// Two tiers:
+//  - BLOCKED agents (AI-training collectors, SEO/data-resale crawlers, script HTTP
+//    libraries) are refused outright — no human-facing feature needs them.
+//  - RESTRICTED agents (headless browsers and automation frameworks) are allowed
+//    through, but on a much smaller per-IP budget, so legitimate tooling still works
+//    while bulk collection is not practical.
 // Every decision is recorded in PublicRequestLog so abnormal traffic is auditable.
 
-const SCRAPER_SIGNATURES = [
+const BLOCKED_SIGNATURES = [
   // AI training + answer-engine collectors
   "gptbot", "chatgpt-user", "oai-searchbot", "ccbot", "claudebot", "claude-web", "anthropic-ai",
   "bytespider", "perplexitybot", "amazonbot", "applebot-extended", "meta-externalagent",
   "facebookbot", "google-extended", "omgili", "omgilibot", "diffbot", "cohere-ai", "youbot",
+  "imagesiftbot", "timpibot", "ai2bot",
   // SEO / data-resale crawlers
   "semrushbot", "ahrefsbot", "mj12bot", "dotbot", "dataforseo", "screaming frog", "serpstatbot",
   "blexbot", "megaindex", "linkdexbot", "seokicks", "rogerbot", "exabot", "petalbot",
-  // Scraping frameworks, libraries and headless browsers
+  // Scripting / bundling services
+  "scrapingbee", "luminati", "zyte", "octoparse", "parsehub", "import.io", "datanyze",
+  // Plain HTTP libraries — no in-browser feature uses these
   "scrapy", "python-requests", "python-urllib", "httpx", "aiohttp", "curl/", "wget",
-  "libwww-perl", "go-http-client", "okhttp", "java/", "node-fetch", "axios/", "request/",
-  "puppeteer", "playwright", "headlesschrome", "phantomjs", "selenium", "scrapingbee",
-  "apify", "luminati", "zyte", "octoparse", "parsehub", "import.io", "datanyze", "guzzle",
+  "libwww-perl", "go-http-client", "okhttp", "java/", "node-fetch", "axios/", "request/", "guzzle",
+];
+
+const RESTRICTED_SIGNATURES = [
+  "headlesschrome", "puppeteer", "playwright", "phantomjs", "selenium", "jsdom",
+  "chrome-lighthouse", "google web preview",
 ];
 
 const SEARCH_CRAWLERS = ["googlebot", "bingbot", "duckduckbot", "slurp", "yandexbot", "baiduspider", "applebot"];
@@ -31,7 +42,7 @@ export function getClientIp(req: Request): string {
     .slice(0, 60);
 }
 
-// Returns a human-readable reason when the caller looks automated, otherwise null.
+// Hard-block reason, or null when the caller may proceed.
 export function detectScraper(req: Request, options: { allowSearchCrawlers?: boolean } = {}): string | null {
   const allowSearchCrawlers = options.allowSearchCrawlers === true;
   const ua = String(req.headers.get("user-agent") || "").trim().toLowerCase();
@@ -39,8 +50,14 @@ export function detectScraper(req: Request, options: { allowSearchCrawlers?: boo
   if (SEARCH_CRAWLERS.some((signature) => ua.includes(signature))) {
     return allowSearchCrawlers ? null : "search-crawler";
   }
-  const hit = SCRAPER_SIGNATURES.find((signature) => ua.includes(signature));
+  const hit = BLOCKED_SIGNATURES.find((signature) => ua.includes(signature));
   return hit ? `scraper:${hit}` : null;
+}
+
+// Automation-browser signature, or null. These are allowed but tightly capped.
+export function detectRestrictedAgent(req: Request): string | null {
+  const ua = String(req.headers.get("user-agent") || "").trim().toLowerCase();
+  return RESTRICTED_SIGNATURES.find((signature) => ua.includes(signature)) || null;
 }
 
 async function logAttempt(base44: any, row: Record<string, unknown>) {
@@ -53,15 +70,17 @@ async function logAttempt(base44: any, row: Record<string, unknown>) {
 
 /**
  * Gate a public endpoint. Returns { allowed } plus an HTTP status and reason when refused.
- * maxRequests is per IP, per requestType, inside windowMs.
+ * maxRequests applies per IP, per requestType, inside windowMs; restrictedMaxRequests
+ * overrides it for headless/automation clients.
  */
 export async function enforcePublicAccess(
   base44: any,
-  { req, requestType, maxRequests, windowMs, allowSearchCrawlers = false }: {
+  { req, requestType, maxRequests, windowMs, restrictedMaxRequests, allowSearchCrawlers = false }: {
     req: Request;
     requestType: string;
     maxRequests: number;
     windowMs: number;
+    restrictedMaxRequests?: number;
     allowSearchCrawlers?: boolean;
   }
 ): Promise<{ allowed: boolean; status: number; reason: string; ip: string }> {
@@ -72,14 +91,20 @@ export async function enforcePublicAccess(
     return { allowed: false, status: 403, reason: botReason, ip };
   }
 
+  const restricted = detectRestrictedAgent(req);
+  const cap = restricted ? Math.min(restrictedMaxRequests ?? maxRequests, maxRequests) : maxRequests;
+
   const since = Date.now() - windowMs;
   const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: requestType, ip_address: ip });
   const recent = prior.filter((row: any) => new Date(row.created_date).getTime() > since);
-  if (recent.length >= maxRequests) {
-    await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier: "rate-limited", blocked: true });
-    return { allowed: false, status: 429, reason: "rate-limited", ip };
+  if (recent.length >= cap) {
+    const identifier = restricted ? `rate-limited:${restricted}` : "rate-limited";
+    await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier, blocked: true });
+    return { allowed: false, status: 429, reason: identifier, ip };
   }
 
-  await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier: "", blocked: false });
+  await logAttempt(base44, {
+    request_type: requestType, ip_address: ip, identifier: restricted ? `restricted:${restricted}` : "", blocked: false,
+  });
   return { allowed: true, status: 200, reason: "ok", ip };
 }

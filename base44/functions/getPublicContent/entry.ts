@@ -49,7 +49,8 @@ export default async function(req) {
 
     // Refuse automated collectors and cap how fast one IP can pull public records.
     const guard = await enforcePublicAccess(base44, {
-      req, requestType: "public_data", maxRequests: 120, windowMs: 10 * 60 * 1000, allowSearchCrawlers: true,
+      req, requestType: "public_data", maxRequests: 240, windowMs: 10 * 60 * 1000,
+      restrictedMaxRequests: 15, allowSearchCrawlers: true,
     });
     if (!guard.allowed) {
       return Response.json({ error: "Too many requests" }, { status: guard.status, headers: PUBLIC_DATA_HEADERS });
