@@ -355,7 +355,7 @@ export default function DirectoryConsultants() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
             <Scale className="w-4 h-4 text-[#12ccf7]" />
-            Providers &amp; Consultants
+            Firms &amp; Freelancers
           </div>
           
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
@@ -363,7 +363,7 @@ export default function DirectoryConsultants() {
           </h1>
           
           <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-            Browse consultants, firms, technology providers, fundraising platforms, printers, merchandise vendors, and other campaign or advocacy suppliers. Listings describe providers; they are not endorsements or ratings by GAIN Power.
+            Browse consulting firms and freelancers, technology companies, and other vendors or service providers that work with campaigns, nonprofits, advocacy groups, and political organizations. Listings describe providers; they are not endorsements or ratings by GAIN Power.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -508,7 +508,7 @@ export default function DirectoryConsultants() {
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
               <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-              <p className="mt-4 text-black/40">No consultants or vendors found matching your criteria.</p>
+              <p className="mt-4 text-black/40">No firms, freelancers, or service providers found matching your criteria.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
