@@ -95,7 +95,7 @@ export default function Layout({ children, currentPageName }) {
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
-    "WaysToEngage"
+    "GetInvolved"
   ];
 
   useEffect(() => {
