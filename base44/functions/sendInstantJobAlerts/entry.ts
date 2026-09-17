@@ -28,15 +28,28 @@ function matchesFilters(job, alert) {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
-    const { event, data, old_data } = await req.json();
 
-    // Triggered by entity workflow on create or update→published
+    // Base44 automations run as the user who created the automation. This hook is
+    // privileged because it reads alert subscriptions and sends email, so require
+    // the automation creator (or a manual caller) to be an authenticated admin.
+    let automationUser = null;
+    try { automationUser = await base44.auth.me(); } catch (_) {}
+    if (automationUser?.role !== 'admin') {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
+
+    const { event, old_data } = await req.json();
+
+    // Triggered by entity workflow on create or update→published. Never trust the
+    // caller-provided data snapshot for privileged work; reload the canonical Job.
     const eventType = event?.type;
     const entityName = event?.entity_name;
+    const entityId = event?.entity_id;
 
     if (entityName !== 'Job') return Response.json({ status: 'ignored', reason: 'Not a Job event' });
+    if (!entityId) return Response.json({ status: 'skipped', reason: 'Missing Job id' }, { status: 400 });
 
-    const job = data;
+    const job = await base44.asServiceRole.entities.Job.get(entityId);
     if (!job || job.status !== 'published') {
       return Response.json({ status: 'skipped', reason: 'Job not published' });
     }
