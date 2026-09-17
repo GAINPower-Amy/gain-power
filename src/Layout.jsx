@@ -94,7 +94,8 @@ export default function Layout({ children, currentPageName }) {
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg",
-    "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword"
+    "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
+    "WaysToEngage"
   ];
 
   useEffect(() => {
