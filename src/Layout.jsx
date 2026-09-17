@@ -41,8 +41,8 @@ const NAV_ITEMS = [
     label: "Directories",
     children: [
       { label: "Directory Home", path: "/directory" },
-      { label: "Organizations", path: "/DirectoryNonprofits" },
-      { label: "Providers & Consultants", path: "/DirectoryConsultants" },
+      { label: "Nonprofits & Political Groups", path: "/DirectoryNonprofits" },
+      { label: "Firms, Freelancers & Vendors", path: "/DirectoryConsultants" },
       { label: "Services Marketplace", path: "/ServicesHub" }
     ]
   },
