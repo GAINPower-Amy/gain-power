@@ -8,7 +8,9 @@
         "registration_eligibility",
         "contact_form",
         "job_view",
-        "survey"
+        "survey",
+        "public_data",
+        "sitemap"
       ]
     },
     "ip_address": {
@@ -16,7 +18,7 @@
     },
     "identifier": {
       "type": "string",
-      "description": "Normalized non-secret identifier such as email/domain or target record id"
+      "description": "Normalized non-secret identifier such as email/domain, block reason, or target record id"
     },
     "blocked": {
       "type": "boolean",

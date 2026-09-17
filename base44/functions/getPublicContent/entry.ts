@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { enforcePublicAccess, PUBLIC_DATA_HEADERS } from '../../shared/abuseGuard.ts';
 
 // Built-in / internal fields stripped from every public response
 const STRIP_ALWAYS = new Set(["created_by", "created_by_id", "is_sample"]);
@@ -45,6 +46,15 @@ function sanitizeRecord(entity, record) {
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+
+    // Refuse automated collectors and cap how fast one IP can pull public records.
+    const guard = await enforcePublicAccess(base44, {
+      req, requestType: "public_data", maxRequests: 120, windowMs: 10 * 60 * 1000, allowSearchCrawlers: true,
+    });
+    if (!guard.allowed) {
+      return Response.json({ error: "Too many requests" }, { status: guard.status, headers: PUBLIC_DATA_HEADERS });
+    }
+
     const body = await req.json().catch(() => ({}));
     const { entity, mode = "list", filter, sort, limit, id } = body;
     const safeLimit = Math.max(1, Math.min(Number(limit) || 100, 100));
@@ -62,7 +72,7 @@ export default async function(req) {
         ? record && record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed" && (record.listing_status === "public" || record.status === "approved")
         : record && record[cfg.statusField] === cfg.publicValue;
       if (!isPublic) return Response.json({ error: "Not found" }, { status: 404 });
-      return Response.json({ result: sanitizeRecord(entity, record) });
+      return Response.json({ result: sanitizeRecord(entity, record) }, { headers: PUBLIC_DATA_HEADERS });
     }
 
     // list mode — force public visibility regardless of caller-supplied lifecycle fields.
@@ -79,12 +89,12 @@ export default async function(req) {
       [...explicitPublic, ...legacyApproved]
         .filter((record) => record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed")
         .forEach((record) => deduped.set(record.id, record));
-      return Response.json({ results: Array.from(deduped.values()).slice(0, safeLimit).map((r) => sanitizeRecord(entity, r)) });
+      return Response.json({ results: Array.from(deduped.values()).slice(0, safeLimit).map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
     }
 
     safeFilter[cfg.statusField] = cfg.publicValue;
     const results = await svc.filter(safeFilter, sort, safeLimit);
-    return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) });
+    return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

@@ -8,7 +8,7 @@ export default function TermsOfService() {
       <PageMeta title="Terms of Service" />
       <div className="max-w-3xl mx-auto px-4 sm:px-6 py-16 md:py-24">
         <h1 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-3">Terms of Service</h1>
-        <p className="text-black/50 font-medium mb-10">Last updated: August 21, 2026</p>
+        <p className="text-black/50 font-medium mb-10">Last updated: September 17, 2026</p>
         <div className="prose prose-slate max-w-none">
           <p>These Terms govern use of GAIN Power. By creating an account or using the platform, you agree to use it lawfully, professionally and consistently with these Terms and our published policies.</p>
 
@@ -39,19 +39,24 @@ export default function TermsOfService() {
           <h2>8. Prohibited conduct</h2>
           <p>You may not use GAIN Power to harass, threaten or retaliate against another user; manipulate recommendations; submit fabricated professional relationships; scrape or harvest personal information in violation of law or platform controls; access another user's account without authorization; upload malicious code; abuse messaging or communication systems; interfere with security controls; or use the platform for unlawful activity.</p>
 
-          <h2>9. Moderation and account action</h2>
+          <h2>9. Automated access, crawling and data extraction</h2>
+          <p>Access to GAIN Power is provided to people for legitimate professional use. You may not use bots, crawlers, scrapers, browser automation, headless browsers or similar tools to access, copy, index, harvest, mirror or bulk-download the service or its content, including member and organization profiles, contact details, recommendations, job postings, event information and directory records.</p>
+          <p>You may not use automated means to create accounts, submit forms, probe or overwhelm our systems, or extract platform content for use in training or improving machine-learning models. You may not resell, republish, redistribute or make available platform data to third parties, whether for payment or not, without our prior written permission.</p>
+          <p>We use technical measures to detect and block automated access, including rate limits, bot detection and blocking of known collection agents. We may block IP addresses, restrict or terminate accounts, and pursue available legal remedies for violations of this section. Ordinary indexing by established search engines, for the purpose of displaying links to pages we make public, is permitted and remains subject to our published robots.txt and any noindex directives we set.</p>
+
+          <h2>10. Moderation and account action</h2>
           <p>GAIN may review content and accounts for trust, safety, quality, security and compliance. We may limit visibility, remove content, suspend features or accounts, or take other proportionate action when we reasonably believe these Terms or other policies have been violated, or when necessary to protect the platform and its users.</p>
 
-          <h2>10. Intellectual property</h2>
+          <h2>11. Intellectual property</h2>
           <p>GAIN Power's software, branding, original platform design and other materials owned by GAIN are protected by applicable intellectual-property laws. These Terms do not grant users ownership of GAIN intellectual property or of content owned by other users.</p>
 
-          <h2>11. Disclaimers</h2>
+          <h2>12. Disclaimers</h2>
           <p>GAIN Power is provided on an as-available basis. We work to make platform information useful and trustworthy, but directory records, user-submitted content, recommendations, job listings, service information and other materials may be incomplete, outdated or inaccurate. Users should independently evaluate important professional, financial and legal decisions.</p>
 
-          <h2>12. Limitation and changes</h2>
+          <h2>13. Limitation and changes</h2>
           <p>To the extent permitted by applicable law, GAIN Power is not responsible for indirect or consequential losses arising from use of the service or from transactions or relationships between users. We may update these Terms as the platform changes and will update the date above when we do.</p>
 
-          <h2>13. Contact</h2>
+          <h2>14. Contact</h2>
           <p>Questions about these Terms can be submitted through our <Link className="text-blue-700 underline" to="/contact">Contact page</Link>.</p>
 
         </div>

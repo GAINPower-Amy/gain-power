@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
 
 // Public jobs sitemap for search engines (Google for Jobs discovery).
 // Serves XML of all published job detail pages plus key landing pages.
@@ -15,6 +16,18 @@ function esc(s: string): string {
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
+
+    // Sitemaps are for search engines; refuse collectors and cap per-IP pulls.
+    const guard = await enforcePublicAccess(base44, {
+      req, requestType: "sitemap", maxRequests: 30, windowMs: 10 * 60 * 1000, allowSearchCrawlers: true,
+    });
+    if (!guard.allowed) {
+      return new Response("<?xml version=\"1.0\"?><urlset xmlns=\"http://www.sitemaps.org/schemas/sitemap/0.9\"></urlset>", {
+        status: guard.status,
+        headers: { "Content-Type": "application/xml; charset=utf-8", "X-Robots-Tag": "noindex" },
+      });
+    }
+
     const jobs = await base44.asServiceRole.entities.Job.filter({ status: "published" }, "-published_at", 1000);
 
     const now = new Date().toISOString();
