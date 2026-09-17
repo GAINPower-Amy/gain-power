@@ -115,6 +115,12 @@ function readLogoImageTag(html, base) {
 
 const IMAGE_SKIP = /(logo|icon|favicon|sprite|avatar|placeholder|spinner|loader|pixel|beacon|track)/i;
 
+// Wix-style CDNs crop on the fly, so a small social square can still be served large.
+function upgradeCdnSize(url) {
+  if (!/static\.wixstatic\.com\/media\//i.test(url) || !/\/v1\/fill\//i.test(url)) return url;
+  return url.replace(/\/v1\/fill\/[^/]+\//i, '/v1/fill/w_1600,h_700,al_c,q_85/');
+}
+
 function widthHint(value) {
   const match =
     String(value || '').match(/[?&/]w_(\d+)/i) ||
@@ -129,6 +135,7 @@ function collectWideImages(html, base) {
   const add = (raw, hint) => {
     const url = absolutize(raw, base);
     if (!url || /\.svg($|\?)/i.test(url) || /\.gif($|\?)/i.test(url)) return;
+    if (IMAGE_SKIP.test(url.split('?')[0])) return;
     const width = hint || widthHint(url);
     if (!found.has(url) || width > found.get(url)) found.set(url, width);
   };
@@ -147,7 +154,8 @@ function collectWideImages(html, base) {
 
   // Image URLs anywhere on the page — lazy-load manifests and embedded JSON keep
   // the real hero images out of the visible markup.
-  const urlRe = /https?:\/\/[^"'\\\s)]+?\.(?:png|jpe?g|webp)(?:\?[^"'\\\s)]*)?/gi;
+  // Keep any resize transform that follows the extension — that is where the real width lives.
+  const urlRe = /https?:\/\/[^"'\\\s)]+?\.(?:png|jpe?g|webp)(?:\/[^"'\\\s)]*)?(?:\?[^"'\\\s)]*)?/gi;
   while ((match = urlRe.exec(html))) add(match[0], 0);
 
   return [...found.entries()]
@@ -264,7 +272,7 @@ export default async function (req) {
           absolutize(meta.get('twitter:image:src') || '', finalUrl) ||
           '';
         const wideImage = collectWideImages(html, finalUrl)[0]?.[0] || '';
-        const cover = (socialImage && widthHint(socialImage) >= 600 ? socialImage : wideImage || socialImage) || '';
+        const cover = (socialImage && widthHint(socialImage) >= 600 ? socialImage : wideImage || upgradeCdnSize(socialImage)) || '';
 
         const siteName = meta.get('og:site_name') || '';
         const rawTitle = ((html.match(/<title[^>]*>([\s\S]*?)<\/title>/i) || [])[1] || '').trim();

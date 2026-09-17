@@ -67,7 +67,11 @@ export default function FirmImportRow({ row, onToggle, onNameChange, onToggleUpd
 
         {isDuplicate && (
           <label className="flex items-center gap-2 mt-2 text-xs text-black/60 cursor-pointer">
-            <Checkbox checked={row.updateExisting} onCheckedChange={() => onToggleUpdate(row)} />
+            <Checkbox
+              checked={row.updateExisting}
+              onCheckedChange={() => onToggleUpdate(row)}
+              aria-label="Update images on the existing listing"
+            />
             <RefreshCw className="w-3 h-3" />
             Update images on the existing “{row.existing_org_name}” listing instead of skipping
           </label>

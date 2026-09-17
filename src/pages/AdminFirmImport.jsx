@@ -237,6 +237,7 @@ export default function AdminFirmImport() {
           value={csvText}
           onChange={(e) => setCsvText(e.target.value)}
           rows={7}
+          aria-label="Firm list"
           placeholder={EXAMPLE}
           className="font-mono text-xs"
         />

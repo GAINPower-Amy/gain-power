@@ -94,7 +94,7 @@ for (const file of files) {
 
     if (rel.startsWith('base44/functions/')) {
       const usesService = /asServiceRole/.test(text);
-      const hasAuth = /auth\.me\s*\(/.test(text);
+      const hasAuth = /auth\.me\s*\(/.test(text) || /requireAdminAutomation\s*\(\s*base44\s*\)/.test(text);
       const hasSignedTrust = /stripe-signature|constructEvent|timingSafe|signature|webhook[_-]?secret|GAIN_ID_GATE_SECRET/i.test(text);
       const hasPublicHardening = /PublicRequestLog|rate.?limit|honeypot/i.test(text);
       const eventStyle = /\{\s*event\s*,|payload\.event|body\.event|event\.entity_name|old_data/.test(text);
