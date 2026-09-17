@@ -41,6 +41,25 @@
       "type": "string",
       "description": "Specific requirements or qualifications"
     },
+    "standard_solicitation_name": {
+      "type": "string",
+      "description": "GAIN standard this solicitation was posted from, if any. Solicitations posted from a standard appear in the standard catalog."
+    },
+    "questions": {
+      "type": "array",
+      "description": "Questions a respondent answers, in order. GAIN standards share one common set, so a vendor's standing answers carry across them.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "rubric_criteria": {
       "type": "array",
       "description": "Scoring rubric published with this solicitation. Each reviewer awards points per criterion; the reviewer's total is measured against the criteria maximum.",

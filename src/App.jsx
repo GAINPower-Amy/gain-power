@@ -134,6 +134,8 @@ import FindYourLane from './pages/FindYourLane';
 import CareerExplorer from './pages/CareerExplorer';
 import Deck from './pages/Deck';
 import OurStory from './pages/OurStory';
+import VendorAnswers from './pages/VendorAnswers';
+import StandardSolicitations from './pages/StandardSolicitations';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import EditProfile from './pages/EditProfile';
 import OrgEdit from './pages/OrgEdit';
@@ -215,6 +217,7 @@ const PUBLIC_PATHS = new Set([
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
+  '/standard-solicitations',
   '/code-of-conduct', '/nda', '/getinvolved'
 ]);
 
@@ -283,6 +286,7 @@ const AuthenticatedApp = () => {
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
+      <Route path="/standard-solicitations" element={<LayoutWrapper currentPageName="StandardSolicitations"><StandardSolicitations /></LayoutWrapper>} />
       <Route path="/WhyListYourOrg" element={<Navigate to="/why-list-your-org" replace />} />
       <Route path="/getinvolved" element={<LayoutWrapper currentPageName="GetInvolved"><Pages.GetInvolved /></LayoutWrapper>} />
       <Route path="/GetInvolved" element={<Navigate to="/getinvolved" replace />} />
@@ -800,6 +804,11 @@ const AuthenticatedApp = () => {
         <Route path="/MyCredits" element={
           <LayoutWrapper currentPageName="MyCredits">
             <MyCredits />
+          </LayoutWrapper>
+        } />
+        <Route path="/VendorAnswers" element={
+          <LayoutWrapper currentPageName="VendorAnswers">
+            <VendorAnswers />
           </LayoutWrapper>
         } />
         <Route path="/CandidateProfile" element={

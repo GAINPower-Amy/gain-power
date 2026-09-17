@@ -17,6 +17,8 @@ import { toast } from "sonner";
 import RubricView from "@/components/rfp/RubricView";
 import ProposalReviewCard from "@/components/rfp/ProposalReviewCard";
 import MyScoreCard from "@/components/rfp/MyScoreCard";
+import StandardQuestionFields from "@/components/rfp/StandardQuestionFields";
+import { questionList, answerMap, questionKey } from "@/lib/standardQuestions";
 
 export default function RFPDetail() {
   const navigate = useNavigate();
@@ -26,6 +28,7 @@ export default function RFPDetail() {
 
   const [user, setUser] = useState(null);
   const [showProposalForm, setShowProposalForm] = useState(false);
+  const [questionAnswers, setQuestionAnswers] = useState({});
   const [proposalData, setProposalData] = useState({
     vendor_org_id: "",
     cover_letter: "",
@@ -83,6 +86,45 @@ export default function RFPDetail() {
     (a, b) => (averageFor(b.id) ?? -1) - (averageFor(a.id) ?? -1)
   );
 
+  // The respondent's standing answers, replayed onto this solicitation's questions.
+  const { data: myAnswers = [] } = useQuery({
+    queryKey: ["vendor-answers", user?.email],
+    queryFn: () => base44.entities.VendorAnswer.filter({ owner_email: user.email }),
+    enabled: !!user?.email,
+  });
+
+  const questions = questionList(rfp);
+  const library = answerMap(myAnswers);
+  const reusedKeys = questions.filter((q) => (library[q.key] || "").trim()).map((q) => q.key);
+  const answerFor = (key) => questionAnswers[key] ?? library[key] ?? "";
+  const displayAnswers = {};
+  questions.forEach((q) => {
+    displayAnswers[q.key] = answerFor(q.key);
+  });
+
+  const saveAnswersToLibrary = async () => {
+    const writes = questions
+      .filter((q) => answerFor(q.key).trim() && answerFor(q.key) !== (library[q.key] || ""))
+      .map((q) => {
+        const existing = myAnswers.find((entry) => (entry.question_key || questionKey(entry.question)) === q.key);
+        return existing
+          ? base44.entities.VendorAnswer.update(existing.id, { answer: answerFor(q.key), question: q.question })
+          : base44.entities.VendorAnswer.create({
+              owner_email: user.email,
+              vendor_org_id: proposalData.vendor_org_id || "",
+              question_key: q.key,
+              question: q.question,
+              answer: answerFor(q.key),
+            });
+      });
+    if (!writes.length) {
+      toast.info("Your answers already match your library");
+      return;
+    }
+    await Promise.all(writes);
+    toast.success("Saved to your answer library");
+  };
+
   // Normalize rfp into the shape RFPMessageThread expects
   const rfpRequest = rfp ? {
     id: rfp.id,
@@ -121,6 +163,7 @@ export default function RFPDetail() {
         rfp_id: rfpId,
         rfp_owner_email: rfp?.created_by || rfp?.contact_email || "",
         vendor_org_id: proposalData.vendor_org_id,
+        question_answers: questions.map((q) => ({ question: q.question, answer: answerFor(q.key) })),
         vendor_org_name: selectedOrg?.org_name || "",
         vendor_email: user.email,
         vendor_contact_name: user.full_name,
@@ -307,6 +350,25 @@ export default function RFPDetail() {
                           ))}
                         </select>
                       </div>
+
+                      {questions.length > 0 && (
+                        <div className="border border-black/10 rounded-lg p-4 space-y-4">
+                          <StandardQuestionFields
+                            questions={questions}
+                            answers={displayAnswers}
+                            reusedKeys={reusedKeys}
+                            onChange={(key, value) => setQuestionAnswers((prev) => ({ ...prev, [key]: value }))}
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={saveAnswersToLibrary}
+                          >
+                            Save these answers to my library
+                          </Button>
+                        </div>
+                      )}
 
                       <div>
                         <Label>Cover Letter *</Label>

@@ -43,7 +43,8 @@ const NAV_ITEMS = [
       { label: "Directory Home", path: "/directory" },
       { label: "Nonprofits & Political Groups", path: "/DirectoryNonprofits" },
       { label: "Firms & Freelancers", path: "/DirectoryConsultants" },
-      { label: "Services Marketplace", path: "/ServicesHub" }
+      { label: "Services Marketplace", path: "/ServicesHub" },
+      { label: "GAIN Standard Solicitations", path: "/standard-solicitations" }
     ]
   },
   {
@@ -330,6 +331,16 @@ export default function Layout({ children, currentPageName }) {
                             <div>
                               <h4 className="text-sm font-semibold text-black group-hover:text-pink-600 transition-colors">Tools &amp; Resources</h4>
                               <p className="text-xs text-black/50">Your digital products</p>
+                            </div>
+                          </Link>
+
+                          <Link to="/VendorAnswers" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-teal-50 text-teal-600 rounded-lg group-hover:bg-teal-100 transition-colors">
+                              <FolderOpen className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-teal-600 transition-colors">Answer Library</h4>
+                              <p className="text-xs text-black/50">Answers reused on every standard RFP</p>
                             </div>
                           </Link>
                         </div>

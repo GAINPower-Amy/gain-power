@@ -129,6 +129,22 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
       <CardContent className="space-y-4">
         <p className="text-sm text-black/70 whitespace-pre-wrap">{proposal.cover_letter}</p>
 
+        {proposal.question_answers?.length > 0 && (
+          <div className="border-t pt-4 space-y-3">
+            <p className="text-sm font-semibold">
+              {rfp?.standard_solicitation_name ? "Standard answers" : "Answers"}
+            </p>
+            {proposal.question_answers.map((entry, index) => (
+              <div key={`${entry.question}-${index}`}>
+                <p className="text-sm font-medium">{entry.question}</p>
+                <p className="text-sm text-black/70 whitespace-pre-wrap">
+                  {entry.answer?.trim() || "— not answered —"}
+                </p>
+              </div>
+            ))}
+          </div>
+        )}
+
         {(proposal.proposed_budget || proposal.proposed_timeline) && (
           <div className="flex gap-6 text-sm">
             {proposal.proposed_budget && (

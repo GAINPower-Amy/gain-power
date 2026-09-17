@@ -12,6 +12,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Send, Save } from "lucide-react";
 import { toast } from "sonner";
 import RubricBuilder, { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
+import StandardSolicitationPicker from "@/components/rfp/StandardSolicitationPicker";
 
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting" },
@@ -47,7 +48,9 @@ export default function RFPCreate() {
     organization_name: "",
     target_org_types: [],
     target_services: [],
+    standard_solicitation_name: "",
   });
+  const [questions, setQuestions] = useState([]);
   const [rubric, setRubric] = useState({
     criteria: DEFAULT_RUBRIC_CRITERIA.map((c) => ({ ...c })),
     template_name: "",
@@ -55,6 +58,32 @@ export default function RFPCreate() {
     shortlist: "",
     decline: "",
   });
+
+  // Adopting a GAIN standard brings its scope scaffold, requirements, common
+  // questions and rubric along — so solicitations posted from it stay comparable.
+  const applyStandard = (standard) => {
+    const scaffold = [
+      "Scope of work:",
+      ...(standard.scope_prompts || []).map((prompt) => `- ${prompt}: `),
+      "",
+      "Deliverables:",
+      "- ",
+    ].join("\n");
+    setFormData((prev) => ({
+      ...prev,
+      description: prev.description?.trim() ? `${prev.description.trim()}\n\n${scaffold}` : scaffold,
+      requirements: standard.requirements || prev.requirements,
+      target_services: standard.service_tags?.length ? standard.service_tags : prev.target_services,
+      standard_solicitation_name: standard.name,
+    }));
+    setQuestions((standard.questions || []).map((q) => ({ ...q })));
+    setRubric((prev) => ({
+      ...prev,
+      criteria: (standard.rubric_criteria || []).map((c) => ({ ...c })),
+      template_name: standard.name,
+    }));
+    toast.success(`${standard.name} applied — adjust anything specific to your project.`);
+  };
 
   useEffect(() => {
     (async () => {
@@ -96,7 +125,9 @@ export default function RFPCreate() {
         organization_name: existingRFP.organization_name || "",
         target_org_types: existingRFP.target_org_types || [],
         target_services: existingRFP.target_services || [],
+        standard_solicitation_name: existingRFP.standard_solicitation_name || "",
       });
+      setQuestions(existingRFP.questions || []);
       setRubric({
         criteria: (existingRFP.rubric_criteria || []).map((c) => ({ ...c })),
         template_name: existingRFP.rubric_template_name || "",
@@ -120,6 +151,7 @@ export default function RFPCreate() {
             description: c.description || "",
             max_points: Number(c.max_points) || 0,
           })),
+        questions: questions.filter((q) => (q.question || "").trim()),
         rubric_template_name: rubric.template_name || "",
         rubric_visibility: rubric.visibility,
         auto_shortlist_score: rubric.shortlist === "" ? null : Number(rubric.shortlist),
@@ -293,6 +325,14 @@ export default function RFPCreate() {
               </div>
             </CardContent>
           </Card>
+
+          {/* GAIN standard */}
+          <StandardSolicitationPicker
+            adoptedName={formData.standard_solicitation_name}
+            questions={questions}
+            onQuestionsChange={setQuestions}
+            onAdopt={applyStandard}
+          />
 
           {/* Scoring rubric */}
           <RubricBuilder rubric={rubric} onChange={(patch) => setRubric((prev) => ({ ...prev, ...patch }))} />

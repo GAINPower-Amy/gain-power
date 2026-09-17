@@ -1,0 +1,106 @@
+{
+  "name": "StandardSolicitation",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Standard name shown when adopting it, e.g. GAIN Standard: Digital Advertising"
+    },
+    "category": {
+      "type": "string",
+      "description": "Marketplace service category this standard belongs to"
+    },
+    "summary": {
+      "type": "string",
+      "description": "One sentence on when an organization should use this standard"
+    },
+    "scope_prompts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Prompts that build the scope scaffold in the solicitation description"
+    },
+    "questions": {
+      "type": "array",
+      "description": "Questions a respondent answers. GAIN standards share one common set of questions, so a vendor's standing answer carries across every standard.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "requirements": {
+      "type": "string",
+      "description": "Standard requirements and expectations applied to a solicitation"
+    },
+    "rubric_criteria": {
+      "type": "array",
+      "description": "Standard evaluation criteria, so proposals posted from the same standard are scored the same way",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "service_tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Marketplace services this standard targets, applied to the solicitation"
+    },
+    "is_stock": {
+      "type": "boolean",
+      "default": true,
+      "description": "GAIN-provided standard available to every organization"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "questions"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": true,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
