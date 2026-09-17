@@ -162,8 +162,9 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
               <Button
                 size="sm"
                 variant="ghost"
-                className={`h-8 w-8 p-0 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white shadow-sm ${
-                  isInAnyList ? "text-[#144fd9]" : "text-black/40"
+                title={isInAnyList ? "Saved to a list" : "Save to a list"}
+                className={`h-8 w-8 p-0 rounded-full border border-black/10 bg-white shadow-md hover:bg-slate-50 ${
+                  isInAnyList ? "text-[#144fd9]" : "text-slate-700"
                 }`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -202,7 +203,8 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
                 <Button
                   size="sm"
                   variant="ghost"
-                  className="h-8 w-8 p-0 rounded-full bg-white/90 backdrop-blur-sm hover:bg-white shadow-sm text-black/40"
+                  title="Save to a procurement project"
+                  className="h-8 w-8 p-0 rounded-full border border-black/10 bg-white shadow-md hover:bg-slate-50 text-slate-700"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <FolderPlus className="w-4 h-4" />
@@ -250,11 +252,11 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
 
         <div className="p-5 pt-0 relative">
           {/* Logo */}
-          <div className="w-16 h-16 rounded-xl border-[3px] border-white bg-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center">
+          <div className={`w-16 h-16 rounded-xl border-[3px] border-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center ${org.logo ? "bg-white" : "bg-slate-100"}`}>
             {org.logo ? (
               <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
             ) : (
-              <span className="text-2xl font-black text-slate-200 uppercase">{org.org_name?.[0]}</span>
+              <span className="text-2xl font-black text-slate-400 uppercase">{org.org_name?.[0]}</span>
             )}
           </div>
 

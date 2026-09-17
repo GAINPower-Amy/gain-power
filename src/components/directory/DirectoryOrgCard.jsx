@@ -39,8 +39,8 @@ export default function DirectoryOrgCard({ org, jobCount = 0, serviceCount = 0, 
               Featured
             </div>
           )}
-          <div className="absolute left-5 -bottom-7 w-16 h-16 rounded-2xl border-4 border-white bg-white shadow-md overflow-hidden flex items-center justify-center">
-            {org.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <span className="font-bold text-xl text-black/20">{org.org_name?.[0]}</span>}
+          <div className={`absolute left-5 -bottom-7 w-16 h-16 rounded-2xl border-4 border-white shadow-md overflow-hidden flex items-center justify-center ${org.logo ? "bg-white" : "bg-[#f0ede8]"}`}>
+            {org.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <span className="font-bold text-xl text-black/40">{org.org_name?.[0]}</span>}
           </div>
         </div>
       </Link>
@@ -87,7 +87,7 @@ export default function DirectoryOrgCard({ org, jobCount = 0, serviceCount = 0, 
           </div>
         )}
 
-        <div className="mt-auto pt-6 flex items-center justify-between border-t border-black/[0.06] mt-6">
+        <div className="mt-auto pt-6 flex items-center justify-between border-t border-black/[0.06]">
           <div className="text-xs text-[#7a8289]">
             {org.remote_only ? "Remote-friendly" : org.team_size ? `${org.team_size.replace(/_/g, " ")} team` : "GAIN organization"}
           </div>

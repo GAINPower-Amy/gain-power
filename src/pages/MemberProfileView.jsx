@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Linkedin, Twitter, Globe, Facebook, Instagram, Mail, Zap, Target, Heart, Building2 } from "lucide-react";
+import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2 } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
@@ -197,7 +197,6 @@ export default function MemberProfileView() {
     if (!!a.is_current !== !!b.is_current) return a.is_current ? -1 : 1;
     return (b.start_date || "").localeCompare(a.start_date || "");
   });
-  const isFounder = profile?.user_email === "amy@gainpower.org" || profile?.user_email === "amy@apcampaigns.com" || profile?.alternate_emails?.includes("amy@gainpower.org");
   const values = Object.entries(VALUES_LABELS).filter(([key]) => profile?.[key]);
 
   if (isLoading) {
@@ -279,12 +278,6 @@ export default function MemberProfileView() {
                     {profile.pronouns && <span className="text-xl text-slate-700">({profile.pronouns})</span>}
                   </div>
                   
-                  {isFounder && (
-                    <p className="text-slate-800 text-lg mb-0.5">
-                      Founder &amp; Creator
-                    </p>
-                  )}
-
                   {badges.length > 0 && (
                     <p className="text-slate-800 text-lg mb-0.5">
                       {badges.length} Badge{badges.length !== 1 ? "s" : ""}
@@ -449,26 +442,6 @@ export default function MemberProfileView() {
                     </div>
                   </div>
                 )}
-              </div>
-            </div>
-          )}
-
-          {/* Founder Welcome Message */}
-          {isFounder && (
-            <div className="bg-[#1a1a1a] rounded-xl p-8 relative overflow-hidden text-white shadow-lg border border-black/20">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#12ccf7] via-[#eb00b0] to-transparent opacity-20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
-              <div className="relative z-10">
-                <h2 className="text-2xl font-black mb-4 flex items-center gap-3">
-                  <span className="text-[#bffa30]">A Note from the Founder</span>
-                </h2>
-                <p className="text-white/80 leading-relaxed text-lg mb-6">
-                  "Welcome to GAIN Power! I built this platform to empower democracy and elevate the leadership of progressive professionals. Whether you're here to find your next role, hire incredible talent, or connect with fellow advocates—I'm thrilled you're part of our community. Let's build power together."
-                </p>
-                <div className="flex gap-4">
-                  <a href="mailto:amy@gainpower.org" className="inline-flex items-center gap-2 text-sm font-bold bg-[#12ccf7] text-black px-5 py-2.5 rounded-full hover:bg-white transition-colors">
-                    <Mail className="w-4 h-4" /> Email Me
-                  </a>
-                </div>
               </div>
             </div>
           )}

@@ -17,6 +17,7 @@
         "website_click",
         "donate_click",
         "apply_click",
+        "schedule_click",
         "job_view",
         "job_apply_click"
       ]

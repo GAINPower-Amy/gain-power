@@ -357,11 +357,7 @@ export default function OrgProfile() {
 
   useEffect(() => {
     if (org && org.id) {
-      base44.entities.OrgAnalyticsEvent.create({
-        org_id: org.id,
-        event_type: "view",
-        user_email: user?.email || "anonymous"
-      }).catch(() => {});
+      base44.functions.invoke("trackOrgEvent", { org_id: org.id, event_type: "view" }).catch(() => {});
     }
   }, [org?.id, user?.email]);
 
@@ -598,11 +594,7 @@ export default function OrgProfile() {
                 )}
                 {org.website && (
                   <a href={org.website} target="_blank" rel="noopener noreferrer" onClick={() => {
-                    base44.entities.OrgAnalyticsEvent.create({
-                      org_id: org.id,
-                      event_type: "website_click",
-                      user_email: user?.email || "anonymous"
-                    }).catch(() => {});
+                    base44.functions.invoke("trackOrgEvent", { org_id: org.id, event_type: "website_click" }).catch(() => {});
                   }}>
                     <Button variant="outline" size="sm" className="rounded-full">
                       <Globe className="w-4 h-4 mr-1.5" /> Website
@@ -611,11 +603,7 @@ export default function OrgProfile() {
                 )}
                 {paid && org.donate_url && (
                   <a href={org.donate_url} target="_blank" rel="noopener noreferrer" onClick={() => {
-                    base44.entities.OrgAnalyticsEvent.create({
-                      org_id: org.id,
-                      event_type: "donate_click",
-                      user_email: user?.email || "anonymous"
-                    }).catch(() => {});
+                    base44.functions.invoke("trackOrgEvent", { org_id: org.id, event_type: "donate_click" }).catch(() => {});
                   }}>
                     <Button className="bg-black text-white hover:bg-black/80 rounded-full" size="sm">
                       <DollarSign className="w-4 h-4 mr-1.5" /> Donate
@@ -624,11 +612,7 @@ export default function OrgProfile() {
                 )}
                 {paid && org.scheduling_link && (
                   <a href={org.scheduling_link} target="_blank" rel="noopener noreferrer" onClick={() => {
-                    base44.entities.OrgAnalyticsEvent.create({
-                      org_id: org.id,
-                      event_type: "schedule_click",
-                      user_email: user?.email || "anonymous"
-                    }).catch(() => {});
+                    base44.functions.invoke("trackOrgEvent", { org_id: org.id, event_type: "schedule_click" }).catch(() => {});
                   }}>
                     <Button className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full" size="sm">
                       <Calendar className="w-4 h-4 mr-1.5" /> Schedule Call
