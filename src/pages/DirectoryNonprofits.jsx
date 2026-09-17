@@ -351,21 +351,21 @@ export default function DirectoryNonprofits() {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
             <Landmark className="w-4 h-4 text-[#12ccf7]" />
-            Organization Directory
+            Nonprofits &amp; Political Groups
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
-            Find the right <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">organizations</span> for your movement.
+            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">nonprofits &amp; political groups</span>.
           </h1>
 
           <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-            Discover nonprofits, advocacy groups, PACs, party committees, labor organizations, campaigns, ballot measures, coalitions, voter-engagement groups, and academic institutes.
+            Browse nonprofits, advocacy groups, PACs and political committees, party committees, labor unions, campaigns, ballot-measure groups, coalitions, voter-engagement groups, and academic institutes.
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
             <Link to={createPageUrl("WhyListYourOrg")}>
               <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto shadow-[0_0_20px_rgba(18,204,247,0.3)]">
-                List Your Organization
+                Create a Listing
               </Button>
             </Link>
             <Button onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
@@ -383,7 +383,7 @@ export default function DirectoryNonprofits() {
             type="text"
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
-            placeholder="Search organizations by name, issue, type, or location..."
+            placeholder="Search nonprofits and political groups by name, issue, type, or location..."
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
           {search && (
@@ -497,7 +497,7 @@ export default function DirectoryNonprofits() {
 
         {/* Results */}
         <div className="flex-1">
-          <p className="text-xs text-black/40 mb-4">{filtered.length} organization{filtered.length !== 1 ? "s" : ""}</p>
+          <p className="text-xs text-black/40 mb-4">{filtered.length} group{filtered.length !== 1 ? "s" : ""}</p>
 
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
@@ -508,7 +508,7 @@ export default function DirectoryNonprofits() {
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
               <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-              <p className="mt-4 text-black/40">No organizations found matching your criteria.</p>
+              <p className="mt-4 text-black/40">No nonprofits or political groups found matching your criteria.</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
