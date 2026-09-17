@@ -75,6 +75,7 @@ const codePatterns = [
   { sev: 'CRITICAL', re: /\bgain_id\s*[:=]\s*(?:body|payload|form|requestData|input)\b/g, msg: 'Caller-controlled gain_id detected. Permanent identity must be resolved server-side.', rule: 'CALLER_GAIN_ID' },
   { sev: 'MEDIUM', re: /http:\/\//g, msg: 'Insecure HTTP URL present. Confirm intentional and never used for sensitive redirects/webhooks.', rule: 'HTTP_URL' },
   { sev: 'MEDIUM', re: /console\.(?:log|error|warn)\([^\n]*(?:token|secret|password|stripe)/gi, msg: 'Logging may include secret/payment context. Confirm no credentials are emitted.', rule: 'SENSITIVE_LOGGING' },
+  { sev: 'CRITICAL', re: /\b(?:const|let|var)\s+[A-Z0-9_]*(?:API_KEY|SECRET|TOKEN|PASSWORD|PRIVATE_KEY)[A-Z0-9_]*\s*=\s*["'][A-Za-z0-9_+\/=.-]{24,}["']/g, msg: 'A secret-like variable is assigned a long literal value. Move the value to the platform secret store and rotate it if it was committed.', rule: 'HARDCODED_SECRET_LITERAL' },
 ];
 
 for (const file of files) {
