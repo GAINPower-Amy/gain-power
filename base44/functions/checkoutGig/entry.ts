@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
+import { safeReturnUrl } from '../../shared/safeRedirect.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const COMMISSION_RATE = 0.10;
@@ -11,7 +12,9 @@ Deno.serve(async (req) => {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const { gig_id, package_index, requirements, success_url } = body;
+    const { gig_id, package_index, requirements } = body;
+    const return_url = safeReturnUrl(body.success_url, req.headers.get('origin'), '/MyGigOrders');
+    const marketplace_url = safeReturnUrl(null, req.headers.get('origin'), '/GigMarketplace');
 
     const gig = await base44.entities.Gig.get(gig_id);
     if (!gig || gig.status !== 'published') {
@@ -31,7 +34,7 @@ Deno.serve(async (req) => {
     const commissionAmount = Math.round(packagePrice * COMMISSION_RATE * 100) / 100;
     const totalPrice = packagePrice + commissionAmount;
     const sellerPayout = packagePrice;
-    const origin = req.headers.get('origin') || 'https://gainpower.org';
+    
 
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
@@ -47,8 +50,8 @@ Deno.serve(async (req) => {
         quantity: 1,
       }],
       mode: 'payment',
-      success_url: success_url || `${origin}/MyGigOrders`,
-      cancel_url: `${origin}/GigMarketplace`,
+      success_url: return_url,
+      cancel_url: marketplace_url,
       metadata: {
         type: 'gig_order',
         gig_id: gig.id,

@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
+import { safeReturnUrl } from '../../shared/safeRedirect.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -12,7 +13,8 @@ Deno.serve(async (req) => {
 
         const body = await req.json();
         const { bundleId } = body;
-        const return_url = body.return_url || req.headers.get("origin");
+        const success_url = safeReturnUrl(body.return_url, req.headers.get("origin"), "/MyCredits?success=true");
+        const cancel_url = safeReturnUrl(body.return_url, req.headers.get("origin"), "/MyCredits?canceled=true");
 
         const bundles = {
             "50_credits": { amount: 500, credits: 50 },
@@ -43,8 +45,8 @@ Deno.serve(async (req) => {
                 },
             ],
             mode: 'payment',
-            success_url: `${return_url}/MyCredits?success=true`,
-            cancel_url: `${return_url}/MyCredits?canceled=true`,
+            success_url,
+            cancel_url,
             metadata: {
                 type: 'buy_credits',
                 user_email: user.email,

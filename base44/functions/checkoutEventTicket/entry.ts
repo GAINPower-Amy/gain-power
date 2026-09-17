@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import Stripe from 'npm:stripe@17.4.0';
+import { safeReturnUrl } from '../../shared/safeRedirect.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 
@@ -10,7 +11,9 @@ Deno.serve(async (req) => {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const { event_id, ticket_type_id, success_url } = body;
+    const { event_id, ticket_type_id } = body;
+    const return_url = safeReturnUrl(body.success_url, req.headers.get('origin'), '/EventCheckoutSuccess?session_id={CHECKOUT_SESSION_ID}');
+    const event_url = safeReturnUrl(null, req.headers.get('origin'), `/EventDetail?id=${event_id}`);
 
     const event = await base44.asServiceRole.entities.Event.get(event_id);
     const ticketType = await base44.asServiceRole.entities.EventTicketType.get(ticket_type_id);
@@ -47,8 +50,8 @@ Deno.serve(async (req) => {
         },
       ],
       mode: 'payment',
-      success_url: success_url || `https://${req.headers.get('host')}/EventCheckoutSuccess?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `https://${req.headers.get('host')}/EventDetail?id=${event.id}`,
+      success_url: return_url,
+      cancel_url: event_url,
       metadata: {
         type: 'event_ticket',
         event_id: event.id,

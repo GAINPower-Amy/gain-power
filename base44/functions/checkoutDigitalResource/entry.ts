@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
+import { safeReturnUrl } from '../../shared/safeRedirect.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 
@@ -10,7 +11,8 @@ Deno.serve(async (req) => {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json();
-    const { resource_id, success_url } = body;
+    const { resource_id } = body;
+    const return_url = safeReturnUrl(body.success_url, req.headers.get("origin"), "/DigitalMarketplace");
 
     const resource = await base44.entities.DigitalResource.get(resource_id);
     if (!resource || resource.status !== 'approved') {
@@ -33,8 +35,8 @@ Deno.serve(async (req) => {
         },
       ],
       mode: 'payment',
-      success_url: success_url || "https://gainpower.org",
-      cancel_url: success_url || "https://gainpower.org",
+      success_url: return_url,
+      cancel_url: return_url,
       metadata: {
         type: 'digital_resource',
         resource_id: resource.id,
