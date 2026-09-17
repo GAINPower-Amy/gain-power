@@ -1,0 +1,74 @@
+{
+  "name": "RubricTemplate",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Template name shown when starting an RFP rubric"
+    },
+    "description": {
+      "type": "string",
+      "description": "When to use this rubric"
+    },
+    "criteria": {
+      "type": "array",
+      "description": "Starting criteria and point weights; an RFP copies these and the posting organization adjusts them",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "is_stock": {
+      "type": "boolean",
+      "default": false,
+      "description": "GAIN-provided starter rubric available to every organization"
+    },
+    "created_by_email": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "criteria"
+  ],
+  "type": "object",
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": true,
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

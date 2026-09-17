@@ -11,6 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ArrowLeft, Send, Save } from "lucide-react";
 import { toast } from "sonner";
+import RubricBuilder, { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
 
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting" },
@@ -46,6 +47,13 @@ export default function RFPCreate() {
     organization_name: "",
     target_org_types: [],
     target_services: [],
+  });
+  const [rubric, setRubric] = useState({
+    criteria: DEFAULT_RUBRIC_CRITERIA.map((c) => ({ ...c })),
+    template_name: "",
+    visibility: "public",
+    shortlist: "",
+    decline: "",
   });
 
   useEffect(() => {
@@ -89,6 +97,13 @@ export default function RFPCreate() {
         target_org_types: existingRFP.target_org_types || [],
         target_services: existingRFP.target_services || [],
       });
+      setRubric({
+        criteria: (existingRFP.rubric_criteria || []).map((c) => ({ ...c })),
+        template_name: existingRFP.rubric_template_name || "",
+        visibility: existingRFP.rubric_visibility || "public",
+        shortlist: existingRFP.auto_shortlist_score != null ? String(existingRFP.auto_shortlist_score) : "",
+        decline: existingRFP.auto_decline_score != null ? String(existingRFP.auto_decline_score) : "",
+      });
     }
   }, [existingRFP]);
 
@@ -98,6 +113,17 @@ export default function RFPCreate() {
         ...formData,
         status,
         deadline: formData.deadline ? new Date(formData.deadline).toISOString() : null,
+        rubric_criteria: rubric.criteria
+          .filter((c) => (c.criterion || "").trim())
+          .map((c) => ({
+            criterion: c.criterion.trim(),
+            description: c.description || "",
+            max_points: Number(c.max_points) || 0,
+          })),
+        rubric_template_name: rubric.template_name || "",
+        rubric_visibility: rubric.visibility,
+        auto_shortlist_score: rubric.shortlist === "" ? null : Number(rubric.shortlist),
+        auto_decline_score: rubric.decline === "" ? null : Number(rubric.decline),
       };
 
       if (editId) {
@@ -267,6 +293,9 @@ export default function RFPCreate() {
               </div>
             </CardContent>
           </Card>
+
+          {/* Scoring rubric */}
+          <RubricBuilder rubric={rubric} onChange={(patch) => setRubric((prev) => ({ ...prev, ...patch }))} />
 
           {/* Contact Info */}
           <Card>

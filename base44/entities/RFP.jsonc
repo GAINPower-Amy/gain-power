@@ -41,6 +41,45 @@
       "type": "string",
       "description": "Specific requirements or qualifications"
     },
+    "rubric_criteria": {
+      "type": "array",
+      "description": "Scoring rubric published with this solicitation. Each reviewer awards points per criterion; the reviewer's total is measured against the criteria maximum.",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "rubric_template_name": {
+      "type": "string",
+      "description": "Rubric template the criteria were started from, if any"
+    },
+    "rubric_visibility": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private"
+      ],
+      "default": "public",
+      "description": "Whether each vendor sees their own score and feedback. 'public' shares the vendor their own result; 'private' keeps scoring inside the posting organization."
+    },
+    "auto_shortlist_score": {
+      "type": "number",
+      "description": "Percentage at or above which a scored proposal is automatically shortlisted. Leave empty to require a manual decision."
+    },
+    "auto_decline_score": {
+      "type": "number",
+      "description": "Percentage below which a scored proposal is automatically declined. Leave empty to require a manual decision."
+    },
     "contact_email": {
       "type": "string"
     },

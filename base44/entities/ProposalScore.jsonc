@@ -1,0 +1,115 @@
+{
+  "name": "ProposalScore",
+  "properties": {
+    "proposal_id": {
+      "type": "string",
+      "description": "Proposal being scored"
+    },
+    "rfp_id": {
+      "type": "string",
+      "description": "RFP the proposal responded to"
+    },
+    "evaluator_email": {
+      "type": "string",
+      "description": "Reviewer who submitted this score"
+    },
+    "evaluator_name": {
+      "type": "string"
+    },
+    "rfp_owner_email": {
+      "type": "string",
+      "description": "Organization that posted the RFP; controls review visibility"
+    },
+    "vendor_email": {
+      "type": "string",
+      "description": "Submitting vendor; retained for reference only, never used to grant read access"
+    },
+    "criterion_scores": {
+      "type": "array",
+      "description": "One entry per rubric criterion: points awarded, maximum available, and the reviewer's private comment",
+      "items": {
+        "type": "object",
+        "properties": {
+          "criterion": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          },
+          "points": {
+            "type": "number"
+          },
+          "comment": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "total_points": {
+      "type": "number"
+    },
+    "max_points": {
+      "type": "number"
+    },
+    "percentage": {
+      "type": "number",
+      "description": "Points awarded as a percentage of the rubric total"
+    },
+    "feedback": {
+      "type": "string",
+      "description": "Overall feedback. Shared with the vendor only when the RFP's rubric visibility is public."
+    }
+  },
+  "required": [
+    "proposal_id",
+    "rfp_id",
+    "evaluator_email",
+    "rfp_owner_email"
+  ],
+  "type": "object",
+  "rls": {
+    "create": false,
+    "read": {
+      "$or": [
+        {
+          "data.evaluator_email": "{{user.email}}"
+        },
+        {
+          "data.rfp_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "data.evaluator_email": "{{user.email}}"
+        },
+        {
+          "data.rfp_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.rfp_owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

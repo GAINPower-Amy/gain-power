@@ -10,6 +10,10 @@
     "rfp_id": {
       "type": "string"
     },
+    "rfp_owner_email": {
+      "type": "string",
+      "description": "Organization that posted the RFP; grants the posting organization review access to this proposal"
+    },
     "vendor_org_id": {
       "type": "string"
     },
@@ -57,6 +61,26 @@
           }
         }
       }
+    },
+    "score_count": {
+      "type": "number",
+      "description": "How many reviewers have scored this proposal. Written only when the RFP shares scores."
+    },
+    "score_total": {
+      "type": "number",
+      "description": "Average points awarded across reviewers"
+    },
+    "score_max": {
+      "type": "number",
+      "description": "Rubric points available"
+    },
+    "score_percentage": {
+      "type": "number",
+      "description": "Average result as a percentage of the rubric total"
+    },
+    "score_feedback": {
+      "type": "string",
+      "description": "Overall feedback from the most recent review, shared with the vendor when the RFP shares scores"
     },
     "status": {
       "type": "string",
@@ -111,6 +135,9 @@
           "data.vendor_email": "{{user.email}}"
         },
         {
+          "data.rfp_owner_email": "{{user.email}}"
+        },
+        {
           "created_by_id": "{{user.id}}"
         },
         {
@@ -124,6 +151,9 @@
       "$or": [
         {
           "data.vendor_email": "{{user.email}}"
+        },
+        {
+          "data.rfp_owner_email": "{{user.email}}"
         },
         {
           "user_condition": {

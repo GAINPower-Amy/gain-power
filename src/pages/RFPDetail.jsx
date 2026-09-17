@@ -14,6 +14,9 @@ import {
 } from "lucide-react";
 import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { toast } from "sonner";
+import RubricView from "@/components/rfp/RubricView";
+import ProposalReviewCard from "@/components/rfp/ProposalReviewCard";
+import MyScoreCard from "@/components/rfp/MyScoreCard";
 
 export default function RFPDetail() {
   const navigate = useNavigate();
@@ -23,8 +26,6 @@ export default function RFPDetail() {
 
   const [user, setUser] = useState(null);
   const [showProposalForm, setShowProposalForm] = useState(false);
-  const [messagingVendorId, setMessagingVendorId] = useState(null);
-  const [messagingVendorName, setMessagingVendorName] = useState("");
   const [proposalData, setProposalData] = useState({
     vendor_org_id: "",
     cover_letter: "",
@@ -62,6 +63,26 @@ export default function RFPDetail() {
     enabled: !!rfpId && !!user && rfp?.created_by === user?.email,
   });
 
+  // Reviewers' scores for this RFP, so the posting organization sees the running result.
+  const { data: scores = [] } = useQuery({
+    queryKey: ["proposal-scores", rfpId],
+    queryFn: () => base44.entities.ProposalScore.filter({ rfp_id: rfpId }),
+    enabled: !!rfpId && !!user && rfp?.created_by === user?.email,
+  });
+
+  const scoresFor = (proposalId) => scores.filter((s) => s.proposal_id === proposalId);
+
+  const averageFor = (proposalId) => {
+    const rows = scoresFor(proposalId);
+    if (!rows.length) return null;
+    const mean = rows.reduce((sum, r) => sum + (Number(r.percentage) || 0), 0) / rows.length;
+    return Math.round(mean * 10) / 10;
+  };
+
+  const rankedProposals = [...proposals].sort(
+    (a, b) => (averageFor(b.id) ?? -1) - (averageFor(a.id) ?? -1)
+  );
+
   // Normalize rfp into the shape RFPMessageThread expects
   const rfpRequest = rfp ? {
     id: rfp.id,
@@ -98,6 +119,7 @@ export default function RFPDetail() {
       const selectedOrg = myOrgs.find((o) => o.id === proposalData.vendor_org_id);
       await base44.entities.Proposal.create({
         rfp_id: rfpId,
+        rfp_owner_email: rfp?.created_by || rfp?.contact_email || "",
         vendor_org_id: proposalData.vendor_org_id,
         vendor_org_name: selectedOrg?.org_name || "",
         vendor_email: user.email,
@@ -118,15 +140,6 @@ export default function RFPDetail() {
     },
     onError: (error) => {
       toast.error(error.message);
-    },
-  });
-
-  const updateProposalStatus = useMutation({
-    mutationFn: ({ proposalId, status }) =>
-      base44.entities.Proposal.update(proposalId, { status }),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["proposals"] });
-      toast.success("Proposal status updated");
     },
   });
 
@@ -214,6 +227,8 @@ export default function RFPDetail() {
               </div>
             )}
 
+            <RubricView criteria={rfp.rubric_criteria || []} visibility={rfp.rubric_visibility} />
+
             {rfp.target_services?.length > 0 && (
               <div>
                 <h3 className="font-semibold mb-2">Services Needed</h3>
@@ -263,6 +278,7 @@ export default function RFPDetail() {
                       </Badge>
                     </div>
                   </div>
+                  <MyScoreCard rfp={rfp} proposal={myProposal} />
                 </CardContent>
               </Card>
             ) : canSubmit ? (
@@ -388,98 +404,16 @@ export default function RFPDetail() {
                 </p>
               ) : (
                 <div className="space-y-4">
-                  {proposals.map((proposal) => (
-                    <Card key={proposal.id}>
-                      <CardHeader>
-                        <div className="flex items-start justify-between">
-                          <div>
-                            <h4 className="font-semibold">{proposal.vendor_org_name}</h4>
-                            <p className="text-sm text-black/60">{proposal.vendor_contact_name}</p>
-                          </div>
-                          <div className="flex gap-2 items-center">
-                            <Badge className={
-                              proposal.status === "awarded" ? "bg-green-100 text-green-700" :
-                              proposal.status === "shortlisted" ? "bg-blue-100 text-blue-700" :
-                              proposal.status === "declined" ? "bg-red-100 text-red-700" :
-                              "bg-gray-100 text-gray-700"
-                            }>
-                              {proposal.status.replace("_", " ")}
-                            </Badge>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              className="gap-1"
-                              onClick={() => {
-                                if (messagingVendorId === proposal.vendor_org_id) {
-                                  setMessagingVendorId(null);
-                                } else {
-                                  setMessagingVendorId(proposal.vendor_org_id);
-                                  setMessagingVendorName(proposal.vendor_org_name);
-                                }
-                              }}
-                            >
-                              <MessageSquare className="w-4 h-4" />
-                              {messagingVendorId === proposal.vendor_org_id ? "Hide Chat" : "Message"}
-                            </Button>
-                          </div>
-                        </div>
-                      </CardHeader>
-                      <CardContent className="space-y-4">
-                        <div>
-                          <p className="text-sm text-black/70 whitespace-pre-wrap">
-                            {proposal.cover_letter}
-                          </p>
-                        </div>
-
-                        {(proposal.proposed_budget || proposal.proposed_timeline) && (
-                          <div className="flex gap-6 text-sm">
-                            {proposal.proposed_budget && (
-                              <div>
-                                <span className="text-black/60">Budget: </span>
-                                <span className="font-medium">{proposal.proposed_budget}</span>
-                              </div>
-                            )}
-                            {proposal.proposed_timeline && (
-                              <div>
-                                <span className="text-black/60">Timeline: </span>
-                                <span className="font-medium">{proposal.proposed_timeline}</span>
-                              </div>
-                            )}
-                          </div>
-                        )}
-
-                        {proposal.status === "submitted" && (
-                          <div className="flex gap-2 pt-2">
-                            <Button
-                              size="sm"
-                              onClick={() => updateProposalStatus.mutate({ proposalId: proposal.id, status: "shortlisted" })}
-                            >
-                              Shortlist
-                            </Button>
-                            <Button
-                              size="sm"
-                              variant="outline"
-                              onClick={() => updateProposalStatus.mutate({ proposalId: proposal.id, status: "declined" })}
-                            >
-                              Decline
-                            </Button>
-                          </div>
-                        )}
-
-                        {/* Inline messaging thread */}
-                        {messagingVendorId === proposal.vendor_org_id && rfpRequest && user && (
-                          <div className="mt-2">
-                            <RFPMessageThread
-                              rfpRequest={rfpRequest}
-                              vendorOrgId={proposal.vendor_org_id}
-                              vendorOrgName={proposal.vendor_org_name}
-                              currentUser={user}
-                              onClose={() => setMessagingVendorId(null)}
-                            />
-                          </div>
-                        )}
-                      </CardContent>
-                    </Card>
+                  {rankedProposals.map((proposal, index) => (
+                    <ProposalReviewCard
+                      key={proposal.id}
+                      rfp={rfp}
+                      proposal={proposal}
+                      scores={scoresFor(proposal.id)}
+                      rank={averageFor(proposal.id) != null ? index + 1 : null}
+                      user={user}
+                      rfpRequest={rfpRequest}
+                    />
                   ))}
                 </div>
               )}
