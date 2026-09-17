@@ -62,7 +62,6 @@ const NAV_ITEMS = [
   {
     label: "Learn",
     children: [
-      { label: "Thought Leadership", path: "/thought-leadership" },
       { label: "Resources Hub", path: "/resources" },
       { label: "GAIN Power Newsletter ↗", path: "https://gainpower.substack.com" }
     ]
