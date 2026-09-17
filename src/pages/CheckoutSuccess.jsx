@@ -7,12 +7,17 @@ import { CheckCircle2, ArrowRight, Home } from 'lucide-react';
 export default function CheckoutSuccess() {
   const [searchParams] = useSearchParams();
   const [product, setProduct] = useState('');
+  const [orgId, setOrgId] = useState('');
   const navigate = useNavigate();
 
   useEffect(() => {
     const product_name = searchParams.get('product');
     if (product_name) {
       setProduct(product_name);
+    }
+    const oid = searchParams.get('org_id');
+    if (oid) {
+      setOrgId(oid);
     }
 
     // Verify user is authenticated
@@ -38,7 +43,7 @@ export default function CheckoutSuccess() {
           {/* Success Message */}
           <h1 className="text-2xl font-bold text-slate-900 mb-2">Payment Successful!</h1>
           <p className="text-slate-600 mb-6">
-            Your {product} job posting has been activated.
+            Your {product ? `${product} — ` : ""}job credit has been added to your organization.{orgId ? " Write your posting now to publish it." : ""}
           </p>
 
           {/* Details */}
@@ -63,12 +68,14 @@ export default function CheckoutSuccess() {
 
           {/* CTA Buttons */}
           <div className="space-y-3">
-            <Link to="/JobProducts" className="block">
-              <Button className="w-full gap-2">
-                Post Another Job
-                <ArrowRight className="w-4 h-4" />
-              </Button>
-            </Link>
+            {orgId && (
+              <Link to={`/OrgJobEdit?org_id=${orgId}`} className="block">
+                <Button className="w-full gap-2">
+                  Write Your Job Posting
+                  <ArrowRight className="w-4 h-4" />
+                </Button>
+              </Link>
+            )}
             <Link to="/" className="block">
               <Button variant="outline" className="w-full gap-2">
                 <Home className="w-4 h-4" />
