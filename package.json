@@ -10,9 +10,12 @@
     "lint:fix": "eslint . --fix",
     "typecheck": "tsc -p ./jsconfig.json",
     "security": "node scripts/security-sentinel.mjs && node scripts/platform-security-regression.mjs",
-    "security:full": "node scripts/security-sentinel.mjs --full && node scripts/security-regression.mjs && node scripts/platform-security-regression.mjs",
+    "security:inventory": "node scripts/security-inventory.mjs",
+    "security:gate": "node scripts/security-publish-gate.mjs",
+    "security:full": "node scripts/security-sentinel.mjs --full && node scripts/security-regression.mjs && node scripts/platform-security-regression.mjs && node scripts/security-inventory.mjs",
     "verify": "npm run build && npm run security",
-    "verify:full": "npm run build && npm run security:full",
+    "verify:full": "npm run build && npm run security:full && npm run security:gate",
+    "release:check": "npm run verify:full",
     "preview": "vite preview"
   },
   "dependencies": {
