@@ -88,15 +88,6 @@ export default function DirectoryNonprofits() {
     return Array.from(locs).sort().map((loc) => ({ value: loc, label: loc }));
   }, [orgs]);
 
-  const availableSpecialties = useMemo(() => {
-    const specs = new Set();
-    orgs.forEach((o) => {
-      if (Array.isArray(o.tags)) o.tags.forEach((t) => specs.add(t));
-      if (Array.isArray(o.categories)) o.categories.forEach((c) => specs.add(c));
-    });
-    return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
-  }, [orgs]);
-
   const geographyScopes = [
     { value: "national", label: "National" },
     { value: "state", label: "State" },
@@ -176,7 +167,7 @@ export default function DirectoryNonprofits() {
   const availableOrgValues = useMemo(() => getOptions("org_values"), [orgs]);
   const availableTrainingFocus = useMemo(() => getOptions("training_focus"), [orgs]);
   const availableLanguagesServed = useMemo(() => getOptions("languages_served"), [orgs]);
-  const availableHiringStatuses = useMemo(() => getOptions("hiring_status", false), [orgs]);
+  // Hiring discovery belongs to the Jobs layer, not the organization directory.
   const availableBudgetScales = useMemo(() => getOptions("budget_scale", false), [orgs]);
   const availableTeamSizes = useMemo(() => getOptions("team_size", false), [orgs]);
   const availableOrgTypes = useMemo(() => getOptions("org_type", false), [orgs]);
@@ -440,8 +431,7 @@ export default function DirectoryNonprofits() {
           orgValues={availableOrgValues}
           trainingFocus={availableTrainingFocus}
           languagesServed={availableLanguagesServed}
-          hiringStatuses={availableHiringStatuses}
-          
+
           selectedOrgTypes={selectedOrgTypes}
           selectedBudgetScales={selectedBudgetScales}
           selectedTeamSizes={selectedTeamSizes}
@@ -451,7 +441,6 @@ export default function DirectoryNonprofits() {
           selectedOrgValues={selectedOrgValues}
           selectedTrainingFocus={selectedTrainingFocus}
           selectedLanguagesServed={selectedLanguagesServed}
-          selectedHiringStatuses={selectedHiringStatuses}
 
           endorsesCandidates={endorsesCandidates}
           donatesToCandidates={donatesToCandidates}
@@ -468,8 +457,6 @@ export default function DirectoryNonprofits() {
           onOrgValueChange={toggleOrgValue}
           onTrainingFocusChange={toggleTrainingFocus}
           onLanguageServedChange={toggleLanguageServed}
-          onHiringStatusChange={toggleHiringStatus}
-          
           onEndorsesCandidatesChange={setEndorsesCandidates}
           onDonatesToCandidatesChange={setDonatesToCandidates}
           onMakesIndependentExpendituresChange={setMakesIndependentExpenditures}
@@ -478,7 +465,6 @@ export default function DirectoryNonprofits() {
 
           locations={availableLocations}
           sizes={[]}
-          specialties={availableSpecialties}
           geographyScopes={geographyScopes}
           states={statesServed}
           constituencies={constituencies}
@@ -497,7 +483,6 @@ export default function DirectoryNonprofits() {
           verifiedOnly={false}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
-          onSpecialtyChange={toggleSpecialty}
           onGeographyScopeChange={toggleGeographyScope}
           onStateChange={toggleState}
           onConstituencyChange={toggleConstituency}
