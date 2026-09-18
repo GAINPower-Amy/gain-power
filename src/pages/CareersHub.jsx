@@ -26,7 +26,6 @@ export default function CareersHub() {
     { icon: Bot, title: 'AI Career Agent', desc: 'Get matched with roles that fit your skills and values', path: '/CareerAgent', color: 'text-[#12ccf7] bg-[#12ccf7]/10' },
     { icon: FileText, title: 'AI Resume Review', desc: 'Instant AI-powered resume feedback', path: '/ResumeReview', color: 'text-[#144fd9] bg-[#144fd9]/10' },
     { icon: DollarSign, title: 'Salary Benchmarking', desc: 'Know your worth in the progressive space', path: '/SalaryBenchmarking', color: 'text-[#00bf63] bg-[#00bf63]/10' },
-    { icon: MessageCircle, title: 'Interview Simulator', desc: 'Practice with AI-driven mock interviews', path: '/InterviewSimulator', color: 'text-[#eb00b0] bg-[#eb00b0]/10' },
     { icon: TrendingUp, title: 'Career Path Explorer', desc: 'Map your trajectory in democracy work', path: '/CareerPath', color: 'text-[#8ec800] bg-[#bffa30]/20' },
     { icon: Smartphone, title: 'Swipe Jobs', desc: 'Discover jobs on mobile, Tinder-style', path: '/MobileJobDiscover', color: 'text-[#12ccf7] bg-[#12ccf7]/10' }
   ];

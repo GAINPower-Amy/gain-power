@@ -142,9 +142,7 @@ export default function VendorAnswers() {
           <Button asChild>
             <Link to="/standard-solicitations">Browse GAIN standard solicitations</Link>
           </Button>
-          <Button asChild variant="outline">
-            <Link to="/ProcurementProjects">View RFPs you're already in</Link>
-          </Button>
+
         </div>
       </div>
     </div>
