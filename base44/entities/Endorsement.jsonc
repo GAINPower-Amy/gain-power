@@ -1,60 +1,32 @@
 {
   "name": "Endorsement",
-  "type": "object",
   "properties": {
     "description": {
-      "type": "string",
       "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
-    "org_id": {
-      "type": "string",
-      "description": "Organization being endorsed"
-    },
-    "endorser_email": {
-      "type": "string",
-      "description": "Email of person giving endorsement"
-    },
-    "endorser_name": {
-      "type": "string",
-      "description": "Name of person giving endorsement"
-    },
-    "endorser_org": {
-      "type": "string",
-      "description": "Endorser's organization/campaign"
-    },
-    "relationship_type": {
-      "type": "string",
-      "enum": [
-        "paid_client",
-        "collaborator"
-      ],
-      "description": "Whether the endorser was a paid client or a collaborating organization"
-    },
-    "title": {
-      "type": "string",
-      "description": "Endorsement headline"
+      "maxLength": 1000,
+      "type": "string"
     },
     "endorsement_text": {
-      "type": "string",
-      "description": "Written endorsement (positive only)"
+      "description": "Written endorsement (positive only)",
+      "type": "string"
     },
-    "star_rating": {
-      "type": "number",
-      "description": "Star rating 1-5",
-      "minimum": 1,
-      "maximum": 5
+    "endorser_email": {
+      "description": "Email of person giving endorsement",
+      "type": "string"
     },
-    "project_type": {
-      "type": "string",
-      "description": "Type of project worked on"
+    "endorser_name": {
+      "description": "Name of person giving endorsement",
+      "type": "string"
     },
-    "project_date": {
-      "type": "string",
-      "description": "When the project was completed"
+    "endorser_org": {
+      "description": "Endorser's organization/campaign",
+      "type": "string"
+    },
+    "helpful_count": {
+      "default": 0,
+      "type": "number"
     },
     "is_verified": {
-      "type": "boolean",
       "default": false,
       "description": "Admin verified this is a real project",
       "rls": {
@@ -63,35 +35,62 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "boolean"
     },
-    "helpful_count": {
-      "type": "number",
-      "default": 0
+    "org_id": {
+      "description": "Organization being endorsed",
+      "type": "string"
+    },
+    "project_date": {
+      "description": "When the project was completed",
+      "type": "string"
+    },
+    "project_type": {
+      "description": "Type of project worked on",
+      "type": "string"
+    },
+    "relationship_type": {
+      "description": "Whether the endorser was a paid client or a collaborating organization",
+      "enum": [
+        "paid_client",
+        "collaborator"
+      ],
+      "type": "string"
+    },
+    "response_date": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "response_text": {
+      "description": "Organization's response to endorsement",
+      "type": "string"
+    },
+    "star_rating": {
+      "description": "Star rating 1-5",
+      "maximum": 5,
+      "minimum": 1,
+      "type": "number"
     },
     "status": {
-      "type": "string",
+      "default": "pending",
       "enum": [
         "pending",
         "approved",
         "removed"
       ],
-      "default": "pending",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
-    "response_text": {
-      "type": "string",
-      "description": "Organization's response to endorsement"
-    },
-    "response_date": {
-      "type": "string",
-      "format": "date-time"
+    "title": {
+      "description": "Endorsement headline",
+      "type": "string"
     }
   },
   "required": [
@@ -102,14 +101,14 @@
   ],
   "rls": {
     "create": {
-      "$and": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "data.endorser_email": "{{user.email}}"
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -137,11 +136,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
