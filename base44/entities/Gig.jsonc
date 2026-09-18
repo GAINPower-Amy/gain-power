@@ -1,121 +1,120 @@
 {
   "name": "Gig",
-  "type": "object",
   "properties": {
-    "seller_email": {
-      "type": "string"
-    },
-    "seller_name": {
-      "type": "string"
-    },
-    "seller_headshot": {
-      "type": "string"
-    },
-    "seller_title": {
-      "type": "string"
-    },
-    "title": {
-      "type": "string"
-    },
-    "slug": {
+    "boosted_until": {
+      "format": "date-time",
       "type": "string"
     },
     "category": {
-      "type": "string",
-      "description": "Canonical ServiceCategory slug. Uses the same marketplace taxonomy as firms and technology products."
-    },
-    "marketplace_tag_slugs": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Controlled MarketplaceTag capability, format, language and engagement slugs"
-    },
-    "taxonomy_version": {
-      "type": "string",
-      "default": "2026.2"
+      "description": "Canonical ServiceCategory slug. Uses the same marketplace taxonomy as firms and technology products.",
+      "type": "string"
     },
     "description": {
       "type": "string"
     },
-    "packages": {
-      "type": "array",
+    "faq": {
       "items": {
-        "type": "object",
         "properties": {
-          "name": {
+          "answer": {
             "type": "string"
           },
+          "question": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "gallery_images": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "marketplace_tag_slugs": {
+      "description": "Controlled MarketplaceTag capability, format, language and engagement slugs",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "order_count": {
+      "default": 0,
+      "type": "number"
+    },
+    "packages": {
+      "items": {
+        "properties": {
+          "delivery_days": {
+            "type": "number"
+          },
           "description": {
+            "type": "string"
+          },
+          "name": {
             "type": "string"
           },
           "price": {
             "type": "number"
           },
-          "delivery_days": {
-            "type": "number"
-          },
           "revisions": {
             "type": "string"
           }
-        }
-      }
+        },
+        "type": "object"
+      },
+      "type": "array"
     },
-    "gallery_images": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "rating_avg": {
+      "default": 0,
+      "type": "number"
     },
-    "tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
+    "rating_count": {
+      "default": 0,
+      "type": "number"
     },
-    "faq": {
-      "type": "array",
-      "items": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string"
-          },
-          "answer": {
-            "type": "string"
-          }
-        }
-      }
+    "seller_email": {
+      "type": "string"
+    },
+    "seller_headshot": {
+      "type": "string"
+    },
+    "seller_name": {
+      "type": "string"
+    },
+    "seller_title": {
+      "type": "string"
+    },
+    "slug": {
+      "type": "string"
     },
     "status": {
-      "type": "string",
+      "default": "draft",
       "enum": [
         "draft",
         "published",
         "paused",
         "denied"
       ],
-      "default": "draft"
+      "type": "string"
     },
-    "boosted_until": {
-      "type": "string",
-      "format": "date-time"
+    "tags": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "taxonomy_version": {
+      "default": "2026.2",
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
     },
     "view_count": {
-      "type": "number",
-      "default": 0
-    },
-    "order_count": {
-      "type": "number",
-      "default": 0
-    },
-    "rating_avg": {
-      "type": "number",
-      "default": 0
-    },
-    "rating_count": {
-      "type": "number",
-      "default": 0
+      "default": 0,
+      "type": "number"
     }
   },
   "required": [
@@ -130,6 +129,18 @@
       "user_condition": {
         "role": "admin"
       }
+    },
+    "delete": {
+      "$or": [
+        {
+          "data.seller_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "read": {
       "$or": [
@@ -157,18 +168,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "$or": [
-        {
-          "data.seller_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
     }
-  }
+  },
+  "type": "object"
 }
