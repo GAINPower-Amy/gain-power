@@ -35,7 +35,21 @@
         "rejected"
       ],
       "default": "completed",
-      "description": "requested = review requested; completed = submitted, awaiting recipient approval; approved = recipient approved, now public; declined = reviewer declined; rejected = recipient rejected"
+      "description": "requested = review requested; completed = submitted, awaiting recipient approval; approved = recipient approved, now public; declined = reviewer declined; rejected = recipient rejected. Field-level write RLS: only the target (target_email) or admin can change status, enforcing the target-approves model.",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "data.target_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "review_type": {
       "type": "string",

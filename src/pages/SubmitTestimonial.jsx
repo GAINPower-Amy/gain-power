@@ -28,7 +28,6 @@ export default function SubmitTestimonial() {
     author_name: "", 
     author_title: "", 
     author_org: "", 
-    status: "pending", 
     video_link: "", 
     featured_image: "" 
   });

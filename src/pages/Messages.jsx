@@ -122,6 +122,7 @@ export default function Messages() {
       sender_name: user.full_name,
       content,
       read_by: [user.email],
+      participant_emails: selectedConvo.participant_emails || [],
     });
 
     await base44.entities.Conversation.update(selectedConvo.id, {

@@ -94,7 +94,6 @@ export default function RFPResponseDialog({ isOpen, onClose, rfp, vendorOrg }) {
       vendor_email: contactEmail,
       message,
       proposal_files: files,
-      status: "submitted",
     });
   };
 

@@ -53,7 +53,15 @@
         "accepted",
         "declined"
       ],
-      "default": "submitted"
+      "default": "submitted",
+      "description": "Field-level write RLS: admin only. Vendors cannot self-accept/decline their own responses.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "submitted_at": {
       "type": "string",

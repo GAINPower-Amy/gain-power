@@ -82,6 +82,7 @@ export default function RFPMessageThread({ rfpRequest, vendorOrgId, vendorOrgNam
       sender_name: currentUser.full_name || currentUser.email,
       content: text,
       read_by: [currentUser.email],
+      participant_emails: conv.participant_emails || [],
     });
     await base44.entities.Conversation.update(conv.id, {
       last_message: text.slice(0, 120),

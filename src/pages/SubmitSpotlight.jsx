@@ -38,7 +38,7 @@ export default function SubmitSpotlight() {
       const { file_url } = await base44.integrations.Core.UploadFile({ file: headshotFile });
       headshot_url = file_url;
     }
-    await base44.entities.MemberSpotlight.create({ ...form, submitter_headshot: headshot_url, status: "pending" });
+    await base44.entities.MemberSpotlight.create({ ...form, submitter_headshot: headshot_url });
     setSubmitted(true);
     setLoading(false);
   };

@@ -41,7 +41,7 @@ export default function RecruiterDashboard() {
   });
 
   const updateStatusMutation = useMutation({
-    mutationFn: ({ id, status }) => base44.entities.Job.update(id, { status }),
+    mutationFn: ({ id, status }) => base44.functions.invoke("setJobStatus", { job_id: id, status }),
     onSuccess: () => {
       toast.success("Status updated");
       queryClient.invalidateQueries({ queryKey: ["recruiter-jobs"] });

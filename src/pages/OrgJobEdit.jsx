@@ -95,8 +95,10 @@ export default function OrgJobEdit() {
     const slug = form.slug || defaultSlugBase.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const tags = form.tags && typeof form.tags === 'string' ? form.tags.split(",").map((t) => t.trim()).filter(Boolean) : (Array.isArray(form.tags) ? form.tags : []);
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined, video_url: form.video_url || undefined };
+    const desiredStatus = data.status;
+    delete data.status;
 
-    if (form.status === "published") {
+    if (desiredStatus === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
       // Publishing always requires a paid credit (membership or à la carte). The server-side
       // automation consumes the credit on publish; this guard gives immediate feedback.
@@ -108,14 +110,20 @@ export default function OrgJobEdit() {
       }
     }
 
+    let savedJob;
     if (editing) {
-      await base44.entities.Job.update(editing, data);
+      savedJob = await base44.entities.Job.update(editing, data);
       toast.success("Updated");
     } else {
-      // Credit consumption is enforced server-side by the enforceJobPublishCredit automation
-      // on transition to published, so no client-side consume call is needed here.
-      await base44.entities.Job.create(data);
+      savedJob = await base44.entities.Job.create(data);
       toast.success("Created");
+    }
+    if (desiredStatus === "published") {
+      try {
+        await base44.functions.invoke("setJobStatus", { job_id: savedJob.id || editing, status: "published" });
+      } catch (e) {
+        toast.error("Unable to publish — ensure your organization has job post credits.");
+      }
     }
     setShowForm(false); setEditing(null);
     setForm(DEFAULT_FORM);

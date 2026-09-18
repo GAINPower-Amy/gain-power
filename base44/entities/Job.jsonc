@@ -213,12 +213,29 @@
     },
     "status": {
       "default": "draft",
+      "description": "Field-level write RLS: only admin and moderator can set this directly. Non-admins must go through the setJobStatus backend function, which enforces the payment gate before allowing publish.",
       "enum": [
         "draft",
         "published",
         "expired"
       ],
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "moderator"
+              }
+            }
+          ]
+        }
+      }
     },
     "tag_classification_source": {
       "description": "Provenance of the classification, e.g. career_center_feed, title_keyword_v1, admin_manual, employer_selected.",

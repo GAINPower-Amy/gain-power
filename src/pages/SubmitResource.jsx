@@ -45,7 +45,7 @@ export default function SubmitResource() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
-    await base44.entities.Training.create({ ...form, status: "pending_approval" });
+    await base44.entities.Training.create({ ...form });
     setSubmitted(true);
     setLoading(false);
   };

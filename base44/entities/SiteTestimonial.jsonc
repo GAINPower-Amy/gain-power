@@ -45,7 +45,24 @@
         "pending",
         "published"
       ],
-      "default": "pending"
+      "default": "pending",
+      "description": "Field-level write RLS: only admin and moderator can change status, preventing submitters from self-publishing.",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "moderator"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "required": [

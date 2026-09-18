@@ -33,7 +33,7 @@ export default function ProfileReviews({ profile, currentUser, myProfile, isOwnP
   
   const { data: reviews = [], isLoading } = useQuery({
     queryKey: ["profile-reviews", profile?.user_email],
-    queryFn: () => base44.entities.ProfileReview.filter({ reviewee_email: profile.user_email, status: "approved" }, "-created_date"),
+    queryFn: () => base44.entities.ProfileReview.filter({ target_email: profile.user_email, status: "approved" }, "-created_date"),
     enabled: !!profile?.user_email
   });
 
@@ -44,15 +44,15 @@ export default function ProfileReviews({ profile, currentUser, myProfile, isOwnP
     }
     try {
       await base44.entities.ProfileReview.create({
-        reviewee_email: profile.user_email,
+        target_email: profile.user_email,
+        target_name: profile.full_name,
         reviewer_email: currentUser.email,
         reviewer_name: myProfile?.full_name || currentUser.full_name,
         reviewer_headshot: myProfile?.headshot || "",
         reviewer_title: myProfile?.current_title || "",
         rating,
-        feedback,
-        endorsements: selectedEndorsements,
-        status: "approved"
+        feedback_text: feedback,
+        endorsement_tags: selectedEndorsements,
       });
       toast.success("Review submitted successfully!");
       setShowReviewModal(false);
@@ -215,12 +215,12 @@ export default function ProfileReviews({ profile, currentUser, myProfile, isOwnP
               </div>
               
               <p className="text-sm text-slate-700 leading-relaxed mb-3">
-                "{review.feedback}"
+                "{review.feedback_text}"
               </p>
               
-              {review.endorsements?.length > 0 && (
+              {review.endorsement_tags?.length > 0 && (
                 <div className="flex flex-wrap gap-1.5">
-                  {review.endorsements.map(skill => (
+                  {review.endorsement_tags.map(skill => (
                     <Badge key={skill} variant="secondary" className="text-[10px] bg-slate-100 text-slate-600 hover:bg-slate-200">
                       {skill}
                     </Badge>
