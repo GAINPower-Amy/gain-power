@@ -81,36 +81,6 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
     enabled: !!user,
   });
 
-  const { data: procurementProjects = [] } = useQuery({
-    queryKey: ["my-procurement-projects"],
-    queryFn: async () => {
-      if (!user) return [];
-      const response = await base44.functions.invoke("getMyOrganizations", {});
-      const orgIds = (response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean);
-      if (orgIds.length === 0) return [];
-      const projects = [];
-      for (const oId of orgIds) {
-        const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
-        projects.push(...orgProjects);
-      }
-      return projects;
-    },
-    enabled: !!user
-  });
-
-  const addToProjectMutation = useMutation({
-    mutationFn: async (projectId) => {
-      return base44.entities.ProcurementVendor.create({
-        project_id: projectId,
-        vendor_org_id: org.id,
-        status: "shortlisted"
-      });
-    },
-    onSuccess: () => {
-      toast.success("Added to procurement project!");
-    }
-  });
-
   const addToListMutation = useMutation({
     mutationFn: async ({ listId, orgId }) => {
       const list = userLists.find((l) => l.id === listId);
@@ -216,33 +186,6 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
             </DropdownMenuContent>
           </DropdownMenu>
 
-          {procurementProjects.length > 0 && (
-            <DropdownMenu>
-              <DropdownMenuTrigger asChild>
-                <Button
-                  size="sm"
-                  variant="ghost"
-                  title="Save to a procurement project"
-                  className="h-8 w-8 p-0 rounded-full border border-black/10 bg-white shadow-md hover:bg-slate-50 text-slate-700"
-                  onClick={(e) => e.stopPropagation()}
-                >
-                  <FolderPlus className="w-4 h-4" />
-                </Button>
-              </DropdownMenuTrigger>
-              <DropdownMenuContent align="start" className="w-48">
-                {procurementProjects.map((p) => (
-                  <DropdownMenuItem
-                    key={p.id}
-                    onClick={(e) => { e.stopPropagation(); addToProjectMutation.mutate(p.id); }}
-                    className="cursor-pointer"
-                  >
-                    <FolderPlus className="w-4 h-4 mr-2" />
-                    {p.name}
-                  </DropdownMenuItem>
-                ))}
-              </DropdownMenuContent>
-            </DropdownMenu>
-          )}
         </div>
       )}
 

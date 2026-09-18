@@ -5,7 +5,7 @@ import { base44 } from '@/api/base44Client';
 import { Button } from '@/components/ui/button';
 import {
   Search, Briefcase, MapPin, ArrowRight, Building2, Bot, FileText,
-  DollarSign, MessageCircle, TrendingUp, Smartphone
+  DollarSign, TrendingUp, Smartphone
 } from 'lucide-react';
 
 export default function CareersHub() {

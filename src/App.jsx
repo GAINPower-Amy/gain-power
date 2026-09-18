@@ -148,7 +148,6 @@ import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import AdminStandards from './pages/AdminStandards';
-import GigMarketplace from './pages/GigMarketplace';
 import ServicesHub from './pages/ServicesHub';
 import MarketplaceHome from './pages/MarketplaceHome';
 import MarketplaceCategory from './pages/MarketplaceCategory';
@@ -340,7 +339,7 @@ const AuthenticatedApp = () => {
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
-        <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
+        <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
         <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/FindYourLane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
         <Route path="/CareerExplorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
@@ -350,7 +349,7 @@ const AuthenticatedApp = () => {
         <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
-        <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><DemocracyActivistsNews /></LayoutWrapper>} />
+        <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
         <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/networking-guide" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/Programs/RootsCamp" element={<LayoutWrapper currentPageName="ProgramRootsCamp">{Pages.ProgramRootsCamp ? <Pages.ProgramRootsCamp /> : <div>Loading...</div>}</LayoutWrapper>} />
@@ -528,8 +527,8 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/JobApplications" element={<JobApplications />} />
-        <Route path="/InterviewScheduler" element={<InterviewScheduler />} />
-        <Route path="/InterviewFeedback" element={<InterviewFeedback />} />
+        <Route path="/InterviewScheduler" element={<AdminOnly><InterviewScheduler /></AdminOnly>} />
+        <Route path="/InterviewFeedback" element={<AdminOnly><InterviewFeedback /></AdminOnly>} />
         <Route path="/AdminGuides" element={
           <LayoutWrapper currentPageName="AdminGuides">
             <AdminOnly><AdminGuides /></AdminOnly>
@@ -628,17 +627,17 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/ProcurementProjects" element={
           <LayoutWrapper currentPageName="ProcurementProjects">
-            <ProcurementProjects />
+            <AdminOnly><ProcurementProjects /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/ProcurementProjectDetail" element={
           <LayoutWrapper currentPageName="ProcurementProjectDetail">
-            <ProcurementProjectDetail />
+            <AdminOnly><ProcurementProjectDetail /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/project/:id" element={
           <LayoutWrapper currentPageName="ProcurementProjectDetail">
-            <ProcurementProjectDetail />
+            <AdminOnly><ProcurementProjectDetail /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/PersonalizedFeed" element={
@@ -658,7 +657,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/InterviewSimulator" element={
           <LayoutWrapper currentPageName="InterviewSimulator">
-            <InterviewSimulator />
+            <AdminOnly><InterviewSimulator /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SalaryBenchmarking" element={
@@ -886,22 +885,22 @@ const AuthenticatedApp = () => {
         {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">
-            <GigDetail />
+            <AdminOnly><GigDetail /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/GigCreate" element={
           <LayoutWrapper currentPageName="GigCreate">
-            <GigCreate />
+            <AdminOnly><GigCreate /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/GigManage" element={
           <LayoutWrapper currentPageName="GigManage">
-            <GigManage />
+            <AdminOnly><GigManage /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/MyGigOrders" element={
           <LayoutWrapper currentPageName="MyGigOrders">
-            <MyGigOrders />
+            <AdminOnly><MyGigOrders /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/EventCreate" element={

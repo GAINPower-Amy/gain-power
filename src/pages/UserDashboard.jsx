@@ -152,11 +152,7 @@ export default function UserDashboard() {
     enabled: !!user,
   });
 
-  const { data: allPosts = [] } = useQuery({
-    queryKey: ["all-posts-dash"],
-    queryFn: () => base44.entities.EditorialStory.filter({ status: "published" }, "-publish_date", 50),
-    enabled: !!user,
-  });
+  const allPosts = [];
 
   const followedOrgs = allOrgs.filter((o) => follows.some((f) => f.org_id === o.id));
   const bookmarkedOrgs = allOrgs.filter((o) => orgBookmarks.some((b) => b.org_id === o.id));

@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
-  BookOpen, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, FolderPlus, Settings, ExternalLink
+  BookOpen, Phone, Star, ThumbsUp, DollarSign, AtSign, TrendingUp, Settings, ExternalLink
   } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
@@ -35,7 +35,6 @@ import ActivitySignals from "../components/directory/ActivitySignals";
 import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
-import OrgGigsTab from "@/components/org/OrgGigsTab";
 import OrgPhotoEditOverlay from "@/components/org/OrgPhotoEditOverlay";
 import { publicList } from "@/lib/publicContent";
 
@@ -306,36 +305,6 @@ export default function OrgProfile() {
   });
 
   const queryClient = useQueryClient();
-
-  const { data: procurementProjects = [] } = useQuery({
-    queryKey: ["my-procurement-projects"],
-    queryFn: async () => {
-      if (!user) return [];
-      const response = await base44.functions.invoke("getMyOrganizations", {});
-      const orgIds = (response?.data?.organizations || []).map(item => item.organization?.id).filter(Boolean);
-      if (orgIds.length === 0) return [];
-      const projects = [];
-      for (const oId of orgIds) {
-        const orgProjects = await base44.entities.ProcurementProject.filter({ org_id: oId, status: "active" });
-        projects.push(...orgProjects);
-      }
-      return projects;
-    },
-    enabled: !!user
-  });
-
-  const addToProjectMutation = useMutation({
-    mutationFn: async (projectId) => {
-      return base44.entities.ProcurementVendor.create({
-        project_id: projectId,
-        vendor_org_id: resolvedOrgId,
-        status: "shortlisted"
-      });
-    },
-    onSuccess: () => {
-      toast.success("Added to procurement project!");
-    }
-  });
 
   const { data: savedLists = [] } = useQuery({
     queryKey: ["saved-org-lists", user?.email],
@@ -621,27 +590,6 @@ export default function OrgProfile() {
                 )}
                 <ClaimOrgButton org={org} user={user} />
                 
-                {procurementProjects.length > 0 && (
-                  <DropdownMenu>
-                    <DropdownMenuTrigger asChild>
-                      <Button variant="outline" size="sm" className="rounded-full">
-                        <FolderPlus className="w-4 h-4 mr-1.5" /> Save to Project
-                      </Button>
-                    </DropdownMenuTrigger>
-                    <DropdownMenuContent align="end">
-                      {procurementProjects.map(p => (
-                        <DropdownMenuItem key={p.id} onClick={() => addToProjectMutation.mutate(p.id)} className="cursor-pointer">
-                          {p.name}
-                        </DropdownMenuItem>
-                      ))}
-                      <DropdownMenuSeparator />
-                      <DropdownMenuItem asChild>
-                        <Link to="/ProcurementProjects">Manage Projects</Link>
-                      </DropdownMenuItem>
-                    </DropdownMenuContent>
-                  </DropdownMenu>
-                )}
-
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleFollow}>
                   <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-[#eb00b0] text-[#eb00b0]" : ""}`} />
                   {isFollowed ? "Following" : "Follow"}
@@ -1067,10 +1015,6 @@ export default function OrgProfile() {
                   </div>
                 </div>
               )}
-              <div>
-                <h3 className="text-lg font-semibold mb-4">Packaged & Independent Services</h3>
-                <OrgGigsTab memberEmails={memberEmails} claimedByEmail={org.claimed_by_email} isOrgMember={isOrgMember} orgName={org.org_name} />
-              </div>
             </div>
           </TabsContent>
 

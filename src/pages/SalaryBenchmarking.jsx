@@ -235,8 +235,17 @@ export default function SalaryBenchmarking() {
       ) : filteredReports.length === 0 ? (
         <div className="text-center py-20 bg-white border border-black/10 rounded-2xl">
           <Info className="w-10 h-10 text-black/20 mx-auto mb-4" />
-          <h3 className="text-lg font-semibold text-black/80">No data found for these filters.</h3>
-          <p className="text-black/50 mt-2">Try adjusting your filters or contribute your own data to help out!</p>
+          {reports.length === 0 ? (
+            <>
+              <h3 className="text-lg font-semibold text-black/80">Be the first to share your salary.</h3>
+              <p className="text-black/50 mt-2">Community-sourced compensation data empowers everyone to negotiate with confidence. Your submission is 100% anonymous.</p>
+            </>
+          ) : (
+            <>
+              <h3 className="text-lg font-semibold text-black/80">No data found for these filters.</h3>
+              <p className="text-black/50 mt-2">Try adjusting your filters or contribute your own data to help out!</p>
+            </>
+          )}
         </div>
       ) : (
         <div className="space-y-8">
