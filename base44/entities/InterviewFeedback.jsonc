@@ -75,16 +75,9 @@
   ],
   "rls": {
     "create": {
-      "$or": [
-        {
-          "data.interviewer_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
