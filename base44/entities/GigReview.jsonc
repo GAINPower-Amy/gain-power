@@ -1,12 +1,10 @@
 {
   "name": "GigReview",
-  "type": "object",
   "properties": {
     "gig_id": {
       "type": "string"
     },
     "order_id": {
-      "type": "string",
       "rls": {
         "read": {
           "$or": [
@@ -20,10 +18,16 @@
             }
           ]
         }
-      }
+      },
+      "type": "string"
+    },
+    "rating": {
+      "type": "number"
+    },
+    "review_text": {
+      "type": "string"
     },
     "reviewer_email": {
-      "type": "string",
       "rls": {
         "read": {
           "$or": [
@@ -37,28 +41,23 @@
             }
           ]
         }
-      }
-    },
-    "reviewer_name": {
+      },
       "type": "string"
     },
     "reviewer_headshot": {
       "type": "string"
     },
+    "reviewer_name": {
+      "type": "string"
+    },
     "seller_email": {
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
-    },
-    "rating": {
-      "type": "number"
-    },
-    "review_text": {
+      },
       "type": "string"
     }
   },
@@ -73,16 +72,17 @@
         "role": "admin"
       }
     },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
     "read": true,
     "update": {
       "user_condition": {
         "role": "admin"
       }
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
