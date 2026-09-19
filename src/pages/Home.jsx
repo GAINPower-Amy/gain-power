@@ -16,11 +16,7 @@ import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
 import ForYouSection from '@/components/home/ForYouSection';
 import SuggestedConnections from '@/components/home/SuggestedConnections';
 import PlatformStats from '@/components/home/PlatformStats';
-import TrendingOrgs from '@/components/home/TrendingOrgs';
 import ContributeActionBar from '@/components/home/ContributeActionBar';
-import TrendingConversations from '@/components/home/TrendingConversations';
-import MemberSpotlightCarousel from '@/components/home/MemberSpotlightCarousel';
-import MemberLeaderboard from '@/components/home/MemberLeaderboard';
 import MarketplaceTeaser from '@/components/home/MarketplaceTeaser';
 
 export default function Home() {
@@ -299,38 +295,7 @@ export default function Home() {
       {/* PLATFORM STATS */}
       <PlatformStats />
 
-      {/* FEATURED STRIP */}
-      <FeaturedStrip />
-
-      {/* MARKETPLACE TEASER */}
-      <MarketplaceTeaser />
-
-      {/* TRENDING ORGANIZATIONS */}
-      <TrendingOrgs />
-
-      {/* PERSONALIZED SECTIONS (visible only to logged-in members with profiles) */}
-      <ForYouSection />
-      <SuggestedConnections />
-
-      {/* FEATURED ORGANIZATIONS */}
-      <FeaturedOrganizationsCarousel />
-
-      {/* MEMBER SPOTLIGHT CAROUSEL (expertise + contributions) */}
-      <MemberSpotlightCarousel />
-
-      {/* MEMBER SPOTLIGHTS (success stories) */}
-      <SpotlightsSection />
-
-      {/* PERSISTENT CTA — always visible */}
-      <ShareStoryCTA />
-
-      {/* TRENDING CONVERSATIONS */}
-      <TrendingConversations />
-
-      {/* MEMBER LEADERBOARD */}
-      <MemberLeaderboard />
-
-      {/* JOBS & EVENTS */}
+      {/* JOBS & EVENTS — Tier 1, kept high on the page */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           
@@ -359,7 +324,7 @@ export default function Home() {
               ) : (
                 <>
                   {jobs.map(job => (
-                    <Link key={job.id} to={`/job/${job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/10 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
+                    <Link key={job.id} to={`/job/${job.slug || job.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/10 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
                       <div className="w-12 h-12 rounded-lg bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex items-center justify-center shrink-0 overflow-hidden">
                         {job.org_logo ? (
                           <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
@@ -426,6 +391,25 @@ export default function Home() {
           
         </div>
       </section>
+
+      {/* PERSONALIZED SECTIONS (visible only to logged-in members with profiles) */}
+      <ForYouSection />
+      <SuggestedConnections />
+
+      {/* FEATURED STRIP */}
+      <FeaturedStrip />
+
+      {/* MARKETPLACE TEASER */}
+      <MarketplaceTeaser />
+
+      {/* FEATURED ORGANIZATIONS */}
+      <FeaturedOrganizationsCarousel />
+
+      {/* MEMBER SPOTLIGHTS (success stories) */}
+      <SpotlightsSection />
+
+      {/* PERSISTENT CTA — always visible */}
+      <ShareStoryCTA />
 
       {/* LATEST POSTS */}
       <ThoughtLeadershipFeed />
