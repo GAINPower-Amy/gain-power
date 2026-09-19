@@ -76,6 +76,9 @@
           "data.endorsed_user_email": "{{user.email}}"
         },
         {
+          "data.endorser_email": "{{user.email}}"
+        },
+        {
           "user_condition": {
             "role": "admin"
           }
