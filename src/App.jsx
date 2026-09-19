@@ -630,11 +630,7 @@ const AuthenticatedApp = () => {
             <AdminOnly><ProcurementProjects /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/ProcurementProjectDetail" element={
-          <LayoutWrapper currentPageName="ProcurementProjectDetail">
-            <AdminOnly><ProcurementProjectDetail /></AdminOnly>
-          </LayoutWrapper>
-        } />
+        <Route path="/ProcurementProjectDetail" element={<Navigate to="/ProcurementProjects" replace />} />
         <Route path="/project/:id" element={
           <LayoutWrapper currentPageName="ProcurementProjectDetail">
             <AdminOnly><ProcurementProjectDetail /></AdminOnly>
