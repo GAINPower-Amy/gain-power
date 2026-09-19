@@ -3,7 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { base44 } from '@/api/base44Client';
 import PageMeta from '@/components/shared/PageMeta';
-import { Search, Users, Briefcase, Building2, BookOpen, ArrowRight, Calendar } from 'lucide-react';
+import { Search, Users, Briefcase, Building2, Landmark, ArrowRight, Calendar } from 'lucide-react';
 import moment from 'moment';
 import FeaturedStrip from '@/components/home/FeaturedStrip';
 import FeaturedOrganizationsCarousel from '@/components/home/FeaturedOrganizationsCarousel';
@@ -257,17 +257,17 @@ export default function Home() {
                 </Link>
               </div>
 
-              {/* Get Trained Card */}
-              <div id="tour-training" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              {/* Browse Organizations Card */}
+              <div id="tour-organizations" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
                 <div className="w-12 h-12 rounded-xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-4">
-                  <BookOpen className="w-6 h-6" />
+                  <Landmark className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Learn Skills</h3>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Organizations</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
-                  Get trained and grow your career.
+                  Find nonprofits, political committees, labor, advocacy groups, and other organizations.
                 </p>
-                <Link to="/LearningDashboard" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
-                  Browse Trainings
+                <Link to="/DirectoryNonprofits" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                  Browse Organizations
                 </Link>
               </div>
             </div>
