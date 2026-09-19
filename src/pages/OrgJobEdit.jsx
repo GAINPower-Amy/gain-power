@@ -15,6 +15,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { toast } from "sonner";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 
 const DEFAULT_FORM = {
   title: "", description: "", job_requirements: "", employment_type: "full_time", location_type: "remote", location_text: "",
@@ -492,7 +493,7 @@ export default function OrgJobEdit() {
                     {form.description && (
                       <div className="pt-2 border-t border-black/10">
                         <p className="text-xs font-semibold text-black/40 uppercase mb-1">Description Preview</p>
-                        <div className="text-sm text-black/70 line-clamp-3" dangerouslySetInnerHTML={{ __html: form.description.replace(/<[^>]*>/g, m => m === '<p>' || m === '</p>' || m === '<br>' ? m : '').slice(0, 300) }} />
+                        <div className="text-sm text-black/70 line-clamp-3" dangerouslySetInnerHTML={{ __html: sanitizeHtml(form.description).slice(0, 300) }} />
                       </div>
                     )}
                     <div className="grid grid-cols-2 gap-3 pt-2 border-t border-black/10 text-sm">
