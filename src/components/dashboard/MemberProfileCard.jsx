@@ -34,7 +34,7 @@ export default function MemberProfileCard({ profile }) {
             View Page
           </Button>
         </Link>
-        <Link to="/EditProfile">
+        <Link to="/MemberProfileEdit">
           <Button size="sm" variant="ghost" className="text-xs font-bold uppercase tracking-wider text-[#144fd9]">
             Edit <ExternalLink className="w-3 h-3 ml-1" />
           </Button>
