@@ -137,7 +137,6 @@ import OurStory from './pages/OurStory';
 import VendorAnswers from './pages/VendorAnswers';
 import StandardSolicitations from './pages/StandardSolicitations';
 import RecruiterDashboard from './pages/RecruiterDashboard';
-import EditProfile from './pages/EditProfile';
 import OrgEdit from './pages/OrgEdit';
 import OrgDashboard from './pages/OrgDashboard';
 import OrgPremiumEdit from './pages/OrgPremiumEdit';
@@ -848,11 +847,7 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminOrgCompleteness /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/EditProfile" element={
-          <LayoutWrapper currentPageName="EditProfile">
-            <EditProfile />
-          </LayoutWrapper>
-        } />
+        <Route path="/EditProfile" element={<Navigate to="/MemberProfileEdit" replace />} />
         <Route path="/RecruiterDashboard" element={
           <LayoutWrapper currentPageName="RecruiterDashboard">
             <RecruiterDashboard />
