@@ -152,6 +152,25 @@ for (const file of entityFiles) {
         add('CRITICAL', 'ORG_CLAIM_ESCALATION', rel(file), `Organization.${f} can inherit a broader organization update rule; protect it at field level.`);
       }
     }
+    const updateText = JSON.stringify(rls?.update || {});
+    if (/data\.contact_email|created_by_id/.test(updateText)) {
+      add('CRITICAL', 'ORG_LEGACY_EDIT_AUTH', rel(file), 'Organization update authorization must not rely on contact_email or record creator.');
+    }
+    if (!/OrgMembership/.test(updateText) && !isAdminOnly(rls?.update)) {
+      add('CRITICAL', 'ORG_MEMBERSHIP_AUTH_MISSING', rel(file), 'Organization update authorization must be scoped through approved OrgMembership rows or GAIN admin.');
+    }
+  }
+
+  if (name === 'OrgMembership') {
+    if (!isAdminOnly(rls?.create)) {
+      add('CRITICAL', 'ORG_MEMBERSHIP_SELF_CREATE', rel(file), 'OrgMembership creation must be admin/backend-only; users cannot grant themselves organization access.');
+    }
+    if (!isAdminOnly(rls?.update)) {
+      add('CRITICAL', 'ORG_MEMBERSHIP_SELF_UPDATE', rel(file), 'OrgMembership updates must be admin/backend-only to prevent moving or escalating memberships.');
+    }
+    if (!isAdminOnly(rls?.delete)) {
+      add('CRITICAL', 'ORG_MEMBERSHIP_SELF_DELETE', rel(file), 'OrgMembership deletion must be admin/backend-only.');
+    }
   }
 }
 
