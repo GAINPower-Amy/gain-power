@@ -54,33 +54,19 @@ Legend:
 
 # P0 — Must fix / verify before wider launch
 
-## P0.1 — OrgMembership can be self-created outside the approved claim workflow
+## P0.1 — OrgMembership self-grant bypass
 
-**Status: OPEN**
+**Status: CLOSED IN CODE — MANUAL ADVERSARIAL TEST STILL REQUIRED**
 
-The intended flow is good:
+`OrgMembership` create, update, and delete are now admin/backend-only at the entity RLS layer. Normal users may read only memberships associated with their identity.
 
-`submitOrganizationClaim` → verified identity/email + completed personal profile + attestation → admin review → `reviewOrganizationClaim` creates `OrgMembership`.
+This closes both:
+- self-creating an editor membership for an arbitrary organization, and
+- moving/escalating an existing membership by editing protected membership data.
 
-But the `OrgMembership` entity currently permits creation when:
+Legitimate backend creation remains available through trusted service-role workflows such as `createManagedOrganization` and approved `reviewOrganizationClaim`.
 
-`data.user_email == {{user.email}}`
-
-That means an authenticated user can potentially create a membership row for an arbitrary `org_id` using their own email without an approved claim.
-
-Why this matters:
-
-- `getMyOrgAccess` treats `editor` as `can_edit: true`.
-- The default `org_role` is `editor`.
-- Multiple backend functions trust existing OrgMembership rows to establish organization access.
-- This can undermine the central invariant that organization management is granted only through approved management relationships.
-
-**Required fix direction:**
-
-- Make direct `OrgMembership.create` admin/backend-only.
-- Create memberships only through allowlisted backend workflows such as approved claims, secure organization creation, or an authorized manager invitation workflow.
-- Preserve legitimate `createManagedOrganization` and `reviewOrganizationClaim` service-role creation.
-- Add a regression test proving a normal user cannot create a membership for an unrelated organization.
+`scripts/platform-security-regression.mjs` now treats non-admin direct membership create/update/delete as CRITICAL regressions.
 
 Files:
 - `base44/entities/OrgMembership.jsonc`
@@ -89,29 +75,17 @@ Files:
 - `base44/functions/getMyOrgAccess/entry.ts`
 - `base44/functions/getMyOrganizations/entry.ts`
 
-## P0.2 — Organization update RLS still treats contact email / creator as management authority
+## P0.2 — Organization editing authority
 
-**Status: OPEN**
+**Status: CLOSED IN CODE — MANUAL ROLE MATRIX TEST STILL REQUIRED**
 
-`Organization` entity update permission currently allows:
+Organization update RLS no longer grants edit authority merely because:
+- the user's email matches `Organization.contact_email`, or
+- the user originally created the record.
 
-- `data.contact_email == {{user.email}}`
-- `created_by_id == {{user.id}}`
-- GAIN admin
+Organization edit access is now scoped through `OrgMembership` for approved management roles, with GAIN admin override.
 
-This conflicts with the current security model:
-
-- GAIN stewards the canonical Organization record.
-- A staff/contact relationship is not the same as management permission.
-- Claims are supposed to grant management access.
-- Organization management should be based on `OrgMembership` / canonical GAIN identity, not an editable contact-email field.
-
-**Required fix direction:**
-
-- Replace legacy email/creator update authority with organization-membership-based authorization or protected backend updates.
-- Keep admin access.
-- Confirm that public/contact fields remain editable only by approved managers.
-- Add tests for unrelated user, contact-email user without membership, editor, org admin, primary admin, and GAIN admin.
+The platform regression suite now raises CRITICAL findings if contact-email/creator authority is reintroduced or membership-scoped authorization disappears.
 
 Files:
 - `base44/entities/Organization.jsonc`
@@ -150,16 +124,15 @@ Do not put the credential in source or this document.
 
 # P1 — Fix before broad public launch
 
-## P1.1 — Two public entities expose creator email
+## P1.1 — Public creator-email exposure
 
-Automated platform scan reports two HIGH findings:
+**Status: CLOSED**
 
+Field-level privacy rules now protect:
 - `RubricTemplate.created_by_email`
 - `StandardSolicitation.created_by_email`
 
-Both entities allow public read and the creator-email field lacks field-level read protection.
-
-**Fix:** make the email field admin/private where it is not explicitly intended for public display.
+Current platform security regression result: **0 HIGH** findings.
 
 ## P1.2 — Imported jobs are disconnected from Organization records
 
@@ -169,7 +142,8 @@ Current live Job data:
 - **188 published**
 - **395 expired**
 - **583 / 583 source = career_center**
-- **583 / 583 org_id = null**
+- **60 currently linked to canonical Organization records**
+- **523 remain intentionally unlinked pending exact match/new-record review**
 
 The job board has live content, but imported jobs are not relationally connected to the Organization directory.
 
@@ -241,15 +215,9 @@ Before broader launch:
 
 ## P1.6 — HTML rendering consistency
 
-Potential XSS/hardening surfaces:
+**Status: CLOSED**
 
-- `src/pages/GuideDetail.jsx` renders `guide.body` with raw `dangerouslySetInnerHTML`.
-  - Guide write access is admin-only, so exposure is lower than open user content, but use the shared sanitizer anyway.
-- `src/pages/OrgJobEdit.jsx` uses a custom regex-based HTML preview filter.
-  - Replace with the existing `sanitizeHtml` utility for consistency.
-
-Existing good implementation:
-- `src/pages/JobDetail.jsx` uses `sanitizeHtml` / DOMPurify.
+`GuideDetail` and the organization job-edit preview now use the shared `sanitizeHtml` / DOMPurify utility, matching the existing safe JobDetail pattern.
 
 ---
 
@@ -257,12 +225,12 @@ Existing good implementation:
 
 ## P2.1 — Homepage priorities do not yet match current product priorities
 
-Homepage currently gives four equal primary cards:
+Homepage primary cards are now aligned to the launch priorities:
 
 1. Make Connections
 2. Find Jobs
 3. Browse Political Marketplace
-4. Learn Skills
+4. Browse Organizations
 
 Current strategy says Jobs and Directories/Marketplace are the two core functions, with People important and Learn/Skills secondary because Democracy.University is the primary training product.
 
@@ -274,14 +242,9 @@ Current strategy says Jobs and Directories/Marketplace are the two core function
 
 ## P2.2 — Navigation still contains secondary/experimental career and learning surfaces
 
-Current navigation still exposes items such as:
+Top navigation has been simplified. AI Career Agent, Resume Review, Salary Benchmarking, Career Path, Find Your Lane, and Career Explorer were removed from primary navigation without deleting their routes.
 
-- Career Center hub
-- AI Career Agent
-- Career Path
-- Learn
-- Learning Dashboard
-- Career Explorer
+The remaining Learn menu is limited to Resources Hub and the newsletter.
 
 Review each against the launch rule:
 
@@ -322,12 +285,9 @@ Job status enum is:
 - published
 - expired
 
-But these pages still request `status: "active"`:
+**Status: CLOSED**
 
-- `src/pages/ActivityFeed.jsx`
-- `src/pages/SkillMarketplace.jsx`
-
-These queries should use the canonical status when those features remain active.
+`src/pages/ActivityFeed.jsx` and `src/pages/SkillMarketplace.jsx` now query the canonical `published` status.
 
 ## P2.5 — Marketplace has strong underlying data but small active display inventory
 
@@ -420,7 +380,7 @@ Includes checks for:
 ## Platform security regression
 
 - CRITICAL: 0
-- HIGH: 2
+- HIGH: 0
 - MEDIUM: 50
 
 The two HIGH items are the public `created_by_email` fields described above.
