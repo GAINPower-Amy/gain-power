@@ -89,7 +89,7 @@ export default function SkillMarketplace() {
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["skill-marketplace-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "active" }, "-created_date", 50),
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 50),
     enabled: !!user && tab === "jobs",
   });
 
