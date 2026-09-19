@@ -383,7 +383,7 @@ Includes checks for:
 - HIGH: 0
 - MEDIUM: 50
 
-The two HIGH items are the public `created_by_email` fields described above.
+The prior two HIGH creator-email findings are now closed.
 
 ## Security publish gate
 
@@ -404,7 +404,9 @@ The two HIGH items are the public `created_by_email` fields described above.
 - 188 published
 - 395 expired
 - 583 career-center imports
-- 0 currently linked to Organization via `org_id`
+- 60 currently linked to Organization via `org_id`
+- 19 of the 188 published jobs currently linked
+- 523 remain unlinked pending conservative matching/new Organization review
 
 ## Organizations
 - 94 total
@@ -487,27 +489,27 @@ Run these with fresh, separate identities.
 # Launch sequence
 
 ## Phase 1 — Security closure
-1. Close direct OrgMembership creation.
-2. Replace Organization email/creator edit authority with approved membership authority.
-3. Protect the two public creator-email fields.
-4. Rotate YM Career Center API credential.
-5. Sanitize Guide and job-preview HTML consistently.
-6. Run `npm run verify:full`.
-7. Execute the manual RLS verification guide with separate identities.
+1. ✅ Close direct OrgMembership creation/update/delete.
+2. ✅ Replace Organization email/creator edit authority with approved membership authority.
+3. ✅ Protect the two public creator-email fields.
+4. ⛔ Rotate YM Career Center API credential — external secret rotation still required.
+5. ✅ Sanitize Guide and job-preview HTML consistently.
+6. ✅ Run `npm run verify:full` — build passes; platform scan 0 CRITICAL / 0 HIGH.
+7. ⏳ Execute the manual RLS verification guide with separate identities.
 
 ## Phase 2 — Core relationship integrity
-1. Connect Career Center jobs to canonical Organization records.
-2. Test org claim end to end.
-3. Test org manager job posting end to end.
-4. Review admin list / least privilege.
-5. Resolve pending intake retention/moderation policy.
+1. 🟡 Career Center job linking started: 60 exact normalized matches are now connected; 523 intentionally remain unlinked.
+2. ⏳ Test org claim end to end.
+3. ⏳ Test org manager job posting end to end.
+4. ⏳ Review admin list / least privilege.
+5. ⏳ Resolve pending intake retention/moderation policy.
 
 ## Phase 3 — Product simplification
-1. Demote Learn Skills on homepage.
-2. Simplify top navigation around Jobs, Directories/Marketplace, and People.
-3. Fix stale Job status queries.
-4. Regenerate the sitemap.
-5. Hide unfinished secondary surfaces rather than deleting them.
+1. ✅ Replace Learn Skills primary homepage card with Browse Organizations.
+2. ✅ Simplify top navigation around Jobs, Directories/Marketplace, People, and lightweight resources.
+3. ✅ Fix stale Job status queries.
+4. ⏳ Regenerate the sitemap after additional consolidation.
+5. 🟡 Secondary career/learning routes remain intact but have been removed from primary navigation where appropriate.
 
 ## Phase 4 — Launch QA
 1. Desktop core-path regression.
