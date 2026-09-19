@@ -12,6 +12,31 @@ Before making any meaningful code, schema, permission, identity, organization, p
 
 Security is part of the definition of done for every feature.
 
+
+## Production-Readiness Control
+
+Before changing any P0/P1 surface, read `PRODUCTION_READINESS.md` in addition to `SECURITY_PROTOCOL.md`.
+
+Treat these systems as launch-critical:
+- Authentication / GAIN ID
+- People profiles and private profile fields
+- Jobs / job publishing / applications
+- Organization records / claims / memberships
+- Marketplace listings / recommendations
+- Admin moderation and privileged actions
+
+Do not introduce a new entity, route, role, workflow, or parallel taxonomy when an existing one can be reused safely.
+
+For medium or large changes, first identify:
+1. files/entities/functions affected,
+2. permissions touched,
+3. dependent core workflows,
+4. rollback point,
+5. regression tests required.
+
+If a requested change conflicts with an open P0/P1 item in `PRODUCTION_READINESS.md`, preserve security and data integrity over feature speed.
+
+
 ## Mandatory Security Guardrails (non-negotiable)
 
 These two rules exist to prevent the two classes of critical findings that have
