@@ -9,7 +9,8 @@ export const getOrgUrl = (org) => {
 
 export const getMemberUrl = (profile) => {
   if (!profile) return '/MemberProfileView';
-  const isPaid = profile.membership_plan === 'individual_monthly' || profile.membership_plan === 'individual_annual';
-  const prefix = isPaid ? '/member' : '/user';
-  return profile.slug ? `${prefix}/${profile.slug}` : `${prefix}/${profile.id}`;
+  // Canonical member profile URL. /user/ and /member/ tier-prefixed URLs are legacy
+  // and redirect here — URLs must not change when membership tier changes, and
+  // emails must never be used as URL slugs (PII in logs/history/analytics).
+  return profile.slug ? `/profile/${profile.slug}` : `/profile/${profile.id}`;
 };
