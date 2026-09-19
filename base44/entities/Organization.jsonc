@@ -1510,10 +1510,24 @@
           "data.status": "approved"
         },
         {
-          "data.contact_email": "{{user.email}}"
-        },
-        {
-          "created_by_id": "{{user.id}}"
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "$or": [
+                    {
+                      "data.auth_user_ids": "{{user.id}}"
+                    },
+                    {
+                      "data.user_email": "{{user.email}}"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
         },
         {
           "user_condition": {
@@ -1525,10 +1539,40 @@
     "update": {
       "$or": [
         {
-          "data.contact_email": "{{user.email}}"
-        },
-        {
-          "created_by_id": "{{user.id}}"
+          "id": {
+            "$in": {
+              "$query": {
+                "collection": "OrgMembership",
+                "filter": {
+                  "$or": [
+                    {
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      },
+                      "data.auth_user_ids": "{{user.id}}"
+                    },
+                    {
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      },
+                      "data.user_email": "{{user.email}}"
+                    }
+                  ]
+                }
+              },
+              "field": "data.org_id"
+            }
+          }
         },
         {
           "user_condition": {
