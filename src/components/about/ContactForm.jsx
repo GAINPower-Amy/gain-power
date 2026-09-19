@@ -13,7 +13,7 @@ export default function ContactForm() {
     e.preventDefault();
     setLoading(true);
     try {
-      await base44.functions.invoke('contactUs', formData);
+      await base44.functions.invoke('submitContactForm', formData);
       toast.success("Message sent successfully!");
       setFormData({ name: '', email: '', message: '' });
     } catch (error) {
