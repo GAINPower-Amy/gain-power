@@ -142,7 +142,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
         <h2 className="text-xl font-bold">Recommendations</h2>
         {!isOwnProfile && currentUser && (
           <div className="flex flex-wrap gap-2">
-            <Button variant="outline" size="sm" onClick={() => setShowRequestModal(true)}>
+            <Button variant="outline" size="sm" className="text-foreground border-foreground/20 hover:bg-foreground/5" onClick={() => setShowRequestModal(true)}>
               Request Recommendation
             </Button>
             <Button size="sm" onClick={() => { setReviewTarget(null); setShowReviewModal(true); }}>
