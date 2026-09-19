@@ -384,7 +384,7 @@ export default function Apply() {
                         {orgIntent && (
                           <div>
                             <Label className="text-white/50 text-xs mb-1.5 block">Organization Type *</Label>
-                            <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none"}>
+                            <select value={orgForm.org_type} onChange={e => setOrgForm({...orgForm, org_type: e.target.value})} required className={INPUT + " appearance-none [color-scheme:dark]"}>
                               <option value="" disabled>Select a type...</option>
                               {(orgIntent === "marketplace" ? MARKETPLACE_TYPES : DIRECTORY_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
                               <option value="other">Other Organization</option>
@@ -471,7 +471,7 @@ export default function Apply() {
                   </div>
                   <div>
                     <Label className="text-white/50 text-xs mb-1.5 block">Which best describes you? *</Label>
-                    <select value={form.practitioner_status} onChange={e => setForm({...form, practitioner_status: e.target.value})} required className={INPUT + " appearance-none"}>
+                    <select value={form.practitioner_status} onChange={e => setForm({...form, practitioner_status: e.target.value})} required className={INPUT + " appearance-none [color-scheme:dark]"}>
                       <option value="" disabled>Select one...</option>
                       <option value="full_time">Full-time political practitioner / democracy professional</option>
                       <option value="aspiring">Aspiring political practitioner / democracy professional</option>
@@ -504,7 +504,7 @@ export default function Apply() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label className="text-white/50 text-xs mb-1.5 block">Where do you work? *</Label>
-                      <select value={form.geographic_scope} onChange={e => setForm({...form, geographic_scope: e.target.value})} required className={INPUT + " appearance-none"}>
+                      <select value={form.geographic_scope} onChange={e => setForm({...form, geographic_scope: e.target.value})} required className={INPUT + " appearance-none [color-scheme:dark]"}>
                         <option value="" disabled>Select scope...</option>
                         <option value="domestic_us">Across the U.S.</option>
                         <option value="specific_states">Specific states</option>
@@ -536,7 +536,7 @@ export default function Apply() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <Label className="text-white/50 text-xs mb-1.5 block">Experience Level *</Label>
-                      <select value={form.experience_level} onChange={e => setForm({...form, experience_level: e.target.value})} required className={INPUT + " appearance-none"}>
+                      <select value={form.experience_level} onChange={e => setForm({...form, experience_level: e.target.value})} required className={INPUT + " appearance-none [color-scheme:dark]"}>
                         <option value="" disabled>Select level...</option>
                         <option value="entry">Entry Level</option>
                         <option value="mid">Mid Level</option>
