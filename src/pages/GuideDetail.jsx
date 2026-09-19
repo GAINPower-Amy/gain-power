@@ -8,6 +8,7 @@ import PageMeta from "../components/shared/PageMeta";
 import SaveButton from "../components/shared/SaveButton";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import PollWidget from "../components/resources/PollWidget";
+import { sanitizeHtml } from "@/lib/sanitizeHtml";
 
 const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
@@ -131,7 +132,7 @@ export default function GuideDetail() {
         )}
         <div 
           className="rich-text-content"
-          dangerouslySetInnerHTML={{ __html: guide.body || "" }} 
+          dangerouslySetInnerHTML={{ __html: sanitizeHtml(guide.body || "") }} 
         />
         
         <div className="mt-8">
