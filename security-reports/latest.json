@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-09-19T03:02:43.007Z",
+  "generated_at": "2026-09-19T04:02:50.189Z",
   "mode": "full",
   "scanned_files": 723,
   "counts": {
@@ -6781,14 +6781,14 @@
     {
       "severity": "HIGH",
       "file": "src/components/members/ConnectionButton.jsx",
-      "line": 50,
+      "line": 51,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/components/members/ConnectionButton.jsx",
-      "line": 66,
+      "line": 68,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -8405,7 +8405,7 @@
     {
       "severity": "HIGH",
       "file": "src/pages/GuideDetail.jsx",
-      "line": 134,
+      "line": 135,
       "message": "Potential XSS surface. Confirm sanitization and trusted source.",
       "rule": "DANGEROUS_HTML"
     },
@@ -8657,37 +8657,23 @@
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 140,
+      "line": 144,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
       "rule": "DELETE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 143,
+      "line": 146,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 143,
+      "line": 146,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/MemberProfileView.jsx",
-      "line": 156,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/MemberProfileView.jsx",
-      "line": 162,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -8706,28 +8692,42 @@
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 171,
+      "line": 170,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 174,
+      "line": 176,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MemberProfileView.jsx",
+      "line": 178,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 177,
+      "line": 181,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MemberProfileView.jsx",
+      "line": 184,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 180,
+      "line": 187,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
@@ -9091,28 +9091,28 @@
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 115,
+      "line": 116,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 118,
+      "line": 119,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 151,
+      "line": 152,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
       "rule": "DELETE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 495,
+      "line": 496,
       "message": "Potential XSS surface. Confirm sanitization and trusted source.",
       "rule": "DANGEROUS_HTML"
     },
@@ -10239,7 +10239,7 @@
     {
       "severity": "MEDIUM",
       "file": "src/pages/MemberProfileView.jsx",
-      "line": 154,
+      "line": 161,
       "message": "Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.",
       "rule": "UNRESTRICTED_FILTER"
     },
@@ -10288,7 +10288,7 @@
     {
       "severity": "MEDIUM",
       "file": "src/pages/OrgJobEdit.jsx",
-      "line": 514,
+      "line": 515,
       "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
       "rule": "REDIRECT_REVIEW"
     },
