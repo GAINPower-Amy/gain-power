@@ -214,7 +214,7 @@ export default function ActivityFeed() {
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["activity-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "active" }, "-created_date", 20),
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 20),
     enabled: !!user,
   });
 
