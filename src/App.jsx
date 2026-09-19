@@ -4,7 +4,7 @@ import { QueryClientProvider } from '@tanstack/react-query'
 import { queryClientInstance } from '@/lib/query-client'
 import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
-import { BrowserRouter as Router, Route, Routes, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, Navigate, useLocation, useParams } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
@@ -236,6 +236,12 @@ const isPublicRoute = (pathname) => {
     || /^\/[^/]+\/events\/[^/]+\/[^/]+$/.test(path);
 };
 
+// Canonical profile URL is /profile/:slug — legacy /user/:slug and /member/:slug redirect here.
+const LegacyProfileRedirect = () => {
+  const { slug } = useParams();
+  return <Navigate to={`/profile/${slug}`} replace />;
+};
+
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
   const location = useLocation();
@@ -278,8 +284,8 @@ const AuthenticatedApp = () => {
       <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><MemberGate contentLabel="this event">{Pages.EventDetail ? <Pages.EventDetail /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
       <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
-      <Route path="/user/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
-      <Route path="/member/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/user/:slug" element={<LegacyProfileRedirect />} />
+      <Route path="/member/:slug" element={<LegacyProfileRedirect />} />
       <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><MemberGate contentLabel="full job details">{Pages.JobDetail ? <Pages.JobDetail /> : null}</MemberGate></LayoutWrapper>} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
