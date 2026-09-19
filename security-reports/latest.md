@@ -1,6 +1,6 @@
 # GAIN Security Sentinel
 
-Generated: 2026-09-19T04:02:50.189Z
+Generated: 2026-09-19T04:06:54.788Z
 
 Mode: full
 
@@ -1062,7 +1062,7 @@ Scanned files: 723
 - **HIGH** `src/components/ui/use-toast.jsx:29` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/ui/use-toast.jsx:43` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/vendor/RFPResponseDialog.jsx:21` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/Layout.jsx:134` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/Layout.jsx:128` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/lib/app-params.js:17` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/lib/authReturnTo.js:25` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/lib/sanitizeHtml.js:4` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
@@ -1452,7 +1452,7 @@ Scanned files: 723
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:22` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
 - **MEDIUM** `src/components/messages/MessageNotificationBell.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
-- **MEDIUM** `src/Layout.jsx:107` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/Layout.jsx:101` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/lib/PageNotFound.jsx:44` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/AdminAds.jsx:25` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/AdminAdvisors.jsx:24` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
