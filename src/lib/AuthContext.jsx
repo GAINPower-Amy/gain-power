@@ -39,12 +39,10 @@ export const AuthProvider = ({ children }) => {
         setAppPublicSettings(publicSettings);
         
         // If we got the app public settings successfully, check if user is authenticated
-        if (appParams.token) {
-          await checkUserAuth();
-        } else {
-          setIsLoadingAuth(false);
-          setIsAuthenticated(false);
-        }
+        // Always attempt auth — the SDK may hold a valid session via cookie even
+        // when the localStorage token isn't present (e.g. after a Chrome refresh
+        // that partitioned storage). checkUserAuth catches 401 and sets unauthenticated.
+        await checkUserAuth();
         setIsLoadingPublicSettings(false);
       } catch (appError) {
         console.error('App state check failed:', appError);

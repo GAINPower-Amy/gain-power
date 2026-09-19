@@ -136,14 +136,21 @@ export default function MemberProfileView() {
 
   const handleFollow = async () => {
     if (!user) return base44.auth.redirectToLogin();
-    if (isFollowing) {
-      await base44.entities.MemberFollow.delete(follows[0].id);
-      setIsFollowing(false);
-    } else {
-      await base44.entities.MemberFollow.create({ follower_email: user.email, following_email: profile.user_email });
-      setIsFollowing(true);
+    const wasFollowing = isFollowing;
+    // Optimistic update for immediate UI feedback
+    setIsFollowing(!wasFollowing);
+    try {
+      if (wasFollowing) {
+        await base44.entities.MemberFollow.delete(follows[0].id);
+      } else {
+        await base44.entities.MemberFollow.create({ follower_email: user.email, following_email: profile.user_email });
+      }
+      queryClient.invalidateQueries({ queryKey: ["member-follow", profileId, user?.email] });
+    } catch (error) {
+      // Revert on failure
+      setIsFollowing(wasFollowing);
+      toast.error(wasFollowing ? "Failed to unfollow. Please try again." : "Failed to follow. Please try again.");
     }
-    queryClient.invalidateQueries({ queryKey: ["member-follow", profileId, user?.email] });
   };
 
   const handleSendMessage = async () => {

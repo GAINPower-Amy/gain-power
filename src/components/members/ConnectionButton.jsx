@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
 import { UserPlus, UserCheck, Clock, X } from "lucide-react";
+import { toast } from "sonner";
 
 export default function ConnectionButton({ currentUser, currentUserProfile, targetProfile, className }) {
   const [showNote, setShowNote] = useState(false);
@@ -59,12 +60,14 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
       status: "pending",
       message: note.trim() || null,
     }),
-    onSuccess: () => { invalidate(); setShowNote(false); setNote(""); },
+    onSuccess: () => { invalidate(); setShowNote(false); setNote(""); toast.success("Connection request sent!"); },
+    onError: () => { toast.error("Failed to send connection request. Please try again."); },
   });
 
   const updateStatus = useMutation({
     mutationFn: ({ id, status }) => base44.entities.Connection.update(id, { status }),
     onSuccess: invalidate,
+    onError: () => { toast.error("Failed to update connection. Please try again."); },
   });
 
   const connection = connections[0];
@@ -74,7 +77,10 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
   if (!connection) {
     return (
       <div className="relative">
-        {showNote ? (
+        <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => setShowNote(!showNote)}>
+          <UserPlus className="w-4 h-4 mr-1.5" /> Connect
+        </Button>
+        {showNote && (
           <div ref={popupRef} className="absolute right-0 top-full mt-2 z-50 bg-white border border-black/10 rounded-2xl shadow-xl p-4 w-72">
             <p className="text-sm font-semibold mb-2">Add a note (optional)</p>
             <textarea
@@ -93,10 +99,6 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
               </Button>
             </div>
           </div>
-        ) : (
-          <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => setShowNote(true)}>
-            <UserPlus className="w-4 h-4 mr-1.5" /> Connect
-          </Button>
         )}
       </div>
     );
