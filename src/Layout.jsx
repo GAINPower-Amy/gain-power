@@ -29,11 +29,7 @@ const NAV_ITEMS = [
     label: "Jobs & Careers",
     children: [
       { label: "Find Jobs", path: "/jobs" },
-      { label: "Career Center", path: "/CareersHub" },
-      { label: "AI Career Agent", path: "/CareerAgent" },
-      { label: "AI Resume Review", path: "/ResumeReview" },
-      { label: "Salary Benchmarking", path: "/SalaryBenchmarking" },
-      { label: "Career Path", path: "/CareerPath" }
+      { label: "Career Center", path: "/CareersHub" }
     ]
   },
   {
@@ -54,9 +50,7 @@ const NAV_ITEMS = [
       { label: "Advisors", path: "/people?tab=advisors" },
       { label: "Become an Advisor", path: "/AdvisorOnboarding" },
       { label: "Events", path: "/events" },
-      { label: "Ecosystem Map", path: "/EcosystemMap" },
-      { label: "Find Your Lane", path: "/FindYourLane" },
-      { label: "Career Explorer", path: "/CareerExplorer" }
+      { label: "Ecosystem Map", path: "/EcosystemMap" }
     ]
   },
   {
