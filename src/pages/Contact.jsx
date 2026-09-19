@@ -17,7 +17,7 @@ export default function Contact() {
     e.preventDefault();
     requireAuth(async () => {
       setSending(true);
-      await base44.functions.invoke("contactUs", { name: form.name, email: form.email, message: form.message });
+      await base44.functions.invoke("submitContactForm", { name: form.name, email: form.email, message: form.message });
       toast.success("Message sent! We'll get back to you soon.");
       setForm({ name: "", email: "", message: "" });
       setSending(false);
