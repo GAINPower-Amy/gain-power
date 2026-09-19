@@ -80,7 +80,6 @@ import TermsOfService from './pages/TermsOfService';
 import RecommendationGuidelines from './pages/RecommendationGuidelines';
 import CodeOfConduct from './pages/CodeOfConduct';
 import NDA from './pages/NDA';
-import WinnersGallery from './pages/WinnersGallery';
 import EventCheckoutSuccess from './pages/EventCheckoutSuccess';
 import OrgEventTickets from './pages/OrgEventTickets';
 import OrgAnalytics from './pages/OrgAnalytics';
@@ -614,11 +613,7 @@ const AuthenticatedApp = () => {
             <SubmitTestimonial />
           </LayoutWrapper>
         } />
-        <Route path="/WinnersGallery" element={
-          <LayoutWrapper currentPageName="WinnersGallery">
-            <WinnersGallery />
-          </LayoutWrapper>
-        } />
+        <Route path="/WinnersGallery" element={<Navigate to="/award-winners" replace />} />
         <Route path="/EventCheckoutSuccess" element={<EventCheckoutSuccess />} />
         <Route path="/OrgEventTickets" element={
           <LayoutWrapper currentPageName="OrgEventTickets">
