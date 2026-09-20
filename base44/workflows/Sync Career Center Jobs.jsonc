@@ -1,13 +1,13 @@
 {
   "name": "Sync Career Center Jobs",
-  "description": "",
+  "description": "Keeps the GAIN Power job board synchronized with the live YM Careers Career Center every hour.",
   "trigger": {
     "condition": null,
     "config": {
       "trigger_type": "scheduled",
       "events": [],
       "schedule_mode": "recurring",
-      "cron_expression": "0 7 * * *",
+      "cron_expression": "0 * * * *",
       "one_time_date": null,
       "timezone": "UTC",
       "interval_value": null,
