@@ -108,17 +108,13 @@ Priority entities include MemberProfile, messages/conversations, applications, b
 
 **Pass condition:** User B cannot read/update/delete User A's private records; public views expose only allowlisted data; admin-only fields remain inaccessible.
 
-## P0.4 — YM Career Center API credential rotation is still marked required
+## P0.4 — YM Career Center API credential rotation
 
-**Status: OPEN / RELEASE GATE FAIL**
+**Status: ROTATED — VERIFYING RELEASE GATE**
 
-The full security publish gate currently fails with:
+The prior exposed YM Careers credential has been replaced in Base44 Secrets with a newly issued production credential.
 
-`Credential rotation is still required for: YM_CAREERS_API_KEY`
-
-The external credential must be rotated and the Base44 secret updated before this gate can pass.
-
-Do not put the credential in source or this document.
+The secret value is not stored in source. The security registry now records the rotation as complete.
 
 ---
 
