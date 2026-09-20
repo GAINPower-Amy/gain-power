@@ -1,6 +1,5 @@
 {
   "name": "Sync Career Center Jobs",
-  "description": "Keeps the GAIN Power job board synchronized with the live YM Careers Career Center every hour.",
   "trigger": {
     "condition": null,
     "config": {
@@ -38,6 +37,7 @@
       }
     ]
   },
+  "description": "Keeps the GAIN Power job board synchronized with the live YM Careers Career Center every hour.",
   "x-base44-migrated-from-automation": {
     "legacy_payload_function": "syncCareerCenterJobs"
   }
