@@ -110,11 +110,11 @@ Priority entities include MemberProfile, messages/conversations, applications, b
 
 ## P0.4 — YM Career Center API credential rotation
 
-**Status: ROTATED — VERIFYING RELEASE GATE**
+**Status: CLOSED — RELEASE GATE PASSED**
 
 The prior exposed YM Careers credential has been replaced in Base44 Secrets with a newly issued production credential.
 
-The secret value is not stored in source. The security registry now records the rotation as complete.
+The secret value is not stored in source. The security registry records the rotation as complete, and the full publish security gate now passes with **0 blocking failures**.
 
 ---
 
@@ -387,9 +387,10 @@ The prior two HIGH creator-email findings are now closed.
 - zero CRITICAL general findings: PASS
 - zero CRITICAL platform findings: PASS
 - HIGH findings: WARN
-- YM Career Center API credential rotation: **FAIL**
+- YM Career Center API credential rotation: PASS
+- no known credential rotations outstanding: PASS
 
-**Current gate result: BLOCKED**
+**Current gate result: PASS — 0 blocking failures**
 
 ---
 
