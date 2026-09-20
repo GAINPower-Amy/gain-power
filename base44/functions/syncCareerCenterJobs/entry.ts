@@ -5,7 +5,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 // Pulls every live job on careercenter.gainpower.org (site 22759) with full details:
 // salary, description, function, dates, canonical URLs. Dedupes by external_id.
 // Also expires mirrored jobs that have passed off the live board.
-// Admin-invoked; safe to run repeatedly. NOT scheduled — runs only when invoked.
+// Safe to run repeatedly. Scheduled hourly by the "Sync Career Center Jobs" workflow; admins may also invoke it manually.
 
 const SITE_ID = "22759";
 const API_BASE = "https://api.careerwebsite.com/v1/gateway/job-search";
