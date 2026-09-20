@@ -148,6 +148,60 @@
     "org_name": {
       "type": "string"
     },
+    "org_match_method": {
+      "description": "Internal provenance for linking a Career Center employer to a canonical Organization.",
+      "enum": [
+        "exact_auto",
+        "admin_reviewed",
+        "created_from_employer"
+      ],
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "org_match_reviewed_at": {
+      "description": "When an admin-reviewed organization match was applied.",
+      "format": "date-time",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "org_match_reviewed_by": {
+      "description": "Admin email that approved an organization match. Never used as an authorization key.",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "organization_type": {
       "type": "string"
     },
