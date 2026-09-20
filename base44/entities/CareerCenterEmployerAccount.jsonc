@@ -1,0 +1,67 @@
+{
+  "name": "CareerCenterEmployerAccount",
+  "type": "object",
+  "description": "Admin-only registry that classifies Career Center employer/account names so direct employers can map to canonical Organization records while recruiter/confidential accounts are held for review.",
+  "properties": {
+    "account_name": {
+      "type": "string",
+      "description": "Employer/account name exactly as received from YM Careers."
+    },
+    "account_name_normalized": {
+      "type": "string",
+      "description": "Normalized account name used for deterministic matching."
+    },
+    "account_type": {
+      "type": "string",
+      "enum": [
+        "unknown",
+        "direct_employer",
+        "recruiter",
+        "confidential"
+      ],
+      "default": "unknown"
+    },
+    "default_org_id": {
+      "type": "string",
+      "description": "Canonical Organization for a direct employer account. Recruiter accounts normally leave this blank."
+    },
+    "notes": {
+      "type": "string"
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "reviewed_by": {
+      "type": "string",
+      "description": "Admin email retained for audit only; never used as authorization."
+    }
+  },
+  "required": [
+    "account_name",
+    "account_name_normalized",
+    "account_type"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
