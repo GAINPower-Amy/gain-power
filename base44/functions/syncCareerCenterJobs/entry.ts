@@ -45,6 +45,24 @@ Deno.serve(async (req) => {
     const existingById = new Map(existingJobs.map((j: any) => [String(j.external_id), j]));
     const liveIds = new Set<string>();
 
+    // Canonical organizations are used only for deterministic exact normalized matches.
+    // Probable/fuzzy matches are never auto-linked.
+    const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+    const normalizeOrgName = (value: unknown) =>
+      String(value || '')
+        .toLowerCase()
+        .replace(/&/g, ' and ')
+        .replace(/[^a-z0-9]+/g, ' ')
+        .trim()
+        .replace(/\s+/g, ' ');
+    const orgsByNormalizedName = new Map<string, any[]>();
+    for (const org of organizations) {
+      const key = normalizeOrgName(org.org_name);
+      if (!key) continue;
+      if (!orgsByNormalizedName.has(key)) orgsByNormalizedName.set(key, []);
+      orgsByNormalizedName.get(key)!.push(org);
+    }
+
     // --- 3. Build new records with full detail ---
     const jobsToInsert: any[] = [];
     for (const doc of docs) {
@@ -84,6 +102,12 @@ Deno.serve(async (req) => {
         published_at: doc.posted_date || new Date().toISOString(),
         description: doc.description || `To read the full job description and apply, please visit: ${canonicalUrl}`,
       };
+
+      const exactCandidates = orgsByNormalizedName.get(normalizeOrgName(company)) || [];
+      if (company && exactCandidates.length === 1) {
+        record.org_id = exactCandidates[0].id;
+        record.org_match_method = "exact_auto";
+      }
       if (doc.expire_date) record.expires_at = doc.expire_date;
       if (fn) record.job_function = fn;
       const salLo = Number(String(doc.salary_low ?? "").replace(/[^0-9.]/g, ""));
