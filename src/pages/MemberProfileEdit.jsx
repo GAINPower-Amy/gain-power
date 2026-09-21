@@ -134,6 +134,7 @@ export default function MemberProfileEdit() {
     medium_url: "",
     substack_url: "",
     website_url: "",
+    website_links: [],
     skills: [],
     political_skills: [],
     expertise_tags: [],
