@@ -16,6 +16,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import PersonalProfileRequired from "@/components/onboarding/PersonalProfileRequired";
+import { TARGET_CONSTITUENCIES_LIST } from "@/lib/orgFieldLabels";
 
 const VENDOR_ORG_TYPES = new Set([
   "political_consulting", "tech_data_vendor", "creative_media_vendor",
@@ -130,6 +131,7 @@ export default function OrgEdit() {
   const [selectedStates, setSelectedStates] = useState([]);
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [selectedProgramTactics, setSelectedProgramTactics] = useState([]);
+  const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
 
   useEffect(() => {
     (async () => {
@@ -180,6 +182,7 @@ export default function OrgEdit() {
       setSelectedStates(existingOrg.states_served || []);
       setSelectedIssues(existingOrg.issue_focus || []);
       setSelectedProgramTactics(existingOrg.program_tactic_focus || []);
+      setSelectedTargetConstituencies(existingOrg.target_constituencies || []);
       setValuesAgreed(true);
     }
   }, [existingOrg]);
@@ -219,6 +222,7 @@ export default function OrgEdit() {
       states_served: selectedStates,
       issue_focus: selectedIssues,
       program_tactic_focus: selectedProgramTactics,
+      target_constituencies: selectedTargetConstituencies,
       ...(isBeta ? { is_beta: true } : {})
     };
 
@@ -529,6 +533,31 @@ export default function OrgEdit() {
             </div>
             {selectedStates.length > 0 && (
               <p className="text-xs text-black/40 mt-1.5">{selectedStates.length} state{selectedStates.length !== 1 ? "s" : ""} selected</p>
+            )}
+          </div>
+
+          <div>
+            <Label>Communities Served (multi-select)</Label>
+            <p className="text-xs text-black/40 mt-0.5 mb-2">Select the communities and constituencies your organization focuses on.</p>
+            <div className="flex flex-wrap gap-2 max-h-60 overflow-y-auto border border-black/10 rounded-xl p-3">
+              {TARGET_CONSTITUENCIES_LIST.map((item) => {
+                const active = selectedTargetConstituencies.includes(item.value);
+                return (
+                  <button
+                    key={item.value}
+                    type="button"
+                    onClick={() => setSelectedTargetConstituencies(active ? selectedTargetConstituencies.filter((v) => v !== item.value) : [...selectedTargetConstituencies, item.value])}
+                    className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
+                      active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/15 hover:border-black/30"
+                    }`}
+                  >
+                    {item.label}
+                  </button>
+                );
+              })}
+            </div>
+            {selectedTargetConstituencies.length > 0 && (
+              <p className="text-xs text-black/40 mt-1.5">{selectedTargetConstituencies.length} communit{selectedTargetConstituencies.length !== 1 ? "ies" : "y"} selected</p>
             )}
           </div>
 

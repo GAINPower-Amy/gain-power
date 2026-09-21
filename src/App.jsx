@@ -139,6 +139,7 @@ import StandardSolicitations from './pages/StandardSolicitations';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import OrgEdit from './pages/OrgEdit';
 import OrgDashboard from './pages/OrgDashboard';
+import OrgCompare from './pages/OrgCompare';
 import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import Resources from './pages/Resources';
 import Waitlist from './pages/Waitlist';
@@ -853,6 +854,11 @@ const AuthenticatedApp = () => {
         <Route path="/OrgEdit" element={
           <LayoutWrapper currentPageName="OrgEdit">
             <OrgEdit />
+          </LayoutWrapper>
+        } />
+        <Route path="/orgs/compare" element={
+          <LayoutWrapper currentPageName="OrgCompare">
+            <OrgCompare />
           </LayoutWrapper>
         } />
         <Route path="/OrgDashboard" element={

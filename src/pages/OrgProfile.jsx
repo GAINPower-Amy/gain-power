@@ -37,6 +37,7 @@ import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import OrgPhotoEditOverlay from "@/components/org/OrgPhotoEditOverlay";
 import { publicList } from "@/lib/publicContent";
+import { TARGET_CONSTITUENCIES_LABELS, labelFor } from "@/lib/orgFieldLabels";
 
 const ORG_TYPE_LABELS = {
   political_consulting: "Consulting Firm / Agency",
@@ -702,11 +703,11 @@ export default function OrgProfile() {
 
                 {org.target_constituencies?.length > 0 && (
                   <div>
-                    <h3 className="text-base font-semibold mb-3 text-black">Target Constituencies</h3>
+                    <h3 className="text-base font-semibold mb-3 text-black">Communities Served</h3>
                     <div className="flex flex-wrap gap-2">
                       {org.target_constituencies.map((t) => (
                         <span key={t} className="text-xs bg-amber-50 text-amber-700 px-3 py-1.5 rounded-full border border-amber-100">
-                          {t.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}
+                          {labelFor(t, TARGET_CONSTITUENCIES_LABELS)}
                         </span>
                       ))}
                     </div>

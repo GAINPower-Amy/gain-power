@@ -185,7 +185,7 @@ export default function FilterSidebar({
 
         {/* Who They Serve */}
         {targetConstituencies.length > 0 && (
-          <FilterSection title="Who They Serve" items={targetConstituencies} selected={selectedTargetConstituencies} onToggle={onTargetConstituencyChange} />
+          <FilterSection title="Communities Served" items={targetConstituencies} selected={selectedTargetConstituencies} onToggle={onTargetConstituencyChange} />
         )}
         {constituencies.length > 0 && (
           <FilterSection title="Community/Constituency (Legacy)" items={constituencies} selected={selectedConstituencies} onToggle={onConstituencyChange} />

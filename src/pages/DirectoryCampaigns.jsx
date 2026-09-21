@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Building2, ArrowLeft, Vote } from "lucide-react";
+import { Search, X, Building2, ArrowLeft, Vote, Scale } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -58,6 +58,11 @@ export default function DirectoryCampaigns() {
   const [makesIndependentExpenditures, setMakesIndependentExpenditures] = useState(false);
   const [offersFellowships, setOffersFellowships] = useState(false);
   const [offersGrants, setOffersGrants] = useState(false);
+  const [compareList, setCompareList] = useState([]);
+
+  const toggleCompare = (orgId) => setCompareList((prev) =>
+    prev.includes(orgId) ? prev.filter((id) => id !== orgId) : prev.length < 4 ? [...prev, orgId] : prev
+  );
 
   const toggleTargetConstituency = (val) => setSelectedTargetConstituencies((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleProgramTacticFocus = (val) => setSelectedProgramTacticFocus((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
@@ -482,12 +487,38 @@ export default function DirectoryCampaigns() {
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {filtered.map((org) => (
-                <OrgCard key={org.id} org={org} showDonate={true} />
+                <OrgCard
+                  key={org.id}
+                  org={org}
+                  showDonate={true}
+                  selectedForCompare={compareList.includes(org.id)}
+                  compareListLength={compareList.length}
+                  onToggleCompare={() => toggleCompare(org.id)}
+                />
               ))}
             </div>
           )}
         </div>
       </div>
+
+      {compareList.length > 0 && (
+        <div className="fixed bottom-5 left-1/2 z-50 w-[min(920px,calc(100vw-24px))] -translate-x-1/2 rounded-2xl border border-black/10 bg-white p-4 shadow-2xl">
+          <div className="flex flex-col md:flex-row md:items-center gap-3">
+            <div className="flex-1">
+              <p className="text-sm font-semibold">Compare up to 4 campaigns</p>
+              <p className="text-xs text-black/45 mt-0.5">Compare tactics, issues, communities served, geography, hiring, and transparency side by side.</p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              <Button variant="outline" className="rounded-full" onClick={() => setCompareList([])}>Clear</Button>
+              <Link to={`/orgs/compare?ids=${compareList.join(",")}`}>
+                <Button disabled={compareList.length < 2} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90">
+                  <Scale className="w-4 h-4 mr-1.5" /> Compare ({compareList.length})
+                </Button>
+              </Link>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

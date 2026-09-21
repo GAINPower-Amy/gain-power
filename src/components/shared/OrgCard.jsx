@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
-import { MapPin, CheckCircle2, Heart, FolderPlus, Check, Calendar, Zap } from "lucide-react";
+import { MapPin, CheckCircle2, Heart, FolderPlus, Check, Calendar, Zap, Scale } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
@@ -55,7 +55,7 @@ const TYPE_GRADIENTS = {
   other: "linear-gradient(135deg, #64748b, #334155)",
 };
 
-export default function OrgCard({ org, showDonate = false, onTagClick }) {
+export default function OrgCard({ org, showDonate = false, onTagClick, selectedForCompare = false, compareListLength = 0, onToggleCompare }) {
   const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
@@ -319,6 +319,22 @@ export default function OrgCard({ org, showDonate = false, onTagClick }) {
           </a>
         )}
         
+        {onToggleCompare && (
+          <button
+            onClick={(e) => { e.stopPropagation(); e.preventDefault(); onToggleCompare(); }}
+            className={`flex items-center justify-center gap-1.5 w-full py-2 rounded-full text-xs font-bold uppercase tracking-wider transition-colors border ${
+              selectedForCompare
+                ? "border-[#144fd9] bg-[#eef3ff] text-[#144fd9]"
+                : compareListLength >= 4
+                  ? "border-black/10 text-black/30 cursor-not-allowed"
+                  : "border-black/10 text-black/60 hover:bg-black/5"
+            }`}
+            disabled={compareListLength >= 4 && !selectedForCompare}
+          >
+            <Scale className="w-3 h-3" />
+            {selectedForCompare ? "Selected" : "Compare"}
+          </button>
+        )}
         {/* Action CTAs */}
         <div className="flex gap-2 w-full mt-1">
           <Link
