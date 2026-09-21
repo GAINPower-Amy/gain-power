@@ -79,6 +79,17 @@ const INDUSTRY_OPTIONS = [
   { value: "other", label: "Other" },
 ];
 
+const WEBSITE_TYPES = [
+  { value: "personal", label: "Personal Website" },
+  { value: "portfolio", label: "Portfolio" },
+  { value: "blog", label: "Blog" },
+  { value: "company", label: "Company / Organization Website" },
+  { value: "donation_fundraising", label: "Donation / Fundraising Website" },
+  { value: "campaign", label: "Campaign Website" },
+  { value: "newsletter", label: "Newsletter" },
+  { value: "other", label: "Other" },
+];
+
 const HERE_TO_OPTIONS = [
   { value: "job_opportunities", label: "Find Job Opportunities" },
   { value: "hiring_talent", label: "Hire Talent" },
