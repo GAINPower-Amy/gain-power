@@ -1,6 +1,6 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
-Deno.serve(async (req) => {
+export default async function(req: Request): Promise<Response> {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
@@ -8,26 +8,31 @@ Deno.serve(async (req) => {
     const { q, types } = await req.json();
 
     if (!q || q.trim().length < 2) {
-      return Response.json({ results: [] });
+      return Response.json({ results: {} });
     }
 
-    const query = q.trim().toLowerCase();
+    const query = q.trim();
     const searchTypes = types || ['members', 'orgs', 'jobs', 'events', 'posts', 'trainings', 'resources'];
-    const results = {};
+    const results: Record<string, any[]> = {};
 
     const searchAll = [
       // Members
       searchTypes.includes('members') && base44.asServiceRole.entities.MemberProfile.filter(
-        { status: 'approved' }, '-created_date', 5
+        {
+          $and: [
+            { status: 'approved' },
+            { $or: [
+              { full_name: { $regex: query, $options: 'i' } },
+              { current_title: { $regex: query, $options: 'i' } },
+              { current_employer: { $regex: query, $options: 'i' } },
+              { location: { $regex: query, $options: 'i' } },
+              { skills: { $regex: query, $options: 'i' } },
+              { bio: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, '-created_date', 5
       ).then(members => {
-        results.members = members.filter(m =>
-          (m.full_name || '').toLowerCase().includes(query) ||
-          (m.current_title || '').toLowerCase().includes(query) ||
-          (m.current_employer || '').toLowerCase().includes(query) ||
-          (m.location || '').toLowerCase().includes(query) ||
-          (m.skills || []).some(s => s.toLowerCase().includes(query)) ||
-          (m.bio || '').toLowerCase().includes(query)
-        ).map(m => ({
+        results.members = members.map(m => ({
           id: m.id,
           title: m.full_name,
           subtitle: `${m.current_title || ''}${m.current_title && m.current_employer ? ' at ' : ''}${m.current_employer || ''}`,
@@ -44,17 +49,18 @@ Deno.serve(async (req) => {
           $and: [
             { status: { $nin: ['archived'] } },
             { listing_status: { $nin: ['archived', 'removed'] } },
-            { $or: [{ listing_status: 'public' }, { status: 'approved' }] }
+            { $or: [{ listing_status: 'public' }, { status: 'approved' }] },
+            { $or: [
+              { org_name: { $regex: query, $options: 'i' } },
+              { tagline: { $regex: query, $options: 'i' } },
+              { about: { $regex: query, $options: 'i' } },
+              { tags: { $regex: query, $options: 'i' } },
+              { primary_location: { $regex: query, $options: 'i' } }
+            ]}
           ]
         }, '-created_date', 10
       ).then(orgs => {
-        results.orgs = orgs.filter(o =>
-          (o.org_name || '').toLowerCase().includes(query) ||
-          (o.tagline || '').toLowerCase().includes(query) ||
-          (o.about || '').toLowerCase().includes(query) ||
-          (o.tags || []).some(t => t.toLowerCase().includes(query)) ||
-          (o.primary_location || '').toLowerCase().includes(query)
-        ).map(o => ({
+        results.orgs = orgs.map(o => ({
           id: o.id,
           title: o.org_name,
           subtitle: o.tagline || o.org_type || '',
@@ -67,15 +73,20 @@ Deno.serve(async (req) => {
 
       // Jobs
       searchTypes.includes('jobs') && base44.asServiceRole.entities.Job.filter(
-        { status: 'published' }, '-published_at', 5
+        {
+          $and: [
+            { status: 'published' },
+            { $or: [
+              { title: { $regex: query, $options: 'i' } },
+              { org_name: { $regex: query, $options: 'i' } },
+              { description: { $regex: query, $options: 'i' } },
+              { location_text: { $regex: query, $options: 'i' } },
+              { tags: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, '-published_at', 5
       ).then(jobs => {
-        results.jobs = jobs.filter(j =>
-          (j.title || '').toLowerCase().includes(query) ||
-          (j.org_name || '').toLowerCase().includes(query) ||
-          (j.description || '').toLowerCase().includes(query) ||
-          (j.location_text || '').toLowerCase().includes(query) ||
-          (j.tags || []).some(t => t.toLowerCase().includes(query))
-        ).map(j => ({
+        results.jobs = jobs.map(j => ({
           id: j.id,
           title: j.title,
           subtitle: `${j.org_name || ''} · ${j.location_text || ''}`,
@@ -88,14 +99,19 @@ Deno.serve(async (req) => {
 
       // Events
       searchTypes.includes('events') && base44.asServiceRole.entities.Event.filter(
-        { status: 'published' }, 'start_datetime', 5
+        {
+          $and: [
+            { status: 'published' },
+            { $or: [
+              { title: { $regex: query, $options: 'i' } },
+              { description: { $regex: query, $options: 'i' } },
+              { location: { $regex: query, $options: 'i' } },
+              { event_type: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, 'start_datetime', 5
       ).then(events => {
-        results.events = events.filter(e =>
-          (e.title || '').toLowerCase().includes(query) ||
-          (e.description || '').toLowerCase().includes(query) ||
-          (e.location || '').toLowerCase().includes(query) ||
-          (e.event_type || '').toLowerCase().includes(query)
-        ).map(e => ({
+        results.events = events.map(e => ({
           id: e.id,
           title: e.title,
           subtitle: e.event_type || '',
@@ -108,14 +124,19 @@ Deno.serve(async (req) => {
 
       // Posts
       searchTypes.includes('posts') && base44.asServiceRole.entities.Post.filter(
-        { status: 'published' }, '-published_at', 5
+        {
+          $and: [
+            { status: 'published' },
+            { $or: [
+              { title: { $regex: query, $options: 'i' } },
+              { body: { $regex: query, $options: 'i' } },
+              { author_name: { $regex: query, $options: 'i' } },
+              { tags: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, '-published_at', 5
       ).then(posts => {
-        results.posts = posts.filter(p =>
-          (p.title || '').toLowerCase().includes(query) ||
-          (p.body || '').toLowerCase().includes(query) ||
-          (p.author_name || '').toLowerCase().includes(query) ||
-          (p.tags || []).some(t => t.toLowerCase().includes(query))
-        ).map(p => ({
+        results.posts = posts.map(p => ({
           id: p.id,
           title: p.title,
           subtitle: `by ${p.author_name || p.org_name || 'GAIN Power'}`,
@@ -128,14 +149,19 @@ Deno.serve(async (req) => {
 
       // Trainings
       searchTypes.includes('trainings') && base44.asServiceRole.entities.Training.filter(
-        { status: 'published' }, '-created_date', 5
+        {
+          $and: [
+            { status: 'published' },
+            { $or: [
+              { title: { $regex: query, $options: 'i' } },
+              { description: { $regex: query, $options: 'i' } },
+              { provider: { $regex: query, $options: 'i' } },
+              { tags: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, '-created_date', 5
       ).then(trainings => {
-        results.trainings = trainings.filter(t =>
-          (t.title || '').toLowerCase().includes(query) ||
-          (t.description || '').toLowerCase().includes(query) ||
-          (t.provider || '').toLowerCase().includes(query) ||
-          (t.tags || []).some(tg => tg.toLowerCase().includes(query))
-        ).map(t => ({
+        results.trainings = trainings.map(t => ({
           id: t.id,
           title: t.title,
           subtitle: `by ${t.provider || ''} · ${t.format || ''}`,
@@ -148,14 +174,19 @@ Deno.serve(async (req) => {
 
       // Digital Resources
       searchTypes.includes('resources') && base44.asServiceRole.entities.DigitalResource.filter(
-        { status: 'approved' }, '-created_date', 5
+        {
+          $and: [
+            { status: 'approved' },
+            { $or: [
+              { title: { $regex: query, $options: 'i' } },
+              { description: { $regex: query, $options: 'i' } },
+              { creator_name: { $regex: query, $options: 'i' } },
+              { category: { $regex: query, $options: 'i' } }
+            ]}
+          ]
+        }, '-created_date', 5
       ).then(resources => {
-        results.resources = resources.filter(r =>
-          (r.title || '').toLowerCase().includes(query) ||
-          (r.description || '').toLowerCase().includes(query) ||
-          (r.creator_name || '').toLowerCase().includes(query) ||
-          (r.category || '').toLowerCase().includes(query)
-        ).map(r => ({
+        results.resources = resources.map(r => ({
           id: r.id,
           title: r.title,
           subtitle: `by ${r.creator_name || ''} · ${r.price ? `$${r.price}` : 'Free'}`,
@@ -169,11 +200,10 @@ Deno.serve(async (req) => {
 
     await Promise.all(searchAll);
 
-    // Build summary
     const totalHits = Object.values(results).reduce((sum, arr) => sum + (arr?.length || 0), 0);
 
     return Response.json({ results, totalHits, query: q });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }
-});
+}
