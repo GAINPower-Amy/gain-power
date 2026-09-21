@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-09-20T15:41:46.469Z",
+  "generated_at": "2026-09-21T00:54:08.364Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 4,
+    "HIGH": 6,
     "MEDIUM": 1,
     "LOW": 0
   },
@@ -19,21 +19,35 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 102,
+      "line": 50,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 110,
+      "line": 66,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
-      "line": 110,
+      "line": 145,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/syncCareerCenterJobs/entry.ts",
+      "line": 153,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/syncCareerCenterJobs/entry.ts",
+      "line": 153,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
