@@ -510,7 +510,7 @@
       "type": "boolean"
     },
     "fec_committee_id": {
-      "description": "FEC committee ID (format C########); permanent join key to FEC filings for PACs, super PACs, hybrid PACs, party committees, and campaign committees. Set by admin during verification.",
+      "description": "FEC committee ID (format C########). FEDERAL committees only: federal PACs, super PACs, hybrid PACs, party committees, and federal campaign committees. State-registered PACs do not have one \u2014 use state_filings_url instead. Permanent join key to FEC filings; set by admin during verification.",
       "rls": {
         "write": {
           "user_condition": {
@@ -1212,6 +1212,17 @@
         "type": "string"
       },
       "type": "array"
+    },
+    "state_filings_url": {
+      "description": "Link to the organization's public campaign-finance filings page at its state agency (e.g., MA OCPF, CA Cal-Access). For state-registered PACs and committees that have no FEC committee ID. Set by admin during verification.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
     },
     "states_served": {
       "description": "US states where organization operates (multi-select)",
