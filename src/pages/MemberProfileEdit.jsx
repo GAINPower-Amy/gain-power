@@ -85,6 +85,7 @@ const WEBSITE_TYPES = [
   { value: "blog", label: "Blog" },
   { value: "company", label: "Company / Organization Website" },
   { value: "donation_fundraising", label: "Donation / Fundraising Website" },
+  { value: "link_hub", label: "Link Hub / Link-in-Bio" },
   { value: "campaign", label: "Campaign Website" },
   { value: "newsletter", label: "Newsletter" },
   { value: "other", label: "Other" },
