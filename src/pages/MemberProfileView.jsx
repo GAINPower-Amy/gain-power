@@ -19,6 +19,17 @@ import { X, Send, Video } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import PremiumUpsell from "@/components/shared/PremiumUpsell";
 
+const WEBSITE_TYPE_LABELS = {
+  personal: "Personal Website",
+  portfolio: "Portfolio",
+  blog: "Blog",
+  company: "Company / Organization Website",
+  donation_fundraising: "Donation / Fundraising Website",
+  campaign: "Campaign Website",
+  newsletter: "Newsletter",
+  other: "Other Website",
+};
+
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
   values_reproductive_freedom: "Reproductive Freedom",
@@ -576,13 +587,17 @@ export default function MemberProfileView() {
                   <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#12ccf7]" /> Bluesky
                 </a>
               )}
-              {profile.website_url && (
-                <a href={profile.website_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
-                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" /> Website
+              {(profile.website_links?.length
+                ? profile.website_links
+                : (profile.website_url ? [{ type: "personal", url: profile.website_url }] : [])
+              ).map((link, index) => (
+                <a key={`${link.url}-${index}`} href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
+                  <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" />
+                  {link.label || WEBSITE_TYPE_LABELS[link.type] || "Website"}
                 </a>
-              )}
+              ))}
             </div>
-            {(!profile.linkedin_url && !profile.twitter_url && !profile.facebook_url && !profile.website_url && !profile.instagram_url && !profile.bluesky_url) && (
+            {(!profile.linkedin_url && !profile.twitter_url && !profile.facebook_url && !profile.website_url && !profile.website_links?.length && !profile.instagram_url && !profile.bluesky_url) && (
               <p className="text-sm text-slate-500 italic">No social links provided.</p>
             )}
           </div>
