@@ -126,7 +126,10 @@ export default function Home() {
   const handleSearch = (e) => {
     e.preventDefault();
     const q = e.target.search.value;
-    if (q) navigate(`/Directory?q=${encodeURIComponent(q)}`);
+    if (q) {
+      document.dispatchEvent(new CustomEvent('open-global-search', { detail: { query: q } }));
+      e.target.reset();
+    }
   };
 
   return (

@@ -49,6 +49,18 @@ export default function GlobalSearch() {
     return () => clearTimeout(debounceRef.current);
   }, [query]);
 
+  // Listen for external trigger (e.g. home page hero search)
+  useEffect(() => {
+    const handler = (e) => {
+      const q = e.detail?.query || '';
+      setOpen(true);
+      setQuery(q);
+      setTimeout(() => inputRef.current?.focus(), 50);
+    };
+    document.addEventListener('open-global-search', handler);
+    return () => document.removeEventListener('open-global-search', handler);
+  }, []);
+
   // Click outside to close
   useEffect(() => {
     const handler = (e) => {
