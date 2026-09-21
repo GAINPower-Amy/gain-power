@@ -16,36 +16,58 @@ Deno.serve(async (req) => {
     if (user.role !== 'admin') return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     const body = await req.json().catch(() => ({}));
-    const employerNames = Array.from(
-      new Set(
-        (Array.isArray(body.employer_names) ? body.employer_names : [body.employer_name])
-          .map((v: unknown) => String(v || '').trim())
-          .filter(Boolean)
-      )
-    ).slice(0, 25);
+    const action = String(body.action || '').trim();
+    const employerName = String(body.employer_name || '').trim();
+    if (!employerName) return Response.json({ error: 'employer_name is required' }, { status: 400 });
 
-    if (!employerNames.length) {
-      return Response.json({ error: 'At least one employer name is required' }, { status: 400 });
+    const normalized = normalizeName(employerName);
+    const reviewedAt = new Date().toISOString();
+    const reviewedBy = user.email || user.id;
+
+    const existingAccountRows = await base44.asServiceRole.entities.CareerCenterEmployerAccount.filter({
+      account_name_normalized: normalized
+    }, '-created_date', 20);
+    const account = existingAccountRows[0] || null;
+
+    const upsertAccount = async (data: Record<string, unknown>) => {
+      const safe = {
+        account_name: employerName,
+        account_name_normalized: normalized,
+        reviewed_at: reviewedAt,
+        reviewed_by: reviewedBy,
+        ...data
+      };
+      if (account) {
+        await base44.asServiceRole.entities.CareerCenterEmployerAccount.update(account.id, safe);
+        return { ...account, ...safe };
+      }
+      return await base44.asServiceRole.entities.CareerCenterEmployerAccount.create(safe);
+    };
+
+    if (action === 'mark_recruiter' || action === 'mark_confidential') {
+      const accountType = action === 'mark_recruiter' ? 'recruiter' : 'confidential';
+      const row = await upsertAccount({
+        account_type: accountType,
+        default_org_id: '',
+        notes: String(body.notes || '').trim()
+      });
+      return Response.json({ success: true, account: row, linked: 0 });
     }
 
-    let org: any = null;
-    let method: 'admin_reviewed' | 'created_from_employer' = 'admin_reviewed';
-
-    if (body.create_draft === true) {
-      const displayName = String(body.org_name || employerNames[0]).trim();
-      if (!displayName) return Response.json({ error: 'Organization name is required' }, { status: 400 });
-
-      const allOrgs = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
-      const normalized = normalizeName(displayName);
-      const existing = allOrgs.find((o: any) => normalizeName(o.org_name) === normalized);
-      if (existing) {
-        return Response.json(
-          { error: 'A canonical Organization with this normalized name already exists', existing_org_id: existing.id, existing_org_name: existing.org_name },
-          { status: 409 }
-        );
+    const findOrCreateOrg = async () => {
+      if (body.org_id) {
+        const org = await base44.asServiceRole.entities.Organization.get(String(body.org_id)).catch(() => null);
+        if (!org) throw new Error('Organization not found');
+        return { org, created: false };
       }
 
-      org = await base44.asServiceRole.entities.Organization.create({
+      const displayName = String(body.org_name || employerName).trim();
+      const allOrgs = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+      const exact = allOrgs.filter((o: any) => normalizeName(o.org_name) === normalizeName(displayName));
+      if (exact.length > 1) throw new Error('Multiple canonical Organizations share this normalized name; review manually.');
+      if (exact.length === 1) return { org: exact[0], created: false };
+
+      const org = await base44.asServiceRole.entities.Organization.create({
         org_name: displayName,
         org_type: 'other',
         status: 'draft',
@@ -54,51 +76,83 @@ Deno.serve(async (req) => {
         organization_status: 'unknown',
         verification_status: 'unverified'
       });
-      method = 'created_from_employer';
-    } else {
-      const orgId = String(body.org_id || '').trim();
-      if (!orgId) return Response.json({ error: 'org_id is required' }, { status: 400 });
-      org = await base44.asServiceRole.entities.Organization.get(orgId).catch(() => null);
-      if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
+      return { org, created: true };
+    };
+
+    if (!['link_existing', 'create_employer', 'resolve_recruiter_jobs'].includes(action)) {
+      return Response.json({ error: 'Unsupported action' }, { status: 400 });
     }
 
-    const reviewedAt = new Date().toISOString();
-    let linked = 0;
-    const skippedAlreadyLinked: Array<{ id: string; org_id: string }> = [];
+    const { org, created } = await findOrCreateOrg();
 
-    for (const employerName of employerNames) {
-      const jobs = await base44.asServiceRole.entities.Job.filter(
+    // Direct-employer decisions are remembered at the account level.
+    // Recruiter jobs are resolved job-by-job and do not assign a default employer to the recruiter account.
+    if (action !== 'resolve_recruiter_jobs') {
+      await upsertAccount({
+        account_type: 'direct_employer',
+        default_org_id: org.id,
+        notes: String(body.notes || '').trim()
+      });
+    }
+
+    let jobs: any[] = [];
+    if (action === 'resolve_recruiter_jobs') {
+      const jobIds = Array.isArray(body.job_ids)
+        ? Array.from(new Set(body.job_ids.map((v: unknown) => String(v || '').trim()).filter(Boolean))).slice(0, 200)
+        : [];
+      if (!jobIds.length) return Response.json({ error: 'job_ids are required for recruiter resolution' }, { status: 400 });
+
+      for (const id of jobIds) {
+        const job = await base44.asServiceRole.entities.Job.get(id).catch(() => null);
+        if (!job) continue;
+        if (job.source !== 'career_center' || normalizeName(job.org_name) !== normalized) continue;
+        jobs.push(job);
+      }
+
+      if (!account || account.account_type !== 'recruiter') {
+        await upsertAccount({
+          account_type: 'recruiter',
+          default_org_id: '',
+          notes: String(body.notes || '').trim()
+        });
+      }
+    } else {
+      jobs = await base44.asServiceRole.entities.Job.filter(
         { source: 'career_center', org_name: employerName },
         '-created_date',
         1000
       );
+    }
 
-      for (const job of jobs) {
-        if (job.org_id) {
-          skippedAlreadyLinked.push({ id: job.id, org_id: job.org_id });
-          continue;
-        }
+    let linked = 0;
+    let skippedAlreadyLinked = 0;
+    const method = created ? 'created_from_employer' : 'admin_reviewed';
 
-        await base44.asServiceRole.entities.Job.update(job.id, {
-          org_id: org.id,
-          org_match_method: method,
-          org_match_reviewed_at: reviewedAt,
-          org_match_reviewed_by: user.email || user.id
-        });
-        linked++;
+    for (const job of jobs) {
+      if (job.org_id) {
+        skippedAlreadyLinked++;
+        continue;
       }
+      await base44.asServiceRole.entities.Job.update(job.id, {
+        org_id: org.id,
+        org_match_method: method,
+        org_match_reviewed_at: reviewedAt,
+        org_match_reviewed_by: reviewedBy
+      });
+      linked++;
     }
 
     return Response.json({
       success: true,
       linked,
-      skipped_already_linked: skippedAlreadyLinked.length,
+      skipped_already_linked: skippedAlreadyLinked,
       organization: {
         id: org.id,
         org_name: org.org_name,
         status: org.status,
         listing_status: org.listing_status
       },
+      created_organization: created,
       method
     });
   } catch (error) {
