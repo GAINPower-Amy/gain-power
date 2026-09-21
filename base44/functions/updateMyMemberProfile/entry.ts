@@ -3,7 +3,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 const ALLOWED_FIELDS = new Set([
   'full_name','pronouns','headshot','bio','video_pitch_url','democracy_involvement','location','congressional_district',
   'current_title','current_employer','industry','linkedin_url','facebook_url','twitter_url','instagram_url','bluesky_url',
-  'tiktok_url','youtube_url','medium_url','substack_url','website_url','skills','political_skills','expertise_tags','interest_tags',
+  'tiktok_url','youtube_url','medium_url','substack_url','website_url','website_links','skills','political_skills','expertise_tags','interest_tags',
   'experience_level','open_to_work','open_to_hiring','here_to','gain_looking_for','gain_offering','gained_from_gain_power',
   'values_pro_democracy','values_reproductive_freedom','values_union_friendly','values_climate_action','values_racial_justice',
   'values_gender_equity','screening_how_you_work','screening_background','screening_how_heard','phone_number','sms_opt_in',
