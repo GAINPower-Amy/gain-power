@@ -25,6 +25,7 @@ const WEBSITE_TYPE_LABELS = {
   blog: "Blog",
   company: "Company / Organization Website",
   donation_fundraising: "Donation / Fundraising Website",
+  link_hub: "Link Hub / Link-in-Bio",
   campaign: "Campaign Website",
   newsletter: "Newsletter",
   other: "Other Website",
