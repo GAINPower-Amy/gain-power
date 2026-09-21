@@ -266,7 +266,42 @@
       "type": "string"
     },
     "website_url": {
-      "type": "string"
+      "type": "string",
+      "description": "Legacy primary website URL; retained for backward compatibility"
+    },
+    "website_links": {
+      "type": "array",
+      "description": "Public websites displayed on the member profile",
+      "items": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": [
+              "personal",
+              "portfolio",
+              "blog",
+              "company",
+              "donation_fundraising",
+              "campaign",
+              "newsletter",
+              "other"
+            ]
+          },
+          "url": {
+            "type": "string",
+            "format": "uri"
+          },
+          "label": {
+            "type": "string",
+            "maxLength": 80
+          }
+        },
+        "required": [
+          "type",
+          "url"
+        ]
+      }
     },
     "skills": {
       "type": "array",
