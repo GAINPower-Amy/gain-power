@@ -404,10 +404,19 @@ export default function MemberProfileEdit() {
 
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
+    const website_links = (profile.website_links || [])
+      .filter((link) => link.url?.trim())
+      .map((link) => ({
+        type: link.type || "other",
+        url: /^https?:\/\//i.test(link.url.trim()) ? link.url.trim() : `https://${link.url.trim()}`,
+        ...(link.label?.trim() ? { label: link.label.trim() } : {}),
+      }));
     const data = {
       ...profile,
       ...screening,
-      skills
+      skills,
+      website_links,
+      website_url: website_links[0]?.url || profile.website_url || "",
     };
 
     await base44.functions.invoke('updateMyMemberProfile', data);
