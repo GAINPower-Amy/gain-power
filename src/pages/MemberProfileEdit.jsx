@@ -962,7 +962,43 @@ export default function MemberProfileEdit() {
             <Input value={profile.youtube_url} onChange={(e) => setProfile({ ...profile, youtube_url: e.target.value })} placeholder="YouTube URL" className="rounded-lg" />
             <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
             <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
-            <Input value={profile.website_url} onChange={(e) => setProfile({ ...profile, website_url: e.target.value })} placeholder="Personal website URL" className="rounded-lg" />
+
+            <div className="pt-3 border-t border-black/10 space-y-3">
+              <div>
+                <Label className="text-sm font-semibold">Websites</Label>
+                <p className="text-xs text-black/45 mt-1">Add your personal site, portfolio, campaign, fundraising page, or other public websites. Keep these current so people can find your work.</p>
+              </div>
+              {(profile.website_links || []).map((link, index) => (
+                <div key={index} className="rounded-xl border border-black/10 p-3 space-y-3 bg-black/[0.01]">
+                  <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-3">
+                    <Select value={link.type || "personal"} onValueChange={(value) => {
+                      const website_links = [...(profile.website_links || [])];
+                      website_links[index] = { ...website_links[index], type: value };
+                      setProfile({ ...profile, website_links });
+                    }}>
+                      <SelectTrigger className="rounded-lg"><SelectValue placeholder="Website type" /></SelectTrigger>
+                      <SelectContent>
+                        {WEBSITE_TYPES.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
+                      </SelectContent>
+                    </Select>
+                    <Input value={link.url || ""} onChange={(e) => {
+                      const website_links = [...(profile.website_links || [])];
+                      website_links[index] = { ...website_links[index], url: e.target.value };
+                      setProfile({ ...profile, website_links });
+                    }} placeholder="https://example.com" className="rounded-lg" />
+                  </div>
+                  <div className="flex gap-3 items-center">
+                    <Input value={link.label || ""} onChange={(e) => {
+                      const website_links = [...(profile.website_links || [])];
+                      website_links[index] = { ...website_links[index], label: e.target.value };
+                      setProfile({ ...profile, website_links });
+                    }} placeholder="Optional custom label" className="rounded-lg" />
+                    <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: profile.website_links.filter((_, i) => i !== index) })} className="shrink-0 rounded-lg text-red-600">Remove</Button>
+                  </div>
+                </div>
+              ))}
+              <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: [...(profile.website_links || []), { type: "personal", url: "", label: "" }] })} className="rounded-lg">+ Add website</Button>
+            </div>
           </div>
 
           {/* GAIN Exchange */}
