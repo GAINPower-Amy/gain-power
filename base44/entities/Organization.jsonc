@@ -43,7 +43,6 @@
     "boost_credits": {
       "default": 0,
       "description": "Credits available for boosting content",
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -55,12 +54,12 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "boosted_until": {
       "description": "When the boost expires",
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -72,7 +71,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "budget_scale": {
       "description": "Approximate annual budget / revenue scale",
@@ -87,7 +87,6 @@
     "careers_feed_job_count": {
       "default": 0,
       "description": "Number of jobs attributable to this feed at last sync",
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -99,11 +98,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "careers_feed_last_error": {
       "description": "Last sync error or admin rejection reason, if any",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -115,12 +114,12 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_feed_last_sync_at": {
       "description": "When the feed was last synced",
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -132,7 +131,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_feed_status": {
       "default": "none",
@@ -143,7 +143,6 @@
         "approved",
         "rejected"
       ],
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -155,12 +154,12 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_feed_submitted_at": {
       "description": "When the org last submitted the feed for approval",
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -172,7 +171,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_feed_type": {
       "default": "none",
@@ -186,7 +186,6 @@
         "workable",
         "custom_html"
       ],
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -198,11 +197,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_feed_url": {
       "description": "URL of the org's careers feed/page submitted for auto-sync (paid benefit)",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -214,11 +213,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_sync_active_job_limit": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -230,11 +229,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "careers_sync_expires_at": {
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -246,11 +245,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "careers_sync_started_at": {
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -262,7 +261,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "categories": {
       "description": "Legacy organization directory descriptors. Not a marketplace services taxonomy; use ProviderService for services.",
@@ -280,18 +280,17 @@
         "approved",
         "denied"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "claimed_by_email": {
       "description": "Verified email used as claim evidence; retained for audit/display and never used as the ownership key",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -303,11 +302,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "claimed_by_gain_id": {
       "description": "Canonical GAIN identity of the approved primary organization administrator; management access only, not record ownership",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -319,7 +318,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "click_count": {
       "default": 0,
@@ -351,7 +351,6 @@
       "type": "string"
     },
     "crm_account_owner": {
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -363,7 +362,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "crm_status": {
       "default": "active",
@@ -373,7 +373,6 @@
         "at_risk",
         "churned"
       ],
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -385,13 +384,13 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "crm_tags": {
       "items": {
         "type": "string"
       },
-      "type": "array",
       "rls": {
         "read": {
           "user_condition": {
@@ -403,7 +402,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "array"
     },
     "culture_video_url": {
       "description": "Promotional or Meet the Team video URL",
@@ -480,7 +480,6 @@
     },
     "engagement_score": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -492,7 +491,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "extra_fields": {
       "description": "Type-specific fields",
@@ -500,14 +500,25 @@
     },
     "featured": {
       "default": false,
-      "type": "boolean",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "boolean"
+    },
+    "fec_committee_id": {
+      "description": "FEC committee ID (format C########); permanent join key to FEC filings for PACs, super PACs, hybrid PACs, party committees, and campaign committees. Set by admin during verification.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
     },
     "fiscal_sponsor_name": {
       "description": "Name of fiscal sponsor, if fiscally sponsored",
@@ -601,14 +612,14 @@
     },
     "is_verified": {
       "default": false,
-      "type": "boolean",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "boolean"
     },
     "issue_focus": {
       "description": "Core issues with active, resourced programs. Discipline rule (enforced in UI): pick up to 3 core issues OR multi_issue, not both.",
@@ -644,7 +655,6 @@
     "job_credits_granted": {
       "default": 0,
       "description": "Standard-job credits granted at the start of the current membership term",
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -656,12 +666,12 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "job_discount_pct": {
       "default": 0,
       "description": "Member discount applied after included job credits are exhausted",
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -673,12 +683,12 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "job_post_credits": {
       "default": 0,
       "description": "Unused standard-job credits in the current membership term",
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -690,7 +700,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "join_marketplace": {
       "default": false,
@@ -751,7 +762,6 @@
     },
     "lifetime_value": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -763,7 +773,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "listing_status": {
       "default": "unlisted",
@@ -774,14 +785,14 @@
         "archived",
         "removed"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "logo": {
       "description": "Logo image URL",
@@ -797,9 +808,9 @@
       "description": "Does this org run independent expenditure campaigns (ads, mail, etc.) for or against candidates?",
       "type": "boolean"
     },
-    "membership_expires_at": {
+    "marketplace_archived_for_staleness_at": {
+      "description": "When a managed marketplace listing was archived after 180 days without manager confirmation or update.",
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -811,7 +822,81 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "marketplace_freshness_last_reminder_day": {
+      "description": "Highest freshness reminder threshold sent for the current confirmation cycle (15, 30, 45, 60, 90, 120, 150, 165, 175). Reset when a manager confirms or updates the listing.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "integer"
+    },
+    "marketplace_freshness_tracking_started_at": {
+      "description": "Internal baseline for the marketplace freshness lifecycle when no provider confirmation exists yet. Never presented as provider confirmation.",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "marketplace_last_confirmed_at": {
+      "description": "When an authorized organization manager last confirmed that the marketplace listing is still accurate. Missing values are neutral and do not affect default ranking.",
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "marketplace_last_updated_at": {
+      "description": "When an authorized organization manager last materially updated the marketplace listing. Missing values are neutral and do not affect default ranking.",
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "membership_expires_at": {
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
     },
     "membership_plan": {
       "default": "none",
@@ -827,18 +912,17 @@
         "job_spiders",
         "infrastructure_partner"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "membership_started_at": {
       "format": "date-time",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -850,11 +934,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "nomination_credits": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -866,11 +950,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "nomination_discount_pct": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -882,7 +966,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "offers_fellowships": {
       "default": false,
@@ -998,80 +1083,6 @@
       "format": "date-time",
       "type": "string"
     },
-    "marketplace_last_confirmed_at": {
-      "description": "When an authorized organization manager last confirmed that the marketplace listing is still accurate. Missing values are neutral and do not affect default ranking.",
-      "format": "date-time",
-      "type": "string",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "marketplace_last_updated_at": {
-      "description": "When an authorized organization manager last materially updated the marketplace listing. Missing values are neutral and do not affect default ranking.",
-      "format": "date-time",
-      "type": "string",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "marketplace_freshness_tracking_started_at": {
-      "description": "Internal baseline for the marketplace freshness lifecycle when no provider confirmation exists yet. Never presented as provider confirmation.",
-      "format": "date-time",
-      "type": "string",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "marketplace_freshness_last_reminder_day": {
-      "description": "Highest freshness reminder threshold sent for the current confirmation cycle (15, 30, 45, 60, 90, 120, 150, 165, 175). Reset when a manager confirms or updates the listing.",
-      "type": "integer",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "marketplace_archived_for_staleness_at": {
-      "description": "When a managed marketplace listing was archived after 180 days without manager confirmation or update.",
-      "format": "date-time",
-      "type": "string",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
     "program_tactic_focus": {
       "description": "Tactics and programs this org actively runs. Electoral tactics conditionally shown by legal_structure (UI logic).",
       "items": {
@@ -1181,7 +1192,6 @@
     "spider_included": {
       "default": false,
       "description": "Legacy alias for Careers Page Sync eligibility",
-      "type": "boolean",
       "rls": {
         "read": {
           "user_condition": {
@@ -1193,7 +1203,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "boolean"
     },
     "staff_locations": {
       "description": "US states where the organization has offices or staff based",
@@ -1220,18 +1231,17 @@
         "suspended",
         "archived"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "stripe_customer_id": {
       "description": "Stripe customer ID for billing",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -1243,11 +1253,11 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "stripe_subscription_id": {
       "description": "Stripe active subscription ID",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -1259,7 +1269,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "tactics_programs": {
       "description": "Tactics and programs (deprecated)",
@@ -1324,7 +1335,6 @@
     },
     "total_spend": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -1336,7 +1346,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "training_focus": {
       "description": "If this org does training or leadership development, what kind?",
@@ -1387,7 +1398,6 @@
     },
     "vcf_booth_credits": {
       "default": 0,
-      "type": "number",
       "rls": {
         "read": {
           "user_condition": {
@@ -1399,7 +1409,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "number"
     },
     "verification_checked_at": {
       "description": "When verification data was last checked against the external source",
@@ -1437,26 +1448,26 @@
         "verified",
         "rejected"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "verified_at": {
       "description": "When the organization was verified",
       "format": "date-time",
-      "type": "string",
       "rls": {
         "write": {
           "user_condition": {
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "verified_legal_structure": {
       "description": "Legal structure per IRS/ProPublica or FEC records; may differ from self-reported legal_structure",
