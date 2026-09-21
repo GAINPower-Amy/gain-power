@@ -63,6 +63,14 @@ Deno.serve(async (req) => {
       orgsByNormalizedName.get(key)!.push(org);
     }
 
+    const employerAccounts = await base44.asServiceRole.entities.CareerCenterEmployerAccount.list('-reviewed_at', 1000);
+    const employerAccountByNormalizedName = new Map<string, any>();
+    for (const account of employerAccounts) {
+      if (account.account_name_normalized) {
+        employerAccountByNormalizedName.set(account.account_name_normalized, account);
+      }
+    }
+
     // --- 3. Build new records with full detail ---
     const jobsToInsert: any[] = [];
     for (const doc of docs) {
@@ -103,11 +111,22 @@ Deno.serve(async (req) => {
         description: doc.description || `To read the full job description and apply, please visit: ${canonicalUrl}`,
       };
 
-      const exactCandidates = orgsByNormalizedName.get(normalizeOrgName(company)) || [];
+      const normalizedCompany = normalizeOrgName(company);
+      const exactCandidates = orgsByNormalizedName.get(normalizedCompany) || [];
+      const employerAccount = employerAccountByNormalizedName.get(normalizedCompany);
+
       if (company && exactCandidates.length === 1) {
         record.org_id = exactCandidates[0].id;
         record.org_match_method = "exact_auto";
+      } else if (
+        company &&
+        employerAccount?.account_type === "direct_employer" &&
+        employerAccount?.default_org_id
+      ) {
+        record.org_id = employerAccount.default_org_id;
+        record.org_match_method = "admin_reviewed";
       }
+      // Recruiter/confidential/unknown accounts are deliberately left unlinked for admin review.
       if (doc.expire_date) record.expires_at = doc.expire_date;
       if (fn) record.job_function = fn;
       const salLo = Number(String(doc.salary_low ?? "").replace(/[^0-9.]/g, ""));
