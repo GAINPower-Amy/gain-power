@@ -311,6 +311,9 @@ export default function MemberProfileEdit() {
           medium_url: ep.medium_url || "",
           substack_url: ep.substack_url || "",
           website_url: ep.website_url || "",
+          website_links: ep.website_links?.length
+            ? ep.website_links
+            : (ep.website_url ? [{ type: "personal", url: ep.website_url, label: "" }] : []),
           skills: ep.skills || [],
           political_skills: ep.political_skills || [],
           expertise_tags: ep.expertise_tags || [],
