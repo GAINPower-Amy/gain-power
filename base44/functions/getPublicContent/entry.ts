@@ -72,11 +72,16 @@ export default async function(req) {
 
     const body = await req.json().catch(() => ({}));
     const { entity, mode = "list", filter, sort, limit, id } = body;
-    const safeLimit = Math.max(1, Math.min(Number(limit) || 100, 100));
 
     if (!entity || !PUBLIC_ENTITIES[entity]) {
       return Response.json({ error: "Unsupported entity" }, { status: 400 });
     }
+
+    // Jobs need the full current board client-side so filtering and user-selected
+    // sorting operate across all published listings. Keep other public entities
+    // at the tighter 100-record cap.
+    const maxListLimit = entity === "Job" ? 500 : 100;
+    const safeLimit = Math.max(1, Math.min(Number(limit) || 100, maxListLimit));
     const cfg = PUBLIC_ENTITIES[entity];
     const svc = base44.asServiceRole.entities[entity];
 
