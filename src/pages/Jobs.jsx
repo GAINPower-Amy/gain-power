@@ -23,6 +23,7 @@ function JobCard({ job }) {
   const navigate = useNavigate();
   const applyUrl = job.external_url || job.how_to_apply;
   const jobLink = `/job/${job.slug || job.id}`;
+  const isPromoted = Boolean(job.boosted_until && new Date(job.boosted_until) > new Date());
   
   const handleClick = (e) => {
     if (e.target.closest('a') || e.target.closest('button')) return;
@@ -30,7 +31,7 @@ function JobCard({ job }) {
   };
 
   return (
-    <div onClick={handleClick} className={`bg-white border ${job.featured ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-black/10 hover:border-black/25 hover:shadow-sm'} rounded-2xl p-5 transition-all flex flex-col gap-3 cursor-pointer`}>
+    <div onClick={handleClick} className={`bg-white border ${job.featured || isPromoted ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-black/10 hover:border-black/25 hover:shadow-sm'} rounded-2xl p-5 transition-all flex flex-col gap-3 cursor-pointer`}>
       <div className="flex items-start gap-4">
         <div className="w-16 h-16 rounded-xl border border-black/10 shrink-0 bg-[#12ccf7]/10 flex items-center justify-center overflow-hidden">
           {job.org_logo || job.share_image ? (
@@ -50,8 +51,19 @@ function JobCard({ job }) {
             <h3 className="font-semibold text-sm leading-snug line-clamp-2">
               <Link to={jobLink} className="hover:underline">{job.title}</Link>
             </h3>
-            {job.featured && (
-              <span className="text-[10px] font-bold text-amber-600 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full shrink-0">Featured</span>
+            {(job.featured || isPromoted) && (
+              <div className="flex flex-wrap justify-end gap-1 shrink-0" aria-label="Job placement labels">
+                {isPromoted && (
+                  <span className="text-[10px] font-bold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200 px-2 py-0.5 rounded-full">
+                    Promoted
+                  </span>
+                )}
+                {job.featured && (
+                  <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
+                    Featured
+                  </span>
+                )}
+              </div>
             )}
           </div>
           {job.org_name && <p className="text-xs text-black/50 mt-0.5">{job.org_name}</p>}
