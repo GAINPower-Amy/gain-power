@@ -78,7 +78,11 @@ function JobCard({ job }) {
       {job.description && <p className="text-xs text-black/55 line-clamp-2 leading-relaxed">{job.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
 
       <div className="flex items-center justify-between mt-auto pt-1">
-        <span className="text-[10px] text-black/30">Posted on GAIN Power</span>
+        <span className="text-[10px] text-black/30">
+          {job.published_at || job.created_date
+            ? `Posted ${new Date(job.published_at || job.created_date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`
+            : "Posted on GAIN Power"}
+        </span>
         {applyUrl ? (
           <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-semibold text-black hover:underline">
             Apply <ExternalLink className="w-3 h-3" />
@@ -97,6 +101,7 @@ function JobCard({ job }) {
 
 export default function Jobs() {
   const [search, setSearch] = useState("");
+  const [sortBy, setSortBy] = useState("newest");
   const [selectedLocations, setSelectedLocations] = useState([]);
   const [selectedEmploymentTypes, setSelectedEmploymentTypes] = useState([]);
   const [selectedTags, setSelectedTags] = useState([]);
@@ -131,7 +136,7 @@ export default function Jobs() {
 
   const { data: internalJobs = [], isLoading, isError } = useQuery({
     queryKey: ["internal-jobs"],
-    queryFn: () => publicList("Job", { status: "published" }, "-created_date", 100),
+    queryFn: () => publicList("Job", { status: "published" }, "-created_date", 500),
     staleTime: 30000,
   });
 
@@ -233,12 +238,66 @@ export default function Jobs() {
       }
       return true;
     }).sort((a, b) => {
-      const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
-      const bBoosted = b.boosted_until && new Date(b.boosted_until) > new Date() ? 1 : 0;
-      if (aBoosted !== bBoosted) return bBoosted - aBoosted;
-      return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+      const postedTime = (job) => {
+        const value = job.published_at || job.created_date;
+        const time = value ? new Date(value).getTime() : 0;
+        return Number.isFinite(time) ? time : 0;
+      };
+      const expiryTime = (job) => {
+        const time = job.expires_at ? new Date(job.expires_at).getTime() : Number.POSITIVE_INFINITY;
+        return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
+      };
+      const salaryLow = (job) => {
+        const value = parseFloat(job.salary_range_from || job.salary_range_to);
+        return Number.isFinite(value) ? value : null;
+      };
+      const salaryHigh = (job) => {
+        const value = parseFloat(job.salary_range_to || job.salary_range_from);
+        return Number.isFinite(value) ? value : null;
+      };
+
+      if (sortBy === "featured") {
+        const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
+        const bBoosted = b.boosted_until && new Date(b.boosted_until) > new Date() ? 1 : 0;
+        if (aBoosted !== bBoosted) return bBoosted - aBoosted;
+        const featuredDiff = (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+        if (featuredDiff !== 0) return featuredDiff;
+        return postedTime(b) - postedTime(a);
+      }
+
+      if (sortBy === "closing_soon") {
+        const expiryDiff = expiryTime(a) - expiryTime(b);
+        if (expiryDiff !== 0) return expiryDiff;
+        return postedTime(b) - postedTime(a);
+      }
+
+      if (sortBy === "salary_high") {
+        const av = salaryHigh(a);
+        const bv = salaryHigh(b);
+        if (av === null && bv !== null) return 1;
+        if (av !== null && bv === null) return -1;
+        if (av !== null && bv !== null && av !== bv) return bv - av;
+        return postedTime(b) - postedTime(a);
+      }
+
+      if (sortBy === "salary_low") {
+        const av = salaryLow(a);
+        const bv = salaryLow(b);
+        if (av === null && bv !== null) return 1;
+        if (av !== null && bv === null) return -1;
+        if (av !== null && bv !== null && av !== bv) return av - bv;
+        return postedTime(b) - postedTime(a);
+      }
+
+      if (sortBy === "employer_az") {
+        const employerDiff = (a.org_name || "").localeCompare(b.org_name || "", undefined, { sensitivity: "base" });
+        if (employerDiff !== 0) return employerDiff;
+        return (a.title || "").localeCompare(b.title || "", undefined, { sensitivity: "base" });
+      }
+
+      return postedTime(b) - postedTime(a);
     });
-  }, [internalJobs, search, selectedLocations, selectedEmploymentTypes, selectedTags, selectedJobFunctions, selectedOrgTypes, selectedSalaries]);
+  }, [internalJobs, search, sortBy, selectedLocations, selectedEmploymentTypes, selectedTags, selectedJobFunctions, selectedOrgTypes, selectedSalaries]);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -350,8 +409,24 @@ export default function Jobs() {
         />
         
         <div className="flex-1">
-          <div className="flex items-center justify-between mb-4">
+          <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-4">
             <p className="text-xs text-black/40">{isLoading ? "Loading..." : `${filtered.length} job${filtered.length !== 1 ? "s" : ""}`}</p>
+            <label className="flex items-center gap-2 text-xs font-semibold text-black/55">
+              <span>Sort by</span>
+              <select
+                value={sortBy}
+                onChange={(e) => setSortBy(e.target.value)}
+                className="h-9 rounded-lg border border-black/15 bg-white px-3 pr-8 text-xs font-medium text-black focus:outline-none focus:ring-2 focus:ring-[#12ccf7]/40"
+                aria-label="Sort jobs"
+              >
+                <option value="newest">Newest first</option>
+                <option value="featured">Featured / promoted first</option>
+                <option value="closing_soon">Closing soon</option>
+                <option value="salary_high">Salary: high to low</option>
+                <option value="salary_low">Salary: low to high</option>
+                <option value="employer_az">Employer: A–Z</option>
+              </select>
+            </label>
           </div>
 
           {/* Need a vendor CTA */}
