@@ -650,7 +650,13 @@ export default function MemberProfileEdit() {
             <div>
               <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
               <Input value={alternateEmailsInput} disabled className="mt-1 rounded-lg bg-slate-50" />
-              <p className="text-xs text-black/40 mt-1">Add or verify additional emails in Settings. Emails must be verified before they can be linked to your GAIN identity.</p>
+              <p className="text-xs text-black/40 mt-1">
+                Add or verify additional emails in{" "}
+                <Link to="/UserSettings" className="text-[#144fd9] font-medium hover:underline underline-offset-2">
+                  Settings → Verified Email Identities
+                </Link>
+                . Emails must be verified before they can be linked to your GAIN identity.
+              </p>
             </div>
           </div>
 
