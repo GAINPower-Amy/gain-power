@@ -18,6 +18,10 @@
       "type": "string",
       "description": "Organization or campaign name"
     },
+    "requester_website": {
+      "type": "string",
+      "description": "Requester website or URL"
+    },
     "project_title": {
       "type": "string",
       "description": "Brief project title"

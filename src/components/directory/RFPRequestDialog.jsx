@@ -15,6 +15,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
   const [isGenerating, setIsGenerating] = useState(false);
   const [formData, setFormData] = useState({
     requester_org: "",
+    requester_website: "",
     project_title: "",
     project_description: "",
     budget_range: "",
@@ -46,6 +47,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
         timeline: data.timeline,
         deadline: data.deadline,
         requester_org: data.requester_org,
+        requester_website: data.requester_website,
       });
 
       return rfp;
@@ -64,6 +66,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
   const resetForm = () => {
     setFormData({
       requester_org: "",
+      requester_website: "",
       project_title: "",
       project_description: "",
       budget_range: "",
@@ -145,12 +148,25 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
 
           {/* Your Organization */}
           <div>
-            <Label htmlFor="requester_org">Your Organization/Campaign (Optional)</Label>
+            <Label htmlFor="requester_org">Your Organization/Campaign *</Label>
             <Input
               id="requester_org"
               value={formData.requester_org}
               onChange={(e) => setFormData({ ...formData, requester_org: e.target.value })}
               placeholder="e.g., Smith for Senate"
+              required
+            />
+          </div>
+
+          {/* Website/URL */}
+          <div>
+            <Label htmlFor="requester_website">Website/URL</Label>
+            <Input
+              id="requester_website"
+              type="url"
+              value={formData.requester_website}
+              onChange={(e) => setFormData({ ...formData, requester_website: e.target.value })}
+              placeholder="https://yourcampaign.org"
             />
           </div>
 
@@ -209,87 +225,6 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
               type="date"
               value={formData.deadline}
               onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-            />
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
-            <div className="space-y-4">
-              {/* Your Organization */}
-              <div>
-                <Label htmlFor="requester_org" className="text-slate-700 font-semibold mb-1 block">Your Organization (Optional)</Label>
-                <Input
-                  id="requester_org"
-                  value={formData.requester_org}
-                  onChange={(e) => setFormData({ ...formData, requester_org: e.target.value })}
-                  placeholder="e.g., Smith for Senate"
-                  className="bg-white"
-                />
-              </div>
-
-              {/* Project Title */}
-              <div>
-                <Label htmlFor="project_title" className="text-slate-700 font-semibold mb-1 block">Project Title *</Label>
-                <Input
-                  id="project_title"
-                  value={formData.project_title}
-                  onChange={(e) => setFormData({ ...formData, project_title: e.target.value })}
-                  placeholder="e.g., Digital Advertising Campaign"
-                  required
-                  className="bg-white"
-                />
-              </div>
-              
-              {/* Timeline */}
-              <div>
-                <Label htmlFor="timeline" className="text-slate-700 font-semibold mb-1 block">Timeline (Optional)</Label>
-                <Input
-                  id="timeline"
-                  value={formData.timeline}
-                  onChange={(e) => setFormData({ ...formData, timeline: e.target.value })}
-                  placeholder="e.g., 3 months starting April 2026"
-                  className="bg-white"
-                />
-              </div>
-            </div>
-
-            <div className="space-y-4">
-              {/* Budget Range */}
-              <div>
-                <Label htmlFor="budget_range" className="text-slate-700 font-semibold mb-1 block">Budget Range (Optional)</Label>
-                <Input
-                  id="budget_range"
-                  value={formData.budget_range}
-                  onChange={(e) => setFormData({ ...formData, budget_range: e.target.value })}
-                  placeholder="e.g., $10,000 - $25,000"
-                  className="bg-white"
-                />
-              </div>
-
-              {/* Deadline */}
-              <div>
-                <Label htmlFor="deadline" className="text-slate-700 font-semibold mb-1 block">Proposal Deadline (Optional)</Label>
-                <Input
-                  id="deadline"
-                  type="date"
-                  value={formData.deadline}
-                  onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
-                  className="bg-white"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Project Description */}
-          <div>
-            <Label htmlFor="project_description" className="text-slate-700 font-semibold mb-1 block">Project Description & Scope *</Label>
-            <Textarea
-              id="project_description"
-              value={formData.project_description}
-              onChange={(e) => setFormData({ ...formData, project_description: e.target.value })}
-              placeholder="Describe your project, goals, deliverables, and any specific requirements..."
-              rows={5}
-              required
-              className="bg-white resize-none"
             />
           </div>
 
