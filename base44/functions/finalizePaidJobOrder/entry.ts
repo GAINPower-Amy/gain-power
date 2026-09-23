@@ -43,7 +43,12 @@ Deno.serve(async (req) => {
     if (!product || !product.is_active || !org) return Response.json({ error: 'Purchase target not found' }, { status: 404 });
     if (intent.status !== 'succeeded') return Response.json({ error: 'Payment has not completed' }, { status: 409 });
 
-    const expectedAmount = Math.round(Number(product.price) * 100);
+    // Mirror the same discount eligibility used in createPaymentIntent so a legitimately
+    // discounted charge isn't rejected as a mismatch.
+    const membershipActive = org.membership_plan && org.membership_plan !== 'none' &&
+      (!org.membership_expires_at || new Date(org.membership_expires_at).getTime() > Date.now());
+    const discountPct = membershipActive ? Math.max(0, Math.min(30, Number(org.job_discount_pct || 0))) : 0;
+    const expectedAmount = Math.round(Number(product.price) * 100 * (1 - discountPct / 100));
     if (intent.amount !== expectedAmount || intent.currency !== 'usd') {
       return Response.json({ error: 'Payment amount does not match product price' }, { status: 409 });
     }
