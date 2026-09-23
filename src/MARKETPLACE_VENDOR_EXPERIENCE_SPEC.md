@@ -2,7 +2,7 @@
 
 **Status:** Interpreted from Amy's 2026-09-22 voice memo (Otter.ai transcript). One confirmed bug fixed and two schemas extended (additive, see §4) as part of this pass. Remaining items are open for Amy's review — see §5.
 
-**Source framing (from the memo):** "One part Capterra, one part Thumbtack" ("a knot" in the transcript). Capterra = structured, comparable directory of vendors by category. Thumbtack = a request-based workflow — request a quote, request pricing, request references — rather than a passive listing. Amy also flagged: portfolio media (photo + video), earned-media links (news clips, podcast appearances), and a broken side-by-side comparison.
+**Source framing (from the memo, corrected 2026-09-22):** "One part Capterra, one part The Knot's marketplace" (theknot.com/marketplace — mistranscribed as "a knot" by Otter; Thumbtack and TaskRabbit also named as acceptable reference points). Capterra = structured, comparable directory of vendors by category. The Knot = category browse → short-list favorites → photo-heavy vendor storefronts → "reach out and ask about availability, pricing, and experience," with reviews front and center. Thumbtack/TaskRabbit lean more toward a structured post-a-job/get-quotes flow. Net effect on scope: the photo/video portfolio work below matters even more than first written (it's the centerpiece of a Knot-style vendor page, not a nice-to-have), and "request pricing" is the primary contact CTA to design around rather than one of several equally-weighted request types. Reviews are already well covered (`Review`, `Testimonial`, `Recommendation`, `SkillEndorsement`) and don't need new schema work. Amy also flagged: earned-media links (news clips, podcast appearances), and a broken side-by-side comparison.
 
 ---
 
