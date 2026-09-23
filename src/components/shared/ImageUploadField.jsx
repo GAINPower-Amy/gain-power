@@ -56,6 +56,21 @@ export default function ImageUploadField({
     handleFile(e.dataTransfer.files?.[0]);
   };
 
+  const onPaste = (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          handleFile(file);
+          return;
+        }
+      }
+    }
+  };
+
   return (
     <div>
       {label && (
@@ -76,10 +91,12 @@ export default function ImageUploadField({
       {tips}
 
       <div
+        tabIndex={0}
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
+        onPaste={onPaste}
         className={cn(
-          "relative group border-2 border-dashed border-black/15 rounded-xl overflow-hidden transition-colors",
+          "relative group border-2 border-dashed border-black/15 rounded-xl overflow-hidden transition-colors outline-none focus:ring-2 focus:ring-[#12ccf7]/40",
           uploading ? "bg-black/[0.02]" : "hover:border-[#12ccf7]/60 hover:bg-[#12ccf7]/[0.03]",
         )}
       >
@@ -88,7 +105,7 @@ export default function ImageUploadField({
         ) : (
           <div className={cn("flex flex-col items-center justify-center text-black/35", emptyClassName)}>
             <ImagePlus className="w-7 h-7 mb-1.5" />
-            <span className="text-xs font-medium">Drag & drop or click to upload</span>
+            <span className="text-xs font-medium">Drag, paste, or click to upload</span>
           </div>
         )}
 
