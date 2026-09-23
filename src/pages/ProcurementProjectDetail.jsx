@@ -101,7 +101,7 @@ export default function ProcurementProjectDetail() {
 
   const goToCompare = () => {
     const orgIds = projectVendors.map(v => v.vendor_org_id).join(",");
-    navigate(createPageUrl("ConsultantCompare") + `?ids=${orgIds}`);
+    navigate(createPageUrl("MarketplaceCompare") + `?mode=organization&ids=${orgIds}`);
   };
 
   if (isProjectLoading) return <div className="p-10 text-center">Loading...</div>;
