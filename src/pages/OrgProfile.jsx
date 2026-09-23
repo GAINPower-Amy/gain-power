@@ -493,6 +493,15 @@ export default function OrgProfile() {
                   <Badge variant="outline" className="border-black/10 text-black/60">
                     {ORG_TYPE_LABELS[org.org_type]}
                   </Badge>
+                  {org.hgl_portfolio && (
+                    org.hgl_profile_url ? (
+                      <a href={org.hgl_profile_url} target="_blank" rel="noopener noreferrer" title="See the Higher Ground Labs portfolio profile">
+                        <Badge className="bg-indigo-50 text-indigo-800 border border-indigo-200 hover:bg-indigo-100">HGL Portfolio ↗</Badge>
+                      </a>
+                    ) : (
+                      <Badge className="bg-indigo-50 text-indigo-800 border border-indigo-200">HGL Portfolio</Badge>
+                    )
+                  )}
                   {org.claim_status === 'approved' && (
                     <Badge variant="outline" className="border-[#12ccf7]/40 text-[#0e86a8] bg-[#12ccf7]/5">Managed by organization</Badge>
                   )}
