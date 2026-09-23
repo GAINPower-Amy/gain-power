@@ -16,12 +16,15 @@ function CheckoutForm({ product, org, user }) {
   const [couponLoading, setCouponLoading] = useState(false);
   const [couponError, setCouponError] = useState('');
 
-  const finalPrice = appliedCoupon?.discount_type === 'free' ? 0 : product.price;
+  const [memberDiscountPct, setMemberDiscountPct] = useState(0);
+  const discountedPrice = Math.round(product.price * (1 - memberDiscountPct / 100) * 100) / 100;
+  const finalPrice = appliedCoupon?.discount_type === 'free' ? 0 : discountedPrice;
   const [error, setError] = useState('');
   const [clientSecret, setClientSecret] = useState('');
   const navigate = useNavigate();
 
-  // Create payment intent
+  // Create payment intent — the response carries the real, server-computed member
+  // discount (if any), since org.job_discount_pct isn't readable client-side.
   useEffect(() => {
     const createIntent = async () => {
       try {
@@ -30,6 +33,7 @@ function CheckoutForm({ product, org, user }) {
           org_id: org.id,
         });
         setClientSecret(response.data.client_secret);
+        setMemberDiscountPct(response.data.member_discount_pct || 0);
       } catch (err) {
         setError('Failed to initialize checkout. Please try again.');
       }
@@ -135,10 +139,16 @@ function CheckoutForm({ product, org, user }) {
             <span className="text-slate-600">Duration</span>
             <span className="font-medium">{product.duration_days} days</span>
           </div>
+          {memberDiscountPct > 0 && (
+            <div className="flex justify-between text-green-600">
+              <span>Member discount ({memberDiscountPct}%)</span>
+              <span>-${(product.price - discountedPrice).toFixed(2)}</span>
+            </div>
+          )}
           {appliedCoupon && (
             <div className="flex justify-between text-green-600">
               <span>Discount ({appliedCoupon.code})</span>
-              <span>-${product.price.toFixed(2)}</span>
+              <span>-${discountedPrice.toFixed(2)}</span>
             </div>
           )}
           <div className="border-t border-slate-200 pt-2 mt-2 flex justify-between font-semibold">
