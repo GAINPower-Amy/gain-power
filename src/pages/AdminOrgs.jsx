@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save } from "lucide-react";
+import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save, Check, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -14,6 +14,7 @@ export default function AdminOrgs() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [crmStatusFilter, setCrmStatusFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("-created_date");
+  const [quickTab, setQuickTab] = useState("all");
   
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
@@ -108,7 +109,10 @@ export default function AdminOrgs() {
     a.click();
   };
 
+  const pendingCount = orgs.filter(o => o.status === 'pending_approval').length;
+
   const filteredOrgs = orgs.filter(o => {
+    if (quickTab === "pending" && o.status !== "pending_approval") return false;
     if (statusFilter !== "all" && o.status !== statusFilter) return false;
     if (crmStatusFilter !== "all" && o.crm_status !== crmStatusFilter) return false;
     if (searchQuery) {
@@ -154,6 +158,32 @@ export default function AdminOrgs() {
             {Math.round(orgs.reduce((sum, o) => sum + (o.engagement_score || 0), 0) / (orgs.length || 1))}
           </p>
         </div>
+      </div>
+
+      {/* Quick-filter tabs */}
+      <div className="flex gap-2 mb-6 border-b border-black/10">
+        <button
+          onClick={() => { setQuickTab("all"); setStatusFilter("all"); }}
+          className={`px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors ${
+            quickTab === "all" ? "border-[#144fd9] text-[#144fd9]" : "border-transparent text-black/50 hover:text-black"
+          }`}
+        >
+          All Organizations
+        </button>
+        <button
+          onClick={() => { setQuickTab("pending"); setStatusFilter("pending_approval"); }}
+          className={`px-4 py-2.5 text-sm font-semibold border-b-2 -mb-px transition-colors flex items-center gap-2 ${
+            quickTab === "pending" ? "border-[#144fd9] text-[#144fd9]" : "border-transparent text-black/50 hover:text-black"
+          }`}
+        >
+          <Clock className="w-3.5 h-3.5" />
+          Pending Approvals
+          {pendingCount > 0 && (
+            <span className={`text-[10px] font-bold px-1.5 py-0.5 rounded-full ${
+              quickTab === "pending" ? "bg-[#144fd9] text-white" : "bg-black/10 text-black/60"
+            }`}>{pendingCount}</span>
+          )}
+        </button>
       </div>
 
       <div className="bg-white border border-black/8 rounded-xl p-5 mb-8">
@@ -302,8 +332,29 @@ export default function AdminOrgs() {
                   </td>
                   <td className="px-4 py-3">
                     <div className="flex items-center gap-1">
+                      {org.status === 'pending_approval' && (
+                        <>
+                          <Button
+                            size="sm"
+                            onClick={() => handleCRMUpdate(org.id, 'status', 'approved')}
+                            disabled={updateMutation.isPending}
+                            className="h-8 bg-emerald-600 hover:bg-emerald-700 text-white text-xs"
+                          >
+                            <Check className="w-3.5 h-3.5 mr-1" /> Approve
+                          </Button>
+                          <Button
+                            size="sm"
+                            variant="outline"
+                            onClick={() => handleCRMUpdate(org.id, 'status', 'denied')}
+                            disabled={updateMutation.isPending}
+                            className="h-8 text-red-600 border-red-200 hover:bg-red-50 text-xs"
+                          >
+                            <X className="w-3.5 h-3.5 mr-1" /> Deny
+                          </Button>
+                        </>
+                      )}
                       <Button variant="ghost" size="sm" onClick={() => handleEdit(org)}>
-                        <Edit className="w-4 h-4 mr-2"/> CRM
+                        <Edit className="w-4 h-4"/> CRM
                       </Button>
                       <Link to={`/org/${org.slug || org.id}`}>
                         <Button variant="ghost" size="sm" className="text-xs">Page</Button>
