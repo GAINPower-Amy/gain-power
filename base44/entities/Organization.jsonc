@@ -568,6 +568,29 @@
       ],
       "type": "string"
     },
+    "hgl_portfolio": {
+      "default": false,
+      "description": "Admin-confirmed listing in the Higher Ground Labs portfolio; an attribution badge, not GAIN verification or sponsorship.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "hgl_profile_url": {
+      "description": "Source Higher Ground Labs portfolio profile for the attribution badge.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
     "hidden_tabs": {
       "description": "Tabs to hide on the organization profile",
       "items": {
@@ -1047,28 +1070,76 @@
       ],
       "type": "string"
     },
-    "hgl_portfolio": {
-      "type": "boolean",
-      "default": false,
-      "description": "Admin-confirmed listing in the Higher Ground Labs portfolio; an attribution badge, not GAIN verification or sponsorship.",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
+    "portfolio_photos": {
+      "description": "Self-reported photo portfolio (work samples, team/culture photos). Not admin-verified.",
+      "items": {
+        "properties": {
+          "caption": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "url": {
+            "description": "Image URL",
+            "type": "string"
           }
-        }
-      }
+        },
+        "type": "object"
+      },
+      "type": "array"
     },
-    "hgl_profile_url": {
-      "type": "string",
-      "description": "Source Higher Ground Labs portfolio profile for the attribution badge.",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
+    "portfolio_videos": {
+      "description": "Self-reported video portfolio (reels, case study videos, etc). Distinct from culture_video_url, which is the single profile intro video.",
+      "items": {
+        "properties": {
+          "caption": {
+            "maxLength": 200,
+            "type": "string"
+          },
+          "url": {
+            "description": "Video URL (YouTube, Vimeo, or hosted file)",
+            "type": "string"
           }
-        }
-      }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "press_mentions": {
+      "description": "Self-reported earned media: news coverage, podcast appearances, or other outside recognition. Self-reported only; never auto-populated (anti-hallucination).",
+      "items": {
+        "properties": {
+          "mention_type": {
+            "default": "other",
+            "enum": [
+              "news",
+              "podcast",
+              "video",
+              "other"
+            ],
+            "type": "string"
+          },
+          "outlet_name": {
+            "description": "Publication, show, or channel name",
+            "maxLength": 150,
+            "type": "string"
+          },
+          "published_date": {
+            "format": "date-time",
+            "type": "string"
+          },
+          "title": {
+            "description": "Headline or episode title",
+            "maxLength": 200,
+            "type": "string"
+          },
+          "url": {
+            "description": "Link to the article, episode, or clip",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
     },
     "pricing_models": {
       "description": "How the organization charges for services",
@@ -1542,9 +1613,13 @@
     "org_name",
     "org_type"
   ],
-  "type": "object",
   "rls": {
     "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
       "user_condition": {
         "role": "admin"
       }
@@ -1591,6 +1666,7 @@
                 "filter": {
                   "$or": [
                     {
+                      "data.auth_user_ids": "{{user.id}}",
                       "data.org_role": {
                         "$in": [
                           "primary_admin",
@@ -1598,8 +1674,7 @@
                           "admin",
                           "editor"
                         ]
-                      },
-                      "data.auth_user_ids": "{{user.id}}"
+                      }
                     },
                     {
                       "data.org_role": {
@@ -1625,11 +1700,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
