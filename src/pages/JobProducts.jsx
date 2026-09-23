@@ -2,14 +2,8 @@ import React, { useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link, useSearchParams, useNavigate } from "react-router-dom";
-import { Check, Loader2, Building2, ArrowRight } from "lucide-react";
+import { Check, Building2, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { toast } from "sonner";
-
-const PRODUCTS = [
-  { title: "30-Day Job Posting", price: 150, stripe_id: "prod_UE3Zp9fABFCoPX", features: ["Standard 30-day listing", "Syndication to Google", "Member discounts apply automatically after credits"] },
-  { title: "Featured Job (60 days)", price: 449, stripe_id: "prod_UE3Z0iALdza4XM", features: ["60-day featured listing", "Featured placement", "Newsletter and social promotion", "Member discounts apply automatically"] }
-];
 
 export default function JobProducts() {
   const [searchParams] = useSearchParams();
@@ -17,7 +11,6 @@ export default function JobProducts() {
   const [user, setUser] = useState(null);
   const [orgId, setOrgId] = useState(() => searchParams.get("org_id") || "");
   const [loading, setLoading] = useState(true);
-  const [checkingOut, setCheckingOut] = useState("");
 
   const { data: orgs = [] } = useQuery({
     queryKey: ["user-orgs"],
@@ -33,17 +26,20 @@ export default function JobProducts() {
     }
   });
   const selectedOrg = orgs.find(o => o.id === orgId);
-  const discount = selectedOrg?.job_discount_pct || 0;
 
-  const handleCheckout = async (productId) => {
-    if (window.location.origin.includes("localhost")) return toast.error("Checkout only works on the published app");
-    setCheckingOut(productId);
-    try {
-      const res = await base44.functions.invoke("stripeCheckout", { productId, orgId, billing_cycle: "one_time" });
-      if (res.data?.url) window.location.href = res.data.url;
-      else toast.error(res.data?.error || "Checkout failed");
-    } catch (err) { toast.error(err.message); }
-    setCheckingOut("");
+  // Mirrors the discount eligibility logic in createPaymentIntent/finalizePaidJobOrder —
+  // this is a display-only preview; the real charge is computed server-side.
+  const membershipActive = !!selectedOrg?.membership_plan && selectedOrg.membership_plan !== "none" &&
+    (!selectedOrg.membership_expires_at || new Date(selectedOrg.membership_expires_at).getTime() > Date.now());
+  const discount = membershipActive ? Math.max(0, Math.min(30, Number(selectedOrg?.job_discount_pct || 0))) : 0;
+
+  const { data: products = [] } = useQuery({
+    queryKey: ["active-job-products"],
+    queryFn: () => base44.entities.JobProduct.filter({ is_active: true }, "display_order", 100)
+  });
+
+  const handleCheckout = (productId) => {
+    navigate(`/CheckoutPage?product_id=${productId}&org_id=${orgId}`);
   };
 
   if (loading) return <div className="max-w-5xl mx-auto px-4 py-16 text-center">Loading...</div>;
@@ -53,7 +49,7 @@ export default function JobProducts() {
   return <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16">
     <div className="mb-10"><h1 className="text-3xl font-bold mb-2">Post a Job</h1><p className="text-black/50">Use included membership credits first; member pricing applies automatically afterward.</p></div>
     <div className="mb-8 rounded-xl bg-[#bffa30]/20 border border-[#bffa30] p-4 text-sm">
-      <strong>{selectedOrg?.org_name}</strong>: {selectedOrg?.job_post_credits || 0} job credit(s) remaining{discount ? ` · ${discount}% member discount after credits` : " · Public pricing applies"}.
+      <strong>{selectedOrg?.org_name}</strong>: {selectedOrg?.job_post_credits || 0} job credit(s) remaining{discount ? ` · ${discount}% member discount` : " · Public pricing applies"}.
     </div>
     <div className="mb-6"><label className="block text-sm font-medium mb-2">Select Organization</label><select value={orgId} onChange={e => setOrgId(e.target.value)} className="border rounded-lg px-3 py-2 w-full">{orgs.map(o => <option key={o.id} value={o.id}>{o.org_name}</option>)}</select></div>
 
@@ -67,9 +63,19 @@ export default function JobProducts() {
       </div>
     )}
 
-    <div className="grid md:grid-cols-2 gap-6">{PRODUCTS.map(p => {
+    <div className="grid md:grid-cols-2 gap-6">{products.map(p => {
       const memberPrice = Math.round(p.price * (1 - discount / 100) * 100) / 100;
-      return <div key={p.stripe_id} className="border rounded-2xl p-6 flex flex-col"><h3 className="text-lg font-semibold">{p.title}</h3><div className="my-4"><span className="text-3xl font-bold">${p.price}</span>{discount > 0 && <p className="text-sm text-green-700 mt-1">Member price after credits: ${memberPrice.toFixed(2)} ({discount}% off)</p>}</div><ul className="space-y-2 mb-6 flex-1">{p.features.map(f => <li key={f} className="flex gap-2 text-sm"><Check className="w-4 h-4 text-green-600 shrink-0" />{f}</li>)}</ul><Button onClick={() => handleCheckout(p.stripe_id)} disabled={!!checkingOut} className="w-full">{checkingOut === p.stripe_id && <Loader2 className="w-4 h-4 animate-spin mr-2" />}Buy {selectedOrg?.job_post_credits > 0 ? "More " : ""}Credits — ${p.price}</Button></div>;
+      return <div key={p.id} className="border rounded-2xl p-6 flex flex-col">
+        <h3 className="text-lg font-semibold">{p.title}</h3>
+        {p.description && <p className="text-sm text-black/50 mt-1">{p.description}</p>}
+        <div className="my-4">
+          <span className="text-3xl font-bold">${p.price}</span>
+          <span className="text-sm text-black/40"> / {p.duration_days} days</span>
+          {discount > 0 && <p className="text-sm text-green-700 mt-1">Member price: ${memberPrice.toFixed(2)} ({discount}% off)</p>}
+        </div>
+        <ul className="space-y-2 mb-6 flex-1">{(p.features || []).map(f => <li key={f} className="flex gap-2 text-sm"><Check className="w-4 h-4 text-green-600 shrink-0" />{f}</li>)}</ul>
+        <Button onClick={() => handleCheckout(p.id)} className="w-full">Buy {selectedOrg?.job_post_credits > 0 ? "More " : ""}— ${discount > 0 ? memberPrice.toFixed(2) : p.price}</Button>
+      </div>;
     })}</div>
     <div className="mt-8 text-center"><Link to={`/OrgMembershipUpgrade?org_id=${orgId}`} className="text-sm font-semibold text-[#144fd9] hover:underline">Compare memberships with included jobs and Careers Page Sync</Link></div>
   </div>;
