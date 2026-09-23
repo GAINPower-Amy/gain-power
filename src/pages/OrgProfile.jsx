@@ -118,16 +118,17 @@ export default function OrgProfile() {
   const { data: org, isLoading } = useQuery({
     queryKey: ["org", slug, orgId],
     queryFn: async () => {
-      // Try slug first, fallback to id — via the public pipe (works for logged-out visitors)
+      // Try slug first, fallback to id — via the public pipe (works for logged-out visitors).
+      // publicList can rate-limit (429) or error; swallow those so the direct-SDK fallback below still runs.
       let orgs = [];
       if (slug && slug !== "OrgProfile") {
-        orgs = await publicList("Organization", { slug });
+        orgs = await publicList("Organization", { slug }).catch(() => []) || [];
         if (orgs.length === 0) {
-          orgs = await publicList("Organization", { id: slug });
+          orgs = await publicList("Organization", { id: slug }).catch(() => []) || [];
         }
       }
       if (orgs.length === 0 && orgId) {
-        orgs = await publicList("Organization", { id: orgId });
+        orgs = await publicList("Organization", { id: orgId }).catch(() => []) || [];
       }
       // Fallback for owners/admins previewing non-approved orgs (RLS allows their own records)
       if (orgs.length === 0) {
