@@ -1047,6 +1047,29 @@
       ],
       "type": "string"
     },
+    "hgl_portfolio": {
+      "type": "boolean",
+      "default": false,
+      "description": "Admin-confirmed listing in the Higher Ground Labs portfolio; an attribution badge, not GAIN verification or sponsorship.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "hgl_profile_url": {
+      "type": "string",
+      "description": "Source Higher Ground Labs portfolio profile for the attribution badge.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "pricing_models": {
       "description": "How the organization charges for services",
       "items": {
