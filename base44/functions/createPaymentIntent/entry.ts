@@ -45,7 +45,11 @@ Deno.serve(async (req) => {
     if (!product || !product.is_active) return Response.json({ error: 'Product is not available' }, { status: 404 });
     if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
 
-    const amountCents = Math.round(Number(product.price) * 100);
+    // Active-membership orgs get their standard job discount, mirroring the legacy stripeCheckout logic.
+    const membershipActive = org.membership_plan && org.membership_plan !== 'none' &&
+      (!org.membership_expires_at || new Date(org.membership_expires_at).getTime() > Date.now());
+    const discountPct = membershipActive ? Math.max(0, Math.min(30, Number(org.job_discount_pct || 0))) : 0;
+    const amountCents = Math.round(Number(product.price) * 100 * (1 - discountPct / 100));
     if (!Number.isFinite(amountCents) || amountCents < 50) {
       return Response.json({ error: 'Invalid product price' }, { status: 400 });
     }
@@ -60,12 +64,16 @@ Deno.serve(async (req) => {
         product_title: product.title,
         gain_id: identity?.gain_id || '',
         user_email: user.email,
+        member_discount_pct: String(discountPct),
       },
     });
 
     return Response.json({
       client_secret: paymentIntent.client_secret,
       payment_intent_id: paymentIntent.id,
+      list_amount_cents: Math.round(Number(product.price) * 100),
+      charged_amount_cents: amountCents,
+      member_discount_pct: discountPct,
     });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
