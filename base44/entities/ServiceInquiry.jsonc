@@ -1,40 +1,28 @@
 {
   "name": "ServiceInquiry",
-  "type": "object",
   "properties": {
     "description": {
-      "type": "string",
       "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
-    "service_id": {
+      "maxLength": 1000,
       "type": "string"
     },
-    "org_id": {
-      "type": "string"
-    },
-    "sender_email": {
-      "type": "string"
-    },
-    "sender_name": {
+    "inquiry_type": {
+      "default": "general",
+      "description": "Structured request type, so providers and admins can distinguish a quote/pricing ask from a reference check or general contact.",
+      "enum": [
+        "quote_request",
+        "pricing_request",
+        "reference_check",
+        "general"
+      ],
       "type": "string"
     },
     "message": {
       "type": "string"
     },
-    "status": {
-      "type": "string",
-      "enum": [
-        "unread",
-        "read",
-        "replied"
-      ],
-      "default": "unread"
-    },
     "notified_at": {
-      "type": "string",
-      "format": "date-time",
       "description": "Internal idempotency marker for the service inquiry notification automation",
+      "format": "date-time",
       "rls": {
         "read": {
           "$or": [
@@ -53,7 +41,29 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "org_id": {
+      "type": "string"
+    },
+    "sender_email": {
+      "type": "string"
+    },
+    "sender_name": {
+      "type": "string"
+    },
+    "service_id": {
+      "type": "string"
+    },
+    "status": {
+      "default": "unread",
+      "enum": [
+        "unread",
+        "read",
+        "replied"
+      ],
+      "type": "string"
     }
   },
   "required": [
@@ -72,6 +82,11 @@
           "data.sender_email": "{{user.email}}"
         }
       ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -99,11 +114,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
