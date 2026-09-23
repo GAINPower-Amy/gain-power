@@ -5,6 +5,7 @@ import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Save } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
+import MarkdownToolbar from "@/components/shared/MarkdownToolbar";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import ImageUploadField from "@/components/shared/ImageUploadField";
 import { Link } from "react-router-dom";
@@ -247,6 +248,7 @@ export default function OrgEdit() {
     setSaving(false);
   };
 
+  const aboutRef = React.useRef(null);
   const updateField = (field, value) => setForm({ ...form, [field]: value });
 
   // Show loading spinner while auth is checking
@@ -375,7 +377,8 @@ export default function OrgEdit() {
                 onInsert={(text) => updateField("about", text)}
               />
             </div>
-            <Textarea value={form.about} onChange={(e) => updateField("about", e.target.value)} rows={6} className="rounded-lg" />
+            <MarkdownToolbar textareaRef={aboutRef} onInsert={(text) => updateField("about", text)} />
+            <Textarea ref={aboutRef} value={form.about} onChange={(e) => updateField("about", e.target.value)} rows={6} className="rounded-t-none rounded-lg" />
           </div>
         </div>
 
