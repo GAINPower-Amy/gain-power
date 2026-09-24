@@ -126,18 +126,30 @@ export default function ServicesHub() {
     enabled: technologyIds.length > 0,
   });
 
+  // Tech vendor orgs — used directly as providers since TechnologyProduct records are not yet populated
+  const { data: techVendorOrgs = [] } = useQuery({
+    queryKey: ["marketplace-tech-vendor-orgs"],
+    queryFn: () => base44.entities.Organization.filter({ org_type: "tech_data_vendor", status: "approved" }, "org_name", 500),
+  });
+
+  const trustOrgIds = useMemo(() => {
+    if (mode === "organization") return organizationIds;
+    if (mode === "technology_product") return techVendorOrgs.map(o => o.id);
+    return [];
+  }, [mode, organizationIds, techVendorOrgs]);
+
   const { data: trustSignals = {} } = useQuery({
-    queryKey: ["marketplace-trust-signals", organizationIds.join("|")],
+    queryKey: ["marketplace-trust-signals", mode, trustOrgIds.join("|")],
     queryFn: async () => {
-      if (!organizationIds.length) return {};
+      if (!trustOrgIds.length) return {};
       const merged = {};
-      for (let i = 0; i < organizationIds.length; i += 200) {
-        const response = await base44.functions.invoke("getMarketplaceTrustSignals", { org_ids: organizationIds.slice(i, i + 200) });
+      for (let i = 0; i < trustOrgIds.length; i += 200) {
+        const response = await base44.functions.invoke("getMarketplaceTrustSignals", { org_ids: trustOrgIds.slice(i, i + 200) });
         Object.assign(merged, response?.data?.signals || {});
       }
       return merged;
     },
-    enabled: mode === "organization" && organizationIds.length > 0,
+    enabled: (mode === "organization" || mode === "technology_product") && trustOrgIds.length > 0,
   });
 
   const { data: people = [] } = useQuery({
@@ -177,6 +189,26 @@ export default function ServicesHub() {
   const serviceTags = service => [...(service.capability_tag_slugs || []), ...(service.marketplace_tag_slugs || [])];
 
   const providers = useMemo(() => {
+    // Technology & Tools mode: tech vendor Organizations are the providers directly,
+    // since TechnologyProduct/ProviderService records are not yet populated.
+    if (mode === "technology_product") {
+      return techVendorOrgs.map((org) => ({
+        key: org.id,
+        provider: org,
+        services: [{
+          id: `${org.id}-tech`,
+          provider_type: "technology_product",
+          technology_product_id: org.id,
+          provider_name: org.org_name,
+          title: org.tagline || org.org_name,
+          description: org.about || "",
+          availability_status: org.availability_status || "",
+          service_category_slug: "",
+          capability_tag_slugs: [],
+          marketplace_tag_slugs: [],
+        }],
+      }));
+    }
     const grouped = new Map();
     services
       .filter((service) => service.provider_type === mode)
@@ -195,13 +227,13 @@ export default function ServicesHub() {
       const provider = mode === "organization" ? orgMap.get(key) : mode === "individual" ? peopleMap.get(key) : techMap.get(key);
       return { key, provider, services: providerServices };
     }).filter(({ provider }) => !!provider);
-  }, [services, mode, orgMap, peopleMap, techMap]);
+  }, [services, mode, orgMap, peopleMap, techMap, techVendorOrgs]);
 
   const filteredProviders = useMemo(() => {
     const q = search.trim().toLowerCase();
     return providers.map((entry) => {
       let matchingServices = entry.services;
-      if (mode === "organization") {
+      if (mode === "organization" || mode === "technology_product") {
         const org = entry.provider;
         const geographyHaystack = [
           org.primary_location,
@@ -241,8 +273,8 @@ export default function ServicesHub() {
       return { ...entry, matchingServices };
     }).filter((entry) => entry.matchingServices.length > 0)
       .sort((a, b) => {
-        const aTrust = mode === "organization" ? trustSignals[a.key] || {} : {};
-        const bTrust = mode === "organization" ? trustSignals[b.key] || {} : {};
+        const aTrust = (mode === "organization" || mode === "technology_product") ? trustSignals[a.key] || {} : {};
+        const bTrust = (mode === "organization" || mode === "technology_product") ? trustSignals[b.key] || {} : {};
         if (sortBy === "recommended") return (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0) || (bTrust.verified_count || 0) - (aTrust.verified_count || 0);
         if (sortBy === "verified") return (bTrust.verified_count || 0) - (aTrust.verified_count || 0) || (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0);
         if (sortBy === "repeat") return (bTrust.repeat_relationship_count || 0) - (aTrust.repeat_relationship_count || 0) || (bTrust.recommendation_count || 0) - (aTrust.recommendation_count || 0);
@@ -251,12 +283,12 @@ export default function ServicesHub() {
           const bAccepting = b.matchingServices.some(service => service.availability_status === "accepting") ? 1 : 0;
           if (aAccepting !== bAccepting) return bAccepting - aAccepting;
         }
-        if (sortBy === "recently_confirmed" && mode === "organization") {
+        if (sortBy === "recently_confirmed" && (mode === "organization" || mode === "technology_product")) {
           const aTime = a.provider.marketplace_last_confirmed_at ? new Date(a.provider.marketplace_last_confirmed_at).getTime() : 0;
           const bTime = b.provider.marketplace_last_confirmed_at ? new Date(b.provider.marketplace_last_confirmed_at).getTime() : 0;
           if (aTime !== bTime) return bTime - aTime;
         }
-        if (sortBy === "recently_updated" && mode === "organization") {
+        if (sortBy === "recently_updated" && (mode === "organization" || mode === "technology_product")) {
           const aTime = a.provider.marketplace_last_updated_at ? new Date(a.provider.marketplace_last_updated_at).getTime() : 0;
           const bTime = b.provider.marketplace_last_updated_at ? new Date(b.provider.marketplace_last_updated_at).getTime() : 0;
           if (aTime !== bTime) return bTime - aTime;
@@ -324,19 +356,27 @@ export default function ServicesHub() {
         exclusiveFocus: false,
       };
     }
-    const product = entry.provider;
+    // Technology & Tools: provider is a tech_data_vendor Organization
+    const org = entry.provider;
     return {
-      name: product.name || product.product_name,
-      subtitle: product.tagline || product.description,
-      image: product.logo || product.logo_url,
-      location: null,
-      verified: !!product.is_verified,
-      profileUrl: product.id ? `/TechnologyProductDetail?id=${product.id}` : "#",
-      website: product.website || product.website_url,
-      vendor: { id: product.id, org_name: product.name || product.product_name },
-      ownership: [],
-      marketPosition: "",
-      exclusiveFocus: false,
+      name: org.org_name,
+      subtitle: org.tagline,
+      image: org.logo,
+      location: org.primary_location,
+      verified: org.is_verified || org.verification_status === "verified",
+      profileUrl: `/org/${org.slug || org.id}`,
+      website: org.website,
+      vendor: org,
+      ownership: [
+        org.women_owned && "Women-Owned",
+        org.veteran_owned && "Veteran-Owned",
+        org.black_owned && "Black-Owned",
+        org.latino_owned && "Latino-Owned",
+        org.aapi_owned && "AAPI-Owned",
+        org.lgbtq_owned && "LGBTQ+-Owned",
+      ].filter(Boolean),
+      marketPosition: PROVIDER_POSITION_LABELS[org.provider_market_position] || "",
+      exclusiveFocus: !!org.progressive_clients_only,
     };
   };
 
