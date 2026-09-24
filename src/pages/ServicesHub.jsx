@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import RequestIntroDialog from "@/components/directory/RequestIntroDialog";
 import RFPRequestDialog from "@/components/directory/RFPRequestDialog";
-import MarketplaceTagPicker from "@/components/marketplace/MarketplaceTagPicker";
 import ProviderCard from "@/components/marketplace/ProviderCard";
 
 
@@ -60,6 +59,7 @@ export default function ServicesHub() {
   const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
   const [sortBy, setSortBy] = useState("relevance");
   const [cardView, setCardView] = useState("compact");
+  const [advancedOpen, setAdvancedOpen] = useState(false);
 
   const { data: shortlist = { organization_ids: [], technology_product_ids: [] }, refetch: refetchShortlist } = useQuery({
     queryKey: ["my-marketplace-shortlist"],
@@ -390,7 +390,7 @@ export default function ServicesHub() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-8 md:py-10">
         <div className="bg-[#fbf7f1] border border-[#ded8cf] rounded-[22px] p-4 md:p-5 shadow-sm mb-7">
-          <div className="grid grid-cols-1 lg:grid-cols-[1.2fr_240px_260px_210px] gap-3">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr_1fr_180px] gap-3">
             <div className="relative">
               <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
               <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder={`Search ${activeModeLabel.toLowerCase()} by service or expertise...`} className="w-full h-[50px] pl-11 pr-4 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30" />
@@ -398,10 +398,7 @@ export default function ServicesHub() {
             <select
               aria-label="Marketplace category"
               value={topCategory}
-              onChange={(e) => {
-                setTopCategory(e.target.value);
-                setServiceFamily("");
-              }}
+              onChange={(e) => { setTopCategory(e.target.value); setServiceFamily(""); }}
               className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
             >
               <option value="">All categories</option>
@@ -409,16 +406,17 @@ export default function ServicesHub() {
                 .filter((item) => !item.applies_to || item.applies_to.includes(mode))
                 .map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
             </select>
-            <select
-              aria-label="Service family"
-              value={serviceFamily}
-              onChange={(e) => setServiceFamily(e.target.value)}
-              disabled={!topCategory}
-              className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none disabled:bg-black/[0.03] disabled:text-black/35"
-            >
-              <option value="">{topCategory ? "All service families" : "Choose a category first"}</option>
-              {visibleServiceFamilies.map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
-            </select>
+            {topCategory && (
+              <select
+                aria-label="Service family"
+                value={serviceFamily}
+                onChange={(e) => setServiceFamily(e.target.value)}
+                className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
+              >
+                <option value="">All service families</option>
+                {visibleServiceFamilies.map((item) => <option key={item.id} value={item.slug}>{item.name}</option>)}
+              </select>
+            )}
             <select value={availability} onChange={(e) => setAvailability(e.target.value)} className="h-[50px] rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none">
               <option value="">Any availability</option>
               <option value="accepting">Accepting clients</option>
@@ -426,76 +424,73 @@ export default function ServicesHub() {
             </select>
           </div>
           {mode === "organization" && (
-            <div className="mt-5 pt-5 border-t border-[#ded8cf]">
-              <div className="mb-3">
-                <p className="text-xs font-semibold uppercase tracking-[0.12em] text-black/40">Provider details</p>
-                <p className="text-xs text-black/45 mt-1">These filters describe the provider—not the services taxonomy.</p>
-              </div>
-              <div className="grid grid-cols-1 lg:grid-cols-[280px_280px_1fr] gap-4">
-                <div>
-                  <label htmlFor="marketplace-geography" className="text-xs font-semibold text-black/60">Location or geography</label>
-                  <div className="relative mt-2">
-                    <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
-                    <input
-                      id="marketplace-geography"
-                      value={geography}
-                      onChange={(e) => setGeography(e.target.value)}
-                      placeholder="City, state, region, national, or remote"
-                      className="w-full h-11 pl-10 pr-3 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30"
-                    />
+            <div className="mt-3">
+              <button
+                type="button"
+                onClick={() => setAdvancedOpen(!advancedOpen)}
+                className="inline-flex items-center gap-1.5 text-xs font-semibold text-black/55 hover:text-black"
+              >
+                <SlidersHorizontal className="w-3.5 h-3.5" />
+                {advancedOpen ? "Hide" : "Show"} advanced filters
+                {(geography || providerMarketPosition || selectedOwnership.length > 0 || exclusiveOnly) && <span className="ml-1 inline-flex items-center justify-center w-4 h-4 rounded-full bg-[#144fd9] text-white text-[10px] font-bold">{[geography, providerMarketPosition, ...selectedOwnership, exclusiveOnly].filter(Boolean).length}</span>}
+              </button>
+              {advancedOpen && (
+                <div className="mt-3 pt-3 border-t border-[#ded8cf] grid grid-cols-1 lg:grid-cols-3 gap-4">
+                  <div>
+                    <label htmlFor="marketplace-geography" className="text-xs font-semibold text-black/60">Location</label>
+                    <div className="relative mt-2">
+                      <MapPin className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
+                      <input
+                        id="marketplace-geography"
+                        value={geography}
+                        onChange={(e) => setGeography(e.target.value)}
+                        placeholder="City, state, region, or remote"
+                        className="w-full h-11 pl-10 pr-3 rounded-xl bg-white border border-[#d8d1c7] text-sm focus:outline-none focus:border-black/30"
+                      />
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <label htmlFor="provider-market-position" className="text-xs font-semibold text-black/60">Provider market position</label>
-                  <select
-                    id="provider-market-position"
-                    value={providerMarketPosition}
-                    onChange={(e) => setProviderMarketPosition(e.target.value)}
-                    className="w-full h-11 mt-2 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
-                  >
-                    <option value="">All provider types</option>
-                    <option value="politically_specialized">Politically specialized</option>
-                    <option value="politically_experienced">Politically experienced</option>
-                    <option value="general_market_supplier">General-market supplier</option>
-                  </select>
-                </div>
-                <div>
-                  <p className="text-xs font-semibold text-black/60">Ownership <span className="font-normal text-black/40">(match any selected)</span></p>
-                  <div className="flex flex-wrap gap-2 mt-2">
-                    {OWNERSHIP_FILTERS.map((item) => {
-                      const active = selectedOwnership.includes(item.field);
-                      return (
-                        <button
-                          key={item.field}
-                          type="button"
-                          aria-pressed={active}
-                          onClick={() => setSelectedOwnership(active
-                            ? selectedOwnership.filter((field) => field !== item.field)
-                            : [...selectedOwnership, item.field])}
-                          className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${active ? "bg-black text-white border-black" : "bg-white text-black/55 border-[#d8d1c7] hover:border-black/30"}`}
-                        >
-                          {item.label}
-                        </button>
-                      );
-                    })}
+                  <div>
+                    <label htmlFor="provider-market-position" className="text-xs font-semibold text-black/60">Provider type</label>
+                    <select
+                      id="provider-market-position"
+                      value={providerMarketPosition}
+                      onChange={(e) => setProviderMarketPosition(e.target.value)}
+                      className="w-full h-11 mt-2 rounded-xl bg-white border border-[#d8d1c7] px-3 text-sm focus:outline-none"
+                    >
+                      <option value="">All provider types</option>
+                      <option value="politically_specialized">Politically specialized</option>
+                      <option value="politically_experienced">Politically experienced</option>
+                      <option value="general_market_supplier">General-market supplier</option>
+                    </select>
                   </div>
+                  <div>
+                    <p className="text-xs font-semibold text-black/60">Ownership <span className="font-normal text-black/40">(match any)</span></p>
+                    <div className="flex flex-wrap gap-2 mt-2">
+                      {OWNERSHIP_FILTERS.map((item) => {
+                        const active = selectedOwnership.includes(item.field);
+                        return (
+                          <button
+                            key={item.field}
+                            type="button"
+                            aria-pressed={active}
+                            onClick={() => setSelectedOwnership(active ? selectedOwnership.filter((field) => field !== item.field) : [...selectedOwnership, item.field])}
+                            className={`rounded-full border px-3 py-2 text-xs font-semibold transition-all ${active ? "bg-black text-white border-black" : "bg-white text-black/55 border-[#d8d1c7] hover:border-black/30"}`}
+                          >
+                            {item.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                  <label className="lg:col-span-3 flex items-start gap-2.5 rounded-xl bg-[#eef3ff] border border-[#d8e3ff] px-3.5 py-3 text-sm text-[#123b9f] cursor-pointer">
+                    <input type="checkbox" checked={exclusiveOnly} onChange={(e) => setExclusiveOnly(e.target.checked)} className="mt-0.5 accent-[#144fd9]" />
+                    <span><strong>Exclusive Democratic &amp; progressive focus</strong><span className="block text-xs font-normal text-[#123b9f]/70 mt-0.5">Only show firms that report working exclusively with Democratic and progressive campaigns and organizations.</span></span>
+                  </label>
                 </div>
-              </div>
-              <label className="flex items-start gap-2.5 mt-4 rounded-xl bg-[#eef3ff] border border-[#d8e3ff] px-3.5 py-3 text-sm text-[#123b9f] cursor-pointer">
-                <input type="checkbox" checked={exclusiveOnly} onChange={(e) => setExclusiveOnly(e.target.checked)} className="mt-0.5 accent-[#144fd9]" />
-                <span><strong>Exclusive Democratic &amp; progressive focus</strong><span className="block text-xs font-normal text-[#123b9f]/70 mt-0.5">Only show firms that report working exclusively with Democratic and progressive campaigns and organizations.</span></span>
-              </label>
+              )}
             </div>
           )}
-          {availableTags.length > 0 && <div className="mt-4"><MarketplaceTagPicker
-            label="Refine by capability or expertise"
-            helpText="Only tags currently attached to active marketplace services are shown."
-            tags={availableTags}
-            selected={selectedTags}
-            onChange={setSelectedTags}
-            maxVisible={24}
-          /></div>}
-          {(search || topCategory || serviceFamily || availability || geography || providerMarketPosition || selectedOwnership.length > 0 || exclusiveOnly || selectedTags.length > 0) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
+          {(search || topCategory || serviceFamily || availability || geography || providerMarketPosition || selectedOwnership.length > 0 || exclusiveOnly) && <button onClick={clearFilters} className="text-xs font-semibold text-black/45 hover:text-black mt-3 inline-flex items-center gap-1"><SlidersHorizontal className="w-3.5 h-3.5" /> Clear filters</button>}
         </div>
 
         <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-5">
