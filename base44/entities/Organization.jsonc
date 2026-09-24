@@ -84,6 +84,11 @@
       ],
       "type": "string"
     },
+    "bundles_contributions": {
+      "default": false,
+      "description": "Does this org bundle campaign contributions from others?",
+      "type": "boolean"
+    },
     "careers_feed_job_count": {
       "default": 0,
       "description": "Number of jobs attributable to this feed at last sync",
@@ -674,6 +679,11 @@
         "type": "string"
       },
       "type": "array"
+    },
+    "issues_voter_guides": {
+      "default": false,
+      "description": "Does this org publish voter guides?",
+      "type": "boolean"
     },
     "job_credits_granted": {
       "default": 0,
@@ -1430,6 +1440,16 @@
     },
     "team_size": {
       "description": "Team size at peak of election cycle (solo=1, small=2-10, medium=11-25, large=26+)",
+      "enum": [
+        "solo",
+        "small",
+        "medium",
+        "large"
+      ],
+      "type": "string"
+    },
+    "team_size_typical": {
+      "description": "Team size in a typical, non-election-cycle year (solo=1, small=2-10, medium=11-25, large=26+). Contrast with team_size, which reflects peak-of-cycle size.",
       "enum": [
         "solo",
         "small",
