@@ -2,11 +2,6 @@
   "name": "Advertisement",
   "type": "object",
   "properties": {
-    "description": {
-      "type": "string",
-      "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
     "title": {
       "type": "string",
       "description": "Internal name for the ad campaign"
@@ -29,7 +24,10 @@
         "activity_feed",
         "directory_sidebar",
         "article_inline",
-        "global_bottom"
+        "global_bottom",
+        "home_sidebar",
+        "jobs_sidebar",
+        "resources_sidebar"
       ],
       "default": "activity_feed"
     },
@@ -40,7 +38,60 @@
     },
     "is_active": {
       "type": "boolean",
-      "default": true
+      "default": false,
+      "description": "Admin-activated display toggle. Field-level write RLS: only admins can activate.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected",
+        "expired"
+      ],
+      "default": "pending",
+      "description": "Approval lifecycle. Self-serve purchases enter as pending; admin approves before display. Field-level write RLS: only admins can change.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "starts_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the ad run begins"
+    },
+    "ends_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the ad run ends"
+    },
+    "price_paid": {
+      "type": "number",
+      "default": 0,
+      "description": "Amount paid for this ad run, in cents"
+    },
+    "purchaser_email": {
+      "type": "string",
+      "description": "Email of the user who purchased this ad slot"
+    },
+    "purchaser_org_id": {
+      "type": "string",
+      "description": "Organization ID associated with the purchase, if any"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "description": "Stripe checkout session ID for payment reconciliation"
     },
     "impressions": {
       "type": "number",
@@ -65,9 +116,16 @@
     },
     "read": true,
     "update": {
-      "user_condition": {
-        "role": "admin"
-      }
+      "$or": [
+        {
+          "data.purchaser_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "delete": {
       "user_condition": {

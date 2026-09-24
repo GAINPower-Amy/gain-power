@@ -12,6 +12,7 @@ import ShareStoryCTA from '@/components/home/ShareStoryCTA';
 import ThoughtLeadershipFeed from '@/components/home/ThoughtLeadershipFeed';
 import NewsletterFeed from '@/components/home/NewsletterFeed';
 import Walkthrough from '@/components/shared/Walkthrough';
+import AdBanner from '@/components/shared/AdBanner';
 import OnboardingWizard from '@/components/onboarding/OnboardingWizard';
 import ForYouSection from '@/components/home/ForYouSection';
 import SuggestedConnections from '@/components/home/SuggestedConnections';
@@ -297,6 +298,10 @@ export default function Home() {
 
       {/* PLATFORM STATS */}
       <PlatformStats />
+
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
+        <AdBanner placement="home_sidebar" className="h-32 md:h-40" />
+      </div>
 
       {/* JOBS & EVENTS — Tier 1, kept high on the page */}
       <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">

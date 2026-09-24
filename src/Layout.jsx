@@ -5,6 +5,7 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import ThemeToggle from "@/components/shared/ThemeToggle";
+import AdBanner from "@/components/shared/AdBanner";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
@@ -69,7 +70,8 @@ const NAV_ITEMS = [
       { label: "Pricing & Plans", path: "/pricing" },
       { label: "Help Center", path: "/Help" },
       { label: "Contact Us", path: "/contact" },
-      { label: "Pitch Deck", path: "/deck" }
+      { label: "Pitch Deck", path: "/deck" },
+      { label: "Advertise on GAIN", path: "/AdvertiseWithGAIN" }
     ]
   }
 ];
@@ -588,6 +590,10 @@ export default function Layout({ children, currentPageName }) {
           children
         )}
       </main>
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+        <AdBanner placement="global_bottom" className="h-24 md:h-28" />
+      </div>
 
       <AIChatWidget />
       <FeedbackWidget />

@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Building2, BriefcaseBusiness, ArrowRight, Search } from "lucide-react";
+import AdBanner from "@/components/shared/AdBanner";
 
 const directoryCards = [
   {
@@ -68,6 +69,10 @@ export default function Directory() {
           <Link to="/jobs" className="inline-flex items-center gap-2 mt-6 font-bold text-sm">
             Browse jobs <ArrowRight className="w-4 h-4" />
           </Link>
+        </div>
+
+        <div className="mt-8">
+          <AdBanner placement="directory_sidebar" className="h-32 md:h-40" />
         </div>
       </section>
     </div>

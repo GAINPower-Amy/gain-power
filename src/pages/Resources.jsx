@@ -6,6 +6,7 @@ import { BookOpen, GraduationCap, Play, Clock, ArrowRight, User, Calendar, Exter
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { publicList } from "@/lib/publicContent";
+import AdBanner from "@/components/shared/AdBanner";
 
 const TABS = [
   { key: "career-advice", label: "Career Advice", icon: BookOpen },
@@ -339,13 +340,17 @@ export default function Resources() {
                 <Link to="/Events">
                   <Button variant="outline" className="rounded-full text-sm">
                     Browse all events <ArrowRight className="w-4 h-4 ml-1" />
-                  </Button>
-                </Link>
-              </div>
-            )}
-          </div>
-        )}
-      </div>
-    </div>
-  );
-}
+                    </Button>
+                    </Link>
+                    </div>
+                    )}
+                    </div>
+                    )}
+                    </div>
+
+                    <div className="max-w-7xl mx-auto px-4 py-6">
+                    <AdBanner placement="resources_sidebar" className="h-32" />
+                    </div>
+                    </div>
+                    );
+                    }

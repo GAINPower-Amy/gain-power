@@ -305,6 +305,30 @@ Deno.serve(async (req) => {
 
         console.log(`Gig order created: ${gig_title} for ${buyer_email} from ${seller_email}`);
         await sendReceipt(buyer_email, `Payment Receipt: ${gig_title}`, gig_title, session.amount_total, session.id, [{ label: 'Seller', value: seller_name }, { label: 'Package', value: package_name }], `Thank you for your order! Your gig is now in progress. The seller has been notified.`);
+      } else if (session.metadata?.type === 'ad_placement') {
+        const { placement, purchaser_email, title, partner_name, image_url, link_url, purchaser_org_id } = session.metadata;
+        const now = new Date();
+        const endsAt = new Date(now.getTime() + 30 * 86400000);
+        await base44.asServiceRole.entities.Advertisement.create({
+          title,
+          partner_name: partner_name || '',
+          image_url,
+          link_url,
+          placement,
+          weight: 1,
+          is_active: false,
+          status: 'pending',
+          starts_at: now.toISOString(),
+          ends_at: endsAt.toISOString(),
+          price_paid: session.amount_total || 0,
+          purchaser_email: purchaser_email || customerEmail || '',
+          purchaser_org_id: purchaser_org_id || '',
+          stripe_session_id: session.id,
+          impressions: 0,
+          clicks: 0
+        });
+        console.log(`Ad placement (${placement}) purchased by ${purchaser_email} — pending approval`);
+        await sendReceipt(purchaser_email || customerEmail, `Payment Receipt: GAIN Power Ad — ${title}`, `Sponsored Ad: ${title}`, session.amount_total, session.id, [{ label: 'Placement', value: placement }, { label: 'Run Length', value: '30 days' }], `Thank you for your purchase! Your ad has been submitted for review and will go live once approved by GAIN Power staff (typically 1–2 business days).`);
       }
     }
 

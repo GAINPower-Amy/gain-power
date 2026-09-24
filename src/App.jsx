@@ -55,6 +55,7 @@ import CheckoutSuccess from './pages/CheckoutSuccess';
 import OrgJobDashboard from './pages/OrgJobDashboard';
 import OrgMembershipUpgrade from './pages/OrgMembershipUpgrade';
 import RateSheet from './pages/RateSheet';
+import AdvertiseWithGAIN from './pages/AdvertiseWithGAIN';
 import WhyListYourOrg from './pages/WhyListYourOrg';
 import JobApplications from './pages/JobApplications';
 import Posts from './pages/Posts';
@@ -366,6 +367,7 @@ const AuthenticatedApp = () => {
         <Route path="/employer-services" element={<LayoutWrapper currentPageName="ProgramMPX">{Pages.ProgramMPX ? <Pages.ProgramMPX /> : <div>Loading...</div>}</LayoutWrapper>} />
         <Route path="/RateSheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
         <Route path="/rate-sheet" element={<LayoutWrapper currentPageName="RateSheet"><RateSheet /></LayoutWrapper>} />
+        <Route path="/AdvertiseWithGAIN" element={<LayoutWrapper currentPageName="AdvertiseWithGAIN"><AdvertiseWithGAIN /></LayoutWrapper>} />
         <Route path="/VideoHub" element={
           <LayoutWrapper currentPageName="VideoHub">
             <VideoHub />

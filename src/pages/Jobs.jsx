@@ -11,6 +11,7 @@ import { publicList } from "@/lib/publicContent";
 import JobAlertModal from "../components/jobs/JobAlertModal";
 import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
 import { Bell, X } from "lucide-react";
+import AdBanner from "@/components/shared/AdBanner";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -489,6 +490,10 @@ export default function Jobs() {
             </div>
           )}
         </div>
+      </div>
+
+      <div className="max-w-7xl mx-auto px-4 py-6">
+        <AdBanner placement="jobs_sidebar" className="h-32" />
       </div>
 
       <JobAlertModal 
