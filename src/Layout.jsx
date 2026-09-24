@@ -39,7 +39,7 @@ const NAV_ITEMS = [
       { label: "Nonprofits & Political Groups", path: "/DirectoryNonprofits" },
       { label: "Firms & Freelancers", path: "/DirectoryConsultants" },
       { label: "Services Marketplace", path: "/ServicesHub" },
-      { label: "GAIN Standard Solicitations", path: "/standard-solicitations" }
+      { label: "GAIN Standard RFPs", path: "/standard-solicitations" }
     ]
   },
   {

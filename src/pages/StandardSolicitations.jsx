@@ -19,9 +19,9 @@ export default function StandardSolicitations() {
     <div>
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <p className="text-xs font-bold uppercase tracking-wider text-black/40">GAIN standards</p>
-        <h1 className="text-3xl sm:text-4xl font-black mt-2">Open standard solicitations</h1>
+        <h1 className="text-3xl sm:text-4xl font-black mt-2">Open standard RFPs</h1>
         <p className="text-black/60 mt-3 max-w-3xl">
-          Solicitations posted from a GAIN standard use the same scope, questions and scoring rubric every time.
+          RFPs posted from a GAIN standard use the same scope, questions, and scoring rubric every time.
           That means your standing answers come pre-filled, and you can see exactly how you'll be judged before
           you respond.
         </p>
@@ -41,13 +41,13 @@ export default function StandardSolicitations() {
         {!isLoading && standard.length === 0 && (
           <Card className="mt-10">
             <CardContent className="py-12 text-center">
-              <p className="font-semibold">No standard solicitations are open right now.</p>
+              <p className="font-semibold">No standard RFPs are open right now.</p>
               <p className="text-sm text-black/60 mt-2 max-w-xl mx-auto">
                 Organizations post them from a GAIN standard, so each one comes with a published rubric and the
                 common question set. Check back, or post your own.
               </p>
               <Button asChild className="mt-5">
-                <Link to="/RFPCreate">Post a standard solicitation</Link>
+                <Link to="/RFPCreate">Post a standard RFP</Link>
               </Button>
             </CardContent>
           </Card>
