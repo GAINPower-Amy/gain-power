@@ -166,7 +166,10 @@ export default function AdvertiseWithGAIN() {
               </div>
               <div>
                 <Label className="text-xs font-semibold text-black/60">Banner Image</Label>
-                <div className="mt-1">
+                <p className="text-[11px] text-black/45 mt-0.5">
+                  Recommended: <strong>1200×627px</strong> (landscape, ~1.91:1) for horizontal placements, or <strong>300×600px</strong> (vertical, 1:2) for sidebar placements. Use a high-resolution PNG or JPG under <strong>2&nbsp;MB</strong>. Keep text minimal — banners render small on mobile. Avoid busy backgrounds; bold colors and a clear logo read best.
+                </p>
+                <div className="mt-2">
                   {imageUrl ? (
                     <div className="relative">
                       <img src={imageUrl} alt="Banner preview" className="w-full h-32 object-cover rounded-lg border border-black/10" />
@@ -179,10 +182,10 @@ export default function AdvertiseWithGAIN() {
                       ) : (
                         <>
                           <Upload className="w-6 h-6 text-black/40 mb-1" />
-                          <span className="text-xs text-black/50">Click to upload banner image</span>
+                          <span className="text-xs text-black/50">Click to upload banner image (PNG / JPG, max 2MB)</span>
                         </>
                       )}
-                      <input type="file" accept="image/*" onChange={handleUpload} className="hidden" disabled={uploading} />
+                      <input type="file" accept="image/png,image/jpeg" onChange={handleUpload} className="hidden" disabled={uploading} />
                     </label>
                   )}
                 </div>
