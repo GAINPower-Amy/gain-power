@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
-import { Megaphone, CheckCircle, Upload, ExternalLink, Loader2 } from "lucide-react";
+import { Megaphone, CheckCircle, Upload, ExternalLink, Loader2, BadgeCheck, Building2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -18,6 +18,13 @@ const PLACEMENTS = [
   { id: "resources_sidebar", name: "Resources Sidebar", price: 300, dims: "300×600px (vertical, 1:2)", desc: "Sidebar ad on the resources hub — budget-friendly entry point." }
 ];
 
+// An organization is considered "approved" (auto-eligible for ads) when it has
+// been verified by GAIN staff OR is publicly listed in the directory. Either
+// signal represents a one-time admin approval of the organization itself.
+function isOrgApproved(org) {
+  return !!org && (org.is_verified === true || org.listing_status === "public");
+}
+
 export default function AdvertiseWithGAIN() {
   const [user, setUser] = useState(null);
   const [placement, setPlacement] = useState("home_sidebar");
@@ -28,12 +35,36 @@ export default function AdvertiseWithGAIN() {
   const [uploading, setUploading] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
+  const [orgId, setOrgId] = useState("");
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
     const params = new URLSearchParams(window.location.search);
     if (params.get("success") === "true") setSuccess(true);
   }, []);
+
+  // Load the approved organizations this user manages — ads are associated with
+  // an org so the one-time org approval can carry through to the ad.
+  const { data: orgs = [], isLoading: orgsLoading } = useQuery({
+    queryKey: ["my-orgs-for-ads"],
+    queryFn: async () => {
+      const me = await base44.auth.me();
+      setUser(me);
+      const response = await base44.functions.invoke("getMyOrganizations", {});
+      const managed = response?.data?.organizations || [];
+      return managed
+        .map(item => item.organization)
+        .filter(org => org && org.status === "approved");
+    },
+    enabled: !!user,
+  });
+
+  useEffect(() => {
+    if (!orgId && orgs.length) setOrgId(orgs[0].id);
+  }, [orgs, orgId]);
+
+  const selectedOrg = orgs.find(o => o.id === orgId);
+  const orgApproved = isOrgApproved(selectedOrg);
 
   const uploadFile = async (file) => {
     if (!file) return;
@@ -84,9 +115,10 @@ export default function AdvertiseWithGAIN() {
       const res = await base44.functions.invoke("checkoutAdPlacement", {
         placement,
         title: title.trim(),
-        partner_name: partnerName.trim(),
+        partner_name: partnerName.trim() || selectedOrg?.org_name || "",
         image_url: imageUrl,
-        link_url: linkUrl.trim()
+        link_url: linkUrl.trim(),
+        purchaser_org_id: orgId || ""
       });
       if (res?.data?.url) {
         window.location.href = res.data.url;
@@ -115,7 +147,9 @@ export default function AdvertiseWithGAIN() {
         </div>
         <h1 className="text-3xl font-black mb-3">Payment Received!</h1>
         <p className="text-black/60 text-lg mb-8">
-          Your ad has been submitted for review. Our team will approve it within 1–2 business days, and you'll receive an email confirmation once it goes live. Ads run for 30 days from approval.
+          {orgApproved
+            ? "Your organization is already approved on GAIN Power, so your ad is now live and will run for 30 days."
+            : "Your ad has been submitted for review. Once your organization is verified by GAIN Power staff, your ad will go live automatically — you only need approval once. Ads run for 30 days from approval."}
         </p>
         <div className="flex gap-3 justify-center">
           <Link to="/"><Button variant="outline">Back to Home</Button></Link>
@@ -135,15 +169,65 @@ export default function AdvertiseWithGAIN() {
         </div>
         <h1 className="text-4xl font-black mb-3">Advertise on GAIN Power</h1>
         <p className="text-black/60 text-lg max-w-2xl mx-auto">
-          Reach the pro-democracy workforce. Sponsored banner ads run for 30 days on high-traffic pages across the platform. All ads are reviewed and approved before going live.
+          Reach the pro-democracy workforce. Sponsored banner ads run for 30 days on high-traffic pages across the platform. We approve organizations once — verified orgs skip per-ad review and go live immediately after payment.
         </p>
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-        {/* Left: Placement picker + ad details */}
+        {/* Left: Org + Placement picker */}
         <div className="space-y-6">
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-black/40 mb-3">1. Choose a Placement</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-black/40 mb-3">1. Select Organization</h2>
+            {orgsLoading ? (
+              <div className="flex items-center gap-2 text-sm text-black/40 p-4"><Loader2 className="w-4 h-4 animate-spin" /> Loading your organizations…</div>
+            ) : orgs.length === 0 ? (
+              <div className="p-4 rounded-xl border border-black/10 bg-black/5 text-sm text-black/60">
+                <Building2 className="w-5 h-5 text-black/30 mb-2" />
+                No approved organization is linked to your account. You can still advertise — your ad will be reviewed manually. To get verified and skip future ad reviews, <Link to="/Apply?intent=org" className="text-[#144fd9] font-semibold underline">create or claim an organization page</Link>.
+              </div>
+            ) : (
+              <>
+                <div className="space-y-2">
+                  {orgs.map(o => {
+                    const approved = isOrgApproved(o);
+                    return (
+                      <button
+                        key={o.id}
+                        onClick={() => setOrgId(o.id)}
+                        className={`w-full text-left p-4 rounded-xl border-2 transition-all ${orgId === o.id ? "border-[#144fd9] bg-blue-50" : "border-black/10 hover:border-black/30"}`}
+                      >
+                        <div className="flex items-center justify-between gap-3">
+                          <div className="min-w-0">
+                            <p className="font-bold text-sm truncate">{o.org_name}</p>
+                            <p className="text-xs text-black/50 mt-0.5">{o.primary_location || "—"}</p>
+                          </div>
+                          {approved ? (
+                            <span className="inline-flex items-center gap-1 text-[10px] font-bold uppercase tracking-wider text-green-700 bg-green-100 px-2 py-1 rounded-full shrink-0">
+                              <BadgeCheck className="w-3 h-3" /> Verified
+                            </span>
+                          ) : (
+                            <span className="text-[10px] font-bold uppercase tracking-wider text-amber-700 bg-amber-100 px-2 py-1 rounded-full shrink-0">
+                              Pending
+                            </span>
+                          )}
+                        </div>
+                      </button>
+                    );
+                  })}
+                </div>
+                {selectedOrg && (
+                  <div className={`mt-3 p-3 rounded-lg text-xs ${orgApproved ? "bg-green-50 text-green-800" : "bg-amber-50 text-amber-800"}`}>
+                    {orgApproved
+                      ? "✓ This organization is verified. Your ad goes live automatically after payment — no per-ad review needed."
+                      : "This organization isn't verified yet. Your ad will be reviewed once, and as soon as your organization is approved it (and future ads) will go live automatically."}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          <div>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-black/40 mb-3">2. Choose a Placement</h2>
             <div className="space-y-2">
               {PLACEMENTS.map(p => (
                 <button
@@ -170,7 +254,7 @@ export default function AdvertiseWithGAIN() {
         {/* Right: Ad creative + checkout */}
         <div className="space-y-6">
           <div>
-            <h2 className="text-sm font-bold uppercase tracking-wider text-black/40 mb-3">2. Ad Details</h2>
+            <h2 className="text-sm font-bold uppercase tracking-wider text-black/40 mb-3">3. Ad Details</h2>
             <div className="space-y-4">
               <div>
                 <Label className="text-xs font-semibold text-black/60">Campaign Title (internal)</Label>
@@ -178,7 +262,7 @@ export default function AdvertiseWithGAIN() {
               </div>
               <div>
                 <Label className="text-xs font-semibold text-black/60">Partner / Organization Name</Label>
-                <Input value={partnerName} onChange={e => setPartnerName(e.target.value)} placeholder="e.g. Acme Organizing" className="mt-1" />
+                <Input value={partnerName} onChange={e => setPartnerName(e.target.value)} placeholder={selectedOrg?.org_name || "e.g. Acme Organizing"} className="mt-1" />
               </div>
               <div>
                 <Label className="text-xs font-semibold text-black/60">Banner Image</Label>
@@ -235,10 +319,12 @@ export default function AdvertiseWithGAIN() {
               disabled={submitting || uploading}
               className="w-full bg-[#144fd9] text-white h-11"
             >
-              {submitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirecting to checkout…</> : <><ExternalLink className="w-4 h-4 mr-2" /> Purchase & Submit for Review</>}
+              {submitting ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" /> Redirecting to checkout…</> : <><ExternalLink className="w-4 h-4 mr-2" /> {orgApproved ? "Purchase & Go Live" : "Purchase & Submit for Review"}</>}
             </Button>
             <p className="text-[10px] text-black/40 text-center mt-3">
-              Payment is processed securely via Stripe. Ads are reviewed by GAIN Power staff before going live. Rejected ads receive a full refund.
+              {orgApproved
+                ? "Payment is processed securely via Stripe. Your organization is verified, so your ad goes live immediately after payment."
+                : "Payment is processed securely via Stripe. Ads from unverified organizations are reviewed once by GAIN Power staff; once your org is approved, future ads go live automatically. Rejected ads receive a full refund."}
             </p>
           </div>
         </div>

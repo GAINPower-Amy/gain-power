@@ -309,6 +309,24 @@ Deno.serve(async (req) => {
         const { placement, purchaser_email, title, partner_name, image_url, link_url, purchaser_org_id } = session.metadata;
         const now = new Date();
         const endsAt = new Date(now.getTime() + 30 * 86400000);
+
+        // One-time approval model: organizations that are already verified or
+        // publicly listed on GAIN Power are pre-approved to advertise. Their ads
+        // go live immediately after payment. Unverified orgs still get a single
+        // manual review; once the org is later approved, future ads auto-publish.
+        let orgApproved = false;
+        if (purchaser_org_id) {
+          try {
+            const org = await base44.asServiceRole.entities.Organization.get(purchaser_org_id);
+            orgApproved = !!(org && (org.is_verified === true || org.listing_status === 'public'));
+          } catch (e) {
+            console.error('Ad approval org lookup failed:', e?.message || e);
+          }
+        }
+
+        const adStatus = orgApproved ? 'approved' : 'pending';
+        const adActive = orgApproved;
+
         await base44.asServiceRole.entities.Advertisement.create({
           title,
           partner_name: partner_name || '',
@@ -316,8 +334,8 @@ Deno.serve(async (req) => {
           link_url,
           placement,
           weight: 1,
-          is_active: false,
-          status: 'pending',
+          is_active: adActive,
+          status: adStatus,
           starts_at: now.toISOString(),
           ends_at: endsAt.toISOString(),
           price_paid: session.amount_total || 0,
@@ -327,8 +345,11 @@ Deno.serve(async (req) => {
           impressions: 0,
           clicks: 0
         });
-        console.log(`Ad placement (${placement}) purchased by ${purchaser_email} — pending approval`);
-        await sendReceipt(purchaser_email || customerEmail, `Payment Receipt: GAIN Power Ad — ${title}`, `Sponsored Ad: ${title}`, session.amount_total, session.id, [{ label: 'Placement', value: placement }, { label: 'Run Length', value: '30 days' }], `Thank you for your purchase! Your ad has been submitted for review and will go live once approved by GAIN Power staff (typically 1–2 business days).`);
+        console.log(`Ad placement (${placement}) purchased by ${purchaser_email} — ${orgApproved ? 'auto-approved (verified org)' : 'pending approval'}`);
+        const receiptIntro = orgApproved
+          ? `Thank you for your purchase! Your organization is verified on GAIN Power, so your ad is now live and will run for 30 days.`
+          : `Thank you for your purchase! Your ad has been submitted for review. Once your organization is verified by GAIN Power staff, your ad (and any future ads you place) will go live automatically — you only need approval once.`;
+        await sendReceipt(purchaser_email || customerEmail, `Payment Receipt: GAIN Power Ad — ${title}`, `Sponsored Ad: ${title}`, session.amount_total, session.id, [{ label: 'Placement', value: placement }, { label: 'Run Length', value: '30 days' }, { label: 'Status', value: orgApproved ? 'Live (verified org)' : 'Pending org verification' }], receiptIntro);
       }
     }
 
