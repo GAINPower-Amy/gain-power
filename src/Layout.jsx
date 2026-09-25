@@ -376,6 +376,7 @@ export default function Layout({ children, currentPageName }) {
                               <h3 className="font-bold text-sm text-black mb-4 flex items-center gap-2"><Shield className="w-4 h-4" /> Admin Center</h3>
                               <div className="space-y-3">
                                 <Link to="/AdminDashboard" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Admin Dashboard</Link>
+                                <Link to="/AdminRevenue" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Revenue Dashboard</Link>
                                 
                                 <DropdownMenuSub>
                                   <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">

@@ -167,6 +167,7 @@ import CommunityHub from './pages/CommunityHub';
 import Roadmap from './pages/Roadmap';
 import Diversity from './pages/Diversity';
 import VendorScoreDashboard from './pages/VendorScoreDashboard';
+import AdminRevenue from './pages/AdminRevenue';
 
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -886,6 +887,11 @@ const AuthenticatedApp = () => {
         <Route path="/VendorScoreDashboard" element={
           <LayoutWrapper currentPageName="VendorScoreDashboard">
             <VendorScoreDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminRevenue" element={
+          <LayoutWrapper currentPageName="AdminRevenue">
+            <AdminOnly><AdminRevenue /></AdminOnly>
           </LayoutWrapper>
         } />
         {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
