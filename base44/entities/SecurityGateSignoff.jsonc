@@ -1,0 +1,72 @@
+{
+  "name": "SecurityGateSignoff",
+  "type": "object",
+  "properties": {
+    "signed_off_by_email": {
+      "type": "string",
+      "description": "Email of the admin who signed off"
+    },
+    "signed_off_by_name": {
+      "type": "string",
+      "description": "Display name of the admin who signed off"
+    },
+    "change_summary": {
+      "type": "string",
+      "description": "What this signoff covers / what is being published"
+    },
+    "checks": {
+      "type": "array",
+      "description": "The security checklist items that were confirmed",
+      "items": {
+        "type": "string"
+      }
+    },
+    "scan_run": {
+      "type": "boolean",
+      "default": false,
+      "description": "Admin attested they ran the platform security scan"
+    },
+    "scan_findings_resolved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Admin attested all critical/high scan findings are resolved"
+    },
+    "all_checks_passed": {
+      "type": "boolean",
+      "default": false,
+      "description": "True only when every required check is confirmed"
+    },
+    "signed_off_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the signoff was recorded"
+    }
+  },
+  "required": [
+    "signed_off_by_email",
+    "change_summary",
+    "all_checks_passed"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

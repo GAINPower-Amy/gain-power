@@ -14,7 +14,7 @@ import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
 import { Menu, X, ChevronDown, User, Building2, Bookmark,
-  Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Ticket, Share2, Shield, FolderOpen, Sparkles
+  Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Ticket, Share2, Shield, FolderOpen, Sparkles, Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -377,6 +377,7 @@ export default function Layout({ children, currentPageName }) {
                               <div className="space-y-3">
                                 <Link to="/AdminDashboard" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Admin Dashboard</Link>
                                 <Link to="/AdminRevenue" className="block text-sm text-black/70 hover:text-blue-600 transition-colors">Revenue Dashboard</Link>
+                                <Link to="/SecurityPublishGate" className="block text-sm text-black/70 hover:text-blue-600 transition-colors flex items-center gap-2"><Lock className="w-4 h-4" /> Security Publish Gate</Link>
                                 
                                 <DropdownMenuSub>
                                   <DropdownMenuSubTrigger className="text-sm text-black/70 hover:text-blue-600 transition-colors py-0 px-0 h-auto cursor-pointer focus:bg-transparent data-[state=open]:bg-transparent">

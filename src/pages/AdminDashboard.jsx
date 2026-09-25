@@ -13,6 +13,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { toast } from "sonner";
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
 import JobCategoryViewsChart from "@/components/dashboard/JobCategoryViewsChart";
+import SecurityGateBanner from "@/components/admin/SecurityGateBanner";
 
 export default function AdminDashboard() {
   const [user, setUser] = useState(null);
@@ -396,6 +397,8 @@ export default function AdminDashboard() {
         <Shield className="w-6 h-6" />
         <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Admin Dashboard</h1>
       </div>
+
+      <SecurityGateBanner />
 
       {/* Growth Metrics — Daily Signups, Org Profiles, Active Jobs */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
