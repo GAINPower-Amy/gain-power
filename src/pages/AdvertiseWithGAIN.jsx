@@ -9,13 +9,13 @@ import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 
 const PLACEMENTS = [
-  { id: "home_sidebar", name: "Home Page Sidebar", price: 1200, desc: "Premium visibility on the GAIN Power homepage — seen by every signed-in member on landing." },
-  { id: "global_bottom", name: "Global Bottom Banner", price: 1000, desc: "Persistent banner at the bottom of every page across the entire platform." },
-  { id: "directory_sidebar", name: "Directory Sidebar", price: 750, desc: "Vertical ad in the organization directory sidebar — high-intent browsing audience." },
-  { id: "jobs_sidebar", name: "Jobs Sidebar", price: 600, desc: "Sidebar ad on the job board — reaches active job seekers and recruiters." },
-  { id: "activity_feed", name: "Activity Feed Banner", price: 500, desc: "Horizontal banner in the community activity feed — social, engaged audience." },
-  { id: "article_inline", name: "Article Inline Banner", price: 400, desc: "Inline banner within thought leadership articles — readers in learning mode." },
-  { id: "resources_sidebar", name: "Resources Sidebar", price: 300, desc: "Sidebar ad on the resources hub — budget-friendly entry point." }
+  { id: "home_sidebar", name: "Home Page Sidebar", price: 1200, dims: "300×600px (vertical, 1:2)", desc: "Premium visibility on the GAIN Power homepage — seen by every signed-in member on landing." },
+  { id: "global_bottom", name: "Global Bottom Banner", price: 1000, dims: "1200×150px (wide, 8:1)", desc: "Persistent banner at the bottom of every page across the entire platform." },
+  { id: "directory_sidebar", name: "Directory Sidebar", price: 750, dims: "300×600px (vertical, 1:2)", desc: "Vertical ad in the organization directory sidebar — high-intent browsing audience." },
+  { id: "jobs_sidebar", name: "Jobs Sidebar", price: 600, dims: "300×600px (vertical, 1:2)", desc: "Sidebar ad on the job board — reaches active job seekers and recruiters." },
+  { id: "activity_feed", name: "Activity Feed Banner", price: 500, dims: "1200×250px (landscape, ~5:1)", desc: "Horizontal banner in the community activity feed — social, engaged audience." },
+  { id: "article_inline", name: "Article Inline Banner", price: 400, dims: "1200×300px (landscape, 4:1)", desc: "Inline banner within thought leadership articles — readers in learning mode." },
+  { id: "resources_sidebar", name: "Resources Sidebar", price: 300, dims: "300×600px (vertical, 1:2)", desc: "Sidebar ad on the resources hub — budget-friendly entry point." }
 ];
 
 export default function AdvertiseWithGAIN() {
@@ -35,11 +35,10 @@ export default function AdvertiseWithGAIN() {
     if (params.get("success") === "true") setSuccess(true);
   }, []);
 
-  const handleUpload = async (e) => {
-    const file = e.target.files?.[0];
+  const uploadFile = async (file) => {
     if (!file) return;
     if (!file.type.startsWith("image/")) {
-      toast.error("Please upload an image file.");
+      toast.error("Please upload an image file (PNG or JPG).");
       return;
     }
     setUploading(true);
@@ -51,6 +50,23 @@ export default function AdvertiseWithGAIN() {
       toast.error("Upload failed. Please try again.");
     } finally {
       setUploading(false);
+    }
+  };
+
+  const handleUpload = (e) => uploadFile(e.target.files?.[0]);
+
+  const handlePaste = (e) => {
+    const items = e.clipboardData?.items;
+    if (!items) return;
+    for (const item of items) {
+      if (item.type.startsWith("image/")) {
+        const file = item.getAsFile();
+        if (file) {
+          e.preventDefault();
+          uploadFile(file);
+          return;
+        }
+      }
     }
   };
 
@@ -167,7 +183,7 @@ export default function AdvertiseWithGAIN() {
               <div>
                 <Label className="text-xs font-semibold text-black/60">Banner Image</Label>
                 <p className="text-[11px] text-black/45 mt-0.5">
-                  Recommended: <strong>1200×627px</strong> (landscape, ~1.91:1) for horizontal placements, or <strong>300×600px</strong> (vertical, 1:2) for sidebar placements. Use a high-resolution PNG or JPG under <strong>2&nbsp;MB</strong>. Keep text minimal — banners render small on mobile. Avoid busy backgrounds; bold colors and a clear logo read best.
+                  Recommended size for <strong>{selectedPlacement?.name}</strong>: <strong>{selectedPlacement?.dims}</strong>. Use a high-resolution PNG or JPG under <strong>2&nbsp;MB</strong>. Keep text minimal — banners render small on mobile. Avoid busy backgrounds; bold colors and a clear logo read best.
                 </p>
                 <div className="mt-2">
                   {imageUrl ? (
@@ -176,13 +192,19 @@ export default function AdvertiseWithGAIN() {
                       <button onClick={() => setImageUrl("")} className="absolute top-2 right-2 bg-black/70 text-white text-xs px-2 py-1 rounded">Replace</button>
                     </div>
                   ) : (
-                    <label className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-black/20 rounded-lg cursor-pointer hover:bg-black/5 ${uploading ? "opacity-50" : ""}`}>
+                    <label
+                      tabIndex={0}
+                      onPaste={handlePaste}
+                      onDragOver={(e) => e.preventDefault()}
+                      onDrop={(e) => { e.preventDefault(); uploadFile(e.dataTransfer.files?.[0]); }}
+                      className={`flex flex-col items-center justify-center w-full h-32 border-2 border-dashed border-black/20 rounded-lg cursor-pointer hover:bg-black/5 focus:outline-none focus:ring-2 focus:ring-[#12ccf7]/40 ${uploading ? "opacity-50" : ""}`}
+                    >
                       {uploading ? (
                         <Loader2 className="w-6 h-6 animate-spin text-black/40" />
                       ) : (
                         <>
                           <Upload className="w-6 h-6 text-black/40 mb-1" />
-                          <span className="text-xs text-black/50">Click to upload banner image (PNG / JPG, max 2MB)</span>
+                          <span className="text-xs text-black/50">Click, drag, or paste (Ctrl/⌘+V) to upload · PNG / JPG, max 2MB</span>
                         </>
                       )}
                       <input type="file" accept="image/png,image/jpeg" onChange={handleUpload} className="hidden" disabled={uploading} />
