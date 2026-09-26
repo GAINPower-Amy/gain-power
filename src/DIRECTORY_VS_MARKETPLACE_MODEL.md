@@ -41,9 +41,51 @@ No schema work required here. This section exists in the spec only to confirm th
 
 **Confirmed rename (2026-09-23):** the general provider/org browsing experience — today's `ServicesHub`/`MarketplaceHome`/`MarketplaceCompare`, and likely the broader `Directory*` page family — becomes **Democracy Directory**. "Marketplace" branding is reserved strictly for `buy_now_enabled` `ProviderService` listings and `Gig` checkout flows.
 
-## 5. Open — not yet executed
+## 5. Refined decision (2026-09-24 voice memo): marketplace is a FILTER, not a section
 
-- Actual page copy/nav renames (ServicesHub → Democracy Directory, MarketplaceHome → Democracy Directory home, etc.) — pending Amy's go-ahead to execute
+Amy: "I really want the directory and marketplace to be one where those selling on the site (marketplace) is just a filter." This supersedes the plan in §4 to simply rename ServicesHub/MarketplaceHome/MarketplaceCompare's copy. The actual target IA is **one unified browse/list experience** for orgs and providers, with a filter (e.g. "Sells on GAIN Power") that narrows to `buy_now_enabled` `ProviderService` listings and published `Gig`s. This is a bigger lift than a copy-only rename — it likely means merging the ServicesHub/MarketplaceHome query and filter UI into one page/list rather than keeping them as separate destinations that happen to share a name. Not yet executed.
+
+Amy also reframed the top-level model slightly: **Organization is the single top-level concept** (she thinks of these like LinkedIn company pages). Everyone is an employer at that level (one global job search across all org types — already true today). Below that, the fork is legal/tax status (already correctly modeled — see §3). The "consultants/firms/freelancers/tech companies" category she once called "marketplace" is explicitly **not defined by whether they charge** — free and paid (on- or off-platform) providers all belong in the same bucket; only the on-platform-checkout subset is "marketplace," and now only as a filter, not a destination.
+
+## 6. Resources — confirmed as a third, separate directory-like bucket
+
+Amy explicitly separates "resources" (training programs, toolkits, other directories, anything useful to the community) from both the org directory and the provider/marketplace filter. Maps to existing `Training`, `Resource`, `Guide`, `Tool` entities — no schema gap identified, just confirms these should stay a distinct top-level section rather than being folded into the directory.
+
+## 7. Freelancers/Gigs are disconnected from real people — confirmed gap
+
+Amy: "we also have freelancers, and freelancers are people, right?" Confirmed by schema read (2026-09-24): `Gig.seller_email`/`seller_name`/`seller_title`/`seller_headshot` are plain denormalized strings with **no link field to `MemberProfile`**. A freelancer's Gig listing doesn't reflect profile updates, connections, or reviews on their real profile — it's an island. Proposed additive fix (not yet executed, pending go-ahead): add `seller_gain_id` (matching the `GAINIdentity.gain_id` pattern used elsewhere) to `Gig`, keep the existing display fields as a denormalized snapshot for performance/history.
+
+## 8. Organization dedup — open, partially unresolved
+
+Amy wants domain-based duplicate prevention ("can't have DNC and the Democratic Party, even if they have two domains") but her own example shows domain matching alone won't catch known-alias duplicates (same org, different domains, different common names). Needs a hybrid approach: domain match for the common case, plus some canonical-name/alias registry for known aliases — likely connects to the existing `MarketplaceTag` alias-backfill pattern already in progress. Not scoped or built yet.
+
+## 9. Reviews — transparent, not anonymous; "org control" needs definition
+
+Amy wants ratings/reviews/performance metrics to have "a Glassdoor element," but explicitly **not anonymous** — fully transparent, identified reviewers. She also said organizations should "control them," which is ambiguous: could mean respond/flag/dispute (preserves review credibility) or literally edit/remove (undermines it). **Open question for Amy** — see chat.
+
+## 10. Referral/lead-gen attribution — paid-tier feature
+
+Amy wants to track and show how a hire/lead was referred through GAIN Power (to demonstrate lead-gen value), but explicitly **only for paid-tier orgs**. This is the same territory as the standing Phase 2 impact framework (win/loss record, cost-per-contact efficiency metrics) already in project memory — not a new initiative, but confirms it should be gated to paid membership rather than universal.
+
+## 11. Complaint-submission tool — explicitly backlog
+
+Amy flagged wanting a separate place to submit/investigate complaints about orgs or providers, but called it "vague" and "nice to have." Logged as backlog, not scoped.
+
+## 12. GAIN Power vs. GAINiverse CRM — audit, not sync
+
+Amy clarified this whole conversation is about the **GAIN Power platform**, not ProgressiveATS. Separately, she wants to understand what data overlaps between the GAINiverse CRM (internal, separate from the platforms) and GAIN Power/ProgressiveATS — explicitly **not** committing to syncing them, just wanting visibility into the overlap. Treat as a future field-mapping audit, distinct from any sync/integration work.
+
+## 13. Possible mistranscription — needs Amy's confirmation
+
+Memo says training is mostly delivered via "Christian University," which doesn't match any known GAIN Power partner or tool. Flagged per the standing pattern of not building against literal Otter transcription errors (cf. "a knot" → The Knot) — needs Amy's correction before this is acted on.
+
+## 14. Open — not yet executed
+
+- Merge ServicesHub/MarketplaceHome/MarketplaceCompare into one filtered list (per §5) — pending scoping
 - Full page/entity inventory pass (Directory.jsx, DirectoryNonprofits/Campaigns/Consultants, OrgsHub, ConsultantDirectoryEmbed, DigitalMarketplace, SkillMarketplace) against this model — not yet audited
 - URL/route renames (`/marketplace/*` paths) — TBD whether routes change or only display copy
 - Whether `MarketplaceTag`, `MarketplaceCompare`, and other internal/code-level names get renamed too, or only user-facing copy (internal names are lower priority / higher risk to touch)
+- `Gig.seller_gain_id` link field (per §7) — pending go-ahead
+- Foundation / academic institution legal-status coverage: confirm whether these need distinct `legal_structure` values or are adequately covered by existing values (a foundation is typically a 501c3 subtype; `org_type` already has `academic_institute`) — not yet confirmed with Amy
+- Domain + alias-based org dedup (per §8) — not scoped
+- Review "org control" definition (per §9) — needs Amy's answer before any review-moderation UI is built
