@@ -61,7 +61,7 @@ Amy wants domain-based duplicate prevention ("can't have DNC and the Democratic 
 
 ## 9. Reviews — transparent, not anonymous; "org control" needs definition
 
-Amy wants ratings/reviews/performance metrics to have "a Glassdoor element," but explicitly **not anonymous** — fully transparent, identified reviewers. She also said organizations should "control them," which is ambiguous: could mean respond/flag/dispute (preserves review credibility) or literally edit/remove (undermines it). **Open question for Amy** — see chat.
+Amy wants ratings/reviews/performance metrics to have "a Glassdoor element," but explicitly **not anonymous** — fully transparent, identified reviewers. **Confirmed 2026-09-24:** "control" means respond/flag/dispute only — reviews stay visible; orgs do not get edit/remove power over reviews about themselves. This should inform any future review-moderation UI (an org-facing response/flag action on `Review`/`Testimonial` records, not an edit or delete path).
 
 ## 10. Referral/lead-gen attribution — paid-tier feature
 
@@ -77,7 +77,7 @@ Amy clarified this whole conversation is about the **GAIN Power platform**, not 
 
 ## 13. Possible mistranscription — needs Amy's confirmation
 
-Memo says training is mostly delivered via "Christian University," which doesn't match any known GAIN Power partner or tool. Flagged per the standing pattern of not building against literal Otter transcription errors (cf. "a knot" → The Knot) — needs Amy's correction before this is acted on.
+Memo says training is mostly delivered via "Christian University" — **confirmed 2026-09-24 as an Otter mistranscription**, per the standing pattern (cf. "a knot" → The Knot). The real partner/platform name is still unknown — needs Amy to supply it before anything is built or referenced against it.
 
 ## 14. Open — not yet executed
 
@@ -88,4 +88,5 @@ Memo says training is mostly delivered via "Christian University," which doesn't
 - `Gig.seller_gain_id` link field (per §7) — pending go-ahead
 - Foundation / academic institution legal-status coverage: confirm whether these need distinct `legal_structure` values or are adequately covered by existing values (a foundation is typically a 501c3 subtype; `org_type` already has `academic_institute`) — not yet confirmed with Amy
 - Domain + alias-based org dedup (per §8) — not scoped
-- Review "org control" definition (per §9) — needs Amy's answer before any review-moderation UI is built
+- Review "org control" definition — **resolved**: respond/flag/dispute only, reviews stay visible (see §9). Ready to scope a response/flag UI on `Review`/`Testimonial` whenever prioritized.
+- Real name of the training/LMS delivery partner (per §13) — still needed from Amy
