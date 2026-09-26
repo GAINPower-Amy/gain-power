@@ -107,6 +107,8 @@ Extends §0: an organization looking for tools, technology, products, or service
 
 **Resolved 2026-09-24 — the exclusion is scoped by category, not blanket per-person:** example given — someone on staff at a polling firm who also freelances in graphic design on the side can be listed as a graphic design freelancer, but not as a polling freelancer. So the rule isn't "affiliated staff never get an individual listing" — it's "an individual's listing is suppressed only for categories where it would duplicate their affiliated firm's own listing." Concretely: gate a person's listing for category X on whether any org they're actively staff-affiliated with is *also* listed for category X (compare against that org's categories/specialties/`ProviderService` offerings) — not on affiliation status alone. Someone can be firm staff in one category and an independent listing in a genuinely different one.
 
+**Confirmed 2026-09-24 — people can be job seekers, firms structurally can't:** a freelancer/individual can simultaneously be `open_to_work: true` (already a `MemberProfile` field) and have an active `Gig`/`ProviderService` listing — no conflict in the data model. `Organization` has no equivalent field at all; a firm posts `Job` records but is never itself a job seeker. Nothing to fix here — already true in the schema — but the unified directory card design needs to respect it: an individual's card can carry an "open to work" signal, a firm's card structurally never should.
+
 ## 17. LMDB (poteris.co.uk) reference site — confirms unified-list direction (2026-09-24)
 
 Amy referenced https://lmdb.poteris.co.uk/directory/ as a liked (if much simpler) reference. Relevant validation for §15:
