@@ -79,7 +79,20 @@ Amy clarified this whole conversation is about the **GAIN Power platform**, not 
 
 Memo said training is mostly delivered via "Christian University" — **confirmed 2026-09-24 as an Otter mistranscription. The real name is Democracy University** — GAIN Power's training/LMS delivery partner, part of the same branded family as Democracy Directory and Democracy Career Coach.
 
-## 14. Open — not yet executed
+## 15. Unified directory browsing — granularity and people-comingling (2026-09-24, tentative)
+
+**Confirmed via screenshot review:** "Firms & Freelancers" (`DirectoryConsultants.jsx`) and "Services Marketplace" (`ServicesHub.jsx`) already overlap in a confusing way — not identical data, but different granularities of the same population: DirectoryConsultants browses `Organization` records (8 org types) at the company level with full filtering/compare/RFP; ServicesHub browses individual `ProviderService` listings plus a narrow tech-vendor `Organization` slice plus individual `MemberProfile` freelancers. Neither is reliably "transactional" — same mislabeling as spec §4, now showing up in the nav itself.
+
+**Direction discussed (tentative, not locked):** one unified list rather than a granularity toggle. What a firm or person specifically does (polling, digital ads, web design, etc.) becomes a filter/tag on their row — extending the existing "specialties" filter pattern already in `DirectoryConsultants` — rather than splitting company-level vs. service-level into separate browsing modes.
+
+**Real constraint raised (2026-09-24):** `Organization` profiles are intentionally fully public (supports the org-claim funnel); `MemberProfile` detail is intentionally gated behind login (`MemberGate`) — a deliberate privacy protection, more consequential here than on a generic platform since much of this community does politically sensitive work. A literal one-list-of-interchangeable-rows design would force either stripping that gate off freelancers (undoing an intentional protection) or quietly special-casing person-rows anyway.
+
+**Proposed resolution (tentative):** individuals appear in the unified list as a storefront card (title, category, price, rating, optional headshot — conceptually like a `Gig` listing) rather than their full `MemberProfile`. This preserves one browsable list and keeps the existing privacy gate untouched. Amy's "sure" (2026-09-24) reads as directionally acceptable rather than a fully locked decision — worth re-confirming before this is built, especially whether the underlying worry was privacy specifically or something closer to a trust/professionalism concern (solo freelancer vs. established firm parity) that this design doesn't fully address.
+
+## 16. Open — not yet executed (updated)
+
+- Everything in §14, plus:
+- Unified directory list design (per §15) — tentative direction only, not built, not fully locked
 
 - Merge ServicesHub/MarketplaceHome/MarketplaceCompare into one filtered list (per §5) — pending scoping
 - Full page/entity inventory pass (Directory.jsx, DirectoryNonprofits/Campaigns/Consultants, OrgsHub, ConsultantDirectoryEmbed, DigitalMarketplace, SkillMarketplace) against this model — not yet audited
