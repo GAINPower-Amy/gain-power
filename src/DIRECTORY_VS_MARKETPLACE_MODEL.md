@@ -85,6 +85,14 @@ Amy clarified this whole conversation is about the **GAIN Power platform**, not 
 
 Memo said training is mostly delivered via "Christian University" — **confirmed 2026-09-24 as an Otter mistranscription. The real name is Democracy University** — GAIN Power's training/LMS delivery partner, part of the same branded family as Democracy Directory and Democracy Career Coach.
 
+## 14. Not all jobs are hiring staff (2026-09-24)
+
+Extends §0: an organization looking for tools, technology, products, or services is also filling a "job," conceptually, even though the fulfillment mechanic differs from a staff hire.
+
+**Confirmed 2026-09-24: `Job` and `RFP`/`StandardSolicitation` stay separate systems, as already built.** No entity merge — `JobApplication` (resume/cover letter) and `Proposal`/`ProposalScore` (scoped pricing, rubric-scored) serve genuinely different fulfillment mechanics, and merging them would degrade both. Full unification was explicitly discussed and rejected.
+
+**Not yet confirmed with Amy:** whether a lighter, IA-only version of this idea is still wanted — a single "Post a Need" entry point that branches to the right existing flow, one browsable feed showing both staff jobs and open RFPs (filterable by type), moving "GAIN Standard RFPs" out from under Directories and into Jobs & Careers in the nav, and a shared top-line "opportunities posted" count for messaging/analytics — all without touching the underlying entities. Proposed, not agreed to yet.
+
 ## 15. Unified directory browsing — granularity and people-comingling (2026-09-24, tentative)
 
 **Confirmed via screenshot review:** "Firms & Freelancers" (`DirectoryConsultants.jsx`) and "Services Marketplace" (`ServicesHub.jsx`) already overlap in a confusing way — not identical data, but different granularities of the same population: DirectoryConsultants browses `Organization` records (8 org types) at the company level with full filtering/compare/RFP; ServicesHub browses individual `ProviderService` listings plus a narrow tech-vendor `Organization` slice plus individual `MemberProfile` freelancers. Neither is reliably "transactional" — same mislabeling as spec §4, now showing up in the nav itself.
