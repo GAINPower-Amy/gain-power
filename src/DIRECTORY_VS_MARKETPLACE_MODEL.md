@@ -103,7 +103,15 @@ Extends §0: an organization looking for tools, technology, products, or service
 
 **Proposed resolution (tentative):** individuals appear in the unified list as a storefront card (title, category, price, rating, optional headshot — conceptually like a `Gig` listing) rather than their full `MemberProfile`. This preserves one browsable list and keeps the existing privacy gate untouched. Amy's "sure" (2026-09-24) reads as directionally acceptable rather than a fully locked decision — worth re-confirming before this is built, especially whether the underlying worry was privacy specifically or something closer to a trust/professionalism concern (solo freelancer vs. established firm parity) that this design doesn't fully address.
 
-## 16. Open — not yet executed (updated)
+## 17. LMDB (poteris.co.uk) reference site — confirms unified-list direction (2026-09-24)
+
+Amy referenced https://lmdb.poteris.co.uk/directory/ as a liked (if much simpler) reference. Relevant validation for §15:
+- **One list, no toggle**: freelancers, studios, agencies and collectives all sit in one directory; "Practice type" is a filter facet, not a separate view. Directly validates the tags-on-one-row direction over a granularity toggle.
+- **Uniform card at the list level**: every entry gets the same lightweight card (name, type, location, specialism tags, photo/avatar) regardless of whether it's a person or an org; only the detail page reached by clicking differs in depth. Refines §15's storefront-card idea — possibly cleaner than a separate card design for individuals: same card everywhere, different profile depth behind the click.
+- **"Political focus" facet (Political specialist / Political experience / General practice)**: **confirmed 2026-09-24 — GAIN already has this.** `Organization.provider_market_position` (enum: `politically_specialized`, `politically_experienced`, `general_market_supplier`) already models exactly this spectrum. Gap: **it is not currently exposed as a filter anywhere** — `DirectoryConsultants.jsx`'s filter sidebar has specialties, geography, ownership, constituencies, tactics, and org type, but not `provider_market_position`. Low-risk addition whenever this gets built — field already exists, just needs a filter UI wired to it.
+- Not adopted: LMDB has no compare tool, RFP flow, or transactional layer — GAIN's build stays more complex by design (compare, RFPs, quote requests, marketplace checkout).
+
+## 18. Open — not yet executed (updated)
 
 - Everything in §14, plus:
 - Unified directory list design (per §15) — tentative direction only, not built, not fully locked
@@ -117,3 +125,4 @@ Extends §0: an organization looking for tools, technology, products, or service
 - Domain + alias-based org dedup (per §8) — not scoped
 - Review "org control" definition — **resolved**: respond/flag/dispute only, reviews stay visible (see §9). Ready to scope a response/flag UI on `Review`/`Testimonial` whenever prioritized.
 - Real name of the training/LMS delivery partner — **resolved: Democracy University** (per §13)
+- `provider_market_position` filter UI (per §17) — field already exists, not yet exposed as a filter anywhere
