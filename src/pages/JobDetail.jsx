@@ -302,13 +302,12 @@ export default function JobDetail() {
         </div>
         <div className="flex-1">
           <h1 className="text-2xl md:text-3xl font-bold">{job.title}</h1>
-          {job.org_id ? (
-            <Link to={`/org/${job.org_id}`} className="text-sm text-black/50 hover:text-[#144fd9]">
-              {job.org_name}
-            </Link>
-          ) : (
-            <span className="text-sm text-black/50">{job.org_name}</span>
-          )}
+          <Link
+            to={job.org_id ? `/org/${job.org_id}` : `/directory?q=${encodeURIComponent(job.org_name || "")}`}
+            className="text-sm text-black/50 hover:text-[#144fd9]"
+          >
+            {job.org_name}
+          </Link>
           <div className="flex items-center gap-3 mt-3 flex-wrap">
             {job.employment_type && <Badge variant="outline" className="border-black/10 text-xs">{EMP_LABELS[job.employment_type]}</Badge>}
             {job.location_type && <span className="flex items-center gap-1 text-xs text-black/40"><MapPin className="w-3 h-3" />{LOC_LABELS[job.location_type]}</span>}
