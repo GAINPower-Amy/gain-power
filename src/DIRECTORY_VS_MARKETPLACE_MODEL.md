@@ -2,6 +2,12 @@
 
 **Status:** Decision confirmed with Amy 2026-09-23 (voice memo + follow-up chat). This is the canonical model for how "directory" and "marketplace" concepts are named and organized across GAIN Power. Read this before touching any page copy, nav labels, or new schema related to providers, orgs, or listings.
 
+## 0. Platform positioning (2026-09-24) — read this before anything else
+
+**GAIN Power is a multisided marketplace, job-board first.** The job seeker ↔ employer loop is the original, core relationship that bootstraps everything else on the platform — every other side (directory browsing, provider/consultant marketplace, RFPs, Democracy University training, events) is an expansion built outward from that core, not a peer replacing it. Whatever else gets built, the job board stays the anchor, not one feature among many.
+
+This is the underlying reason §3's decision already makes sense: `Organization` is modeled as a single universal employer concept (every legal-status type — nonprofit, PAC, campaign, company — flows into the same entity and the same job-board attachment) precisely because the job board is the core loop everything else radiates from. It should also inform prioritization going forward: job-board-adjacent work (e.g. the JobProducts/Stripe checkout fix already done this session) sits closer to the core than directory/marketplace IA cleanup, which matters but is an expansion layer, not the anchor.
+
 ---
 
 ## 1. The core rule
