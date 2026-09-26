@@ -263,7 +263,6 @@ export default function ServicesHub() {
           const categoryName = serviceCategory?.name || "";
           const parentCategoryName = categoryMap.get(serviceCategory?.parent_slug)?.name || "";
           return service.title?.toLowerCase().includes(q) ||
-            service.description?.toLowerCase().includes(q) ||
             categoryName.toLowerCase().includes(q) ||
             parentCategoryName.toLowerCase().includes(q) ||
             service.provider_name?.toLowerCase().includes(q) ||
