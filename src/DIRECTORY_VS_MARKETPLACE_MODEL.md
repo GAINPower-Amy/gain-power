@@ -77,7 +77,7 @@ Amy clarified this whole conversation is about the **GAIN Power platform**, not 
 
 ## 13. Possible mistranscription — needs Amy's confirmation
 
-Memo says training is mostly delivered via "Christian University" — **confirmed 2026-09-24 as an Otter mistranscription**, per the standing pattern (cf. "a knot" → The Knot). The real partner/platform name is still unknown — needs Amy to supply it before anything is built or referenced against it.
+Memo said training is mostly delivered via "Christian University" — **confirmed 2026-09-24 as an Otter mistranscription. The real name is Democracy University** — GAIN Power's training/LMS delivery partner, part of the same branded family as Democracy Directory and Democracy Career Coach.
 
 ## 14. Open — not yet executed
 
@@ -89,4 +89,4 @@ Memo says training is mostly delivered via "Christian University" — **confirme
 - Foundation / academic institution legal-status coverage: confirm whether these need distinct `legal_structure` values or are adequately covered by existing values (a foundation is typically a 501c3 subtype; `org_type` already has `academic_institute`) — not yet confirmed with Amy
 - Domain + alias-based org dedup (per §8) — not scoped
 - Review "org control" definition — **resolved**: respond/flag/dispute only, reviews stay visible (see §9). Ready to scope a response/flag UI on `Review`/`Testimonial` whenever prioritized.
-- Real name of the training/LMS delivery partner (per §13) — still needed from Amy
+- Real name of the training/LMS delivery partner — **resolved: Democracy University** (per §13)
