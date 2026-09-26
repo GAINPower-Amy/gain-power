@@ -109,6 +109,8 @@ Extends §0: an organization looking for tools, technology, products, or service
 
 **Confirmed 2026-09-24 — people can be job seekers, firms structurally can't:** a freelancer/individual can simultaneously be `open_to_work: true` (already a `MemberProfile` field) and have an active `Gig`/`ProviderService` listing — no conflict in the data model. `Organization` has no equivalent field at all; a firm posts `Job` records but is never itself a job seeker. Nothing to fix here — already true in the schema — but the unified directory card design needs to respect it: an individual's card can carry an "open to work" signal, a firm's card structurally never should.
 
+**Refined 2026-09-24 — "open to work" and "offering freelance services" are genuinely different signals, but resolved without new schema:** `open_to_work` is a self-reported current status ("actively looking right now"); a listing existing doesn't necessarily mean the same kind of active availability. **Decided: no new field.** Reuse the listing's own `status` (`Gig.status`: draft/published/paused/denied) as the freelance-availability signal — a `published` listing means available, `paused` means not, with zero new toggles for the user to maintain. Chosen explicitly for UX simplicity over a dedicated field, which would need its own staleness/reminder handling (same problem the existing marketplace-freshness reminder system solves for org listings).
+
 ## 17. LMDB (poteris.co.uk) reference site — confirms unified-list direction (2026-09-24)
 
 Amy referenced https://lmdb.poteris.co.uk/directory/ as a liked (if much simpler) reference. Relevant validation for §15:
