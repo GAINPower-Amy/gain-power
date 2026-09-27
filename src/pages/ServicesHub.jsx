@@ -1,6 +1,6 @@
 import React, { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { Search, SlidersHorizontal, Building2, UserRound, Monitor, MapPin, Sparkles, Scale, HeartHandshake, Bookmark, LayoutGrid, List } from "lucide-react";
+import { Search, SlidersHorizontal, Building2, UserRound, Monitor, MapPin, Sparkles, Scale, HeartHandshake, Bookmark, LayoutGrid, List, Layers } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { useQuery } from "@tanstack/react-query";
@@ -12,6 +12,7 @@ import ProviderCard from "@/components/marketplace/ProviderCard";
 
 
 const PROVIDER_MODES = [
+  { value: "all", label: "All Providers", icon: Layers },
   { value: "organization", label: "Consultants & Firms", icon: Building2 },
   { value: "individual", label: "Independent Consultants", icon: UserRound },
   { value: "technology_product", label: "Technology & Tools", icon: Monitor },
@@ -44,7 +45,7 @@ export default function ServicesHub() {
   const requestedSearch = urlParams.get("q") || "";
   const requestedCategory = urlParams.get("category") || "";
   const requestedService = urlParams.get("service") || "";
-  const [mode, setMode] = useState(PROVIDER_MODES.some(item => item.value === requestedMode) ? requestedMode : "organization");
+  const [mode, setMode] = useState(PROVIDER_MODES.some(item => item.value === requestedMode) ? requestedMode : "all");
   const [search, setSearch] = useState(requestedSearch);
   const [topCategory, setTopCategory] = useState(requestedCategory);
   const [serviceFamily, setServiceFamily] = useState(requestedService);
@@ -69,9 +70,15 @@ export default function ServicesHub() {
     },
   });
 
-  const shortlistIds = mode === "technology_product" ? shortlist.technology_product_ids || [] : shortlist.organization_ids || [];
-  const toggleShortlist = async (providerId) => {
-    await base44.functions.invoke("toggleMarketplaceShortlist", { mode, provider_id: providerId });
+  const shortlistIds = useMemo(() => {
+    const orgIds = shortlist.organization_ids || [];
+    const techIds = shortlist.technology_product_ids || [];
+    if (mode === "technology_product") return techIds;
+    if (mode === "all") return [...orgIds, ...techIds];
+    return orgIds;
+  }, [shortlist, mode]);
+  const toggleShortlist = async (providerId, providerType) => {
+    await base44.functions.invoke("toggleMarketplaceShortlist", { mode: providerType || mode, provider_id: providerId });
     await refetchShortlist();
   };
 
@@ -135,6 +142,7 @@ export default function ServicesHub() {
   const trustOrgIds = useMemo(() => {
     if (mode === "organization") return organizationIds;
     if (mode === "technology_product") return techVendorOrgs.map(o => o.id);
+    if (mode === "all") return [...organizationIds, ...techVendorOrgs.map(o => o.id)];
     return [];
   }, [mode, organizationIds, techVendorOrgs]);
 
@@ -149,7 +157,7 @@ export default function ServicesHub() {
       }
       return merged;
     },
-    enabled: (mode === "organization" || mode === "technology_product") && trustOrgIds.length > 0,
+    enabled: (mode === "organization" || mode === "technology_product" || mode === "all") && trustOrgIds.length > 0,
   });
 
   const { data: people = [] } = useQuery({
@@ -188,52 +196,63 @@ export default function ServicesHub() {
   const availableTags = useMemo(() => marketplaceTags.filter(tag => assignedTagSlugs.has(tag.slug) && (!tag.applies_to || tag.applies_to.includes(mode))), [marketplaceTags, assignedTagSlugs, mode]);
   const serviceTags = service => [...(service.capability_tag_slugs || []), ...(service.marketplace_tag_slugs || [])];
 
-  const providers = useMemo(() => {
-    // Technology & Tools mode: tech vendor Organizations are the providers directly,
-    // since TechnologyProduct/ProviderService records are not yet populated.
-    if (mode === "technology_product") {
-      return techVendorOrgs.map((org) => ({
-        key: org.id,
-        provider: org,
-        services: [{
-          id: `${org.id}-tech`,
-          provider_type: "technology_product",
-          technology_product_id: org.id,
-          provider_name: org.org_name,
-          title: org.tagline || org.org_name,
-          description: org.about || "",
-          availability_status: org.availability_status || "",
-          service_category_slug: "",
-          capability_tag_slugs: [],
-          marketplace_tag_slugs: [],
-        }],
-      }));
-    }
+  const buildGroupedProviders = (providerType) => {
     const grouped = new Map();
     services
-      .filter((service) => service.provider_type === mode)
+      .filter((service) => service.provider_type === providerType)
       .forEach((service) => {
-        const key = service.provider_type === "organization"
+        const key = providerType === "organization"
           ? service.provider_org_id
-          : service.provider_type === "individual"
+          : providerType === "individual"
             ? service.provider_person_email
             : service.technology_product_id;
         if (!key) return;
         if (!grouped.has(key)) grouped.set(key, []);
         grouped.get(key).push(service);
       });
-
     return Array.from(grouped.entries()).map(([key, providerServices]) => {
-      const provider = mode === "organization" ? orgMap.get(key) : mode === "individual" ? peopleMap.get(key) : techMap.get(key);
-      return { key, provider, services: providerServices };
+      const provider = providerType === "organization" ? orgMap.get(key) : providerType === "individual" ? peopleMap.get(key) : techMap.get(key);
+      return { key, provider, services: providerServices, providerType };
     }).filter(({ provider }) => !!provider);
+  };
+
+  // Technology & Tools: tech vendor Organizations are the providers directly,
+  // since TechnologyProduct/ProviderService records are not yet populated.
+  const techVendorEntries = (orgs) => orgs.map((org) => ({
+    key: org.id,
+    provider: org,
+    providerType: "technology_product",
+    services: [{
+      id: `${org.id}-tech`,
+      provider_type: "technology_product",
+      technology_product_id: org.id,
+      provider_name: org.org_name,
+      title: org.tagline || org.org_name,
+      description: org.about || "",
+      availability_status: org.availability_status || "",
+      service_category_slug: "",
+      capability_tag_slugs: [],
+      marketplace_tag_slugs: [],
+    }],
+  }));
+
+  const providers = useMemo(() => {
+    if (mode === "technology_product") return techVendorEntries(techVendorOrgs);
+    if (mode === "all") {
+      const orgEntries = buildGroupedProviders("organization");
+      const orgIdSet = new Set(orgEntries.map((entry) => entry.key));
+      const individualEntries = buildGroupedProviders("individual");
+      const techOnly = techVendorEntries(techVendorOrgs.filter((org) => !orgIdSet.has(org.id)));
+      return [...orgEntries, ...individualEntries, ...techOnly];
+    }
+    return buildGroupedProviders(mode);
   }, [services, mode, orgMap, peopleMap, techMap, techVendorOrgs]);
 
   const filteredProviders = useMemo(() => {
     const q = search.trim().toLowerCase();
     return providers.map((entry) => {
       let matchingServices = entry.services;
-      if (mode === "organization" || mode === "technology_product") {
+      if (entry.providerType === "organization" || entry.providerType === "technology_product") {
         const org = entry.provider;
         const geographyHaystack = [
           org.primary_location,
@@ -316,7 +335,7 @@ export default function ServicesHub() {
   };
 
   const getProviderMeta = (entry) => {
-    if (mode === "organization") {
+    if (entry.providerType === "organization") {
       const org = entry.provider;
       return {
         name: org.org_name,
@@ -339,7 +358,7 @@ export default function ServicesHub() {
         exclusiveFocus: !!org.progressive_clients_only,
       };
     }
-    if (mode === "individual") {
+    if (entry.providerType === "individual") {
       const person = entry.provider;
       return {
         name: person.full_name,
@@ -585,14 +604,14 @@ export default function ServicesHub() {
               const meta = getProviderMeta(entry);
               const confirmed = entry.matchingServices.some((service) => service.provider_confirmation_status === "confirmed");
               const accepting = confirmed && entry.matchingServices.some((service) => service.availability_status === "accepting");
-              const trust = mode === "organization" ? trustSignals[entry.key] || {} : {};
+              const trust = entry.providerType === "organization" || entry.providerType === "technology_product" ? trustSignals[entry.key] || {} : {};
               const selectedForCompare = compareList.includes(entry.key);
               const savedToShortlist = shortlistIds.includes(entry.key);
               return (
                 <ProviderCard
-                  key={entry.key}
+                  key={`${entry.providerType}-${entry.key}`}
                   entry={entry}
-                  mode={mode}
+                  mode={entry.providerType}
                   meta={meta}
                   trust={trust}
                   confirmed={confirmed}
@@ -605,7 +624,7 @@ export default function ServicesHub() {
                   savedToShortlist={savedToShortlist}
                   selectedForCompare={selectedForCompare}
                   compareListLength={compareList.length}
-                  onToggleShortlist={() => toggleShortlist(entry.key)}
+                  onToggleShortlist={() => toggleShortlist(entry.key, entry.providerType)}
                   onToggleCompare={() => setCompareList((prev) => selectedForCompare ? prev.filter(id => id !== entry.key) : prev.length < 4 ? [...prev, entry.key] : prev)}
                   onRequestIntro={(service) => setSelectedIntro({ vendor: meta.vendor, service })}
                 />
