@@ -209,6 +209,23 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
                         <span className="text-sm text-black/50">/ {criterion.max_points}</span>
                       </div>
                     </div>
+                    {criterion.anchors?.length > 0 && (
+                      <div className="mt-2 flex flex-wrap gap-x-3 gap-y-1 items-baseline">
+                        <span className="text-[10px] font-semibold uppercase tracking-wide text-black/40">
+                          Anchors
+                        </span>
+                        {criterion.anchors
+                          .slice()
+                          .sort((a, b) => (Number(a.points) || 0) - (Number(b.points) || 0))
+                          .map((a, i) => (
+                            <span key={i} className="text-xs text-black/60">
+                              <span className="font-semibold text-black/80">{a.points}</span>
+                              {" — "}
+                              {a.label}
+                            </span>
+                          ))}
+                      </div>
+                    )}
                     <Input
                       value={comments[criterion.criterion] || ""}
                       onChange={(e) =>

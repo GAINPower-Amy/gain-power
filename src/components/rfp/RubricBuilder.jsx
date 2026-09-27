@@ -7,6 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Trash2, Eye, Lock } from "lucide-react";
+import CriterionAnchorsEditor from "./CriterionAnchorsEditor";
 
 export const DEFAULT_RUBRIC_CRITERIA = [
   { criterion: "Relevant experience", description: "Track record on comparable work", max_points: 30 },
@@ -121,6 +122,10 @@ export default function RubricBuilder({ rubric, onChange }) {
                   onChange={(e) => patchCriterion(index, { description: e.target.value })}
                   placeholder="What a strong answer looks like (optional)"
                   aria-label={`Criterion ${index + 1} description`}
+                />
+                <CriterionAnchorsEditor
+                  anchors={criterion.anchors || []}
+                  onChange={(anchors) => patchCriterion(index, { anchors })}
                 />
               </div>
             ))}

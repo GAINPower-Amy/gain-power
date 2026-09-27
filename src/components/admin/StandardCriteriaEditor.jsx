@@ -4,6 +4,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Badge } from "@/components/ui/badge";
 import { Plus, Trash2 } from "lucide-react";
+import CriterionAnchorsEditor from "@/components/rfp/CriterionAnchorsEditor";
 
 export default function StandardCriteriaEditor({ criteria = [], onChange }) {
   const patch = (index, field, value) =>
@@ -55,6 +56,10 @@ export default function StandardCriteriaEditor({ criteria = [], onChange }) {
               onChange={(e) => patch(index, "description", e.target.value)}
               placeholder="What a strong answer looks like (optional)"
               aria-label={`Criterion ${index + 1} description`}
+            />
+            <CriterionAnchorsEditor
+              anchors={entry.anchors || []}
+              onChange={(anchors) => patch(index, "anchors", anchors)}
             />
           </div>
         ))}
