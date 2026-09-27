@@ -400,6 +400,14 @@ export default function ServicesHub() {
 
   const activeModeLabel = PROVIDER_MODES.find((item) => item.value === mode)?.label || "Providers";
 
+  // Derive the compare mode from the selected entries so compare works in "all" mode too.
+  const compareEntries = providers.filter((entry) => compareList.includes(entry.key));
+  const compareEntryTypes = new Set(compareEntries.map((entry) => entry.providerType));
+  const compareMode = compareEntryTypes.size === 1 ? [...compareEntryTypes][0] : mode;
+  const compareIsMixed = compareEntryTypes.size > 1;
+  const compareIncludesIndividual = compareEntryTypes.has("individual");
+  const compareHrefMode = compareMode === "technology_product" ? "technology_product" : "organization";
+
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
       <section>
@@ -634,16 +642,16 @@ export default function ServicesHub() {
         )}
       </main>
 
-      {(mode === "organization" || mode === "technology_product") && compareList.length > 0 && <div className="fixed bottom-5 left-1/2 z-50 w-[min(920px,calc(100vw-24px))] -translate-x-1/2 rounded-2xl border border-black/10 bg-white p-4 shadow-2xl">
+      {compareList.length > 0 && <div className="fixed bottom-5 left-1/2 z-50 w-[min(920px,calc(100vw-24px))] -translate-x-1/2 rounded-2xl border border-black/10 bg-white p-4 shadow-2xl">
         <div className="flex flex-col md:flex-row md:items-center gap-3">
           <div className="flex-1">
             <p className="text-sm font-semibold">Compare up to 4 providers</p>
-            <p className="text-xs text-black/45 mt-0.5">Compare services, availability, political fit, and positive recommendation signals side by side.</p>
+            <p className="text-xs text-black/45 mt-0.5">{compareIsMixed ? "Select providers of the same type to compare them side by side." : "Compare services, availability, political fit, and positive recommendation signals side by side."}</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <Button variant="outline" className="rounded-full" onClick={() => setCompareList([])}>Clear</Button>
-            <Link to={`/marketplace/compare?mode=${mode}&ids=${compareList.join(",")}${topCategory ? `&category=${encodeURIComponent(topCategory)}` : ""}${serviceFamily ? `&service=${encodeURIComponent(serviceFamily)}` : ""}`}><Button disabled={compareList.length < 2} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90"><Scale className="w-4 h-4 mr-1.5" /> Compare</Button></Link>
-            {mode === "organization" && <Button disabled={compareList.length < 1} onClick={() => setRfpDialogOpen(true)} className="rounded-full bg-black text-white hover:bg-black/80">Request Proposals</Button>}
+            <Link to={`/marketplace/compare?mode=${compareHrefMode}&ids=${compareList.join(",")}${topCategory ? `&category=${encodeURIComponent(topCategory)}` : ""}${serviceFamily ? `&service=${encodeURIComponent(serviceFamily)}` : ""}`}><Button disabled={compareList.length < 2 || compareIsMixed || compareIncludesIndividual} className="rounded-full bg-[#144fd9] text-white hover:bg-[#144fd9]/90"><Scale className="w-4 h-4 mr-1.5" /> Compare</Button></Link>
+            {compareMode === "organization" && <Button disabled={compareList.length < 1} onClick={() => setRfpDialogOpen(true)} className="rounded-full bg-black text-white hover:bg-black/80">Request Proposals</Button>}
           </div>
         </div>
       </div>}
