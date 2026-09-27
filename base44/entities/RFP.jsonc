@@ -37,6 +37,13 @@
       },
       "description": "Organization types to target"
     },
+    "invited_vendor_ids": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Specific organization IDs invited to this RFP (e.g. from a marketplace compare selection). These vendors see the RFP in their dashboard and are emailed a link to submit a scored proposal."
+    },
     "requirements": {
       "type": "string",
       "description": "Specific requirements or qualifications"

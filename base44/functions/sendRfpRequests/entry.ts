@@ -1,8 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 
-// Sends RFP notification emails to a selected set of vendors from the directory.
-// Recipient emails are sourced from trusted Organization records (looked up by ID),
-// never from caller-supplied email strings, to prevent open-mail-relay abuse.
+// Notifies the vendors invited to an RFP by email with a link to submit a
+// scored proposal. Recipient emails are sourced from trusted Organization
+// records (looked up by ID) and project details from the trusted RFP record,
+// never from caller-supplied strings, to prevent open-mail-relay abuse.
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -10,19 +11,30 @@ export default async function (req) {
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
     const body = await req.json().catch(() => ({}));
+    const rfp_id = String(body?.rfp_id || '').trim();
     const vendor_ids = Array.isArray(body?.vendor_ids) ? body.vendor_ids.map(String) : [];
-    const project_title = String(body?.project_title || '').trim();
-    const project_description = String(body?.project_description || '').trim();
-    const budget_range = String(body?.budget_range || 'Not specified');
-    const timeline = String(body?.timeline || 'Not specified');
-    const deadline = body?.deadline ? new Date(body.deadline).toLocaleDateString() : 'Not specified';
-    const requester_org = String(body?.requester_org || '').trim();
-    const requester_name = user.full_name || user.email;
-    const requester_email = user.email;
 
-    if (!project_title || vendor_ids.length === 0) {
-      return Response.json({ error: 'Project title and at least one vendor are required' }, { status: 400 });
+    if (!rfp_id || vendor_ids.length === 0) {
+      return Response.json({ error: 'rfp_id and at least one vendor are required' }, { status: 400 });
     }
+
+    // Load the trusted RFP record for project details + requester contact.
+    const rfp = await base44.asServiceRole.entities.RFP.get(rfp_id).catch(() => null);
+    if (!rfp) return Response.json({ error: 'RFP not found' }, { status: 404 });
+
+    const project_title = String(rfp.title || '').trim();
+    const project_description = String(rfp.description || '').trim();
+    if (!project_title) {
+      return Response.json({ error: 'RFP is missing a title' }, { status: 400 });
+    }
+
+    const requester_name = rfp.contact_name || user.full_name || user.email;
+    const requester_email = rfp.contact_email || user.email;
+    const requester_org = String(rfp.organization_name || '').trim();
+    const budget_range = String(rfp.budget_range || 'Not specified');
+    const timeline = String(rfp.timeline || 'Not specified');
+    const deadline = rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Not specified';
+    const proposal_url = `https://gain-org-link.base44.app/RFPDetail?id=${rfp_id}`;
 
     // Fetch vendor organizations from the database by trusted IDs only.
     const orgs = await base44.asServiceRole.entities.Organization.filter({
@@ -39,7 +51,7 @@ export default async function (req) {
 
       const body_text = `Hello ${vendor.org_name || 'there'} team,
 
-You've received a new request for proposal from ${requester_name}${requester_org ? ` at ${requester_org}` : ''}.
+You've been invited to submit a proposal for a project from ${requester_name}${requester_org ? ` at ${requester_org}` : ''}.
 
 **Project:** ${project_title}
 
@@ -54,18 +66,24 @@ ${project_description}
 ${requester_name}
 ${requester_email}
 
-Please respond directly to ${requester_email} with your proposal.
+Submit your proposal and review the scoring rubric on GAIN:
+${proposal_url}
 
 ---
-This RFP was sent via GAINPower Directory`.trim();
+This invitation was sent via GAIN Power Marketplace`.trim();
 
       await base44.asServiceRole.integrations.Core.SendEmail({
         to,
-        subject: `New RFP: ${project_title}`,
+        subject: `RFP Invitation: ${project_title}`,
         body: body_text,
       });
       sent++;
     }
+
+    // Record the broadcast so the RFP portal shows how many vendors were notified.
+    await base44.asServiceRole.entities.RFP.update(rfp_id, {
+      broadcast_count: sent,
+    }).catch(() => {});
 
     return Response.json({ success: true, sent });
   } catch (error) {

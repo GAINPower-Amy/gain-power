@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -8,8 +9,15 @@ import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Send, Building2, Download } from "lucide-react";
 import { toast } from "sonner";
+import { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
 
+// Creates a full RFP (rubric-enabled) from the marketplace "Request Proposals"
+// flow and notifies the selected vendors by email with a link to submit a
+// scored proposal. Replaces the legacy lightweight RFPRequest pipeline so the
+// marketplace request flow uses the same scoring rubric, proposal, and review
+// system as RFPCreate/RFPDetail.
 export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = [] }) {
+  const navigate = useNavigate();
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isGenerating, setIsGenerating] = useState(false);
@@ -29,34 +37,37 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
 
   const createRFPMutation = useMutation({
     mutationFn: async (data) => {
-      const rfp = await base44.entities.RFPRequest.create({
-        ...data,
-        requester_email: user.email,
-        requester_name: user.full_name,
-        vendor_ids: selectedVendors.map((v) => v.id),
-        status: "sent",
-        sent_at: new Date().toISOString(),
-      });
-
-      // Send notification emails to vendors (server looks up contact emails by org ID)
-      await base44.functions.invoke("sendRfpRequests", {
-        vendor_ids: selectedVendors.map(v => v.id),
-        project_title: data.project_title,
-        project_description: data.project_description,
+      const rfp = await base44.entities.RFP.create({
+        title: data.project_title,
+        description: data.project_description,
         budget_range: data.budget_range,
         timeline: data.timeline,
-        deadline: data.deadline,
-        requester_org: data.requester_org,
-        requester_website: data.requester_website,
+        deadline: data.deadline ? new Date(data.deadline).toISOString() : null,
+        organization_name: data.requester_org,
+        contact_name: user.full_name,
+        contact_email: user.email,
+        invited_vendor_ids: selectedVendors.map((v) => v.id),
+        rubric_criteria: DEFAULT_RUBRIC_CRITERIA.map((c) => ({ ...c })),
+        rubric_visibility: "public",
+        status: "active",
+      });
+
+      // Notify the invited vendors by email (server looks up contact emails by
+      // org ID and reads project details from the trusted RFP record).
+      await base44.functions.invoke("sendRfpRequests", {
+        rfp_id: rfp.id,
+        vendor_ids: selectedVendors.map((v) => v.id),
       });
 
       return rfp;
     },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["rfp-requests"] });
+    onSuccess: (rfp) => {
+      queryClient.invalidateQueries({ queryKey: ["my-rfps"] });
+      queryClient.invalidateQueries({ queryKey: ["invited-rfps"] });
       toast.success(`RFP sent to ${selectedVendors.length} vendor${selectedVendors.length !== 1 ? "s" : ""}`);
       onClose();
       resetForm();
+      if (rfp?.id) navigate(`/RFPDetail?id=${rfp.id}`);
     },
     onError: (error) => {
       toast.error("Failed to send RFP: " + error.message);
@@ -144,6 +155,9 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
                 </div>
               ))}
             </div>
+            <p className="text-xs text-slate-400 mt-3">
+              Each vendor is emailed a link to submit a proposal, which your team scores against a standard rubric.
+            </p>
           </div>
 
           {/* Your Organization */}

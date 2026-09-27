@@ -9,7 +9,6 @@ import { Building2, FileText, Settings, Mail, Calendar, DollarSign, Clock, Users
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { createPageUrl } from "../utils";
-import RFPResponseDialog from "../components/vendor/RFPResponseDialog";
 import RFPMessageThread from "../components/rfp/RFPMessageThread";
 import { useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
@@ -23,8 +22,6 @@ export default function VendorDashboard() {
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [selectedOrg, setSelectedOrg] = useState(null);
-  const [responseDialogOpen, setResponseDialogOpen] = useState(false);
-  const [selectedRFP, setSelectedRFP] = useState(null);
   const [messagingRFP, setMessagingRFP] = useState(null);
   const [editingService, setEditingService] = useState(null);
   const [serviceForm, setServiceForm] = useState({ title: "", description: "", service_category_slug: "", capability_tag_slugs: [], marketplace_tag_slugs: [], pricing_model: "custom_proposal", starting_price: "", availability_status: "accepting", request_quote_enabled: true, contact_enabled: true, status: "active", taxonomy_version: "2026.2" });
@@ -95,20 +92,17 @@ export default function VendorDashboard() {
     enabled: !!user,
   });
 
-  // Get RFP requests for selected org
+  // RFPs that invited this organization to submit a proposal
   const { data: rfpRequests = [] } = useQuery({
-    queryKey: ["rfp-requests", selectedOrg?.id],
-    queryFn: async () => {
-      const allRequests = await base44.entities.RFPRequest.list();
-      return allRequests.filter((req) => req.vendor_ids?.includes(selectedOrg.id));
-    },
+    queryKey: ["invited-rfps", selectedOrg?.id],
+    queryFn: () => base44.entities.RFP.filter({ invited_vendor_ids: { $in: [selectedOrg.id] } }, "-created_date"),
     enabled: !!selectedOrg,
   });
 
-  // Get responses submitted by this vendor
+  // Proposals this vendor has submitted for the selected org
   const { data: rfpResponses = [] } = useQuery({
-    queryKey: ["rfp-responses", selectedOrg?.id],
-    queryFn: () => base44.entities.RFPResponse.filter({ vendor_id: selectedOrg.id }),
+    queryKey: ["my-proposals-vendor", selectedOrg?.id],
+    queryFn: () => base44.entities.Proposal.filter({ vendor_org_id: selectedOrg.id }, "-created_date"),
     enabled: !!selectedOrg,
   });
 
@@ -198,7 +192,7 @@ export default function VendorDashboard() {
   }
 
   const sortedRFPs = [...rfpRequests].sort((a, b) => 
-    new Date(b.sent_at || b.created_date) - new Date(a.sent_at || a.created_date)
+    new Date(b.created_date) - new Date(a.created_date)
   );
 
   const hasResponded = (rfpId) => {
@@ -206,8 +200,7 @@ export default function VendorDashboard() {
   };
 
   const handleRespondToRFP = (rfp) => {
-    setSelectedRFP(rfp);
-    setResponseDialogOpen(true);
+    navigate(`/RFPDetail?id=${rfp.id}`);
   };
 
   return (
@@ -349,34 +342,32 @@ export default function VendorDashboard() {
                           <div className="flex items-start justify-between gap-4">
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-1">
-                                <h4 className="font-semibold">{rfp.project_title}</h4>
+                                <h4 className="font-semibold">{rfp.title}</h4>
                                 {hasResponded(rfp.id) && (
                                   <Badge variant="secondary" className="text-xs">Responded</Badge>
                                 )}
                               </div>
                               <p className="text-sm text-black/50 line-clamp-2 mb-2">
-                                {rfp.project_description}
+                                {rfp.description}
                               </p>
                               <div className="flex items-center gap-4 text-xs text-black/40">
                                 <span className="flex items-center gap-1">
                                   <Mail className="w-3 h-3" />
-                                  {rfp.requester_name}
+                                  {rfp.contact_name || rfp.organization_name}
                                 </span>
                                 <span className="flex items-center gap-1">
                                   <Calendar className="w-3 h-3" />
-                                  {new Date(rfp.sent_at || rfp.created_date).toLocaleDateString()}
+                                  {new Date(rfp.created_date).toLocaleDateString()}
                                 </span>
                               </div>
                             </div>
-                            {!hasResponded(rfp.id) && (
-                              <Button
-                                size="sm"
-                                onClick={() => handleRespondToRFP(rfp)}
-                                className="shrink-0"
-                              >
-                                Respond
-                              </Button>
-                            )}
+                            <Button
+                              size="sm"
+                              onClick={() => handleRespondToRFP(rfp)}
+                              className="shrink-0"
+                            >
+                              {hasResponded(rfp.id) ? "View" : "Respond"}
+                            </Button>
                           </div>
                         </div>
                       ))}
@@ -416,7 +407,7 @@ export default function VendorDashboard() {
                           <div className="flex items-start justify-between gap-4 mb-4">
                             <div className="flex-1">
                               <div className="flex items-center gap-2 mb-2">
-                                <h3 className="text-lg font-semibold">{rfp.project_title}</h3>
+                                <h3 className="text-lg font-semibold">{rfp.title}</h3>
                                 {hasResponded(rfp.id) && (
                                   <Badge className="bg-green-100 text-green-700 border-green-200">
                                     Proposal Submitted
@@ -426,12 +417,12 @@ export default function VendorDashboard() {
                               <div className="flex items-center gap-4 text-sm text-black/50 mb-3">
                                 <span className="flex items-center gap-1">
                                   <Mail className="w-4 h-4" />
-                                  {rfp.requester_name}
-                                  {rfp.requester_org && ` • ${rfp.requester_org}`}
+                                  {rfp.contact_name}
+                                  {rfp.organization_name && ` • ${rfp.organization_name}`}
                                 </span>
                                 <span className="flex items-center gap-1">
                                   <Calendar className="w-4 h-4" />
-                                  {new Date(rfp.sent_at || rfp.created_date).toLocaleDateString()}
+                                  {new Date(rfp.created_date).toLocaleDateString()}
                                 </span>
                               </div>
                             </div>
@@ -445,21 +436,19 @@ export default function VendorDashboard() {
                                 <Mail className="w-4 h-4 mr-1" />
                                 {messagingRFP?.id === rfp.id ? "Hide Chat" : "Message"}
                               </Button>
-                              {!hasResponded(rfp.id) && (
-                                <Button
-                                  onClick={() => handleRespondToRFP(rfp)}
-                                  className="bg-[#144fd9] hover:bg-[#144fd9]/90"
-                                >
-                                  Submit Proposal
-                                </Button>
-                              )}
+                              <Button
+                                onClick={() => handleRespondToRFP(rfp)}
+                                className="bg-[#144fd9] hover:bg-[#144fd9]/90"
+                              >
+                                {hasResponded(rfp.id) ? "View Proposal" : "Submit Proposal"}
+                              </Button>
                             </div>
                           </div>
 
                           <div className="space-y-3">
                             <div>
                               <h4 className="text-sm font-semibold text-black/50 mb-1">Project Description</h4>
-                              <p className="text-sm leading-relaxed">{rfp.project_description}</p>
+                              <p className="text-sm leading-relaxed">{rfp.description}</p>
                             </div>
 
                             <div className="grid sm:grid-cols-3 gap-4">
@@ -489,10 +478,10 @@ export default function VendorDashboard() {
                             <div className="pt-3 border-t">
                               <h4 className="text-xs font-semibold text-black/50 mb-1">Contact Information</h4>
                               <a
-                                href={`mailto:${rfp.requester_email}?subject=Re: ${rfp.project_title}`}
+                                href={`mailto:${rfp.contact_email}?subject=Re: ${rfp.title}`}
                                 className="text-sm text-[#144fd9] hover:underline"
                               >
-                                {rfp.requester_email}
+                                {rfp.contact_email}
                               </a>
                             </div>
                           </div>
@@ -501,7 +490,7 @@ export default function VendorDashboard() {
                           {messagingRFP?.id === rfp.id && selectedOrg && user && (
                             <div className="mt-4">
                               <RFPMessageThread
-                                rfpRequest={rfp}
+                                rfpRequest={{ id: rfp.id, project_title: rfp.title, requester_email: rfp.contact_email, requester_name: rfp.contact_name, requester_org: rfp.organization_name }}
                                 vendorOrgId={selectedOrg.id}
                                 vendorOrgName={selectedOrg.org_name}
                                 currentUser={user}
@@ -929,18 +918,6 @@ export default function VendorDashboard() {
           </Tabs>
         )}
 
-        {/* RFP Response Dialog */}
-        {selectedRFP && (
-          <RFPResponseDialog
-            isOpen={responseDialogOpen}
-            onClose={() => {
-              setResponseDialogOpen(false);
-              setSelectedRFP(null);
-            }}
-            rfp={selectedRFP}
-            vendorOrg={selectedOrg}
-          />
-        )}
       </div>
     </div>
   );
