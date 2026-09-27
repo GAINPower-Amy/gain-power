@@ -1,39 +1,7 @@
 {
   "name": "RubricTemplate",
   "properties": {
-    "name": {
-      "type": "string",
-      "description": "Template name shown when starting an RFP rubric"
-    },
-    "description": {
-      "type": "string",
-      "description": "When to use this rubric"
-    },
-    "criteria": {
-      "type": "array",
-      "description": "Starting criteria and point weights; an RFP copies these and the posting organization adjusts them",
-      "items": {
-        "type": "object",
-        "properties": {
-          "criterion": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "max_points": {
-            "type": "number"
-          }
-        }
-      }
-    },
-    "is_stock": {
-      "type": "boolean",
-      "default": false,
-      "description": "GAIN-provided starter rubric available to every organization"
-    },
     "created_by_email": {
-      "type": "string",
       "rls": {
         "read": {
           "$or": [
@@ -59,17 +27,77 @@
             }
           ]
         }
-      }
+      },
+      "type": "string"
+    },
+    "criteria": {
+      "description": "Starting criteria and point weights; an RFP copies these and the posting organization adjusts them",
+      "items": {
+        "properties": {
+          "anchors": {
+            "description": "What specific point values mean for this criterion, e.g. a low/mid/high anchor on a 5-point scale (1 = vague, no specifics; 3 = adequate, some specifics; 5 = fully vetted with concrete metrics). Optional; omit for criteria that don't need anchoring.",
+            "items": {
+              "properties": {
+                "label": {
+                  "description": "What a score at this point value looks like",
+                  "type": "string"
+                },
+                "points": {
+                  "description": "The point value this anchor describes",
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "description": {
+      "description": "When to use this rubric",
+      "type": "string"
+    },
+    "is_stock": {
+      "default": false,
+      "description": "GAIN-provided starter rubric available to every organization",
+      "type": "boolean"
+    },
+    "name": {
+      "description": "Template name shown when starting an RFP rubric",
+      "type": "string"
     }
   },
   "required": [
     "name",
     "criteria"
   ],
-  "type": "object",
   "rls": {
     "create": {
       "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
     },
     "read": true,
     "update": {
@@ -83,18 +111,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
     }
-  }
+  },
+  "type": "object"
 }
