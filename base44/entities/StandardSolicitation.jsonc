@@ -1,77 +1,11 @@
 {
   "name": "StandardSolicitation",
-  "type": "object",
   "properties": {
-    "name": {
-      "type": "string",
-      "description": "Standard name shown when adopting it, e.g. GAIN Standard: Digital Advertising"
-    },
     "category": {
-      "type": "string",
-      "description": "Marketplace service category this standard belongs to"
-    },
-    "summary": {
-      "type": "string",
-      "description": "One sentence on when an organization should use this standard"
-    },
-    "scope_prompts": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Prompts that build the scope scaffold in the solicitation description"
-    },
-    "questions": {
-      "type": "array",
-      "description": "Questions a respondent answers. GAIN standards share one common set of questions, so a vendor's standing answer carries across every standard.",
-      "items": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string"
-          },
-          "hint": {
-            "type": "string"
-          }
-        }
-      }
-    },
-    "requirements": {
-      "type": "string",
-      "description": "Standard requirements and expectations applied to a solicitation"
-    },
-    "rubric_criteria": {
-      "type": "array",
-      "description": "Standard evaluation criteria, so proposals posted from the same standard are scored the same way",
-      "items": {
-        "type": "object",
-        "properties": {
-          "criterion": {
-            "type": "string"
-          },
-          "description": {
-            "type": "string"
-          },
-          "max_points": {
-            "type": "number"
-          }
-        }
-      }
-    },
-    "service_tags": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Marketplace services this standard targets, applied to the solicitation"
-    },
-    "is_stock": {
-      "type": "boolean",
-      "default": true,
-      "description": "GAIN-provided standard available to every organization"
+      "description": "Marketplace service category this standard belongs to",
+      "type": "string"
     },
     "created_by_email": {
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -83,7 +17,89 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "is_stock": {
+      "default": true,
+      "description": "GAIN-provided standard available to every organization",
+      "type": "boolean"
+    },
+    "name": {
+      "description": "Standard name shown when adopting it, e.g. GAIN Standard: Digital Advertising",
+      "type": "string"
+    },
+    "questions": {
+      "description": "Questions a respondent answers. GAIN standards share one common set of questions, so a vendor's standing answer carries across every standard.",
+      "items": {
+        "properties": {
+          "hint": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "requirements": {
+      "description": "Standard requirements and expectations applied to a solicitation",
+      "type": "string"
+    },
+    "rubric_criteria": {
+      "description": "Standard evaluation criteria, so proposals posted from the same standard are scored the same way",
+      "items": {
+        "properties": {
+          "anchors": {
+            "description": "What specific point values mean for this criterion, e.g. a low/mid/high anchor on a 5-point scale (1 = vague, no specifics; 3 = adequate, some specifics; 5 = fully vetted with concrete metrics). Optional; omit for criteria that don't need anchoring.",
+            "items": {
+              "properties": {
+                "label": {
+                  "description": "What a score at this point value looks like",
+                  "type": "string"
+                },
+                "points": {
+                  "description": "The point value this anchor describes",
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
+          "criterion": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "max_points": {
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "scope_prompts": {
+      "description": "Prompts that build the scope scaffold in the solicitation description",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "service_tags": {
+      "description": "Marketplace services this standard targets, applied to the solicitation",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "summary": {
+      "description": "One sentence on when an organization should use this standard",
+      "type": "string"
     }
   },
   "required": [
@@ -92,6 +108,11 @@
   ],
   "rls": {
     "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
       "user_condition": {
         "role": "admin"
       }
@@ -108,11 +129,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
