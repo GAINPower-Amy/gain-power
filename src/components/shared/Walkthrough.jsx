@@ -95,11 +95,9 @@ export default function Walkthrough({ steps, tourId }) {
 
   return (
     <>
-      {/* Invisible clickable backdrop to exit */}
-      <div 
-        className="fixed inset-0 z-[9997]" 
-        onClick={finishTour} 
-      />
+      {/* Click-through backdrop. Keeps the page interactive (e.g. the hero search)
+          while the tour is showing; dismiss via the Skip / X / Next controls or Esc. */}
+      <div className="fixed inset-0 z-[9997] pointer-events-none" />
 
       {/* Dimmed background via massive box-shadow on the target element */}
       {targetRect ? (
