@@ -1,61 +1,22 @@
 {
   "name": "RFP",
-  "type": "object",
   "properties": {
-    "title": {
-      "type": "string",
-      "description": "Project title"
+    "auto_decline_score": {
+      "description": "Percentage below which a scored proposal is automatically declined. Leave empty to require a manual decision.",
+      "type": "number"
     },
-    "description": {
-      "type": "string",
-      "description": "Detailed project description"
+    "auto_shortlist_score": {
+      "description": "Percentage at or above which a scored proposal is automatically shortlisted. Leave empty to require a manual decision.",
+      "type": "number"
     },
-    "budget_range": {
-      "type": "string",
-      "description": "Budget range for the project"
+    "broadcast_count": {
+      "default": 0,
+      "description": "Number of vendors notified",
+      "type": "number"
     },
-    "timeline": {
-      "type": "string",
-      "description": "Expected project timeline"
-    },
-    "deadline": {
-      "type": "string",
+    "broadcast_notified_at": {
+      "description": "Internal idempotency marker for RFP provider broadcast",
       "format": "date-time",
-      "description": "Proposal submission deadline"
-    },
-    "target_services": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Services/tags to target consultants"
-    },
-    "target_org_types": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Organization types to target"
-    },
-    "invited_vendor_ids": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      },
-      "description": "Specific organization IDs invited to this RFP (e.g. from a marketplace compare selection). These vendors see the RFP in their dashboard and are emailed a link to submit a scored proposal."
-    },
-    "requirements": {
-      "type": "string",
-      "description": "Specific requirements or qualifications"
-    },
-    "standard_solicitation_name": {
-      "type": "string",
-      "description": "GAIN standard this solicitation was posted from, if any. Solicitations posted from a standard appear in the standard catalog."
-    },
-    "standard_alert_notified_at": {
-      "type": "string",
-      "format": "date-time",
-      "description": "Internal idempotency marker for the standard solicitation alert to prepared vendors",
       "rls": {
         "read": {
           "user_condition": {
@@ -67,29 +28,82 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "budget_range": {
+      "description": "Budget range for the project",
+      "type": "string"
+    },
+    "contact_email": {
+      "type": "string"
+    },
+    "contact_name": {
+      "type": "string"
+    },
+    "deadline": {
+      "description": "Proposal submission deadline",
+      "format": "date-time",
+      "type": "string"
+    },
+    "description": {
+      "description": "Detailed project description",
+      "type": "string"
+    },
+    "invited_vendor_ids": {
+      "description": "Specific organization IDs invited to this RFP (e.g. from a marketplace compare selection). These vendors see the RFP in their dashboard and are emailed a link to submit a scored proposal.",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "organization_name": {
+      "type": "string"
+    },
+    "proposal_count": {
+      "default": 0,
+      "type": "number"
     },
     "questions": {
-      "type": "array",
       "description": "Questions a respondent answers, in order. GAIN standards share one common set, so a vendor's standing answers carry across them.",
       "items": {
-        "type": "object",
         "properties": {
-          "question": {
-            "type": "string"
-          },
           "hint": {
             "type": "string"
+          },
+          "question": {
+            "type": "string"
           }
-        }
-      }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "requirements": {
+      "description": "Specific requirements or qualifications",
+      "type": "string"
     },
     "rubric_criteria": {
-      "type": "array",
       "description": "Scoring rubric published with this solicitation. Each reviewer awards points per criterion; the reviewer's total is measured against the criteria maximum.",
       "items": {
-        "type": "object",
         "properties": {
+          "anchors": {
+            "description": "What specific point values mean for this criterion, e.g. a low/mid/high anchor on a 5-point scale (1 = vague, no specifics; 3 = adequate, some specifics; 5 = fully vetted with concrete metrics). Shown to reviewers while scoring. Optional; omit for criteria that don't need anchoring.",
+            "items": {
+              "properties": {
+                "label": {
+                  "description": "What a score at this point value looks like",
+                  "type": "string"
+                },
+                "points": {
+                  "description": "The point value this anchor describes",
+                  "type": "number"
+                }
+              },
+              "type": "object"
+            },
+            "type": "array"
+          },
           "criterion": {
             "type": "string"
           },
@@ -99,62 +113,27 @@
           "max_points": {
             "type": "number"
           }
-        }
-      }
+        },
+        "type": "object"
+      },
+      "type": "array"
     },
     "rubric_template_name": {
-      "type": "string",
-      "description": "Rubric template the criteria were started from, if any"
+      "description": "Rubric template the criteria were started from, if any",
+      "type": "string"
     },
     "rubric_visibility": {
-      "type": "string",
+      "default": "public",
+      "description": "Whether each vendor sees their own score and feedback. 'public' shares the vendor their own result; 'private' keeps scoring inside the posting organization.",
       "enum": [
         "public",
         "private"
       ],
-      "default": "public",
-      "description": "Whether each vendor sees their own score and feedback. 'public' shares the vendor their own result; 'private' keeps scoring inside the posting organization."
-    },
-    "auto_shortlist_score": {
-      "type": "number",
-      "description": "Percentage at or above which a scored proposal is automatically shortlisted. Leave empty to require a manual decision."
-    },
-    "auto_decline_score": {
-      "type": "number",
-      "description": "Percentage below which a scored proposal is automatically declined. Leave empty to require a manual decision."
-    },
-    "contact_email": {
       "type": "string"
     },
-    "contact_name": {
-      "type": "string"
-    },
-    "organization_name": {
-      "type": "string"
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "draft",
-        "active",
-        "closed",
-        "awarded"
-      ],
-      "default": "draft"
-    },
-    "broadcast_count": {
-      "type": "number",
-      "default": 0,
-      "description": "Number of vendors notified"
-    },
-    "proposal_count": {
-      "type": "number",
-      "default": 0
-    },
-    "broadcast_notified_at": {
-      "type": "string",
+    "standard_alert_notified_at": {
+      "description": "Internal idempotency marker for the standard solicitation alert to prepared vendors",
       "format": "date-time",
-      "description": "Internal idempotency marker for RFP provider broadcast",
       "rls": {
         "read": {
           "user_condition": {
@@ -166,7 +145,44 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "standard_solicitation_name": {
+      "description": "GAIN standard this solicitation was posted from, if any. Solicitations posted from a standard appear in the standard catalog.",
+      "type": "string"
+    },
+    "status": {
+      "default": "draft",
+      "enum": [
+        "draft",
+        "active",
+        "closed",
+        "awarded"
+      ],
+      "type": "string"
+    },
+    "target_org_types": {
+      "description": "Organization types to target",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "target_services": {
+      "description": "Services/tags to target consultants",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "timeline": {
+      "description": "Expected project timeline",
+      "type": "string"
+    },
+    "title": {
+      "description": "Project title",
+      "type": "string"
     }
   },
   "required": [
@@ -176,6 +192,11 @@
   "rls": {
     "create": {
       "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -203,11 +224,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
