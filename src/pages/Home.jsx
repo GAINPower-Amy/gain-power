@@ -19,6 +19,7 @@ import SuggestedConnections from '@/components/home/SuggestedConnections';
 import PlatformStats from '@/components/home/PlatformStats';
 import ContributeActionBar from '@/components/home/ContributeActionBar';
 import MarketplaceTeaser from '@/components/home/MarketplaceTeaser';
+import HomeDashboard from '@/pages/HomeDashboard';
 
 export default function Home() {
   const homeTourSteps = [
@@ -132,6 +133,23 @@ export default function Home() {
       e.target.reset();
     }
   };
+
+  // Logged-in users land on the LinkedIn-style dashboard instead of the marketing page.
+  if (isAuth) {
+    return (
+      <div className="bg-[#f4f2ee] min-h-screen">
+        <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
+        {showOnboarding && (
+          <OnboardingWizard
+            user={onboardingUser}
+            memberProfile={onboardingProfile}
+            onComplete={() => setShowOnboarding(false)}
+          />
+        )}
+        <HomeDashboard />
+      </div>
+    );
+  }
 
   return (
     <div className="bg-white min-h-screen">

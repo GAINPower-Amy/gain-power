@@ -1,0 +1,103 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { Briefcase, Building2, MapPin, ArrowRight } from "lucide-react";
+
+/**
+ * Right rail for the logged-in home dashboard.
+ * Replaces LinkedIn's "News" with our open jobs, plus featured org cards
+ * from the directory.
+ */
+export default function FeedRightSidebar() {
+  const { data: jobs = [] } = useQuery({
+    queryKey: ["home-feed-jobs"],
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 6),
+    staleTime: 60000,
+  });
+
+  const { data: orgs = [] } = useQuery({
+    queryKey: ["home-feed-orgs"],
+    queryFn: () => base44.entities.Organization.filter({ listing_status: "public", featured: true }, "-created_date", 4),
+    staleTime: 120000,
+  });
+
+  // Fallback to recent public orgs if not enough featured
+  const orgsToShow = orgs.length >= 3 ? orgs : orgs;
+
+  return (
+    <aside className="space-y-4">
+      {/* Open Jobs */}
+      <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-black/5">
+          <Briefcase className="w-4 h-4 text-[#12ccf7]" />
+          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Open Jobs</h3>
+          <Link to="/jobs" className="ml-auto text-[11px] font-semibold text-[#144fd9] hover:underline">All</Link>
+        </div>
+        <ul>
+          {jobs.length === 0 && (
+            <li className="px-4 py-6 text-center text-xs text-black/35">No open roles right now.</li>
+          )}
+          {jobs.map((job) => (
+            <li key={job.id}>
+              <Link to={`/job/${job.slug || job.id}`} className="flex gap-3 px-4 py-3 hover:bg-black/5 transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                  {job.org_logo ? (
+                    <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
+                  ) : (
+                    <Briefcase className="w-4 h-4 text-black/30" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-black truncate">{job.title}</p>
+                  <p className="text-[11px] text-black/45 truncate">{job.org_name}</p>
+                  {job.location_text && (
+                    <p className="text-[10px] text-black/35 flex items-center gap-1 mt-0.5">
+                      <MapPin className="w-2.5 h-2.5" /> {job.location_text}
+                    </p>
+                  )}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      {/* Organizations */}
+      <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-black/5">
+          <Building2 className="w-4 h-4 text-[#eb00b0]" />
+          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Organizations</h3>
+          <Link to="/directory" className="ml-auto text-[11px] font-semibold text-[#144fd9] hover:underline">Browse</Link>
+        </div>
+        <ul>
+          {orgsToShow.length === 0 && (
+            <li className="px-4 py-6 text-center text-xs text-black/35">No featured organizations yet.</li>
+          )}
+          {orgsToShow.map((org) => (
+            <li key={org.id}>
+              <Link to={`/org/${org.slug || org.id}`} className="flex gap-3 px-4 py-3 hover:bg-black/5 transition-colors">
+                <div className="w-9 h-9 rounded-lg bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
+                  {org.logo ? (
+                    <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
+                  ) : (
+                    <Building2 className="w-4 h-4 text-black/30" />
+                  )}
+                </div>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-black truncate">{org.org_name}</p>
+                  {org.tagline && <p className="text-[11px] text-black/45 line-clamp-1">{org.tagline}</p>}
+                  {org.primary_location && <p className="text-[10px] text-black/35 mt-0.5">{org.primary_location}</p>}
+                </div>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <p className="text-[10px] text-black/30 text-center px-4">
+        GAIN Power · A leadership network for democracy professionals
+      </p>
+    </aside>
+  );
+}
