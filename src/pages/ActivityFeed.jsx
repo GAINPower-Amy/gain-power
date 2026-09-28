@@ -2,7 +2,7 @@ import React, { useState, useEffect, useMemo, useRef } from "react";
 import RecommendedForYou from "../components/feed/RecommendedForYou";
 import QuickPostComposer from "../components/feed/QuickPostComposer";
 import DailyPrompt from "../components/feed/DailyPrompt";
-import AdBanner from "../components/shared/AdBanner";
+import PromotedFeedCard from "../components/feed/PromotedFeedCard";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
@@ -427,9 +427,6 @@ export default function ActivityFeed() {
           {/* Personalized recommendations */}
           <RecommendedForYou user={user} />
 
-          {/* Activity Feed Banner Ad */}
-          <AdBanner placement="activity_feed" className="h-32 sm:h-40 w-full" />
-
           {/* Hero feature */}
           {hero && <HeroCard item={hero} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />}
 
@@ -441,8 +438,11 @@ export default function ActivityFeed() {
                 <div className="flex-1 h-px bg-black/8" />
               </div>
               <div className="grid sm:grid-cols-2 gap-4">
-                {features.map((item) => (
-                  <BiteCard key={`${item._type}-${item.id}`} item={item} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />
+                {features.map((item, i) => (
+                  <React.Fragment key={`${item._type}-${item.id}`}>
+                    <BiteCard item={item} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />
+                    {i === 1 && <PromotedFeedCard index={0} />}
+                  </React.Fragment>
                 ))}
               </div>
             </div>
@@ -471,8 +471,11 @@ export default function ActivityFeed() {
                 <div className="flex-1 h-px bg-black/8" />
               </div>
               <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {moreCards.map((item) => (
-                  <BiteCard key={`${item._type}-${item.id}`} item={item} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />
+                {moreCards.map((item, i) => (
+                  <React.Fragment key={`${item._type}-${item.id}`}>
+                    <BiteCard item={item} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />
+                    {(i + 1) % 3 === 0 && <PromotedFeedCard index={Math.floor((i + 1) / 3)} />}
+                  </React.Fragment>
                 ))}
               </div>
             </div>
