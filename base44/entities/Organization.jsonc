@@ -1639,35 +1639,19 @@
         "role": "admin"
       }
     },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
-    },
     "read": {
       "$or": [
         {
           "data.status": "approved"
         },
         {
-          "id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.contact_email": "{{user.email}}"
+        },
+        {
+          "data.claimed_by_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -1679,40 +1663,13 @@
     "update": {
       "$or": [
         {
-          "id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.auth_user_ids": "{{user.id}}",
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin",
-                          "editor"
-                        ]
-                      }
-                    },
-                    {
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin",
-                          "editor"
-                        ]
-                      },
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                }
-              },
-              "field": "data.org_id"
-            }
-          }
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.contact_email": "{{user.email}}"
+        },
+        {
+          "data.claimed_by_email": "{{user.email}}"
         },
         {
           "user_condition": {
@@ -1720,6 +1677,11 @@
           }
         }
       ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     }
   },
   "type": "object"
