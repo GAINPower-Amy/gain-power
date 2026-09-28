@@ -266,9 +266,6 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
 
       {/* Public routes — accessible without authentication */}
-      {/* Root is public: logged-out visitors see the marketing landing; logged-in members
-          see the LinkedIn-style dashboard (Home branches internally on auth state). */}
-      <Route path="/" element={<LayoutWrapper currentPageName="Home"><MainPage /></LayoutWrapper>} />
       <Route path="/waitlist" element={<Waitlist />} />
       <Route path="/embed/consultants" element={<ConsultantDirectoryEmbed />} />
       <Route path="/embed" element={<EmbedPartnerKit />} />
@@ -316,6 +313,11 @@ const AuthenticatedApp = () => {
 
       {/* Protected workflows — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
+        <Route path="/" element={
+          <LayoutWrapper currentPageName={mainPageKey}>
+            <MainPage />
+          </LayoutWrapper>
+        } />
         {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path) && !path.startsWith("Admin")).map(([path, Page]) => (
           <Route
             key={path}
