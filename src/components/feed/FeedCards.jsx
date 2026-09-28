@@ -1,0 +1,161 @@
+import React from "react";
+import { Link } from "react-router-dom";
+import { MapPin, Clock, ArrowRight } from "lucide-react";
+import { createPageUrl } from "@/utils";
+
+export const TYPE_META = {
+  job: { label: "HIRING", accent: "#12ccf7" },
+  event: { label: "EVENT", accent: "#eb00b0" },
+  post: { label: "COMMUNITY", accent: "#bffa30" },
+  org_post: { label: "DISPATCH", accent: "#48f1d0" },
+  member: { label: "NEW VOICE", accent: "#ffaffc" },
+  nomination: { label: "AWARDS", accent: "#f59e0b" },
+};
+
+export function timeAgo(date) {
+  const diff = Date.now() - new Date(date).getTime();
+  const mins = Math.floor(diff / 60000);
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 7) return `${days}d ago`;
+  return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
+}
+
+// Hero / Feature card
+export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
+  const meta = TYPE_META[item._type] || TYPE_META.post;
+  return (
+    <div className="relative rounded-3xl overflow-hidden border border-black/10 group cursor-pointer mb-2">
+      {item._avatar ? (
+        <div className="relative h-72 sm:h-96">
+          <img src={item._avatar} alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent" />
+          <div className="absolute inset-0 p-7 flex flex-col justify-end">
+            <span className="text-[10px] font-black tracking-[0.2em] mb-3" style={{ color: meta.accent }}>
+              {meta.label}
+            </span>
+            <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-3 max-w-xl">{item._title}</h2>
+            {item._body && <p className="text-white/70 text-sm leading-relaxed line-clamp-2 max-w-lg mb-4">{item._body}</p>}
+            <div className="flex items-center gap-3">
+              {item._org && <span className="text-white/50 text-xs">{item._org}</span>}
+              <span className="text-white/30 text-xs">{timeAgo(item._date)}</span>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <div className="p-8 sm:p-10" style={{ background: `linear-gradient(135deg, ${meta.accent}15, #fff)` }}>
+          <span className="text-[10px] font-black tracking-[0.2em] mb-4 block" style={{ color: meta.accent }}>{meta.label}</span>
+          <h2 className="text-2xl sm:text-3xl font-bold leading-tight mb-3 max-w-xl">{item._title}</h2>
+          {item._body && <p className="text-black/50 text-sm leading-relaxed line-clamp-3 max-w-lg mb-4">{item._body}</p>}
+          <div className="flex items-center gap-3">
+            {item._org && <span className="text-black/40 text-xs">{item._org}</span>}
+            <span className="text-black/30 text-xs">{timeAgo(item._date)}</span>
+          </div>
+        </div>
+      )}
+
+      {/* CTA strip */}
+      <div className="border-t border-white/10 bg-black/5 backdrop-blur-sm flex items-center justify-between px-6 py-3">
+        <span className="text-xs text-black/40">
+          {item._type === "event" && item.start_datetime && (
+            <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" />{new Date(item.start_datetime).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
+          )}
+          {item._type === "job" && item.location && (
+            <span className="flex items-center gap-1.5"><MapPin className="w-3 h-3" />{item.location}</span>
+          )}
+        </span>
+        <div className="flex gap-2">
+          {item._type === "event" && (
+            rsvpedIds.has(item.id)
+              ? <span className="text-xs text-green-600 font-semibold">✓ Going</span>
+              : <button onClick={() => onRsvp(item)} className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP →</button>
+          )}
+          {item._type === "nomination" && (
+            <Link to={createPageUrl("AwardVote")}>
+              <button className="text-xs font-bold px-4 py-1.5 rounded-full bg-amber-400 text-black">Vote Now →</button>
+            </Link>
+          )}
+          {item._link && (
+            <Link to={item._link}>
+              <button className="text-xs font-bold text-black/50 hover:text-black flex items-center gap-1">Read <ArrowRight className="w-3 h-3" /></button>
+            </Link>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+}
+
+// Compact bite-size card
+export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
+  const meta = TYPE_META[item._type] || TYPE_META.post;
+  return (
+    <div className="border border-black/8 rounded-2xl p-5 hover:border-black/25 transition-all bg-white flex flex-col h-full">
+      <div className="flex items-center gap-2 mb-3">
+        <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent === "#bffa30" ? "#666" : meta.accent }}>
+          {meta.label}
+        </span>
+        <span className="text-[10px] text-black/25 ml-auto shrink-0">{timeAgo(item._date)}</span>
+      </div>
+
+      {item._avatar && (
+        <img src={item._avatar} alt="" className="w-full h-28 object-cover rounded-xl mb-3" />
+      )}
+
+      <p className="font-bold text-sm leading-snug mb-1.5 flex-1">{item._title}</p>
+      {item._org && <p className="text-[11px] text-black/35 mb-2">{item._org}</p>}
+      {item._body && <p className="text-xs text-black/45 line-clamp-2 leading-relaxed mb-3">{item._body}</p>}
+
+      {item._type === "event" && item.start_datetime && (
+        <p className="text-[10px] text-black/35 flex items-center gap-1 mb-3">
+          <Clock className="w-3 h-3" />
+          {new Date(item.start_datetime).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+        </p>
+      )}
+      {item._type === "job" && item.location && (
+        <p className="text-[10px] text-black/35 flex items-center gap-1 mb-3"><MapPin className="w-3 h-3" />{item.location}</p>
+      )}
+
+      <div className="flex items-center gap-2 mt-auto pt-2 border-t border-black/5">
+        {item._type === "event" && (
+          rsvpedIds.has(item.id)
+            ? <span className="text-[11px] text-green-600 font-semibold">✓ Going</span>
+            : <button onClick={() => onRsvp(item)} className="text-[11px] font-bold px-3 py-1 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP</button>
+        )}
+        {item._type === "nomination" && (
+          <Link to={createPageUrl("AwardVote")}>
+            <button className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-400 text-black">Vote</button>
+          </Link>
+        )}
+        {item._link && (
+          <Link to={item._link} className="text-[11px] font-semibold text-black/40 hover:text-black flex items-center gap-0.5 ml-auto">
+            Read more <ArrowRight className="w-3 h-3" />
+          </Link>
+        )}
+      </div>
+    </div>
+  );
+}
+
+// Inline ticker / quick bite (single-line)
+export function TickerItem({ item }) {
+  const meta = TYPE_META[item._type] || TYPE_META.post;
+  return (
+    <div className="flex items-center gap-3 py-3 border-b border-black/5 last:border-0">
+      <span className="text-[9px] font-black tracking-widest shrink-0 w-20 text-right" style={{ color: meta.accent === "#bffa30" ? "#999" : meta.accent }}>
+        {meta.label}
+      </span>
+      <div className="w-px h-4 bg-black/10 shrink-0" />
+      <p className="text-sm font-medium flex-1 truncate">{item._title}</p>
+      {item._org && <span className="text-xs text-black/30 shrink-0 hidden sm:block">{item._org}</span>}
+      <span className="text-[10px] text-black/25 shrink-0">{timeAgo(item._date)}</span>
+      {item._link && (
+        <Link to={item._link} className="shrink-0">
+          <ArrowRight className="w-3.5 h-3.5 text-black/25 hover:text-black transition-colors" />
+        </Link>
+      )}
+    </div>
+  );
+}

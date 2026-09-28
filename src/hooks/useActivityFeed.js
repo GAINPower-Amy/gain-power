@@ -1,0 +1,181 @@
+import { useState, useEffect, useMemo, useRef } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { toast } from "sonner";
+
+export const FILTERS = [
+  { key: "all", label: "Everything" },
+  { key: "event", label: "Events" },
+  { key: "job", label: "Jobs" },
+  { key: "org_post", label: "Dispatches" },
+  { key: "post", label: "Community" },
+  { key: "nomination", label: "Awards" },
+  { key: "member", label: "New Voices" },
+];
+
+/**
+ * Aggregates the six activity content types (jobs, events, dispatches,
+ * community posts, new members, award nominations) into one chronological,
+ * follow-prioritized stream. Shared by the merged logged-in home feed.
+ */
+export function useActivityFeed(user) {
+  const [filter, setFilter] = useState("all");
+  const [rsvpedIds, setRsvpedIds] = useState(new Set());
+  const [prefillText, setPrefillText] = useState("");
+  const composerRef = useRef(null);
+  const queryClient = useQueryClient();
+
+  // Realtime subscriptions — invalidate the relevant query on any change.
+  useEffect(() => {
+    if (!user) return;
+    const unsubs = [
+      base44.entities.Job.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-jobs"] })),
+      base44.entities.Event.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-events"] })),
+      base44.entities.MemberPost.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-mposts"] })),
+      base44.entities.Post.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-orgposts"] })),
+      base44.entities.MemberProfile.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-members"] })),
+      base44.entities.AwardNomination.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-nominations"] })),
+      base44.entities.EventRSVP.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-rsvps", user?.email] })),
+    ];
+    return () => unsubs.forEach((u) => u());
+  }, [queryClient, user?.email]);
+
+  const { data: orgFollows = [] } = useQuery({
+    queryKey: ["of-activity", user?.email],
+    queryFn: () => base44.entities.OrgFollow.filter({ user_email: user.email, type: "follow" }),
+    enabled: !!user,
+  });
+
+  const { data: jobs = [] } = useQuery({
+    queryKey: ["activity-jobs"],
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 20),
+    enabled: !!user,
+  });
+
+  const { data: events = [] } = useQuery({
+    queryKey: ["activity-events"],
+    queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_datetime", 20),
+    enabled: !!user,
+  });
+
+  const { data: memberPosts = [] } = useQuery({
+    queryKey: ["activity-mposts"],
+    queryFn: () => base44.entities.MemberPost.filter({ status: "published" }, "-published_at", 30),
+    enabled: !!user,
+  });
+
+  const { data: allOrgPosts = [] } = useQuery({
+    queryKey: ["activity-orgposts"],
+    queryFn: () => base44.entities.Post.filter({ status: "published" }, "-published_at", 100),
+    enabled: !!user,
+  });
+
+  const orgPosts = useMemo(
+    () => allOrgPosts.filter((p) => p.tags?.some((t) => t.toLowerCase() === "feed")).slice(0, 20),
+    [allOrgPosts]
+  );
+
+  const { data: newMembers = [] } = useQuery({
+    queryKey: ["activity-members"],
+    queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 10),
+    enabled: !!user,
+  });
+
+  const { data: nominations = [] } = useQuery({
+    queryKey: ["activity-nominations"],
+    queryFn: () => base44.entities.AwardNomination.filter({ status: "approved" }, "-created_date", 10),
+    enabled: !!user,
+  });
+
+  const { data: myRsvps = [] } = useQuery({
+    queryKey: ["activity-rsvps", user?.email],
+    queryFn: () => base44.entities.EventRSVP.filter({ user_email: user.email }),
+    enabled: !!user,
+  });
+
+  useEffect(() => {
+    if (myRsvps.length) setRsvpedIds(new Set(myRsvps.map((r) => r.event_id)));
+  }, [myRsvps]);
+
+  const followedOrgIds = new Set(orgFollows.map((f) => f.org_id));
+
+  const allItems = useMemo(() => {
+    if (!user) return [];
+    const now = new Date();
+    const items = [];
+
+    jobs.forEach((j) => items.push({
+      ...j, _type: "job", _date: j.created_date,
+      _title: j.title, _body: j.description?.slice(0, 200),
+      _org: j.org_name, _avatar: j.org_logo,
+      _link: `/JobDetail?id=${j.id}`,
+      _priority: followedOrgIds.has(j.org_id) ? 3 : 1,
+      _rich: !!j.org_logo,
+    }));
+
+    events.filter((e) => new Date(e.start_datetime) > now).forEach((e) => items.push({
+      ...e, _type: "event", _date: e.created_date,
+      _title: e.title, _body: e.description?.slice(0, 200),
+      _org: e.org_name, _avatar: e.cover_image,
+      _link: `/EventDetail?id=${e.id}`,
+      _priority: followedOrgIds.has(e.org_id) ? 3 : 2,
+      _rich: !!e.cover_image,
+    }));
+
+    memberPosts.forEach((p) => items.push({
+      ...p, _type: "post", _date: p.published_at || p.created_date,
+      _title: p.author_name, _body: p.body?.slice(0, 240),
+      _avatar: p.author_headshot,
+      _link: `/PostDetail?id=${p.id}&type=member`,
+      _priority: 1, _rich: !!p.author_headshot,
+    }));
+
+    orgPosts.forEach((p) => items.push({
+      ...p, _type: "org_post", _date: p.published_at || p.created_date,
+      _title: p.title, _body: p.excerpt || p.body?.slice(0, 200),
+      _org: p.org_name, _avatar: p.cover_image,
+      _link: `/PostDetail?id=${p.id}`,
+      _priority: followedOrgIds.has(p.org_id) ? 3 : 2,
+      _rich: !!p.cover_image,
+    }));
+
+    const twoWeeksAgo = new Date(now - 14 * 24 * 60 * 60 * 1000);
+    newMembers.filter((m) => new Date(m.created_date) > twoWeeksAgo).forEach((m) => items.push({
+      ...m, _type: "member", _date: m.created_date,
+      _title: `${m.full_name} joined GAIN Power`,
+      _body: m.current_title && m.current_employer ? `${m.current_title} at ${m.current_employer}` : m.bio?.slice(0, 120),
+      _avatar: m.headshot,
+      _link: `/member/${m.user_email}`,
+      _priority: 1, _rich: !!m.headshot,
+    }));
+
+    nominations.forEach((n) => items.push({
+      ...n, _type: "nomination", _date: n.created_date,
+      _title: `${n.nominee_name} nominated for ${n.category_name}`,
+      _body: n.statement?.slice(0, 200),
+      _avatar: n.nominee_headshot,
+      _priority: 2, _rich: !!n.nominee_headshot,
+    }));
+
+    return items.sort((a, b) => {
+      if (b._priority !== a._priority) return b._priority - a._priority;
+      return new Date(b._date) - new Date(a._date);
+    });
+  }, [jobs, events, memberPosts, orgPosts, newMembers, nominations, followedOrgIds, user]);
+
+  const filtered = filter === "all" ? allItems : allItems.filter((i) => i._type === filter);
+
+  const handleRsvp = async (event) => {
+    if (!user) return;
+    await base44.entities.EventRSVP.create({ event_id: event.id, user_email: user.email, rsvp_status: "going" });
+    setRsvpedIds((prev) => new Set([...prev, event.id]));
+    toast.success("You're going! 🎉");
+  };
+
+  return {
+    filtered, allItems, filter, setFilter,
+    rsvpedIds, handleRsvp,
+    prefillText, setPrefillText, composerRef,
+    queryClient,
+  };
+}

@@ -1,23 +1,24 @@
 import React, { useState, useEffect } from "react";
-import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import QuickPostComposer from "@/components/feed/QuickPostComposer";
-import MemberPostCard from "@/components/feed/MemberPostCard";
+import DailyPrompt from "@/components/feed/DailyPrompt";
+import RecommendedForYou from "@/components/feed/RecommendedForYou";
 import PromotedFeedCard from "@/components/feed/PromotedFeedCard";
+import { BiteCard, TickerItem } from "@/components/feed/FeedCards";
+import FeaturedRail from "@/components/feed/FeaturedRail";
 import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
-import { Link } from "react-router-dom";
-import { PenSquare, TrendingUp } from "lucide-react";
+import { useActivityFeed, FILTERS } from "@/hooks/useActivityFeed";
+import { Zap } from "lucide-react";
 
 /**
- * LinkedIn-style logged-in home dashboard.
- * Three columns: profile/analytics rail, composer + posts feed, jobs + orgs rail.
+ * Merged logged-in home: the activity feed lives inside the three-column
+ * LinkedIn-style shell. Center = composer + prompts + filterable stream;
+ * right rail = featured picks + jobs/orgs; left rail = profile.
  */
 export default function HomeDashboard() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [prefillText, setPrefillText] = useState("");
-  const queryClient = useQueryClient();
 
   useEffect(() => {
     (async () => {
@@ -32,14 +33,18 @@ export default function HomeDashboard() {
     })();
   }, []);
 
-  const { data: posts = [] } = useQuery({
-    queryKey: ["home-feed-posts"],
-    queryFn: () => base44.entities.MemberPost.filter({ status: "published" }, "-published_at", 30),
-    enabled: !!user,
-    staleTime: 30000,
-  });
+  const {
+    filtered, filter, setFilter,
+    rsvpedIds, handleRsvp,
+    prefillText, setPrefillText, composerRef,
+    queryClient,
+  } = useActivityFeed(user);
 
-  const refresh = () => queryClient.invalidateQueries({ queryKey: ["home-feed-posts"] });
+  // Featured (hero + picks) go to the right rail; center keeps the scan + stream.
+  const railHero = filtered[0];
+  const railFeatures = filtered.slice(1, 5);
+  const ticker = filtered.slice(5, 11);
+  const moreCards = filtered.slice(11, 17);
 
   if (!user) {
     return (
@@ -64,48 +69,91 @@ export default function HomeDashboard() {
               prefillText={prefillText}
               onPostCreated={() => {
                 setPrefillText("");
-                refresh();
+                queryClient.invalidateQueries({ queryKey: ["activity-mposts"] });
               }}
             />
           </div>
 
-          {/* Feed header */}
-          <div className="flex items-center gap-2 px-1">
-            <TrendingUp className="w-4 h-4 text-black/40" />
-            <span className="text-xs font-black tracking-[0.15em] uppercase text-black/50">Your Feed</span>
-            <span className="text-[11px] text-black/30 ml-auto">Sort by: Recent</span>
+          {/* Daily prompt */}
+          <DailyPrompt
+            onUsePrompt={(text) => {
+              setPrefillText(text);
+              setTimeout(() => composerRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }), 100);
+            }}
+          />
+
+          {/* Filter tabs */}
+          <div className="flex gap-0 flex-wrap border-b border-black/8 pb-1">
+            {FILTERS.map(({ key, label }) => (
+              <button
+                key={key}
+                onClick={() => setFilter(key)}
+                className={`px-3 py-2 text-[11px] font-bold tracking-wide transition-all border-b-2 -mb-px ${
+                  filter === key ? "border-black text-black" : "border-transparent text-black/35 hover:text-black"
+                }`}
+              >
+                {label.toUpperCase()}
+              </button>
+            ))}
           </div>
 
-          {/* Posts */}
-          {posts.length === 0 ? (
-            <div className="rounded-2xl border border-dashed border-black/15 bg-white p-10 text-center">
-              <PenSquare className="w-8 h-8 text-black/20 mx-auto mb-3" />
-              <p className="font-bold text-sm text-black/60 mb-1">Nothing in your feed yet</p>
-              <p className="text-xs text-black/40 mb-4">Be the first to share something with the community.</p>
-              <button onClick={() => setPrefillText("")} className="text-xs font-bold text-[#144fd9] hover:underline">
-                Start a post →
-              </button>
+          {filtered.length === 0 ? (
+            <div className="text-center py-20 text-black/25">
+              <p className="text-lg font-bold mb-1">Nothing here yet</p>
+              <p className="text-sm">Check back soon or try a different filter</p>
             </div>
           ) : (
-            <div className="space-y-4">
-              {posts.map((post, i) => (
-                <React.Fragment key={post.id}>
-                  <MemberPostCard post={post} currentUser={user} />
-                  {(i + 1) % 4 === 0 && <PromotedFeedCard index={Math.floor((i + 1) / 4)} />}
-                </React.Fragment>
-              ))}
-            </div>
-          )}
+            <>
+              {/* Personalized recommendations */}
+              <RecommendedForYou user={user} />
 
-          <div className="text-center py-4">
-            <Link to="/ActivityFeed" className="text-xs font-semibold text-[#144fd9] hover:underline">
-              See more in What's Happening →
-            </Link>
-          </div>
+              {/* Quick Scan ticker */}
+              {ticker.length > 0 && (
+                <div className="border border-black/8 rounded-2xl overflow-hidden">
+                  <div className="bg-black px-5 py-3 flex items-center gap-2">
+                    <Zap className="w-3.5 h-3.5 text-[#bffa30]" />
+                    <span className="text-[10px] font-black tracking-[0.25em] text-white/70">QUICK SCAN</span>
+                  </div>
+                  <div className="px-5 divide-y divide-black/5">
+                    {ticker.map((item) => (
+                      <TickerItem key={`${item._type}-${item.id}`} item={item} />
+                    ))}
+                  </div>
+                </div>
+              )}
+
+              {/* More stories */}
+              {moreCards.length > 0 && (
+                <div>
+                  <div className="flex items-center gap-3 mb-4">
+                    <span className="text-[10px] font-black tracking-[0.25em] text-black/30">MORE STORIES</span>
+                    <div className="flex-1 h-px bg-black/8" />
+                  </div>
+                  <div className="grid sm:grid-cols-2 gap-4">
+                    {moreCards.map((item, i) => (
+                      <React.Fragment key={`${item._type}-${item.id}`}>
+                        <BiteCard item={item} user={user} onRsvp={handleRsvp} rsvpedIds={rsvpedIds} />
+                        {(i + 1) % 3 === 0 && <PromotedFeedCard index={Math.floor((i + 1) / 3)} />}
+                      </React.Fragment>
+                    ))}
+                  </div>
+                </div>
+              )}
+            </>
+          )}
         </main>
 
-        {/* Right rail */}
-        <FeedRightSidebar />
+        {/* Right rail: featured picks + jobs/orgs */}
+        <aside className="space-y-4">
+          <FeaturedRail
+            hero={railHero}
+            features={railFeatures}
+            user={user}
+            onRsvp={handleRsvp}
+            rsvpedIds={rsvpedIds}
+          />
+          <FeedRightSidebar />
+        </aside>
       </div>
     </div>
   );
