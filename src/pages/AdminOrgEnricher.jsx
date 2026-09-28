@@ -44,6 +44,8 @@ export default function AdminOrgEnricher() {
                     logo: res.data.data.logo_url || "",
                     cover_image: res.data.data.cover_image_url || "",
                     contact_email: res.data.data.contact_email || "",
+                    categories: res.data.data.categories || [],
+                    tags: res.data.data.tags || [],
                     status: "approved" // Default to approved since admin is creating it
                 });
                 toast({
@@ -390,6 +392,26 @@ export default function AdminOrgEnricher() {
                                     value={orgData.about} 
                                     onChange={e => setOrgData({...orgData, about: e.target.value})} 
                                 />
+                            </div>
+
+                            <div className="space-y-2 col-span-2">
+                                <Label>Categories</Label>
+                                <Input 
+                                    value={(orgData.categories || []).join(", ")} 
+                                    onChange={e => setOrgData({...orgData, categories: e.target.value.split(",").map(s => s.trim()).filter(Boolean)})} 
+                                    placeholder="e.g. Voter Engagement, Coalition Building"
+                                />
+                                <p className="text-xs text-muted-foreground">Comma-separated directory categories.</p>
+                            </div>
+
+                            <div className="space-y-2 col-span-2">
+                                <Label>Tags</Label>
+                                <Input 
+                                    value={(orgData.tags || []).join(", ")} 
+                                    onChange={e => setOrgData({...orgData, tags: e.target.value.split(",").map(s => s.trim()).filter(Boolean)})} 
+                                    placeholder="e.g. grassroots, data-driven, youth"
+                                />
+                                <p className="text-xs text-muted-foreground">Comma-separated tags for search and filtering.</p>
                             </div>
 
                             <div className="space-y-2">
