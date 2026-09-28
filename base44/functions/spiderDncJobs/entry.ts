@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import * as cheerio from 'npm:cheerio';
+import { buildOrgNameIndex, findOrCreateOrgByEmployerName } from '../../shared/jobOrgMatching.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -21,6 +22,12 @@ Deno.serve(async (req) => {
         // Get existing jobs to avoid duplicates
         const existingJobs = await base44.asServiceRole.entities.Job.filter({ source: "career_center" });
         const existingExternalIds = new Set(existingJobs.map(j => j.external_id));
+
+        // Resolve the DNC employer org once so every spidered job links to it.
+        const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+        const orgsByNormalizedName = buildOrgNameIndex(organizations);
+        const dncEmployer = "Democratic National Committee";
+        const { org: dncOrg } = await findOrCreateOrgByEmployerName(base44, dncEmployer, orgsByNormalizedName);
         
         const jobsToInsert = [];
         const seen = new Set();
@@ -59,7 +66,9 @@ Deno.serve(async (req) => {
 
             jobsToInsert.push({
                 title,
-                org_name: "Democratic National Committee",
+                org_name: dncEmployer,
+                org_id: dncOrg?.id || undefined,
+                org_match_method: dncOrg ? "exact_auto" : undefined,
                 location_text: location,
                 location_type: location.toLowerCase().includes("remote") ? "remote" : "on_site",
                 employment_type: "full_time",

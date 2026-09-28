@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { normalizeOrgName, buildOrgNameIndex, findOrCreateOrgByEmployerName } from '../../shared/jobOrgMatching.ts';
 
 // Career Center → Job Board sync, rebuilt on the YM Careers Job Search API
 // (replaces the old HTML-feed scraper that broke when the RSS/distrib feed changed).
@@ -45,23 +46,10 @@ Deno.serve(async (req) => {
     const existingById = new Map(existingJobs.map((j: any) => [String(j.external_id), j]));
     const liveIds = new Set<string>();
 
-    // Canonical organizations are used only for deterministic exact normalized matches.
-    // Probable/fuzzy matches are never auto-linked.
+    // Canonical organizations power employer → org linking. We find-or-create an
+    // org for every employer name so each job's employer links to a real org page.
     const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
-    const normalizeOrgName = (value: unknown) =>
-      String(value || '')
-        .toLowerCase()
-        .replace(/&/g, ' and ')
-        .replace(/[^a-z0-9]+/g, ' ')
-        .trim()
-        .replace(/\s+/g, ' ');
-    const orgsByNormalizedName = new Map<string, any[]>();
-    for (const org of organizations) {
-      const key = normalizeOrgName(org.org_name);
-      if (!key) continue;
-      if (!orgsByNormalizedName.has(key)) orgsByNormalizedName.set(key, []);
-      orgsByNormalizedName.get(key)!.push(org);
-    }
+    const orgsByNormalizedName = buildOrgNameIndex(organizations);
 
     const employerAccounts = await base44.asServiceRole.entities.CareerCenterEmployerAccount.list('-reviewed_at', 1000);
     const employerAccountByNormalizedName = new Map<string, any>();
@@ -112,21 +100,26 @@ Deno.serve(async (req) => {
       };
 
       const normalizedCompany = normalizeOrgName(company);
-      const exactCandidates = orgsByNormalizedName.get(normalizedCompany) || [];
       const employerAccount = employerAccountByNormalizedName.get(normalizedCompany);
 
-      if (company && exactCandidates.length === 1) {
-        record.org_id = exactCandidates[0].id;
-        record.org_match_method = "exact_auto";
-      } else if (
+      // Admin-curated direct-employer accounts take precedence.
+      if (
         company &&
         employerAccount?.account_type === "direct_employer" &&
         employerAccount?.default_org_id
       ) {
         record.org_id = employerAccount.default_org_id;
         record.org_match_method = "admin_reviewed";
+      } else if (company) {
+        // Otherwise find-or-create a canonical org for this employer name so
+        // every job links to a real org profile page. Ambiguous (2+) matches
+        // are left unlinked for admin review.
+        const { org, created } = await findOrCreateOrgByEmployerName(base44, company, orgsByNormalizedName);
+        if (org) {
+          record.org_id = org.id;
+          record.org_match_method = created ? "created_from_employer" : "exact_auto";
+        }
       }
-      // Recruiter/confidential/unknown accounts are deliberately left unlinked for admin review.
       if (doc.expire_date) record.expires_at = doc.expire_date;
       if (fn) record.job_function = fn;
       const salLo = Number(String(doc.salary_low ?? "").replace(/[^0-9.]/g, ""));
