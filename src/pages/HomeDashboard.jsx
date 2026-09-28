@@ -143,8 +143,9 @@ export default function HomeDashboard() {
           )}
         </main>
 
-        {/* Right rail: featured picks + jobs/orgs */}
+        {/* Right rail: jobs on top, then featured picks */}
         <aside className="space-y-4">
+          <FeedRightSidebar />
           <FeaturedRail
             hero={railHero}
             features={railFeatures}
@@ -152,7 +153,6 @@ export default function HomeDashboard() {
             onRsvp={handleRsvp}
             rsvpedIds={rsvpedIds}
           />
-          <FeedRightSidebar />
         </aside>
       </div>
     </div>
