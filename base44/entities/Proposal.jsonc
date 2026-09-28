@@ -1,117 +1,27 @@
 {
   "name": "Proposal",
-  "type": "object",
   "properties": {
-    "description": {
-      "type": "string",
-      "description": "Optional description, up to 1000 characters",
-      "maxLength": 1000
-    },
-    "rfp_id": {
-      "type": "string"
-    },
-    "rfp_owner_email": {
-      "type": "string",
-      "description": "Organization that posted the RFP; grants the posting organization review access to this proposal"
-    },
-    "vendor_org_id": {
-      "type": "string"
-    },
-    "vendor_org_name": {
-      "type": "string"
-    },
-    "vendor_email": {
-      "type": "string"
-    },
-    "vendor_contact_name": {
-      "type": "string"
-    },
-    "cover_letter": {
-      "type": "string",
-      "description": "Introduction and approach"
-    },
-    "proposed_timeline": {
-      "type": "string"
-    },
-    "proposed_budget": {
-      "type": "string"
-    },
-    "team_description": {
-      "type": "string",
-      "description": "Team members and qualifications"
-    },
-    "relevant_experience": {
-      "type": "string",
-      "description": "Past work and case studies"
-    },
     "approach": {
-      "type": "string",
-      "description": "Proposed approach and methodology"
+      "description": "Proposed approach and methodology",
+      "type": "string"
     },
     "attachments": {
-      "type": "array",
       "items": {
-        "type": "object",
         "properties": {
-          "url": {
-            "type": "string"
-          },
           "name": {
             "type": "string"
-          }
-        }
-      }
-    },
-    "question_answers": {
-      "type": "array",
-      "description": "One entry per question asked on the solicitation, in the order asked",
-      "items": {
-        "type": "object",
-        "properties": {
-          "question": {
-            "type": "string"
           },
-          "answer": {
+          "url": {
             "type": "string"
           }
-        }
-      }
-    },
-    "score_count": {
-      "type": "number",
-      "description": "How many reviewers have scored this proposal. Written only when the RFP shares scores."
-    },
-    "score_total": {
-      "type": "number",
-      "description": "Average points awarded across reviewers"
-    },
-    "score_max": {
-      "type": "number",
-      "description": "Rubric points available"
-    },
-    "score_percentage": {
-      "type": "number",
-      "description": "Average result as a percentage of the rubric total"
-    },
-    "score_feedback": {
-      "type": "string",
-      "description": "Overall feedback from the most recent review, shared with the vendor when the RFP shares scores"
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "submitted",
-        "under_review",
-        "shortlisted",
-        "declined",
-        "awarded"
-      ],
-      "default": "submitted"
+        },
+        "type": "object"
+      },
+      "type": "array"
     },
     "automation_notified_at": {
-      "type": "string",
-      "format": "date-time",
       "description": "Internal idempotency marker for proposal notification automation",
+      "format": "date-time",
       "rls": {
         "read": {
           "user_condition": {
@@ -123,7 +33,100 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
+    },
+    "award_tier": {
+      "description": "Which of the RFP's award_tiers this proposal was awarded to, e.g. 'Caucus Partner' or 'Preferred Vendor'. Only meaningful when status is 'awarded'; leave empty for RFPs with no tiered structure.",
+      "type": "string"
+    },
+    "cover_letter": {
+      "description": "Introduction and approach",
+      "type": "string"
+    },
+    "description": {
+      "description": "Optional description, up to 1000 characters",
+      "maxLength": 1000,
+      "type": "string"
+    },
+    "proposed_budget": {
+      "type": "string"
+    },
+    "proposed_timeline": {
+      "type": "string"
+    },
+    "question_answers": {
+      "description": "One entry per question asked on the solicitation, in the order asked",
+      "items": {
+        "properties": {
+          "answer": {
+            "type": "string"
+          },
+          "question": {
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
+    "relevant_experience": {
+      "description": "Past work and case studies",
+      "type": "string"
+    },
+    "rfp_id": {
+      "type": "string"
+    },
+    "rfp_owner_email": {
+      "description": "Organization that posted the RFP; grants the posting organization review access to this proposal",
+      "type": "string"
+    },
+    "score_count": {
+      "description": "How many reviewers have scored this proposal. Written only when the RFP shares scores.",
+      "type": "number"
+    },
+    "score_feedback": {
+      "description": "Overall feedback from the most recent review, shared with the vendor when the RFP shares scores",
+      "type": "string"
+    },
+    "score_max": {
+      "description": "Rubric points available",
+      "type": "number"
+    },
+    "score_percentage": {
+      "description": "Average result as a percentage of the rubric total",
+      "type": "number"
+    },
+    "score_total": {
+      "description": "Average points awarded across reviewers",
+      "type": "number"
+    },
+    "status": {
+      "default": "submitted",
+      "enum": [
+        "submitted",
+        "under_review",
+        "shortlisted",
+        "declined",
+        "awarded"
+      ],
+      "type": "string"
+    },
+    "team_description": {
+      "description": "Team members and qualifications",
+      "type": "string"
+    },
+    "vendor_contact_name": {
+      "type": "string"
+    },
+    "vendor_email": {
+      "type": "string"
+    },
+    "vendor_org_id": {
+      "type": "string"
+    },
+    "vendor_org_name": {
+      "type": "string"
     }
   },
   "required": [
@@ -143,6 +146,11 @@
           }
         }
       ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -176,11 +184,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
