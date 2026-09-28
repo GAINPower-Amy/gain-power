@@ -149,7 +149,7 @@ export default function Jobs() {
 
   const { data: internalJobs = [], isLoading, isError } = useQuery({
     queryKey: ["internal-jobs"],
-    queryFn: () => publicList("Job", { status: "published" }, "-created_date", 500),
+    queryFn: () => publicList("Job", { status: "published", source: "career_center" }, "-created_date", 500),
     staleTime: 30000,
   });
 

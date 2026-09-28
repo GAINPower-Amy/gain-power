@@ -12,7 +12,7 @@ import { Briefcase, Building2, MapPin, ArrowRight } from "lucide-react";
 export default function FeedRightSidebar() {
   const { data: jobs = [] } = useQuery({
     queryKey: ["home-feed-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 6),
+    queryFn: () => base44.entities.Job.filter({ status: "published", source: "career_center" }, "-created_date", 6),
     staleTime: 60000,
   });
 
