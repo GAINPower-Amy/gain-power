@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Plus, Link as LinkIcon, Trash2, Edit2, Check, X, Clock } from "lucide-react";
+import { Plus, Link as LinkIcon, Trash2, Edit2, Check, X, Clock, Upload } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -30,6 +30,7 @@ export default function AdminAds() {
   const [user, setUser] = useState(null);
   const [editingAd, setEditingAd] = useState(null);
   const [statusFilter, setStatusFilter] = useState("all");
+  const [uploading, setUploading] = useState(false);
 
   useEffect(() => {
     base44.auth.me().then(me => {
@@ -76,6 +77,24 @@ export default function AdminAds() {
   const toggleActive = async (ad) => {
     await base44.entities.Advertisement.update(ad.id, { is_active: !ad.is_active });
     queryClient.invalidateQueries({ queryKey: ["admin-ads"] });
+  };
+
+  // Ad banner images are shown to all site visitors (including logged-out on public
+  // pages), so they must live in public storage.
+  const handleImageUpload = async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    try {
+      const { file_url } = await base44.integrations.Core.UploadPublicFile({ file });
+      setEditingAd(prev => ({ ...prev, image_url: file_url }));
+      toast.success("Image uploaded.");
+    } catch (err) {
+      toast.error("Upload failed.");
+    } finally {
+      setUploading(false);
+      e.target.value = "";
+    }
   };
 
   if (!user || user.role !== 'admin') return <div className="p-10 text-center">Loading...</div>;
@@ -136,7 +155,14 @@ export default function AdminAds() {
             </div>
             <div className="md:col-span-2">
               <label className="text-xs font-semibold text-black/60 mb-1 block">Image URL</label>
-              <Input value={editingAd.image_url} onChange={e => setEditingAd({...editingAd, image_url: e.target.value})} placeholder="https://..." />
+              <div className="flex gap-2">
+                <Input value={editingAd.image_url} onChange={e => setEditingAd({...editingAd, image_url: e.target.value})} placeholder="https://... or /internal-path" />
+                <label className={`shrink-0 inline-flex items-center gap-2 px-3 h-9 rounded-md text-xs font-semibold cursor-pointer whitespace-nowrap ${uploading ? "bg-black/10 text-black/40" : "bg-black text-white hover:bg-black/80"}`}>
+                  <Upload className="w-3.5 h-3.5" /> {uploading ? "Uploading..." : "Upload"}
+                  <input type="file" accept="image/*" className="hidden" onChange={handleImageUpload} disabled={uploading} />
+                </label>
+              </div>
+              {editingAd.image_url && <img src={editingAd.image_url} alt="" className="mt-2 h-20 rounded object-cover border border-black/10" />}
             </div>
             <div className="md:col-span-2">
               <label className="text-xs font-semibold text-black/60 mb-1 block">Target Link URL</label>
