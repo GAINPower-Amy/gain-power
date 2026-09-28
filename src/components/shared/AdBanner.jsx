@@ -52,7 +52,7 @@ export default function AdBanner({ placement, className = "" }) {
       className={`relative group overflow-hidden rounded-xl border border-black/10 cursor-pointer bg-black/5 flex items-center justify-center ${className}`}
       onClick={handleClick}
     >
-      <img src={ad.image_url} alt={ad.title || "Advertisement"} className="w-full h-full object-cover" />
+      <img src={ad.image_url} alt={ad.title || "Advertisement"} className="w-full h-full object-contain" />
       <div className="absolute top-2 right-2 bg-black/50 backdrop-blur-sm text-white text-[9px] uppercase tracking-wider px-2 py-0.5 rounded font-semibold">
         Sponsored
       </div>

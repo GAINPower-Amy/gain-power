@@ -299,8 +299,8 @@ export default function Home() {
       {/* PLATFORM STATS */}
       <PlatformStats />
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-6">
-        <AdBanner placement="home_sidebar" className="h-32 md:h-40" />
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+        <AdBanner placement="home_sidebar" className="aspect-[3/2]" />
       </div>
 
       {/* JOBS & EVENTS — Tier 1, kept high on the page */}
