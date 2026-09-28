@@ -21,9 +21,9 @@ export default function StandardSolicitations() {
         <p className="text-xs font-bold uppercase tracking-wider text-black/40">GAIN standards</p>
         <h1 className="text-3xl sm:text-4xl font-black mt-2">Open standard RFPs</h1>
         <p className="text-black/60 mt-3 max-w-3xl">
-          RFPs posted from a GAIN standard use the same scope, questions, and scoring rubric every time.
-          That means your standing answers come pre-filled, and you can see exactly how you'll be judged before
-          you respond.
+          RFPs posted from a GAIN standard start from a shared scope, question set, and scoring rubric, which
+          organizations can adjust for their own posting. Your standing answers still come pre-filled, so you're
+          not starting from scratch.
         </p>
 
         <div className="mt-6">
