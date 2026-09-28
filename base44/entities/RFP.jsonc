@@ -9,6 +9,26 @@
       "description": "Percentage at or above which a scored proposal is automatically shortlisted. Leave empty to require a manual decision.",
       "type": "number"
     },
+    "award_tiers": {
+      "description": "Optional tiered-award structure for this RFP, e.g. HDAF's 'one caucus partner + a preferred vendor bench'. Leave empty for a standard single shortlist/decline/awarded flow. Each awarded proposal is assigned to one of these tiers.",
+      "items": {
+        "properties": {
+          "description": {
+            "type": "string"
+          },
+          "max_winners": {
+            "description": "Maximum proposals that can hold this tier for this RFP. Leave empty for an unlimited bench (e.g. 1 for an exclusive tier like 'Caucus Partner').",
+            "type": "number"
+          },
+          "name": {
+            "description": "Tier name shown to reviewers and, if shared, to vendors, e.g. 'Caucus Partner' or 'Preferred Vendor'",
+            "type": "string"
+          }
+        },
+        "type": "object"
+      },
+      "type": "array"
+    },
     "broadcast_count": {
       "default": 0,
       "description": "Number of vendors notified",
