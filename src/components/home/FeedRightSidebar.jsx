@@ -16,14 +16,24 @@ export default function FeedRightSidebar() {
     staleTime: 60000,
   });
 
-  const { data: orgs = [] } = useQuery({
-    queryKey: ["home-feed-orgs"],
+  const { data: featuredOrgs = [] } = useQuery({
+    queryKey: ["home-feed-featured-orgs"],
     queryFn: () => base44.entities.Organization.filter({ listing_status: "public", featured: true }, "-created_date", 4),
     staleTime: 120000,
   });
 
-  // Fallback to recent public orgs if not enough featured
-  const orgsToShow = orgs.length >= 3 ? orgs : orgs;
+  // Fall back to recent public orgs when not enough featured ones exist
+  const { data: recentOrgs = [] } = useQuery({
+    queryKey: ["home-feed-recent-orgs"],
+    queryFn: () => base44.entities.Organization.filter({ listing_status: "public" }, "-created_date", 6),
+    staleTime: 120000,
+    enabled: featuredOrgs.length < 3,
+  });
+
+  const orgsToShow = (featuredOrgs.length >= 3
+    ? featuredOrgs
+    : [...featuredOrgs, ...recentOrgs.filter(o => !featuredOrgs.some(f => f.id === o.id))]
+  ).slice(0, 4);
 
   return (
     <aside className="space-y-4">
@@ -67,7 +77,7 @@ export default function FeedRightSidebar() {
       <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
         <div className="flex items-center gap-2 px-4 py-3 border-b border-black/5">
           <Building2 className="w-4 h-4 text-[#eb00b0]" />
-          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Organizations</h3>
+          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Featured Organizations</h3>
           <Link to="/directory" className="ml-auto text-[11px] font-semibold text-[#144fd9] hover:underline">Browse</Link>
         </div>
         <ul>
