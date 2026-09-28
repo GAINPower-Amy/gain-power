@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/badge';
 import { toast } from 'sonner';
+import { safeUrl } from '@/lib/safeUrl';
 import { Calendar, MapPin, Briefcase, Award, CheckCircle2, ChevronLeft, ExternalLink, MessageSquare, ShieldCheck, HeartHandshake, History, FileText } from 'lucide-react';
 import PageMeta from '@/components/shared/PageMeta';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogFooter } from "@/components/ui/dialog";
@@ -41,8 +42,8 @@ export default function AdvisorDetail() {
     onSuccess: () => {
       toast.success("Session request submitted successfully!");
       setIsBookingOpen(false);
-      if (advisor.scheduling_link) {
-        window.open(advisor.scheduling_link, '_blank');
+      if (safeUrl(advisor.scheduling_link)) {
+        window.open(safeUrl(advisor.scheduling_link), '_blank');
       }
     },
     onError: () => toast.error("Failed to book session. Please ensure you are logged in.")

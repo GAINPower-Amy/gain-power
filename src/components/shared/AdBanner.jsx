@@ -1,6 +1,7 @@
 import React, { useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
+import { safeUrl } from "@/lib/safeUrl";
 
 export default function AdBanner({ placement, className = "" }) {
   const { data: ads = [] } = useQuery({
@@ -43,7 +44,7 @@ export default function AdBanner({ placement, className = "" }) {
 
   const handleClick = () => {
     base44.entities.Advertisement.update(ad.id, { clicks: (ad.clicks || 0) + 1 }).catch(() => {});
-    window.open(ad.link_url, "_blank", "noopener,noreferrer");
+    window.open(safeUrl(ad.link_url) || "about:blank", "_blank", "noopener,noreferrer");
   };
 
   return (

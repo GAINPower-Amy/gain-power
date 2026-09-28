@@ -1,5 +1,6 @@
 import React from "react";
 import { BookOpen, FileImage, Video, FileAudio, FileText, ExternalLink } from "lucide-react";
+import { safeUrl } from "@/lib/safeUrl";
 
 export default function CaseStudiesTab({ caseStudies }) {
   if (caseStudies.length === 0) {
@@ -74,8 +75,8 @@ export default function CaseStudiesTab({ caseStudies }) {
                     
                     if (media.type === "image") {
                       return (
-                        <a key={idx} href={media.url} target="_blank" rel="noopener noreferrer" className="group relative aspect-video rounded-lg overflow-hidden border border-black/10 hover:border-black/30 transition-all">
-                          <img src={media.url} alt={media.caption || "Portfolio image"} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
+                        <a key={idx} href={safeUrl(media.url) || "#"} target="_blank" rel="noopener noreferrer" className="group relative aspect-video rounded-lg overflow-hidden border border-black/10 hover:border-black/30 transition-all">
+                          <img src={safeUrl(media.url) || ""} alt={media.caption || "Portfolio image"} className="w-full h-full object-cover group-hover:scale-105 transition-transform" />
                           {media.caption && (
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 to-transparent p-3">
                               <p className="text-[10px] text-white font-medium">{media.caption}</p>

@@ -8,6 +8,7 @@ import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
+import { safeUrl } from "@/lib/safeUrl";
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -578,13 +579,13 @@ export default function MemberProfileView() {
                   <Facebook className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" /> Facebook
                 </a>
               )}
-              {profile.instagram_url && (
-                <a href={profile.instagram_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#eb00b0] group">
+              {safeUrl(profile.instagram_url) && (
+                <a href={safeUrl(profile.instagram_url)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#eb00b0] group">
                   <Instagram className="w-5 h-5 text-slate-400 group-hover:text-[#eb00b0]" /> Instagram
                 </a>
               )}
-              {profile.bluesky_url && (
-                <a href={profile.bluesky_url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#12ccf7] group">
+              {safeUrl(profile.bluesky_url) && (
+                <a href={safeUrl(profile.bluesky_url)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#12ccf7] group">
                   <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#12ccf7]" /> Bluesky
                 </a>
               )}
@@ -592,7 +593,7 @@ export default function MemberProfileView() {
                 ? profile.website_links
                 : (profile.website_url ? [{ type: "personal", url: profile.website_url }] : [])
               ).map((link, index) => (
-                <a key={`${link.url}-${index}`} href={link.url} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
+                <a key={`${link.url}-${index}`} href={safeUrl(link.url) || "#"} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#144fd9] group">
                   <Globe className="w-5 h-5 text-slate-400 group-hover:text-[#144fd9]" />
                   {link.label || WEBSITE_TYPE_LABELS[link.type] || "Website"}
                 </a>
