@@ -5,6 +5,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { MessageSquare, Star, Trophy } from "lucide-react";
@@ -28,6 +29,7 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
   const [points, setPoints] = useState({});
   const [comments, setComments] = useState({});
   const [feedback, setFeedback] = useState("");
+  const [tierDraft, setTierDraft] = useState("");
 
   useEffect(() => {
     if (!myScore) return;
@@ -62,7 +64,8 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
       queryClient.invalidateQueries({ queryKey: ["proposals"] });
       queryClient.invalidateQueries({ queryKey: ["proposal-scores"] });
       if (variables.action === "set_status") {
-        toast.success(`Proposal marked ${variables.status.replace("_", " ")}`);
+        const tier = variables.status === "awarded" && variables.award_tier ? ` (${variables.award_tier})` : "";
+        toast.success(`Proposal marked ${variables.status.replace("_", " ")}${tier}`);
         return;
       }
       if (data?.auto_applied) {
@@ -119,6 +122,9 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
             <Badge className={STATUS_STYLES[proposal.status] || "bg-gray-100 text-gray-700"}>
               {proposal.status.replace("_", " ")}
             </Badge>
+            {proposal.status === "awarded" && proposal.award_tier && (
+              <Badge className="bg-[#bffa30] text-black border-transparent">{proposal.award_tier}</Badge>
+            )}
             <Button size="sm" variant="outline" className="gap-1" onClick={() => setShowThread((prev) => !prev)}>
               <MessageSquare className="w-4 h-4" />
               {showThread ? "Hide Chat" : "Message"}
@@ -289,18 +295,45 @@ export default function ProposalReviewCard({ rfp, proposal, scores = [], rank, u
                 </Button>
               </>
             )}
-            {proposal.status !== "awarded" && (
-              <Button
-                size="sm"
-                variant="outline"
-                className="gap-1"
-                onClick={() => review.mutate({ action: "set_status", status: "awarded" })}
-                disabled={review.isPending}
-              >
-                <Trophy className="w-4 h-4" />
-                Award
-              </Button>
-            )}
+            {proposal.status !== "awarded" &&
+              (rfp.award_tiers?.length ? (
+                <div className="flex items-center gap-2">
+                  <Select value={tierDraft} onValueChange={setTierDraft}>
+                    <SelectTrigger className="h-8 w-44">
+                      <SelectValue placeholder="Select tier…" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {rfp.award_tiers.map((t) => (
+                        <SelectItem key={t.name} value={t.name}>
+                          {t.name}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                  <Button
+                    size="sm"
+                    className="gap-1"
+                    disabled={!tierDraft || review.isPending}
+                    onClick={() =>
+                      review.mutate({ action: "set_status", status: "awarded", award_tier: tierDraft })
+                    }
+                  >
+                    <Trophy className="w-4 h-4" />
+                    Confirm award
+                  </Button>
+                </div>
+              ) : (
+                <Button
+                  size="sm"
+                  variant="outline"
+                  className="gap-1"
+                  onClick={() => review.mutate({ action: "set_status", status: "awarded" })}
+                  disabled={review.isPending}
+                >
+                  <Trophy className="w-4 h-4" />
+                  Award
+                </Button>
+              ))}
           </div>
         )}
 

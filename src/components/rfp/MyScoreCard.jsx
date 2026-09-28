@@ -31,9 +31,12 @@ export default function MyScoreCard({ rfp, proposal }) {
       </div>
 
       {proposal.status === "awarded" && (
-        <p className="text-sm font-semibold text-green-700 mt-3 flex items-center gap-1.5">
+        <p className="text-sm font-semibold text-green-700 mt-3 flex items-center gap-1.5 flex-wrap">
           <Award className="w-4 h-4" />
           Your proposal was awarded this project.
+          {proposal.award_tier && (
+            <Badge className="bg-[#bffa30] text-black border-transparent ml-1">{proposal.award_tier}</Badge>
+          )}
         </p>
       )}
       {proposal.status === "shortlisted" && (

@@ -277,6 +277,9 @@ export default function RFPPortal() {
                         }>
                           {proposal.status.replace("_", " ")}
                         </Badge>
+                        {proposal.status === "awarded" && proposal.award_tier && (
+                          <Badge className="bg-[#bffa30] text-black border-transparent">{proposal.award_tier}</Badge>
+                        )}
                       </div>
                       <p className="text-sm text-black/60">
                         RFP ID: {proposal.rfp_id}

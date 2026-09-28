@@ -13,6 +13,7 @@ import { ArrowLeft, Send, Save } from "lucide-react";
 import { toast } from "sonner";
 import RubricBuilder, { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
 import StandardSolicitationPicker from "@/components/rfp/StandardSolicitationPicker";
+import AwardTiersEditor from "@/components/rfp/AwardTiersEditor";
 
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting" },
@@ -57,6 +58,7 @@ export default function RFPCreate() {
     visibility: "public",
     shortlist: "",
     decline: "",
+    award_tiers: [],
   });
 
   // Adopting a GAIN standard brings its scope scaffold, requirements, common
@@ -134,6 +136,7 @@ export default function RFPCreate() {
         visibility: existingRFP.rubric_visibility || "public",
         shortlist: existingRFP.auto_shortlist_score != null ? String(existingRFP.auto_shortlist_score) : "",
         decline: existingRFP.auto_decline_score != null ? String(existingRFP.auto_decline_score) : "",
+        award_tiers: existingRFP.award_tiers || [],
       });
     }
   }, [existingRFP]);
@@ -156,6 +159,13 @@ export default function RFPCreate() {
         rubric_visibility: rubric.visibility,
         auto_shortlist_score: rubric.shortlist === "" ? null : Number(rubric.shortlist),
         auto_decline_score: rubric.decline === "" ? null : Number(rubric.decline),
+        award_tiers: (rubric.award_tiers || [])
+          .filter((t) => (t.name || "").trim())
+          .map((t) => ({
+            name: t.name.trim(),
+            description: t.description || "",
+            max_winners: t.max_winners === "" || t.max_winners == null ? null : Number(t.max_winners),
+          })),
       };
 
       if (editId) {
@@ -336,6 +346,19 @@ export default function RFPCreate() {
 
           {/* Scoring rubric */}
           <RubricBuilder rubric={rubric} onChange={(patch) => setRubric((prev) => ({ ...prev, ...patch }))} />
+
+          {/* Award tiers (optional) */}
+          <Card>
+            <CardHeader>
+              <CardTitle>Award Tiers</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <AwardTiersEditor
+                tiers={rubric.award_tiers || []}
+                onChange={(award_tiers) => setRubric((prev) => ({ ...prev, award_tiers }))}
+              />
+            </CardContent>
+          </Card>
 
           {/* Contact Info */}
           <Card>

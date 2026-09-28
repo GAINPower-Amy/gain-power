@@ -36,8 +36,23 @@ export default async function (req) {
       const status = typeof body?.status === 'string' ? body.status : '';
       const allowed = ['under_review', 'shortlisted', 'declined', 'awarded'];
       if (!allowed.includes(status)) return Response.json({ error: 'Unsupported status' }, { status: 400 });
-      await base44.asServiceRole.entities.Proposal.update(proposalId, { status });
-      return Response.json({ success: true, status, auto_applied: false });
+
+      const tiers = Array.isArray(rfp.award_tiers) ? rfp.award_tiers : [];
+      const update = { status };
+      if (status === 'awarded' && tiers.length) {
+        const tierName = typeof body?.award_tier === 'string' ? body.award_tier.trim() : '';
+        if (!tierName || !tiers.some((t) => t && t.name === tierName)) {
+          return Response.json({ error: 'Select a valid award tier' }, { status: 400 });
+        }
+        update.award_tier = tierName;
+      } else {
+        // Clear any stale tier whenever the proposal leaves the awarded state,
+        // or when the RFP has no tiered structure.
+        update.award_tier = null;
+      }
+
+      await base44.asServiceRole.entities.Proposal.update(proposalId, update);
+      return Response.json({ success: true, status, auto_applied: false, award_tier: update.award_tier ?? null });
     }
 
     const criteria = normalizeCriteria(rfp.rubric_criteria);
