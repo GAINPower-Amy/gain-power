@@ -7,7 +7,7 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/components/ui/card";
 import { useToast } from "@/components/ui/use-toast";
 import { Loader2, Building2, Sparkles, ImagePlus, Upload, CheckCircle2 } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, Link } from "react-router-dom";
 
 const MARKETPLACE_TYPES = [
   ["political_consulting", "Consulting Firm / Agency"],
@@ -42,6 +42,8 @@ export default function AdminOrgEnricher() {
     const [isUploadingLogo, setIsUploadingLogo] = useState(false);
     const [isUploadingCover, setIsUploadingCover] = useState(false);
     const [orgIntent, setOrgIntent] = useState(""); // "" | "directory" | "marketplace"
+    const [existingMatch, setExistingMatch] = useState(null);
+    const [updateMode, setUpdateMode] = useState(false);
     const { toast } = useToast();
     const navigate = useNavigate();
 
@@ -71,9 +73,18 @@ export default function AdminOrgEnricher() {
                     tags: res.data.data.tags || [],
                     status: "approved" // Default to approved since admin is creating it
                 });
+                // Check if org already exists on GAIN (by name or website)
+                let match = null;
+                try {
+                    const byName = res.data.data.org_name ? await base44.entities.Organization.filter({ org_name: res.data.data.org_name }) : [];
+                    const byUrl = res.data.data.website ? await base44.entities.Organization.filter({ website: res.data.data.website }) : [];
+                    match = byUrl[0] || byName[0] || null;
+                } catch (e) { /* ignore match errors */ }
+                setExistingMatch(match);
+                setUpdateMode(false);
                 toast({
                     title: "Research Complete",
-                    description: "AI has found information about this organization.",
+                    description: match ? "AI found info — this org may already exist on GAIN (see below)." : "AI has found information about this organization.",
                 });
             } else if (res.data?.error) {
                 throw new Error(res.data.error);
@@ -87,6 +98,30 @@ export default function AdminOrgEnricher() {
         } finally {
             setIsSearching(false);
         }
+    };
+
+    const handleUpdateExisting = () => {
+        if (!existingMatch) return;
+        const marketplaceSet = new Set(MARKETPLACE_TYPES.map(([v]) => v));
+        setOrgData({
+            org_name: existingMatch.org_name || "",
+            org_type: existingMatch.org_type || "",
+            tagline: existingMatch.tagline || "",
+            about: existingMatch.about || "",
+            website: existingMatch.website || "",
+            primary_location: existingMatch.primary_location || "",
+            social_linkedin: existingMatch.social_linkedin || "",
+            social_twitter: existingMatch.social_twitter || "",
+            founding_year: existingMatch.founding_year || "",
+            logo: existingMatch.logo || "",
+            cover_image: existingMatch.cover_image || "",
+            contact_email: existingMatch.contact_email || "",
+            categories: existingMatch.categories || [],
+            tags: existingMatch.tags || [],
+            status: existingMatch.status || "approved"
+        });
+        setOrgIntent(marketplaceSet.has(existingMatch.org_type) ? "marketplace" : "directory");
+        setUpdateMode(true);
     };
 
     const handleSave = async () => {
@@ -105,6 +140,15 @@ export default function AdminOrgEnricher() {
 
         setIsSaving(true);
         try {
+            if (updateMode && existingMatch) {
+                const updated = await base44.entities.Organization.update(existingMatch.id, { ...orgData });
+                setCreatedOrg(updated);
+                setOrgData(null);
+                setExistingMatch(null);
+                setUpdateMode(false);
+                toast({ title: "Organization Updated!", description: `${updated.org_name} has been updated.` });
+                return;
+            }
             // Prevent duplicates
             if (orgData.website) {
                 const existingUrl = await base44.entities.Organization.filter({ website: orgData.website });
@@ -296,7 +340,7 @@ export default function AdminOrgEnricher() {
                         )}
 
                         <div className="flex gap-2">
-                            <Button variant="ghost" onClick={() => { setCreatedOrg(null); setInviteSent(false); }}>Create Another Organization</Button>
+                            <Button variant="ghost" onClick={() => { setCreatedOrg(null); setInviteSent(false); setExistingMatch(null); setUpdateMode(false); setOrgIntent(""); }}>Create Another Organization</Button>
                         </div>
                     </CardContent>
                 </Card>
@@ -341,6 +385,18 @@ export default function AdminOrgEnricher() {
                         <CardDescription>Make any adjustments before saving to the live directory.</CardDescription>
                     </CardHeader>
                     <CardContent className="space-y-6 pt-6">
+                        {existingMatch && !updateMode && (
+                            <div className="rounded-xl border border-amber-300 bg-amber-50 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                                <div>
+                                    <p className="font-bold text-sm text-amber-900">This organization may already exist on GAIN</p>
+                                    <p className="text-xs text-amber-800 mt-0.5">Found: <Link to={`/org/${existingMatch.slug || existingMatch.id}`} className="underline font-semibold" target="_blank">{existingMatch.org_name}</Link></p>
+                                </div>
+                                <div className="flex gap-2 shrink-0">
+                                    <Button variant="outline" size="sm" onClick={() => navigate(`/org/${existingMatch.slug || existingMatch.id}`)}>View Existing</Button>
+                                    <Button size="sm" onClick={handleUpdateExisting}>Update Existing</Button>
+                                </div>
+                            </div>
+                        )}
                         <div className="grid grid-cols-2 gap-6">
                             <div className="space-y-2 col-span-2">
                                 <Label>Is this a nonprofit/political group or a firm/freelancer? *</Label>
@@ -498,10 +554,10 @@ export default function AdminOrgEnricher() {
                         </div>
                     </CardContent>
                     <CardFooter className="bg-slate-50 border-t justify-end gap-4">
-                        <Button variant="outline" onClick={() => setOrgData(null)}>Cancel</Button>
+                        <Button variant="outline" onClick={() => { setOrgData(null); setExistingMatch(null); setUpdateMode(false); }}>Cancel</Button>
                         <Button onClick={handleSave} disabled={isSaving}>
                             {isSaving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
-                            Create Organization
+                            {updateMode ? "Update Organization" : "Create Organization"}
                         </Button>
                     </CardFooter>
                 </Card>
