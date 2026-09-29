@@ -72,6 +72,47 @@
           ]
         }
       }
+    },
+    "directory_request_type": {
+      "type": "string",
+      "enum": [
+        "none",
+        "article",
+        "resource",
+        "tool"
+      ],
+      "default": "none",
+      "description": "What kind of directory item the author is requesting this post be promoted to. Set by the post author via the private 'Request to add to directory' toggle."
+    },
+    "directory_request_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "requested",
+        "promoted",
+        "declined"
+      ],
+      "default": "none",
+      "description": "Private review status for the author's request to add this post to the resource directory. Only the author and admins see this; other feed readers never see it.",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            },
+            {
+              "user_condition": {
+                "role": "moderator"
+              }
+            }
+          ]
+        }
+      }
     }
   },
   "required": [

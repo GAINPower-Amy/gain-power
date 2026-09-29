@@ -1,14 +1,22 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
-import { Send } from "lucide-react";
+import { BookmarkPlus, Send, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const CHAR_LIMIT = 500;
+
+const TYPE_LABELS = {
+  article: "Article",
+  resource: "Resource",
+  tool: "Tool",
+};
 
 export default function QuickPostComposer({ user, onPostCreated, prefillText }) {
   const [body, setBody] = useState(prefillText || "");
   const [posting, setPosting] = useState(false);
   const [expanded, setExpanded] = useState(!!prefillText);
+  const [requestDirectory, setRequestDirectory] = useState(false);
+  const [directoryType, setDirectoryType] = useState("article");
 
   React.useEffect(() => {
     if (prefillText) {
@@ -33,9 +41,13 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
         body: trimmed,
         status: "published",
         published_at: new Date().toISOString(),
+        directory_request_type: requestDirectory ? directoryType : "none",
+        directory_request_status: requestDirectory ? "requested" : "none",
       });
       setBody("");
       setExpanded(false);
+      setRequestDirectory(false);
+      setDirectoryType("article");
       if (onPostCreated) onPostCreated();
     } catch (e) {
       // silently fail — the feed subscription will pick up the post
@@ -71,6 +83,40 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
                 autoFocus
                 maxLength={CHAR_LIMIT}
               />
+
+              {/* Private directory request toggle */}
+              <div className="mt-2">
+                {!requestDirectory ? (
+                  <button
+                    onClick={() => setRequestDirectory(true)}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-semibold text-black/40 hover:text-black/70 transition-colors"
+                  >
+                    <BookmarkPlus className="w-3.5 h-3.5" />
+                    Request to add to resource directory
+                  </button>
+                ) : (
+                  <div className="inline-flex items-center gap-2 text-[11px] bg-[#12ccf7]/10 border border-[#12ccf7]/30 rounded-full px-3 py-1.5">
+                    <BookmarkPlus className="w-3.5 h-3.5 text-[#144fd9]" />
+                    <span className="text-black/50">Add as</span>
+                    <select
+                      value={directoryType}
+                      onChange={(e) => setDirectoryType(e.target.value)}
+                      className="text-[11px] border-0 bg-transparent font-semibold text-black focus:outline-none"
+                    >
+                      <option value="article">Article</option>
+                      <option value="resource">Resource</option>
+                      <option value="tool">Tool</option>
+                    </select>
+                    <button
+                      onClick={() => { setRequestDirectory(false); setDirectoryType("article"); }}
+                      className="text-black/40 hover:text-black"
+                    >
+                      <X className="w-3 h-3" />
+                    </button>
+                  </div>
+                )}
+              </div>
+
               <div className="flex items-center justify-between mt-3 pt-3 border-t border-black/5">
                 <div className="flex items-center gap-2">
                   <span className={`text-[10px] font-medium ${body.length > CHAR_LIMIT * 0.8 ? "text-red-500" : "text-black/30"}`}>
@@ -79,7 +125,7 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
                 </div>
                 <div className="flex items-center gap-2">
                   <button
-                    onClick={() => { setExpanded(false); setBody(""); }}
+                    onClick={() => { setExpanded(false); setBody(""); setRequestDirectory(false); }}
                     className="text-xs text-black/30 hover:text-black/60 font-medium px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors"
                   >
                     Cancel
