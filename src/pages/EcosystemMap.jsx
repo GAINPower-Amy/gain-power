@@ -52,7 +52,25 @@ const COORDS = {
   "OK": [35.5, -96.9], "OR": [44.5, -122.0], "PA": [41.2, -77.1], "RI": [41.6, -71.4],
   "SC": [33.8, -81.1], "SD": [44.2, -99.4], "TN": [35.7, -86.6], "TX": [31.0, -97.5],
   "UT": [40.1, -111.8], "VT": [44.0, -72.7], "VA": [37.7, -78.1], "WA": [47.4, -121.2],
-  "WV": [38.4, -80.9], "WI": [44.2, -89.6], "WY": [42.7, -107.3]
+  "WV": [38.4, -80.9], "WI": [44.2, -89.6], "WY": [42.7, -107.3],
+  // Full state names (organizations store these, jobs often store abbreviations)
+  "Alabama": [32.8, -86.8], "Alaska": [61.3, -152.4], "Arizona": [33.7, -111.4],
+  "Arkansas": [34.9, -92.3], "California": [36.1, -119.6], "Colorado": [39.0, -105.3],
+  "Connecticut": [41.5, -72.7], "Delaware": [39.3, -75.5], "Florida": [27.7, -81.6],
+  "Georgia": [32.1, -82.9], "Hawaii": [21.0, -157.4], "Idaho": [44.2, -114.4],
+  "Illinois": [40.3, -88.9], "Indiana": [39.8, -86.2], "Iowa": [42.0, -93.2],
+  "Kansas": [38.5, -98.0], "Kentucky": [37.6, -84.6], "Louisiana": [31.1, -91.8],
+  "Maine": [44.6, -69.3], "Maryland": [39.0, -76.8], "Massachusetts": [42.2, -71.5],
+  "Michigan": [43.3, -84.5], "Minnesota": [45.6, -93.9], "Mississippi": [32.7, -89.6],
+  "Missouri": [38.4, -92.2], "Montana": [46.9, -110.4], "Nebraska": [41.1, -98.2],
+  "Nevada": [38.3, -117.0], "New Hampshire": [43.4, -71.5], "New Jersey": [40.2, -74.5],
+  "New Mexico": [34.8, -106.2], "New York": [42.1, -74.9], "North Carolina": [35.6, -79.8],
+  "North Dakota": [47.5, -99.7], "Ohio": [40.3, -82.7], "Oklahoma": [35.5, -96.9],
+  "Oregon": [44.5, -122.0], "Pennsylvania": [41.2, -77.1], "Rhode Island": [41.6, -71.4],
+  "South Carolina": [33.8, -81.1], "South Dakota": [44.2, -99.4], "Tennessee": [35.7, -86.6],
+  "Texas": [31.0, -97.5], "Utah": [40.1, -111.8], "Vermont": [44.0, -72.7],
+  "Virginia": [37.7, -78.1], "Washington": [47.4, -121.2], "West Virginia": [38.4, -80.9],
+  "Wisconsin": [44.2, -89.6], "Wyoming": [42.7, -107.3]
 };
 
 const extractCoords = (locationStr) => {
