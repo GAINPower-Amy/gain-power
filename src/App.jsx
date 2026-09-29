@@ -30,6 +30,7 @@ import RequestTraining from './pages/RequestTraining';
 import SubmitSpotlight from './pages/SubmitSpotlight';
 import SubmitArticle from './pages/SubmitArticle';
 import AdminThoughtLeadership from './pages/AdminThoughtLeadership';
+import AdminDirectoryRequests from './pages/AdminDirectoryRequests';
 import AdminPolls from './pages/AdminPolls';
 import Awards from './pages/Awards';
 import AwardNominate from './pages/AwardNominate';
@@ -631,6 +632,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminThoughtLeadership" element={
           <LayoutWrapper currentPageName="AdminThoughtLeadership">
             <AdminOnly><AdminThoughtLeadership /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminDirectoryRequests" element={
+          <LayoutWrapper currentPageName="AdminDirectoryRequests">
+            <AdminOnly><AdminDirectoryRequests /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SubmitTestimonial" element={

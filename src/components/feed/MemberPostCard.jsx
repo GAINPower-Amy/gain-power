@@ -6,9 +6,11 @@ import CommentsThread from "./CommentsThread";
 import { base44 } from "@/api/base44Client";
 import TextWithMentions from "../shared/TextWithMentions";
 import ReportModal from "../shared/ReportModal";
+import DirectoryRequestBadge from "./DirectoryRequestBadge";
 
 export default function MemberPostCard({ post, currentUser }) {
   const isOwn = currentUser?.email === post.author_email;
+  const isAdmin = currentUser?.role === "admin" || currentUser?.role === "moderator";
   const [showComments, setShowComments] = useState(false);
   const [myProfile, setMyProfile] = useState(null);
 
@@ -43,6 +45,11 @@ export default function MemberPostCard({ post, currentUser }) {
           {post.tags?.length > 0 && (
             <div className="flex flex-wrap gap-1 mt-2">
               {post.tags.map((t) => <span key={t} className="text-[10px] text-black/30">#{t}</span>)}
+            </div>
+          )}
+          {(isOwn || isAdmin) && (
+            <div className="mt-2">
+              <DirectoryRequestBadge post={post} currentUser={currentUser} isAdmin={isAdmin} />
             </div>
           )}
           {post.status === "pending_approval" && (
