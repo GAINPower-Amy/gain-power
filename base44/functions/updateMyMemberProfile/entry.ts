@@ -33,6 +33,18 @@ Deno.serve(async (req) => {
 
     // Identity/security/membership fields are intentionally not user-writable here.
     // Additional emails must go through the verification flow, never a free-text profile field.
+
+    // Enforce profile slug uniqueness across ALL member profiles (service-role, bypasses RLS).
+    if (typeof patch.slug === 'string' && patch.slug.trim() !== '') {
+      const slug = patch.slug.trim().toLowerCase();
+      patch.slug = slug;
+      const existing = await base44.asServiceRole.entities.MemberProfile.filter({ slug });
+      const conflict = (existing.items || existing || []).find((p: any) => p.id !== profile.id);
+      if (conflict) {
+        return Response.json({ error: 'That profile username is already taken. Please choose another.' }, { status: 409 });
+      }
+    }
+
     await base44.asServiceRole.entities.MemberProfile.update(profile.id, patch);
     return Response.json({ success: true, profile: { ...profile, ...patch } });
   } catch (error) {

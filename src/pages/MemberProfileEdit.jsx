@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -169,6 +169,8 @@ export default function MemberProfileEdit() {
   const [customExpertiseTag, setCustomExpertiseTag] = useState("");
   const [customInterestTag, setCustomInterestTag] = useState("");
   const [honeypot, setHoneypot] = useState(""); // Bot trap field
+  const [slugStatus, setSlugStatus] = useState("idle"); // idle | checking | taken | available
+  const slugDebounceRef = useRef(null);
   const [importingLinkedIn, setImportingLinkedIn] = useState(false);
   const [parsingResume, setParsingResume] = useState(false);
 
@@ -348,6 +350,25 @@ export default function MemberProfileEdit() {
     })();
   }, []);
 
+  // Live availability check for the chosen profile slug.
+  useEffect(() => {
+    if (slugDebounceRef.current) clearTimeout(slugDebounceRef.current);
+    const slug = (profile.slug || "").trim().toLowerCase();
+    if (!slug) { setSlugStatus("idle"); return; }
+    setSlugStatus("checking");
+    slugDebounceRef.current = setTimeout(async () => {
+      try {
+        const res = await base44.entities.MemberProfile.filter({ slug }, { limit: 5 });
+        const items = Array.isArray(res) ? res : (res.items || []);
+        const taken = items.some(p => p.id !== existingProfile?.id);
+        setSlugStatus(taken ? "taken" : "available");
+      } catch {
+        setSlugStatus("idle");
+      }
+    }, 450);
+    return () => { if (slugDebounceRef.current) clearTimeout(slugDebounceRef.current); };
+  }, [profile.slug, existingProfile]);
+
   const handleHeadshotUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -403,6 +424,11 @@ export default function MemberProfileEdit() {
       return;
     }
 
+    if (profile.slug && slugStatus === "taken") {
+      toast.error("That profile username is already taken. Please choose another.");
+      return;
+    }
+
     setSaving(true);
     const skills = skillsInput.split(",").map((s) => s.trim()).filter(Boolean);
     const website_links = (profile.website_links || [])
@@ -420,7 +446,19 @@ export default function MemberProfileEdit() {
       website_url: website_links[0]?.url || profile.website_url || "",
     };
 
-    await base44.functions.invoke('updateMyMemberProfile', data);
+    try {
+      await base44.functions.invoke('updateMyMemberProfile', data);
+    } catch (err) {
+      const msg = err?.response?.data?.error || err?.message || "";
+      if (/taken|already|conflict|409/i.test(msg)) {
+        setSlugStatus("taken");
+        toast.error("That profile username is already taken. Please choose another.");
+      } else {
+        toast.error(msg || "Failed to save profile");
+      }
+      setSaving(false);
+      return;
+    }
     toast.success(existingProfile ? "Profile updated" : "Profile saved");
 
     const { score } = calculateProfileCompletion(data);
@@ -594,11 +632,20 @@ export default function MemberProfileEdit() {
           <div className="space-y-4">
             <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
             <div>
-              <Label>Custom Username (Slug) <span className="text-black/30 font-normal">(optional)</span></Label>
+              <Label>Profile URL <span className="text-black/30 font-normal">(optional)</span></Label>
               <div className="flex items-center gap-2 mt-1">
-                <span className="text-sm text-black/50">gainpower.app/{profile.membership_plan === 'individual_annual' || profile.membership_plan === 'individual_monthly' ? 'member' : 'user'}/</span>
-                <Input value={profile.slug} onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '') })} placeholder="e.g. yourname" className="rounded-lg flex-1" />
+                <span className="text-sm text-black/50 shrink-0 truncate max-w-[45%]">{window.location.origin}/profile/</span>
+                <Input
+                  value={profile.slug}
+                  onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '') })}
+                  placeholder="yourname"
+                  className={`rounded-lg flex-1 ${slugStatus === "taken" ? "border-red-400 focus-visible:ring-red-200" : slugStatus === "available" ? "border-green-400 focus-visible:ring-green-200" : ""}`}
+                />
               </div>
+              {slugStatus === "checking" && <p className="text-xs text-black/40 mt-1">Checking availability…</p>}
+              {slugStatus === "taken" && <p className="text-xs text-red-600 mt-1 font-medium">That username is already taken.</p>}
+              {slugStatus === "available" && profile.slug && <p className="text-xs text-green-700 mt-1 font-medium">Available — {window.location.origin}/profile/{profile.slug}</p>}
+              <p className="text-xs text-black/40 mt-1">Letters, numbers, and hyphens only. This becomes your public profile link — your email is never shown in the URL.</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
               <div>
@@ -1111,7 +1158,7 @@ export default function MemberProfileEdit() {
             {!existingProfile && (
               <Button variant="outline" onClick={() => setStep(1)} className="rounded-full">← Back</Button>
             )}
-            <Button onClick={handleSave} disabled={saving} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
+            <Button onClick={handleSave} disabled={saving || slugStatus === "taken"} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
               <Save className="w-4 h-4 mr-2" /> {saving ? "Saving..." : existingProfile ? "Save Changes" : "Submit for Review"}
             </Button>
           </div>
