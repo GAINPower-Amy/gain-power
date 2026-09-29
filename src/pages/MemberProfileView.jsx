@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2 } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
@@ -53,10 +53,31 @@ const HERE_TO_CONFIG = {
 };
 
 export default function MemberProfileView() {
+  const navigate = useNavigate();
   const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
   const slug = routeSlug || decodeURIComponent(window.location.pathname.split("/").pop());
   const profileId = urlParams.get("id"); // Fallback for old links
+
+  // Legacy email-based profile URLs (/profile/<email>) must never render in place —
+  // they leak the member's email in the address bar, history, and analytics.
+  // Resolve the canonical slug and redirect; if none exists, fall through to "not found".
+  const isEmailSlug = !!(slug && slug.includes('@'));
+  useEffect(() => {
+    if (!isEmailSlug) return;
+    let cancelled = false;
+    (async () => {
+      try {
+        const r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
+        if (cancelled || !r.length) return;
+        const p = r[0];
+        if (p.slug && p.slug !== slug) {
+          navigate(`/profile/${p.slug}`, { replace: true });
+        }
+      } catch {}
+    })();
+    return () => { cancelled = true; };
+  }, [isEmailSlug, slug, navigate]);
   const [user, setUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
   const [isFollowing, setIsFollowing] = useState(false);
@@ -81,11 +102,8 @@ export default function MemberProfileView() {
     queryKey: ["member-profile", slug, profileId],
     queryFn: async () => {
       let r = [];
-      if (slug && slug !== "MemberProfileView") {
+      if (slug && slug !== "MemberProfileView" && !slug.includes('@')) {
         r = await base44.entities.MemberProfile.filter({ slug: slug, status: "approved" });
-        if (r.length === 0 && slug.includes('@')) {
-           r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
-        }
       }
       if (r.length === 0 && (profileId || slug)) {
         try {
@@ -94,7 +112,7 @@ export default function MemberProfileView() {
       }
       return r[0];
     },
-    enabled: !!slug || !!profileId,
+    enabled: (!!slug && !isEmailSlug) || !!profileId,
   });
 
   const { data: connections = [] } = useQuery({
