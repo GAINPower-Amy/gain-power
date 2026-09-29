@@ -4,9 +4,9 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
 
-function MemberCard({ name, title, subtitle, headshot, email }) {
+function MemberCard({ name, title, subtitle, headshot, slug }) {
   return (
-    <Link to={`/profile/${encodeURIComponent(email)}`} className="flex flex-col items-center text-center border border-black/8 rounded-2xl p-6 hover:border-[#12ccf7]/40 transition-colors bg-white">
+    <Link to={`/profile/${slug}`} className="flex flex-col items-center text-center border border-black/8 rounded-2xl p-6 hover:border-[#12ccf7]/40 transition-colors bg-white">
       <div className="w-20 h-20 rounded-full bg-black/5 flex items-center justify-center mb-4 shrink-0 overflow-hidden">
         {headshot ? (
           <img src={headshot} alt={name} className="w-full h-full object-cover" />
@@ -66,7 +66,7 @@ export default function HonoraryCouncil() {
                 title={m.current_title}
                 subtitle={m.current_employer}
                 headshot={m.headshot}
-                email={m.user_email}
+                slug={m.slug || m.id}
               />
             ))}
             {honoraryLeadership.length === 0 && (
@@ -93,7 +93,7 @@ export default function HonoraryCouncil() {
                 title={m.current_title}
                 subtitle={m.current_employer}
                 headshot={m.headshot}
-                email={m.user_email}
+                slug={m.slug || m.id}
               />
             ))}
             {advisoryCouncil.length === 0 && (

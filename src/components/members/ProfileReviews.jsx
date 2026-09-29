@@ -66,7 +66,7 @@ export default function ProfileReviews({ profile, currentUser, myProfile, isOwnP
   };
 
   const copyReviewLink = () => {
-    const link = `${window.location.origin}/profile/${profile.user_email}?action=review`;
+    const link = `${window.location.origin}/profile/${profile.slug || profile.id}?action=review`;
     navigator.clipboard.writeText(link);
     toast.success("Review link copied to clipboard!");
   };
@@ -96,7 +96,7 @@ export default function ProfileReviews({ profile, currentUser, myProfile, isOwnP
                   Share this link with colleagues, managers, or connections to request feedback on your profile and resume.
                 </p>
                 <div className="flex items-center gap-2">
-                  <Input readOnly value={`${window.location.origin}/profile/${profile.user_email}?action=review`} />
+                  <Input readOnly value={`${window.location.origin}/profile/${profile.slug || profile.id}?action=review`} />
                   <Button onClick={copyReviewLink} className="shrink-0 bg-black text-white hover:bg-black/80">
                     <Copy className="w-4 h-4 mr-2" /> Copy
                   </Button>

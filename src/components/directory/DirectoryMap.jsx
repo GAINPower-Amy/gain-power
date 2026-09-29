@@ -275,7 +275,7 @@ export default function DirectoryMap({ organizations }) {
                       </p>
                     )}
                     <Link 
-                      to={marker.type === 'org' ? `/org/${marker.data.slug || marker.data.id}` : `/profile/${encodeURIComponent(marker.data.user_email)}`}
+                      to={marker.type === 'org' ? `/org/${marker.data.slug || marker.data.id}` : `/profile/${marker.data.slug || marker.data.id}`}
                       className="mt-3 block text-center bg-white border border-slate-200 text-slate-900 text-[11px] py-1.5 rounded-lg font-bold hover:bg-slate-50 transition-colors shadow-sm"
                     >
                       View Profile

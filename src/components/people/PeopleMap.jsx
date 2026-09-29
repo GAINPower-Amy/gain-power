@@ -141,7 +141,7 @@ export default function PeopleMap({ members }) {
                     </p>
                   )}
                   <Link 
-                    to={`/profile/${encodeURIComponent(member.user_email)}`}
+                    to={`/profile/${member.slug || member.id}`}
                     className="mt-2 block text-center bg-black text-white text-xs py-1.5 rounded-lg font-medium hover:bg-black/80 transition-colors"
                   >
                     View Profile
