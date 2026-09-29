@@ -126,7 +126,7 @@ export default function HomeDashboard() {
               {moreCards.length > 0 && (
                 <div>
                   <div className="flex items-center gap-3 mb-4">
-                    <span className="text-[10px] font-black tracking-[0.25em] text-black/30">MORE STORIES</span>
+                    <span className="text-[10px] font-black tracking-[0.25em] text-black/30">MORE FROM THE FEED</span>
                     <div className="flex-1 h-px bg-black/8" />
                   </div>
                   <div className="grid sm:grid-cols-2 gap-4">

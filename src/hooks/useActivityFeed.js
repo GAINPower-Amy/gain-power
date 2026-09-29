@@ -13,6 +13,13 @@ export const FILTERS = [
   { key: "member", label: "New Voices" },
 ];
 
+function stripHtml(html) {
+  if (!html) return "";
+  const txt = document.createElement("textarea");
+  txt.innerHTML = String(html).replace(/<[^>]+>/g, " ");
+  return txt.value.replace(/\s+/g, " ").trim();
+}
+
 /**
  * Aggregates the six activity content types (jobs, events, dispatches,
  * community posts, new members, award nominations) into one chronological,
@@ -106,7 +113,7 @@ export function useActivityFeed(user) {
 
     jobs.forEach((j) => items.push({
       ...j, _type: "job", _date: j.created_date,
-      _title: j.title, _body: j.description?.slice(0, 200),
+      _title: j.title, _body: stripHtml(j.description)?.slice(0, 200),
       _org: j.org_name, _avatar: j.org_logo,
       _link: `/JobDetail?id=${j.id}`,
       _priority: followedOrgIds.has(j.org_id) ? 3 : 1,
@@ -115,7 +122,7 @@ export function useActivityFeed(user) {
 
     events.filter((e) => new Date(e.start_datetime) > now).forEach((e) => items.push({
       ...e, _type: "event", _date: e.created_date,
-      _title: e.title, _body: e.description?.slice(0, 200),
+      _title: e.title, _body: stripHtml(e.description)?.slice(0, 200),
       _org: e.org_name, _avatar: e.cover_image,
       _link: `/EventDetail?id=${e.id}`,
       _priority: followedOrgIds.has(e.org_id) ? 3 : 2,
@@ -132,7 +139,7 @@ export function useActivityFeed(user) {
 
     orgPosts.forEach((p) => items.push({
       ...p, _type: "org_post", _date: p.published_at || p.created_date,
-      _title: p.title, _body: p.excerpt || p.body?.slice(0, 200),
+      _title: p.title, _body: stripHtml(p.excerpt || p.body)?.slice(0, 200),
       _org: p.org_name, _avatar: p.cover_image,
       _link: `/PostDetail?id=${p.id}`,
       _priority: followedOrgIds.has(p.org_id) ? 3 : 2,
