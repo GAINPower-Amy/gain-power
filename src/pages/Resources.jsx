@@ -113,6 +113,9 @@ export default function Resources() {
                 <BookOpen className="w-12 h-12 text-black/15 mx-auto" />
                 <h3 className="mt-4 text-lg font-bold text-black/50">No articles yet</h3>
                 <p className="text-sm text-black/40 mt-1">Check back soon for career advice from progressive leaders.</p>
+                <Link to="/SubmitArticle">
+                  <Button className="mt-6 bg-[#12ccf7] text-black rounded-full">+ Submit an Article</Button>
+                </Link>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">

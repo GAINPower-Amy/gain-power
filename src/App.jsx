@@ -28,6 +28,8 @@ import MyConnections from './pages/MyConnections';
 import SubmitResource from './pages/SubmitResource';
 import RequestTraining from './pages/RequestTraining';
 import SubmitSpotlight from './pages/SubmitSpotlight';
+import SubmitArticle from './pages/SubmitArticle';
+import AdminThoughtLeadership from './pages/AdminThoughtLeadership';
 import AdminPolls from './pages/AdminPolls';
 import Awards from './pages/Awards';
 import AwardNominate from './pages/AwardNominate';
@@ -428,6 +430,11 @@ const AuthenticatedApp = () => {
             <SubmitSpotlight />
           </LayoutWrapper>
         } />
+        <Route path="/SubmitArticle" element={
+          <LayoutWrapper currentPageName="SubmitArticle">
+            <SubmitArticle />
+          </LayoutWrapper>
+        } />
         <Route path="/shareyourstory" element={
           <LayoutWrapper currentPageName="SubmitSpotlight">
             <SubmitSpotlight />
@@ -619,6 +626,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminTestimonials" element={
           <LayoutWrapper currentPageName="AdminTestimonials">
             <AdminOnly><AdminTestimonials /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminThoughtLeadership" element={
+          <LayoutWrapper currentPageName="AdminThoughtLeadership">
+            <AdminOnly><AdminThoughtLeadership /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/SubmitTestimonial" element={
