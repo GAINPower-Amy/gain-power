@@ -8,10 +8,11 @@ import { Badge } from "@/components/ui/badge";
 import { publicList } from "@/lib/publicContent";
 import AdBanner from "@/components/shared/AdBanner";
 
+// Temporarily hidden — will return once content is ready.
+// { key: "training-courses", label: "Training Courses", icon: GraduationCap },
+// { key: "event-replays", label: "Event Replays", icon: Play },
 const TABS = [
   { key: "career-advice", label: "Career Advice", icon: BookOpen },
-  { key: "training-courses", label: "Training Courses", icon: GraduationCap },
-  { key: "event-replays", label: "Event Replays", icon: Play },
 ];
 
 export default function Resources() {
@@ -66,7 +67,7 @@ export default function Resources() {
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <h1 className="text-3xl md:text-4xl font-black mb-2">Resources</h1>
           <p className="text-black/70 max-w-xl">
-            Career advice, training courses, and event replays to help you grow in the progressive movement.
+            Career advice to help you grow in the progressive movement.
           </p>
         </div>
       </section>
