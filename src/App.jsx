@@ -79,6 +79,7 @@ import MyDigitalProducts from './pages/MyDigitalProducts';
 import AdminDigitalResources from './pages/AdminDigitalResources';
 import AdminTestimonials from './pages/AdminTestimonials';
 import SubmitTestimonial from './pages/SubmitTestimonial';
+import TestimonialsShowcase from './pages/TestimonialsShowcase';
 import CookiePolicy from './pages/CookiePolicy';
 import PrivacyPolicy from './pages/PrivacyPolicy';
 import TermsOfService from './pages/TermsOfService';
@@ -305,7 +306,8 @@ const AuthenticatedApp = () => {
       <Route path="/WhyListYourOrg" element={<Navigate to="/why-list-your-org" replace />} />
       <Route path="/getinvolved" element={<LayoutWrapper currentPageName="GetInvolved"><Pages.GetInvolved /></LayoutWrapper>} />
       <Route path="/GetInvolved" element={<Navigate to="/getinvolved" replace />} />
-      <Route path="/testimonials" element={<SubmitTestimonial />} />
+      <Route path="/testimonials" element={<LayoutWrapper currentPageName="TestimonialsShowcase"><TestimonialsShowcase /></LayoutWrapper>} />
+      <Route path="/testimonial" element={<SubmitTestimonial />} />
       <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
       <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
