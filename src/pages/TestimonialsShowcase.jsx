@@ -18,8 +18,9 @@ export default function TestimonialsShowcase() {
           { sort: "-sort_order,created_date", limit: 50 }
         );
         const rows = (all.items || []).filter((t) => t.quote && t.author_name);
-        setFeatured(rows.find((t) => t.featured_image || t.video_link || t.video_file_url) || rows[0] || null);
-        setItems(featured ? rows.filter((r) => r.id !== (featured && featured.id)) : rows);
+        const featuredRow = rows.find((t) => t.featured_image || t.video_link || t.video_file_url) || rows[0] || null;
+        setFeatured(featuredRow);
+        setItems(featuredRow ? rows.filter((r) => r.id !== featuredRow.id) : rows);
       } catch (e) {
         // ignore
       } finally {
