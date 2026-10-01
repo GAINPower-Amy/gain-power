@@ -1,6 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Monitor, Calendar, Users, Store, Sprout, UsersRound, Award, Mail, ArrowRight } from "lucide-react";
+import { Users, Store, Sprout, UsersRound, Award, Mail, ArrowRight } from "lucide-react";
 import PageMeta from "../components/shared/PageMeta";
 import { Button } from "@/components/ui/button";
 
@@ -41,23 +41,6 @@ export default function GetInvolved() {
           what it asks of you, and how to get started. No need to do more than one.
         </p>
         <p className="text-black/70 mt-6 italic">— Amy</p>
-      </div>
-
-      {/* Urgent: Career Fair */}
-      <div className="border border-black/8 rounded-2xl p-8 md:p-10 mb-8 bg-gradient-to-br from-[#eb00b0]/8 to-transparent">
-        <div className="flex items-center gap-2 mb-2">
-          <Monitor className="w-4 h-4 text-[#eb00b0]" />
-          <span className="text-xs font-semibold uppercase tracking-wide text-[#eb00b0]">Time-sensitive · this week</span>
-        </div>
-        <h2 className="text-2xl md:text-3xl font-bold tracking-tight">Virtual Career Fair</h2>
-        <div className="flex items-center gap-1.5 text-black/50 mt-2 text-sm">
-          <Calendar className="w-4 h-4" /> Wednesday, September 24 · 12–3pm ET · advisors &amp; hiring managers welcome
-        </div>
-        <Link to="/ProgramCareerFairs">
-          <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6 mt-6">
-            Sign up to advise <ArrowRight className="w-4 h-4 ml-1" />
-          </Button>
-        </Link>
       </div>
 
       {/* Ongoing paths — grid, modeled on Democracy University's Get Involved page */}
