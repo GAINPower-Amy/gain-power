@@ -70,7 +70,7 @@ export default function GetInvolved() {
           access under NDA, and help shape it — bugs, big ideas, all of it welcome.
         </GridPath>
 
-        <GridPath color="#00bf63" icon={Sprout} tag="RootsCamp" title="Join a regional organizing event" cta="See dates" to="/ProgramRootsCamp">
+        <GridPath color="#00bf63" icon={Sprout} tag="RootsCamp" title="Join a regional organizing event" cta="Sign up now" to="https://rootscamp.app" external>
           Six events this Nov–Jan, plus a national gathering in Virginia. Sign up to attend, lead a
           session, or help plan.
         </GridPath>
