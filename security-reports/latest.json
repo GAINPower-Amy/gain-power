@@ -1,12 +1,27 @@
 {
-  "generated_at": "2026-09-22T23:11:13.176Z",
+  "generated_at": "2026-10-01T04:59:29.561Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
-    "MEDIUM": 0,
+    "HIGH": 1,
+    "MEDIUM": 1,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/Layout.jsx",
+      "line": 130,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/Layout.jsx",
+      "line": 103,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    }
+  ]
 }
