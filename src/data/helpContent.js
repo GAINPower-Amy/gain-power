@@ -5,8 +5,8 @@
  * - Every question has a stable `id`. It becomes the URL anchor
  *   (/Help/jobs#post-job), so do NOT change an id when you reword a question.
  * - Content here is static, trusted text. Do not render user-generated HTML.
- * - Sign-in and account creation are GAIN ID only (see SECURITY_PROTOCOL.md).
- *   Never document native email/password flows here.
+ * - Keep sign-in and account-creation answers method-neutral. Do not name a
+ *   specific login provider or claim a specific recovery flow unless it is confirmed.
  * - Do not describe a feature as live unless it works in production today.
  */
 
@@ -37,7 +37,7 @@ export const HELP_TOPICS = [
       {
         id: "create-account",
         q: "How do I create an account?",
-        a: "Click 'Join' in the top navigation or the 'Join' button on the homepage. Account creation and sign-in are handled through GAIN ID, GAIN Power's single secure login. Once you're signed in, you'll be prompted to complete your member profile. Start with your own profile before creating or claiming an organization.",
+        a: "Click 'Join' in the top navigation or the 'Join' button on the homepage and follow the prompts to create your account. Once you're signed in, you'll be prompted to complete your member profile. Start with your own profile before creating or claiming an organization.",
       },
       {
         id: "approval",
@@ -52,7 +52,7 @@ export const HELP_TOPICS = [
       {
         id: "cant-sign-in",
         q: "I registered but can't sign in — what should I do?",
-        a: "GAIN Power uses GAIN ID for sign-in, so start from 'Continue with GAIN ID' on the sign-in page and use the account recovery options shown there. If your profile is still pending approval, you'll see a notice instead of full access. If you're still stuck, use the Contact page and we'll help.",
+        a: "Go back to the sign-in page and use the account recovery options shown there. If your profile is still pending approval, you'll see a notice instead of full access. If you're still stuck, use the Contact page and we'll help.",
       },
     ],
   },
@@ -97,7 +97,7 @@ export const HELP_TOPICS = [
       {
         id: "update-credentials",
         q: "How do I update my email or password?",
-        a: "Your sign-in credentials belong to your GAIN ID, not to your profile on gainpower.app. If you need to change your email or password and can't find the option on the GAIN ID sign-in screen, use the Contact page and we'll help.",
+        a: "If you need to change your email or password and can't find the option on the sign-in screen or in your account settings, use the Contact page and we'll help.",
       },
       {
         id: "report-content",
