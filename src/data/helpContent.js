@@ -324,7 +324,7 @@ export const GETTING_STARTED_STEPS = [
   {
     n: 1,
     title: "Create your profile",
-    desc: "Start with yourself. Sign in with GAIN ID and complete your member profile.",
+    desc: "Start with yourself. Create your account and complete your member profile.",
     to: "/Apply",
   },
   {
