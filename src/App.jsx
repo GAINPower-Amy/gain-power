@@ -38,6 +38,7 @@ import AwardVote from './pages/AwardVote';
 import AwardWinners from './pages/AwardWinners';
 import AdminAwards from './pages/AdminAwards';
 import Help from './pages/Help';
+import HelpTopic from './pages/HelpTopic';
 import MyTickets from './pages/MyTickets';
 import AdminFeedback from './pages/AdminFeedback';
 import AdminModeration from './pages/AdminModeration';
@@ -355,6 +356,9 @@ const AuthenticatedApp = () => {
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
+        <Route path="/help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
+        <Route path="/Help/:topicId" element={<LayoutWrapper currentPageName="Help"><HelpTopic /></LayoutWrapper>} />
+        <Route path="/help/:topicId" element={<LayoutWrapper currentPageName="Help"><HelpTopic /></LayoutWrapper>} />
         <Route path="/DemocracyActivistsNews" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
         <Route path="/EcosystemMap" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/FindYourLane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
