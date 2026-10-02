@@ -3,7 +3,6 @@
   "properties": {
     "admin_notes": {
       "description": "Internal review notes \u2014 admin only",
-      "type": "string",
       "rls": {
         "read": {
           "user_condition": {
@@ -15,7 +14,8 @@
             "role": "admin"
           }
         }
-      }
+      },
+      "type": "string"
     },
     "agreed_to_code_of_conduct": {
       "default": false,
@@ -23,6 +23,11 @@
     },
     "agreed_to_nda": {
       "default": false,
+      "type": "boolean"
+    },
+    "agreed_to_values": {
+      "default": false,
+      "description": "Applicant affirmed the Community Values Statement (approved by Amy 2026-10-02; canonical text in src/ANTI_SPAM_AND_PLATFORM_TRUST_PLAN.md Layer 2.5/V1). Set by the Apply form checkbox; server-validated in submitAccessApplication like the CoC/NDA agreements.",
       "type": "boolean"
     },
     "bypass_code_used": {
@@ -205,7 +210,6 @@
     "email",
     "phone_number"
   ],
-  "type": "object",
   "rls": {
     "create": {
       "user_condition": {
@@ -234,5 +238,6 @@
         "role": "admin"
       }
     }
-  }
+  },
+  "type": "object"
 }
