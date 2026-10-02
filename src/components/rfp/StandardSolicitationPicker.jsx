@@ -25,8 +25,8 @@ export default function StandardSolicitationPicker({ adoptedName, questions = []
           proposals you can compare line for line.
         </p>
         <p className="text-xs text-black/40 mt-2">
-          These standards draw on the DCCC's own publicly shared RFPs — among the most rigorous
-          vendor-intake processes in the space.
+          These standards draw on real RFPs from across the space — including the DCCC's own publicly
+          shared process, among the most rigorous we've seen.
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
