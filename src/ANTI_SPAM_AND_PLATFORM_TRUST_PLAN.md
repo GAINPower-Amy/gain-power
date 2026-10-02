@@ -88,9 +88,11 @@ The August sweep is now fully closed except H3 (see decisions). The pattern goin
 3. **Probation → approved as proposed:** 7 days / first 3 posts / links stripped, content held from global feed.
 4. **Rate limits → approved as proposed:** 5 applications per IP/hour; per-account hourly caps 10 posts / 30 comments / 20 DMs / 15 connection requests.
 
-**STILL WITH AMY (5–6 — she has flagged these as the ones she personally cares about; do NOT build with placeholder language or assumed defaults):**
+**DECIDED 2026-10-02:**
+6 (moved up). **Curious-newcomer stance — CONFIRMED by Amy:** low-relevance + low-spam applicants get a distinct "curious newcomer" flag and default toward approval. Not treated as suspicious.
+
+**STILL WITH AMY (the one she personally cares about; do NOT build with placeholder language or assumed defaults):**
 5. **Community Values Statement:** edit/approve the draft in Layer 2.5 (V1). Once approved: add affirmation to Apply flow + `agreed_to_values` field.
-6. **Curious-newcomer stance:** confirm that low-relevance + low-spam applicants get a distinct "newcomer" flag and default toward approval, rather than treatment as suspicious.
 
 ## Build sequence (once decisions land)
 
