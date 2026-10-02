@@ -79,7 +79,7 @@ Organization.`target_constituencies` (24 enum) vs MarketplaceTag `constituency_e
 Organization.`geography_scope` (9) vs MarketplaceTag `geography` (6). The registry's 6 are a coarser band of the org's 9 (org adds state/district/county/city granularity below Local). Alias-map: national↔National, multi_state↔Multi-State, regional↔Regional, international↔International, {state}↔State, {district,county,city,local}↔Local. State lists (`states_served`, member `work_states`, Job locations) should share one US-state constants file: **create `src/data/us_states.js` if it doesn't exist and import everywhere** (visual-editor/code task). Member geographic scope (new member spec §2.3) uses the same bands: domestic ≈ national, global ≈ international, specific states → states list.
 
 ### 3.8 Languages
-Organization.`languages_served` (13 enum) ↔ MarketplaceTag `language_capability` (17 — the 13 languages plus service capabilities: Translation, Transcreation, Cultural Competency, In-Language Creative/Organizing). Alias-map the 13; the 4 service tags stay marketplace-only. Member profiles should adopt the same 13-language list.
+Organization.`languages_served` (13 enum) ↔ MarketplaceTag `language_capability` (19 as of 2026-10-02 — English and Hindi tags added to close the 13-language crosswalk; plus service capabilities: Translation, Transcreation, Cultural Competency, In-Language Creative/Organizing). Alias-map the 13; the 4 service tags stay marketplace-only. Member profiles should adopt the same 13-language list.
 
 ### 3.9 Member roles (new — from member taxonomy spec)
 The registry's `professional_role` family is currently creator-economy-specific (Podcaster, UGC Creator…). The new self-defined member roles (consultant, party staff, union staff, union leadership, donor, activist, freelancer, trainer, press) should land as either an expanded `professional_role` family or a new `member_role` family — **Amy's call**, folded into the role-list confirmation already pending. Each role tag alias-maps to its parallel org_type per the people↔org table in the member spec.
@@ -110,9 +110,9 @@ Retirement = stop writing in UI first, migrate any real values, then remove at p
 |---|---|---|---|
 | — | Extend Resource.issue_tags to full 22-value list | schema (additive) | ✅ Done 2026-09-11 |
 | — | Add 4 missing issue_expertise registry tags w/ aliases | data (additive) | ✅ Done 2026-09-11 |
-| 1 | Alias backfill on ~20 existing issue/constituency/geography/language tags | record updates | ⏸ Needs Amy's go-ahead (bulk update) |
-| 1 | Job classification: add `job_function_slugs` + `career_level_slug` to Job schema; classify existing jobs | schema + admin workflow | ☐ Blocker for job filters/alerts/Career Coach |
-| 2 | experience_level ↔ career_level alias mapping | record updates | ☐ With P1 alias batch |
+| 1 | Alias backfill on existing issue/constituency/geography/language tags | record updates | ✅ Done 2026-10-02 (61 tags aliased across 5 families; Amy approved) |
+| 1 | Job classification: add `job_function_slugs` + `career_level_slug` to Job schema; classify existing jobs | schema + admin workflow | ✅ Done 2026-09-14/2026-10-02 (jobfn + career level applied w/ anti-hallucination labels; ~42 in needs_review queue; 44 jobs intentionally level-less) |
+| 2 | experience_level ↔ career_level alias mapping | record updates | ✅ Done 2026-10-02 (entry spans both junior tags per §3.3) |
 | 2 | org_type ↔ employer_type crosswalk table (registry aliases) | record updates | ☐ |
 | 2 | Member issue/language/geography fields use registry lists | schema | ☐ Part of member role build |
 | 2 | SalaryReport.job_function → jobfn list | schema (additive) | ☐ |
@@ -124,7 +124,7 @@ Retirement = stop writing in UI first, migrate any real values, then remove at p
 
 ## 6. Open questions for Amy
 
-1. Approve the bulk alias backfill on existing registry tags (one-time `update_entities` batch — I'll run it on your go-ahead).
+1. ~~Approve the bulk alias backfill~~ ✅ Approved and run 2026-10-02.
 2. Registry-only issues (Energy, Environment, Transportation, Consumer Protection, Civil Rights, National Security, AI): add to Organization.issue_focus, or keep marketplace-only?
 3. Member roles: expand `professional_role` family or create a `member_role` family?
 4. Job classification of the existing imported jobs: admin-manual, or AI-assisted with `needs_review` labeling per the ProviderTagAssignment pattern?
