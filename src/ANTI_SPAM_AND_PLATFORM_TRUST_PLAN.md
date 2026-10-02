@@ -56,7 +56,7 @@ GAIN Power is a values-shared community for the progressive / pro-democracy prof
 
 **V4. Org directory values attestation.** The brief already promises a Democratic & Progressive values filter for consulting/vendor orgs (§3.3). Implement as self-attested field + the existing admin-controlled verification badge architecture: orgs attest, GAIN Power verifies, badge is GAIN-issued. Slots into the existing org taxonomy spec as a discovery field.
 
-**Draft Community Values Statement (for Amy to edit — this is a starting point, not final language):**
+**Community Values Statement (APPROVED by Amy 2026-10-02 — canonical text below; revisions require Amy's sign-off):**
 
 > GAIN Power is a professional community for people who power progressive change — campaign staff, organizers, advocates, nonprofit professionals, consultants, and the vendors who serve them. We share a commitment to democracy, to progressive values, and to building a political ecosystem where underrepresented communities lead. This is a working community: what we post, sell, and promote here serves that mission. We welcome newcomers who are curious about this work. We don't welcome those who would use this space to sell unrelated products, harvest contacts, or work against the values that bring us together. By joining, you affirm that you're here for this mission and agree to our Code of Conduct.
 
@@ -91,8 +91,10 @@ The August sweep is now fully closed except H3 (see decisions). The pattern goin
 **DECIDED 2026-10-02:**
 6 (moved up). **Curious-newcomer stance — CONFIRMED by Amy:** low-relevance + low-spam applicants get a distinct "curious newcomer" flag and default toward approval. Not treated as suspicious.
 
-**STILL WITH AMY (the one she personally cares about; do NOT build with placeholder language or assumed defaults):**
-5. **Community Values Statement:** edit/approve the draft in Layer 2.5 (V1). Once approved: add affirmation to Apply flow + `agreed_to_values` field.
+**DECIDED 2026-10-02:**
+5. **Community Values Statement — APPROVED AS-IS by Amy** (draft in Layer 2.5/V1, no edits, no added partisan-boundary disclaimer line). `agreed_to_values` field added to AccessApplication same day. Remaining: Apply form checkbox (visual editor) wired to the field; statement page/link. Amy may still revise wording any time before production launch — if she does, update here and the Apply copy together.
+
+**ALL SIX DECISIONS NOW CLOSED. Build sequence below is unblocked.**
 
 ## Build sequence (once decisions land)
 
