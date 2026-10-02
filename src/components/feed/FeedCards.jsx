@@ -139,23 +139,39 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
   );
 }
 
-// Inline ticker / quick bite (single-line)
+// Inline ticker / quick bite (modernized)
 export function TickerItem({ item }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
+  const accent = meta.accent;
+  const isLime = accent === "#bffa30";
+  const Wrapper = item._link ? Link : "div";
+  const wrapperProps = item._link ? { to: item._link } : {};
+
   return (
-    <div className="flex items-center gap-3 py-3 border-b border-black/5 last:border-0">
-      <span className="text-[9px] font-black tracking-widest shrink-0 w-20 text-right" style={{ color: meta.accent === "#bffa30" ? "#999" : meta.accent }}>
-        {meta.label}
-      </span>
-      <div className="w-px h-4 bg-black/10 shrink-0" />
-      <p className="text-sm font-medium flex-1 truncate">{item._title}</p>
-      {item._org && <span className="text-xs text-black/30 shrink-0 hidden sm:block">{item._org}</span>}
-      <span className="text-[10px] text-black/25 shrink-0">{timeAgo(item._date)}</span>
-      {item._link && (
-        <Link to={item._link} className="shrink-0">
-          <ArrowRight className="w-3.5 h-3.5 text-black/25 hover:text-black transition-colors" />
-        </Link>
+    <Wrapper
+      {...wrapperProps}
+      className="relative block px-4 sm:px-5 py-3 border-b border-black/[0.06] last:border-0 transition-colors hover:bg-black/[0.025] group"
+    >
+      <span
+        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full opacity-0 group-hover:opacity-100 transition-opacity"
+        style={{ background: accent }}
+      />
+      <div className="flex items-center gap-3">
+        <span
+          className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black tracking-[0.12em] uppercase shrink-0"
+          style={{ color: isLime ? "#5a6b00" : accent, background: `${accent}1F` }}
+        >
+          {meta.label}
+        </span>
+        <p className="text-sm font-semibold text-black/90 flex-1 truncate">{item._title}</p>
+        <span className="text-[10px] text-black/30 shrink-0 hidden sm:block">{timeAgo(item._date)}</span>
+        {item._link && (
+          <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-black/70 group-hover:translate-x-0.5 transition-all shrink-0" />
+        )}
+      </div>
+      {item._org && (
+        <p className="text-[11px] text-black/40 mt-1 pl-[1px] truncate">{item._org}</p>
       )}
-    </div>
+    </Wrapper>
   );
 }

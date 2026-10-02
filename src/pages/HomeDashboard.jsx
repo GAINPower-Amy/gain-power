@@ -8,8 +8,9 @@ import { BiteCard, TickerItem } from "@/components/feed/FeedCards";
 import FeaturedRail from "@/components/feed/FeaturedRail";
 import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
+import { Link } from "react-router-dom";
 import { useActivityFeed, FILTERS } from "@/hooks/useActivityFeed";
-import { Zap } from "lucide-react";
+import { Zap, ArrowRight } from "lucide-react";
 
 /**
  * Merged logged-in home: the activity feed lives inside the three-column
@@ -109,12 +110,22 @@ export default function HomeDashboard() {
 
               {/* Quick Scan ticker */}
               {ticker.length > 0 && (
-                <div className="border border-black/8 rounded-2xl overflow-hidden">
-                  <div className="bg-black px-5 py-3 flex items-center gap-2">
-                    <Zap className="w-3.5 h-3.5 text-[#bffa30]" />
-                    <span className="text-[10px] font-black tracking-[0.25em] text-white/70">QUICK SCAN</span>
+                <div className="rounded-2xl border border-black/8 bg-white shadow-sm overflow-hidden">
+                  <div className="bg-gradient-to-r from-black to-zinc-900 px-5 py-3.5 flex items-center justify-between">
+                    <div className="flex items-center gap-2.5">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#bffa30]">
+                        <Zap className="w-3 h-3 text-black" />
+                      </span>
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-[11px] font-black tracking-[0.18em] text-white">QUICK SCAN</span>
+                        <span className="text-[9px] text-white/40 hidden sm:inline">latest from your feed</span>
+                      </div>
+                    </div>
+                    <Link to="/ActivityFeed" className="text-[10px] font-semibold text-white/50 hover:text-white transition-colors flex items-center gap-1">
+                      See all <ArrowRight className="w-3 h-3" />
+                    </Link>
                   </div>
-                  <div className="px-5 divide-y divide-black/5">
+                  <div>
                     {ticker.map((item) => (
                       <TickerItem key={`${item._type}-${item.id}`} item={item} />
                     ))}
