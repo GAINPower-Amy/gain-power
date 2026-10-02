@@ -24,6 +24,11 @@ export default function StandardSolicitationPicker({ adoptedName, questions = []
           Vendors who have already answered the common questions respond in minutes, and you receive
           proposals you can compare line for line.
         </p>
+        <p className="text-xs text-black/40 mt-2">
+          GAIN standards are informed by how the most rigorous campaign operations — including the DCCC's
+          own vendor intake process — approach evaluation. This isn't an endorsement by or affiliation with
+          the DCCC.
+        </p>
       </CardHeader>
       <CardContent className="space-y-4">
         {standards.map((standard) => {
