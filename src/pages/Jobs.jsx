@@ -25,84 +25,92 @@ function JobCard({ job }) {
   const applyUrl = job.external_url || job.how_to_apply;
   const jobLink = `/job/${job.slug || job.id}`;
   const isPromoted = Boolean(job.boosted_until && new Date(job.boosted_until) > new Date());
-  
+  const isHighlight = Boolean(job.featured || isPromoted);
+
   const handleClick = (e) => {
     if (e.target.closest('a') || e.target.closest('button')) return;
     navigate(jobLink);
   };
 
   return (
-    <div onClick={handleClick} className={`bg-white border ${job.featured || isPromoted ? 'border-amber-400 bg-amber-50/40 shadow-sm' : 'border-black/10 hover:border-black/25 hover:shadow-sm'} rounded-2xl p-5 transition-all flex flex-col gap-3 cursor-pointer`}>
-      <div className="flex items-start gap-4">
-        <div className="w-16 h-16 rounded-xl border border-black/10 shrink-0 bg-[#12ccf7]/10 flex items-center justify-center overflow-hidden">
+    <div
+      onClick={handleClick}
+      className={`group relative bg-white rounded-2xl p-5 flex flex-col gap-4 cursor-pointer transition-all duration-200 border ${
+        isHighlight
+          ? 'border-amber-300/80 shadow-sm hover:shadow-md hover:-translate-y-0.5'
+          : 'border-black/[0.07] hover:border-black/15 hover:shadow-md hover:-translate-y-0.5'
+      }`}
+    >
+      <div className="flex items-start gap-3.5">
+        <div className="w-12 h-12 rounded-xl border border-black/[0.07] shrink-0 bg-[#12ccf7]/[0.08] flex items-center justify-center overflow-hidden">
           {job.org_logo || job.share_image ? (
             <img
               src={job.org_logo || job.share_image}
               alt={job.org_name || "Company Logo"}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain p-1.5"
             />
           ) : (
-            <span className="text-xl font-black text-[#144fd9] uppercase">
+            <span className="text-lg font-black text-[#144fd9] uppercase">
               {(job.org_name || "C").charAt(0)}
             </span>
           )}
         </div>
         <div className="flex-1 min-w-0">
-          <div className="flex items-start justify-between gap-2">
-            <h3 className="font-semibold text-sm leading-snug line-clamp-2">
-              <Link to={jobLink} className="hover:underline">{job.title}</Link>
-            </h3>
-            {(job.featured || isPromoted) && (
-              <div className="flex flex-wrap justify-end gap-1 shrink-0" aria-label="Job placement labels">
-                {isPromoted && (
-                  <span className="text-[10px] font-bold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200 px-2 py-0.5 rounded-full">
-                    Promoted
-                  </span>
-                )}
-                {job.featured && (
-                  <span className="text-[10px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full">
-                    Featured
-                  </span>
-                )}
-              </div>
+          <h3 className="font-bold text-[15px] leading-snug line-clamp-2 group-hover:text-[#144fd9] transition-colors">
+            <Link to={jobLink} className="hover:underline decoration-[#12ccf7] underline-offset-2">{job.title}</Link>
+          </h3>
+          {job.org_name && <p className="text-xs text-black/50 mt-1">{job.org_name}</p>}
+        </div>
+        {(job.featured || isPromoted) && (
+          <div className="flex flex-col items-end gap-1 shrink-0" aria-label="Job placement labels">
+            {isPromoted && (
+              <span className="text-[9px] font-bold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                Promoted
+              </span>
+            )}
+            {job.featured && !isPromoted && (
+              <span className="text-[9px] font-bold text-amber-700 bg-amber-50 border border-amber-200 px-2 py-0.5 rounded-full uppercase tracking-wide">
+                Featured
+              </span>
             )}
           </div>
-          {job.org_name && <p className="text-xs text-black/50 mt-0.5">{job.org_name}</p>}
+        )}
+      </div>
+
+      {(job.location_type || job.location_text || job.employment_type) && (
+        <div className="flex flex-wrap gap-2 items-center">
+          {job.location_type && (
+            <span className={`text-[10px] font-medium px-2 py-0.5 rounded-full border ${LOCATION_COLORS[job.location_type] || "bg-gray-50 text-gray-600 border-gray-200"}`}>
+              {LOCATION_LABELS[job.location_type] || job.location_type}
+            </span>
+          )}
+          {job.employment_type && (
+            <span className="text-[10px] text-black/45 capitalize font-medium">{job.employment_type.replace("_", " ")}</span>
+          )}
+          {job.location_text && (
+            <span className="text-[10px] text-black/40 flex items-center gap-1">
+              <MapPin className="w-3 h-3" />{job.location_text}
+            </span>
+          )}
         </div>
-      </div>
+      )}
 
-      <div className="flex flex-wrap gap-2 items-center">
-        {job.location_type && (
-          <span className={`text-[11px] font-medium px-2 py-0.5 rounded-full border ${LOCATION_COLORS[job.location_type] || "bg-gray-50 text-gray-600 border-gray-200"}`}>
-            {LOCATION_LABELS[job.location_type] || job.location_type}
-          </span>
-        )}
-        {job.location_text && (
-          <span className="text-[11px] text-black/45 flex items-center gap-1">
-            <MapPin className="w-3 h-3" />{job.location_text}
-          </span>
-        )}
-        {job.employment_type && (
-          <span className="text-[11px] text-black/40 capitalize">{job.employment_type.replace("_", " ")}</span>
-        )}
-      </div>
+      {job.compensation_range && <p className="text-xs font-semibold text-black/70">{job.compensation_range}</p>}
+      {job.description && <p className="text-xs text-black/50 line-clamp-2 leading-relaxed">{job.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
 
-      {job.compensation_range && <p className="text-xs text-black/50">{job.compensation_range}</p>}
-      {job.description && <p className="text-xs text-black/55 line-clamp-2 leading-relaxed">{job.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
-
-      <div className="flex items-center justify-between mt-auto pt-1">
-        <span className="text-[10px] text-black/30">
+      <div className="flex items-center justify-between mt-auto pt-2 border-t border-black/[0.05]">
+        <span className="text-[10px] text-black/35">
           {job.published_at || job.created_date
             ? `Posted ${new Date(job.published_at || job.created_date).toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" })}`
             : "Posted on GAIN Power"}
         </span>
         {applyUrl ? (
-          <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-xs font-semibold text-black hover:underline">
+          <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-bold text-white bg-black hover:bg-black/85 px-3 py-1.5 rounded-full transition-colors">
             Apply <ExternalLink className="w-3 h-3" />
           </a>
         ) : (
-          <Link to={jobLink} className="flex items-center gap-1 text-xs font-semibold text-[#144fd9] hover:underline">
-            Apply Internally <ExternalLink className="w-3 h-3" />
+          <Link to={jobLink} className="flex items-center gap-1 text-[11px] font-bold text-white bg-[#144fd9] hover:bg-[#144fd9]/85 px-3 py-1.5 rounded-full transition-colors">
+            Apply <ExternalLink className="w-3 h-3" />
           </Link>
         )}
       </div>
