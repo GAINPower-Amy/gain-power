@@ -1,145 +1,178 @@
 {
   "name": "AdvisorProfile",
-  "type": "object",
   "properties": {
-    "user_email": {
-      "type": "string",
-      "description": "Email of the advisor"
-    },
-    "full_name": {
-      "type": "string"
-    },
-    "headshot": {
-      "type": "string"
-    },
-    "title": {
-      "type": "string"
-    },
-    "organization": {
-      "type": "string"
-    },
-    "bio": {
-      "type": "string"
-    },
     "advisor_type": {
-      "type": "string",
+      "default": "free_advice",
+      "description": "Whether this is a volunteer advisor or a paid professional coach",
       "enum": [
         "free_advice",
         "paid_coach"
       ],
-      "default": "free_advice",
-      "description": "Whether this is a volunteer advisor or a paid professional coach"
-    },
-    "expertise_areas": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "sector_knowledge": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "location": {
       "type": "string"
     },
-    "years_experience": {
-      "type": "number"
-    },
-    "monthly_session_cap": {
-      "type": "number",
-      "default": 4
-    },
-    "scheduling_link": {
-      "type": "string",
-      "description": "External calendar link like Calendly"
-    },
-    "is_accepting_bookings": {
-      "type": "boolean",
-      "default": true
-    },
-    "offers_trainings": {
-      "type": "boolean",
-      "default": false
-    },
-    "status": {
-      "type": "string",
-      "enum": [
-        "pending",
-        "approved",
-        "rejected"
-      ],
-      "default": "pending",
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "is_staff": {
-      "type": "boolean",
-      "default": false
-    },
-    "is_honorary_advisory_council": {
-      "type": "boolean",
-      "default": false
-    },
-    "is_advisory_working_group": {
-      "type": "boolean",
-      "default": false
-    },
-    "is_design_partner": {
-      "type": "boolean",
-      "default": false
-    },
-    "is_verified": {
-      "type": "boolean",
-      "default": false,
-      "rls": {
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "languages_spoken": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "geographic_expertise": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
-    "session_themes": {
-      "type": "array",
-      "items": {
-        "type": "string"
-      }
-    },
     "availability_status": {
-      "type": "string",
+      "default": "accepting",
       "enum": [
         "accepting",
         "limited",
         "paused"
       ],
-      "default": "accepting"
+      "type": "string"
+    },
+    "bio": {
+      "type": "string"
+    },
+    "expertise_areas": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
     "featured_experience": {
       "type": "string"
     },
+    "full_name": {
+      "type": "string"
+    },
+    "geographic_expertise": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "headshot": {
+      "type": "string"
+    },
+    "is_accepting_bookings": {
+      "default": true,
+      "type": "boolean"
+    },
+    "is_advisory_working_group": {
+      "default": false,
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "is_design_partner": {
+      "default": false,
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "is_honorary_advisory_council": {
+      "default": false,
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "is_staff": {
+      "default": false,
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "is_verified": {
+      "default": false,
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
+    "languages_spoken": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "location": {
+      "type": "string"
+    },
+    "monthly_session_cap": {
+      "default": 4,
+      "type": "number"
+    },
+    "offers_trainings": {
+      "default": false,
+      "type": "boolean"
+    },
     "onboarding_completed": {
-      "type": "boolean",
-      "default": false
+      "default": false,
+      "type": "boolean"
+    },
+    "organization": {
+      "type": "string"
+    },
+    "scheduling_link": {
+      "description": "External calendar link like Calendly",
+      "type": "string"
+    },
+    "sector_knowledge": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "session_themes": {
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "status": {
+      "default": "pending",
+      "enum": [
+        "pending",
+        "approved",
+        "rejected"
+      ],
+      "rls": {
+        "read": true,
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "user_email": {
+      "description": "Email of the advisor",
+      "type": "string"
+    },
+    "years_experience": {
+      "type": "number"
     }
   },
   "required": [
@@ -149,6 +182,11 @@
   "rls": {
     "create": {
       "created_by_id": "{{user.id}}"
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
@@ -176,11 +214,7 @@
           }
         }
       ]
-    },
-    "delete": {
-      "user_condition": {
-        "role": "admin"
-      }
     }
-  }
+  },
+  "type": "object"
 }
