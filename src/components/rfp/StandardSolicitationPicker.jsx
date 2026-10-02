@@ -25,9 +25,8 @@ export default function StandardSolicitationPicker({ adoptedName, questions = []
           proposals you can compare line for line.
         </p>
         <p className="text-xs text-black/40 mt-2">
-          GAIN standards are informed by how the most rigorous campaign operations — including the DCCC's
-          own vendor intake process — approach evaluation. This isn't an endorsement by or affiliation with
-          the DCCC.
+          These standards draw on real RFPs we've worked from, including the DCCC's — among the most
+          rigorous vendor-intake processes in the space.
         </p>
       </CardHeader>
       <CardContent className="space-y-4">
