@@ -12,7 +12,8 @@ Deno.serve(async (req) => {
         const payload = await req.json();
         const { file_uri } = payload;
         
-        if (!file_uri || !file_uri.startsWith("private/")) {
+        // UploadPrivateFile returns URIs like "private/..." or the legacy "mp/private/...". Both are private.
+        if (!file_uri || !file_uri.includes('private/')) {
             return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
 
