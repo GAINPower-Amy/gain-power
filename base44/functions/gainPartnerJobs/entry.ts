@@ -1,8 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 // Server-to-server job sync from the GAIN Power ATS (TalentFlow).
-// Mirrors an ATS job onto the public job board as a normal 'internal' job, so the
-// existing paid-publish rules (enforceJobPublishCredit) apply unchanged.
+// Mirrors an ATS job onto the public job board as an 'internal' job.
+//
+// Entitlement: publishing requires the org's `job_posting` module (Organization.modules).
+// No credits are consumed. Approved jobs carry a server-only `module_gated_at` marker so
+// enforceJobPublishCredit leaves them alone. Closing/drafting is always allowed.
+//
+// Lifespan: every listing hard-stops 30 days after it is created or explicitly renewed.
+// Nothing extends it silently; only a request with `renew: true` restarts the clock.
 //
 // Safety rules:
 //  - requires the shared secret and the connected app's 'job_publishing' scope
@@ -84,7 +90,7 @@ export default async function (req: Request) {
     const title = text(j.title, 200);
     if (!applyUrl || !title) return Response.json({ ok: false, reason: 'invalid_job' }, { status: 400 });
 
-    const desiredStatus = STATUS[String(j.status)] || 'draft';
+    let desiredStatus = STATUS[String(j.status)] || 'draft';
     const externalId = `ats:${atsJobId}`;
 
     const existing = (await svc.entities.Job.filter({ external_id: externalId }, null, 2))[0];
@@ -92,10 +98,32 @@ export default async function (req: Request) {
       return Response.json({ ok: false, reason: 'job_conflict' });
     }
 
+    // Entitlement gate. Closing or drafting is always allowed so an employer can always
+    // take a job down, even after losing the module.
+    const modules: string[] = Array.isArray(org.modules) ? org.modules : [];
+    if (desiredStatus === 'published' && !modules.includes('job_posting')) {
+      return Response.json({ ok: false, reason: 'not_entitled' });
+    }
+
+    // Hard 30-day stop with manual renewal. Only the clock lapses a listing; an employer
+    // closing and reopening inside the window is fine.
+    const HARD_STOP_MS = 30 * 86400000;
+    const now = Date.now();
+    const renew = body.renew === true;
+    const lapsed = !!existing && !!existing.expires_at && new Date(existing.expires_at).getTime() <= now;
+    let needsRenewal = false;
+    if (desiredStatus === 'published' && lapsed && !renew) {
+      desiredStatus = 'expired';
+      needsRenewal = true;
+    }
+
+    const windowEnd = now + HARD_STOP_MS;
     const closing = j.closing_date ? new Date(String(j.closing_date)) : null;
-    const expiresAt = closing && !isNaN(closing.getTime())
-      ? closing.toISOString()
-      : new Date(Date.now() + 90 * 86400000).toISOString();
+    let expiresAt: string | undefined;
+    if (!existing || renew) {
+      const closeOk = closing && !isNaN(closing.getTime()) && closing.getTime() > now && closing.getTime() < windowEnd;
+      expiresAt = closeOk ? closing!.toISOString() : new Date(windowEnd).toISOString();
+    }
 
     const fields: Record<string, unknown> = {
       title,
@@ -124,26 +152,19 @@ export default async function (req: Request) {
       tag_classification_status: 'needs_review',
     };
     if (desiredStatus === 'published' && !existing?.published_at) fields.published_at = new Date().toISOString();
+    if (desiredStatus === 'published') fields.module_gated_at = new Date().toISOString();
 
     const saved = existing
       ? await svc.entities.Job.update(existing.id, fields)
       : await svc.entities.Job.create(fields);
     const jobId = saved?.id || existing?.id;
 
-    // The credit gate runs as an entity automation. Give it a moment, then report
-    // what actually happened so the ATS can tell the employer.
-    let effective = desiredStatus;
-    if (desiredStatus === 'published') {
-      await sleep(2500);
-      const after = await svc.entities.Job.get(jobId).catch(() => null);
-      if (after) effective = after.status;
-    }
-
     return Response.json({
       ok: true,
       gain_job_id: jobId,
-      effective_status: effective,
-      reason: desiredStatus === 'published' && effective === 'draft' ? 'no_credits' : undefined,
+      effective_status: desiredStatus,
+      expires_at: saved?.expires_at || expiresAt || existing?.expires_at || null,
+      reason: needsRenewal ? 'needs_renewal' : undefined,
     });
   } catch (error) {
     console.error('gainPartnerJobs error', (error as Error)?.message);
