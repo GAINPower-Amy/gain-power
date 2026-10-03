@@ -749,7 +749,10 @@ export default function AdminDashboard() {
         </TabsContent>
 
         <TabsContent value="orgs" className="py-6">
-          <div className="flex justify-end mb-4">
+          <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+            <Button asChild variant="outline" size="sm" className="border-amber-300 bg-amber-50 text-amber-900">
+              <Link to="/AdminOrgs?view=taxonomy"><Flag className="w-4 h-4 mr-2" />Needs Classification</Link>
+            </Button>
             <Button variant="outline" size="sm" className="rounded-full" onClick={() => exportCSV(allOrgs, "organizations")}>
               <Download className="w-4 h-4 mr-1" /> Export CSV
             </Button>
