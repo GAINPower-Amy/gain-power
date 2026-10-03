@@ -1,12 +1,118 @@
 {
-  "generated_at": "2026-10-03T11:54:08.425Z",
+  "generated_at": "2026-10-03T13:12:58.605Z",
   "mode": "changed",
-  "scanned_files": 0,
+  "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 15,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 237,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 244,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 250,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 251,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 252,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 258,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 264,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 270,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 276,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 322,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 328,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 371,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 377,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 383,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminDashboard.jsx",
+      "line": 389,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    }
+  ]
 }
