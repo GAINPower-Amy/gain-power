@@ -26,6 +26,14 @@ However, launch should remain blocked until the organization-management authoriz
 - Job detail rich text is sanitized with DOMPurify.
 - The current router has **198 route declarations / 198 unique exact route paths**. The exact duplicate-route problem documented in the September 5 sitemap has been substantially cleaned up.
 
+## Directory taxonomy update — 2026-10-03
+
+Five directory sectors are implemented: Government, Political, Nonprofit, Business, Media. Parties/PACs/campaigns no longer browse under Nonprofits; confirmed government offices are discoverable. See src/FIVE_SECTOR_DIRECTORY_TAXONOMY.md for the mapping, migration, rollback, and review queue.
+
+565 of 617 unique organization records now have explicit sectors; 52 remain unclassified, with conflicting official-office/campaign records also flagged. The Organization schema still had legacy contact-email/creator update rules despite the earlier P0.2 closure note. This pass replaced them with membership-query authorization scoped to auth_user_ids and approved manager roles, plus GAIN admin override. Manual adversarial RLS verification remains outstanding.
+
+Validation: build, 36 shared security regressions, and 23 targeted directory/taxonomy checks passed. Platform scan: 0 CRITICAL; existing Advertisement public-field HIGH remains. Full release gate currently fails because GAIN_PARTNER_SECRET is referenced but missing from the secrets registry. This is separate from the earlier completed YM credential rotation. Preview browser redirected to Base44 sign-in; signed-in visual QA remains outstanding. No broader launch readiness is claimed.
+
 ## Production dashboard
 
 | System | Status | Launch assessment |
