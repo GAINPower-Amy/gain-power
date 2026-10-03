@@ -86,6 +86,16 @@ export default async function (req: Request) {
       return Response.json({ ok: false, reason: 'owner_mismatch' });
     }
 
+    // Optional display org: an affiliated employer's own GAIN Power page. Authentication
+    // and entitlement always stay with the posting org checked above; the display org only
+    // decides whose page the listing appears on. Ignored if it is missing or not active.
+    let displayOrg = org;
+    const displayOrgId = text(body.display_org_id, 120);
+    if (displayOrgId && displayOrgId !== org.id) {
+      const d = await svc.entities.Organization.get(displayOrgId).catch(() => null);
+      if (d && !['archived', 'removed'].includes(d.listing_status) && d.organization_status !== 'closed') displayOrg = d;
+    }
+
     const applyUrl = validApplyUrl(j.apply_url);
     const title = text(j.title, 200);
     if (!applyUrl || !title) return Response.json({ ok: false, reason: 'invalid_job' }, { status: 400 });
@@ -94,7 +104,7 @@ export default async function (req: Request) {
     const externalId = `ats:${atsJobId}`;
 
     const existing = (await svc.entities.Job.filter({ external_id: externalId }, null, 2))[0];
-    if (existing && (existing.org_id !== orgId || existing.source !== 'internal')) {
+    if (existing && ((existing.org_id !== orgId && existing.org_id !== displayOrg.id) || existing.source !== 'internal')) {
       return Response.json({ ok: false, reason: 'job_conflict' });
     }
 
@@ -135,12 +145,12 @@ export default async function (req: Request) {
       entry_level: j.experience_level === 'entry',
       salary_range_from: j.salary_min ? String(Math.round(Number(j.salary_min))) : undefined,
       salary_range_to: j.salary_max ? String(Math.round(Number(j.salary_max))) : undefined,
-      org_id: org.id,
-      org_name: org.org_name,
-      org_logo: org.logo || undefined,
-      organization_type: org.org_type || undefined,
-      use_different_company_name: !!j.on_behalf_name,
-      custom_company_name: j.on_behalf_name ? text(j.on_behalf_name, 200) : undefined,
+      org_id: displayOrg.id,
+      org_name: displayOrg.org_name,
+      org_logo: displayOrg.logo || undefined,
+      organization_type: displayOrg.org_type || undefined,
+      use_different_company_name: displayOrg === org && !!j.on_behalf_name,
+      custom_company_name: displayOrg === org && j.on_behalf_name ? text(j.on_behalf_name, 200) : undefined,
       external_id: externalId,
       external_url: applyUrl,
       allow_online_applications: false,
