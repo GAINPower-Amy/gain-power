@@ -16,8 +16,15 @@
       "type": "array"
     },
     "boosted_until": {
-      "description": "When the boost expires",
+      "description": "When the boost expires. Set only by paid/admin flows.",
       "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
     "career_level_slug": {
@@ -83,6 +90,13 @@
     },
     "featured": {
       "default": false,
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "boolean"
     },
     "how_to_apply": {
