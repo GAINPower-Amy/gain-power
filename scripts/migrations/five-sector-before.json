@@ -1,0 +1,3416 @@
+{
+  "date": "2026-10-03",
+  "appId": "698df6f8e4033c78a98bc691",
+  "checkpoint": "Before five-sector directory taxonomy",
+  "records": [
+    {
+      "id": "6ac061c7ef6773d9e7abe9a3",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227f9f5582f1160bdd84",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227fe3f80e80b5b6a102",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227fb31259b1452581c2",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227fcf575df2d0aaca63",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227f300787010b290da4",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227f4799b1728ec908f0",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227ed80d90a30186ba38",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227e05e9d32ff5ff607a",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227e1b46a6fc7dec50bf",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227e2f4003aa3d7755e4",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227e0f6dd9f9efa1d3fd",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227ee341e52d3bb2b5d5",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227d337c9beff2731243",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227da27183a95e786f11",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227dd0f624ade91011fd",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227dbdd2403481a14ff1",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227d73e8f332edc6bda6",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ac0227d616ba5e25d5a06c8",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb192f917bd5fa143f2d",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb19494531e2dbb767c7",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb19e965280223645c18",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb191a368b8d6f1b68e6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb1914422204c518e2f7",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb194c0d6c29a5d2a862",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb195221e260c1fbc559",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb185c38e5491c69b4c4",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb18e804f168ee449500",
+      "org_type": "field_organizing_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb184da03015c3f0a6f6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb18e15a6d2f1ba3c02a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb18a9e1f24c833cbf50",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb18b443ea4a55dd4c93",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb18e2d686732154a662",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb172db786e76ae75c0f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb17988540d2e11fd392",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb178f9ced4ee1390376",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb1736ec5d47d48ab839",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb1778be08145fc08708",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb161010d974c3ebcbd9",
+      "org_type": "field_organizing_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb16b67afdec835e6f92",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb160cc89253a1083917",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb16496df8da1bf7b5fe",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb1616c6f8f4ab12528c",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb1665f2ea179f65bd94",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb16d4faccc48603ed89",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb16ea59611c942c5188",
+      "org_type": "coalition_table",
+      "sector": null
+    },
+    {
+      "id": "6abadb16f400a3720efa2899",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb15a5acccedb81165f2",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb1587c06342eecc04ac",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb154b61c7baf207fc8b",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb15dffd861fd48eaff8",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb15020299901849a961",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb15f7f88990cad3ea6c",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb15bf203927176fc452",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb148be8b6ca6e365457",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb14c4413444b5713821",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb14faec83db35568683",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb14631b3095f754c56f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb148183b515407705c4",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb1490fb69d04c568b6e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb143ec8fd79d23fca83",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb14ad81e768e4cc4473",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb1321c5ec21131648c2",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb1390e6a94f3f9656ef",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb136447106d153f88b9",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb13d3d98a779df6cec8",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb13e27edfe3c62da310",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb1304a2d3d52b51c598",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb13747d6583dfc8a7b8",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb130ac2c96dd7dcf0e5",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb13fa5866ebf39e3f25",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb129918a2e5f81f6bb1",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb12d8589396500d9e7e",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb122ae1ea07a3395aca",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb12c919d9ac109a8f03",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb1234e081ae33be1478",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb127a2594c5dc4291ce",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb12bc99dce1cc962589",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb12084c4cb3b9330d18",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb1180be7cb33db6dc65",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb11c9cb753b6b68574a",
+      "org_type": "legal_compliance_accounting",
+      "sector": null
+    },
+    {
+      "id": "6abadb1187874b3302acdb24",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb11324732b8608ea214",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb114559d753867ee49c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb11c5e106a58bf6595d",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb10b21f51f7d23865ae",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb101a368b8d6f1b68e2",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb103c51ddb9b49ffb6a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb103c75d5e12c02cfef",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb10662ef7694c169049",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb104b15286b83fc6cac",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb106d6a146ed6cacfbe",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ffb0cc48fca3a080e",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ff2540b48283a9aa1",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f5e9a1c78d59e5aa2",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f42523b9ac78552b7",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f3670a9758e250e85",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f6628f373a3f88939",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f3da3bf1f4040d5a1",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0f03bda563c3113270",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb0e92655d0ff8463d23",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0eb778f90874712c4d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0eb79768f3152046b4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0e4b345c73e3133b9a",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6abadb0efafd88600a25ef58",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0e0d00f08abf1e11fc",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0e6628f373a3f88936",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0dfd74cb032f5d8b6d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0d223bd3531266e389",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb0d24c3c0e92ebe698f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0da6c808c7dca2a028",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0dbb1b57808c240ce6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0da11642a2bc0e6bc2",
+      "org_type": "voter_education_registration",
+      "sector": null
+    },
+    {
+      "id": "6abadb0d3c071a24311cc54f",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0da088995f456e9f1a",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb0cf62d8721459f7573",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0cc6c18d43149c10ba",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0cded289b9fb8e0690",
+      "org_type": "legal_compliance_accounting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0c89e473665379c29f",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0c24c3c0e92ebe698d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0c2a40435d7854fc7d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0c0a080dc1ca40bfe9",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb0b5674d3f5fde6c76b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0bd4b6740c834506db",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ba2ab89ebf7369403",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0b94867ae1eaabe404",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb0bc5c81c2049aa0417",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb0bc8a30ce1d4113922",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0beb26258b64d10359",
+      "org_type": "ballot_measure",
+      "sector": null
+    },
+    {
+      "id": "6abadb0beb93c5e208febe0c",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb0a35319ad2c607de80",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ae11dc3b56e81c403",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0a4edff3478fd6f5e4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ae8f78f4433bdb7c3",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0ac20ec279f8647b14",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb0a3c071a24311cc549",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0a560cf903648d608f",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb09cd4c3c194986e0f4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb09fe0355ed71889c51",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb09cc07b136b832645a",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb09e32dcd43f5cf4bb0",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb09224e0865be4bcd46",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb092ea518baf483ce0b",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb09519fc96fcab86bce",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb09a450b06ef79bc311",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb08e4057e4b65ce2203",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb082847199eb5a8ba03",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb08a05cce0f7a0ad171",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0842027a58e9bb0454",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0880be7cb33db6dc5a",
+      "org_type": "creative_media_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb08d34f99fe9aed85e8",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb083ae46536794c97c0",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb08ef7cf2627cbf1fee",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb08077611be17be446b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb076a7be8507d68203e",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb07f62d8721459f7570",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb07d876de7dd838db02",
+      "org_type": "coalition_table",
+      "sector": null
+    },
+    {
+      "id": "6abadb07afc9c1ed628f88b7",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb07d92f2062fb437e15",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb078c9e9a4a68841a60",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb077a17f35085d78c64",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb075874af1890fb8ab7",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb06cc07b136b8326454",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb06d3d98a779df6cebe",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0613b5e3d2440564fa",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0624061075ffb3866e",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb06a53b3375cd09f2a7",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0623fb4cfa4793ae67",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb05c1adb93947e64091",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb05b3fa84f2bd87f31b",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb050a8b860da2345ee4",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb055c38e5491c69b47f",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb055a66a6799977c05a",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6abadb056db39e5618be4bcc",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb056020768319e5c3a3",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb04410b458b61256da3",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb042cea26843eecc333",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadb04be722a7b8f12eac3",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb048dc35725a5801dd7",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb04f8caa496167df464",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb04828f742510808813",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb04775ddfa5cdd96793",
+      "org_type": "ballot_measure",
+      "sector": null
+    },
+    {
+      "id": "6abadb04c86adef253ae4d3b",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb0382e290522322294e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb036ddaf44a8587f469",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6abadb03fd78d1aeea8fdcaf",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb03bba7943ed1a62a09",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb03fa3699f2e2cbb8d5",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb0311b133dab91f41a9",
+      "org_type": "ballot_measure",
+      "sector": null
+    },
+    {
+      "id": "6abadb035014559377e894e0",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb03150755cebbd372c4",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadb023adf280864d5d69e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb02654b9d72c4be16af",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb026aaa0aa5f19312c4",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb0251a2bf81572a1438",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb02150755cebbd372c1",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb02747d6583dfc8a3bf",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb029f47ce5b3923457c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0279099b013efc4c60",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb010704b04b4ee38c1c",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb01c75f80460063f4da",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb01270d4d7ad929a56b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb018a5f744136fc5896",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb013ec8fd79d23fca65",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb01ffe9194923d5975e",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadb01fe9a60fc2376a702",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0103d22acffc609439",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadb00252f79873f589cd1",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadb009ec951de4dcceca6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0097bc514ef4d4d869",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadb0080e335b93654a1c4",
+      "org_type": "field_organizing_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadb0093da4f7781c109ae",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb0029cb767038616d5a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadb007d1e31447b95e80c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafff06fc7894bbf5ac0",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafee1a165fcbc0bf187",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadafe3ae46536794c97b5",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafdcef1ebda911370a0",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafde2807c7a7f3ebdf4",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadafd2d7486dc885b7b9d",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadafdbfd71bb10f638083",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafd1028c36c29255fea",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafdc57d54fbe40c6d08",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafc490211b1d20f401d",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadafc9cd8a6aca02d5e5f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafc7644a84fedc4eb72",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafc3fd00d41240f4abf",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafcef428cdc41c00893",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafca6c808c7dca29fdd",
+      "org_type": "ballot_measure",
+      "sector": null
+    },
+    {
+      "id": "6abadafcf27e1dcdaf8e23eb",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadafc5e048769c807b7cd",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafb7ae7554efd788948",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadafbcdc8df109694e7e3",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafba7ab7925432283df",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafb9460c47f246e31cd",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadafb63ad88a8b213ccae",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadafb7cd0cc458d2a93b6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafb7d6756d639d1cc5b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafaaf2e104172786fc3",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafac20ec279f8647a9b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafa14c1771452a3aa95",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadafa5886e799833b50dd",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafab7c9daa7391caf39",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadafaef1db1f954541a00",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6abadaf97bd5cbe0c4d663cb",
+      "org_type": "candidate_campaign",
+      "sector": null
+    },
+    {
+      "id": "6abadaf90a080dc1ca40bfc0",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf9dd2d4a66e9696985",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf989e0a1ad256a8679",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadaf9bca14b3c0d171ce5",
+      "org_type": "field_organizing_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadaf9195515c4c4277af5",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf9bca14b3c0d171ce3",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf86d3cf115634c4f95",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf8642ac692015d4d19",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf879099b013efc4c5d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf84e666d9ddf4ae43e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf84e038eabcc8f6ed9",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf8fa874b48f36ffed3",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadaf79f0dab4827c76723",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf7cd4e5b337c25fec1",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf7aba419dc32222bbf",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf7e984b4e17430c6d5",
+      "org_type": "creative_media_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadaf7a05cce0f7a0ad160",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf7498a9dc58a59a3c0",
+      "org_type": "field_organizing_vendor",
+      "sector": null
+    },
+    {
+      "id": "6abadaf745e06d972d79a89d",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6abadaf66ea75457084abdf5",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadaf656344a94345b6459",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf6ef1db1f9545419fa",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf636da4a243a9a493d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf682e290522322293b",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadaf65f78951400c41a74",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf4787f55965feeb596",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf4774048cbe5016c3b",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf42d64bbb11c2746b5",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf402b8ed59cc0ccc25",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6abadaf376ecd2d5689512e4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf31a6ec7fa46e7a1dc",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf355db7cac1f1dfe7e",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6abadaf3df55be3d96038874",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf386625b86043760ee",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf3cbbc4eede73084b7",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadaf34727a07a6b35f155",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6abadaf3a3f9b971acc3bdba",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6abadaf217267994c0497e93",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab9dfd878fd359dbe0e80cc",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6ab9df702defe7a690235653",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d39",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d30",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d35",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2e",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d36",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d32",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d33",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d34",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2f",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d38",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d2c",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d37",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3b",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d31",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d14",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d04",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d12",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d15",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d10",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d11",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d13",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d06",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d05",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d09",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d07",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d08",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0c",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d0d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1c",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1f",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d17",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d29",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d22",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d16",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d18",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d25",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d24",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d28",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d20",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d26",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d19",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1a",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1b",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1d",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d21",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d23",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d27",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce8",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf2",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce7",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf1",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cfb",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf8",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf9",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cfc",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce6",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ceb",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cec",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ced",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cea",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d00",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d03",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce9",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cfa",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cff",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf0",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf3",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf4",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce3",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf5",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf6",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cfd",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cef",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf7",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cfe",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce5",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cee",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d01",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d02",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce2",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce1",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a74",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7e",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a86",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a8d",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a77",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6f",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a72",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a83",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a8b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a8a",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a70",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a82",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a81",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7b",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a80",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a84",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a71",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7c",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a87",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a89",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a75",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a78",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a79",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a85",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a76",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a88",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a73",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a7d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a8c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a41",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a59",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5b",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a47",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5c",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a63",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a46",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a58",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4b",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a62",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a56",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a61",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a48",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a52",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a53",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5a",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a43",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a50",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a51",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a54",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a55",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a57",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a49",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4c",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a42",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a44",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a45",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a40",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a5e",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a60",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a66",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a69",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a65",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a67",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a64",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a68",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a6b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a39",
+      "org_type": "labor_union",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3b",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a34",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3a",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a36",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3d",
+      "org_type": "training_coaching",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3e",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a37",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a35",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a38",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d378",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d382",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d38f",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d374",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d385",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d392",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d376",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d396",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37c",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37d",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d387",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d393",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d375",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37b",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37e",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d379",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d38c",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d38e",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d389",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d377",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37a",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d386",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d397",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d390",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d394",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d380",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d38d",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d395",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d37f",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d384",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d383",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d392",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d393",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d394",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d395",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d396",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d397",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d361",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d362",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d363",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d364",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d365",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d366",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d367",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d368",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d369",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36a",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36b",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36c",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36d",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36e",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d36f",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d370",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d371",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6ab3216aaaea28a59c57d372",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aada2f2f57d739fa76d8ec4",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aada13ffbe1539f60b2cad1",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133438",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133421",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133422",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133427",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133437",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133423",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133429",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133430",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133435",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13343b",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133424",
+      "org_type": "coalition_table",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133432",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133433",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13343a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133425",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133426",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342c",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133431",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133434",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133420",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13342f",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133428",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133439",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133419",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133418",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341b",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341a",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d133417",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341f",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a945de36182d13341e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292613",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292601",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292605",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260e",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292612",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292616",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292607",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925ff",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261d",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925fd",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260a",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925fb",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292606",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261e",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292620",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292600",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292608",
+      "org_type": "creative_media_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292614",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261f",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292602",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260b",
+      "org_type": "pac_super_pac",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260d",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292621",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292603",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292611",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292619",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292604",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260f",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292615",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925fa",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925fe",
+      "org_type": "creative_media_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29260c",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292610",
+      "org_type": "coalition_table",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de2925fc",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292609",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292617",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261a",
+      "org_type": "party_committee",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de29261b",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6aac59a772a68025de292618",
+      "org_type": "academic_institute",
+      "sector": null
+    },
+    {
+      "id": "6aabd0a9c8b9b461fb66b6af",
+      "org_type": "tech_data_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aab247c29ba4fb0eefef35c",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aab2407c23b42402e601835",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aab2407c23b42402e601832",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aab2407c23b42402e601836",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aab2407c23b42402e601833",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aab2407c23b42402e601834",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aa7cfa3fc61bdfb9a89b893",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6aa53a52938e563e9c79b752",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aa53497eedc1a175bf54b0e",
+      "org_type": "fundraising_vendor",
+      "sector": null
+    },
+    {
+      "id": "6aa010f7cd129d74ac630c3a",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6a9ff17639da8e71bb1755cc",
+      "org_type": "nonprofit_advocacy",
+      "sector": null
+    },
+    {
+      "id": "6a8dff69b5ea8eb283e02b8b",
+      "org_type": "political_consulting",
+      "sector": null
+    },
+    {
+      "id": "6a6888dcdfe658d647fa4eb7",
+      "org_type": "other",
+      "sector": null
+    },
+    {
+      "id": "6a316aadbb5f715d2326aced",
+      "org_type": "political_consulting",
+      "sector": null
+    }
+  ],
+  "reviewCandidates": [
+    {
+      "id": "6ac061c7ef6773d9e7abe9a3",
+      "name": "Who Decides",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227f9f5582f1160bdd84",
+      "name": "Mississippi Forward PAC",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227fe3f80e80b5b6a102",
+      "name": "NYSUT",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227fb31259b1452581c2",
+      "name": "Third Way",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227fcf575df2d0aaca63",
+      "name": "Texas Majority PAC",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227f300787010b290da4",
+      "name": "Environmental Advocates NY",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227f4799b1728ec908f0",
+      "name": "Ignite! Utah Action",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227ed80d90a30186ba38",
+      "name": "National Iranian American Council",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227e05e9d32ff5ff607a",
+      "name": "Project 26 Pennsyvlania",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227e1b46a6fc7dec50bf",
+      "name": "Advance Maryland",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227e2f4003aa3d7755e4",
+      "name": "Battleground New York",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227e0f6dd9f9efa1d3fd",
+      "name": "ACLU of Alaska",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227ee341e52d3bb2b5d5",
+      "name": "The Clean Slate Initiative",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227d337c9beff2731243",
+      "name": "BoardSource",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227da27183a95e786f11",
+      "name": "National Domestic Workers Alliance",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227dd0f624ade91011fd",
+      "name": "Bridge Partners",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227dbdd2403481a14ff1",
+      "name": "CAA",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227d73e8f332edc6bda6",
+      "name": "Congressman Shri Thanedar",
+      "org_type": "other"
+    },
+    {
+      "id": "6ac0227d616ba5e25d5a06c8",
+      "name": "Calvert Street Group",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb12d8589396500d9e7e",
+      "name": "Back Office for Organizing in Michigan",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb0f42523b9ac78552b7",
+      "name": "Office of the New York State Attorney General",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb0e4b345c73e3133b9a",
+      "name": "The Century Foundation",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6abadb0d223bd3531266e389",
+      "name": "Confidential",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb0bc5c81c2049aa0417",
+      "name": "The office of Rep. LaMonica McIver",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb0a35319ad2c607de80",
+      "name": "Massachusetts State Senate Campaign",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb09fe0355ed71889c51",
+      "name": "Clean Break Fund",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb055a66a6799977c05a",
+      "name": "DevelopWell",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6abadb04be722a7b8f12eac3",
+      "name": "Polinetics Company LLC",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb04c86adef253ae4d3b",
+      "name": "Atlas Risk Advisory Ltd",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadb036ddaf44a8587f469",
+      "name": "The George Washington University",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6abadb013ec8fd79d23fca65",
+      "name": "Office of Senator Robert Martwick",
+      "org_type": "candidate_campaign"
+    },
+    {
+      "id": "6abadb01ffe9194923d5975e",
+      "name": "Office of Harris County Commissioner Rodney Ellis",
+      "org_type": "other"
+    },
+    {
+      "id": "6abadafaef1db1f954541a00",
+      "name": "NYC Campaign Finance Board",
+      "org_type": "other"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d39",
+      "name": "All-hands",
+      "org_type": "other"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d36",
+      "name": "Zo Tobi",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d38",
+      "name": "Democracy Notes",
+      "org_type": "other"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d3b",
+      "name": "GAIN Power",
+      "org_type": "other"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d20",
+      "name": "The Campaign Workshop",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414d1a",
+      "name": "Sorensen Institute for Political Leadership",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414ce7",
+      "name": "Melissa Johnson Hewitt",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b48a1cd124aef8414cf6",
+      "name": "New Jersey Center for Civic Education",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a79",
+      "name": "Jen Chau Fontán / JCF Coaching",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4b",
+      "name": "Catherine Bell",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a54",
+      "name": "Cornell University — Worker Institute",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a57",
+      "name": "Democracy Summer",
+      "org_type": "other"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a4c",
+      "name": "Center for American Women and Politics (CAWP)",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3d",
+      "name": "Allegra Baider",
+      "org_type": "training_coaching"
+    },
+    {
+      "id": "6ab4b47f5ae18cd863f18a3e",
+      "name": "American University — Women & Politics Institute",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a945de36182d133427",
+      "name": "Pew Research Center",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a945de36182d133419",
+      "name": "Justice Research Collaborative",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a772a68025de29260e",
+      "name": "Association of National Advertisers (ANA)",
+      "org_type": "other"
+    },
+    {
+      "id": "6aac59a772a68025de292612",
+      "name": "Brookings Institution",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a772a68025de292616",
+      "name": "Congressional Progressive Caucus (CPC)",
+      "org_type": "other"
+    },
+    {
+      "id": "6aac59a772a68025de29260d",
+      "name": "Analyst Institute",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a772a68025de292611",
+      "name": "Blue RoseResearch",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6aac59a772a68025de292618",
+      "name": "Data for Progress",
+      "org_type": "academic_institute"
+    },
+    {
+      "id": "6a6888dcdfe658d647fa4eb7",
+      "name": "Landmark Print",
+      "org_type": "other"
+    }
+  ],
+  "explicitChanges": [
+    {
+      "id": "6abadb0f42523b9ac78552b7",
+      "sector": "government",
+      "org_type": "government_agency"
+    },
+    {
+      "id": "6abadb0bc5c81c2049aa0417",
+      "sector": "government",
+      "org_type": "government_office"
+    },
+    {
+      "id": "6abadb01ffe9194923d5975e",
+      "sector": "government",
+      "org_type": "government_office"
+    },
+    {
+      "id": "6abadafaef1db1f954541a00",
+      "sector": "government",
+      "org_type": "election_authority"
+    },
+    {
+      "id": "6aac59a772a68025de292616",
+      "sector": "government",
+      "org_type": "government_caucus"
+    },
+    {
+      "id": "6abadaf6ef1db1f9545419fa",
+      "sector": "media",
+      "org_type": "broadcaster"
+    },
+    {
+      "id": "6abadaf9195515c4c4277af5",
+      "sector": "nonprofit",
+      "org_type": "foundation"
+    }
+  ]
+}
