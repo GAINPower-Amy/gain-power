@@ -9,6 +9,7 @@ const ADMIN_ONLY_ORG_FIELDS = new Set([
   'stripe_customer_id', 'stripe_subscription_id',
   'crm_status', 'crm_account_owner', 'crm_tags', 'engagement_score',
   'lifetime_value', 'total_spend',
+  'fair_use_flagged_at', 'fair_use_flag_reason',
 ]);
 
 const projectManagerOrganization = (org: Record<string, unknown>) =>
