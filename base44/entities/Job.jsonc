@@ -211,6 +211,23 @@
     "product_selection": {
       "type": "string"
     },
+    "module_gated_at": {
+      "description": "Server-only marker: set by gainPartnerJobs when the org's job_posting module entitlement approved this publish. enforceJobPublishCredit skips jobs carrying it. Never client-settable.",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
     "publish_credit_consumed_at": {
       "description": "Internal idempotency marker for paid publish-credit consumption",
       "format": "date-time",
