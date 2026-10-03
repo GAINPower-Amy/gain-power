@@ -153,6 +153,7 @@ export default async function (req: Request) {
     };
     if (desiredStatus === 'published' && !existing?.published_at) fields.published_at = new Date().toISOString();
     if (desiredStatus === 'published') fields.module_gated_at = new Date().toISOString();
+    else if (existing?.module_gated_at) fields.module_gated_at = null;
 
     const saved = existing
       ? await svc.entities.Job.update(existing.id, fields)
