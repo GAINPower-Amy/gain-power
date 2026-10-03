@@ -604,6 +604,9 @@ export default function AdminDashboard() {
           <TabsTrigger value="jobs" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm" asChild>
             <Link to={createPageUrl("AdminJobs")} className="flex items-center gap-1.5"><Briefcase className="w-4 h-4" /> Manage Jobs</Link>
           </TabsTrigger>
+          <TabsTrigger value="job-distribution" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm" asChild>
+            <Link to={createPageUrl("AdminJobDistribution")} className="flex items-center gap-1.5"><Briefcase className="w-4 h-4" /> Job Distribution</Link>
+          </TabsTrigger>
           <TabsTrigger value="recruiter-jobs" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm" asChild>
             <Link to="/RecruiterDashboard" className="flex items-center gap-1.5"><Briefcase className="w-4 h-4" /> Recruiter Feeds</Link>
           </TabsTrigger>
