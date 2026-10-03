@@ -15,6 +15,12 @@ Deno.serve(async (req) => {
     const job = await base44.asServiceRole.entities.Job.get(jobId).catch(() => null);
     if (!job || !job.org_id) return Response.json({ skipped: true, reason: 'job_not_found_or_no_org' });
 
+    // Careers Page Sync jobs are a membership benefit, not credit-gated. A later update
+    // to one must never consume a credit or revert it to draft.
+    if (job.source === 'career_center') {
+      return Response.json({ skipped: true, reason: 'careers_page_sync' });
+    }
+
     // Jobs approved by the org's job_posting module entitlement (set only server-side by
     // gainPartnerJobs, which also clears it when the job is closed) are not credit-gated.
     if (job.module_gated_at && String(job.external_id || '').startsWith('ats:')) {
