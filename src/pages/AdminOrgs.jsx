@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save, Check, Clock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -15,7 +15,17 @@ export default function AdminOrgs() {
   const [statusFilter, setStatusFilter] = useState("all");
   const [crmStatusFilter, setCrmStatusFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("-created_date");
-  const [quickTab, setQuickTab] = useState("all");
+  const [searchParams] = useSearchParams();
+  const [quickTab, setQuickTab] = useState(() => searchParams.get("view") === "taxonomy" ? "taxonomy" : "all");
+
+  useEffect(() => {
+    if (searchParams.get("view") === "taxonomy") {
+      setQuickTab("taxonomy");
+      setStatusFilter("all");
+      setCrmStatusFilter("all");
+      setSearchQuery("");
+    }
+  }, [searchParams]);
   
   const [selectedOrg, setSelectedOrg] = useState(null);
   const [isEditing, setIsEditing] = useState(false);
