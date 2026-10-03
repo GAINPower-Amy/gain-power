@@ -15,6 +15,12 @@ Deno.serve(async (req) => {
     const job = await base44.asServiceRole.entities.Job.get(jobId).catch(() => null);
     if (!job || !job.org_id) return Response.json({ skipped: true, reason: 'job_not_found_or_no_org' });
 
+    // Jobs approved by the org's job_posting module entitlement (set only server-side by
+    // gainPartnerJobs, which also clears it when the job is closed) are not credit-gated.
+    if (job.module_gated_at && String(job.external_id || '').startsWith('ats:')) {
+      return Response.json({ skipped: true, reason: 'module_gated' });
+    }
+
     // If the canonical record is no longer published, clear the cycle marker so a
     // future legitimate transition back to published can consume a new credit.
     if (job.status !== 'published') {
