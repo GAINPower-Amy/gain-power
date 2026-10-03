@@ -10,7 +10,7 @@ export default async function (req) {
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { job_id, status } = await req.json().catch(() => ({}));
+    const { job_id, status, renew } = await req.json().catch(() => ({}));
     if (!job_id || !status) {
       return Response.json({ error: 'job_id and status are required' }, { status: 400 });
     }
@@ -49,6 +49,13 @@ export default async function (req) {
     const updates = { status };
     if (status === 'published' && !job.published_at) {
       updates.published_at = new Date().toISOString();
+    }
+    // Hard stop: a listing lives 30 days (60 for a paid featured listing). Only publishing a
+    // job that is not currently live, or an explicit renew, restarts the clock. Re-saving or
+    // editing a live job never extends it. expires_at is server-controlled (admin-write only).
+    if (status === 'published' && (renew === true || job.status !== 'published' || !job.expires_at)) {
+      const days = job.featured === true ? 60 : 30;
+      updates.expires_at = new Date(Date.now() + days * 86400000).toISOString();
     }
 
     await base44.asServiceRole.entities.Job.update(job_id, updates);
