@@ -17,7 +17,8 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import PersonalProfileRequired from "@/components/onboarding/PersonalProfileRequired";
-import { TARGET_CONSTITUENCIES_LIST } from "@/lib/orgFieldLabels";
+import { TARGET_CONSTITUENCIES_LIST, PROGRAM_TACTIC_LABELS } from "@/lib/orgFieldLabels";
+import { SECTOR_LABELS, orgTypesForSector, getOrganizationSector, isValidSectorType } from "@/lib/organizationTaxonomy";
 
 const VENDOR_ORG_TYPES = new Set([
   "political_consulting", "tech_data_vendor", "creative_media_vendor",
@@ -90,7 +91,7 @@ const PROGRAM_TACTIC_FOCUS_LIST = [
   { value: "other", label: "Other" }
 ];
 
-const ORG_TYPES = [
+const LEGACY_ORG_TYPES = [
   { value: "political_consulting", label: "Consulting Firm / Agency" },
   { value: "tech_data_vendor", label: "Technology Company / Platform" },
   { value: "creative_media_vendor", label: "Creative / Media Company" },
@@ -118,7 +119,7 @@ export default function OrgEdit() {
   const [user, setUser] = useState(null);
   const [saving, setSaving] = useState(false);
   const [form, setForm] = useState({
-    org_name: suggestedName, org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
+    org_name: suggestedName, sector: "", org_type: "", slug: "", tagline: "", about: "", website: "", donate_url: "",
     primary_location: "", remote_only: false, contact_email: "", show_contact_email: false, scheduling_link: "",
     social_linkedin: "", social_twitter: "", social_instagram: "", social_youtube: "", social_other: "",
     categories: [], tags: [], share_image: "", culture_video_url: "",
@@ -177,7 +178,7 @@ export default function OrgEdit() {
 
   useEffect(() => {
     if (existingOrg) {
-      setForm({ ...form, ...existingOrg });
+      setForm({ ...form, ...existingOrg, sector: getOrganizationSector(existingOrg) });
       setSelectedServices(existingOrg.tags || []);
       setCatsInput(existingOrg.categories?.join(", ") || "");
       setSelectedStates(existingOrg.states_served || []);
@@ -196,7 +197,8 @@ export default function OrgEdit() {
   };
 
   const handleSave = async () => {
-    if (!form.org_name || !form.org_type) { toast.error("Name and type are required"); return; }
+    if (!form.org_name || !form.sector || !form.org_type) { toast.error("Name, sector, and organization type are required"); return; }
+    if (!isValidSectorType(form.sector, form.org_type)) { toast.error("Choose an organization type within the selected sector"); return; }
     if ((form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && !form.election_date) { toast.error("Election Date is required for campaigns"); return; }
     if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
     setSaving(true);
@@ -232,7 +234,7 @@ export default function OrgEdit() {
 
     if (orgId) {
       await base44.entities.Organization.update(orgId, data);
-      if (VENDOR_ORG_TYPES.has(form.org_type)) {
+      if (getOrganizationSector(form) === "business") {
         await base44.functions.invoke("markMarketplaceListingFresh", { org_id: orgId, action: "updated" });
       }
       toast.success("Organization updated");
@@ -300,11 +302,22 @@ export default function OrgEdit() {
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
           <div>
-            <Label>Type *</Label>
+            <Label>Sector *</Label>
+            <Select value={form.sector || ""} onValueChange={(sector) => setForm(prev => ({
+              ...prev, sector, org_type: isValidSectorType(sector, prev.org_type) ? prev.org_type : ""
+            }))}>
+              <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select sector" /></SelectTrigger>
+              <SelectContent>
+                {Object.entries(SECTOR_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label>Organization Type *</Label>
             <Select value={form.org_type} onValueChange={(v) => updateField("org_type", v)}>
               <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select type" /></SelectTrigger>
               <SelectContent>
-                {ORG_TYPES.map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
+                {orgTypesForSector(form.sector).map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -464,7 +477,7 @@ export default function OrgEdit() {
             <Label>Categories (comma-separated)</Label>
             <Input value={catsInput} onChange={(e) => setCatsInput(e.target.value)} placeholder="e.g. Digital, Polling, Direct Mail" className="mt-1 rounded-lg" />
           </div>
-          {VENDOR_ORG_TYPES.has(form.org_type) && (
+          {getOrganizationSector(form) === "business" && (
             <div>
               <Label>Services Offered</Label>
               <p className="text-xs text-black/40 mt-0.5 mb-2">Select all services that apply to your organization.</p>
@@ -583,7 +596,7 @@ export default function OrgEdit() {
         </div>
 
         {/* Issue & Program Focus (Non-Vendors) */}
-        {!VENDOR_ORG_TYPES.has(form.org_type) && form.org_type !== "" && (
+        {getOrganizationSector(form) !== "business" && form.org_type !== "" && (
           <div className="space-y-6">
             <div>
               <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Issue Focus</h2>
@@ -611,7 +624,7 @@ export default function OrgEdit() {
               <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Program &amp; Tactic Focus</h2>
               <p className="text-xs text-black/40 mb-2">Select the tactics your organization utilizes.</p>
               <div className="flex flex-wrap gap-2 border border-black/10 rounded-xl p-3">
-                {PROGRAM_TACTIC_FOCUS_LIST.map((tactic) => {
+                {Object.entries(PROGRAM_TACTIC_LABELS).map(([value, label]) => ({ value, label })).map((tactic) => {
                   const active = selectedProgramTactics.includes(tactic.value);
                   return (
                     <button
@@ -632,7 +645,7 @@ export default function OrgEdit() {
         )}
 
         {/* Vendor Client Preferences & Availability */}
-        {VENDOR_ORG_TYPES.has(form.org_type) && (
+        {getOrganizationSector(form) === "business" && (
           <div className="space-y-6">
             <div>
               <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Provider Market Position</h2>
@@ -681,7 +694,7 @@ export default function OrgEdit() {
         )}
 
         {/* Pricing &amp; Rates (Vendors) */}
-        {VENDOR_ORG_TYPES.has(form.org_type) && (
+        {getOrganizationSector(form) === "business" && (
           <div className="space-y-4">
             <h2 className="font-semibold border-b border-black/10 pb-2">Pricing &amp; Rates</h2>
             <p className="text-xs text-black/40">Share how you charge for products and services. You can write a narrative description or upload a rate sheet.</p>
