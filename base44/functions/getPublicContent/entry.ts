@@ -18,7 +18,7 @@ const PRIVATE_FIELDS = {
 // Service-role reads bypass field RLS. For organizations, expose only an explicit
 // public projection rather than trying to keep a growing blacklist of private fields.
 const PUBLIC_ORG_FIELDS = new Set([
-  'id','org_name','org_type','sector','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image',
+  'id','created_date','org_name','org_type','sector','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image',
   'culture_video_url','tagline','about','website','donate_url','scheduling_link','primary_location','staff_locations','remote_only',
   'geography_scope','states_served','issue_focus','program_tactic_focus','social_linkedin','social_twitter','social_bluesky','social_instagram',
   'social_youtube','social_other','categories','tags','values_pro_democracy','values_reproductive_freedom','values_union_friendly',

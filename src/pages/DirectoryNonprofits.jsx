@@ -11,7 +11,7 @@ import FilterSidebar from "../components/directory/FilterSidebar";
 import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
 import { publicList } from "@/lib/publicContent";
-import { SECTOR_LABELS, SECTOR_DESCRIPTIONS, ORG_TYPE_LABELS, orgTypesForSector, getOrganizationSector, sectorQuery } from "@/lib/organizationTaxonomy";
+import { SECTOR_LABELS, SECTOR_DESCRIPTIONS, ORG_TYPE_LABELS, getOrganizationSector, sectorQuery } from "@/lib/organizationTaxonomy";
 import { LEGAL_STRUCTURE_LABELS } from "@/lib/orgFieldLabels";
 
 export default function DirectoryNonprofits({ sector = "nonprofit" }) {
@@ -216,6 +216,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       result = result.filter(
         (o) =>
           o.org_name?.toLowerCase().includes(q) ||
+          ORG_TYPE_LABELS[o.org_type]?.toLowerCase().includes(q) ||
           o.tagline?.toLowerCase().includes(q) ||
           (Array.isArray(o.tags) && o.tags.some((t) => t.toLowerCase().includes(q))) ||
           (Array.isArray(o.categories) && o.categories.some((c) => c.toLowerCase().includes(q))) ||
@@ -276,7 +277,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       }
     });
     return result;
-  }, [orgs, search, selectedLocations, selectedSpecialties, selectedIssueFocus, sortBy]);
+  }, [orgs, search, selectedOrgTypeFilter, selectedLocations, selectedSpecialties, selectedGeographyScopes, selectedStates, selectedConstituencies, selectedTactics, selectedLegalStructures, selectedIssueFocus, selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions, selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses, selectedBudgetScales, selectedTeamSizes, selectedOrgTypes, endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants, sortBy]);
 
   const legalStructureOptions = Object.entries(LEGAL_STRUCTURE_LABELS).map(([value, label]) => ({ value, label }));
 
@@ -490,7 +491,6 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           onVerifiedChange={() => {}}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
-          showVendorFilters={false}
         />
 
         {/* Results */}

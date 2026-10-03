@@ -93,6 +93,12 @@ export const PROGRAM_TACTIC_LABELS = {
   public_opinion_research: "Public Opinion Research",
   lobbying: "Lobbying",
   advocacy: "Advocacy",
+  grantmaking: "Grantmaking",
+  philanthropy: "Philanthropy / Funding",
+  education: "Education",
+  journalism: "Journalism",
+  publishing: "Publishing",
+  public_administration: "Public Administration",
   other: "Other",
 };
 

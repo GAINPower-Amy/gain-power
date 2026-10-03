@@ -17,7 +17,7 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import PersonalProfileRequired from "@/components/onboarding/PersonalProfileRequired";
-import { TARGET_CONSTITUENCIES_LIST, PROGRAM_TACTIC_LABELS } from "@/lib/orgFieldLabels";
+import { TARGET_CONSTITUENCIES_LIST, PROGRAM_TACTIC_LABELS, LEGAL_STRUCTURE_LABELS } from "@/lib/orgFieldLabels";
 import { SECTOR_LABELS, orgTypesForSector, getOrganizationSector, isValidSectorType } from "@/lib/organizationTaxonomy";
 
 
@@ -277,6 +277,15 @@ export default function OrgEdit() {
               <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select type" /></SelectTrigger>
               <SelectContent>
                 {orgTypesForSector(form.sector).map((t) => <SelectItem key={t.value} value={t.value}>{t.label}</SelectItem>)}
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <Label>Legal Status <span className="text-black/40 font-normal">(optional)</span></Label>
+            <Select value={form.legal_structure || ""} onValueChange={(v) => updateField("legal_structure", v)}>
+              <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select legal status if known" /></SelectTrigger>
+              <SelectContent>
+                {Object.entries(LEGAL_STRUCTURE_LABELS).map(([value, label]) => <SelectItem key={value} value={value}>{label}</SelectItem>)}
               </SelectContent>
             </Select>
           </div>
@@ -555,7 +564,7 @@ export default function OrgEdit() {
         </div>
 
         {/* Issue & Program Focus (Non-Vendors) */}
-        {getOrganizationSector(form) !== "business" && form.org_type !== "" && (
+        {form.org_type !== "" && (
           <div className="space-y-6">
             <div>
               <h2 className="font-semibold border-b border-black/10 pb-2 mb-4">Issue Focus</h2>

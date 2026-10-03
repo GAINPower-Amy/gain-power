@@ -1259,7 +1259,13 @@
           "public_opinion_research",
           "lobbying",
           "advocacy",
-          "other"
+          "other",
+          "grantmaking",
+          "philanthropy",
+          "education",
+          "journalism",
+          "publishing",
+          "public_administration"
         ],
         "type": "string"
       },

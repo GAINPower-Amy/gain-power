@@ -125,6 +125,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
   };
 
   const isBoosted = org.boosted_until && new Date(org.boosted_until) > new Date();
+  const sector = getOrganizationSector(org);
 
   return (
     <div className={`group block bg-white border h-full ${isBoosted ? 'border-amber-400 shadow-md ring-2 ring-amber-400/20' : 'border-slate-200'} rounded-2xl overflow-hidden hover:border-slate-300 hover:shadow-xl transition-all duration-300 flex flex-col relative`}>

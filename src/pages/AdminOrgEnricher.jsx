@@ -1,3 +1,4 @@
+import { SECTOR_LABELS, orgTypesForSector, getOrganizationSector, isValidSectorType } from "@/lib/organizationTaxonomy";
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
@@ -9,27 +10,9 @@ import { useToast } from "@/components/ui/use-toast";
 import { Loader2, Building2, Sparkles, ImagePlus, Upload, CheckCircle2 } from "lucide-react";
 import { useNavigate, Link } from "react-router-dom";
 
-const MARKETPLACE_TYPES = [
-  ["political_consulting", "Consulting Firm / Agency"],
-  ["tech_data_vendor", "Technology Company / Platform"],
-  ["creative_media_vendor", "Creative / Media Company"],
-  ["legal_compliance_accounting", "Legal / Compliance / Accounting Firm"],
-  ["fundraising_vendor", "Fundraising Firm / Consultancy"],
-  ["field_organizing_vendor", "Field / Organizing Firm"],
-  ["training_coaching", "Training / Leadership Organization"],
-];
 
-const DIRECTORY_TYPES = [
-  ["nonprofit_advocacy", "Nonprofit / Advocacy Organization"],
-  ["party_committee", "Party / Party Committee"],
-  ["pac_super_pac", "PAC / Super PAC"],
-  ["voter_education_registration", "Voting / Civic Engagement Organization"],
-  ["labor_union", "Labor Organization"],
-  ["coalition_table", "Coalition / Coalition Table"],
-  ["academic_institute", "Academic / Research Institute"],
-  ["candidate_campaign", "Candidate Campaign"],
-  ["ballot_measure", "Ballot Measure Campaign"],
-];
+
+
 
 export default function AdminOrgEnricher() {
     const [searchQuery, setSearchQuery] = useState("");
@@ -102,10 +85,10 @@ export default function AdminOrgEnricher() {
 
     const handleUpdateExisting = () => {
         if (!existingMatch) return;
-        const marketplaceSet = new Set(MARKETPLACE_TYPES.map(([v]) => v));
         setOrgData({
             org_name: existingMatch.org_name || "",
             org_type: existingMatch.org_type || "",
+            sector: getOrganizationSector(existingMatch),
             tagline: existingMatch.tagline || "",
             about: existingMatch.about || "",
             website: existingMatch.website || "",
@@ -120,13 +103,13 @@ export default function AdminOrgEnricher() {
             tags: existingMatch.tags || [],
             status: existingMatch.status || "approved"
         });
-        setOrgIntent(marketplaceSet.has(existingMatch.org_type) ? "marketplace" : "directory");
+        setOrgIntent(getOrganizationSector(existingMatch) === "business" ? "marketplace" : "directory");
         setUpdateMode(true);
     };
 
     const handleSave = async () => {
-        if (!orgIntent) {
-            toast({ title: "Category required", description: "Pick nonprofit/political group or firms & freelancers.", variant: "destructive" });
+        if (!orgData?.sector || !isValidSectorType(orgData.sector, orgData.org_type)) {
+            toast({ title: "Category required", description: "Choose a sector and an organization type within it.", variant: "destructive" });
             return;
         }
         if (!orgData?.org_type) {
@@ -399,16 +382,16 @@ export default function AdminOrgEnricher() {
                         )}
                         <div className="grid grid-cols-2 gap-6">
                             <div className="space-y-2 col-span-2">
-                                <Label>Is this a nonprofit/political group or a firm/freelancer? *</Label>
-                                <div className="grid grid-cols-2 gap-3">
-                                    <button type="button" onClick={() => { setOrgIntent("directory"); setOrgData({...orgData, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "directory" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-input hover:border-[#12ccf7]/40"}`}>
-                                        <p className="font-bold text-sm">Nonprofit / Political Group</p>
-                                        <p className="text-muted-foreground text-xs mt-0.5">Nonprofits, campaigns, PACs, parties, unions, coalitions</p>
-                                    </button>
-                                    <button type="button" onClick={() => { setOrgIntent("marketplace"); setOrgData({...orgData, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "marketplace" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-input hover:border-[#12ccf7]/40"}`}>
-                                        <p className="font-bold text-sm">Firms &amp; Freelancers</p>
-                                        <p className="text-muted-foreground text-xs mt-0.5">Consultants, vendors, agencies, tech platforms</p>
-                                    </button>
+                                <Label>Sector *</Label>
+                                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                                    {Object.entries(SECTOR_LABELS).map(([sector, label]) => (
+                                        <button key={sector} type="button" onClick={() => {
+                                            setOrgIntent(sector === "business" ? "marketplace" : "directory");
+                                            setOrgData(prev => ({ ...prev, sector, org_type: isValidSectorType(sector, prev.org_type) ? prev.org_type : "" }));
+                                        }} className={`rounded-xl border p-3 text-left transition-colors ${orgData.sector === sector ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-input hover:border-[#12ccf7]/40"}`}>
+                                            <p className="font-bold text-sm">{label}</p>
+                                        </button>
+                                    ))}
                                 </div>
                             </div>
 
@@ -428,8 +411,7 @@ export default function AdminOrgEnricher() {
                                     disabled={!orgIntent}
                                 >
                                     <option value="" disabled>{orgIntent ? "Select a type..." : "Pick a category above first"}</option>
-                                    {(orgIntent === "marketplace" ? MARKETPLACE_TYPES : DIRECTORY_TYPES).map(([v, l]) => <option key={v} value={v}>{l}</option>)}
-                                    <option value="other">Other</option>
+                                    {orgTypesForSector(orgData.sector).map(({ value, label }) => <option key={value} value={value}>{label}</option>)}
                                 </select>
                             </div>
 

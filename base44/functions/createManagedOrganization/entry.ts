@@ -30,6 +30,10 @@ Deno.serve(async (req) => {
       return Response.json({ error: 'Organization name and type are required' }, { status: 400 });
     }
 
+    if (data.sector !== undefined && !['government','political','nonprofit','business','media'].includes(data.sector)) {
+      return Response.json({ error: 'Invalid organization sector' }, { status: 400 });
+    }
+
     const normalizeDomain = (url: unknown): string => {
       const raw = String(url || '').trim().toLowerCase();
       if (!raw) return '';
