@@ -289,11 +289,18 @@
     },
     "source": {
       "default": "internal",
-      "description": "Whether job was posted internally or synced from career center",
+      "description": "Whether job was posted internally or synced from career center. Set only by server/admin flows.",
       "enum": [
         "internal",
         "career_center"
       ],
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
     "status": {
