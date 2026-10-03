@@ -10,8 +10,12 @@ import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
+import { publicList } from "@/lib/publicContent";
+import { SECTOR_LABELS, SECTOR_DESCRIPTIONS, ORG_TYPE_LABELS, orgTypesForSector, getOrganizationSector, sectorQuery } from "@/lib/organizationTaxonomy";
+import { LEGAL_STRUCTURE_LABELS } from "@/lib/orgFieldLabels";
 
-export default function DirectoryNonprofits() {
+export default function DirectoryNonprofits({ sector = "nonprofit" }) {
+  const sectorLabel = SECTOR_LABELS[sector];
   useEffect(() => {
     base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
   }, []);

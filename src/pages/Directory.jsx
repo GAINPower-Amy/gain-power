@@ -1,27 +1,14 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { Building2, BriefcaseBusiness, ArrowRight, Search } from "lucide-react";
+import { Building2, BriefcaseBusiness, ArrowRight, Search, Landmark, Vote, Newspaper } from "lucide-react";
 import AdBanner from "@/components/shared/AdBanner";
 
 const directoryCards = [
-  {
-    title: "Nonprofits & Political Groups",
-    description:
-      "Find nonprofits, advocacy groups, PACs and political committees, party committees, campaigns, labor unions, coalitions, voter engagement groups, and related institutions.",
-    path: "/DirectoryNonprofits",
-    cta: "Browse nonprofits & political groups",
-    icon: Building2,
-    accent: "bg-[#eb00b0]",
-  },
-  {
-    title: "Firms & Freelancers",
-    description:
-      "Find consulting firms and freelancers, technology companies, and other vendors or service providers that work with campaigns, nonprofits, advocacy groups, and political organizations.",
-    path: "/DirectoryConsultants",
-    cta: "Browse firms & freelancers",
-    icon: BriefcaseBusiness,
-    accent: "bg-[#12ccf7]",
-  },
+  { title: "Government & Public Institutions", description: "Find official offices, legislative bodies, government agencies, election authorities, courts, and public institutions.", path: "/DirectoryGovernment", cta: "Browse government", icon: Landmark, accent: "bg-[#bffa30]" },
+  { title: "Political Parties, Candidates & Committees", description: "Find political parties, party committees, candidate and ballot measure campaigns, PACs, and electoral organizations.", path: "/DirectoryPolitical", cta: "Browse political organizations", icon: Vote, accent: "bg-[#144fd9]" },
+  { title: "Nonprofits", description: "Find advocacy organizations, NGOs, unions, foundations, education and research institutions, community groups, and faith organizations.", path: "/DirectoryNonprofits", cta: "Browse nonprofits", icon: Building2, accent: "bg-[#eb00b0]" },
+  { title: "Businesses, Consultants & Vendors", description: "Find consulting firms, freelancers, technology companies, and other businesses and service providers.", path: "/DirectoryBusinesses", cta: "Browse businesses", icon: BriefcaseBusiness, accent: "bg-[#12ccf7]" },
+  { title: "Media", description: "Find news outlets, journalism organizations, publishers, independent media, newsletters, podcasts, and creator enterprises.", path: "/DirectoryMedia", cta: "Browse media", icon: Newspaper, accent: "bg-[#48f1d0]" },
 ];
 
 export default function Directory() {
@@ -36,7 +23,7 @@ export default function Directory() {
             Find the right kind of entity for what you need.
           </h1>
           <p className="mt-6 max-w-3xl text-lg text-white/70 leading-relaxed">
-            GAIN Power has two distinct discovery directories. They share an underlying employer system, but they are organized and filtered differently because people search for mission-driven political groups differently from firms and service providers.
+            Explore five sectors of the democracy ecosystem. Within each, narrow your search by organization type, activities, issues, geography, and legal status.
           </p>
         </div>
       </section>
