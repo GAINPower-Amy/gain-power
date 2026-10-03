@@ -101,6 +101,7 @@ export default function OrgJobEdit() {
     // Promotion fields are set only by paid/admin flows; never send them from this form.
     delete data.featured;
     delete data.boosted_until;
+    delete data.source;
 
     if (desiredStatus === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
