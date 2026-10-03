@@ -975,6 +975,68 @@
       },
       "type": "string"
     },
+    "modules": {
+      "description": "Entitlements this org has, the single source of truth for gating. Tiers are bundles that write defaults here; gating code checks modules, never membership_plan. job_posting and a_la_carte are mutually exclusive. Server-managed only.",
+      "items": {
+        "enum": [
+          "job_posting",
+          "a_la_carte",
+          "ats",
+          "careers_page_sync",
+          "distribution_boost",
+          "placement_boost",
+          "donate_button",
+          "lead_gen_funnel"
+        ],
+        "type": "string"
+      },
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "array"
+    },
+    "fair_use_flagged_at": {
+      "description": "When the staff fair-use review signal last tripped for this org (burst of near-duplicate listings, or burst of new unclaimed employer pages). Review queue only; never blocks posting.",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "fair_use_flag_reason": {
+      "description": "Short staff-facing note on why the fair-use signal tripped.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
     "nomination_credits": {
       "default": 0,
       "rls": {
