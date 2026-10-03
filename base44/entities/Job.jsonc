@@ -77,7 +77,15 @@
       "type": "boolean"
     },
     "expires_at": {
+      "description": "Hard stop for the listing: 30 days after publish or renewal (60 for a paid featured listing). Set only by server/admin flows.",
       "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
     "external_id": {
