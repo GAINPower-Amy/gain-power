@@ -1,0 +1,94 @@
+{
+  "name": "JobDistribution",
+  "properties": {
+    "channels_posted": {
+      "description": "Which channels staff actually posted to.",
+      "items": {
+        "enum": [
+          "substack",
+          "social",
+          "syndication"
+        ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "job_id": {
+      "description": "The Job this distribution request is for.",
+      "type": "string"
+    },
+    "job_title": {
+      "description": "Snapshot of the job title at request time, for the staff queue.",
+      "type": "string"
+    },
+    "notes": {
+      "description": "Staff notes, e.g. links to the posts.",
+      "type": "string"
+    },
+    "org_id": {
+      "type": "string"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "origin": {
+      "description": "How the request arose: org's distribution_boost entitlement, an a la carte purchase, or created by staff.",
+      "enum": [
+        "module",
+        "purchase",
+        "staff"
+      ],
+      "type": "string"
+    },
+    "posted_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "posted_by_email": {
+      "type": "string"
+    },
+    "requested_at": {
+      "format": "date-time",
+      "type": "string"
+    },
+    "requested_by_email": {
+      "type": "string"
+    },
+    "status": {
+      "default": "requested",
+      "description": "requested = staff still need to post it by hand; posted = done.",
+      "enum": [
+        "requested",
+        "posted",
+        "cancelled"
+      ],
+      "type": "string"
+    }
+  },
+  "required": [
+    "job_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  },
+  "type": "object"
+}
