@@ -527,6 +527,9 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminMembers /></AdminOnly>
           </LayoutWrapper>
         } />
+        <Route path="/orgCRM" element={
+          <AdminOnly><Navigate to="/AdminOrgs?view=taxonomy" replace /></AdminOnly>
+        } />
         <Route path="/AdminOrgs" element={
           <LayoutWrapper currentPageName="AdminOrgs">
             <AdminOnly><AdminOrgs /></AdminOnly>
