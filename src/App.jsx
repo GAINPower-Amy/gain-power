@@ -72,6 +72,7 @@ import InterviewFeedback from './pages/InterviewFeedback';
 import AdminGuides from './pages/AdminGuides';
 import AdminPosts from './pages/AdminPosts';
 import AdminJobs from './pages/AdminJobs';
+import AdminJobDistribution from './pages/AdminJobDistribution';
 import AdminJobOrgMatching from './pages/AdminJobOrgMatching';
 import AdminOrgFeeds from './pages/AdminOrgFeeds';
 import AdminFirmImport from './pages/AdminFirmImport';
@@ -584,6 +585,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminJobs" element={
           <LayoutWrapper currentPageName="AdminJobs">
             <AdminOnly><AdminJobs /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminJobDistribution" element={
+          <LayoutWrapper currentPageName="AdminJobDistribution">
+            <AdminOnly><AdminJobDistribution /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminJobOrgMatching" element={
