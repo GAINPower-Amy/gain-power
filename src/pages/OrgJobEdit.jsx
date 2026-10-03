@@ -102,6 +102,7 @@ export default function OrgJobEdit() {
     delete data.featured;
     delete data.boosted_until;
     delete data.source;
+    delete data.expires_at; // set only by the server (30-day hard stop)
 
     if (desiredStatus === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
@@ -110,8 +111,6 @@ export default function OrgJobEdit() {
       if (credits <= 0) { toast.error("No job post credits. Purchase a job post or a membership to publish."); return; }
       if (!editing) {
         data.published_at = new Date().toISOString();
-        const days = form.product_selection === "featured" ? 60 : 30;
-        data.expires_at = new Date(Date.now() + days * 24 * 60 * 60 * 1000).toISOString();
       }
     }
 
@@ -135,6 +134,18 @@ export default function OrgJobEdit() {
     setCurrentStep(0);
     queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     queryClient.invalidateQueries({ queryKey: ["org-for-job", orgId] });
+  };
+
+  // Listings hard-stop after 30 days (60 if featured). Renewal is always a manual action.
+  const handleRenew = async (j) => {
+    try {
+      const res = await base44.functions.invoke("setJobStatus", { job_id: j.id, status: "published", renew: true });
+      if (res?.data?.error) throw new Error(res.data.error);
+      toast.success(j.featured ? "Renewed for another 60 days" : "Renewed for another 30 days");
+      queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
+    } catch (e) {
+      toast.error("Could not renew — publishing requires a paid job post credit or membership.");
+    }
   };
 
   const handleEdit = (j) => {
@@ -583,7 +594,15 @@ export default function OrgJobEdit() {
               <div className="flex-1 min-w-0">
                 <p className="font-semibold text-sm">{j.title}</p>
                 <Badge className={`text-[10px] mt-1 ${j.status === "published" ? "bg-green-50 text-green-700" : "bg-black/5 text-black/50"}`}>{j.status}</Badge>
+                {j.expires_at && j.source !== "career_center" && (j.status === "published" || j.status === "expired") && (
+                  <span className="ml-2 text-[11px] text-black/50">
+                    {new Date(j.expires_at) > new Date() ? `Ends ${new Date(j.expires_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : "Ended — renew to relist"}
+                  </span>
+                )}
               </div>
+              {(j.status === "published" || j.status === "expired") && j.source !== "career_center" && (
+                <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleRenew(j)}>Renew</Button>
+              )}
               <Button variant="ghost" size="sm" onClick={() => handleEdit(j)}><Edit className="w-4 h-4" /></Button>
               <Link to={createPageUrl("JobDetail") + `?id=${j.id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>
               <Button variant="ghost" size="icon" onClick={() => handleDelete(j.id)}><Trash2 className="w-4 h-4 text-red-500" /></Button>
