@@ -58,6 +58,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const [offersFellowships, setOffersFellowships] = useState(false);
   const [offersGrants, setOffersGrants] = useState(false);
   const [compareList, setCompareList] = useState([]);
+  const [verifiedOnly, setVerifiedOnly] = useState(false);
+  const [progressiveClientsOnly, setProgressiveClientsOnly] = useState(false);
+  const [womenOwned, setWomenOwned] = useState(false);
+  const [bipocOwned, setBipocOwned] = useState(false);
+  const [unionizedWorkforce, setUnionizedWorkforce] = useState(false);
 
   const toggleCompare = (orgId) => setCompareList((prev) =>
     prev.includes(orgId) ? prev.filter((id) => id !== orgId) : prev.length < 4 ? [...prev, orgId] : prev
@@ -249,6 +254,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     if (selectedTeamSizes.length > 0) result = result.filter((o) => selectedTeamSizes.includes(o.team_size));
     if (selectedOrgTypes.length > 0) result = result.filter((o) => selectedOrgTypes.includes(o.org_type));
 
+    if (verifiedOnly) result = result.filter(o => o.is_verified || o.verification_status === "verified");
+    if (progressiveClientsOnly) result = result.filter(o => o.progressive_clients_only);
+    if (womenOwned) result = result.filter(o => o.women_owned);
+    if (bipocOwned) result = result.filter(o => o.black_owned || o.latino_owned || o.aapi_owned || o.indigenous_owned || o.majority_minority_owned);
+    if (unionizedWorkforce) result = result.filter(o => o.unionized_workforce || o.values_union_friendly);
     if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
     if (donatesToCandidates) result = result.filter((o) => o.donates_to_candidates);
     if (makesIndependentExpenditures) result = result.filter((o) => o.makes_independent_expenditures);
@@ -277,11 +287,12 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       }
     });
     return result;
-  }, [orgs, search, selectedOrgTypeFilter, selectedLocations, selectedSpecialties, selectedGeographyScopes, selectedStates, selectedConstituencies, selectedTactics, selectedLegalStructures, selectedIssueFocus, selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions, selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses, selectedBudgetScales, selectedTeamSizes, selectedOrgTypes, endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants, sortBy]);
+  }, [orgs, search, selectedOrgTypeFilter, selectedLocations, selectedSpecialties, selectedGeographyScopes, selectedStates, selectedConstituencies, selectedTactics, selectedLegalStructures, selectedIssueFocus, selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions, selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses, selectedBudgetScales, selectedTeamSizes, selectedOrgTypes, endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants, verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy]);
 
   const legalStructureOptions = Object.entries(LEGAL_STRUCTURE_LABELS).map(([value, label]) => ({ value, label }));
 
   const activeFilters = [
+    verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce,
     selectedLocations.length > 0,
     selectedSpecialties.length > 0,
     selectedGeographyScopes.length > 0,
@@ -309,6 +320,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   ].filter(Boolean).length;
 
   const resetFilters = () => {
+    setVerifiedOnly(false);
+    setProgressiveClientsOnly(false);
+    setWomenOwned(false);
+    setBipocOwned(false);
+    setUnionizedWorkforce(false);
     setSelectedTargetConstituencies([]);
     setSelectedProgramTacticFocus([]);
     setSelectedGeographyRegions([]);
@@ -479,7 +495,15 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           selectedTactics={selectedTactics}
           selectedIssueFocus={selectedIssueFocus}
           selectedLegalStructures={selectedLegalStructures}
-          verifiedOnly={false}
+          verifiedOnly={verifiedOnly}
+          progressiveClientsOnly={progressiveClientsOnly}
+          womenOwned={womenOwned}
+          bipocOwned={bipocOwned}
+          unionizedWorkforce={unionizedWorkforce}
+          onProgressiveClientsChange={setProgressiveClientsOnly}
+          onWomenOwnedChange={setWomenOwned}
+          onBipocOwnedChange={setBipocOwned}
+          onUnionizedWorkforceChange={setUnionizedWorkforce}
           onLocationChange={toggleLocation}
           onSizeChange={() => {}}
           onGeographyScopeChange={toggleGeographyScope}
@@ -488,14 +512,14 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           onTacticChange={toggleTactic}
           onIssueFocusChange={toggleIssueFocus}
           onLegalStructureChange={toggleLegalStructure}
-          onVerifiedChange={() => {}}
+          onVerifiedChange={setVerifiedOnly}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
         />
 
         {/* Results */}
         <div className="flex-1">
-          <p className="text-xs text-black/40 mb-4">{filtered.length} group{filtered.length !== 1 ? "s" : ""}</p>
+          <p className="text-xs text-black/40 mb-4">{filtered.length} organization{filtered.length !== 1 ? "s" : ""}</p>
 
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
