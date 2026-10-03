@@ -88,6 +88,7 @@ export default function OrgJobEdit() {
 
   const credits = org?.job_post_credits || 0;
   const canBoost = Array.isArray(org?.modules) && org.modules.includes("placement_boost");
+  const canDistribute = Array.isArray(org?.modules) && org.modules.includes("distribution_boost");
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
@@ -168,6 +169,19 @@ export default function OrgJobEdit() {
       toast.error(msg || d.error || "Could not boost this job");
     } catch (e) {
       toast.error("Could not boost this job");
+    }
+  };
+
+  const handleDistribute = async (j) => {
+    try {
+      const res = await base44.functions.invoke("requestJobDistribution", { job_id: j.id });
+      const d = res?.data || {};
+      if (d.ok && d.already_requested) { toast.success(d.status === "posted" ? "This job has already been promoted by our team." : "Already requested — our team will promote it soon."); return; }
+      if (d.ok) { toast.success("Requested. Our team will promote this job on Substack and social."); return; }
+      const msg = { not_entitled: "Distribution isn't part of your plan.", not_live: "Only live jobs can be promoted." }[d.reason];
+      toast.error(msg || d.error || "Could not request distribution");
+    } catch (e) {
+      toast.error("Could not request distribution");
     }
   };
 
@@ -626,6 +640,9 @@ export default function OrgJobEdit() {
                   <span className="ml-2 text-[11px] text-amber-700">Boosted until {new Date(j.boosted_until).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
                 )}
               </div>
+              {canDistribute && j.status === "published" && (
+                <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleDistribute(j)}>Promote</Button>
+              )}
               {canBoost && j.status === "published" && (
                 <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleBoost(j)}>
                   {j.boosted_until && new Date(j.boosted_until) > new Date() ? "Extend boost" : "Boost"}
