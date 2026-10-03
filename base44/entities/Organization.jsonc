@@ -784,6 +784,11 @@
         "association",
         "other_nonprofit",
         "for_profit",
+        "government_entity",
+        "llc",
+        "corporation",
+        "sole_proprietorship",
+        "unincorporated",
         "other"
       ],
       "type": "string"
@@ -1025,8 +1030,19 @@
       "description": "Organization name",
       "type": "string"
     },
+    "sector": {
+      "description": "Primary directory sector. Independent of legal status, services, issues, and political alignment.",
+      "type": "string",
+      "enum": [
+        "government",
+        "political",
+        "nonprofit",
+        "business",
+        "media"
+      ]
+    },
     "org_type": {
-      "description": "Organization type",
+      "description": "Organization subtype within its primary sector; legacy values remain valid.",
       "enum": [
         "political_consulting",
         "tech_data_vendor",
@@ -1044,6 +1060,29 @@
         "ballot_measure",
         "coalition_table",
         "academic_institute",
+        "government_office",
+        "legislative_body",
+        "government_caucus",
+        "government_agency",
+        "court",
+        "election_authority",
+        "public_institution",
+        "legislative_campaign_caucus",
+        "electoral_organization",
+        "foundation",
+        "donor_network",
+        "community_organization",
+        "faith_organization",
+        "professional_association",
+        "ngo",
+        "research_institute",
+        "freelancer",
+        "service_vendor",
+        "other_business",
+        "news_outlet",
+        "publisher",
+        "independent_media",
+        "creator_enterprise",
         "other"
       ],
       "type": "string"
