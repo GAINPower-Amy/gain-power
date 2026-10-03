@@ -282,9 +282,9 @@ export default function Home() {
                 </div>
                 <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Organizations</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
-                  Find nonprofits, political committees, labor, advocacy groups, and other organizations.
+                  Find government, political organizations, nonprofits, businesses, and media.
                 </p>
-                <Link to="/DirectoryNonprofits" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                <Link to="/directory" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
                   Browse Organizations
                 </Link>
               </div>

@@ -20,11 +20,6 @@ import PersonalProfileRequired from "@/components/onboarding/PersonalProfileRequ
 import { TARGET_CONSTITUENCIES_LIST, PROGRAM_TACTIC_LABELS } from "@/lib/orgFieldLabels";
 import { SECTOR_LABELS, orgTypesForSector, getOrganizationSector, isValidSectorType } from "@/lib/organizationTaxonomy";
 
-const VENDOR_ORG_TYPES = new Set([
-  "political_consulting", "tech_data_vendor", "creative_media_vendor",
-  "legal_compliance_accounting", "fundraising_vendor", "field_organizing_vendor",
-  "training_coaching", "other",
-]);
 
 const SERVICES_LIST = [
   "Advertising Tools","AI","Art/Illustration","Canvassing","Coaching/Coach",
@@ -71,43 +66,7 @@ const ISSUE_FOCUS_LIST = [
   { value: "other", label: "Other" }
 ];
 
-const PROGRAM_TACTIC_FOCUS_LIST = [
-  { value: "field_organizing", label: "Field Organizing" },
-  { value: "digital_advocacy", label: "Digital Advocacy" },
-  { value: "legal_litigation", label: "Legal / Litigation" },
-  { value: "policy_research", label: "Policy & Research" },
-  { value: "communications_pr", label: "Communications & PR" },
-  { value: "voter_registration", label: "Voter Registration" },
-  { value: "gotv", label: "GOTV" },
-  { value: "training_coaching", label: "Training & Coaching" },
-  { value: "direct_mail", label: "Direct Mail" },
-  { value: "paid_media", label: "Paid Media" },
-  { value: "data_analytics", label: "Data & Analytics" },
-  { value: "fundraising", label: "Fundraising" },
-  { value: "coalition_building", label: "Coalition Building" },
-  { value: "community_organizing", label: "Community Organizing" },
-  { value: "electoral", label: "Electoral Campaigns" },
-  { value: "lobbying", label: "Lobbying" },
-  { value: "other", label: "Other" }
-];
 
-const LEGACY_ORG_TYPES = [
-  { value: "political_consulting", label: "Consulting Firm / Agency" },
-  { value: "tech_data_vendor", label: "Technology Company / Platform" },
-  { value: "creative_media_vendor", label: "Creative / Media Company" },
-  { value: "legal_compliance_accounting", label: "Legal / Compliance / Accounting Firm" },
-  { value: "fundraising_vendor", label: "Fundraising Firm / Consultancy" },
-  { value: "field_organizing_vendor", label: "Field / Organizing Firm" },
-  { value: "training_coaching", label: "Training / Leadership Organization" },
-  { value: "nonprofit_advocacy", label: "Nonprofit / Advocacy Organization" },
-  { value: "party_committee", label: "Party / Party Committee" },
-  { value: "pac_super_pac", label: "PAC / Super PAC" },
-  { value: "voter_education_registration", label: "Voting / Civic Engagement Organization" },
-  { value: "labor_union", label: "Labor Organization" },
-  { value: "candidate_campaign", label: "Candidate Campaign" },
-  { value: "ballot_measure", label: "Ballot Measure Campaign" },
-  { value: "other", label: "Other Organization" },
-];
 
 export default function OrgEdit() {
   const urlParams = new URLSearchParams(window.location.search);

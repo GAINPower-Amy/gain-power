@@ -1,3 +1,4 @@
+import { ORG_TYPE_LABELS, SECTOR_LABELS, getOrganizationSector } from "@/lib/organizationTaxonomy";
 import React, { useMemo } from "react";
 import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
@@ -17,25 +18,6 @@ import {
   labelFor,
 } from "@/lib/orgFieldLabels";
 
-const ORG_TYPE_LABELS = {
-  political_consulting: "Consulting Firm / Agency",
-  tech_data_vendor: "Technology Company / Platform",
-  creative_media_vendor: "Creative / Media Company",
-  legal_compliance_accounting: "Legal / Compliance / Accounting Firm",
-  fundraising_vendor: "Fundraising Firm / Consultancy",
-  field_organizing_vendor: "Field / Organizing Firm",
-  training_coaching: "Training / Leadership Organization",
-  nonprofit_advocacy: "Nonprofit / Advocacy",
-  party_committee: "Party / Party Committee",
-  pac_super_pac: "PAC / Super PAC",
-  voter_education_registration: "Voting / Civic Engagement Organization",
-  labor_union: "Labor Organization",
-  candidate_campaign: "Candidate Campaign",
-  ballot_measure: "Ballot Measure Campaign",
-  coalition_table: "Coalition / Table",
-  academic_institute: "Academic Institute",
-  other: "Other Organization",
-};
 
 const unique = (items) => [...new Set((Array.isArray(items) ? items : []).filter(Boolean))];
 const formatList = (items, empty = "—", limit = 8) => {

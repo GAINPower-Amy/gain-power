@@ -74,22 +74,17 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const toggleTeamSize = (val) => setSelectedTeamSizes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
 
-  const { data: orgs = [], isLoading } = useQuery({
-    queryKey: ["organizations-directory"],
-    queryFn: () => base44.entities.Organization.filter({ 
-      status: "approved",
-      org_type: { $in: [
-        "nonprofit_advocacy",
-        "party_committee",
-        "pac_super_pac",
-        "voter_education_registration",
-        "labor_union",
-        "candidate_campaign",
-        "ballot_measure",
-        "coalition_table",
-        "academic_institute"
-      ] }
-    }, "-created_date", 500),
+  const { data: orgs = [], isLoading, isError } = useQuery({
+    queryKey: ["organizations-directory", sector],
+    queryFn: async () => {
+      const rows = [];
+      for (let skip = 0; ; skip += 100) {
+        const batch = await publicList("Organization", sectorQuery(sector), "org_name", 100, skip);
+        rows.push(...batch);
+        if (batch.length < 100) break;
+      }
+      return rows.filter(org => getOrganizationSector(org) === sector);
+    },
   });
 
   const availableLocations = useMemo(() => {
@@ -167,7 +162,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       if (isArray && Array.isArray(o[key])) o[key].forEach((i) => items.add(i));
       else if (!isArray && o[key]) items.add(o[key]);
     });
-    return Array.from(items).sort().map((item) => ({ value: item, label: item.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
+    return Array.from(items).sort().map((item) => ({ value: item, label: key === "org_type" ? (ORG_TYPE_LABELS[item] || item) : item.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()) }));
   };
 
   const availableTargetConstituencies = useMemo(() => getOptions("target_constituencies"), [orgs]);
@@ -283,16 +278,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     return result;
   }, [orgs, search, selectedLocations, selectedSpecialties, selectedIssueFocus, sortBy]);
 
-  const legalStructureOptions = [
-    { value: "501c3", label: "501(c)(3) Nonprofit" },
-    { value: "501c4", label: "501(c)(4) Social Welfare" },
-    { value: "501c5", label: "501(c)(5) Labor Organization" },
-    { value: "501c6", label: "501(c)(6) Business League" },
-    { value: "federal_superpac", label: "Federal Super PAC" },
-    { value: "federal_pac", label: "Federal PAC" },
-    { value: "state_pac", label: "State PAC" },
-    { value: "other_nonprofit", label: "Other Nonprofit" }
-  ];
+  const legalStructureOptions = Object.entries(LEGAL_STRUCTURE_LABELS).map(([value, label]) => ({ value, label }));
 
   const activeFilters = [
     selectedLocations.length > 0,
@@ -313,6 +299,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     selectedBudgetScales.length > 0,
     selectedTeamSizes.length > 0,
     selectedOrgTypes.length > 0,
+    !!selectedOrgTypeFilter,
     endorsesCandidates,
     donatesToCandidates,
     makesIndependentExpenditures,
@@ -360,15 +347,15 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
         <div className="relative z-10 max-w-3xl">
           <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-white text-xs font-semibold mb-6 backdrop-blur-md">
             <Landmark className="w-4 h-4 text-[#12ccf7]" />
-            Nonprofits &amp; Political Groups
+            {sectorLabel}
           </div>
 
           <h1 className="text-4xl md:text-5xl lg:text-6xl font-black text-white tracking-tight mb-6 leading-tight">
-            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">nonprofits &amp; political groups</span>.
+            Explore <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#12ccf7] to-[#bffa30]">{sectorLabel.toLowerCase()}</span>.
           </h1>
 
           <p className="text-lg text-slate-300 mb-8 max-w-2xl leading-relaxed">
-            Browse nonprofits, advocacy groups, PACs and political committees, party committees, labor unions, campaigns, ballot-measure groups, coalitions, voter-engagement groups, and academic institutes.
+            {SECTOR_DESCRIPTIONS[sector]}
           </p>
 
           <div className="flex flex-col sm:flex-row gap-4">
@@ -377,8 +364,8 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
                 Create a Listing
               </Button>
             </Link>
-            <Button onClick={() => window.scrollTo({ top: 600, behavior: "smooth" })} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
-              Browse Network
+            <Button onClick={() => { setShowResults(true); window.scrollTo({ top: 600, behavior: "smooth" }); }} variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 rounded-full h-12 px-8 font-bold text-sm tracking-wider uppercase w-full sm:w-auto">
+              Browse All
             </Button>
           </div>
         </div>
@@ -392,7 +379,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
             type="text"
             value={search}
             onChange={(e) => { setSearch(e.target.value); if (e.target.value) setShowResults(true); }}
-            placeholder="Search nonprofits and political groups by name, issue, type, or location..."
+            placeholder={`Search ${sectorLabel.toLowerCase()} by name, issue, type, or location...`}
             className="w-full pl-11 pr-4 py-3 border border-black/10 rounded-xl text-sm focus:outline-none focus:border-black/30"
           />
           {search && (
@@ -404,7 +391,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       </div>
 
       {/* Category Landing Grid */}
-      {isLandingView && <NonprofitCategoryGrid onSelectCategory={handleSelectCategory} />}
+      {isLandingView && <NonprofitCategoryGrid sector={sector} onSelectCategory={handleSelectCategory} />}
 
       {/* Back to categories + sort */}
       {!isLandingView && (
@@ -431,6 +418,8 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       {/* Main Content with Sidebar */}
       <div className={`flex flex-col lg:flex-row gap-6 ${isLandingView ? "hidden" : ""}`}>
         <FilterSidebar
+          showVendorFilters={sector === "business"}
+          showPoliticalFilters={sector === "political" || sector === "nonprofit"}
           orgTypes={availableOrgTypes}
           budgetScales={availableBudgetScales}
           teamSizes={availableTeamSizes}
@@ -517,7 +506,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
               <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-              <p className="mt-4 text-black/40">No nonprofits or political groups found matching your criteria.</p>
+              <p className="mt-4 text-black/40">{isError ? "Unable to load this directory. Please try again." : "No organizations found matching your criteria."}</p>
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

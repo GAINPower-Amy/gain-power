@@ -171,7 +171,7 @@ export default function FilterSidebar({
 
         {/* Category (matches landing grid) */}
         {orgTypes.length > 0 && (
-          <FilterSection title="Category" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
+          <FilterSection title="Organization Type" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
         )}
 
         {sizes.length > 0 && (
@@ -193,7 +193,7 @@ export default function FilterSidebar({
 
         {/* How They Work (Tactics) */}
         {programTacticFocus.length > 0 && (
-          <FilterSection title="How They Work" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
+          <FilterSection title="Functions / Activities" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
         )}
 
         {/* Geography */}

@@ -20,6 +20,10 @@ import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
+import DirectoryGovernment from './pages/DirectoryGovernment';
+import DirectoryPolitical from './pages/DirectoryPolitical';
+import DirectoryBusinesses from './pages/DirectoryBusinesses';
+import DirectoryMedia from './pages/DirectoryMedia';
 import DirectoryConsultants from './pages/DirectoryConsultants';
 import VendorDashboard from './pages/VendorDashboard';
 import Messages from './pages/Messages';
@@ -353,6 +357,10 @@ const AuthenticatedApp = () => {
         <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
 
         <Route path="/DirectoryNonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
+        <Route path="/DirectoryGovernment" element={<LayoutWrapper currentPageName="DirectoryGovernment"><DirectoryGovernment /></LayoutWrapper>} />
+        <Route path="/DirectoryPolitical" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
+        <Route path="/DirectoryBusinesses" element={<LayoutWrapper currentPageName="DirectoryBusinesses"><DirectoryBusinesses /></LayoutWrapper>} />
+        <Route path="/DirectoryMedia" element={<LayoutWrapper currentPageName="DirectoryMedia"><DirectoryMedia /></LayoutWrapper>} />
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />

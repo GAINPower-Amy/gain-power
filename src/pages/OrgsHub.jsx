@@ -13,10 +13,13 @@ export default function OrgsHub() {
   });
 
   const orgTypes = [
+    { label: 'Government & Public Institutions', icon: Landmark, desc: 'Official offices, agencies, legislative bodies, and public institutions', path: '/DirectoryGovernment', color: 'text-[#144fd9] bg-[#144fd9]/10' },
+    { label: 'Businesses, Consultants & Vendors', icon: Building2, desc: 'Firms, freelancers, technology companies, and service providers', path: '/DirectoryBusinesses', color: 'text-[#12ccf7] bg-[#12ccf7]/10' },
+    { label: 'Media', icon: Building2, desc: 'Journalism, publishers, independent media, and creators', path: '/DirectoryMedia', color: 'text-[#00bf63] bg-[#00bf63]/10' },
     { label: 'Nonprofits & Advocacy', icon: Heart, desc: '501(c)(3) and 501(c)(4) organizations fighting for progressive causes', path: '/DirectoryNonprofits', color: 'text-[#eb00b0] bg-[#eb00b0]/10' },
-    { label: 'PACs & Super PACs', icon: Vote, desc: 'Political action committees supporting progressive candidates and issues', path: '/DirectoryNonprofits', color: 'text-[#144fd9] bg-[#144fd9]/10' },
+    { label: 'PACs & Super PACs', icon: Vote, desc: 'Political action committees supporting progressive candidates and issues', path: '/DirectoryPolitical', color: 'text-[#144fd9] bg-[#144fd9]/10' },
     { label: 'Candidate Campaigns', icon: Users, desc: 'Democratic and progressive campaigns at every level', path: '/DirectoryCampaigns', color: 'text-[#12ccf7] bg-[#12ccf7]/10' },
-    { label: 'Party Committees', icon: Landmark, desc: 'Democratic party committees at the national, state, and local level', path: '/DirectoryNonprofits', color: 'text-[#00bf63] bg-[#00bf63]/10' },
+    { label: 'Party Committees', icon: Landmark, desc: 'Democratic party committees at the national, state, and local level', path: '/DirectoryPolitical', color: 'text-[#00bf63] bg-[#00bf63]/10' },
   ];
 
   return (
@@ -28,9 +31,9 @@ export default function OrgsHub() {
           <div className="max-w-3xl">
             <span className="inline-block px-4 py-1.5 bg-white/10 backdrop-blur-sm rounded-full text-xs font-bold uppercase tracking-wider mb-6">Organization Directory</span>
             <h1 className="text-4xl sm:text-6xl font-black uppercase leading-none mb-6">Discover Pro-Democracy Organizations</h1>
-            <p className="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl">Explore the nonprofits, PACs, campaigns, and party committees building progressive power across the country.</p>
+            <p className="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl">Explore government, political organizations, nonprofits, businesses, and media across the democracy ecosystem.</p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/DirectoryNonprofits"><Button className="bg-white text-black hover:bg-white/90 rounded-full px-8">Browse Nonprofits & PACs</Button></Link>
+              <Link to="/DirectoryNonprofits"><Button className="bg-white text-black hover:bg-white/90 rounded-full px-8">Browse Nonprofits</Button></Link>
               <Link to="/DirectoryCampaigns"><Button variant="outline" className="bg-transparent text-white border-white/30 hover:bg-white/10 rounded-full px-8">Browse Campaigns</Button></Link>
             </div>
           </div>

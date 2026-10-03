@@ -125,6 +125,11 @@ export const LEGAL_STRUCTURE_LABELS = {
   association: "Association",
   other_nonprofit: "Other Nonprofit",
   for_profit: "For-Profit",
+  government_entity: "Government Entity",
+  llc: "LLC",
+  corporation: "Corporation",
+  sole_proprietorship: "Sole Proprietorship",
+  unincorporated: "Unincorporated Group",
   other: "Other",
 };
 

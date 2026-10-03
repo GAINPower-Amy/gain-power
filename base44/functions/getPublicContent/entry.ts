@@ -18,7 +18,7 @@ const PRIVATE_FIELDS = {
 // Service-role reads bypass field RLS. For organizations, expose only an explicit
 // public projection rather than trying to keep a growing blacklist of private fields.
 const PUBLIC_ORG_FIELDS = new Set([
-  'id','org_name','org_type','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image',
+  'id','org_name','org_type','sector','legal_structure','founding_year','team_size','budget_scale','slug','logo','cover_image','share_image',
   'culture_video_url','tagline','about','website','donate_url','scheduling_link','primary_location','staff_locations','remote_only',
   'geography_scope','states_served','issue_focus','program_tactic_focus','social_linkedin','social_twitter','social_bluesky','social_instagram',
   'social_youtube','social_other','categories','tags','values_pro_democracy','values_reproductive_freedom','values_union_friendly',
@@ -72,6 +72,8 @@ export default async function(req) {
 
     const body = await req.json().catch(() => ({}));
     const { entity, mode = "list", filter, sort, limit, id } = body;
+    const rawSkip = Number(body.skip);
+    const safeSkip = Number.isFinite(rawSkip) ? Math.max(0, Math.min(Math.floor(rawSkip), 100000)) : 0;
 
     if (!entity || !PUBLIC_ENTITIES[entity]) {
       return Response.json({ error: "Unsupported entity" }, { status: 400 });
@@ -101,15 +103,15 @@ export default async function(req) {
     delete safeFilter.listing_status;
 
     if (entity === "Organization") {
-      const [explicitPublic, legacyApproved] = await Promise.all([
-        svc.filter({ ...safeFilter, listing_status: "public" }, sort, safeLimit),
-        svc.filter({ ...safeFilter, status: "approved" }, sort, safeLimit),
-      ]);
-      const deduped = new Map();
-      [...explicitPublic, ...legacyApproved]
-        .filter((record) => record.status !== "archived" && record.listing_status !== "archived" && record.listing_status !== "removed")
-        .forEach((record) => deduped.set(record.id, record));
-      return Response.json({ results: Array.from(deduped.values()).slice(0, safeLimit).map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
+      const results = await svc.filter({
+        $and: [
+          safeFilter,
+          { $or: [{ listing_status: "public" }, { status: "approved" }] },
+          { status: { $ne: "archived" } },
+          { listing_status: { $nin: ["archived", "removed"] } },
+        ],
+      }, sort, safeLimit, safeSkip);
+      return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
     }
 
     safeFilter[cfg.statusField] = cfg.publicValue;

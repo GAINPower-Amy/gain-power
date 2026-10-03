@@ -1,3 +1,4 @@
+import { ORG_TYPE_LABELS, SECTOR_LABELS, getOrganizationSector } from "@/lib/organizationTaxonomy";
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
@@ -39,23 +40,6 @@ import OrgPhotoEditOverlay from "@/components/org/OrgPhotoEditOverlay";
 import { publicList } from "@/lib/publicContent";
 import { TARGET_CONSTITUENCIES_LABELS, labelFor } from "@/lib/orgFieldLabels";
 
-const ORG_TYPE_LABELS = {
-  political_consulting: "Consulting Firm / Agency",
-  tech_data_vendor: "Technology Company / Platform",
-  creative_media_vendor: "Creative / Media Company",
-  legal_compliance_accounting: "Legal / Compliance / Accounting Firm",
-  fundraising_vendor: "Fundraising Firm / Consultancy",
-  field_organizing_vendor: "Field / Organizing Firm",
-  training_coaching: "Training / Leadership Organization",
-  nonprofit_advocacy: "Nonprofit / Advocacy",
-  party_committee: "Party / Party Committee",
-  pac_super_pac: "PAC / Super PAC",
-  voter_education_registration: "Voting / Civic Engagement Organization",
-  labor_union: "Labor Organization",
-  candidate_campaign: "Candidate Campaign",
-  ballot_measure: "Ballot Measure Campaign",
-  other: "Other Organization",
-};
 
 const BUDGET_SCALE_LABELS = {
   "under_1m": "Under $1M",
@@ -492,8 +476,9 @@ export default function OrgProfile() {
                 {org.tagline && <p className="text-black/50 mt-1">{org.tagline}</p>}
                 <div className="flex items-center gap-3 mt-3 flex-wrap">
                   <Badge variant="outline" className="border-black/10 text-black/60">
-                    {ORG_TYPE_LABELS[org.org_type]}
+                    {ORG_TYPE_LABELS[org.org_type] || org.org_type}
                   </Badge>
+                  {getOrganizationSector(org) && <Badge variant="outline">{SECTOR_LABELS[getOrganizationSector(org)]}</Badge>}
                   {org.hgl_portfolio && (
                     org.hgl_profile_url ? (
                       <a href={org.hgl_profile_url} target="_blank" rel="noopener noreferrer" title="See the Higher Ground Labs portfolio profile">

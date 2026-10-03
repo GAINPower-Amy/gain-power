@@ -37,8 +37,11 @@ const NAV_ITEMS = [
     label: "Directories",
     children: [
       { label: "Directory Home", path: "/directory" },
-      { label: "Nonprofits & Political Groups", path: "/DirectoryNonprofits" },
-      { label: "Firms & Freelancers", path: "/DirectoryConsultants" },
+      { label: "Government & Public Institutions", path: "/DirectoryGovernment" },
+      { label: "Political Parties, Candidates & Committees", path: "/DirectoryPolitical" },
+      { label: "Nonprofits", path: "/DirectoryNonprofits" },
+      { label: "Businesses, Consultants & Vendors", path: "/DirectoryBusinesses" },
+      { label: "Media", path: "/DirectoryMedia" },
       { label: "Services Marketplace", path: "/ServicesHub" },
       { label: "GAIN Standard RFPs", path: "/standard-solicitations" }
     ]

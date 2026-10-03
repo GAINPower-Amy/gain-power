@@ -13,13 +13,14 @@ import { base44 } from "@/api/base44Client";
  * @param {number} limit    Max records
  * @returns {Promise<Array>} sanitized public records
  */
-export async function publicList(entity, filter, sort, limit) {
+export async function publicList(entity, filter, sort, limit, skip = 0) {
   const res = await base44.functions.invoke("getPublicContent", {
     entity,
     mode: "list",
     filter,
     sort,
     limit,
+    skip,
   });
   return res.data.results;
 }

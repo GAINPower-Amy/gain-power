@@ -1,3 +1,4 @@
+import { ORG_TYPE_LABELS, SECTOR_LABELS, getOrganizationSector } from "@/lib/organizationTaxonomy";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../../utils";
@@ -17,23 +18,6 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { toast } from "sonner";
 
-const ORG_TYPE_LABELS = {
-  political_consulting: "Political Consulting",
-  tech_data_vendor: "Tech / Data",
-  creative_media_vendor: "Creative / Media",
-  legal_compliance_accounting: "Legal / Compliance",
-  fundraising_vendor: "Fundraising",
-  field_organizing_vendor: "Field / Organizing",
-  training_coaching: "Training / Coaching",
-  nonprofit_advocacy: "Nonprofit / Advocacy",
-  party_committee: "Party Committee",
-  pac_super_pac: "PAC / Super PAC",
-  voter_education_registration: "Voter Education & Registration",
-  labor_union: "Labor Union",
-  candidate_campaign: "Candidate Campaign",
-  ballot_measure: "Ballot Measure",
-  other: "Other",
-};
 
 const TYPE_GRADIENTS = {
   political_consulting: "linear-gradient(135deg, #8b5cf6, #7c3aed)",
