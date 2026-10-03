@@ -2504,36 +2504,6 @@
       "sector": null
     },
     {
-      "id": "6ab3216aaaea28a59c57d392",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
-      "id": "6ab3216aaaea28a59c57d393",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
-      "id": "6ab3216aaaea28a59c57d394",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
-      "id": "6ab3216aaaea28a59c57d395",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
-      "id": "6ab3216aaaea28a59c57d396",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
-      "id": "6ab3216aaaea28a59c57d397",
-      "org_type": "tech_data_vendor",
-      "sector": null
-    },
-    {
       "id": "6ab3216aaaea28a59c57d361",
       "org_type": "tech_data_vendor",
       "sector": null
@@ -3087,293 +3057,36 @@
       "id": "6a316aadbb5f715d2326aced",
       "org_type": "political_consulting",
       "sector": null
-    }
-  ],
-  "reviewCandidates": [
-    {
-      "id": "6ac061c7ef6773d9e7abe9a3",
-      "name": "Who Decides",
-      "org_type": "other"
     },
     {
-      "id": "6ac0227f9f5582f1160bdd84",
-      "name": "Mississippi Forward PAC",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d373",
+      "org_type": "tech_data_vendor",
+      "sector": null
     },
     {
-      "id": "6ac0227fe3f80e80b5b6a102",
-      "name": "NYSUT",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d381",
+      "org_type": "tech_data_vendor",
+      "sector": null
     },
     {
-      "id": "6ac0227fb31259b1452581c2",
-      "name": "Third Way",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d388",
+      "org_type": "tech_data_vendor",
+      "sector": null
     },
     {
-      "id": "6ac0227fcf575df2d0aaca63",
-      "name": "Texas Majority PAC",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d38a",
+      "org_type": "tech_data_vendor",
+      "sector": null
     },
     {
-      "id": "6ac0227f300787010b290da4",
-      "name": "Environmental Advocates NY",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d38b",
+      "org_type": "tech_data_vendor",
+      "sector": null
     },
     {
-      "id": "6ac0227f4799b1728ec908f0",
-      "name": "Ignite! Utah Action",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227ed80d90a30186ba38",
-      "name": "National Iranian American Council",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227e05e9d32ff5ff607a",
-      "name": "Project 26 Pennsyvlania",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227e1b46a6fc7dec50bf",
-      "name": "Advance Maryland",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227e2f4003aa3d7755e4",
-      "name": "Battleground New York",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227e0f6dd9f9efa1d3fd",
-      "name": "ACLU of Alaska",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227ee341e52d3bb2b5d5",
-      "name": "The Clean Slate Initiative",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227d337c9beff2731243",
-      "name": "BoardSource",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227da27183a95e786f11",
-      "name": "National Domestic Workers Alliance",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227dd0f624ade91011fd",
-      "name": "Bridge Partners",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227dbdd2403481a14ff1",
-      "name": "CAA",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227d73e8f332edc6bda6",
-      "name": "Congressman Shri Thanedar",
-      "org_type": "other"
-    },
-    {
-      "id": "6ac0227d616ba5e25d5a06c8",
-      "name": "Calvert Street Group",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb12d8589396500d9e7e",
-      "name": "Back Office for Organizing in Michigan",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb0f42523b9ac78552b7",
-      "name": "Office of the New York State Attorney General",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb0e4b345c73e3133b9a",
-      "name": "The Century Foundation",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6abadb0d223bd3531266e389",
-      "name": "Confidential",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb0bc5c81c2049aa0417",
-      "name": "The office of Rep. LaMonica McIver",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb0a35319ad2c607de80",
-      "name": "Massachusetts State Senate Campaign",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb09fe0355ed71889c51",
-      "name": "Clean Break Fund",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb055a66a6799977c05a",
-      "name": "DevelopWell",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6abadb04be722a7b8f12eac3",
-      "name": "Polinetics Company LLC",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb04c86adef253ae4d3b",
-      "name": "Atlas Risk Advisory Ltd",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadb036ddaf44a8587f469",
-      "name": "The George Washington University",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6abadb013ec8fd79d23fca65",
-      "name": "Office of Senator Robert Martwick",
-      "org_type": "candidate_campaign"
-    },
-    {
-      "id": "6abadb01ffe9194923d5975e",
-      "name": "Office of Harris County Commissioner Rodney Ellis",
-      "org_type": "other"
-    },
-    {
-      "id": "6abadafaef1db1f954541a00",
-      "name": "NYC Campaign Finance Board",
-      "org_type": "other"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d39",
-      "name": "All-hands",
-      "org_type": "other"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d36",
-      "name": "Zo Tobi",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d38",
-      "name": "Democracy Notes",
-      "org_type": "other"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d3b",
-      "name": "GAIN Power",
-      "org_type": "other"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d20",
-      "name": "The Campaign Workshop",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414d1a",
-      "name": "Sorensen Institute for Political Leadership",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414ce7",
-      "name": "Melissa Johnson Hewitt",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b48a1cd124aef8414cf6",
-      "name": "New Jersey Center for Civic Education",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a79",
-      "name": "Jen Chau Fontán / JCF Coaching",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a4b",
-      "name": "Catherine Bell",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a54",
-      "name": "Cornell University — Worker Institute",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a57",
-      "name": "Democracy Summer",
-      "org_type": "other"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a4c",
-      "name": "Center for American Women and Politics (CAWP)",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a3d",
-      "name": "Allegra Baider",
-      "org_type": "training_coaching"
-    },
-    {
-      "id": "6ab4b47f5ae18cd863f18a3e",
-      "name": "American University — Women & Politics Institute",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a945de36182d133427",
-      "name": "Pew Research Center",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a945de36182d133419",
-      "name": "Justice Research Collaborative",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a772a68025de29260e",
-      "name": "Association of National Advertisers (ANA)",
-      "org_type": "other"
-    },
-    {
-      "id": "6aac59a772a68025de292612",
-      "name": "Brookings Institution",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a772a68025de292616",
-      "name": "Congressional Progressive Caucus (CPC)",
-      "org_type": "other"
-    },
-    {
-      "id": "6aac59a772a68025de29260d",
-      "name": "Analyst Institute",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a772a68025de292611",
-      "name": "Blue RoseResearch",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6aac59a772a68025de292618",
-      "name": "Data for Progress",
-      "org_type": "academic_institute"
-    },
-    {
-      "id": "6a6888dcdfe658d647fa4eb7",
-      "name": "Landmark Print",
-      "org_type": "other"
+      "id": "6ab3216aaaea28a59c57d391",
+      "org_type": "tech_data_vendor",
+      "sector": null
     }
   ],
   "explicitChanges": [
