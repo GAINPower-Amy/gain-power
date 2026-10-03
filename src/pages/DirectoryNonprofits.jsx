@@ -84,7 +84,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     queryFn: async () => {
       const rows = [];
       for (let skip = 0; ; skip += 100) {
-        const batch = await publicList("Organization", sectorQuery(sector), "org_name", 100, skip);
+        const batch = await publicList("Organization", sectorQuery(sector), "id", 100, skip);
         rows.push(...batch);
         if (batch.length < 100) break;
       }
