@@ -227,9 +227,15 @@ Deno.serve(async (req) => {
       } else if (session.metadata?.type === 'feature_job') {
         const { job_id } = session.metadata;
         if (job_id) {
-          await base44.asServiceRole.entities.Job.update(job_id, {
-            featured: true
-          });
+          const featuredJob = await base44.asServiceRole.entities.Job.get(job_id).catch(() => null);
+          const featuredUpdate: Record<string, unknown> = { featured: true };
+          // Featuring is the paid premium: a live job gets the 60-day window.
+          if (featuredJob?.status === 'published') {
+            const premiumEnd = Date.now() + 60 * 86400000;
+            const current = featuredJob.expires_at ? new Date(featuredJob.expires_at).getTime() : 0;
+            if (current < premiumEnd) featuredUpdate.expires_at = new Date(premiumEnd).toISOString();
+          }
+          await base44.asServiceRole.entities.Job.update(job_id, featuredUpdate);
           console.log(`Job ${job_id} featured`);
           await sendReceipt(customerEmail, `Payment Receipt: Feature Job Listing`, 'Feature Job Listing', session.amount_total, session.id, [], `Thank you for your payment! Your job is now featured on GAIN Power.`);
         }
