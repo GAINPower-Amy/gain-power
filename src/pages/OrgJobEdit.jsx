@@ -98,6 +98,9 @@ export default function OrgJobEdit() {
     const data = { ...form, org_id: orgId, org_name: org?.org_name, org_logo: org?.logo, slug, tags, share_image: form.share_image || undefined, share_image_alt: form.share_image_alt || undefined, video_url: form.video_url || undefined };
     const desiredStatus = data.status;
     delete data.status;
+    // Promotion fields are set only by paid/admin flows; never send them from this form.
+    delete data.featured;
+    delete data.boosted_until;
 
     if (desiredStatus === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
