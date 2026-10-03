@@ -600,7 +600,7 @@ export default function OrgJobEdit() {
                   </span>
                 )}
               </div>
-              {(j.status === "published" || j.status === "expired") && j.source !== "career_center" && (
+              {(j.status === "published" || j.status === "expired") && j.source !== "career_center" && !String(j.external_id || "").startsWith("ats:") && (
                 <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleRenew(j)}>Renew</Button>
               )}
               <Button variant="ghost" size="sm" onClick={() => handleEdit(j)}><Edit className="w-4 h-4" /></Button>
