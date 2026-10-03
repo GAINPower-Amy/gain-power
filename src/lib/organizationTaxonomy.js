@@ -54,6 +54,7 @@ const definitions = [
   ["service_vendor", "Other Service / Product Vendor", ["business"]],
   ["other_business", "Other Business", ["business"]],
   ["news_outlet", "News Outlet / Journalism Organization", ["media"]],
+  ["broadcaster", "Broadcasting / Public Media Organization", ["media"]],
   ["publisher", "Publisher", ["media"]],
   ["independent_media", "Independent Media / Newsletter / Podcast", ["media"]],
   ["creator_enterprise", "Media / Cultural Creator Enterprise", ["media"]],
@@ -92,4 +93,11 @@ export function sectorQuery(sector) {
     { $or: [{ org_type: { $in: types } }, ...(legal.length ? [{ legal_structure: { $in: legal } }] : []),
       ...(sector === "business" ? [{ org_type: "other", join_marketplace: true }] : [])] },
   ] }] };
+}
+
+export function needsTaxonomyReview(org = {}) {
+  const sector = getOrganizationSector(org);
+  if (!sector || !isValidSectorType(sector, org.org_type) || org.org_type === "other") return true;
+  if (!org.sector && ["academic_institute", "research_institute", "training_coaching"].includes(org.org_type)) return true;
+  return sector === "political" && (org.categories || []).some(c => ["Government", "Government Agency", "Legislative Office"].includes(c));
 }

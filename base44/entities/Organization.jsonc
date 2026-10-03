@@ -1083,7 +1083,8 @@
         "publisher",
         "independent_media",
         "creator_enterprise",
-        "other"
+        "other",
+        "broadcaster"
       ],
       "type": "string"
     },
@@ -1687,16 +1688,52 @@
     "read": {
       "$or": [
         {
-          "data.status": "approved"
-        },
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "data.contact_email": "{{user.email}}"
-        },
-        {
-          "data.claimed_by_email": "{{user.email}}"
+          "$and": [
+            {
+              "data.status": {
+                "$ne": "archived"
+              }
+            },
+            {
+              "data.listing_status": {
+                "$nin": [
+                  "archived",
+                  "removed"
+                ]
+              }
+            },
+            {
+              "$or": [
+                {
+                  "data.status": "approved"
+                },
+                {
+                  "data.listing_status": "public"
+                },
+                {
+                  "id": {
+                    "$in": {
+                      "$query": {
+                        "collection": "OrgMembership",
+                        "filter": {
+                          "data.auth_user_ids": "{{user.id}}",
+                          "data.org_role": {
+                            "$in": [
+                              "primary_admin",
+                              "owner",
+                              "admin",
+                              "editor"
+                            ]
+                          }
+                        }
+                      },
+                      "field": "data.org_id"
+                    }
+                  }
+                }
+              ]
+            }
+          ]
         },
         {
           "user_condition": {
@@ -1708,13 +1745,42 @@
     "update": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "data.contact_email": "{{user.email}}"
-        },
-        {
-          "data.claimed_by_email": "{{user.email}}"
+          "$and": [
+            {
+              "data.status": {
+                "$ne": "archived"
+              }
+            },
+            {
+              "data.listing_status": {
+                "$nin": [
+                  "archived",
+                  "removed"
+                ]
+              }
+            },
+            {
+              "id": {
+                "$in": {
+                  "$query": {
+                    "collection": "OrgMembership",
+                    "filter": {
+                      "data.auth_user_ids": "{{user.id}}",
+                      "data.org_role": {
+                        "$in": [
+                          "primary_admin",
+                          "owner",
+                          "admin",
+                          "editor"
+                        ]
+                      }
+                    }
+                  },
+                  "field": "data.org_id"
+                }
+              }
+            }
+          ]
         },
         {
           "user_condition": {

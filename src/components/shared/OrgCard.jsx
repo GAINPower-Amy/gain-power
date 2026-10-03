@@ -252,6 +252,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
               <Badge variant="outline" className="text-[10px] font-medium border-black/10 text-black/60">
                 {ORG_TYPE_LABELS[org.org_type] || org.org_type}
               </Badge>
+              {sector && <span className="text-[10px] text-black/50">{SECTOR_LABELS[sector]}</span>}
               {org.primary_location && (
                 <span className="flex items-center gap-1 text-[10px] text-black/40">
                   <MapPin className="w-3 h-3" />

@@ -1,3 +1,4 @@
+import { SECTOR_LABELS, ORG_TYPE_LABELS, getOrganizationSector, needsTaxonomyReview } from "@/lib/organizationTaxonomy";
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
@@ -96,7 +97,7 @@ export default function AdminOrgs() {
 
   const exportCSV = () => {
     if (!filteredOrgs.length) return;
-    const headers = ["org_name", "org_type", "status", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
+    const headers = ["org_name", "sector", "org_type", "status", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
     const csv = [
       headers.join(","),
       ...filteredOrgs.map(o => headers.map(h => `"${String(o[h] || '').replace(/"/g, '""')}"`).join(","))
@@ -112,6 +113,7 @@ export default function AdminOrgs() {
   const pendingCount = orgs.filter(o => o.status === 'pending_approval').length;
 
   const filteredOrgs = orgs.filter(o => {
+    if (quickTab === "taxonomy" && !needsTaxonomyReview(o)) return false;
     if (quickTab === "pending" && o.status !== "pending_approval") return false;
     if (statusFilter !== "all" && o.status !== statusFilter) return false;
     if (crmStatusFilter !== "all" && o.crm_status !== crmStatusFilter) return false;
@@ -160,6 +162,12 @@ export default function AdminOrgs() {
         </div>
       </div>
 
+      <div className="mb-4">
+        <button onClick={() => { setQuickTab("taxonomy"); setStatusFilter("all"); setCrmStatusFilter("all"); }}
+          className="rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm font-semibold text-amber-900">
+          Needs Classification ({orgs.filter(needsTaxonomyReview).length})
+        </button>
+      </div>
       {/* Quick-filter tabs */}
       <div className="flex gap-2 mb-6 border-b border-black/10">
         <button
@@ -248,7 +256,9 @@ export default function AdminOrgs() {
                     <Link to={`/org/${org.slug || org.id}`} className="font-semibold text-[#144fd9] hover:underline">
                       {org.org_name}
                     </Link>
-                    <div className="text-[10px] text-black/40 mt-0.5">{org.org_type?.replace(/_/g, ' ')}</div>
+                    <div className="text-[10px] text-black/40 mt-0.5">{ORG_TYPE_LABELS[org.org_type] || org.org_type}
+                      <span className="block">{SECTOR_LABELS[getOrganizationSector(org)] || "Sector needs review"}</span>
+                      {needsTaxonomyReview(org) && <Link className="text-[#144fd9] underline" to={`/OrgEdit?id=${org.id}`}>Review classification</Link>}</div>
                   </td>
                   <td className="px-4 py-3">
                     <select 
