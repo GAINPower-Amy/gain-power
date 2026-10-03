@@ -87,6 +87,7 @@ export default function OrgJobEdit() {
   });
 
   const credits = org?.job_post_credits || 0;
+  const canBoost = Array.isArray(org?.modules) && org.modules.includes("placement_boost");
 
   const handleSave = async () => {
     if (!form.title) { toast.error("Title required"); return; }
@@ -145,6 +146,28 @@ export default function OrgJobEdit() {
       queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     } catch (e) {
       toast.error("Could not renew — publishing requires a paid job post credit or membership.");
+    }
+  };
+
+  const handleBoost = async (j) => {
+    try {
+      const res = await base44.functions.invoke("boostJob", { job_id: j.id });
+      const d = res?.data || {};
+      if (d.ok) {
+        toast.success(`Boosted to the top of the job board until ${new Date(d.boosted_until).toLocaleDateString(undefined, { month: "short", day: "numeric" })}`);
+        queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
+        return;
+      }
+      const msg = {
+        not_entitled: "Placement boost isn't part of your plan.",
+        boost_limit: `You can boost up to ${d.limit} jobs at a time.`,
+        already_boosted_to_listing_end: "This job is already boosted until its listing ends.",
+        listing_ending: "This listing ends too soon to boost.",
+        not_live: "Only live jobs can be boosted.",
+      }[d.reason];
+      toast.error(msg || d.error || "Could not boost this job");
+    } catch (e) {
+      toast.error("Could not boost this job");
     }
   };
 
@@ -599,7 +622,15 @@ export default function OrgJobEdit() {
                     {new Date(j.expires_at) > new Date() ? `Ends ${new Date(j.expires_at).toLocaleDateString(undefined, { month: "short", day: "numeric" })}` : "Ended — renew to relist"}
                   </span>
                 )}
+                {j.boosted_until && new Date(j.boosted_until) > new Date() && (
+                  <span className="ml-2 text-[11px] text-amber-700">Boosted until {new Date(j.boosted_until).toLocaleDateString(undefined, { month: "short", day: "numeric" })}</span>
+                )}
               </div>
+              {canBoost && j.status === "published" && (
+                <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleBoost(j)}>
+                  {j.boosted_until && new Date(j.boosted_until) > new Date() ? "Extend boost" : "Boost"}
+                </Button>
+              )}
               {(j.status === "published" || j.status === "expired") && j.source !== "career_center" && !String(j.external_id || "").startsWith("ats:") && (
                 <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleRenew(j)}>Renew</Button>
               )}
