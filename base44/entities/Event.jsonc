@@ -65,6 +65,18 @@
       "type": "boolean",
       "default": false
     },
+    "promoted": {
+      "type": "boolean",
+      "default": false,
+      "description": "Admin-promoted event surfaced in the Promoted Events rail on the Events page. Use for GAIN's flagship events and high-visibility partner events.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "status": {
       "type": "string",
       "enum": [
