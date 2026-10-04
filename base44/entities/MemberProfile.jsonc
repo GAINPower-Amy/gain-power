@@ -364,6 +364,33 @@
         ]
       }
     },
+    "open_to_categories": {
+      "type": "array",
+      "description": "What this member is open to (multi-select). 'career_advising' is only shown as live to others when calendar_link is set; 'training_speaking' is described by open_to_training_description.",
+      "items": {
+        "type": "string",
+        "enum": [
+          "work",
+          "career_advising",
+          "training_speaking",
+          "networking",
+          "event_invitations",
+          "mentorship",
+          "board_fellowship",
+          "press_media"
+        ]
+      },
+      "default": []
+    },
+    "open_to_training_description": {
+      "type": "string",
+      "maxLength": 500,
+      "description": "What the member trains or speaks on. Shown when open_to_categories includes 'training_speaking'."
+    },
+    "calendar_link": {
+      "type": "string",
+      "description": "Personal scheduling/calendar link (e.g. Calendly). Required for the 'career_advising' open-to option to be live to other members."
+    },
     "gain_looking_for": {
       "type": "string"
     },

@@ -102,6 +102,17 @@ const HERE_TO_OPTIONS = [
   { value: "issue_collaboration", label: "Collaborate on Issues" },
 ];
 
+const OPEN_TO_OPTIONS = [
+  { value: "work", label: "Work, consulting & employment", hint: "Jobs, freelance, and contract roles" },
+  { value: "career_advising", label: "Career advising", hint: "Requires a personal calendar link to go live" },
+  { value: "training_speaking", label: "Training & speaking", hint: "Add what you train or speak on below" },
+  { value: "networking", label: "Networking — new connections" },
+  { value: "event_invitations", label: "Event invitations" },
+  { value: "mentorship", label: "Mentorship" },
+  { value: "board_fellowship", label: "Board & fellowship opportunities" },
+  { value: "press_media", label: "Press & media inquiries" },
+];
+
 export default function MemberProfileEdit() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
@@ -145,6 +156,9 @@ export default function MemberProfileEdit() {
     open_to_work: false,
     open_to_hiring: false,
     here_to: [],
+    open_to_categories: [],
+    open_to_training_description: "",
+    calendar_link: "",
     gain_looking_for: "",
     gain_offering: "",
     gained_from_gain_power: "",
@@ -326,6 +340,13 @@ export default function MemberProfileEdit() {
           open_to_work: ep.open_to_work || false,
           open_to_hiring: ep.open_to_hiring || false,
           here_to: ep.here_to || [],
+          open_to_categories: (() => {
+            const cats = Array.isArray(ep.open_to_categories) ? [...ep.open_to_categories] : [];
+            if ((ep.open_to_work || false) && !cats.includes("work")) cats.push("work");
+            return cats;
+          })(),
+          open_to_training_description: ep.open_to_training_description || "",
+          calendar_link: ep.calendar_link || "",
           gain_looking_for: ep.gain_looking_for || "",
           gain_offering: ep.gain_offering || "",
           gained_from_gain_power: ep.gained_from_gain_power || "",
@@ -983,16 +1004,6 @@ export default function MemberProfileEdit() {
               <p className="text-xs font-black tracking-widest text-black/40">AVAILABILITY</p>
               <label className="flex items-center gap-3 cursor-pointer">
                 <Checkbox
-                  checked={profile.open_to_work}
-                  onCheckedChange={(v) => setProfile({ ...profile, open_to_work: v })}
-                />
-                <div>
-                  <p className="text-sm font-medium">I'm open to work / new opportunities</p>
-                  <p className="text-xs text-black/40">Shows an "Open to Work" badge — enables job recommendations</p>
-                </div>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
                   checked={profile.open_to_hiring}
                   onCheckedChange={(v) => setProfile({ ...profile, open_to_hiring: v })}
                 />
@@ -1100,24 +1111,56 @@ export default function MemberProfileEdit() {
             </div>
           </div>
 
-          {/* Here To */}
+          {/* Open To */}
           <div className="space-y-3">
-            <h2 className="font-semibold border-b border-black/10 pb-2">I'm Here To...</h2>
-            <p className="text-xs text-black/50">What are you here to do in the GAIN community? (select all that apply)</p>
-            {HERE_TO_OPTIONS.map(({ value, label }) => (
-              <label key={value} className="flex items-center gap-2 text-sm">
+            <h2 className="font-semibold border-b border-black/10 pb-2">I'm Open To…</h2>
+            <p className="text-xs text-black/50">Select all that apply. These show on your profile so people know how to engage you.</p>
+            {OPEN_TO_OPTIONS.map(({ value, label, hint }) => (
+              <label key={value} className="flex items-start gap-2 text-sm">
                 <Checkbox
-                  checked={profile.here_to?.includes(value)}
+                  checked={profile.open_to_categories?.includes(value)}
                   onCheckedChange={(checked) => {
-                    const updated = checked
-                      ? [...(profile.here_to || []), value]
-                      : profile.here_to?.filter((v) => v !== value) || [];
-                    setProfile({ ...profile, here_to: updated });
+                    const cats = checked
+                      ? [...(profile.open_to_categories || []), value]
+                      : (profile.open_to_categories || []).filter((v) => v !== value);
+                    const patch = { open_to_categories: cats };
+                    if (value === "work") patch.open_to_work = checked;
+                    setProfile({ ...profile, ...patch });
                   }}
                 />
-                {label}
+                <span>
+                  {label}
+                  {hint && <span className="block text-xs text-black/40">{hint}</span>}
+                </span>
               </label>
             ))}
+
+            {profile.open_to_categories?.includes("training_speaking") && (
+              <div className="mt-2">
+                <Label className="text-sm font-semibold">What do you train or speak on?</Label>
+                <Textarea
+                  value={profile.open_to_training_description}
+                  onChange={(e) => setProfile({ ...profile, open_to_training_description: e.target.value })}
+                  placeholder="e.g. Field organizing 101, digital ad strategy, fundraising for first-time candidates…"
+                  rows={2}
+                  maxLength={500}
+                  className="mt-1 rounded-lg"
+                />
+              </div>
+            )}
+
+            <div className="mt-3">
+              <Label className="text-sm font-semibold">Personal calendar link</Label>
+              <Input
+                value={profile.calendar_link}
+                onChange={(e) => setProfile({ ...profile, calendar_link: e.target.value })}
+                placeholder="https://calendly.com/your-handle"
+                className="mt-1 rounded-lg"
+              />
+              <p className="text-xs text-black/40 mt-1">
+                Required to make the <span className="font-semibold">advising</span> option live on your profile. Without it, that option stays hidden from other members.
+              </p>
+            </div>
           </div>
 
           {/* Values */}

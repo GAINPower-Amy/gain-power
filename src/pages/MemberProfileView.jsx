@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2 } from "lucide-react";
+import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2, Calendar } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
@@ -50,6 +50,17 @@ const HERE_TO_CONFIG = {
   learning_training: { label: "Learn & Grow", color: "#144fd9" },
   local_organizing: { label: "Organize Locally", color: "#ffaffc" },
   issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
+};
+
+const OPEN_TO_META = {
+  work: { label: "Work, consulting & employment", color: "#00bf63" },
+  career_advising: { label: "Career advising", color: "#144fd9" },
+  training_speaking: { label: "Training & speaking", color: "#eb00b0" },
+  networking: { label: "Networking — new connections", color: "#12ccf7" },
+  event_invitations: { label: "Event invitations", color: "#bffa30" },
+  mentorship: { label: "Mentorship", color: "#48f1d0" },
+  board_fellowship: { label: "Board & fellowship opportunities", color: "#ffaffc" },
+  press_media: { label: "Press & media inquiries", color: "#144fd9" },
 };
 
 export default function MemberProfileView() {
@@ -293,9 +304,10 @@ export default function MemberProfileView() {
                       : <span className="text-5xl font-bold text-white">{profile.full_name?.[0]}</span>}
                   </div>
                   {(() => {
-                    const isWork = profile.open_to_work || profile.here_to?.includes("job_opportunities");
+                    const cats = profile.open_to_categories || [];
+                    const isWork = profile.open_to_work || cats.includes("work") || profile.here_to?.includes("job_opportunities");
                     const isHiring = profile.open_to_hiring || profile.here_to?.includes("hiring_talent");
-                    const isNetworking = profile.here_to?.includes("networking");
+                    const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
                     
                     if (isWork) return (
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Open to Work</div>
@@ -345,11 +357,10 @@ export default function MemberProfileView() {
                       {connections.length > 500 ? '500+' : connections.length} connections
                     </span>
 
-                    {profile.here_to?.length > 0 && (
-                      <span>
-                        <span className="mx-1">·</span> Open to {profile.here_to.length}
-                      </span>
-                    )}
+                    {(() => {
+                      const n = profile.open_to_categories?.length || profile.here_to?.length || 0;
+                      return n > 0 ? <span><span className="mx-1">·</span> Open to {n}</span> : null;
+                    })()}
                   </div>
 
                   {/* Actions */}
@@ -375,6 +386,45 @@ export default function MemberProfileView() {
               </div>
             </div>
           </div>
+
+          {/* Open To */}
+          {(() => {
+            const cats = Array.isArray(profile.open_to_categories) ? profile.open_to_categories : [];
+            if (!cats.length) return null;
+            const advisLive = !!profile.calendar_link;
+            const rows = cats
+              .map((c) => ({ c, meta: OPEN_TO_META[c] }))
+              .filter((r) => r.meta && !(r.c === "career_advising" && !advisLive && !isOwnProfile));
+            if (!rows.length) return null;
+            return (
+              <div className="bg-white rounded-xl border border-slate-200 p-6 mb-6">
+                <h2 className="text-lg font-black uppercase tracking-tight text-slate-900 mb-4 flex items-center gap-2">
+                  <Target className="w-5 h-5 text-[#144fd9]" /> Open To
+                </h2>
+                <div className="flex flex-wrap gap-2">
+                  {rows.map(({ c, meta }) => (
+                    <span key={c} className="inline-flex items-center rounded-full px-3 py-1.5 text-sm font-semibold border" style={{ borderColor: meta.color, color: meta.color, background: `${meta.color}14` }}>
+                      {meta.label}
+                    </span>
+                  ))}
+                </div>
+                {rows.some((r) => r.c === "training_speaking") && profile.open_to_training_description && (
+                  <p className="mt-4 text-sm text-slate-700"><span className="font-semibold">Trains & speaks on:</span> {profile.open_to_training_description}</p>
+                )}
+                {rows.some((r) => r.c === "career_advising") && (
+                  <div className="mt-4">
+                    {advisLive ? (
+                      <a href={safeUrl(profile.calendar_link)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#144fd9] text-white font-semibold px-5 py-2 text-sm hover:bg-[#144fd9]/90">
+                        <Calendar className="w-4 h-4" /> Book an advising session
+                      </a>
+                    ) : (
+                      <span className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5">Add a personal calendar link to make advising live</span>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })()}
 
           {/* The GAIN Exchange - Unique GAIN Section */}
           {(profile.gain_looking_for || profile.gain_offering || profile.gained_from_gain_power) && (
