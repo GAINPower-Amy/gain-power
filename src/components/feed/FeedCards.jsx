@@ -91,8 +91,13 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
 // Compact bite-size card
 export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
+  const Wrapper = item._link ? Link : "div";
+  const wrapperProps = item._link ? { to: item._link } : {};
   return (
-    <div className="border border-black/8 rounded-2xl p-5 hover:border-black/25 transition-all bg-white flex flex-col h-full">
+    <Wrapper
+      {...wrapperProps}
+      className="border border-black/8 rounded-2xl p-5 hover:border-black/25 transition-all bg-white flex flex-col h-full"
+    >
       <div className="flex items-center gap-2 mb-3">
         <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent === "#bffa30" ? "#666" : meta.accent }}>
           {meta.label}
@@ -101,7 +106,9 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
       </div>
 
       {item._avatar && (
-        <img src={item._avatar} alt="" className="w-full h-28 object-cover rounded-xl mb-3" />
+        <div className="w-full aspect-[16/10] rounded-xl mb-3 overflow-hidden bg-black/5">
+          <img src={item._avatar} alt="" className="w-full h-full object-contain" />
+        </div>
       )}
 
       <p className="font-bold text-sm leading-snug mb-1.5 flex-1">{item._title}</p>
@@ -122,20 +129,24 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
         {item._type === "event" && (
           rsvpedIds.has(item.id)
             ? <span className="text-[11px] text-green-600 font-semibold">✓ Going</span>
-            : <button onClick={() => onRsvp(item)} className="text-[11px] font-bold px-3 py-1 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP</button>
+            : <button
+                onClick={(e) => { e.preventDefault(); e.stopPropagation(); onRsvp(item); }}
+                className="text-[11px] font-bold px-3 py-1 rounded-full text-white"
+                style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}
+              >RSVP</button>
         )}
         {item._type === "nomination" && (
-          <Link to={createPageUrl("AwardVote")}>
+          <Link to={createPageUrl("AwardVote")} onClick={(e) => e.stopPropagation()}>
             <button className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-400 text-black">Vote</button>
           </Link>
         )}
         {item._link && (
-          <Link to={item._link} className="text-[11px] font-semibold text-black/40 hover:text-black flex items-center gap-0.5 ml-auto">
+          <span className="text-[11px] font-semibold text-black/40 flex items-center gap-0.5 ml-auto">
             Read more <ArrowRight className="w-3 h-3" />
-          </Link>
+          </span>
         )}
       </div>
-    </div>
+    </Wrapper>
   );
 }
 
