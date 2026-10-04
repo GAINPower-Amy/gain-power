@@ -57,6 +57,14 @@
     "featured_image": {
       "type": "string"
     },
+    "share_image": {
+      "type": "string",
+      "description": "Social share image URL (1200x627px recommended). Used for OpenGraph/Twitter cards on the event detail page; falls back to featured_image."
+    },
+    "share_image_alt": {
+      "type": "string",
+      "description": "Alt text and image description for the share image"
+    },
     "registration_url": {
       "type": "string",
       "description": "External registration link (e.g. Mobilize, ActionNetwork)"
