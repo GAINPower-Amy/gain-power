@@ -1,6 +1,5 @@
-import { useMemo } from "react";
+import { useMemo, useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
 import { ExternalLink } from "lucide-react";
 
 const URL_RE = /https?:\/\/[^\s<>"'\])]+/g;
@@ -9,7 +8,6 @@ export default function LinkPreview({ body }) {
   const urls = useMemo(() => {
     if (!body) return [];
     const matches = body.match(URL_RE);
-    // Strip trailing punctuation that isn't part of the URL
     const cleaned = (matches || []).map((u) => u.replace(/[.,;:!?)]+$/, ""));
     return [...new Set(cleaned)].slice(0, 3);
   }, [body]);
@@ -26,17 +24,31 @@ export default function LinkPreview({ body }) {
 }
 
 function PreviewCard({ url }) {
-  const { data: meta, isLoading } = useQuery({
-    queryKey: ["unfurl", url],
-    queryFn: async () => {
-      const res = await base44.functions.invoke("unfurlLink", { url });
-      return res;
-    },
-    staleTime: 1000 * 60 * 30,
-    retry: 1,
-  });
+  const [meta, setMeta] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  if (isLoading) {
+  useEffect(() => {
+    let cancelled = false;
+    setLoading(true);
+    base44.functions
+      .invoke("unfurlLink", { url })
+      .then((res) => {
+        if (cancelled) return;
+        setMeta(res?.data ?? res);
+      })
+      .catch(() => {
+        if (cancelled) return;
+        setMeta(null);
+      })
+      .finally(() => {
+        if (!cancelled) setLoading(false);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [url]);
+
+  if (loading) {
     return (
       <div className="border border-black/10 rounded-xl overflow-hidden animate-pulse">
         <div className="flex">
