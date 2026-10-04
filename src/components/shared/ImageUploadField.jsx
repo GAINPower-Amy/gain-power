@@ -1,7 +1,42 @@
-import React, { useRef, useState } from "react";
+import React, { useRef, useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Upload, Loader2, Trash2, ImagePlus } from "lucide-react";
 import { cn } from "@/lib/utils";
+
+// Module-level paste registry: a pasted image uploads to the most recently
+// focused ImageUploadField on the page (or the only one), even when the
+// browser's focus is not inside the field itself. Shared across every mounted
+// instance so paste works on any form using this control.
+const PASTE_FIELDS = new Set();
+let PASTE_ACTIVE = null;
+let PASTE_GLOBAL_ATTACHED = false;
+const globalPasteHandler = (e) => {
+  const items = e.clipboardData?.items;
+  if (!items) return;
+  const hasImage = Array.from(items).some((i) => i.type.startsWith("image/"));
+  if (!hasImage) return;
+  const el = document.activeElement;
+  const tag = el?.tagName;
+  // Never hijack pastes that target a text field — those carry text, not images.
+  if (tag === "INPUT" || tag === "TEXTAREA" || el?.isContentEditable) return;
+  const target = PASTE_ACTIVE || (PASTE_FIELDS.size === 1 ? [...PASTE_FIELDS][0] : null);
+  if (!target) return;
+  for (const item of items) {
+    if (item.type.startsWith("image/")) {
+      const file = item.getAsFile();
+      if (file) {
+        e.preventDefault();
+        target(file);
+        return;
+      }
+    }
+  }
+};
+const ensurePasteListener = () => {
+  if (PASTE_GLOBAL_ATTACHED) return;
+  PASTE_GLOBAL_ATTACHED = true;
+  window.addEventListener("paste", globalPasteHandler);
+};
 
 /**
  * Drop-in image upload control with live preview, replace, and remove.
@@ -27,6 +62,8 @@ export default function ImageUploadField({
   tips,
 }) {
   const inputRef = useRef(null);
+  const containerRef = useRef(null);
+  const handleFileRef = useRef(null);
   const [uploading, setUploading] = useState(false);
   const [error, setError] = useState("");
 
@@ -48,27 +85,34 @@ export default function ImageUploadField({
       if (inputRef.current) inputRef.current.value = "";
     }
   };
+  handleFileRef.current = handleFile;
+
+  // Register this instance so the shared window-level paste listener can route
+  // pasted images here (when focused) or skip it when another image field is
+  // the active paste target.
+  useEffect(() => {
+    const wrapper = (file) => handleFileRef.current(file);
+    const div = containerRef.current;
+    const onFocus = () => { PASTE_ACTIVE = wrapper; };
+    const onBlur = () => { if (PASTE_ACTIVE === wrapper) PASTE_ACTIVE = null; };
+    PASTE_FIELDS.add(wrapper);
+    ensurePasteListener();
+    div?.addEventListener("focusin", onFocus);
+    div?.addEventListener("focusout", onBlur);
+    return () => {
+      PASTE_FIELDS.delete(wrapper);
+      if (PASTE_ACTIVE === wrapper) PASTE_ACTIVE = null;
+      div?.removeEventListener("focusin", onFocus);
+      div?.removeEventListener("focusout", onBlur);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const onInputChange = (e) => handleFile(e.target.files?.[0]);
 
   const onDrop = (e) => {
     e.preventDefault();
     handleFile(e.dataTransfer.files?.[0]);
-  };
-
-  const onPaste = (e) => {
-    const items = e.clipboardData?.items;
-    if (!items) return;
-    for (const item of items) {
-      if (item.type.startsWith("image/")) {
-        const file = item.getAsFile();
-        if (file) {
-          e.preventDefault();
-          handleFile(file);
-          return;
-        }
-      }
-    }
   };
 
   return (
@@ -91,10 +135,10 @@ export default function ImageUploadField({
       {tips}
 
       <div
+        ref={containerRef}
         tabIndex={0}
         onDragOver={(e) => e.preventDefault()}
         onDrop={onDrop}
-        onPaste={onPaste}
         className={cn(
           "relative group border-2 border-dashed border-black/15 rounded-xl overflow-hidden transition-colors outline-none focus:ring-2 focus:ring-[#12ccf7]/40",
           uploading ? "bg-black/[0.02]" : "hover:border-[#12ccf7]/60 hover:bg-[#12ccf7]/[0.03]",
