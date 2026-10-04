@@ -12,7 +12,10 @@ export default function MobilizeEventsFeed({ search = "", locType = "all", state
     queryKey: ["mobilize-events"],
     queryFn: async () => {
       const res = await base44.functions.invoke("fetchMobilizeEvents", {});
-      return res.data;
+      // SDK invoke may return either an axios-like {data: payload} wrapper or the
+      // payload ({ok, events, sources}) directly depending on auth context. Unwrap
+      // safely so the feed always receives the normalized events object.
+      return res?.data ?? res;
     },
     staleTime: 1000 * 60 * 10,
   });
