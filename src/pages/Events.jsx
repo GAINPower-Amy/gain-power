@@ -39,6 +39,7 @@ export default function Events() {
   const [locType, setLocType] = useState("all");
   const [stateFilter, setStateFilter] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
+  const stateFilterState = stateFilter !== "all" ? US_STATES.find((s) => s.code === stateFilter) : null;
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ["all-events"],
@@ -137,11 +138,14 @@ export default function Events() {
 
       {viewMode === "list" && <p className="text-xs text-black/40 mb-4">{filtered.length} event{filtered.length !== 1 ? "s" : ""}</p>}
 
-      {!search && locType === "all" && stateFilter === "all" && (
-        <div className="mb-12">
-          <MobilizeEventsFeed />
-        </div>
-      )}
+      <div className="mb-12">
+        <MobilizeEventsFeed
+          search={search}
+          locType={locType}
+          stateCode={stateFilter}
+          stateName={stateFilterState?.name || ""}
+        />
+      </div>
 
       {isLoading ? (
         <div className="space-y-3">{Array(4).fill(0).map((_, i) => <div key={i} className="h-20 bg-black/[0.02] border border-black/8 rounded-xl animate-pulse" />)}</div>

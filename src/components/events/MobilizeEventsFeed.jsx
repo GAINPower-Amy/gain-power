@@ -7,7 +7,7 @@ import moment from "moment";
 // Pulls upcoming partner events (e.g. NDTC trainings) from Mobilize and shows
 // them as an external feed alongside GAIN's own events. Filtrable instances could
 // reuse this by passing organization_ids in the invoke payload.
-export default function MobilizeEventsFeed() {
+export default function MobilizeEventsFeed({ search = "", locType = "all", stateCode = "all", stateName = "" }) {
   const { data, isLoading } = useQuery({
     queryKey: ["mobilize-events"],
     queryFn: async () => {
@@ -17,7 +17,25 @@ export default function MobilizeEventsFeed() {
     staleTime: 1000 * 60 * 10,
   });
 
-  const events = data?.events || [];
+  let events = data?.events || [];
+
+  const q = search.trim().toLowerCase();
+  if (q) {
+    events = events.filter((ev) =>
+      (ev.title || "").toLowerCase().includes(q) ||
+      (ev.organizer || "").toLowerCase().includes(q) ||
+      (ev.location || "").toLowerCase().includes(q)
+    );
+  }
+  if (locType === "virtual") events = events.filter((ev) => ev.is_virtual);
+  else if (locType === "in_person") events = events.filter((ev) => !ev.is_virtual);
+  if (stateCode !== "all" && stateName) {
+    const needles = [stateCode.toLowerCase(), stateName.toLowerCase()];
+    events = events.filter((ev) => {
+      const loc = (ev.location || "").toLowerCase();
+      return needles.some((n) => loc.includes(n));
+    });
+  }
 
   if (isLoading) {
     return (
