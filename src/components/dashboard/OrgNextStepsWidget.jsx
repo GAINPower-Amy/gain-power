@@ -70,7 +70,7 @@ export default function OrgNextStepsWidget({ myOrgs = [], allOrgs = [], allMembe
               <p className="text-sm text-black/50">No talent recommendations right now.</p>
             )}
           </div>
-          <Link to={createPageUrl("DirectoryConsultants")} className="text-xs text-[#144fd9] hover:underline mt-2 inline-block font-medium">Browse more professionals →</Link>
+          <Link to="/people" className="text-xs text-[#144fd9] hover:underline mt-2 inline-block font-medium">Browse more professionals →</Link>
         </div>
 
           {/* Recommended Resources */}
