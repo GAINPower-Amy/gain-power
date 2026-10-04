@@ -241,9 +241,9 @@ async function handleSearch(base44: any, body: any) {
   //  - exclude members who blocked the viewer's org                  (rule #2)
   const q: Record<string, any> = {
     status: 'approved',
-    // talent_pool_visibility: { $in: ['named', 'anonymous'] },
-    // user_email: { $ne: viewerEmail },
-    // talent_pool_blocked_org_ids: { $ne: viewerOrgId },
+    talent_pool_visibility: { $in: ['named', 'anonymous'] },
+    user_email: { $ne: viewerEmail },
+    talent_pool_blocked_org_ids: { $ne: viewerOrgId },
   };
   if (location) q.location = { $regex: escapeRegex(location), $options: 'i' };
   if (query) {
@@ -271,18 +271,15 @@ async function handleSearch(base44: any, body: any) {
     page = await base44.asServiceRole.entities.MemberProfile.filter(q, options);
   } catch (e) {
     console.error('gainPartnerProfile search error', (e as Error)?.message);
-    // Fail soft: empty results, HTTP 200. (_err is temporary diagnostics.)
-    return Response.json({ ok: true, results: [], next_cursor: null, _err: (e as Error)?.message });
+    // Fail soft: empty results, HTTP 200.
+    return Response.json({ ok: true, results: [], next_cursor: null });
   }
 
-  const items = Array.isArray(page?.items) ? page.items : [];
-  const hasNext = !!page?.has_more && !!page?.next_cursor;
-
-  // (_dbg is temporary diagnostics.)
-  const _dbg = {
-    items_in: items.length,
-    first: items[0] ? { gain_id: items[0].gain_id, vis: items[0].talent_pool_visibility, email: items[0].user_email } : null,
-  };
+  // The SDK may return either a page object {items, next_cursor, has_more} or a
+  // plain array depending on runtime; handle both.
+  const items = Array.isArray(page) ? page : (Array.isArray(page?.items) ? page.items : []);
+  const nextCursor = (!Array.isArray(page) && page?.next_cursor) ? page.next_cursor : null;
+  const hasNext = !Array.isArray(page) ? !!page?.has_more && !!page?.next_cursor : false;
 
   const results: any[] = [];
   for (const p of items) {
@@ -315,7 +312,6 @@ async function handleSearch(base44: any, body: any) {
   return Response.json({
     ok: true,
     results,
-    next_cursor: hasNext ? page.next_cursor : null,
-    _dbg,
+    next_cursor: hasNext ? nextCursor : null,
   });
 }
