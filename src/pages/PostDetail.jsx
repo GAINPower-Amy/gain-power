@@ -17,6 +17,7 @@ export default function PostDetail() {
   const urlParams = new URLSearchParams(window.location.search);
   const postId = paramId || urlParams.get("id");
   const postSlug = urlParams.get("slug");
+  const postType = urlParams.get("type"); // "member" → fetch from MemberPost
   const [currentUser, setCurrentUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
 
@@ -30,8 +31,14 @@ export default function PostDetail() {
   }, []);
 
   const { data: post, isLoading } = useQuery({
-    queryKey: ["post", postId || postSlug],
+    queryKey: ["post", postId || postSlug, postType],
     queryFn: async () => {
+      // Member posts are a separate entity (MemberPost) not in the public-content
+      // whitelist, so we go through the authenticated SDK (home feed requires login).
+      if (postType === "member" && postId) {
+        const r = await base44.entities.MemberPost.filter({ id: postId });
+        return r[0];
+      }
       const filter = postSlug ? { slug: postSlug } : null;
       // Public pipe first — works for logged-out visitors (published posts only)
       let r = filter ? await publicList("Post", filter) : [];
@@ -59,10 +66,10 @@ export default function PostDetail() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <PageMeta
-        title={`${post.title}${post.org_name ? ` — ${post.org_name}` : ""}`}
+        title={`${post.title || post.author_name}${post.org_name ? ` — ${post.org_name}` : ""}`}
         description={post.body ? post.body.replace(/[#*>\-`]/g, "").slice(0, 200) : "Read on GAIN Power."}
         image={post.share_image || post.featured_image}
-        imageAlt={post.share_image_alt || post.title}
+        imageAlt={post.share_image_alt || post.title || post.author_name}
       />
       <Link to={createPageUrl("Posts")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Posts
@@ -74,7 +81,7 @@ export default function PostDetail() {
         </div>
       )}
 
-      <h1 className="text-2xl md:text-3xl font-bold leading-tight">{post.title}</h1>
+      <h1 className="text-2xl md:text-3xl font-bold leading-tight">{post.title || post.author_name}</h1>
 
       <div className="flex items-center justify-between gap-4 mt-4 flex-wrap text-sm text-black/40">
         <div className="flex items-center gap-4 flex-wrap">

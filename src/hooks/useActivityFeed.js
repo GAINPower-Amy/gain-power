@@ -124,7 +124,7 @@ export function useActivityFeed(user) {
       ...e, _type: "event", _date: e.created_date,
       _title: e.title, _body: stripHtml(e.description)?.slice(0, 200),
       _org: e.org_name, _avatar: e.cover_image,
-      _link: `/EventDetail?id=${e.id}`,
+      _link: `/event/${e.id}`,
       _priority: followedOrgIds.has(e.org_id) ? 3 : 2,
       _rich: !!e.cover_image,
     }));
@@ -133,7 +133,7 @@ export function useActivityFeed(user) {
       ...p, _type: "post", _date: p.published_at || p.created_date,
       _title: p.author_name, _body: p.body?.slice(0, 240),
       _avatar: p.author_headshot,
-      _link: `/PostDetail?id=${p.id}&type=member`,
+      _link: `/post/${p.id}?type=member`,
       _priority: 1, _rich: !!p.author_headshot,
     }));
 
@@ -141,7 +141,7 @@ export function useActivityFeed(user) {
       ...p, _type: "org_post", _date: p.published_at || p.created_date,
       _title: p.title, _body: stripHtml(p.excerpt || p.body)?.slice(0, 200),
       _org: p.org_name, _avatar: p.cover_image,
-      _link: `/PostDetail?id=${p.id}`,
+      _link: `/post/${p.id}`,
       _priority: followedOrgIds.has(p.org_id) ? 3 : 2,
       _rich: !!p.cover_image,
     }));
