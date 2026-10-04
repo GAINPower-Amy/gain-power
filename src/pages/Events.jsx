@@ -12,11 +12,32 @@ import EventCard from "../components/shared/EventCard";
 import MobilizeEventsFeed from "@/components/events/MobilizeEventsFeed";
 import { publicList } from "@/lib/publicContent";
 
+const US_STATES = [
+  { code: "AL", name: "Alabama" }, { code: "AK", name: "Alaska" }, { code: "AZ", name: "Arizona" },
+  { code: "AR", name: "Arkansas" }, { code: "CA", name: "California" }, { code: "CO", name: "Colorado" },
+  { code: "CT", name: "Connecticut" }, { code: "DE", name: "Delaware" }, { code: "DC", name: "District of Columbia" },
+  { code: "FL", name: "Florida" }, { code: "GA", name: "Georgia" }, { code: "HI", name: "Hawaii" },
+  { code: "ID", name: "Idaho" }, { code: "IL", name: "Illinois" }, { code: "IN", name: "Indiana" },
+  { code: "IA", name: "Iowa" }, { code: "KS", name: "Kansas" }, { code: "KY", name: "Kentucky" },
+  { code: "LA", name: "Louisiana" }, { code: "ME", name: "Maine" }, { code: "MD", name: "Maryland" },
+  { code: "MA", name: "Massachusetts" }, { code: "MI", name: "Michigan" }, { code: "MN", name: "Minnesota" },
+  { code: "MS", name: "Mississippi" }, { code: "MO", name: "Missouri" }, { code: "MT", name: "Montana" },
+  { code: "NE", name: "Nebraska" }, { code: "NV", name: "Nevada" }, { code: "NH", name: "New Hampshire" },
+  { code: "NJ", name: "New Jersey" }, { code: "NM", name: "New Mexico" }, { code: "NY", name: "New York" },
+  { code: "NC", name: "North Carolina" }, { code: "ND", name: "North Dakota" }, { code: "OH", name: "Ohio" },
+  { code: "OK", name: "Oklahoma" }, { code: "OR", name: "Oregon" }, { code: "PA", name: "Pennsylvania" },
+  { code: "RI", name: "Rhode Island" }, { code: "SC", name: "South Carolina" }, { code: "SD", name: "South Dakota" },
+  { code: "TN", name: "Tennessee" }, { code: "TX", name: "Texas" }, { code: "UT", name: "Utah" },
+  { code: "VT", name: "Vermont" }, { code: "VA", name: "Virginia" }, { code: "WA", name: "Washington" },
+  { code: "WV", name: "West Virginia" }, { code: "WI", name: "Wisconsin" }, { code: "WY", name: "Wyoming" },
+];
+
 export default function Events() {
   const { user } = useAuth();
   const [viewMode, setViewMode] = useState("list");
   const [search, setSearch] = useState("");
   const [locType, setLocType] = useState("all");
+  const [stateFilter, setStateFilter] = useState("all");
   const [showFilters, setShowFilters] = useState(false);
 
   const { data: events = [], isLoading } = useQuery({
@@ -31,9 +52,17 @@ export default function Events() {
       result = result.filter((e) => e.title?.toLowerCase().includes(q) || e.org_name?.toLowerCase().includes(q) || e.location?.toLowerCase().includes(q));
     }
     if (locType !== "all") result = result.filter((e) => e.event_type === locType);
+    if (stateFilter !== "all") {
+      const st = US_STATES.find((s) => s.code === stateFilter);
+      const needles = st ? [st.code.toLowerCase(), st.name.toLowerCase()] : [];
+      result = result.filter((e) => {
+        const loc = (e.location || "").toLowerCase();
+        return needles.some((n) => loc.includes(n));
+      });
+    }
     result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
     return result;
-  }, [events, search, locType]);
+  }, [events, search, locType, stateFilter]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -72,17 +101,31 @@ export default function Events() {
       </div>
 
       {showFilters && (
-        <div className="border border-black/10 rounded-xl p-5 mb-6">
-          <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Format</label>
-          <Select value={locType} onValueChange={setLocType}>
-            <SelectTrigger className="mt-2 w-40 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
-            <SelectContent>
-              <SelectItem value="all">All</SelectItem>
-              <SelectItem value="virtual">Virtual</SelectItem>
-              <SelectItem value="in_person">In-Person</SelectItem>
-              <SelectItem value="hybrid">Hybrid</SelectItem>
-            </SelectContent>
-          </Select>
+        <div className="border border-black/10 rounded-xl p-5 mb-6 flex flex-wrap gap-8">
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Format</label>
+            <Select value={locType} onValueChange={setLocType}>
+              <SelectTrigger className="mt-2 w-40 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All</SelectItem>
+                <SelectItem value="virtual">Virtual</SelectItem>
+                <SelectItem value="in_person">In-Person</SelectItem>
+                <SelectItem value="hybrid">Hybrid</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">State</label>
+            <Select value={stateFilter} onValueChange={setStateFilter}>
+              <SelectTrigger className="mt-2 w-48 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All states</SelectItem>
+                {US_STATES.map((s) => (
+                  <SelectItem key={s.code} value={s.code}>{s.name}</SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
         </div>
       )}
 
@@ -94,7 +137,7 @@ export default function Events() {
 
       {viewMode === "list" && <p className="text-xs text-black/40 mb-4">{filtered.length} event{filtered.length !== 1 ? "s" : ""}</p>}
 
-      {!search && (
+      {!search && locType === "all" && stateFilter === "all" && (
         <div className="mb-12">
           <MobilizeEventsFeed />
         </div>
