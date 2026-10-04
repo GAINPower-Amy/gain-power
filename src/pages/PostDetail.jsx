@@ -85,11 +85,30 @@ export default function PostDetail() {
         <ArrowLeft className="w-4 h-4" /> Back to Posts
       </Link>
 
-      {post.featured_image && (
-        <div className="rounded-2xl overflow-hidden mb-8">
-          <img src={post.featured_image} alt={post.title} className="w-full h-auto" />
-        </div>
-      )}
+      {post.featured_image && (() => {
+        const mt = getMediaType(post.featured_image);
+        return (
+          <div className="rounded-2xl overflow-hidden mb-8 bg-black/5">
+            {mt === "video" ? (
+              <video src={post.featured_image} controls className="w-full h-auto" />
+            ) : mt === "document" ? (
+              <div className="flex items-center gap-3 p-4">
+                <FileText className="w-8 h-8 text-black/50 shrink-0" />
+                <a
+                  href={post.featured_image}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm text-[#144fd9] underline truncate"
+                >
+                  {post.featured_image.split("/").pop() || "View document"}
+                </a>
+              </div>
+            ) : (
+              <img src={post.featured_image} alt={post.title} className="w-full h-auto" />
+            )}
+          </div>
+        );
+      })()}
 
       <h1 className="text-2xl md:text-3xl font-bold leading-tight">{post.title || post.author_name}</h1>
 
@@ -149,7 +168,12 @@ export default function PostDetail() {
         />
       </div>
       {canEdit && (
-        <PostEditDialog post={post} open={showEdit} onOpenChange={setShowEdit} />
+        <PostEditDialog
+          post={post}
+          open={showEdit}
+          onOpenChange={setShowEdit}
+          onDeleted={() => navigate(createPageUrl("Posts"))}
+        />
       )}
     </div>
   );
