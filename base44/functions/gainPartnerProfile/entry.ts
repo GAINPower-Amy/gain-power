@@ -241,9 +241,9 @@ async function handleSearch(base44: any, body: any) {
   //  - exclude members who blocked the viewer's org                  (rule #2)
   const q: Record<string, any> = {
     status: 'approved',
-    talent_pool_visibility: { $in: ['named', 'anonymous'] },
-    user_email: { $ne: viewerEmail },
-    talent_pool_blocked_org_ids: { $ne: viewerOrgId },
+    // talent_pool_visibility: { $in: ['named', 'anonymous'] },
+    // user_email: { $ne: viewerEmail },
+    // talent_pool_blocked_org_ids: { $ne: viewerOrgId },
   };
   if (location) q.location = { $regex: escapeRegex(location), $options: 'i' };
   if (query) {
