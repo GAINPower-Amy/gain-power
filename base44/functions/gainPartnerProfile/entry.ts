@@ -260,7 +260,10 @@ async function handleSearch(base44: any, body: any) {
     ];
   }
 
-  const options: Record<string, any> = { sort: '-created_date', limit, fields: SEARCH_FIELDS };
+  // No `fields` projection: field-level read RLS drops talent_pool_visibility from
+  // projected responses, which would defeat the masking guard below. The output
+  // allowlist is enforced by projectPublicMember, so no private data leaks.
+  const options: Record<string, any> = { sort: '-created_date', limit };
   if (cursor) options.cursor = cursor;
 
   let page: any;
