@@ -288,7 +288,7 @@ export default function Join() {
         <Heart className="w-8 h-8 mx-auto text-[#eb00b0]" />
         <h2 className="text-xl font-bold mt-4">Support Our Mission</h2>
         <p className="text-white/50 text-sm mt-2 max-w-md mx-auto">
-          GAINPower is a nonprofit organization. Your donation helps us strengthen democratic infrastructure and connect the pro-democracy movement.
+          GAIN Power is not a nonprofit, but you can still support our work. Your donation helps us strengthen democratic infrastructure and connect the pro-democracy movement.
         </p>
         <Button asChild className="bg-white text-black hover:bg-white/90 rounded-full px-8 mt-6">
           <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer">Donate</a>
