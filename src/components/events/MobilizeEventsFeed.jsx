@@ -36,7 +36,7 @@ export default function MobilizeEventsFeed() {
   return (
     <div>
       <div className="flex items-center justify-between mb-1">
-        <h2 className="text-lg font-bold tracking-tight">Partner Trainings &amp; Events</h2>
+        <h2 className="text-lg font-bold tracking-tight">Partner Events &amp; Actions</h2>
         {sourceNames && (
           <span className="text-[10px] font-semibold uppercase tracking-wider text-black/40">
             Via Mobilize · {sourceNames}
@@ -44,7 +44,7 @@ export default function MobilizeEventsFeed() {
         )}
       </div>
       <p className="text-sm text-black/50 mb-5">
-        Upcoming trainings and events from partner organizations. Registration opens on Mobilize.
+        Upcoming trainings, actions, and events from partner organizations. Registration opens on Mobilize.
       </p>
       <div className="space-y-3">
         {events.map((ev) => {

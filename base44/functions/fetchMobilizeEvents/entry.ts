@@ -5,8 +5,17 @@
 
 const MOBILIZE_API = "https://api.mobilize.us/v1";
 
-// NDTC's Mobilize organization id (https://www.mobilize.us/ndtc/ -> org_ids=4074)
-const DEFAULT_ORGS = [{ id: 4074, name: "NDTC" }];
+// Default partner feeds. NDTC = https://www.mobilize.us/ndtc/ (org 4074).
+// Arena's page (https://www.mobilize.us/arena/) aggregates Arena (51) plus its
+// promoted orgs: Voters of Tomorrow (3183), Vote Save America PAC (206),
+// Run for Something (942) — fetch each to reproduce what's shown on the page.
+const DEFAULT_ORGS = [
+  { id: 4074, name: "NDTC" },
+  { id: 51, name: "Arena" },
+  { id: 3183, name: "Voters of Tomorrow" },
+  { id: 206, name: "Vote Save America PAC" },
+  { id: 942, name: "Run for Something" },
+];
 
 function tsToIso(ts: any): string | null {
   if (ts == null) return null;
@@ -57,7 +66,6 @@ function normalizeEvent(ev: any, orgName: string) {
     event_type: ev?.event_type || null,
     organizer,
     source: "Mobilize",
-    source_url: "https://www.mobilize.us/ndtc/",
   };
 }
 
