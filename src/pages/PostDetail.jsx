@@ -139,7 +139,15 @@ export default function PostDetail() {
 
       {post.tags?.length > 0 && (
         <div className="flex flex-wrap gap-2 mt-4">
-          {post.tags.map((t) => <span key={t} className="text-xs bg-black/5 px-2.5 py-1 rounded-full">{t}</span>)}
+          {post.tags.map((t) => (
+            <Link
+              key={t}
+              to={`/Posts?tag=${encodeURIComponent(t)}`}
+              className="text-xs text-[#144fd9] hover:text-[#0f3fb8] hover:underline font-medium"
+            >
+              #{t}
+            </Link>
+          ))}
         </div>
       )}
 

@@ -196,12 +196,12 @@ export default function PostEditDialog({ post, open, onOpenChange, onDeleted }) 
           </div>
 
           <div>
-            <label className="text-sm font-medium text-black/70">Tags (comma-separated)</label>
+            <label className="text-sm font-medium text-black/70">Hashtags (comma-separated)</label>
             <input
               className="w-full mt-1.5 p-2.5 border border-black/10 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#12ccf7]"
               value={tagsStr}
               onChange={(e) => setTagsStr(e.target.value)}
-              placeholder="organizing, campaigns, progress"
+              placeholder="#organizing, #campaigns, #progress"
             />
           </div>
         </div>
