@@ -1,4 +1,4 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 
 // Server-to-server endpoint for the GAIN Power ATS (TalentFlow).
 // Lookup/grant/revoke: consent-gated projection of a single member's public profile.
