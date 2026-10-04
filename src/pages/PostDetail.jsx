@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, Clock, Building2, FileText } from "lucide-react";
 import moment from "moment";
@@ -12,12 +12,13 @@ import CommentsThread from "../components/feed/CommentsThread";
 import ShareButton from "../components/shared/ShareButton";
 import PostReactions from "../components/posts/PostReactions";
 import LinkPreview from "../components/posts/LinkPreview";
-import PostEditDialog from "../components/posts/PostEditDialog";
+import PostEditDialog, { getMediaType } from "../components/posts/PostEditDialog";
 import { publicList } from "@/lib/publicContent";
 import { Pencil } from "lucide-react";
 
 export default function PostDetail() {
   const { id: paramId } = useParams();
+  const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const postId = paramId || urlParams.get("id");
   const postSlug = urlParams.get("slug");
