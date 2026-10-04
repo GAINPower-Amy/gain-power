@@ -1,17 +1,34 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 // Server-to-server endpoint for the GAIN Power ATS (TalentFlow).
-// Returns an explicit, consent-gated projection of a member's public profile.
-// Never returns email, phone, resume, bio, employer, values_*, CRM, or admin fields.
+// Lookup/grant/revoke: consent-gated projection of a single member's public profile.
+// Search: live directory search enforcing member-side visibility, employer blocks,
+// and self-exclusion. Never returns email, phone, resume, applications, scores,
+// employer notes, or any private data.
 
 const APP_KEY = 'gainpower_ats';
 const CONSENT_VERSION = '2026-10-partner-v1';
+const SEARCH_RATE_LIMIT_PER_MIN = 60;
 
 const SCOPE_FIELDS: Record<string, string[]> = {
   basic_identity: ['full_name', 'headshot'],
   professional_profile: ['current_title', 'location', 'experience_level', 'open_to_work', 'linkedin_url', 'slug'],
   skills: ['skills', 'political_skills'],
 };
+
+const AVAILABILITY_VALUES = ['available_now', 'available_next_cycle', 'open_to_right_opportunity', 'not_available'];
+
+// Fields surfaced to the ATS via search. Strict allowlist — no contact info,
+// no resume, no CRM/admin fields. The talent_pool_* fields are member-controlled
+// public directory fields.
+const SEARCH_FIELDS = [
+  'gain_id', 'full_name', 'headshot', 'current_title', 'location',
+  'skills', 'political_skills', 'expertise_tags', 'interest_tags',
+  'experience_level', 'open_to_work',
+  'talent_pool_visibility', 'talent_pool_availability', 'talent_pool_blocked_org_ids',
+  'talent_pool_experience_years', 'talent_pool_summary', 'talent_pool_connection_note',
+  'user_email',
+];
 
 function safeEqual(a: string, b: string) {
   if (!a || !b || a.length !== b.length) return false;
@@ -21,6 +38,34 @@ function safeEqual(a: string, b: string) {
 }
 
 const normEmail = (v: unknown) => String(v || '').trim().toLowerCase().slice(0, 254);
+
+function escapeRegex(s: string) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+// Best-effort in-memory rate limiter (per app key, fixed 60s window). Serverless
+// instances are ephemeral, so this is a soft cap — the partner secret is the
+// real gate. Returns true when over the limit.
+const searchHits = new Map<string, { count: number; resetAt: number }>();
+function searchRateLimited(key: string) {
+  const now = Date.now();
+  const entry = searchHits.get(key);
+  if (!entry || now > entry.resetAt) {
+    searchHits.set(key, { count: 1, resetAt: now + 60_000 });
+    return false;
+  }
+  entry.count += 1;
+  return entry.count > SEARCH_RATE_LIMIT_PER_MIN;
+}
+
+// Derive the availability value surfaced to the ATS. Prefers the dedicated
+// member-controlled field; falls back to the existing `open_to_work` signal so
+// members who never set the dedicated field are still discoverable.
+function deriveAvailability(p: Record<string, any>): string | null {
+  if (p.talent_pool_availability) return p.talent_pool_availability;
+  if (p.open_to_work === true) return 'open_to_right_opportunity';
+  return null;
+}
 
 export default async function (req: Request) {
   try {
@@ -35,15 +80,27 @@ export default async function (req: Request) {
     const base44 = createClientFromRequest(req);
     const body = await req.json().catch(() => ({}));
     const action = String(body?.action || '');
-    const email = normEmail(body?.email);
-    if (!['lookup', 'grant', 'revoke'].includes(action) || !email) {
-      return Response.json({ error: 'Invalid request' }, { status: 400 });
-    }
 
     const apps = await base44.asServiceRole.entities.GAINConnectedApp.filter({ app_key: APP_KEY }, null, 1);
     const app = apps[0];
     if (!app || !['pilot', 'active'].includes(app.status)) {
       return Response.json({ error: 'Partner app not enabled' }, { status: 403 });
+    }
+
+    // Search is an independent action — no per-member consent, no email required.
+    if (action === 'search') {
+      if (searchRateLimited(APP_KEY)) {
+        return Response.json(
+          { error: 'Rate limit exceeded' },
+          { status: 429, headers: { 'Retry-After': '60' } },
+        );
+      }
+      return await handleSearch(base44, body);
+    }
+
+    const email = normEmail(body?.email);
+    if (!['lookup', 'grant', 'revoke'].includes(action) || !email) {
+      return Response.json({ error: 'Invalid request' }, { status: 400 });
     }
     const allowedScopes: string[] = Array.isArray(app.allowed_scopes) ? app.allowed_scopes : [];
 
@@ -91,4 +148,120 @@ export default async function (req: Request) {
     console.error('gainPartnerProfile error', (error as Error)?.message);
     return Response.json({ error: 'Internal error' }, { status: 500 });
   }
+}
+
+// ---- Search -------------------------------------------------------------
+
+async function handleSearch(base44: any, body: any) {
+  const viewer = body?.viewer && typeof body.viewer === 'object' ? body.viewer : null;
+  const viewerEmail = viewer && typeof viewer.viewer_email === 'string' ? normEmail(viewer.viewer_email) : '';
+  const viewerOrgId = viewer && typeof viewer.gain_org_id === 'string' ? String(viewer.gain_org_id).trim() : '';
+  if (!viewerEmail || !viewerOrgId) {
+    return Response.json({ error: 'viewer.viewer_email and viewer.gain_org_id are required' }, { status: 400 });
+  }
+
+  const query = typeof body?.query === 'string' ? body.query.trim() : '';
+  const skillsReq: string[] = Array.isArray(body?.skills)
+    ? body.skills.map((s: unknown) => String(s).trim().toLowerCase()).filter(Boolean)
+    : [];
+  const location = typeof body?.location === 'string' ? body.location.trim() : '';
+  const availability = typeof body?.availability === 'string' ? body.availability : '';
+  if (availability && !AVAILABILITY_VALUES.includes(availability)) {
+    return Response.json({ error: 'Invalid availability' }, { status: 400 });
+  }
+
+  let limit = Number(body?.limit);
+  if (!Number.isFinite(limit) || limit < 1) limit = 50;
+  if (limit > 100) limit = 100;
+  const cursor = typeof body?.cursor === 'string' && body.cursor ? body.cursor : undefined;
+
+  // DB query enforces the hard server-side rules:
+  //  - only approved, talent-pool-visible members (named|anonymous)  (rule #1)
+  //  - exclude the viewer themself by email                          (rule #3)
+  //  - exclude members who blocked the viewer's org                  (rule #2)
+  const q: Record<string, any> = {
+    status: 'approved',
+    talent_pool_visibility: { $in: ['named', 'anonymous'] },
+    user_email: { $ne: viewerEmail },
+    talent_pool_blocked_org_ids: { $ne: viewerOrgId },
+  };
+  if (location) q.location = { $regex: escapeRegex(location), $options: 'i' };
+  if (query) {
+    const rx = { $regex: escapeRegex(query), $options: 'i' };
+    // Free text matched against name, title, skills, expertise, and the member-controlled summary.
+    q.$or = [
+      { full_name: rx },
+      { current_title: rx },
+      { skills: rx },
+      { political_skills: rx },
+      { expertise_tags: rx },
+      { interest_tags: rx },
+      { talent_pool_summary: rx },
+    ];
+  }
+
+  const options: Record<string, any> = { sort: '-created_date', limit, fields: SEARCH_FIELDS };
+  if (cursor) options.cursor = cursor;
+
+  let page: any;
+  try {
+    page = await base44.asServiceRole.entities.MemberProfile.filter(q, options);
+  } catch (e) {
+    console.error('gainPartnerProfile search error', (e as Error)?.message);
+    // Fail soft: empty results, HTTP 200.
+    return Response.json({ results: [], next_cursor: null });
+  }
+
+  const items = Array.isArray(page?.items) ? page.items : [];
+  const hasNext = !!page?.has_more && !!page?.next_cursor;
+
+  const results: any[] = [];
+  for (const p of items) {
+    // Defense-in-depth re-verification of the three rules.
+    const vis = p.talent_pool_visibility;
+    if (vis !== 'named' && vis !== 'anonymous') continue;
+    if (normEmail(p.user_email) === viewerEmail) continue;
+    const blocked: string[] = Array.isArray(p.talent_pool_blocked_org_ids)
+      ? p.talent_pool_blocked_org_ids.map(String)
+      : [];
+    if (blocked.includes(viewerOrgId)) continue;
+
+    // Availability filter — derived value (dedicated field OR open_to_work).
+    const avail = deriveAvailability(p);
+    if (availability && avail !== availability) continue;
+
+    // Skills filter — member must have ALL requested skills (combined fields).
+    if (skillsReq.length) {
+      const combined: string[] = []
+        .concat(p.skills || [], p.political_skills || [], p.expertise_tags || [], p.interest_tags || [])
+        .map((s: any) => String(s).toLowerCase());
+      if (!skillsReq.every((s) => combined.includes(s))) continue;
+    }
+
+    const anonymous = vis === 'anonymous';
+    const mergedSkills: string[] = Array.from(
+      new Set([].concat(p.skills || [], p.political_skills || []).map((s: any) => String(s)).filter(Boolean)),
+    );
+
+    // Strict field allowlist. Anonymous members never receive a name or avatar.
+    results.push({
+      gain_id: p.gain_id || null,
+      visibility: vis,
+      display_name: anonymous ? null : (p.full_name || null),
+      headline: p.current_title || null,
+      location: p.location || null,
+      skills: anonymous ? mergedSkills : mergedSkills,
+      experience_years: typeof p.talent_pool_experience_years === 'number' ? p.talent_pool_experience_years : null,
+      experience_summary: p.talent_pool_summary || null,
+      availability: avail,
+      avatar_url: anonymous ? null : (p.headshot || null),
+      connection_note: p.talent_pool_connection_note || null,
+    });
+    if (results.length >= limit) break;
+  }
+
+  return Response.json({
+    results,
+    next_cursor: hasNext ? page.next_cursor : null,
+  });
 }
