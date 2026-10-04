@@ -5,7 +5,6 @@ import DailyPrompt from "@/components/feed/DailyPrompt";
 import RecommendedForYou from "@/components/feed/RecommendedForYou";
 import PromotedFeedCard from "@/components/feed/PromotedFeedCard";
 import { BiteCard, TickerItem } from "@/components/feed/FeedCards";
-import FeaturedRail from "@/components/feed/FeaturedRail";
 import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
 import { Link } from "react-router-dom";
@@ -41,11 +40,11 @@ export default function HomeDashboard() {
     queryClient,
   } = useActivityFeed(user);
 
-  // Featured (hero + picks) go to the right rail; center keeps the scan + stream.
-  const railHero = filtered[0];
-  const railFeatures = filtered.slice(1, 5);
-  const ticker = filtered.slice(5, 11);
-  const moreCards = filtered.slice(11, 17);
+  // Jobs have their own dedicated rail (Open Jobs), so the center column
+  // shows community activity only — no overlap between the three sections.
+  const centerItems = filtered.filter((i) => i._type !== "job");
+  const ticker = centerItems.slice(0, 6);
+  const moreCards = centerItems.slice(6, 12);
 
   if (!user) {
     return (
