@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import EventCard from "../components/shared/EventCard";
 import MobilizeEventsFeed from "@/components/events/MobilizeEventsFeed";
+import PromotedEventsSection from "@/components/events/PromotedEventsSection";
 import { publicList } from "@/lib/publicContent";
 
 const US_STATES = [
@@ -88,6 +89,8 @@ export default function Events() {
       </div>
 
       {user && <PendingEventsSection />}
+
+      <PromotedEventsSection />
 
       <div className="flex flex-col sm:flex-row gap-3 mb-6">
         <div className="relative flex-1">

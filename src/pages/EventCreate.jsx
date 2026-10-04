@@ -27,6 +27,7 @@ export default function EventCreate() {
     virtual_link: "",
     registration_url: "",
     featured_image: "",
+    promoted: false,
   });
 
   const handleChange = (field, value) => setForm((f) => ({ ...f, [field]: value }));
@@ -57,6 +58,7 @@ export default function EventCreate() {
         slug: generateSlug(form.title),
         timezone: "America/New_York",
         status: isAdmin ? "published" : "pending_approval",
+        promoted: isAdmin && form.promoted ? true : false,
       };
       await base44.entities.Event.create(eventData);
       toast({
@@ -167,6 +169,21 @@ export default function EventCreate() {
 
         {form.featured_image && (
           <img src={form.featured_image} alt="Preview" className="w-full h-48 object-cover rounded-xl border border-black/10" onError={(e) => { e.target.style.display = "none"; }} />
+        )}
+
+        {user?.role === "admin" && (
+          <label className="flex items-center gap-3 p-4 border border-black/10 rounded-xl bg-[#12ccf7]/5 cursor-pointer">
+            <input
+              type="checkbox"
+              checked={form.promoted}
+              onChange={(e) => handleChange("promoted", e.target.checked)}
+              className="w-4 h-4 accent-[#12ccf7]"
+            />
+            <div>
+              <span className="text-sm font-semibold">Promote this event</span>
+              <p className="text-xs text-black/50">Featured events appear in the Promoted Events rail at the top of the Events page.</p>
+            </div>
+          </label>
         )}
 
         <div className="flex items-center gap-3 pt-2">
