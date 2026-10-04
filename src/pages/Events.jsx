@@ -141,15 +141,6 @@ export default function Events() {
 
       {viewMode === "list" && <p className="text-xs text-black/40 mb-4">{filtered.length} event{filtered.length !== 1 ? "s" : ""}</p>}
 
-      <div className="mb-12">
-        <MobilizeEventsFeed
-          search={search}
-          locType={locType}
-          stateCode={stateFilter}
-          stateName={stateFilterState?.name || ""}
-        />
-      </div>
-
       {isLoading ? (
         <div className="space-y-3">{Array(4).fill(0).map((_, i) => <div key={i} className="h-20 bg-black/[0.02] border border-black/8 rounded-xl animate-pulse" />)}</div>
       ) : filtered.length === 0 ? (
@@ -158,6 +149,15 @@ export default function Events() {
         <div className="space-y-3">{filtered.map((ev) => <EventCard key={ev.id} event={ev} />)}</div>
       ) : null
       }
+
+      <div className="mt-12">
+        <MobilizeEventsFeed
+          search={search}
+          locType={locType}
+          stateCode={stateFilter}
+          stateName={stateFilterState?.name || ""}
+        />
+      </div>
     </div>
   );
 }

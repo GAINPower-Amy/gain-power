@@ -9,15 +9,22 @@ export default function PromotedEventsSection() {
   const { data: promoted = [], isLoading } = useQuery({
     queryKey: ["promoted-events"],
     queryFn: async () => {
+      // Surface GAIN's OWN upcoming events (not partner/Mobilize events),
+      // promoted ones first, so they stay front and center for everyone.
       const res = await base44.entities.Event.filter(
-        { status: "published", promoted: true },
-        { sort: "start_time", limit: 12 }
+        { status: "published" },
+        { sort: "start_time", limit: 24 }
       );
       const rows = Array.isArray(res) ? res : res?.items || [];
       const now = new Date();
       return rows
         .filter((e) => new Date(e.end_time || e.start_time) >= now)
-        .sort((a, b) => new Date(a.start_time) - new Date(b.start_time));
+        .sort(
+          (a, b) =>
+            (b.promoted ? 1 : 0) - (a.promoted ? 1 : 0) ||
+            new Date(a.start_time) - new Date(b.start_time)
+        )
+        .slice(0, 8);
     },
     staleTime: 1000 * 60 * 5,
   });
@@ -62,9 +69,11 @@ export default function PromotedEventsSection() {
                     <CalendarDays className="w-10 h-10 text-black/15" />
                   </div>
                 )}
-                <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-[#12ccf7] text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
-                  <Sparkles className="w-3 h-3" /> Promoted
-                </span>
+                {ev.promoted && (
+                  <span className="absolute top-3 left-3 inline-flex items-center gap-1 bg-[#12ccf7] text-black text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">
+                    <Sparkles className="w-3 h-3" /> Promoted
+                  </span>
+                )}
               </div>
               <div className="p-4">
                 <div className="text-[11px] font-semibold text-[#12ccf7] uppercase tracking-wider mb-1">
