@@ -10,7 +10,11 @@ import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import PageMeta from "../components/shared/PageMeta";
 import CommentsThread from "../components/feed/CommentsThread";
 import ShareButton from "../components/shared/ShareButton";
+import PostReactions from "../components/posts/PostReactions";
+import LinkPreview from "../components/posts/LinkPreview";
+import PostEditDialog from "../components/posts/PostEditDialog";
 import { publicList } from "@/lib/publicContent";
+import { Pencil } from "lucide-react";
 
 export default function PostDetail() {
   const { id: paramId } = useParams();
@@ -20,6 +24,9 @@ export default function PostDetail() {
   const postType = urlParams.get("type"); // "member" → fetch from MemberPost
   const [currentUser, setCurrentUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
+  const [showEdit, setShowEdit] = useState(false);
+
+  const resolvedPostType = postType === "member" ? "member" : "org_post";
 
   useEffect(() => {
     base44.auth.me().then(async (me) => {
@@ -63,6 +70,8 @@ export default function PostDetail() {
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!post) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><FileText className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Post not found.</p></div>;
 
+  const canEdit = postType === "member" && (post.author_email === currentUser?.email || currentUser?.role === "admin");
+
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <PageMeta
@@ -95,7 +104,17 @@ export default function PostDetail() {
             <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {moment(post.published_at).format("MMMM D, YYYY")}</span>
           )}
         </div>
-        <ShareButton className="rounded-full" title={post.title} url={`${window.location.origin}/functions/socialShare?type=post&id=${post.id}`} />
+        <div className="flex items-center gap-2">
+          {canEdit && (
+            <button
+              onClick={() => setShowEdit(true)}
+              className="flex items-center gap-1.5 text-sm text-black/40 hover:text-black px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors"
+            >
+              <Pencil className="w-3.5 h-3.5" /> Edit
+            </button>
+          )}
+          <ShareButton className="rounded-full" title={post.title} url={`${window.location.origin}/functions/socialShare?type=post&id=${post.id}`} />
+        </div>
       </div>
 
       {post.tags?.length > 0 && (
@@ -108,15 +127,29 @@ export default function PostDetail() {
         <MarkdownWithMentions text={post.body} className="prose prose-sm max-w-none mt-8" />
       )}
 
-      <div className="mt-12 border-t border-black/10 pt-8">
-        <h2 className="text-sm font-semibold mb-4">Comments</h2>
-        <CommentsThread
+      <LinkPreview body={post.body} />
+
+      <div className="mt-8">
+        <PostReactions
           postId={post.id}
-          postType="org_post"
+          postType={resolvedPostType}
           currentUser={currentUser}
           currentUserProfile={myProfile}
         />
       </div>
+
+      <div className="mt-12 border-t border-black/10 pt-8">
+        <h2 className="text-sm font-semibold mb-4">Comments</h2>
+        <CommentsThread
+          postId={post.id}
+          postType={resolvedPostType}
+          currentUser={currentUser}
+          currentUserProfile={myProfile}
+        />
+      </div>
+      {canEdit && (
+        <PostEditDialog post={post} open={showEdit} onOpenChange={setShowEdit} />
+      )}
     </div>
   );
 }

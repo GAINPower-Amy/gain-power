@@ -1,0 +1,65 @@
+{
+  "name": "PostReaction",
+  "type": "object",
+  "properties": {
+    "post_id": {
+      "type": "string",
+      "description": "ID of the post being reacted to"
+    },
+    "post_type": {
+      "type": "string",
+      "enum": [
+        "member",
+        "org_post"
+      ],
+      "default": "member",
+      "description": "Which entity type the reacted post belongs to"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the member who reacted"
+    },
+    "user_name": {
+      "type": "string",
+      "description": "Display name of the reactor"
+    },
+    "user_headshot": {
+      "type": "string",
+      "description": "Profile photo URL of the reactor"
+    },
+    "reaction_type": {
+      "type": "string",
+      "enum": [
+        "like",
+        "heart",
+        "support"
+      ],
+      "description": "The reaction type"
+    }
+  },
+  "required": [
+    "post_id",
+    "post_type",
+    "user_email",
+    "reaction_type"
+  ],
+  "rls": {
+    "create": {
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "data.user_email": "{{user.email}}"
+        }
+      ]
+    },
+    "read": true,
+    "update": {
+      "data.user_email": "{{user.email}}"
+    },
+    "delete": {
+      "data.user_email": "{{user.email}}"
+    }
+  }
+}
