@@ -103,14 +103,12 @@ const HERE_TO_OPTIONS = [
 ];
 
 const OPEN_TO_OPTIONS = [
-  { value: "work", label: "Work, consulting & employment", hint: "Jobs, freelance, and contract roles" },
-  { value: "career_advising", label: "Career advising", hint: "Requires a personal calendar link to go live" },
-  { value: "training_speaking", label: "Training & speaking", hint: "Add what you train or speak on below" },
-  { value: "networking", label: "Networking — new connections" },
-  { value: "event_invitations", label: "Event invitations" },
-  { value: "mentorship", label: "Mentorship" },
-  { value: "board_fellowship", label: "Board & fellowship opportunities" },
-  { value: "press_media", label: "Press & media inquiries" },
+  { value: "employment", label: "Open to employment", hint: "Full-time and part-time roles" },
+  { value: "freelance", label: "Open to freelance work", hint: "Short-term and contract projects" },
+  { value: "collaboration", label: "Open to collaboration", hint: "Partnerships and coalition work" },
+  { value: "speaking", label: "Open to speaking engagements", hint: "Panels, keynotes, and events" },
+  { value: "training_workshops", label: "Open to training / workshops", hint: "Add what you train or speak on below" },
+  { value: "career_advice", label: "Open to sharing career advice", hint: "Requires a calendar link to go live" },
 ];
 
 export default function MemberProfileEdit() {
@@ -342,7 +340,7 @@ export default function MemberProfileEdit() {
           here_to: ep.here_to || [],
           open_to_categories: (() => {
             const cats = Array.isArray(ep.open_to_categories) ? [...ep.open_to_categories] : [];
-            if ((ep.open_to_work || false) && !cats.includes("work")) cats.push("work");
+            if ((ep.open_to_work || false) && !cats.includes("employment")) cats.push("employment");
             return cats;
           })(),
           open_to_training_description: ep.open_to_training_description || "",
@@ -1111,31 +1109,33 @@ export default function MemberProfileEdit() {
             </div>
           </div>
 
-          {/* Open To */}
+          {/* Availability */}
           <div className="space-y-3">
-            <h2 className="font-semibold border-b border-black/10 pb-2">I'm Open To…</h2>
+            <h2 className="font-semibold border-b border-black/10 pb-2">Availability</h2>
             <p className="text-xs text-black/50">Select all that apply. These show on your profile so people know how to engage you.</p>
-            {OPEN_TO_OPTIONS.map(({ value, label, hint }) => (
-              <label key={value} className="flex items-start gap-2 text-sm">
-                <Checkbox
-                  checked={profile.open_to_categories?.includes(value)}
-                  onCheckedChange={(checked) => {
-                    const cats = checked
-                      ? [...(profile.open_to_categories || []), value]
-                      : (profile.open_to_categories || []).filter((v) => v !== value);
-                    const patch = { open_to_categories: cats };
-                    if (value === "work") patch.open_to_work = checked;
-                    setProfile({ ...profile, ...patch });
-                  }}
-                />
-                <span>
-                  {label}
-                  {hint && <span className="block text-xs text-black/40">{hint}</span>}
-                </span>
-              </label>
-            ))}
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+              {OPEN_TO_OPTIONS.map(({ value, label, hint }) => (
+                <label key={value} className="flex items-start gap-2 text-sm cursor-pointer">
+                  <Checkbox
+                    checked={profile.open_to_categories?.includes(value)}
+                    onCheckedChange={(checked) => {
+                      const cats = checked
+                        ? [...(profile.open_to_categories || []), value]
+                        : (profile.open_to_categories || []).filter((v) => v !== value);
+                      const patch = { open_to_categories: cats };
+                      if (value === "employment") patch.open_to_work = checked;
+                      setProfile({ ...profile, ...patch });
+                    }}
+                  />
+                  <span>
+                    {label}
+                    {hint && <span className="block text-xs text-black/40">{hint}</span>}
+                  </span>
+                </label>
+              ))}
+            </div>
 
-            {profile.open_to_categories?.includes("training_speaking") && (
+            {profile.open_to_categories?.includes("training_workshops") && (
               <div className="mt-2">
                 <Label className="text-sm font-semibold">What do you train or speak on?</Label>
                 <Textarea

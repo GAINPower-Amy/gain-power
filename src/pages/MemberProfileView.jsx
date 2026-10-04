@@ -53,14 +53,12 @@ const HERE_TO_CONFIG = {
 };
 
 const OPEN_TO_META = {
-  work: { label: "Work, consulting & employment", color: "#00bf63" },
-  career_advising: { label: "Career advising", color: "#144fd9" },
-  training_speaking: { label: "Training & speaking", color: "#eb00b0" },
-  networking: { label: "Networking — new connections", color: "#12ccf7" },
-  event_invitations: { label: "Event invitations", color: "#bffa30" },
-  mentorship: { label: "Mentorship", color: "#48f1d0" },
-  board_fellowship: { label: "Board & fellowship opportunities", color: "#ffaffc" },
-  press_media: { label: "Press & media inquiries", color: "#144fd9" },
+  employment: { label: "Open to employment", color: "#00bf63" },
+  freelance: { label: "Open to freelance work", color: "#12ccf7" },
+  collaboration: { label: "Open to collaboration", color: "#144fd9" },
+  speaking: { label: "Open to speaking engagements", color: "#eb00b0" },
+  training_workshops: { label: "Open to training / workshops", color: "#48f1d0" },
+  career_advice: { label: "Open to sharing career advice", color: "#ffaffc" },
 };
 
 export default function MemberProfileView() {
@@ -305,7 +303,7 @@ export default function MemberProfileView() {
                   </div>
                   {(() => {
                     const cats = profile.open_to_categories || [];
-                    const isWork = profile.open_to_work || cats.includes("work") || profile.here_to?.includes("job_opportunities");
+                    const isWork = profile.open_to_work || cats.includes("employment") || profile.here_to?.includes("job_opportunities");
                     const isHiring = profile.open_to_hiring || profile.here_to?.includes("hiring_talent");
                     const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
                     
@@ -387,19 +385,19 @@ export default function MemberProfileView() {
             </div>
           </div>
 
-          {/* Open To */}
+          {/* Availability */}
           {(() => {
             const cats = Array.isArray(profile.open_to_categories) ? profile.open_to_categories : [];
             if (!cats.length) return null;
             const advisLive = !!profile.calendar_link;
             const rows = cats
               .map((c) => ({ c, meta: OPEN_TO_META[c] }))
-              .filter((r) => r.meta && !(r.c === "career_advising" && !advisLive && !isOwnProfile));
+              .filter((r) => r.meta && !(r.c === "career_advice" && !advisLive && !isOwnProfile));
             if (!rows.length) return null;
             return (
               <div className="bg-white rounded-xl border border-slate-200 p-6 mb-6">
                 <h2 className="text-lg font-black uppercase tracking-tight text-slate-900 mb-4 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#144fd9]" /> Open To
+                  <Target className="w-5 h-5 text-[#144fd9]" /> Availability
                 </h2>
                 <div className="flex flex-wrap gap-2">
                   {rows.map(({ c, meta }) => (
@@ -408,10 +406,10 @@ export default function MemberProfileView() {
                     </span>
                   ))}
                 </div>
-                {rows.some((r) => r.c === "training_speaking") && profile.open_to_training_description && (
+                {rows.some((r) => r.c === "training_workshops") && profile.open_to_training_description && (
                   <p className="mt-4 text-sm text-slate-700"><span className="font-semibold">Trains & speaks on:</span> {profile.open_to_training_description}</p>
                 )}
-                {rows.some((r) => r.c === "career_advising") && (
+                {rows.some((r) => r.c === "career_advice") && (
                   <div className="mt-4">
                     {advisLive ? (
                       <a href={safeUrl(profile.calendar_link)} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-full bg-[#144fd9] text-white font-semibold px-5 py-2 text-sm hover:bg-[#144fd9]/90">
