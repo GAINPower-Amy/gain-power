@@ -13,8 +13,8 @@ const LOCATION_ICONS = {
 };
 
 export default function EventCard({ event }) {
-  const LocationIcon = LOCATION_ICONS[event.location_type] || MapPin;
-  const startDate = event.start_datetime ? moment(event.start_datetime) : null;
+  const LocationIcon = LOCATION_ICONS[event.event_type] || MapPin;
+  const startDate = event.start_time ? moment(event.start_time) : null;
   const [user, setUser] = useState(null);
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
@@ -77,14 +77,14 @@ export default function EventCard({ event }) {
                 {startDate.format("h:mm A")}
               </span>
             )}
-            {event.location_type && (
+            {event.event_type && (
               <Badge variant="outline" className="text-[10px] border-black/10 text-black/60">
                 <LocationIcon className="w-3 h-3 mr-1" />
-                {event.location_type === "virtual" ? "Virtual" : event.location_type === "hybrid" ? "Hybrid" : "In-Person"}
+                {event.event_type === "virtual" ? "Virtual" : event.event_type === "hybrid" ? "Hybrid" : "In-Person"}
               </Badge>
             )}
-            {event.location_text && (
-              <span className="text-[10px] text-black/40">{event.location_text}</span>
+            {event.location && (
+              <span className="text-[10px] text-black/40">{event.location}</span>
             )}
           </div>
         </div>
@@ -102,9 +102,9 @@ export default function EventCard({ event }) {
               Featured
             </span>
           )}
-          {event.registration_link ? (
+          {event.registration_url ? (
             <button
-              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(event.registration_link, "_blank", "noopener,noreferrer"); }}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(event.registration_url, "_blank", "noopener,noreferrer"); }}
               className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white transition-all"
             >
               Register
