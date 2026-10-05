@@ -803,6 +803,29 @@ export default function MemberProfileEdit() {
                 <span className="text-sm font-medium">Show my phone number to my accepted connections</span>
               </label>
             </div>
+
+            <div className="mt-4 border border-[#144fd9]/20 rounded-xl p-4 bg-[#144fd9]/[0.02]">
+              <label className="flex items-center gap-3 cursor-pointer">
+                <Checkbox
+                  checked={!!profile.public_contact_email}
+                  onCheckedChange={(v) => setProfile({ ...profile, public_contact_email: v ? (profile.public_contact_email || user?.email || "") : "" })}
+                />
+                <span className="text-sm font-medium">Let anyone email me for training, panel, or media invites</span>
+              </label>
+              {profile.public_contact_email && (
+                <div className="mt-3">
+                  <Label>Public contact email</Label>
+                  <Input
+                    type="email"
+                    value={profile.public_contact_email}
+                    onChange={(e) => setProfile({ ...profile, public_contact_email: e.target.value })}
+                    placeholder="e.g. press@yourdomain.com"
+                    className="mt-1 rounded-lg"
+                  />
+                  <p className="text-xs text-black/40 mt-1">This email is visible to anyone viewing your profile, including non-members. Use an address you check for press and speaking invites.</p>
+                </div>
+              )}
+            </div>
             
             <div className="mt-4 border-t border-black/10 pt-4">
                <h3 className="font-medium text-sm mb-2">Platform Notifications</h3>

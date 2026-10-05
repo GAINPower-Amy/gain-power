@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2, Calendar } from "lucide-react";
+import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2, Calendar, Mail } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
@@ -425,6 +425,14 @@ export default function MemberProfileView() {
                     ) : (
                       <span className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-full px-3 py-1.5">Add a personal calendar link to make advising live</span>
                     )}
+                  </div>
+                )}
+                {profile.public_contact_email && (
+                  <div className="mt-4">
+                    <a href={`mailto:${encodeURIComponent(profile.public_contact_email)}?subject=${encodeURIComponent("GAIN Power invite")}`} className="inline-flex items-center gap-2 rounded-full border-2 border-[#144fd9] text-[#144fd9] bg-white font-semibold px-5 py-2 text-sm hover:bg-[#144fd9]/10">
+                      <Mail className="w-4 h-4" /> Email me to invite
+                    </a>
+                    <p className="text-xs text-slate-500 mt-2">For training, panels, and media interviews.</p>
                   </div>
                 )}
               </div>

@@ -195,6 +195,25 @@
       "type": "boolean",
       "default": false
     },
+    "public_contact_email": {
+      "type": "string",
+      "description": "Optional contact email the member chooses to display publicly on their profile for training, panel, and media invites. Only shown when the member has opted in. Leave blank to keep email private.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
     "bio": {
       "type": "string"
     },
