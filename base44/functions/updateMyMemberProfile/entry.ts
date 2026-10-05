@@ -34,14 +34,47 @@ Deno.serve(async (req) => {
     // Identity/security/membership fields are intentionally not user-writable here.
     // Additional emails must go through the verification flow, never a free-text profile field.
 
-    // Enforce profile slug uniqueness across ALL member profiles (service-role, bypasses RLS).
-    if (typeof patch.slug === 'string' && patch.slug.trim() !== '') {
-      const slug = patch.slug.trim().toLowerCase();
+    // Derive a first-last slug from the member's name. Used as the default when no
+    // slug is set yet, so profiles never end up with an empty/email slug (PII leak).
+    const nameToSlug = (fullName?: string): string => {
+      if (!fullName) return '';
+      const parts = String(fullName).trim().toLowerCase().split(/\s+/).filter(Boolean);
+      if (parts.length === 0) return '';
+      const strip = (s: string) => s.replace(/[^a-z0-9]/g, '');
+      if (parts.length === 1) return strip(parts[0]);
+      return [strip(parts[0]), strip(parts[parts.length - 1])].filter(Boolean).join('-');
+    };
+
+    const userChoseSlug = typeof patch.slug === 'string' && patch.slug.trim() !== '';
+    const existingSlug = typeof profile.slug === 'string' ? profile.slug.trim() : '';
+
+    if (userChoseSlug) {
+      // User-supplied slug: normalize + enforce uniqueness (409 on conflict).
+      const slug = patch.slug!.trim().toLowerCase();
       patch.slug = slug;
-      const existing = await base44.asServiceRole.entities.MemberProfile.filter({ slug });
-      const conflict = (existing.items || existing || []).find((p: any) => p.id !== profile.id);
-      if (conflict) {
-        return Response.json({ error: 'That profile username is already taken. Please choose another.' }, { status: 409 });
+      if (slug !== existingSlug) {
+        const existing = await base44.asServiceRole.entities.MemberProfile.filter({ slug });
+        const conflict = (existing.items || existing || []).find((p: any) => p.id !== profile.id);
+        if (conflict) {
+          return Response.json({ error: 'That profile username is already taken. Please choose another.' }, { status: 409 });
+        }
+      }
+    } else if (!existingSlug) {
+      // No slug set yet: default to first-last name, auto-resolving collisions.
+      const effectiveName = typeof patch.full_name === 'string' ? patch.full_name : profile.full_name;
+      const base = nameToSlug(effectiveName);
+      if (base) {
+        let candidate = base;
+        let attempt = 0;
+        while (attempt <= 50) {
+          const existing = await base44.asServiceRole.entities.MemberProfile.filter({ slug: candidate });
+          const conflict = (existing.items || existing || []).find((p: any) => p.id !== profile.id);
+          if (!conflict) break;
+          attempt += 1;
+          candidate = `${base}-${attempt}`;
+        }
+        if (attempt > 50) candidate = `${base}-${profile.id.slice(-6)}`;
+        patch.slug = candidate;
       }
     }
 

@@ -15,6 +15,17 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
 
+// Derive a first-last slug from a full name (e.g. "Lauren Gepford" -> "lauren-gepford").
+// Matches the server-side default in updateMyMemberProfile.
+const firstLastSlug = (fullName) => {
+  if (!fullName) return "";
+  const parts = String(fullName).trim().toLowerCase().split(/\s+/).filter(Boolean);
+  if (parts.length === 0) return "";
+  const strip = (s) => s.replace(/[^a-z0-9]/g, "");
+  if (parts.length === 1) return strip(parts[0]);
+  return [strip(parts[0]), strip(parts[parts.length - 1])].filter(Boolean).join("-");
+};
+
 const EXPERIENCE_LEVELS = [
   { value: "entry", label: "Entry Level (0–2 years)" },
   { value: "mid", label: "Mid Level (3–6 years)" },
@@ -360,7 +371,7 @@ export default function MemberProfileEdit() {
           show_phone_to_connections: ep.show_phone_to_connections || false,
           show_email_to_connections: ep.show_email_to_connections || false,
           resume_url: ep.resume_url || "",
-          slug: ep.slug || "",
+          slug: ep.slug || firstLastSlug(ep.full_name) || "",
         });
         setSkillsInput((ep.skills || []).join(", "));
         setAlternateEmailsInput((ep.alternate_emails || []).join(", "));
