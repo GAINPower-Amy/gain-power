@@ -80,8 +80,12 @@ export default function MemberProfileView() {
         const r = await base44.entities.MemberProfile.filter({ user_email: slug, status: "approved" });
         if (cancelled || !r.length) return;
         const p = r[0];
-        if (p.slug && p.slug !== slug) {
-          navigate(`/profile/${p.slug}`, { replace: true });
+        // Email-in-URL leak guard: ALWAYS redirect an email-slug URL to the
+        // canonical profile path (slug, falling back to id) — never render an
+        // email address in the address bar, browser history, or analytics.
+        const canonical = p.slug || p.id;
+        if (canonical && canonical !== slug) {
+          navigate(`/profile/${canonical}`, { replace: true });
         }
       } catch {}
     })();
@@ -114,9 +118,12 @@ export default function MemberProfileView() {
       if (slug && slug !== "MemberProfileView" && !slug.includes('@')) {
         r = await base44.entities.MemberProfile.filter({ slug: slug, status: "approved" });
       }
-      if (r.length === 0 && (profileId || slug)) {
+      // Never look up a record by an email-slug values — id fallback uses a
+      // non-email id only, so an email in the URL can never surface a record.
+      const fallbackId = profileId || (slug && !slug.includes('@') ? slug : null);
+      if (r.length === 0 && fallbackId) {
         try {
-          r = await base44.entities.MemberProfile.filter({ id: profileId || slug, status: "approved" });
+          r = await base44.entities.MemberProfile.filter({ id: fallbackId, status: "approved" });
         } catch(e) {}
       }
       return r[0];
