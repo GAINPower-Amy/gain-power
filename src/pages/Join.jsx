@@ -141,7 +141,7 @@ export default function Join() {
           GAIN Power brings together the people powering elections, advocacy, government, and media. As our country's people and institutions come under attack, our members lead the fight — in the resistance, in the courts, on campaigns, in the media, and across government.
         </p>
         <p className="text-black/60 mt-4 max-w-2xl text-lg leading-relaxed">
-          We help them connect, grow, and amplify their impact through networking, marketing, professional development, and career opportunities. We partner with our members to lift up their work and expand their reach.
+          We help them do more of the important work they're already doing — network with allies, market and amplify their impact, find work that matters, and grow their skills. We don't just host a community; we partner with our members to lift up their work and expand their reach.
         </p>
         <p className="text-black/60 mt-4 max-w-2xl text-lg leading-relaxed">
           United by shared values, our mission is to demystify, diversify, and democratize democracy — opening doors for more people to build careers that strengthen it.
