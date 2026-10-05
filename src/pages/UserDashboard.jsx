@@ -509,9 +509,7 @@ export default function UserDashboard() {
                           <span className="text-xs font-mono bg-blue-50 text-blue-700 px-2 py-0.5 rounded border border-blue-200">{rsvp.confirmation_code}</span>
                         </div>
                       </div>
-                      <div className="mt-4 pt-3 border-t border-black/5">
-                        <Link to="/MyTickets" className="text-sm font-bold text-[#144fd9] hover:underline">View All Tickets</Link>
-                      </div>
+
                     </div>
                   ))}
                 </div>

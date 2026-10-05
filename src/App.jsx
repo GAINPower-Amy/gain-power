@@ -43,7 +43,6 @@ import AwardWinners from './pages/AwardWinners';
 import AdminAwards from './pages/AdminAwards';
 import Help from './pages/Help';
 import HelpTopic from './pages/HelpTopic';
-import MyTickets from './pages/MyTickets';
 import AdminFeedback from './pages/AdminFeedback';
 import AdminModeration from './pages/AdminModeration';
 import ActivityFeed from './pages/ActivityFeed';
@@ -476,11 +475,7 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminAwards /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/MyTickets" element={
-          <LayoutWrapper currentPageName="MyTickets">
-            <MyTickets />
-          </LayoutWrapper>
-        } />
+        <Route path="/MyTickets" element={<Navigate to="/events" replace />} />
         <Route path="/AdminFeedback" element={
           <LayoutWrapper currentPageName="AdminFeedback">
             <AdminOnly><AdminFeedback /></AdminOnly>

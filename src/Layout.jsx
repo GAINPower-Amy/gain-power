@@ -14,7 +14,7 @@ import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
 import { Menu, X, ChevronDown, User, Building2, Bookmark,
-  Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Ticket, Share2, Shield, FolderOpen, Sparkles, Lock
+  Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Share2, Shield, FolderOpen, Sparkles, Lock
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import {
@@ -362,10 +362,6 @@ export default function Layout({ children, currentPageName }) {
                             <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Crown className="w-4 h-4" /> Membership</h4>
                           </Link>
                           
-                          <Link to="/MyTickets" className="block group">
-                            <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Ticket className="w-4 h-4" /> My Tickets</h4>
-                          </Link>
-                          
                           <Link to="/Referral" className="block group">
                             <h4 className="text-sm font-semibold text-black group-hover:text-blue-600 transition-colors flex items-center gap-2"><Share2 className="w-4 h-4" /> Refer &amp; Earn</h4>
                           </Link>
@@ -570,7 +566,6 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Sessions &amp; Advising</Link>
                     <Link to="/MyDigitalProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Tools &amp; Resources</Link>
                     <Link to="/MembershipManagement" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Membership</Link>
-                    <Link to="/MyTickets" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Tickets</Link>
                     <Link to="/Referral" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Refer &amp; Earn</Link>
                     <Link to="/UserSettings" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Settings</Link>
                     {isAdmin && (
