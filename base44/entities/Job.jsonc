@@ -138,6 +138,43 @@
     "job_requirements": {
       "type": "string"
     },
+    "job_type": {
+      "description": "Single-value board type. Exactly one per job; decides which GAIN Power boards list it. Set only by server/admin flows. Left empty when the type cannot be determined (see job_type_status = needs_review) \u2014 never guessed.",
+      "enum": [
+        "partisan_party",
+        "nonpartisan_democracy",
+        "media_content",
+        "government_political",
+        "government_civil_service",
+        "consultant",
+        "nonprofit"
+      ],
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "job_type_status": {
+      "description": "How job_type was assigned. Follows the tag_classification_status anti-hallucination pattern: inferred = derived from the employer organization's sector/org_type; self_reported = chosen by the poster; verified = confirmed by an admin; needs_review = could not be determined, job_type left empty. Set only by server/admin flows.",
+      "enum": [
+        "verified",
+        "inferred",
+        "self_reported",
+        "needs_review"
+      ],
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
     "location_text": {
       "type": "string"
     },
@@ -161,78 +198,6 @@
     "minimum_experience": {
       "type": "string"
     },
-    "org_id": {
-      "type": "string"
-    },
-    "org_logo": {
-      "type": "string"
-    },
-    "org_name": {
-      "type": "string"
-    },
-    "org_match_method": {
-      "description": "Internal provenance for linking a Career Center employer to a canonical Organization.",
-      "enum": [
-        "exact_auto",
-        "admin_reviewed",
-        "created_from_employer"
-      ],
-      "type": "string",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "org_match_reviewed_at": {
-      "description": "When an admin-reviewed organization match was applied.",
-      "format": "date-time",
-      "type": "string",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "org_match_reviewed_by": {
-      "description": "Admin email that approved an organization match. Never used as an authorization key.",
-      "type": "string",
-      "rls": {
-        "read": {
-          "user_condition": {
-            "role": "admin"
-          }
-        },
-        "write": {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      }
-    },
-    "organization_type": {
-      "type": "string"
-    },
-    "pay_type": {
-      "type": "string"
-    },
-    "product_selection": {
-      "type": "string"
-    },
     "module_gated_at": {
       "description": "Server-only marker: set by gainPartnerJobs when the org's job_posting module entitlement approved this publish. enforceJobPublishCredit skips jobs carrying it. Never client-settable.",
       "format": "date-time",
@@ -248,6 +213,78 @@
           }
         }
       },
+      "type": "string"
+    },
+    "org_id": {
+      "type": "string"
+    },
+    "org_logo": {
+      "type": "string"
+    },
+    "org_match_method": {
+      "description": "Internal provenance for linking a Career Center employer to a canonical Organization.",
+      "enum": [
+        "exact_auto",
+        "admin_reviewed",
+        "created_from_employer"
+      ],
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "org_match_reviewed_at": {
+      "description": "When an admin-reviewed organization match was applied.",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "org_match_reviewed_by": {
+      "description": "Admin email that approved an organization match. Never used as an authorization key.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "org_name": {
+      "type": "string"
+    },
+    "organization_type": {
+      "type": "string"
+    },
+    "pay_type": {
+      "type": "string"
+    },
+    "product_selection": {
       "type": "string"
     },
     "publish_credit_consumed_at": {
@@ -319,7 +356,6 @@
         "published",
         "expired"
       ],
-      "type": "string",
       "rls": {
         "write": {
           "$or": [
@@ -335,7 +371,8 @@
             }
           ]
         }
-      }
+      },
+      "type": "string"
     },
     "tag_classification_source": {
       "description": "Provenance of the classification, e.g. career_center_feed, title_keyword_v1, admin_manual, employer_selected.",
