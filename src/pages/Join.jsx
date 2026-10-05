@@ -142,7 +142,7 @@ export default function Join() {
         </p>
         <div className="mt-6 max-w-2xl mx-auto bg-blue-50 border border-blue-200 rounded-xl p-4">
           <p className="text-sm text-blue-900 leading-relaxed">
-            <strong>Pro-Democracy Community:</strong> GAIN Power is for those working on elections, advocacy, governing, and communicating about all that and our wider democracy. We're a shared-values-based community dedicated to strengthening our democracy.
+            <strong>Pro-Democracy Community:</strong> GAIN Power is a professional networking and marketing community for the people powering our politics through elections, advocacy, governing, and communicating about all that and our wider democracy. We're a shared values-based professional community dedicated to strengthening our democracy.
           </p>
         </div>
       </div>
