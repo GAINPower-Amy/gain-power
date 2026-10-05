@@ -81,8 +81,10 @@ Deno.serve(async (req) => {
                         referral_points: newPoints
                     });
 
-                    // Auto-generate 20% discount coupon
-                    const code = "REF-" + Math.random().toString(36).slice(2, 6).toUpperCase() + Math.random().toString(36).slice(2, 6).toUpperCase();
+                    // Auto-generate 20% discount coupon with strong entropy so
+                    // the code isn't guessable (Math.random codes could be
+                    // brute-forced for the 20% discount).
+                    const code = "REF-" + crypto.randomUUID().replace(/-/g, "").slice(0, 10).toUpperCase();
                     await base44.asServiceRole.entities.Coupon.create({
                         code,
                         discount_type: "percentage",

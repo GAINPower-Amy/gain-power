@@ -84,13 +84,21 @@ export default function Apply() {
     e.preventDefault();
     setCodeError("");
     const code = codeInput.trim().toUpperCase();
-    const results = await base44.entities.AccessCode.filter({ code, is_active: true });
-    if (!results.length) { setCodeError("That code isn't valid or has been deactivated."); return; }
-    const ac = results[0];
-    if (ac.max_uses && ac.used_count >= ac.max_uses) { setCodeError("This code has reached its maximum uses."); return; }
-    await base44.entities.AccessCode.update(ac.id, { used_count: (ac.used_count || 0) + 1 });
-    localStorage.setItem("gainpower_bypass_code", code);
-    setCodeSuccess(true);
+    if (!code) { setCodeError("Enter your access code."); return; }
+    try {
+      const res = await base44.functions.invoke("validateAccessCode", { code });
+      const data = res?.data || res;
+      if (!data?.valid) {
+        setCodeError(data?.error || "That code isn't valid.");
+        return;
+      }
+      // localStorage is only a display hint now — the server enforces the gate
+      // and owns the used_count increment, so this can't be faked from devtools.
+      localStorage.setItem("gainpower_bypass_code", code);
+      setCodeSuccess(true);
+    } catch (err) {
+      setCodeError("Could not validate code. Please try again.");
+    }
   };
 
   const handleAppSubmit = async (e) => {

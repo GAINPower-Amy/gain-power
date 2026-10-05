@@ -107,12 +107,18 @@ export default function AdminOrgs() {
 
   const exportCSV = () => {
     if (!filteredOrgs.length) return;
+    // Neutralize spreadsheet formula injection for org-controlled fields.
+    const safeCell = (val) => {
+      let s = String(val ?? '');
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    };
     const headers = ["org_name", "sector", "org_type", "status", "crm_status", "engagement_score", "lifetime_value", "total_spend", "crm_account_owner"];
     const csv = [
       headers.join(","),
-      ...filteredOrgs.map(o => headers.map(h => `"${String(o[h] || '').replace(/"/g, '""')}"`).join(","))
+      ...filteredOrgs.map(o => headers.map(h => safeCell(o[h])).join(","))
     ].join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = window.URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

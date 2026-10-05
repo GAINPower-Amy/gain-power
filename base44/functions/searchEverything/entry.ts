@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { escapeRegex } from '../../shared/security.ts';
 
 export default async function(req: Request): Promise<Response> {
   try {
@@ -11,7 +12,9 @@ export default async function(req: Request): Promise<Response> {
       return Response.json({ results: {} });
     }
 
-    const query = q.trim();
+    // Escape the user term before $regex to prevent catastrophic-backtracking
+    // (ReDoS) patterns like (a+)+$ from tying up database query capacity.
+    const query = escapeRegex(q.trim());
     const searchTypes = types || ['members', 'orgs', 'jobs', 'events', 'posts', 'trainings', 'resources'];
     const results: Record<string, any[]> = {};
 

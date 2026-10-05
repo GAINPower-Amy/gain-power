@@ -118,7 +118,33 @@ Deno.serve(async (req) => {
       };
       const customerEmail = session.customer_details?.email || session.customer_email;
 
-      if (session.metadata?.type === 'org_membership') {
+      // Individual membership: grant the plan ONLY after verified Stripe payment.
+      // The client never writes membership_plan or a MembershipRecord with
+      // amount_paid — this webhook is the sole authority for paid upgrades.
+      if (session.metadata?.type === 'individual_membership') {
+        const { user_email, plan } = session.metadata;
+        const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ user_email });
+        if (profiles.length > 0) {
+          const now = new Date();
+          const expiresAt = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()).toISOString();
+          await base44.asServiceRole.entities.MemberProfile.update(profiles[0].id, {
+            membership_plan: plan,
+            membership_expires_at: expiresAt,
+          });
+          await base44.asServiceRole.entities.MembershipRecord.create({
+            user_email,
+            plan,
+            status: 'active',
+            amount_paid: session.amount_total ? session.amount_total / 100 : 0,
+            billing_period_start: now.toISOString(),
+            billing_period_end: expiresAt,
+            notes: `${plan} membership — paid via Stripe`,
+            stripe_session_id: session.id,
+          });
+          const planLabel = plan === 'individual_annual' ? 'Professional' : 'Premium';
+          await sendReceipt(user_email, `Payment Receipt: GAIN Power ${planLabel} Membership`, `GAIN Power ${planLabel} Membership — Annual`, session.amount_total, session.id, [{ label: 'Plan', value: planLabel }, { label: 'Billing', value: 'Annual' }], `Thank you for upgrading to GAIN Power ${planLabel}. Your membership is now active.`);
+        }
+      } else if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
         
         const PLAN_BENEFITS = {

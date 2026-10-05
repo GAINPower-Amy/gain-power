@@ -22,6 +22,14 @@ export default async function (req) {
     const rfp = await base44.asServiceRole.entities.RFP.get(rfp_id).catch(() => null);
     if (!rfp) return Response.json({ error: 'RFP not found' }, { status: 404 });
 
+    // Ownership: only the RFP's author (or an admin) may broadcast vendor
+    // invitations in its name, so no user can impersonate another org's RFP
+    // owner and spam the vendor directory. Mirrors reviewProposal's check.
+    const isOwner = rfp.created_by_id === user.id || rfp.created_by === user.email;
+    if (!isOwner && user.role !== 'admin') {
+      return Response.json({ error: 'You do not have permission to send invitations for this RFP' }, { status: 403 });
+    }
+
     const project_title = String(rfp.title || '').trim();
     const project_description = String(rfp.description || '').trim();
     if (!project_title) {

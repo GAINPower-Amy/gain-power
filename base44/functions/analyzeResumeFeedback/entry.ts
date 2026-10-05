@@ -1,10 +1,10 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { callerOwnsPrivateFile } from '../../shared/fileOwnership.ts';
 
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
         const user = await base44.auth.me();
-        
         if (!user) {
             return Response.json({ error: 'Unauthorized' }, { status: 401 });
         }
@@ -16,14 +16,10 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
 
-        let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
-        if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
-        const identity = identities[0];
-        if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
-        const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: identity.gain_id });
-        const profile = profiles[0];
-        if (!profile || profile.resume_url !== file_uri) {
-            return Response.json({ error: 'Resume is not attached to your member profile' }, { status: 403 });
+        // Authorize via the ownership ledger, not the user-writable resume_url.
+        const owns = await callerOwnsPrivateFile(base44, user, file_uri);
+        if (!owns) {
+            return Response.json({ error: 'You may only analyze a resume you uploaded' }, { status: 403 });
         }
 
         const { signed_url } = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({

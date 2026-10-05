@@ -30,6 +30,10 @@ Deno.serve(async (req) => {
             request_type: 'registration_eligibility', ip_address: ip, identifier: normalizedEmail.split('@')[1] || '', blocked: false
         });
 
+        // Single uniform response for all ineligible paths so the endpoint
+        // can't be used to enumerate approved members or brute-force codes.
+        const NOT_ELIGIBLE = Response.json({ eligible: false, reason: "Registration is by approval only." });
+
         // 1) Admin has approved this email's access application
         const apps = await base44.asServiceRole.entities.AccessApplication.filter({ email: normalizedEmail });
         if (apps.some(a => a.status === "approved")) {
@@ -45,11 +49,10 @@ Deno.serve(async (req) => {
                 if (!ac.max_uses || ac.used_count < ac.max_uses) {
                     return Response.json({ eligible: true, reason: "eligible" });
                 }
-                return Response.json({ eligible: false, reason: "Registration is by approval only." });
             }
         }
 
-        return Response.json({ eligible: false, reason: "Registration is by approval only. Join the waitlist to request access." });
+        return NOT_ELIGIBLE;
     } catch (error) {
         return Response.json({ eligible: false, reason: "Could not verify registration eligibility. Please try again." }, { status: 500 });
     }

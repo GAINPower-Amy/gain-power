@@ -13,6 +13,8 @@ const PRIVATE_FIELDS = {
     "application_recipients", "internal_job_name", "external_id", "publish_credit_consumed_at",
   ],
   Resource: ["submitter_email"],
+  Post: ["author_email", "author_headshot"],
+  Testimonial: ["submitter_email"],
 };
 
 // Service-role reads bypass field RLS. For organizations, expose only an explicit

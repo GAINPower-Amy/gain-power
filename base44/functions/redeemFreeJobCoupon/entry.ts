@@ -44,6 +44,12 @@ Deno.serve(async (req) => {
     if (!coupon || coupon.discount_type !== 'free') {
       return Response.json({ error: 'Invalid or unsupported coupon' }, { status: 400 });
     }
+    // Reward coupons are earned by a specific organization. Only that org may
+    // redeem its earned reward, so a guessed/stolen code can't be spent by a
+    // different org.
+    if (coupon.earned_org_id && coupon.earned_org_id !== org_id) {
+      return Response.json({ error: 'This reward was earned by a different organization' }, { status: 403 });
+    }
     if (coupon.expires_at && new Date(coupon.expires_at).getTime() <= Date.now()) {
       return Response.json({ error: 'Coupon has expired' }, { status: 400 });
     }

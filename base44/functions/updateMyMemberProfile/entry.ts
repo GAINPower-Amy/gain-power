@@ -1,4 +1,5 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { registerPrivateFile } from '../../shared/fileOwnership.ts';
 
 const ALLOWED_FIELDS = new Set([
   'full_name','pronouns','headshot','bio','video_pitch_url','democracy_involvement','location','congressional_district',
@@ -83,6 +84,15 @@ Deno.serve(async (req) => {
         if (attempt > 50) candidate = `${base}-${profile.id.slice(-6)}`;
         patch.slug = candidate;
       }
+    }
+
+    // When a member saves a private resume file, record them as its owner in the
+    // PrivateFileOwner ledger. Later signed-URL minting (parseResume /
+    // analyzeResumeFeedback) authorizes against this record rather than the
+    // circular "does resume_url match" check, so a user can't point their own
+    // resume_url at another member's private file and have it signed.
+    if (typeof patch.resume_url === 'string' && patch.resume_url.includes('private/')) {
+      try { await registerPrivateFile(base44, user, patch.resume_url); } catch (e) { console.error('registerPrivateFile error', e?.message || e); }
     }
 
     await base44.asServiceRole.entities.MemberProfile.update(profile.id, patch);

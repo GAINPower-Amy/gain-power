@@ -1,0 +1,49 @@
+{
+  "name": "PrivateFileOwner",
+  "type": "object",
+  "properties": {
+    "file_uri": {
+      "type": "string",
+      "description": "The private file URI returned by UploadPrivateFile (e.g. private/...)"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Email of the user who uploaded the private file"
+    },
+    "gain_id": {
+      "type": "string",
+      "description": "GAIN identity id of the uploader"
+    }
+  },
+  "required": [
+    "file_uri",
+    "owner_email"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "data.owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

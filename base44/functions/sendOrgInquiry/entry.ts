@@ -9,8 +9,6 @@ export default async function (req) {
 
     const body = await req.json().catch(() => ({}));
     const org_id = String(body?.org_id || '').trim();
-    const name = String(body?.name || user.full_name || '').trim();
-    const email = String(body?.email || user.email || '').trim();
     const message = String(body?.message || '').trim();
 
     if (!org_id || !message) {
@@ -22,10 +20,17 @@ export default async function (req) {
       return Response.json({ error: 'Organization has no contact email' }, { status: 400 });
     }
 
+    // The sender identity is the authenticated, verified account — never a
+    // caller-supplied name/email, so this endpoint can't be used to impersonate
+    // a third party to the organization's contact inbox.
+    const senderName = String(user.full_name || user.email).trim();
+    const senderEmail = String(user.email).trim();
+
     await base44.asServiceRole.integrations.Core.SendEmail({
       to: org.contact_email,
-      subject: `New inquiry from ${name} via GAINPower`,
-      body: `Name: ${name}\nEmail: ${email}\n\nMessage:\n${message}`,
+      subject: `New inquiry from ${senderName} via GAINPower`,
+      body: `Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${message}`,
+      reply_to: senderEmail,
     });
 
     return Response.json({ success: true });

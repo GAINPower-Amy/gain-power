@@ -20,6 +20,10 @@ export default function SubmitDigitalResource() {
     const file = e.target.files[0];
     if (!file) return;
     const { file_url } = await base44.integrations.Core.UploadPrivateFile({ file });
+    // Record server-side that the signed-in user owns this private file, so the
+    // download function can later verify the resource's file_url was uploaded by
+    // its creator (prevents pointing file_url at another member's private file).
+    try { await base44.functions.invoke("registerPrivateUpload", { file_uri: file_url }); } catch (_) {}
     setFileUrl(file_url);
   };
 

@@ -26,7 +26,10 @@ Deno.serve(async (req) => {
             const org = await base44.asServiceRole.entities.Organization.get(order.org_id);
             if (!org) return Response.json({ error: "org not found" });
             
-            const code = `JOBFREE-${order.org_id.slice(-6).toUpperCase()}`;
+            // Unguessable reward code (not derived from the public org id) so a
+            // third party can't compute a legitimate org's reward and redeem it
+            // first. earned_org_id scopes redemption to the earning org.
+            const code = `JOBFREE-${crypto.randomUUID().replace(/-/g, '').slice(0, 10).toUpperCase()}`;
             
             const existing = await base44.asServiceRole.entities.Coupon.filter({ code });
             if (existing.length === 0) {
@@ -38,7 +41,8 @@ Deno.serve(async (req) => {
                     max_uses: 1,
                     current_uses: 0,
                     status: "active",
-                    description: "Buy 2 Get 1 Free — complimentary base job post"
+                    description: "Buy 2 Get 1 Free — complimentary base job post",
+                    earned_org_id: order.org_id
                 });
 
                 await base44.asServiceRole.entities.JobOrder.update(order.id, { coupon_code: code });

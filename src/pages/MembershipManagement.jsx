@@ -91,32 +91,20 @@ export default function MembershipManagement() {
     enabled: !!user,
   });
 
+  // Plan changes are authorized server-side. Paid upgrades never grant the
+  // entitlement from the browser — they return a Stripe Checkout URL and the
+  // webhook grants the plan after verified payment. The client must never write
+  // membership_plan or fabricate a MembershipRecord with amount_paid.
   const changePlanMutation = useMutation({
     mutationFn: async (planId) => {
-      const now = new Date();
-      const expiresAt = planId === "individual_annual"
-        ? new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()).toISOString()
-        : planId === "individual_monthly"
-        ? new Date(now.getFullYear() + 1, now.getMonth(), now.getDate()).toISOString()
-        : null;
-
-      const plan = PLANS.find(p => p.id === planId);
-      await base44.entities.MembershipRecord.create({
-        user_email: user.email,
-        plan: planId,
-        status: "active",
-        amount_paid: plan.price,
-        billing_period_start: now.toISOString(),
-        billing_period_end: expiresAt,
-        notes: `Plan changed to ${PLAN_LABELS[planId]}`,
-      });
-
-      if (profile) {
-        await base44.entities.MemberProfile.update(profile.id, {
-          membership_plan: planId,
-          membership_expires_at: expiresAt,
-        });
+      const res = await base44.functions.invoke("changeIndividualMembership", { plan_id: planId });
+      const data = res?.data || res;
+      // Paid upgrade: redirect to Stripe Checkout. The webhook grants the plan.
+      if (data?.url) {
+        window.location.href = data.url;
+        return;
       }
+      // Downgrade to free completed server-side.
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["myProfile", user?.email]);
@@ -232,8 +220,7 @@ export default function MembershipManagement() {
               <p className="text-sm text-black/50 mb-6">Your current benefits will remain active until the end of your billing period.</p>
             ) : (
               <p className="text-sm text-black/50 mb-6">
-                This will record your plan change. To process payment, please complete checkout via the{" "}
-                <Link to="/Join" className="underline text-black">Join page</Link>.
+                You'll be redirected to secure checkout to complete your upgrade. Your membership activates automatically once payment is confirmed.
               </p>
             )}
             <div className="flex gap-3">

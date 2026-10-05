@@ -332,9 +332,17 @@ export default function AdminDashboard() {
 
   const exportCSV = (data, filename) => {
     if (!data.length) return;
+    // Neutralize spreadsheet formula injection: prefix cells that begin with a
+    // formula-trigger character (=, +, -, @, tab, CR) with a single quote so
+    // Excel/Sheets won't evaluate attacker-controlled content as a formula.
+    const safeCell = (val) => {
+      let s = String(val ?? "");
+      if (/^[=+\-@\t\r]/.test(s)) s = `'${s}`;
+      return `"${s.replace(/"/g, '""')}"`;
+    };
     const headers = Object.keys(data[0]).filter((k) => !["__v"].includes(k));
-    const csv = [headers.join(","), ...data.map((row) => headers.map((h) => `"${String(row[h] || "").replace(/"/g, '""')}"`).join(","))].join("\n");
-    const blob = new Blob([csv], { type: "text/csv" });
+    const csv = [headers.join(","), ...data.map((row) => headers.map((h) => safeCell(row[h])).join(","))].join("\n");
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;

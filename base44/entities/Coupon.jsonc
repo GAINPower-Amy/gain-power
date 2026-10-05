@@ -40,6 +40,17 @@
       "description": "Percentage (0-100) or fixed dollar amount",
       "type": "number"
     },
+    "earned_org_id": {
+      "description": "For org-earned reward coupons, the organization that earned this coupon. redemption must verify the redeeming org matches.",
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
     "expires_at": {
       "description": "Expiration date/time",
       "format": "date-time",
