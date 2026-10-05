@@ -35,6 +35,10 @@ const EXPERIENCE_LEVELS = [
 ];
 import { toast } from "sonner";
 
+// Canonical production origin so the public profile URL preview always shows the
+// real domain instead of whichever preview/sandbox host the builder is on.
+const CANONICAL_ORIGIN = "https://gainpower.app";
+
 const HOW_HEARD_OPTIONS = [
   "A colleague or friend",
   "Social media",
@@ -693,7 +697,7 @@ export default function MemberProfileEdit() {
             <div>
               <Label>Profile URL <span className="text-black/30 font-normal">(optional)</span></Label>
               <div className="flex items-center gap-2 mt-1">
-                <span className="text-sm text-black/50 shrink-0 truncate max-w-[45%]">{window.location.origin}/profile/</span>
+                <span className="text-sm text-black/50 shrink-0 truncate max-w-[45%]">{CANONICAL_ORIGIN}/profile/</span>
                 <Input
                   value={profile.slug}
                   onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '') })}
@@ -703,7 +707,7 @@ export default function MemberProfileEdit() {
               </div>
               {slugStatus === "checking" && <p className="text-xs text-black/40 mt-1">Checking availability…</p>}
               {slugStatus === "taken" && <p className="text-xs text-red-600 mt-1 font-medium">That username is already taken.</p>}
-              {slugStatus === "available" && profile.slug && <p className="text-xs text-green-700 mt-1 font-medium">Available — {window.location.origin}/profile/{profile.slug}</p>}
+              {slugStatus === "available" && profile.slug && <p className="text-xs text-green-700 mt-1 font-medium">Available — {CANONICAL_ORIGIN}/profile/{profile.slug}</p>}
               <p className="text-xs text-black/40 mt-1">Letters, numbers, and hyphens only. This becomes your public profile link — your email is never shown in the URL.</p>
             </div>
             <div className="grid grid-cols-2 gap-4">
