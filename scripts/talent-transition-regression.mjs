@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import ts from 'typescript';
-const source = fs.readFileSync('base44/functions/submitTalentTransitionInterest/entry.ts','utf8').replace(/^import .*;\n/gm,'');
+const source = fs.readFileSync('base44/functions/submitTalentTransitionInterest/entry.ts','utf8').replace(/^import .*;\n/gm,'').replace(/^export /gm,'');
 let handler, created = [], prior = [], blocked = false, fail = false;
 const context = vm.createContext({Response,Date,Set,JSON,console,
  createClientFromRequest:()=>({asServiceRole:{entities:{SiteFeedback:{filter:async()=>{if(fail)throw Error('private detail');return prior;},create:async row=>{created.push(row);return {id:'private-id'};}}}}}),
