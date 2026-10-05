@@ -113,6 +113,8 @@ import MobileJobDiscover from './pages/MobileJobDiscover';
 import AddToHomeScreen from './pages/AddToHomeScreen';
 import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
 import GettingStarted from './pages/GettingStarted';
+import TalentTransition from "./pages/TalentTransition";
+import AdminTalentTransition from "./pages/AdminTalentTransition";
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -221,7 +223,7 @@ const PUBLIC_PAGE_KEYS = new Set([
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
   "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
   "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines",
-  "GetInvolved"
+  "GetInvolved", "TalentTransition"
 ]);
 
 const PUBLIC_PATHS = new Set([
@@ -237,6 +239,8 @@ const PUBLIC_PATHS = new Set([
 const isPublicRoute = (pathname) => {
   const path = pathname.toLowerCase();
   return PUBLIC_PATHS.has(path)
+    || path === '/talent-in-transition'
+    || path.startsWith('/talent-in-transition/')
     || path.startsWith('/org/')
     || path.startsWith('/profile/')
     || path.startsWith('/user/')
@@ -275,6 +279,10 @@ const AuthenticatedApp = () => {
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
+      <Route path="/talent-in-transition" element={<TalentTransition />} />
+      <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
+      <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
+      <Route path="/AdminTalentTransition" element={<AdminOnly><LayoutWrapper currentPageName="AdminTalentTransition"><AdminTalentTransition /></LayoutWrapper></AdminOnly>} />
       <Route path="/embed/consultants" element={<ConsultantDirectoryEmbed />} />
       <Route path="/embed" element={<EmbedPartnerKit />} />
       <Route path="/embed/partner-kit" element={<EmbedPartnerKit />} />
