@@ -4,7 +4,8 @@ import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import {
   Search, UserCheck, Calendar, MapPin, Filter, X, Briefcase,
-  HeartHandshake, Sparkles, ArrowRight, Users, Compass, Target, BookOpen
+  HeartHandshake, Sparkles, ArrowRight, Users, Compass, Target, BookOpen,
+  Mic, GraduationCap, Camera, MessageSquare
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -24,57 +25,106 @@ const SESSION_THEMES = [
   "Navigating Campaign Culture", "Starting a Firm"
 ];
 
+// The four availability buckets this directory surfaces.
+// Each maps to a value in MemberProfile.open_to_categories (or the advisor opt-in for career advice).
+const CATEGORIES = [
+  { key: "career_advice", label: "Career Advisors", icon: HeartHandshake, color: "#12ccf7", desc: "Vetted operatives and coaches for one-on-one career guidance." },
+  { key: "training_workshops", label: "Trainers", icon: GraduationCap, color: "#bffa30", desc: "Members who lead trainings, workshops, and skill-building sessions." },
+  { key: "speaking", label: "Public Speakers", icon: Mic, color: "#eb00b0", desc: "Speakers and panelists for events, panels, and keynotes." },
+  { key: "media_commentary", label: "Media Commentary", icon: Camera, color: "#00bf63", desc: "Press-ready members available for interviews and on-camera commentary." }
+];
+
+const catKey = (c) => c.key;
+
 export default function TalentTaskforce() {
   const [search, setSearch] = useState("");
-  const [typeFilter, setTypeFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [selectedExpertise, setSelectedExpertise] = useState([]);
   const [selectedThemes, setSelectedThemes] = useState([]);
   const [goalFilter, setGoalFilter] = useState("");
 
-  const { data: advisors = [], isLoading } = useQuery({
-    queryKey: ["talent-taskforce-advisors"],
+  // Approved advisors are always included (career_advice bucket).
+  // Members who opted into any of the four open_to_categories are also included.
+  const { data: members = [], isLoading } = useQuery({
+    queryKey: ["talent-taskforce-members"],
     queryFn: async () => {
       const page = await base44.entities.MemberProfile.filter(
-        { is_advisor: true, advisor_status: "approved" },
-        "-created_date"
+        { status: "approved" },
+        "-created_date",
+        { limit: 200 }
       );
-      return page.items ?? page;
+      const items = page.items ?? page;
+      const bucketKeys = CATEGORIES.map(catKey);
+      return items.filter(m => {
+        const cats = Array.isArray(m.open_to_categories) ? m.open_to_categories : [];
+        const hasBucket = cats.some(c => bucketKeys.includes(c));
+        const isApprovedAdvisor = m.is_advisor && m.advisor_status === "approved";
+        return hasBucket || isApprovedAdvisor;
+      });
     }
   });
 
-  const coachCount = useMemo(() => advisors.filter(a => a.advisor_type === "paid_coach").length, [advisors]);
-  const freeCount = advisors.length - coachCount;
-  const allExpertise = useMemo(() => Array.from(new Set(advisors.flatMap(a => a.advisor_expertise_areas || []))).sort(), [advisors]);
+  // Per-category counts (a member can count in several buckets).
+  const counts = useMemo(() => {
+    const c = { all: members.length };
+    CATEGORIES.forEach(cat => {
+      c[cat.key] = members.filter(m => (m.open_to_categories || []).includes(cat.key) ||
+        (cat.key === "career_advice" && m.is_advisor && m.advisor_status === "approved")).length;
+    });
+    return c;
+  }, [members]);
+
+  const allExpertise = useMemo(
+    () => Array.from(new Set(members.flatMap(m => m.advisor_expertise_areas || []))).sort(),
+    [members]
+  );
 
   const toggle = (value, list, setList) => {
     setList(prev => prev.includes(value) ? prev.filter(v => v !== value) : [...prev, value]);
   };
 
-  const filtered = advisors.filter(adv => {
-    if (typeFilter !== "all" && adv.advisor_type !== typeFilter) return false;
-    if (selectedExpertise.length && !selectedExpertise.some(e => adv.advisor_expertise_areas?.includes(e))) return false;
-    if (selectedThemes.length && !selectedThemes.some(t => adv.advisor_session_themes?.includes(t))) return false;
+  const filtered = members.filter(m => {
+    // Category bucket filter.
+    if (categoryFilter !== "all") {
+      const cats = m.open_to_categories || [];
+      const inBucket = cats.includes(categoryFilter) ||
+        (categoryFilter === "career_advice" && m.is_advisor && m.advisor_status === "approved");
+      if (!inBucket) return false;
+    }
+    if (selectedExpertise.length && !selectedExpertise.some(e => m.advisor_expertise_areas?.includes(e))) return false;
+    if (selectedThemes.length && !selectedThemes.some(t => m.advisor_session_themes?.includes(t))) return false;
     if (goalFilter) {
-      const hay = `${adv.advisor_bio} ${adv.advisor_expertise_areas?.join(" ")} ${adv.advisor_session_themes?.join(" ")}`.toLowerCase();
+      const hay = `${m.advisor_bio} ${m.advisor_expertise_areas?.join(" ")} ${m.advisor_session_themes?.join(" ")} ${m.open_to_training_description || ""}`.toLowerCase();
       if (!goalFilter.toLowerCase().split(" ").some(kw => hay.includes(kw))) return false;
     }
     if (search) {
       const q = search.toLowerCase();
-      return adv.full_name?.toLowerCase().includes(q)
-        || adv.current_title?.toLowerCase().includes(q)
-        || adv.current_employer?.toLowerCase().includes(q)
-        || adv.advisor_bio?.toLowerCase().includes(q);
+      return m.full_name?.toLowerCase().includes(q)
+        || m.current_title?.toLowerCase().includes(q)
+        || m.current_employer?.toLowerCase().includes(q)
+        || m.advisor_bio?.toLowerCase().includes(q)
+        || m.bio?.toLowerCase().includes(q);
     }
     return true;
   });
 
   const clearAll = () => {
-    setSearch(""); setTypeFilter("all"); setSelectedExpertise([]); setSelectedThemes([]); setGoalFilter("");
+    setSearch(""); setCategoryFilter("all"); setSelectedExpertise([]); setSelectedThemes([]); setGoalFilter("");
   };
+
+  const memberCats = (m) => {
+    const cats = m.open_to_categories || [];
+    const result = CATEGORIES.filter(c =>
+      cats.includes(c.key) || (c.key === "career_advice" && m.is_advisor && m.advisor_status === "approved")
+    );
+    return result;
+  };
+
+  const activeCat = CATEGORIES.find(c => c.key === categoryFilter);
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
-      <PageMeta title="Talent Taskforce" description="GAIN Power's Talent Taskforce — a network of vetted career advisors and professional coaches for the democracy movement." />
+      <PageMeta title="Talent Taskforce" description="GAIN Power's Talent Taskforce — find vetted career advisors, trainers, public speakers, and media commentators from the democracy movement." />
 
       {/* Hero */}
       <div className="relative bg-slate-900 text-white overflow-hidden">
@@ -87,36 +137,30 @@ export default function TalentTaskforce() {
             </Badge>
             <h1 className="text-4xl md:text-6xl font-black tracking-tight mb-5 leading-[1.05]">Talent Taskforce</h1>
             <p className="text-xl text-slate-300 leading-relaxed mb-8 max-w-2xl">
-              A vetted network of seasoned democracy operatives and professional coaches giving their time — and their craft — to help you make your next move with confidence.
+              A vetted network of democracy operatives ready to advise, train, speak, and comment. Filter by what you need and reach out directly.
             </p>
             <div className="flex flex-wrap gap-3">
               <Button onClick={() => document.getElementById("taskforce-directory").scrollIntoView({ behavior: "smooth" })}
                 className="bg-[#12ccf7] text-slate-900 hover:bg-[#12ccf7]/90 rounded-full px-7 py-6 text-base font-bold">
-                Find an Advisor <ArrowRight className="w-4 h-4 ml-1" />
+                Browse the Network <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
               <Link to="/MemberProfileEdit">
                 <Button variant="outline" className="border-white/25 text-white hover:bg-white/10 rounded-full px-7 py-6 text-base font-bold bg-transparent">
-                  Become an Advisor
+                  Add Yourself
                 </Button>
               </Link>
             </div>
 
             <div className="flex flex-wrap gap-8 mt-12">
+              {CATEGORIES.map(cat => (
+                <div key={cat.key}>
+                  <div className="text-3xl font-black" style={{ color: cat.color }}>{counts[cat.key] ?? 0}</div>
+                  <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">{cat.label}</div>
+                </div>
+              ))}
               <div>
-                <div className="text-3xl font-black text-[#12ccf7]">{advisors.length}</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Vetted Advisors</div>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-[#bffa30]">{freeCount}</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Free Career Advisors</div>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-[#eb00b0]">{coachCount}</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Professional Coaches</div>
-              </div>
-              <div>
-                <div className="text-3xl font-black text-white">{allExpertise.length}</div>
-                <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Expertise Areas</div>
+                <div className="text-3xl font-black text-white">{counts.all}</div>
+                <div className="text-xs text-slate-400 uppercase tracking-wider mt-1">Total Members</div>
               </div>
             </div>
           </div>
@@ -126,35 +170,52 @@ export default function TalentTaskforce() {
       {/* How it works */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
         <div className="text-center max-w-2xl mx-auto mb-10">
-          <h2 className="text-3xl font-black text-slate-900 mb-3">How the Taskforce works</h2>
-          <p className="text-slate-600">Two ways to get guidance, on your terms. Free advisors give back to the movement; professional coaches offer deeper, paid engagements.</p>
+          <h2 className="text-3xl font-black text-slate-900 mb-3">Four ways to tap the network</h2>
+          <p className="text-slate-600">Every member below has opted in to be reached for at least one of these. Filter the directory to find the right fit.</p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[
-            { icon: HeartHandshake, color: "text-[#12ccf7]", bg: "bg-[#12ccf7]/10", title: "Free Career Advice", body: "Vetted operatives volunteer time for informational interviews and tactical career guidance. No cost, just give-and-get in the movement." },
-            { icon: Briefcase, color: "text-[#eb00b0]", bg: "bg-[#eb00b0]/10", title: "Professional Coaching", body: "Book deeper, paid coaching with experienced coaches — negotiation, leadership, firm-building. Bring your goals; they bring the reps." },
-            { icon: Users, color: "text-[#bffa30]", bg: "bg-[#bffa30]/20", title: "Built on trust", body: "Every advisor is an approved GAIN member. Sessions are bounded, confidential, and designed to move you forward." },
-          ].map(({ icon: Icon, color, bg, title, body }) => (
-            <div key={title} className="bg-white rounded-2xl p-7 border border-slate-200 shadow-sm">
-              <div className={`w-11 h-11 rounded-xl ${bg} flex items-center justify-center mb-4`}>
-                <Icon className={`w-5 h-5 ${color}`} />
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {CATEGORIES.map(({ key, label, icon: Icon, color, desc }) => (
+            <button key={key} onClick={() => { setCategoryFilter(key); document.getElementById("taskforce-directory").scrollIntoView({ behavior: "smooth" }); }}
+              className={`text-left bg-white rounded-2xl p-6 border shadow-sm transition-all ${categoryFilter === key ? "border-slate-900 ring-1 ring-slate-900" : "border-slate-200 hover:border-slate-300"}`}>
+              <div className="w-11 h-11 rounded-xl flex items-center justify-center mb-4" style={{ backgroundColor: `${color}1a` }}>
+                <Icon className="w-5 h-5" style={{ color }} />
               </div>
-              <h3 className="font-bold text-slate-900 mb-2">{title}</h3>
-              <p className="text-sm text-slate-600 leading-relaxed">{body}</p>
-            </div>
+              <h3 className="font-bold text-slate-900 mb-1.5">{label}</h3>
+              <p className="text-sm text-slate-600 leading-relaxed">{desc}</p>
+              <p className="text-xs text-slate-400 mt-3 font-semibold">{counts[key] ?? 0} available</p>
+            </button>
           ))}
         </div>
       </div>
 
       {/* Directory */}
       <div id="taskforce-directory" className="max-w-7xl mx-auto px-4 sm:px-6">
+        {/* Category tabs */}
+        <div className="bg-white rounded-3xl p-3 border border-slate-200 shadow-sm mb-8 overflow-x-auto">
+          <div className="flex items-center gap-2 min-w-max">
+            <button
+              onClick={() => setCategoryFilter("all")}
+              className={`px-4 py-2 rounded-full text-sm font-semibold transition-all ${categoryFilter === "all" ? "bg-slate-900 text-white" : "text-slate-600 hover:bg-slate-100"}`}>
+              All ({counts.all})
+            </button>
+            {CATEGORIES.map(cat => (
+              <button key={cat.key} onClick={() => setCategoryFilter(cat.key)}
+                className={`px-4 py-2 rounded-full text-sm font-semibold transition-all flex items-center gap-1.5 ${categoryFilter === cat.key ? "text-white" : "text-slate-600 hover:bg-slate-100"}`}
+                style={categoryFilter === cat.key ? { backgroundColor: cat.color } : {}}>
+                <cat.icon className="w-4 h-4" />
+                {cat.label} ({counts[cat.key] ?? 0})
+              </button>
+            ))}
+          </div>
+        </div>
+
         {/* Guided goal picker */}
         <div className="bg-white rounded-3xl p-7 border border-slate-200 shadow-sm mb-8">
           <div className="flex items-center gap-3 mb-4">
             <Compass className="w-5 h-5 text-[#144fd9]" />
-            <h2 className="text-xl font-bold text-slate-900">Who should I talk to?</h2>
+            <h2 className="text-xl font-bold text-slate-900">What do you need help with?</h2>
           </div>
-          <p className="text-slate-600 mb-5 text-sm">Pick a goal to surface advisors who can help.</p>
+          <p className="text-slate-600 mb-5 text-sm">Pick a goal to surface members who can help.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
               { kw: "transitioning into politics", label: "Transitioning into Politics", desc: "Moving from another field into democracy work.", icon: Target, tone: "text-[#144fd9]" },
@@ -183,31 +244,28 @@ export default function TalentTaskforce() {
             <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm sticky top-24">
               <div className="flex items-center justify-between mb-4">
                 <h3 className="font-bold text-slate-900 flex items-center gap-2 text-sm"><Filter className="w-4 h-4" /> Filters</h3>
-                {(typeFilter !== "all" || selectedExpertise.length || selectedThemes.length) && (
+                {(categoryFilter !== "all" || selectedExpertise.length || selectedThemes.length) && (
                   <button onClick={clearAll} className="text-xs text-slate-500 hover:text-slate-900 font-medium">Reset</button>
                 )}
               </div>
               <div className="space-y-5">
                 <div>
-                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Advisor Type</label>
-                  <div className="flex flex-col gap-1.5">
-                    {[["all", "All Types"], ["free_advice", "Free Advisors"], ["paid_coach", "Pro Coaches"]].map(([v, l]) => (
-                      <label key={v} className="flex items-center gap-2 text-sm cursor-pointer text-slate-700">
-                        <input type="radio" name="tt-type" checked={typeFilter === v} onChange={() => setTypeFilter(v)} className="accent-[#144fd9]" />
-                        {l}
-                      </label>
-                    ))}
-                  </div>
+                  <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Current category</label>
+                  <p className="text-sm text-slate-700">
+                    {activeCat ? (
+                      <span className="inline-flex items-center gap-1.5"><activeCat.icon className="w-4 h-4" style={{ color: activeCat.color }} /> {activeCat.label}</span>
+                    ) : "All categories"}
+                  </p>
                 </div>
                 <div>
                   <label className="text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-2 block">Expertise</label>
                   <div className="flex flex-col gap-1.5 max-h-52 overflow-y-auto pr-1">
-                    {EXPERTISE_AREAS.map(a => (
+                    {allExpertise.length ? allExpertise.map(a => (
                       <label key={a} className="flex items-center gap-2 text-sm cursor-pointer text-slate-700">
                         <input type="checkbox" checked={selectedExpertise.includes(a)} onChange={() => toggle(a, selectedExpertise, setSelectedExpertise)} className="rounded border-slate-300 text-[#144fd9] focus:ring-[#144fd9]" />
                         {a}
                       </label>
-                    ))}
+                    )) : <span className="text-xs text-slate-400">No expertise tags yet</span>}
                   </div>
                 </div>
                 <div>
@@ -240,7 +298,7 @@ export default function TalentTaskforce() {
             </div>
 
             <div className="flex items-center justify-between mb-5">
-              <h2 className="text-lg font-bold text-slate-900">{filtered.length} {filtered.length === 1 ? "advisor" : "advisors"}</h2>
+              <h2 className="text-lg font-bold text-slate-900">{filtered.length} {filtered.length === 1 ? "member" : "members"}</h2>
             </div>
 
             {isLoading ? (
@@ -250,55 +308,70 @@ export default function TalentTaskforce() {
             ) : filtered.length === 0 ? (
               <div className="text-center py-16 bg-white border border-slate-200 rounded-2xl">
                 <UserCheck className="w-12 h-12 text-slate-300 mx-auto mb-3" />
-                <h3 className="text-lg font-semibold text-slate-900">No advisors match</h3>
+                <h3 className="text-lg font-semibold text-slate-900">No members match</h3>
                 <p className="text-slate-500 mt-1 text-sm">Try adjusting your filters or search.</p>
                 <Button variant="outline" onClick={clearAll} className="mt-4">Clear all filters</Button>
               </div>
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {filtered.map(adv => (
-                  <Link key={adv.id} to={adv.slug ? `/profile/${adv.slug}` : `/advisor/${adv.id}`} className="block group">
-                    <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 hover:shadow-md transition-all h-full flex flex-col">
-                      <div className="flex items-start gap-4 mb-4">
-                        <div className="w-16 h-16 rounded-full bg-slate-100 shrink-0 overflow-hidden border border-slate-200">
-                          {adv.headshot ? (
-                            <img src={adv.headshot} alt={adv.full_name} className="w-full h-full object-cover" />
-                          ) : (
-                            <UserCheck className="w-8 h-8 m-auto mt-4 text-slate-400" />
-                          )}
-                        </div>
-                        <div className="min-w-0">
-                          <div className="flex items-center gap-2 flex-wrap">
-                            <h3 className="font-bold text-lg text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-1">{adv.full_name}</h3>
-                            {adv.advisor_type === "paid_coach" ? (
-                              <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border-none text-[10px] px-1.5 py-0">Pro Coach</Badge>
+                {filtered.map(m => {
+                  const cats = memberCats(m);
+                  const isCoach = m.is_advisor && m.advisor_status === "approved" && m.advisor_type === "paid_coach";
+                  return (
+                    <Link key={m.id} to={m.slug ? `/profile/${m.slug}` : `/advisor/${m.id}`} className="block group">
+                      <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 hover:shadow-md transition-all h-full flex flex-col">
+                        <div className="flex items-start gap-4 mb-4">
+                          <div className="w-16 h-16 rounded-full bg-slate-100 shrink-0 overflow-hidden border border-slate-200">
+                            {m.headshot ? (
+                              <img src={m.headshot} alt={m.full_name} className="w-full h-full object-cover" />
                             ) : (
-                              <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none text-[10px] px-1.5 py-0">Free Advice</Badge>
+                              <UserCheck className="w-8 h-8 m-auto mt-4 text-slate-400" />
                             )}
                           </div>
-                          <p className="text-sm font-medium text-slate-700 line-clamp-1">{adv.current_title}</p>
-                          <p className="text-xs text-slate-500 line-clamp-1">{adv.current_employer}</p>
+                          <div className="min-w-0">
+                            <div className="flex items-center gap-2 flex-wrap">
+                              <h3 className="font-bold text-lg text-slate-900 group-hover:text-[#144fd9] transition-colors line-clamp-1">{m.full_name}</h3>
+                              {isCoach && (
+                                <Badge className="bg-amber-100 text-amber-800 hover:bg-amber-100 border-none text-[10px] px-1.5 py-0">Pro Coach</Badge>
+                              )}
+                            </div>
+                            <p className="text-sm font-medium text-slate-700 line-clamp-1">{m.current_title}</p>
+                            <p className="text-xs text-slate-500 line-clamp-1">{m.current_employer}</p>
+                          </div>
+                        </div>
+
+                        {(m.advisor_bio || m.open_to_training_description) && (
+                          <p className="text-sm text-slate-600 line-clamp-2 mb-3">{m.advisor_bio || m.open_to_training_description}</p>
+                        )}
+
+                        {/* Availability buckets the member belongs to */}
+                        <div className="flex flex-wrap gap-1.5 mb-3">
+                          {cats.map(c => (
+                            <span key={c.key} className="text-[10px] font-semibold px-2 py-1 rounded-md inline-flex items-center gap-1" style={{ backgroundColor: `${c.color}1a`, color: c.color }}>
+                              <c.icon className="w-3 h-3" /> {c.label}
+                            </span>
+                          ))}
+                        </div>
+
+                        <div className="flex flex-wrap gap-1.5 mb-4">
+                          {m.advisor_expertise_areas?.slice(0, 3).map(exp => (
+                            <span key={exp} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-md">{exp}</span>
+                          ))}
+                          {m.advisor_expertise_areas?.length > 3 && (
+                            <span className="text-[10px] bg-slate-50 text-slate-400 px-2 py-1 rounded-md">+{m.advisor_expertise_areas.length - 3}</span>
+                          )}
+                        </div>
+
+                        <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
+                          <span className="text-slate-500 flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {m.location || "Remote"}</span>
+                          <span className="font-semibold text-[#144fd9] flex items-center gap-1">
+                            {m.public_contact_email ? <>Email <MessageSquare className="w-4 h-4" /></> : <>View & Book <Calendar className="w-4 h-4" /></>}
+                          </span>
                         </div>
                       </div>
-
-                      {adv.advisor_bio && <p className="text-sm text-slate-600 line-clamp-2 mb-3">{adv.advisor_bio}</p>}
-
-                      <div className="flex flex-wrap gap-1.5 mb-4">
-                        {adv.advisor_expertise_areas?.slice(0, 3).map(exp => (
-                          <span key={exp} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-md">{exp}</span>
-                        ))}
-                        {adv.advisor_expertise_areas?.length > 3 && (
-                          <span className="text-[10px] bg-slate-50 text-slate-400 px-2 py-1 rounded-md">+{adv.advisor_expertise_areas.length - 3}</span>
-                        )}
-                      </div>
-
-                      <div className="mt-auto pt-4 border-t border-slate-100 flex items-center justify-between text-sm">
-                        <span className="text-slate-500 flex items-center gap-1.5"><MapPin className="w-4 h-4" /> {adv.location || "Remote"}</span>
-                        <span className="font-semibold text-[#144fd9] flex items-center gap-1">View & Book <Calendar className="w-4 h-4" /></span>
-                      </div>
-                    </div>
-                  </Link>
-                ))}
+                    </Link>
+                  );
+                })}
               </div>
             )}
           </div>
@@ -308,11 +381,11 @@ export default function TalentTaskforce() {
       {/* Become an advisor CTA */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
         <div className="bg-gradient-to-br from-[#12ccf7]/15 via-[#eb00b0]/10 to-[#bffa30]/15 border border-[#12ccf7]/30 rounded-3xl p-8 md:p-12 text-center">
-          <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">Have wisdom to share? Join the Taskforce.</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto mb-6">If you've run campaigns, built firms, or navigated the democracy ecosystem, your experience belongs here. Opt in as an advisor or coach from your profile.</p>
+          <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">Have wisdom to share? Add yourself to the Taskforce.</h2>
+          <p className="text-slate-600 max-w-2xl mx-auto mb-6">Whether you advise, train, speak, or take press calls, opt in from your profile so the right people can find you.</p>
           <Link to="/MemberProfileEdit">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 text-base font-bold">
-              Become an Advisor <ArrowRight className="w-4 h-4 ml-1" />
+              Update your availability <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>
         </div>
