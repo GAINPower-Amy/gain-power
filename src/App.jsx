@@ -181,6 +181,7 @@ import VendorScoreDashboard from './pages/VendorScoreDashboard';
 import AdminRevenue from './pages/AdminRevenue';
 import SecurityPublishGate from './pages/SecurityPublishGate';
 import TalentTaskforce from './pages/TalentTaskforce';
+import BecomeAdvisor from './pages/BecomeAdvisor';
 
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -947,6 +948,12 @@ const AuthenticatedApp = () => {
             <TalentTaskforce />
           </LayoutWrapper>
         } />
+        <Route path="/BecomeAdvisor" element={
+          <LayoutWrapper currentPageName="BecomeAdvisor">
+            <BecomeAdvisor />
+          </LayoutWrapper>
+        } />
+        <Route path="/become-an-advisor" element={<Navigate to="/BecomeAdvisor" replace />} />
         {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">

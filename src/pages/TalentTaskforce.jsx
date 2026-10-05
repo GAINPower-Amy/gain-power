@@ -144,9 +144,9 @@ export default function TalentTaskforce() {
                 className="bg-[#12ccf7] text-slate-900 hover:bg-[#12ccf7]/90 rounded-full px-7 py-6 text-base font-bold">
                 Browse the Network <ArrowRight className="w-4 h-4 ml-1" />
               </Button>
-              <Link to="/MemberProfileEdit">
+              <Link to="/BecomeAdvisor">
                 <Button variant="outline" className="border-white/25 text-white hover:bg-white/10 rounded-full px-7 py-6 text-base font-bold bg-transparent">
-                  Add Yourself
+                  Become an Advisor
                 </Button>
               </Link>
             </div>
@@ -382,10 +382,10 @@ export default function TalentTaskforce() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
         <div className="bg-gradient-to-br from-[#12ccf7]/15 via-[#eb00b0]/10 to-[#bffa30]/15 border border-[#12ccf7]/30 rounded-3xl p-8 md:p-12 text-center">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">Have wisdom to share? Add yourself to the Taskforce.</h2>
-          <p className="text-slate-600 max-w-2xl mx-auto mb-6">Whether you advise, train, speak, or take press calls, opt in from your profile so the right people can find you.</p>
-          <Link to="/MemberProfileEdit">
+          <p className="text-slate-600 max-w-2xl mx-auto mb-6">Whether you advise, train, speak, or take press calls, opt in so the right people can find you.</p>
+          <Link to="/BecomeAdvisor">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-8 py-6 text-base font-bold">
-              Update your availability <ArrowRight className="w-4 h-4 ml-1" />
+              Become a GAIN Power Advisor <ArrowRight className="w-4 h-4 ml-1" />
             </Button>
           </Link>
         </div>
