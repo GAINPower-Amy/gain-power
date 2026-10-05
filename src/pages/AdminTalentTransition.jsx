@@ -1,0 +1,23 @@
+import React, { useMemo, useState } from "react";
+import { Link } from "react-router-dom";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
+import { useAuth } from "@/lib/AuthContext";
+import { STATES } from "@/data/talentTransition";
+export default function AdminTalentTransition() {
+ const { user } = useAuth(); const queryClient = useQueryClient();
+ const [filter,setFilter]=useState("all");const [search,setSearch]=useState("");const [error,setError]=useState("");const [busy,setBusy]=useState("");
+ const {data:records=[],isLoading,isError}=useQuery({queryKey:["talent-transition-admin"],enabled:user?.role==="admin",queryFn:async()=>{
+   const results=[];let skip=0;
+   while(skip<5000){const rows=await base44.entities.SiteFeedback.filter({title:{$regex:"^\\[Talent in Transition\\] "}},"-created_date",100,skip);results.push(...rows);if(rows.length<100)break;skip+=100;}
+   return results;
+ }});
+ const filtered=useMemo(()=>records.filter(r=>(filter==="all"||r.status===filter)&&[r.user_name,r.user_email,r.title,r.description].join(" ").toLowerCase().includes(search.toLowerCase())),[records,filter,search]);
+ const review=async(record,status)=>{setBusy(record.id);setError("");try{await base44.entities.SiteFeedback.update(record.id,{status});await queryClient.invalidateQueries({queryKey:["talent-transition-admin"]});}catch{setError("Could not update this request. Please try again.");}finally{setBusy("");}};
+ if(user?.role!=="admin")return <p className="p-8">Administrator access required.</p>;
+ return <div className="max-w-6xl mx-auto px-6 py-10"><Link to="/talent-in-transition" className="text-blue-700 text-sm">← Open Talent in Transition</Link><h1 className="text-3xl font-bold mt-5">Talent in Transition requests</h1><p className="text-slate-600 mt-3">Private program inquiries, Task Force interests, employer participation, resource suggestions, and corrections. Contact details are self-reported. No automated mailing-list enrollment or employer sharing occurs.</p>
+ <div className="flex flex-wrap gap-4 my-6"><input aria-label="Search transition requests" value={search} onChange={e=>setSearch(e.target.value)} placeholder="Search name, email, state, or interest…" className="border rounded-lg p-3 flex-1 min-w-48"/><select aria-label="Request status" value={filter} onChange={e=>setFilter(e.target.value)} className="border rounded-lg p-3"><option value="all">All statuses</option>{["new","reviewed","planned","implemented","declined"].map(s=><option key={s}>{s}</option>)}</select></div>
+ {error&&<p role="alert" className="text-red-700">{error}</p>}
+ {isLoading?<p role="status">Loading requests…</p>:isError?<p role="alert">Unable to load requests. Try reloading.</p>:<><p className="text-sm text-slate-600 mb-5">{filtered.length} requests · {records.filter(r=>r.status==="new").length} new</p>{filtered.length?filtered.map(r=><article key={r.id} className="border rounded-xl p-6 mb-4 bg-white"><div className="flex flex-wrap justify-between gap-4"><div><h2 className="font-bold text-lg">{r.user_name}</h2><p className="text-sm text-slate-600">{r.user_email} · {new Date(r.created_date).toLocaleString()}</p><p className="text-sm font-semibold mt-2">{r.title}</p></div><label className="text-sm">Review status<select aria-label={"Status for "+r.user_name} value={r.status||"new"} disabled={busy===r.id} onChange={e=>review(r,e.target.value)} className="block border p-2 rounded-lg mt-1">{["new","reviewed","planned","implemented","declined"].map(s=><option key={s}>{s}</option>)}</select></label></div><p className="whitespace-pre-wrap text-sm mt-5 leading-relaxed">{r.description}</p></article>):<p>No matching requests.</p>}</>}
+ <section className="border rounded-xl p-6 bg-slate-50 mt-10"><h2 className="text-xl font-bold">Program operations</h2><ul className="list-disc pl-5 mt-4 space-y-2 text-sm"><li>Assign a reviewer to new support requests and Task Force inquiries.</li><li>Confirm session dates with hosts before adding published events; use “Talent in Transition” in the event title to surface them in the microsite.</li><li>Publish recordings through the existing event recording field.</li><li>Review official benefits directories and flag state-specific changes. The finder includes {STATES.length} locations and uses official navigators rather than unverified application links.</li><li>Arrange voluntary 30-, 60-, and 90-day follow-up; confirm separately before sharing any information with employers.</li></ul><div className="flex flex-wrap gap-5 mt-5 text-sm text-blue-700"><Link to="/AdminFeedback">Full feedback queue</Link><Link to="/events">Events</Link><Link to="/talent-in-transition/plan">Support plan</Link></div></section></div>;
+}
