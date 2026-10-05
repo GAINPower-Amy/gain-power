@@ -1,10 +1,11 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
 import { enforcePublicAccess, PUBLIC_DATA_HEADERS } from "../../shared/abuseGuard.ts";
 
+// Rate limiting uses the shared abuse guard; the company field is a honeypot.
 // Public inquiry intake only. No account creation, employer sharing, emails,
 // identity claims, or publication. Reuses the admin-only SiteFeedback queue.
 const INTENTS = new Set(["support", "updates", "task_force", "employer", "resource", "correction"]);
-const STATES = new Set(["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TN","TX","UT","VT","VA","WA","WV","WI","WY","AS","GU","MP","PR","VI"]);
+const STATES = new Set(["AL","AK","AZ","AR","CA","CO","CT","DE","DC","FL","GA","HI","ID","IL","IN","IA","KS","KY","LA","ME","MD","MA","MI","MN","MS","MO","MT","NE","NV","NH","NJ","NM","NY","NC","ND","OH","OK","OR","PA","RI","SC","SD","TN","TX","UT","VT","VA","WA","WV","WI","WY","AS","GU","MP","PR","VI"]);
 const INTERESTS = new Set(["Health coverage","Unemployment / practical support","Résumé / interviews","Job opportunities","Career fairs","Networking / mentorship","Professional development","Rest / wellbeing","Resource review","Career coaching / mentoring","Employer / recruiter","State / community connector","Session hosting","Participant perspective"]);
 const headers = { ...PUBLIC_DATA_HEADERS, "Cache-Control": "no-store" };
 const reply = (body: Record<string, unknown>, status = 200) => Response.json(body, { status, headers });

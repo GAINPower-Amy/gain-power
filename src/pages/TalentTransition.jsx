@@ -107,7 +107,8 @@ function Sessions() {
 function InterestForm({ helping = false }) {
  const { user } = useAuth();
  const [params]=useSearchParams();
- const initialIntent=helping?(params.get("intent")==="correction"?"correction":"task_force"):(params.get("intent")==="updates"?"updates":"support");
+ const requestedIntent=params.get("intent");
+ const initialIntent=["support","updates","task_force","employer","resource","correction"].includes(requestedIntent)?requestedIntent:(helping?"task_force":"support");
  const [form,setForm]=useState({name:"",email:"",state:"",intent:initialIntent,interests:[],message:"",consent:false,company:""});
  const [status,setStatus]=useState("idle"); const [error,setError]=useState("");
  const update=(key,value)=>setForm(prev=>({...prev,[key]:value}));
