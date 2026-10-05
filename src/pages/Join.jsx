@@ -136,15 +136,13 @@ export default function Join() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <div className="text-center mb-16">
-        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Join GAIN Power: The Professional Community Powering Democracy</h1>
+        <h1 className="text-3xl md:text-4xl font-bold tracking-tight">GAIN Power: The Professional Community Powering Democracy</h1>
         <p className="text-black/60 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
-          GAIN Power connects and promotes the people driving elections, advocacy, governing, and democracy-focused communications. United by shared values, we strengthen democracy by investing in the people who make it work.
+          GAIN Power connects and promotes the people driving elections, advocacy, governing, and democracy-focused communications. As our country's people and institutions come under attack, our community leads the fight — in the resistance, in the courts, on campaigns, in the media, and across government.
         </p>
-        <div className="mt-6 max-w-2xl mx-auto bg-blue-50 border border-blue-200 rounded-xl p-4">
-          <p className="text-sm text-blue-900 leading-relaxed">
-            <strong>Our mission:</strong> demystify, diversify, and democratize democracy — opening doors to careers, connections, and opportunities to make an impact.
-          </p>
-        </div>
+        <p className="text-black/60 mt-4 max-w-2xl mx-auto text-lg leading-relaxed">
+          United by shared values, we strengthen democracy by investing in the people who make it work. Our mission: demystify, diversify, and democratize democracy — opening doors to careers, connections, and opportunities to make an impact.
+        </p>
       </div>
 
       {/* Promo Code */}
