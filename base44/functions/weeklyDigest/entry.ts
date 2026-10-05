@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   const base44 = createClientFromRequest(req);
@@ -63,6 +64,7 @@ This week's highlights:
 
   // Build HTML email
   const buildEmail = () => {
+    const e = (v) => escapeHtml(v);
     const accentCyan = '#12ccf7';
     const accentLime = '#bffa30';
     const accentPink = '#eb00b0';
@@ -82,10 +84,10 @@ This week's highlights:
         <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 16px; border-bottom: 1px solid #eee; padding-bottom: 16px;">
           <tr>
             <td>
-              <p style="margin: 0; font-size: 16px; font-weight: 700; color: #000;">${j.title}</p>
-              <p style="margin: 4px 0 0; font-size: 13px; color: #666;">${j.org_name || ''}${j.location ? ' · ' + j.location : ''}${j.job_type ? ' · ' + j.job_type.replace(/_/g, ' ') : ''}</p>
-              ${j.description ? `<p style="margin: 8px 0 0; font-size: 13px; color: #444; line-height: 1.5;">${j.description.slice(0, 140)}…</p>` : ''}
-              <a href="${baseUrl}/JobDetail?id=${j.id}" style="display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; color: ${accentCyan}; text-decoration: none;">Apply →</a>
+              <p style="margin: 0; font-size: 16px; font-weight: 700; color: #000;">${e(j.title)}</p>
+              <p style="margin: 4px 0 0; font-size: 13px; color: #666;">${e(j.org_name || '')}${j.location ? ' · ' + e(j.location) : ''}${j.job_type ? ' · ' + e(j.job_type.replace(/_/g, ' ')) : ''}</p>
+              ${j.description ? `<p style="margin: 8px 0 0; font-size: 13px; color: #444; line-height: 1.5;">${e(j.description.slice(0, 140))}…</p>` : ''}
+              <a href="${baseUrl}/JobDetail?id=${e(j.id)}" style="display: inline-block; margin-top: 10px; font-size: 11px; font-weight: 700; color: ${accentCyan}; text-decoration: none;">Apply →</a>
             </td>
           </tr>
         </table>`).join('')}
@@ -100,21 +102,21 @@ This week's highlights:
             </td>
           </tr>
         </table>
-        ${upcomingEvents.map(e => {
-          const dateStr = e.start_datetime ? new Date(e.start_datetime).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
+        ${upcomingEvents.map(ev => {
+          const dateStr = ev.start_datetime ? new Date(ev.start_datetime).toLocaleDateString('en-US', { weekday: 'short', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' }) : '';
           return `
         <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 16px; border-bottom: 1px solid #eee; padding-bottom: 16px;">
           <tr>
             <td style="width: 60px; vertical-align: top;">
               <div style="background: #000; color: #fff; text-align: center; padding: 8px 4px; border-radius: 8px; font-size: 11px; font-weight: 700; line-height: 1.3;">
                 ${dateStr ? dateStr.split(',')[0] : ''}<br/>
-                <span style="font-size: 16px;">${e.start_datetime ? new Date(e.start_datetime).getDate() : ''}</span>
+                <span style="font-size: 16px;">${ev.start_datetime ? new Date(ev.start_datetime).getDate() : ''}</span>
               </div>
             </td>
             <td style="padding-left: 16px; vertical-align: top;">
-              <p style="margin: 0; font-size: 15px; font-weight: 700; color: #000;">${e.title}</p>
-              <p style="margin: 4px 0 0; font-size: 12px; color: #888;">${e.org_name || ''}${e.location_text ? ' · ' + e.location_text : ''}${e.location_type === 'virtual' ? ' · Virtual' : ''}</p>
-              <a href="${baseUrl}/EventDetail?id=${e.id}" style="display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; color: ${accentPink}; text-decoration: none;">RSVP →</a>
+              <p style="margin: 0; font-size: 15px; font-weight: 700; color: #000;">${e(ev.title)}</p>
+              <p style="margin: 4px 0 0; font-size: 12px; color: #888;">${e(ev.org_name || '')}${ev.location_text ? ' · ' + e(ev.location_text) : ''}${ev.location_type === 'virtual' ? ' · Virtual' : ''}</p>
+              <a href="${baseUrl}/EventDetail?id=${e(ev.id)}" style="display: inline-block; margin-top: 8px; font-size: 11px; font-weight: 700; color: ${accentPink}; text-decoration: none;">RSVP →</a>
             </td>
           </tr>
         </table>`;

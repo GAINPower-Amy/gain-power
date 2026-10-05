@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { escapeHtml } from '../../shared/security.ts';
 
 function matchesFilters(job, alert) {
   if (alert.location_type && job.location_type !== alert.location_type) return false;
@@ -75,10 +76,12 @@ Deno.serve(async (req) => {
       const matchedJobs = relevantJobs.filter(j => matchesFilters(j, alert));
 
       if (matchedJobs.length > 0) {
+        const safeHost = escapeHtml((req.headers.get('host') || 'gainpower.app').replace(/[^a-zA-Z0-9.\-:]/g, ''));
+        const e = (v) => escapeHtml(v);
         let jobListHtml = matchedJobs.map(j => `
           <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee;">
-            <h3 style="margin:0 0 5px 0;"><a href="https://${req.headers.get("host")}/job/${j.slug || ''}?id=${j.id}">${j.title}</a></h3>
-            <p style="margin:0; color:#666;">${j.org_name} — ${j.location_text || j.location_type}</p>
+            <h3 style="margin:0 0 5px 0;"><a href="https://${safeHost}/job/${e(j.slug || '')}?id=${e(j.id)}">${e(j.title)}</a></h3>
+            <p style="margin:0; color:#666;">${e(j.org_name)} — ${e(j.location_text || j.location_type || '')}</p>
           </div>
         `).join("");
 
@@ -88,7 +91,7 @@ Deno.serve(async (req) => {
           <div style="margin-top: 20px;">
             ${jobListHtml}
           </div>
-          <p>View more jobs at <a href="https://${req.headers.get("host")}/Jobs">GAIN Power Jobs</a>.</p>
+          <p>View more jobs at <a href="https://${safeHost}/Jobs">GAIN Power Jobs</a>.</p>
         `;
 
         await base44.asServiceRole.integrations.Core.SendEmail({
