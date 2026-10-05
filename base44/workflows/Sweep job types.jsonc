@@ -1,0 +1,43 @@
+{
+  "name": "Sweep job types",
+  "description": "Hourly safety net, ten minutes after the Career Center sync. Assigns job_type to any job that has none yet (e.g. created via bulkCreate by the feed syncs) and re-checks jobs still marked needs_review.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "10 * * * *",
+      "one_time_date": null,
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "sweep_job_types",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "assignJobType",
+            "args": {
+              "sweep": true
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}
