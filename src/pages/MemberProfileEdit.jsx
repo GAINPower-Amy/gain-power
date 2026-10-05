@@ -102,6 +102,19 @@ const WEBSITE_TYPES = [
   { value: "other", label: "Other" },
 ];
 
+const ADVISOR_EXPERTISE_AREAS = [
+  "Campaign Management", "Digital Campaigning", "Organizing", "Fundraising",
+  "Communications", "Press", "Data & Analytics", "Field", "Political Consulting",
+  "Hill Jobs", "State Legislative Jobs", "Advocacy Organizations", "Nonprofit Leadership",
+  "Labor Organizing", "Coalition Building", "Operations", "Career Transitions"
+];
+
+const ADVISOR_SESSION_THEMES = [
+  "First 90 Days in a Role", "Negotiating Salary", "Transitioning to Tech",
+  "Managing Up", "Building a Diverse Team", "Burnout & Boundaries",
+  "Navigating Campaign Culture", "Starting a Firm"
+];
+
 const HERE_TO_OPTIONS = [
   { value: "job_opportunities", label: "Find Job Opportunities" },
   { value: "hiring_talent", label: "Hire Talent" },
@@ -184,6 +197,14 @@ export default function MemberProfileEdit() {
     show_email_to_connections: false,
     resume_url: "",
     slug: "",
+    is_advisor: false,
+    advisor_type: "free_advice",
+    advisor_bio: "",
+    advisor_expertise_areas: [],
+    advisor_session_themes: [],
+    advisor_offers_trainings: false,
+    advisor_years_experience: "",
+    advisor_monthly_session_cap: 4,
   });
 
   const [skillsInput, setSkillsInput] = useState("");
@@ -372,6 +393,14 @@ export default function MemberProfileEdit() {
           show_email_to_connections: ep.show_email_to_connections || false,
           resume_url: ep.resume_url || "",
           slug: ep.slug || firstLastSlug(ep.full_name) || "",
+          is_advisor: ep.is_advisor || false,
+          advisor_type: ep.advisor_type || "free_advice",
+          advisor_bio: ep.advisor_bio || "",
+          advisor_expertise_areas: ep.advisor_expertise_areas || [],
+          advisor_session_themes: ep.advisor_session_themes || [],
+          advisor_offers_trainings: ep.advisor_offers_trainings || false,
+          advisor_years_experience: ep.advisor_years_experience || "",
+          advisor_monthly_session_cap: ep.advisor_monthly_session_cap ?? 4,
         });
         setSkillsInput((ep.skills || []).join(", "));
         setAlternateEmailsInput((ep.alternate_emails || []).join(", "));
@@ -1189,6 +1218,104 @@ export default function MemberProfileEdit() {
                 <Checkbox checked={profile[key]} onCheckedChange={(v) => setProfile({ ...profile, [key]: v })} /> {label}
               </label>
             ))}
+          </div>
+
+          {/* Advisor opt-in */}
+          <div className="space-y-5 border border-[#12ccf7]/30 rounded-xl p-5 bg-[#12ccf7]/5">
+            <label className="flex items-start gap-3 cursor-pointer">
+              <Checkbox
+                checked={profile.is_advisor}
+                onCheckedChange={(v) => setProfile({ ...profile, is_advisor: v })}
+              />
+              <div>
+                <p className="text-sm font-bold text-black">I want to be an advisor</p>
+                <p className="text-xs text-black/50">Opt in to be listed in the advisor directory (a filtered view of People). Your name, headshot, title, and location above are used on your advisor card. Submissions are reviewed by GAIN before going live.</p>
+              </div>
+            </label>
+
+            {profile.is_advisor && (
+              <>
+                <div>
+                  <Label className="text-sm font-semibold">What type of advisor are you?</Label>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                    <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "free_advice" ? "border-[#144fd9] bg-[#144fd9]/5" : "border-black/15 hover:border-black/30"}`}>
+                      <div className="flex items-center gap-2">
+                        <input type="radio" name="advisor_type" checked={profile.advisor_type === "free_advice"} onChange={() => setProfile({ ...profile, advisor_type: "free_advice" })} className="w-4 h-4" />
+                        <span className="text-sm font-semibold">Career Advisor (Free)</span>
+                      </div>
+                      <p className="text-xs text-black/50 ml-6 mt-1">Volunteer time for informational interviews and casual career advice.</p>
+                    </label>
+                    <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "paid_coach" ? "border-amber-500 bg-amber-50" : "border-black/15 hover:border-black/30"}`}>
+                      <div className="flex items-center gap-2">
+                        <input type="radio" name="advisor_type" checked={profile.advisor_type === "paid_coach"} onChange={() => setProfile({ ...profile, advisor_type: "paid_coach" })} className="w-4 h-4" />
+                        <span className="text-sm font-semibold">Professional Coach (Paid)</span>
+                      </div>
+                      <p className="text-xs text-black/50 ml-6 mt-1">Formal, paid coaching. We link to your scheduling link above.</p>
+                    </label>
+                  </div>
+                  <p className="text-xs text-black/40 mt-2">Your personal calendar link (under Availability above) is what members use to book you.</p>
+                </div>
+
+                <div>
+                  <Label className="text-sm font-semibold">Advisor Bio</Label>
+                  <Textarea value={profile.advisor_bio} onChange={(e) => setProfile({ ...profile, advisor_bio: e.target.value })} placeholder="Tell members about your career journey and what you can help with..." rows={3} className="mt-1 rounded-lg" />
+                </div>
+
+                <div>
+                  <Label className="text-sm font-semibold">Areas of Expertise</Label>
+                  <div className="flex flex-wrap gap-1.5 mt-2">
+                    {ADVISOR_EXPERTISE_AREAS.map(area => {
+                      const active = profile.advisor_expertise_areas?.includes(area);
+                      return (
+                        <button key={area} type="button" onClick={() => {
+                          const updated = active ? profile.advisor_expertise_areas.filter(a => a !== area) : [...(profile.advisor_expertise_areas || []), area];
+                          setProfile({ ...profile, advisor_expertise_areas: updated });
+                        }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#12ccf7] text-black border-[#12ccf7]" : "bg-white text-black/60 border-black/20 hover:border-black/40"}`}>{area}</button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <Label className="text-sm font-semibold">Suggested Session Themes</Label>
+                  <p className="text-xs text-black/50 mb-2">What specific topics do you love advising on? Helps members know what to ask you.</p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {ADVISOR_SESSION_THEMES.map(theme => {
+                      const active = profile.advisor_session_themes?.includes(theme);
+                      return (
+                        <button key={theme} type="button" onClick={() => {
+                          const updated = active ? profile.advisor_session_themes.filter(t => t !== theme) : [...(profile.advisor_session_themes || []), theme];
+                          setProfile({ ...profile, advisor_session_themes: updated });
+                        }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"}`}>{theme}</button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label className="text-sm font-semibold">Years of Experience</Label>
+                    <Input type="number" value={profile.advisor_years_experience} onChange={(e) => setProfile({ ...profile, advisor_years_experience: e.target.value })} placeholder="e.g. 10" className="mt-1 rounded-lg" />
+                  </div>
+                  <div>
+                    <Label className="text-sm font-semibold">Monthly Session Cap</Label>
+                    <Input type="number" value={profile.advisor_monthly_session_cap} onChange={(e) => setProfile({ ...profile, advisor_monthly_session_cap: parseInt(e.target.value) || 0 })} placeholder="e.g. 4" className="mt-1 rounded-lg" />
+                  </div>
+                </div>
+
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox checked={profile.advisor_offers_trainings} onCheckedChange={(v) => setProfile({ ...profile, advisor_offers_trainings: v })} />
+                  <div>
+                    <p className="text-sm font-medium">I'm open to leading trainings or panels</p>
+                    <p className="text-xs text-black/40">GAIN Power can contact you to participate in official programming.</p>
+                  </div>
+                </label>
+
+                {existingProfile?.advisor_status && existingProfile.advisor_status !== "pending" && (
+                  <p className="text-xs text-black/50">Advisor status: <span className="font-semibold capitalize">{existingProfile.advisor_status}</span></p>
+                )}
+              </>
+            )}
           </div>
 
           {/* Trainings */}

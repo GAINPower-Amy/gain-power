@@ -389,6 +389,201 @@
       "type": "string",
       "description": "Personal scheduling/calendar link (e.g. Calendly). Required for the 'career_advice' open-to option to be live to other members."
     },
+    "is_advisor": {
+      "type": "boolean",
+      "default": false,
+      "description": "Member has opted in to be listed as an advisor. When true and advisor_status is 'approved', the member appears in the advisor directory (a filtered view of People).",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "approved",
+        "paused"
+      ],
+      "default": "pending",
+      "description": "Admin review status for the advisor opt-in. 'approved' makes the member visible in the advisor directory. The member controls opt-in via is_advisor; this field gates publish visibility.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "advisor_type": {
+      "type": "string",
+      "enum": [
+        "free_advice",
+        "paid_coach"
+      ],
+      "default": "free_advice",
+      "description": "Whether the advisor volunteers free career advice or offers paid coaching.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_bio": {
+      "type": "string",
+      "description": "Advisor-specific bio shown on the advisor directory card (separate from the general member bio).",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_expertise_areas": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Areas this advisor can advise on (e.g. Campaign Management, Fundraising).",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_session_themes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Suggested session themes members can book this advisor for.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_offers_trainings": {
+      "type": "boolean",
+      "default": false,
+      "description": "Advisor is open to leading trainings or panels for GAIN programming.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_years_experience": {
+      "type": "number",
+      "description": "Years of experience the advisor brings.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "advisor_monthly_session_cap": {
+      "type": "number",
+      "default": 4,
+      "description": "Max advising sessions per month the advisor will accept.",
+      "rls": {
+        "read": true,
+        "write": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
     "gain_looking_for": {
       "type": "string"
     },
