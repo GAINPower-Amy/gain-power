@@ -257,7 +257,7 @@ export default function TalentTaskforce() {
             ) : (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                 {filtered.map(adv => (
-                  <Link key={adv.id} to={`/advisor/${adv.id}`} className="block group">
+                  <Link key={adv.id} to={adv.slug ? `/profile/${adv.slug}` : `/advisor/${adv.id}`} className="block group">
                     <div className="bg-white border border-slate-200 rounded-2xl p-5 hover:border-slate-300 hover:shadow-md transition-all h-full flex flex-col">
                       <div className="flex items-start gap-4 mb-4">
                         <div className="w-16 h-16 rounded-full bg-slate-100 shrink-0 overflow-hidden border border-slate-200">
