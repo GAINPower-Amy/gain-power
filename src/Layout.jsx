@@ -295,12 +295,21 @@ export default function Layout({ children, currentPageName }) {
                             </div>
                           </Link>
                           
+                          <Link to="/MemberProfileEdit" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
+                              <User className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Edit Profile</h4>
+                              <p className="text-xs text-black/50">Update your member profile</p>
+                            </div>
+                          </Link>
                           <Link to="/CandidateProfile" className="flex items-start gap-3 group">
                             <div className="p-2 bg-green-50 text-green-600 rounded-lg group-hover:bg-green-100 transition-colors">
                               <Bookmark className="w-4 h-4" />
                             </div>
                             <div>
-                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Profile &amp; Bookmarks</h4>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Bookmarks</h4>
                               <p className="text-xs text-black/50">Manage your saved items</p>
                             </div>
                           </Link>
@@ -564,7 +573,8 @@ export default function Layout({ children, currentPageName }) {
                       <Link to="/AdminModeration" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Moderation Queue</Link>
                     )}
                     <Link to="/UserDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Dashboard</Link>
-                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Profile &amp; Bookmarks</Link>
+                    <Link to="/MemberProfileEdit" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Edit Profile</Link>
+                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Bookmarks</Link>
                     <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Network</Link>
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Sessions &amp; Advising</Link>
                     <Link to="/MyDigitalProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Tools &amp; Resources</Link>
