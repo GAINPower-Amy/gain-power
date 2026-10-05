@@ -9,7 +9,6 @@ export const FILTERS = [
   { key: "job", label: "Jobs" },
   { key: "org_post", label: "Dispatches" },
   { key: "post", label: "Community" },
-  { key: "nomination", label: "Awards" },
   { key: "member", label: "New Voices" },
 ];
 
@@ -41,7 +40,6 @@ export function useActivityFeed(user) {
       base44.entities.MemberPost.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-mposts"] })),
       base44.entities.Post.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-orgposts"] })),
       base44.entities.MemberProfile.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-members"] })),
-      base44.entities.AwardNomination.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-nominations"] })),
       base44.entities.EventRSVP.subscribe(() => queryClient.invalidateQueries({ queryKey: ["activity-rsvps", user?.email] })),
     ];
     return () => unsubs.forEach((u) => u());
@@ -61,7 +59,7 @@ export function useActivityFeed(user) {
 
   const { data: events = [] } = useQuery({
     queryKey: ["activity-events"],
-    queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_datetime", 20),
+    queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_time", 20),
     enabled: !!user,
   });
 
@@ -85,12 +83,6 @@ export function useActivityFeed(user) {
   const { data: newMembers = [] } = useQuery({
     queryKey: ["activity-members"],
     queryFn: () => base44.entities.MemberProfile.filter({ status: "approved" }, "-created_date", 10),
-    enabled: !!user,
-  });
-
-  const { data: nominations = [] } = useQuery({
-    queryKey: ["activity-nominations"],
-    queryFn: () => base44.entities.AwardNomination.filter({ status: "approved" }, "-created_date", 10),
     enabled: !!user,
   });
 
@@ -120,7 +112,7 @@ export function useActivityFeed(user) {
       _rich: !!j.org_logo,
     }));
 
-    events.filter((e) => new Date(e.start_datetime) > now).forEach((e) => items.push({
+    events.filter((e) => new Date(e.start_time) > now).forEach((e) => items.push({
       ...e, _type: "event", _date: e.created_date,
       _title: e.title, _body: stripHtml(e.description)?.slice(0, 200),
       _org: e.org_name, _avatar: e.cover_image,
@@ -156,19 +148,11 @@ export function useActivityFeed(user) {
       _priority: 1, _rich: !!m.headshot,
     }));
 
-    nominations.forEach((n) => items.push({
-      ...n, _type: "nomination", _date: n.created_date,
-      _title: `${n.nominee_name} nominated for ${n.category_name}`,
-      _body: n.statement?.slice(0, 200),
-      _avatar: n.nominee_headshot,
-      _priority: 2, _rich: !!n.nominee_headshot,
-    }));
-
     return items.sort((a, b) => {
       if (b._priority !== a._priority) return b._priority - a._priority;
       return new Date(b._date) - new Date(a._date);
     });
-  }, [jobs, events, memberPosts, orgPosts, newMembers, nominations, followedOrgIds, user]);
+  }, [jobs, events, memberPosts, orgPosts, newMembers, followedOrgIds, user]);
 
   const filtered = filter === "all" ? allItems : allItems.filter((i) => i._type === filter);
 

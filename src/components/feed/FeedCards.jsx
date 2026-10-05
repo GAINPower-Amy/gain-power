@@ -9,7 +9,6 @@ export const TYPE_META = {
   post: { label: "COMMUNITY", accent: "#bffa30" },
   org_post: { label: "DISPATCH", accent: "#48f1d0" },
   member: { label: "NEW VOICE", accent: "#ffaffc" },
-  nomination: { label: "AWARDS", accent: "#f59e0b" },
 };
 
 export function timeAgo(date) {
@@ -59,8 +58,8 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
       {/* CTA strip */}
       <div className="border-t border-white/10 bg-black/5 backdrop-blur-sm flex items-center justify-between px-6 py-3">
         <span className="text-xs text-black/40">
-          {item._type === "event" && item.start_datetime && (
-            <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" />{new Date(item.start_datetime).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
+          {item._type === "event" && item.start_time && (
+            <span className="flex items-center gap-1.5"><Clock className="w-3 h-3" />{new Date(item.start_time).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}</span>
           )}
           {item._type === "job" && item.location && (
             <span className="flex items-center gap-1.5"><MapPin className="w-3 h-3" />{item.location}</span>
@@ -71,11 +70,6 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
             rsvpedIds.has(item.id)
               ? <span className="text-xs text-green-600 font-semibold">✓ Going</span>
               : <button onClick={() => onRsvp(item)} className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP →</button>
-          )}
-          {item._type === "nomination" && (
-            <Link to={createPageUrl("AwardVote")}>
-              <button className="text-xs font-bold px-4 py-1.5 rounded-full bg-amber-400 text-black">Vote Now →</button>
-            </Link>
           )}
           {item._link && (
             <Link to={item._link}>
@@ -115,10 +109,10 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
       {item._org && <p className="text-[11px] text-black/35 mb-2">{item._org}</p>}
       {item._body && <p className="text-xs text-black/45 line-clamp-2 leading-relaxed mb-3">{item._body}</p>}
 
-      {item._type === "event" && item.start_datetime && (
+      {item._type === "event" && item.start_time && (
         <p className="text-[10px] text-black/35 flex items-center gap-1 mb-3">
           <Clock className="w-3 h-3" />
-          {new Date(item.start_datetime).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
+          {new Date(item.start_time).toLocaleDateString("en-US", { month: "short", day: "numeric", hour: "numeric", minute: "2-digit" })}
         </p>
       )}
       {item._type === "job" && item.location && (
@@ -134,11 +128,6 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
                 className="text-[11px] font-bold px-3 py-1 rounded-full text-white"
                 style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}
               >RSVP</button>
-        )}
-        {item._type === "nomination" && (
-          <Link to={createPageUrl("AwardVote")} onClick={(e) => e.stopPropagation()}>
-            <button className="text-[11px] font-bold px-3 py-1 rounded-full bg-amber-400 text-black">Vote</button>
-          </Link>
         )}
         {item._link && (
           <span className="text-[11px] font-semibold text-black/40 flex items-center gap-0.5 ml-auto">
