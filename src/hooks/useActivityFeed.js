@@ -124,6 +124,10 @@ export function useActivityFeed(user) {
     memberPosts.forEach((p) => items.push({
       ...p, _type: "post", _date: p.published_at || p.created_date,
       _title: p.author_name, _body: p.body?.slice(0, 240),
+      // Surface a short excerpt as the subtitle so multiple posts by the
+      // same author are distinguishable in the ticker (the title alone is
+      // just the name, which made consecutive posts look like duplicates).
+      _org: p.body ? p.body.replace(/\s+/g, " ").trim().slice(0, 90) : "",
       _avatar: p.author_headshot,
       _link: `/post/${p.id}?type=member`,
       _priority: 1, _rich: !!p.author_headshot,
