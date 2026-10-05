@@ -1,0 +1,34 @@
+{
+  "name": "Assign job type",
+  "description": "When a Job is created, infers its single board type (job_type) from the employer organization's sector and org_type. Ambiguous jobs are marked needs_review and left untyped, never guessed.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "create"
+      ],
+      "entity_name": "Job"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "assign_job_type",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "run_function": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "assignJobType",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}
