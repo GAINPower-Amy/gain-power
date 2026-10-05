@@ -1,4 +1,38 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
+import { assertPublicUrl, hostOf } from '../../shared/security.ts';
+
+const FETCH_TIMEOUT_MS = 8000;
+const MAX_REDIRECTS = 5;
+const BROWSER_HEADERS = {
+  'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
+  'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
+  'Accept-Language': 'en-US,en;q=0.9',
+};
+
+// Fetch a URL while refusing to follow redirects onto private/loopback hosts.
+// Each hop is re-validated so a public redirector cannot bounce us onto an
+// internal target (169.254.169.254, 10.x, localhost, etc.).
+async function safeFetch(target) {
+  let current = assertPublicUrl(target);
+  if (!current) throw new Error('URL must point at a public host');
+  for (let i = 0; i <= MAX_REDIRECTS; i++) {
+    const res = await fetch(current, {
+      headers: BROWSER_HEADERS,
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
+      redirect: 'manual',
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get('location');
+      if (!loc) throw new Error('Redirect without Location header');
+      const next = (() => { try { return new URL(loc, current).toString(); } catch { return null; } })();
+      if (!next || !assertPublicUrl(next)) throw new Error('Redirect target is not a public host');
+      current = next;
+      continue;
+    }
+    return { res, finalUrl: current };
+  }
+  throw new Error('Too many redirects');
+}
 
 export default async function(req) {
   try {
@@ -8,18 +42,13 @@ export default async function(req) {
 
     const { url } = await req.json().catch(() => ({}));
 
-    if (!url || !/^https?:\/\//.test(url)) {
-      return Response.json({ error: 'Valid http(s) URL required' }, { status: 400 });
+    // Validate scheme AND host (blocks private/loopback/link-local targets).
+    if (!assertPublicUrl(url)) {
+      return Response.json({ error: 'Valid public http(s) URL required' }, { status: 400 });
     }
 
-    const res = await fetch(url, {
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36',
-        'Accept': 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
-        'Accept-Language': 'en-US,en;q=0.9',
-      },
-      signal: AbortSignal.timeout(8000),
-      redirect: 'follow',
+    const { res, finalUrl } = await safeFetch(url).catch((e) => {
+      throw new Error(e?.message || 'Fetch blocked');
     });
 
     if (!res.ok) {
@@ -27,10 +56,10 @@ export default async function(req) {
     }
 
     const ct = res.headers.get('content-type') || '';
-    const hostname = (() => { try { return new URL(url).hostname.replace(/^www\./, ''); } catch { return url; } })();
+    const hostname = hostOf(finalUrl) || hostOf(url) || url;
 
     if (!ct.includes('text/html')) {
-      return Response.json({ url, title: hostname, description: null, image: null, site_name: hostname });
+      return Response.json({ url: finalUrl, title: hostname, description: null, image: null, site_name: hostname });
     }
 
     const html = await res.text();
@@ -57,12 +86,12 @@ export default async function(req) {
     let image = getMeta('og:image') || getMeta('twitter:image') || null;
     let siteName = getMeta('og:site_name') || hostname;
 
-    // Resolve relative image URLs against the page URL
+    // Resolve relative image URLs against the final (post-redirect) page URL
     if (image && !image.startsWith('http')) {
-      try { image = new URL(image, url).href; } catch { image = null; }
+      try { image = new URL(image, finalUrl).href; } catch { image = null; }
     }
 
-    return Response.json({ url, title, description, image, site_name: siteName });
+    return Response.json({ url: finalUrl, title, description, image, site_name: siteName });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
   }

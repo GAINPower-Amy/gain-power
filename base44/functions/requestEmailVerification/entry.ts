@@ -35,6 +35,19 @@ Deno.serve(async (req) => {
       return Response.json({ error: "Please wait one minute before requesting another code" }, { status: 429 });
     }
 
+    // Global per-user cap: limit how many distinct addresses one user can send
+    // verification mail to per day, so this endpoint can't be turned into an
+    // outbound spam/phishing relay against arbitrary victims.
+    const DAILY_SEND_CAP = 10;
+    const sinceIso = new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString();
+    const recentSent = await base44.asServiceRole.entities.VerifiedEmail.filter({
+      user_id: user.id,
+      last_sent_at: { $gte: sinceIso },
+    });
+    if ((recentSent?.length || 0) >= DAILY_SEND_CAP) {
+      return Response.json({ error: "You've reached the daily limit for email verification requests. Please try again later." }, { status: 429 });
+    }
+
     const code = String(crypto.getRandomValues(new Uint32Array(1))[0] % 1000000).padStart(6, "0");
     const now = new Date();
     const data = {

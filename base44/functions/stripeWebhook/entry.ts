@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
 import { waitUntil } from "base44:runtime";
 import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
+import { escapeHtml } from "../../shared/security.ts";
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const WEBHOOK_SECRET = Deno.env.get('STRIPE_WEBHOOK_SECRET');
@@ -99,15 +100,21 @@ Deno.serve(async (req) => {
       const sendReceipt = async (email, subject, itemName, amountCents, transactionId, extraFields = [], intro = 'Thank you for your payment!') => {
         if (!email) { console.log('Receipt skipped — no email'); return; }
         const formattedAmount = `$${(amountCents / 100).toFixed(2)}`;
+        // Escape every caller/seller/attacker-controlled value before it lands in
+        // HTML — prevents markup injection (phishing links) into buyer receipts.
+        const safeSubject = escapeHtml(subject);
+        const safeItemName = escapeHtml(itemName);
+        const safeIntro = escapeHtml(intro);
+        const safeTransactionId = escapeHtml(transactionId);
         const extraRows = extraFields.map(f =>
-          `<div class="receipt-item"><span><strong>${f.label}:</strong></span><span>${f.value}</span></div>`
+          `<div class="receipt-item"><span><strong>${escapeHtml(f.label)}:</strong></span><span>${escapeHtml(f.value)}</span></div>`
         ).join('');
         const emailBody = `<!DOCTYPE html>
 <html>
 <head><style>body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}.container{max-width:600px;margin:0 auto;padding:20px}.header{background:#000;color:#fff;padding:20px;border-radius:8px 8px 0 0}.content{border:1px solid #ddd;border-top:none;padding:30px}.receipt-item{display:flex;justify-content:space-between;margin:15px 0}.total{border-top:2px solid #ddd;padding-top:15px;margin-top:20px;font-weight:bold;font-size:18px}.footer{color:#666;font-size:12px;margin-top:30px}</style></head>
-<body><div class="container"><div class="header"><h1 style="margin:0">Payment Receipt</h1><p style="margin:5px 0 0 0;font-size:14px;opacity:0.9">GAIN Power</p></div><div class="content"><p>${intro}</p><div style="background:#f5f5f5;padding:20px;border-radius:6px;margin:20px 0"><div class="receipt-item"><span><strong>Item:</strong></span><span>${itemName}</span></div>${extraRows}<div class="receipt-item"><span><strong>Transaction ID:</strong></span><span style="font-family:monospace;font-size:12px">${transactionId}</span></div><div class="total" style="display:flex;justify-content:space-between"><span>Total</span><span>${formattedAmount}</span></div></div><div class="footer"><p>Questions? Contact us at support@gainpower.org</p><p>&copy; 2026 GAIN Power. All rights reserved.</p></div></div></div></body>
+<body><div class="container"><div class="header"><h1 style="margin:0">Payment Receipt</h1><p style="margin:5px 0 0 0;font-size:14px;opacity:0.9">GAIN Power</p></div><div class="content"><p>${safeIntro}</p><div style="background:#f5f5f5;padding:20px;border-radius:6px;margin:20px 0"><div class="receipt-item"><span><strong>Item:</strong></span><span>${safeItemName}</span></div>${extraRows}<div class="receipt-item"><span><strong>Transaction ID:</strong></span><span style="font-family:monospace;font-size:12px">${safeTransactionId}</span></div><div class="total" style="display:flex;justify-content:space-between"><span>Total</span><span>${formattedAmount}</span></div></div><div class="footer"><p>Questions? Contact us at support@gainpower.org</p><p>&copy; 2026 GAIN Power. All rights reserved.</p></div></div></div></body>
 </html>`;
-        await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject, body: emailBody, from_name: 'GAIN Power' });
+        await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject: safeSubject, body: emailBody, from_name: 'GAIN Power' });
       };
       const customerEmail = session.customer_details?.email || session.customer_email;
 
