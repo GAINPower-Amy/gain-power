@@ -138,11 +138,11 @@ export default function Join() {
       <div className="text-center mb-16">
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Join GAINPower</h1>
         <p className="text-black/50 mt-3 max-w-xl mx-auto">
-          Whether you're an individual working to strengthen democracy or an organization defending democratic values — there's a place for you here.
+          Whether you're an individual working to strengthen democracy or an organization defending democratic values, there's a place for you here.
         </p>
         <div className="mt-6 max-w-2xl mx-auto bg-blue-50 border border-blue-200 rounded-xl p-4">
           <p className="text-sm text-blue-900 leading-relaxed">
-            <strong>Pro-Democracy Community:</strong> GAIN is for those working on elections, advocacy, and governing with shared democratic values. We explicitly exclude Trump/MAGA authoritarianism — this is about defending democracy, not left vs. right.
+            <strong>Pro-Democracy Community:</strong> GAIN Power is for those working on elections, advocacy, governing, and communicating about all that and our wider democracy. We're a shared-values-based community dedicated to strengthening our democracy.
           </p>
         </div>
       </div>
