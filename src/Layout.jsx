@@ -52,7 +52,8 @@ const NAV_ITEMS = [
       { label: "Activity Feed", path: "/ActivityFeed" },
       { label: "People", path: "/people" },
       { label: "Advisors", path: "/people?tab=advisors" },
-      { label: "Become an Advisor", path: "/AdvisorOnboarding" },
+      { label: "Become an Advisor", path: "/MemberProfileEdit" },
+      { label: "Office Hours", path: "/OfficeHours" },
       { label: "Events", path: "/events" },
       { label: "Ecosystem Map", path: "/EcosystemMap" }
     ]

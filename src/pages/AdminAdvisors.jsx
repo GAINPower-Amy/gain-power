@@ -19,9 +19,14 @@ export default function AdminAdvisors() {
     }).catch(() => base44.auth.redirectToLogin());
   }, []);
 
+  // Advisors are now MemberProfiles with is_advisor=true. Approval is gated
+  // by the admin-controlled advisor_status field.
   const { data: advisors = [] } = useQuery({
     queryKey: ["admin-advisors"],
-    queryFn: () => base44.entities.AdvisorProfile.filter({}, "-created_date"),
+    queryFn: async () => {
+      const page = await base44.entities.MemberProfile.filter({ is_advisor: true }, "-created_date");
+      return page.items ?? page;
+    },
     enabled: !!user
   });
 
@@ -32,7 +37,7 @@ export default function AdminAdvisors() {
   });
 
   const updateAdvisorMutation = useMutation({
-    mutationFn: ({ id, status }) => base44.entities.AdvisorProfile.update(id, { status }),
+    mutationFn: ({ id, advisor_status }) => base44.entities.MemberProfile.update(id, { advisor_status }),
     onSuccess: () => {
       toast.success("Advisor updated");
       queryClient.invalidateQueries(["admin-advisors"]);
@@ -81,48 +86,29 @@ export default function AdminAdvisors() {
                       </td>
                       <td className="p-4">
                         <div className="flex flex-col gap-1 items-start">
-                          <Badge variant="outline">{adv.advisor_type.replace('_', ' ')}</Badge>
-                          {adv.is_staff && <Badge className="bg-blue-100 text-blue-800 border-none text-[10px]">Staff</Badge>}
-                          {adv.is_honorary_advisory_council && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Honorary Advisory Council</Badge>}
-                          {adv.is_advisory_working_group && <Badge className="bg-amber-100 text-amber-800 border-none text-[10px]">Advisory Working Group</Badge>}
-                          {adv.is_design_partner && <Badge className="bg-indigo-100 text-indigo-800 border-none text-[10px]">Design Partner</Badge>}
+                          <Badge variant="outline">{(adv.advisor_type || 'free_advice').replace('_', ' ')}</Badge>
+                          {adv.is_honorary_advisory_council && <Badge className="bg-purple-100 text-purple-800 border-none text-[10px]">Advisory Council</Badge>}
                         </div>
                       </td>
                       <td className="p-4">
-                        <Badge className={adv.status === 'approved' ? 'bg-green-100 text-green-800' : 'bg-amber-100 text-amber-800'}>
-                          {adv.status}
+                        <Badge className={adv.advisor_status === 'approved' ? 'bg-green-100 text-green-800' : adv.advisor_status === 'paused' ? 'bg-amber-100 text-amber-800' : 'bg-slate-200 text-slate-800'}>
+                          {adv.advisor_status || 'pending'}
                         </Badge>
                       </td>
                       <td className="p-4 text-right space-x-2">
-                        {adv.status !== 'approved' && (
-                          <Button size="sm" variant="outline" className="text-green-600 hover:bg-green-50" onClick={() => updateAdvisorMutation.mutate({ id: adv.id, status: 'approved' })}>
+                        {adv.advisor_status !== 'approved' && (
+                          <Button size="sm" variant="outline" className="text-green-600 hover:bg-green-50" onClick={() => updateAdvisorMutation.mutate({ id: adv.id, advisor_status: 'approved' })}>
                             <Check className="w-4 h-4" /> Approve
                           </Button>
                         )}
-                        {adv.status === 'approved' && (
-                          <Button size="sm" variant="outline" className="text-red-600 hover:bg-red-50" onClick={() => updateAdvisorMutation.mutate({ id: adv.id, status: 'rejected' })}>
-                            <X className="w-4 h-4" /> Reject
+                        {adv.advisor_status === 'approved' && (
+                          <Button size="sm" variant="outline" className="text-amber-600 hover:bg-amber-50" onClick={() => updateAdvisorMutation.mutate({ id: adv.id, advisor_status: 'paused' })}>
+                            <X className="w-4 h-4" /> Pause
                           </Button>
                         )}
-                        
-                        <div className="mt-2 flex flex-col gap-1 items-end">
-                          <div className="flex gap-1 justify-end">
-                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_staff: !adv.is_staff }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                              Toggle Staff
-                            </Button>
-                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_verified: !adv.is_verified }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                              Toggle Verified
-                            </Button>
-                          </div>
-                          <div className="flex gap-1 justify-end">
-                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_honorary_advisory_council: !adv.is_honorary_advisory_council }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                              Toggle Honorary Council
-                            </Button>
-                            <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => base44.entities.AdvisorProfile.update(adv.id, { is_advisory_working_group: !adv.is_advisory_working_group }).then(() => queryClient.invalidateQueries(["admin-advisors"]))}>
-                              Toggle Working Group
-                            </Button>
-                          </div>
-                        </div>
+                        <Button size="sm" variant="ghost" className="h-6 text-[10px] px-2" onClick={() => updateAdvisorMutation.mutate({ id: adv.id, advisor_status: 'pending' })}>
+                          Reset to Pending
+                        </Button>
                       </td>
                     </tr>
                   ))}

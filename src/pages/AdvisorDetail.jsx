@@ -22,10 +22,18 @@ export default function AdvisorDetail() {
     base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
+  // Advisors are now embedded in MemberProfile (is_advisor + advisor_status).
   const { data: advisor, isLoading } = useQuery({
-    queryKey: ["advisor", id],
-    queryFn: () => base44.entities.AdvisorProfile.get(id)
+    queryKey: ["advisor-profile", id],
+    queryFn: () => base44.entities.MemberProfile.get(id)
   });
+
+  const isOwner = !!user && !!advisor && user.email === advisor.user_email;
+  // Accepting = approved (readable to owner/admin); for non-owners, a loadable
+  // approved member profile implies the advisor is live.
+  const isAcceptingBookings = isOwner
+    ? advisor?.advisor_status === "approved"
+    : !!advisor && advisor.is_advisor;
 
   const bookMutation = useMutation({
     mutationFn: async () => {
@@ -36,14 +44,14 @@ export default function AdvisorDetail() {
         advisor_name: advisor.full_name,
         member_name: user.full_name,
         intake_notes: intakeNotes,
-        status: advisor.scheduling_link ? "requested" : "requested" // Simplification for MVP
+        status: "requested"
       });
     },
     onSuccess: () => {
       toast.success("Session request submitted successfully!");
       setIsBookingOpen(false);
-      if (safeUrl(advisor.scheduling_link)) {
-        window.open(safeUrl(advisor.scheduling_link), '_blank');
+      if (safeUrl(advisor.calendar_link)) {
+        window.open(safeUrl(advisor.calendar_link), '_blank');
       }
     },
     onError: () => toast.error("Failed to book session. Please ensure you are logged in.")
@@ -59,7 +67,7 @@ export default function AdvisorDetail() {
   };
 
   if (isLoading) return <div className="p-20 text-center text-slate-500 animate-pulse">Loading profile...</div>;
-  if (!advisor) return <div className="p-20 text-center text-slate-500">Advisor not found.</div>;
+  if (!advisor || !advisor.is_advisor) return <div className="p-20 text-center text-slate-500">Advisor not found.</div>;
 
   return (
     <div className="min-h-screen bg-slate-50 pb-20">
@@ -97,19 +105,15 @@ export default function AdvisorDetail() {
                       ) : (
                         <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><HeartHandshake className="w-3 h-3" /> Free Advice</Badge>
                       )}
-                      
-                      {advisor.is_founding_advisor && (
-                        <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white hover:from-purple-500 hover:to-indigo-500 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><Award className="w-3 h-3" /> Founding Advisor</Badge>
-                      )}
-                      {advisor.is_verified && (
-                        <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><ShieldCheck className="w-3 h-3" /> Verified</Badge>
+                      {advisor.is_honorary_advisory_council && (
+                        <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-100 border-none px-2 py-1 uppercase tracking-wider text-[10px] font-bold flex items-center gap-1"><Award className="w-3 h-3" /> Advisory Council</Badge>
                       )}
                     </div>
-                    <p className="text-xl text-slate-700 font-medium">{advisor.title}</p>
-                    <p className="text-lg text-slate-500">{advisor.organization}</p>
+                    <p className="text-xl text-slate-700 font-medium">{advisor.current_title}</p>
+                    <p className="text-lg text-slate-500">{advisor.current_employer}</p>
                   </div>
                   
-                  {advisor.is_accepting_bookings ? (
+                  {isAcceptingBookings ? (
                     <Button onClick={() => setIsBookingOpen(true)} className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white rounded-full px-8 py-6 shadow-md w-full md:w-auto">
                       <Calendar className="w-5 h-5 mr-2" /> Book a Session
                     </Button>
@@ -124,9 +128,9 @@ export default function AdvisorDetail() {
                   {advisor.location && (
                     <span className="flex items-center gap-2"><MapPin className="w-4 h-4 text-slate-400" /> {advisor.location}</span>
                   )}
-                  {advisor.years_experience && (
-                    <span className="flex items-center gap-2"><Briefcase className="w-4 h-4 text-slate-400" /> {advisor.years_experience}+ Years Experience</span>
-                  )}
+                  {advisor.advisor_years_experience ? (
+                    <span className="flex items-center gap-2"><Briefcase className="w-4 h-4 text-slate-400" /> {advisor.advisor_years_experience}+ Years Experience</span>
+                  ) : null}
                 </div>
               </div>
             </div>
@@ -139,17 +143,17 @@ export default function AdvisorDetail() {
                   <MessageSquare className="w-5 h-5 text-[#12ccf7]" /> About Me
                 </h3>
                 <div className="prose prose-slate prose-sm max-w-none text-slate-600 leading-relaxed">
-                  {advisor.bio?.split('\n').map((para, i) => <p key={i}>{para}</p>)}
+                  {(advisor.advisor_bio || advisor.bio)?.split('\n').map((para, i) => <p key={i}>{para}</p>)}
                 </div>
               </section>
 
-              {advisor.expertise_areas?.length > 0 && (
+              {advisor.advisor_expertise_areas?.length > 0 && (
                 <section>
                   <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                     <CheckCircle2 className="w-5 h-5 text-[#00bf63]" /> Areas of Expertise
                   </h3>
                   <div className="flex flex-wrap gap-2">
-                    {advisor.expertise_areas.map(area => (
+                    {advisor.advisor_expertise_areas.map(area => (
                       <span key={area} className="bg-white border border-slate-200 text-slate-700 px-3 py-1.5 rounded-lg text-sm shadow-sm">
                         {area}
                       </span>
@@ -158,13 +162,13 @@ export default function AdvisorDetail() {
                 </section>
               )}
 
-              {advisor.session_themes?.length > 0 && (
+              {advisor.advisor_session_themes?.length > 0 && (
                 <section>
                   <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
                     <MessageSquare className="w-5 h-5 text-[#144fd9]" /> Common Session Themes
                   </h3>
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                    {advisor.session_themes.map(theme => (
+                    {advisor.advisor_session_themes.map(theme => (
                       <div key={theme} className="bg-white border border-slate-200 p-4 rounded-xl shadow-sm flex items-start gap-3">
                         <CheckCircle2 className="w-4 h-4 text-[#144fd9] shrink-0 mt-0.5" />
                         <span className="text-sm font-medium text-slate-800">{theme}</span>
@@ -174,13 +178,13 @@ export default function AdvisorDetail() {
                 </section>
               )}
 
-              {advisor.featured_experience && (
+              {advisor.bio && advisor.advisor_bio && (
                 <section>
                   <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <History className="w-5 h-5 text-purple-500" /> Featured Experience
+                    <History className="w-5 h-5 text-purple-500" /> Background
                   </h3>
                   <div className="bg-purple-50/50 border border-purple-100 rounded-xl p-6 text-slate-700 text-sm leading-relaxed">
-                    {advisor.featured_experience}
+                    {advisor.bio}
                   </div>
                 </section>
               )}
@@ -208,10 +212,10 @@ export default function AdvisorDetail() {
                   <div>
                     <span className="block text-slate-500 mb-1">Availability</span>
                     <span className="font-medium text-slate-900">
-                      {advisor.monthly_session_cap ? `Up to ${advisor.monthly_session_cap} sessions/month` : "Flexible"}
+                      {advisor.advisor_monthly_session_cap ? `Up to ${advisor.advisor_monthly_session_cap} sessions/month` : "Flexible"}
                     </span>
                   </div>
-                  {advisor.offers_trainings && (
+                  {advisor.advisor_offers_trainings && (
                     <div className="pt-4 border-t border-slate-100 flex items-start gap-3">
                       <Award className="w-5 h-5 text-[#eb00b0] shrink-0" />
                       <p className="text-slate-600 text-xs">This advisor is also available for panels, webinars, and group trainings.</p>
@@ -229,7 +233,7 @@ export default function AdvisorDetail() {
           <DialogHeader>
             <DialogTitle>Request Session with {advisor.full_name}</DialogTitle>
             <DialogDescription>
-              {advisor.scheduling_link 
+              {advisor.calendar_link 
                 ? "Fill out this quick intake form, then you'll be redirected to their calendar to pick a time."
                 : "Submit a request and the advisor will follow up to coordinate a time."}
             </DialogDescription>
@@ -258,7 +262,7 @@ export default function AdvisorDetail() {
             <DialogFooter className="mt-6">
               <Button type="button" variant="outline" onClick={() => setIsBookingOpen(false)}>Cancel</Button>
               <Button type="submit" disabled={bookMutation.isPending} className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white">
-                {advisor.scheduling_link ? (
+                {advisor.calendar_link ? (
                   <span className="flex items-center gap-2">Continue to Calendar <ExternalLink className="w-4 h-4" /></span>
                 ) : (
                   "Submit Request"

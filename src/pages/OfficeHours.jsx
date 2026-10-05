@@ -21,9 +21,16 @@ export default function OfficeHours() {
   const [typeFilter, setTypeFilter] = useState("all");
   const [goalFilter, setGoalFilter] = useState("");
 
+  // Advisors are now MemberProfiles with is_advisor=true and advisor_status='approved'.
   const { data: advisors = [], isLoading } = useQuery({
     queryKey: ["advisors"],
-    queryFn: () => base44.entities.AdvisorProfile.filter({ status: "approved" }, "-created_date")
+    queryFn: async () => {
+      const page = await base44.entities.MemberProfile.filter(
+        { is_advisor: true, advisor_status: "approved" },
+        "-created_date"
+      );
+      return page.items ?? page;
+    }
   });
 
   const toggleExpertise = (area) => {
@@ -32,20 +39,19 @@ export default function OfficeHours() {
 
   const filteredAdvisors = advisors.filter(adv => {
     if (typeFilter !== "all" && adv.advisor_type !== typeFilter) return false;
-    if (selectedExpertise.length > 0 && !selectedExpertise.some(e => adv.expertise_areas?.includes(e))) return false;
+    if (selectedExpertise.length > 0 && !selectedExpertise.some(e => adv.advisor_expertise_areas?.includes(e))) return false;
     if (goalFilter) {
-      // Simplified goal mapping for MVP
       const goalKeywords = goalFilter.toLowerCase().split(' ');
-      const textToSearch = `${adv.bio} ${adv.expertise_areas?.join(' ')} ${adv.session_themes?.join(' ')}`.toLowerCase();
+      const textToSearch = `${adv.advisor_bio} ${adv.advisor_expertise_areas?.join(' ')} ${adv.advisor_session_themes?.join(' ')}`.toLowerCase();
       if (!goalKeywords.some(kw => textToSearch.includes(kw))) return false;
     }
     if (search) {
       const q = search.toLowerCase();
       return (
         adv.full_name?.toLowerCase().includes(q) ||
-        adv.title?.toLowerCase().includes(q) ||
-        adv.organization?.toLowerCase().includes(q) ||
-        adv.bio?.toLowerCase().includes(q)
+        adv.current_title?.toLowerCase().includes(q) ||
+        adv.current_employer?.toLowerCase().includes(q) ||
+        adv.advisor_bio?.toLowerCase().includes(q)
       );
     }
     return true;
@@ -67,7 +73,7 @@ export default function OfficeHours() {
               <Button onClick={() => document.getElementById('browse').scrollIntoView({ behavior: 'smooth' })} className="bg-[#12ccf7] text-slate-900 hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-lg font-bold">
                 Find an Advisor
               </Button>
-              <Link to="/AdvisorOnboarding">
+              <Link to="/MemberProfileEdit">
                 <Button variant="outline" className="border-white/20 text-white hover:bg-white/10 rounded-full px-8 py-6 text-lg font-bold bg-transparent">
                   Become an Advisor
                 </Button>
@@ -114,7 +120,7 @@ export default function OfficeHours() {
               <div className="bg-[#bffa30]/50 w-10 h-10 rounded-full flex items-center justify-center mb-4 text-slate-800">
                 <BookOpen className="w-5 h-5" />
               </div>
-              <h3 className="font-bold text-slate-900 mb-1">Resume & Portfolio Review</h3>
+              <h3 className="font-bold text-slate-900 mb-1">Resume &amp; Portfolio Review</h3>
               <p className="text-xs text-slate-500">I need tactical feedback on my materials before I apply to jobs.</p>
             </button>
           </div>
@@ -230,24 +236,21 @@ export default function OfficeHours() {
                             ) : (
                               <Badge className="bg-blue-100 text-blue-800 hover:bg-blue-100 border-none text-[10px] px-1.5 py-0">Free Advice</Badge>
                             )}
-                            {adv.is_founding_advisor && (
-                              <Badge className="bg-gradient-to-r from-purple-500 to-indigo-500 text-white hover:from-purple-500 hover:to-indigo-500 border-none text-[10px] px-1.5 py-0">Founding</Badge>
-                            )}
-                            {adv.is_verified && (
-                              <Badge className="bg-green-100 text-green-800 hover:bg-green-100 border-none text-[10px] px-1.5 py-0">Verified</Badge>
+                            {adv.is_honorary_advisory_council && (
+                              <Badge className="bg-purple-100 text-purple-800 hover:bg-purple-100 border-none text-[10px] px-1.5 py-0">Council</Badge>
                             )}
                           </div>
-                          <p className="text-sm font-medium text-slate-700 line-clamp-1">{adv.title}</p>
-                          <p className="text-xs text-slate-500 line-clamp-1">{adv.organization}</p>
+                          <p className="text-sm font-medium text-slate-700 line-clamp-1">{adv.current_title}</p>
+                          <p className="text-xs text-slate-500 line-clamp-1">{adv.current_employer}</p>
                         </div>
                       </div>
                       
                       <div className="flex flex-wrap gap-1.5 mb-4">
-                        {adv.expertise_areas?.slice(0, 3).map(exp => (
+                        {adv.advisor_expertise_areas?.slice(0, 3).map(exp => (
                           <span key={exp} className="text-[10px] bg-slate-100 text-slate-600 px-2 py-1 rounded-md">{exp}</span>
                         ))}
-                        {adv.expertise_areas?.length > 3 && (
-                          <span className="text-[10px] bg-slate-50 text-slate-400 px-2 py-1 rounded-md">+{adv.expertise_areas.length - 3} more</span>
+                        {adv.advisor_expertise_areas?.length > 3 && (
+                          <span className="text-[10px] bg-slate-50 text-slate-400 px-2 py-1 rounded-md">+{adv.advisor_expertise_areas.length - 3} more</span>
                         )}
                       </div>
 

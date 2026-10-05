@@ -137,7 +137,6 @@ import MyCredits from './pages/MyCredits';
 import CandidateProfile from './pages/CandidateProfile';
 import OfficeHours from './pages/OfficeHours';
 import AdvisorDetail from './pages/AdvisorDetail';
-import AdvisorOnboarding from './pages/AdvisorOnboarding';
 import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
 import FindYourLane from './pages/FindYourLane';
@@ -872,11 +871,7 @@ const AuthenticatedApp = () => {
             <AdvisorDetail />
           </LayoutWrapper>
         } />
-        <Route path="/AdvisorOnboarding" element={
-          <LayoutWrapper currentPageName="AdvisorOnboarding">
-            <AdvisorOnboarding />
-          </LayoutWrapper>
-        } />
+        <Route path="/AdvisorOnboarding" element={<Navigate to="/MemberProfileEdit" replace />} />
         <Route path="/MySessions" element={
           <LayoutWrapper currentPageName="MySessions">
             <MySessions />

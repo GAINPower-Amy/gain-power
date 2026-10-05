@@ -35,10 +35,12 @@ export default function MySessions() {
     enabled: !!user
   });
 
+  // Advisor status now lives on the member's own MemberProfile.
   const { data: advisorProfile } = useQuery({
     queryKey: ["my-advisor-profile", user?.email],
     queryFn: async () => {
-      const profiles = await base44.entities.AdvisorProfile.filter({ user_email: user.email });
+      const page = await base44.entities.MemberProfile.filter({ user_email: user.email, is_advisor: true });
+      const profiles = page.items ?? page;
       return profiles[0] || null;
     },
     enabled: !!user
@@ -113,7 +115,7 @@ export default function MySessions() {
               <h2 className="text-lg font-bold text-slate-900 flex items-center gap-2">
                 <Award className="w-5 h-5 text-[#144fd9]" /> You are an Advisor
               </h2>
-              <p className="text-sm text-slate-600 mt-1">Thank you for contributing to the community! Your profile status is: <strong className="uppercase">{advisorProfile.status}</strong>.</p>
+              <p className="text-sm text-slate-600 mt-1">Thank you for contributing to the community! Your profile status is: <strong className="uppercase">{advisorProfile.advisor_status}</strong>.</p>
             </div>
           </div>
         )}
