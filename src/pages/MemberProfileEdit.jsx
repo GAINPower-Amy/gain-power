@@ -221,6 +221,7 @@ export default function MemberProfileEdit() {
   const slugDebounceRef = useRef(null);
   const [importingLinkedIn, setImportingLinkedIn] = useState(false);
   const [parsingResume, setParsingResume] = useState(false);
+  const resumeInputRef = useRef(null);
 
   const handleLinkedInImport = async () => {
     let url = screening.linkedin_url;
@@ -684,10 +685,22 @@ export default function MemberProfileEdit() {
                 <h3 className="font-semibold text-green-700">Import from Resume</h3>
                 <p className="text-sm text-black/60 mt-1">Upload your PDF or Word resume to automatically extract your skills and experience.</p>
               </div>
-              <label className={`w-full flex items-center justify-center px-4 py-2 border border-green-600 text-green-700 rounded-md text-sm font-medium transition-colors cursor-pointer hover:bg-green-600 hover:text-white ${parsingResume ? 'opacity-50 pointer-events-none' : ''}`}>
+              <button
+                type="button"
+                onClick={() => !parsingResume && resumeInputRef.current?.click()}
+                disabled={parsingResume}
+                className={`w-full flex items-center justify-center px-4 py-2 border border-green-600 text-green-700 rounded-md text-sm font-medium transition-colors hover:bg-green-600 hover:text-white disabled:opacity-50 disabled:cursor-not-allowed`}
+              >
                 {parsingResume ? "Parsing..." : "Upload & Auto-fill"}
-                <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeParseUpload} disabled={parsingResume} />
-              </label>
+              </button>
+              <input
+                ref={resumeInputRef}
+                type="file"
+                accept=".pdf,.doc,.docx"
+                className="hidden"
+                onChange={handleResumeParseUpload}
+                disabled={parsingResume}
+              />
             </div>
           </div>
 
