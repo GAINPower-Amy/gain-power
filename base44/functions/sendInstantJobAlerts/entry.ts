@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { escapeHtml } from '../../shared/security.ts';
 
 function matchesFilters(job, alert) {
   if (alert.location_type && job.location_type !== alert.location_type) return false;
@@ -81,36 +82,37 @@ Deno.serve(async (req) => {
     for (const alert of alerts) {
       if (!matchesFilters(job, alert)) continue;
 
+      const e = (v) => escapeHtml(v);
       const emailBody = `
         <div style="font-family: sans-serif; max-width: 580px; margin: 0 auto; color: #111;">
           <div style="background: #111; padding: 20px 28px; border-radius: 8px 8px 0 0;">
             <p style="color: #bffa30; font-size: 13px; font-weight: 700; letter-spacing: 1px; margin: 0; text-transform: uppercase;">GAIN Power · Job Alert</p>
           </div>
           <div style="border: 1px solid #e5e7eb; border-top: none; padding: 28px; border-radius: 0 0 8px 8px;">
-            <h2 style="margin: 0 0 4px; font-size: 22px;">${job.title}</h2>
-            <p style="margin: 0 0 20px; color: #555; font-size: 15px;">${job.org_name || ''}</p>
+            <h2 style="margin: 0 0 4px; font-size: 22px;">${e(job.title)}</h2>
+            <p style="margin: 0 0 20px; color: #555; font-size: 15px;">${e(job.org_name || '')}</p>
 
             <table style="width: 100%; border-collapse: collapse; margin-bottom: 24px;">
-              ${job.location_type ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px; width:140px;">Location Type</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${job.location_type.replace('_', '-')}</td></tr>` : ''}
-              ${job.location_text ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Location</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${job.location_text}</td></tr>` : ''}
-              ${job.employment_type ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Job Type</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${job.employment_type.replace('_', ' ')}</td></tr>` : ''}
-              ${salaryLine ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Salary</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${salaryLine}</td></tr>` : ''}
-              ${job.job_function ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Function</td><td style="padding:6px 0; font-size:14px; font-weight:600; text-transform: capitalize;">${job.job_function}</td></tr>` : ''}
+              ${job.location_type ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px; width:140px;">Location Type</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${e(job.location_type.replace('_', '-'))}</td></tr>` : ''}
+              ${job.location_text ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Location</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${e(job.location_text)}</td></tr>` : ''}
+              ${job.employment_type ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Job Type</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${e(job.employment_type.replace('_', ' '))}</td></tr>` : ''}
+              ${salaryLine ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Salary</td><td style="padding:6px 0; font-size:14px; font-weight:600;">${e(salaryLine)}</td></tr>` : ''}
+              ${job.job_function ? `<tr><td style="padding: 6px 0; color:#888; font-size:13px;">Function</td><td style="padding:6px 0; font-size:14px; font-weight:600; text-transform: capitalize;">${e(job.job_function)}</td></tr>` : ''}
             </table>
 
-            ${job.description ? `<p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 24px;">${job.description.slice(0, 300)}${job.description.length > 300 ? '...' : ''}</p>` : ''}
+            ${job.description ? `<p style="font-size: 14px; color: #555; line-height: 1.6; margin-bottom: 24px;">${e(job.description.slice(0, 300))}${job.description.length > 300 ? '...' : ''}</p>` : ''}
 
-            <a href="${jobUrl}" style="display: inline-block; background: #111; color: #bffa30; font-weight: 700; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-size: 14px;">View Job & Apply →</a>
+            <a href="${e(jobUrl)}" style="display: inline-block; background: #111; color: #bffa30; font-weight: 700; padding: 12px 28px; border-radius: 6px; text-decoration: none; font-size: 14px;">View Job & Apply →</a>
 
             <hr style="margin: 32px 0; border: none; border-top: 1px solid #e5e7eb;" />
-            <p style="font-size: 12px; color: #aaa;">You're receiving this because you set up a job alert on <a href="${appUrl}" style="color:#aaa;">GAIN Power</a>. <a href="${appUrl}/MembershipManagement" style="color:#aaa;">Manage your alerts</a>.</p>
+            <p style="font-size: 12px; color: #aaa;">You're receiving this because you set up a job alert on <a href="${e(appUrl)}" style="color:#aaa;">GAIN Power</a>. <a href="${e(appUrl)}/MembershipManagement" style="color:#aaa;">Manage your alerts</a>.</p>
           </div>
         </div>
       `;
 
       await base44.asServiceRole.integrations.Core.SendEmail({
         to: alert.user_email,
-        subject: `🔔 New Job Match: ${job.title} at ${job.org_name}`,
+        subject: `🔔 New Job Match: ${e(job.title)} at ${e(job.org_name || '')}`,
         body: emailBody
       });
       emailsSent++;

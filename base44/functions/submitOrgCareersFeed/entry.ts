@@ -1,15 +1,15 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { assertPublicUrlResolvable } from '../../shared/security.ts';
 
-function validateFeedUrl(rawUrl) {
-  const url = new URL(String(rawUrl || '').trim());
-  if (url.protocol !== 'https:') throw new Error('Careers feed URLs must use HTTPS');
-  const host = url.hostname.toLowerCase();
-  if (
-    host === 'localhost' || host === '0.0.0.0' || host === '127.0.0.1' || host === '::1' ||
-    host === '169.254.169.254' || /^10\./.test(host) || /^192\.168\./.test(host) ||
-    /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
-  ) throw new Error('Private or local network URLs are not allowed');
-  return url.href;
+// Shared SSRF guard: requires https, blocks private/loopback/link-local hosts
+// (including encoded IP literals and DNS-resolved private results). The earlier
+// inline string blocklist missed hex/octal/decimal IP encodings and DNS-rebinding.
+async function validateFeedUrl(rawUrl) {
+  const safe = await assertPublicUrlResolvable(String(rawUrl || '').trim());
+  if (!safe) throw new Error('Careers feed URL must be a public HTTPS address');
+  // assertPublicUrlResolvable accepts http too; careers feeds require https.
+  if (!/^https:\/\//i.test(safe)) throw new Error('Careers feed URLs must use HTTPS');
+  return safe;
 }
 
 const ALLOWED_TYPES = new Set(['greenhouse', 'lever', 'rippling', 'ym_careers', 'workable', 'custom_html']);
@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
     if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
     if (!org.spider_included) return Response.json({ error: 'Your current plan does not include Careers Page Sync' }, { status: 403 });
 
-    const safeUrl = validateFeedUrl(careers_feed_url);
+    const safeUrl = await validateFeedUrl(careers_feed_url);
     await base44.asServiceRole.entities.Organization.update(org.id, {
       careers_feed_url: safeUrl,
       careers_feed_type,

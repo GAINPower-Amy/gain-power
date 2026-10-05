@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import * as cheerio from 'npm:cheerio';
+import { assertPublicUrlResolvable } from '../../shared/security.ts';
 
 const PAID_PLANS = ['small', 'medium', 'large', 'organization_member', 'talent_partner', 'leadership_partner', 'leadership_circle', 'infrastructure_partner'];
 
@@ -130,27 +131,17 @@ function parseFeed(type, text, url) {
   }
 }
 
-function validateFeedUrl(rawUrl) {
-  const url = new URL(String(rawUrl || '').trim());
-  if (url.protocol !== 'https:') throw new Error('Careers feed URLs must use HTTPS');
-  const host = url.hostname.toLowerCase();
-  if (
-    host === 'localhost' ||
-    host === '0.0.0.0' ||
-    host === '127.0.0.1' ||
-    host === '::1' ||
-    host === '169.254.169.254' ||
-    /^10\./.test(host) ||
-    /^192\.168\./.test(host) ||
-    /^172\.(1[6-9]|2\d|3[0-1])\./.test(host)
-  ) {
-    throw new Error('Private or local network URLs are not allowed');
-  }
-  return url.href;
+// SSRF guard shared with submitOrgCareersFeed — blocks encoded IP literals and
+// DNS-resolved private hosts via assertPublicUrlResolvable, not just string prefixes.
+async function validateFeedUrl(rawUrl) {
+  const safe = await assertPublicUrlResolvable(String(rawUrl || '').trim());
+  if (!safe) throw new Error('Private or local network URLs are not allowed');
+  if (!/^https:\/\//i.test(safe)) throw new Error('Careers feed URLs must use HTTPS');
+  return safe;
 }
 
 async function fetchFeed(rawUrl) {
-  const url = validateFeedUrl(rawUrl);
+  const url = await validateFeedUrl(rawUrl);
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
