@@ -45,7 +45,13 @@ Deno.serve(async (req) => {
       return [strip(parts[0]), strip(parts[parts.length - 1])].filter(Boolean).join('-');
     };
 
-    const userChoseSlug = typeof patch.slug === 'string' && patch.slug.trim() !== '';
+    // A cleared slug field should never wipe an existing slug (would re-expose the
+    // member's email in the URL). Treat an empty string as "not provided".
+    if (typeof patch.slug === 'string' && patch.slug.trim() === '') {
+      delete patch.slug;
+    }
+
+    const userChoseSlug = typeof patch.slug === 'string' && (patch.slug as string).trim() !== '';
     const existingSlug = typeof profile.slug === 'string' ? profile.slug.trim() : '';
 
     if (userChoseSlug) {
