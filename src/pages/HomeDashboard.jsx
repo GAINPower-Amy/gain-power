@@ -42,7 +42,10 @@ export default function HomeDashboard() {
 
   // Jobs have their own dedicated rail (Open Jobs), so the center column
   // shows community activity only — no overlap between the three sections.
-  const centerItems = filtered.filter((i) => i._type !== "job");
+  // Exception: when the user explicitly selects the Jobs tab, show jobs here.
+  const centerItems = filter === "job"
+    ? filtered
+    : filtered.filter((i) => i._type !== "job");
   const ticker = centerItems.slice(0, 6);
   const moreCards = centerItems.slice(6, 12);
 
