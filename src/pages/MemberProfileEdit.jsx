@@ -137,6 +137,7 @@ const OPEN_TO_OPTIONS = [
   { value: "speaking", label: "Open to speaking engagements", hint: "Panels, keynotes, and events" },
   { value: "training_workshops", label: "Open to training / workshops", hint: "Add what you train or speak on below" },
   { value: "career_advice", label: "Open to sharing career advice", hint: "Requires a calendar link to go live" },
+  { value: "media_commentary", label: "Available for media commentary / interviews", hint: "Press, podcasts, and on-camera interviews" },
 ];
 
 export default function MemberProfileEdit() {

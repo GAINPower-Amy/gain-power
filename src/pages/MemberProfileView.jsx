@@ -59,6 +59,7 @@ const OPEN_TO_META = {
   speaking: { label: "Open to speaking engagements", color: "#eb00b0" },
   training_workshops: { label: "Open to training / workshops", color: "#48f1d0" },
   career_advice: { label: "Open to sharing career advice", color: "#ffaffc" },
+  media_commentary: { label: "Available for media commentary / interviews", color: "#00bf63" },
 };
 
 export default function MemberProfileView() {
