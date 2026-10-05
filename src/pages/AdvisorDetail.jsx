@@ -114,8 +114,18 @@ export default function AdvisorDetail() {
                   </div>
                   
                   {isAcceptingBookings ? (
-                    <Button onClick={() => setIsBookingOpen(true)} className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white rounded-full px-8 py-6 shadow-md w-full md:w-auto">
-                      <Calendar className="w-5 h-5 mr-2" /> Book a Session
+                    <Button
+                      onClick={() => {
+                        const url = safeUrl(advisor.calendar_link);
+                        if (url) {
+                          window.open(url, '_blank', 'noopener,noreferrer');
+                        } else {
+                          setIsBookingOpen(true);
+                        }
+                      }}
+                      className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white rounded-full px-8 py-6 shadow-md w-full md:w-auto"
+                    >
+                      <Calendar className="w-5 h-5 mr-2" /> {advisor.calendar_link ? "Book on Calendar" : "Book a Session"}
                     </Button>
                   ) : (
                     <Button disabled variant="outline" className="rounded-full px-8 py-6 w-full md:w-auto">
