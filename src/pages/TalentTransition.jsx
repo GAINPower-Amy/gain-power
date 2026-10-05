@@ -1,6 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { Link, NavLink, useLocation, useParams, useSearchParams } from "react-router-dom";
-import { ArrowRight, ArrowUpRight, Briefcase, CalendarDays, Check, CheckCircle2, HeartHandshake, HeartPulse, MapPin, Search, Sparkles, Users, BookOpen, Printer, ChevronRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Briefcase, CalendarDays, CheckCircle2, HeartHandshake, HeartPulse, MapPin, Search, Sparkles, Users, BookOpen, Printer } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
