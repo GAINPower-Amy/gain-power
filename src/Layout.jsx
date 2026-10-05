@@ -30,7 +30,8 @@ const NAV_ITEMS = [
     label: "Jobs & Careers",
     children: [
       { label: "Find Jobs", path: "/jobs" },
-      { label: "Career Center", path: "/CareersHub" }
+      { label: "Career Center", path: "/CareersHub" },
+      { label: "Talent in Transition", path: "/talent-in-transition" }
     ]
   },
   {
@@ -633,6 +634,7 @@ export default function Layout({ children, currentPageName }) {
               <div className="space-y-2">
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
+                <Link to="/talent-in-transition" className="block text-sm text-white/50 hover:text-white">Talent in Transition</Link>
                 <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
               </div>
             </div>
