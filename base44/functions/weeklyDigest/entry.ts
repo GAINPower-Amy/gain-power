@@ -136,9 +136,9 @@ This week's highlights:
         <table width="100%" cellpadding="0" cellspacing="0" style="margin-top: 16px; border-bottom: 1px solid #eee; padding-bottom: 16px;">
           <tr>
             <td>
-              <p style="margin: 0; font-size: 15px; font-weight: 700; color: #000;">${p.title || p.author_name || 'Community Post'}</p>
-              ${p.org_name || p.author_name ? `<p style="margin: 3px 0 0; font-size: 12px; color: #888;">${p.org_name || p.author_name}</p>` : ''}
-              ${(p.excerpt || p.body) ? `<p style="margin: 8px 0 0; font-size: 13px; color: #444; line-height: 1.5;">${(p.excerpt || p.body || '').slice(0, 160)}…</p>` : ''}
+              <p style="margin: 0; font-size: 15px; font-weight: 700; color: #000;">${e(p.title || p.author_name || 'Community Post')}</p>
+              ${p.org_name || p.author_name ? `<p style="margin: 3px 0 0; font-size: 12px; color: #888;">${e(p.org_name || p.author_name)}</p>` : ''}
+              ${(p.excerpt || p.body) ? `<p style="margin: 8px 0 0; font-size: 13px; color: #444; line-height: 1.5;">${e((p.excerpt || p.body || '').slice(0, 160))}…</p>` : ''}
             </td>
           </tr>
         </table>`).join('')}
@@ -153,7 +153,7 @@ This week's highlights:
               <p style="margin: 0; font-size: 10px; font-weight: 900; letter-spacing: 0.2em; color: ${accentLime};">⭐ AWARDS — YOUR VOTE COUNTS</p>
               <p style="margin: 8px 0 4px; font-size: 20px; font-weight: 800; color: #fff;">Nominations are open.</p>
               <p style="margin: 0 0 16px; font-size: 13px; color: rgba(255,255,255,0.6);">Community members are being nominated for the Powerful IDEA Awards. Cast your vote before the window closes.</p>
-              ${openVotes.map(n => `<p style="margin: 4px 0; font-size: 13px; color: rgba(255,255,255,0.8);">· <strong>${n.nominee_name}</strong> — ${n.category_name}</p>`).join('')}
+              ${openVotes.map(n => `<p style="margin: 4px 0; font-size: 13px; color: rgba(255,255,255,0.8);">· <strong>${e(n.nominee_name)}</strong> — ${e(n.category_name)}</p>`).join('')}
               <a href="${baseUrl}/AwardVote" style="display: inline-block; margin-top: 16px; background: ${accentLime}; color: #000; padding: 10px 24px; border-radius: 100px; font-size: 12px; font-weight: 900; text-decoration: none; letter-spacing: 0.05em;">CAST YOUR VOTE</a>
             </td>
           </tr>
@@ -170,7 +170,7 @@ This week's highlights:
           </tr>
         </table>
         <p style="margin: 12px 0 4px; font-size: 14px; color: #333;">Welcome to our ${newMembers.length} new member${newMembers.length !== 1 ? 's' : ''} this week:</p>
-        ${newMembers.map(m => `<p style="margin: 6px 0; font-size: 13px; color: #000;"><strong>${m.full_name}</strong>${m.current_title ? ' — ' + m.current_title : ''}${m.current_employer ? ' at ' + m.current_employer : ''}</p>`).join('')}
+        ${newMembers.map(m => `<p style="margin: 6px 0; font-size: 13px; color: #000;"><strong>${e(m.full_name)}</strong>${m.current_title ? ' — ' + e(m.current_title) : ''}${m.current_employer ? ' at ' + e(m.current_employer) : ''}</p>`).join('')}
         <p style="margin: 12px 0 0;"><a href="${baseUrl}/People" style="font-size: 12px; font-weight: 700; color: #000; text-decoration: none;">Browse the full member directory →</a></p>
       </td></tr>` : '';
 
@@ -191,7 +191,7 @@ This week's highlights:
 
         <!-- Intro -->
         <tr><td style="padding: 32px 40px 0; border-bottom: 1px solid #eee;">
-          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #222;">${introText}</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.7; color: #222;">${e(introText)}</p>
         </td></tr>
 
         <!-- Content sections -->
