@@ -4,7 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { getMemberUrl } from "../utils/profileUrls";
-import { Search, MapPin, SlidersHorizontal, Zap, Briefcase, ShieldCheck, Users } from "lucide-react";
+import { Search, MapPin, SlidersHorizontal, Zap, Briefcase, ShieldCheck, Users, Sparkles } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Button } from "@/components/ui/button";
 import { calculateProfileCompletion } from "../utils/profileCompletion";
@@ -89,12 +89,8 @@ export default function People() {
     return map;
   }, [workRelationships]);
 
-  const { data: advisors = [] } = useQuery({
-    queryKey: ["approved-advisors"],
-    queryFn: () => base44.entities.AdvisorProfile.filter({ status: "approved" }, "-created_date", 500),
-    enabled: true,
-  });
-
+  // Approved advisors are now an embedded attribute of MemberProfile
+  // (is_advisor + advisor_status === 'approved'), not a standalone entity.
   const [searchParams, setSearchParams] = useSearchParams();
   const viewMode = searchParams.get("tab") || "all";
 
@@ -105,8 +101,9 @@ export default function People() {
   const filtered = useMemo(() => {
     let result = [...members];
     if (viewMode === "advisors") {
-      const advisorEmails = new Set(advisors.map((a) => a.user_email));
-      result = result.filter((m) => advisorEmails.has(m.user_email));
+      result = result.filter(
+        (m) => m.is_advisor === true && m.advisor_status === "approved"
+      );
     }
     if (search.trim()) {
       const q = search.toLowerCase();
@@ -161,7 +158,7 @@ export default function People() {
       result = result.filter((m) => activeValues.every((v) => m[v]));
     }
     return result;
-  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, opportunityFilter, activeValues, viewMode, advisors, relationshipsByEmail]);
+  }, [members, search, locationFilter, skillFilter, employerFilter, industryFilter, opportunityFilter, activeValues, viewMode, relationshipsByEmail]);
 
   const activeFilterCount = [
     locationFilter.trim() !== "", 
@@ -351,6 +348,7 @@ export default function People() {
             const isWork = member.open_to_work || member.here_to?.includes("job_opportunities");
             const isHiring = member.open_to_hiring || member.here_to?.includes("hiring_talent");
             const isNetworking = member.here_to?.includes("networking");
+            const isAdvisor = member.is_advisor === true && member.advisor_status === "approved";
             return (
               <Link key={member.id} to={getMemberUrl(member)} className="group">
                 <article className="bg-white border border-[#ded8cf] rounded-[22px] p-6 hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] hover:-translate-y-0.5 transition-all duration-200 h-full flex flex-col">
@@ -372,8 +370,9 @@ export default function People() {
                     </div>
                   </div>
 
-                  {(isWork || isHiring || isNetworking || isFounder) && (
+                  {(isWork || isHiring || isNetworking || isFounder || isAdvisor) && (
                     <div className="flex flex-wrap gap-2 mt-5">
+                      {isAdvisor && <span className="inline-flex items-center gap-1 rounded-full bg-[#f3eaff] text-[#5b21b6] border border-[#e9d8ff] px-2.5 py-1 text-[11px] font-semibold" title={member.advisor_bio || "Advisor"}><Sparkles className="w-3 h-3" /> {member.advisor_type === "paid_coach" ? "Professional Coach" : "Career Advisor"}</span>}
                       {isWork && <span className="inline-flex items-center gap-1 rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1 text-[11px] font-semibold"><Briefcase className="w-3 h-3" /> Open to Work</span>}
                       {isHiring && <span className="rounded-full bg-[#ffe6f7] text-[#a00078] border border-[#ffc9ec] px-2.5 py-1 text-[11px] font-semibold">Hiring</span>}
                       {isNetworking && <span className="inline-flex items-center gap-1 rounded-full bg-[#e9f8fc] text-[#12677b] border border-[#caedf5] px-2.5 py-1 text-[11px] font-semibold"><Users className="w-3 h-3" /> Networking</span>}
