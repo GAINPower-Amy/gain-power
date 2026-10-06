@@ -79,19 +79,47 @@
     "price_paid": {
       "type": "number",
       "default": 0,
-      "description": "Amount paid for this ad run, in cents"
+      "description": "Amount paid for this ad run, in cents",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "purchaser_email": {
       "type": "string",
-      "description": "Email of the user who purchased this ad slot"
+      "description": "Email of the user who purchased this ad slot",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "purchaser_org_id": {
       "type": "string",
-      "description": "Organization ID associated with the purchase, if any"
+      "description": "Organization ID associated with the purchase, if any",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "stripe_session_id": {
       "type": "string",
-      "description": "Stripe checkout session ID for payment reconciliation"
+      "description": "Stripe checkout session ID for payment reconciliation",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "impressions": {
       "type": "number",
