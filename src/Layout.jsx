@@ -56,6 +56,7 @@ const NAV_ITEMS = [
       { label: "Become an Advisor", path: "/BecomeAdvisor" },
       { label: "Office Hours", path: "/OfficeHours" },
       { label: "Talent Taskforce", path: "/talent-taskforce" },
+      { label: "MPX Employer Services", path: "/ProgramMPX" },
       { label: "Events", path: "/events" },
       { label: "Ecosystem Map", path: "/EcosystemMap" }
     ]
@@ -561,6 +562,7 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/DirectoryConsultants" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
                     <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Manage Organization</Link>
+                    <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>
                     <Link to="/JobProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Post a Job</Link>
                     <Link to="/RateSheet" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Pricing &amp; Plans</Link>
                     <Link to="/WhyListYourOrg" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Why Join GAIN?</Link>
@@ -646,7 +648,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Programs/RootsCamp" className="block text-sm text-white/50 hover:text-white">RootsCamp</Link>
                 <Link to="/ProgramCareerFairs" className="block text-sm text-white/50 hover:text-white">Career Fairs</Link>
                 <Link to="/talent-in-transition" className="block text-sm text-white/50 hover:text-white">Talent in Transition</Link>
-                <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">Employer Services</Link>
+                <Link to="/ProgramMPX" className="block text-sm text-white/50 hover:text-white">MPX Employer Services</Link>
               </div>
             </div>
             <div>
