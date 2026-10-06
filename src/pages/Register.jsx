@@ -26,13 +26,15 @@ export default function Register() {
   const [legal, setLegal] = useState(false);
   const [touched, setTouched] = useState(false);
 
-  // WhatsApp/Google-style SSO is the only account-creation path, so the legal
-  // (ToS + Privacy) checkbox is the one hard gate. Messaging opt-ins are optional
-  // and only meaningful when a phone number is supplied.
+  // WhatsApp/Google-style SSO is the only account-creation path. SMS consent is a
+  // mandatory hard gate alongside the legal (ToS + Privacy) checkbox — a valid
+  // mobile number and an affirmative opt-in to at least one message category are
+  // required to create an account, per TCPA / A2P 10DLC messaging compliance.
   const wantsMessages = marketing || transactional;
   const phoneValid = phone.trim().length >= 10;
-  const phoneError = touched && wantsMessages && !phoneValid;
-  const canContinue = legal && (!wantsMessages || phoneValid);
+  const consentError = touched && !wantsMessages;
+  const phoneError = touched && !phoneValid;
+  const canContinue = legal && phoneValid && wantsMessages;
 
   const formatPhone = (raw) => {
     const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -65,7 +67,7 @@ export default function Register() {
           <ShieldCheck className="w-11 h-11 mx-auto mb-4 text-[#144fd9]" />
           <h1 className="text-2xl font-black tracking-tight text-black">Create or access your GAIN ID</h1>
           <p className="text-black/60 mt-2 mb-6 text-sm">
-            Account creation and sign-in are handled securely through GAIN ID. Optional text notifications below.
+            Account creation and sign-in are handled securely through GAIN ID. Mandatory text-message consent below.
           </p>
         </div>
 
@@ -93,35 +95,46 @@ export default function Register() {
             )}
           </div>
 
-          {/* Marketing consent */}
-          <label className="flex items-start gap-3 cursor-pointer">
-            <Checkbox
-              checked={marketing}
-              onCheckedChange={(v) => setMarketing(v === true)}
-              className="mt-0.5"
-            />
-            <span className="text-sm text-black">
-              <span className="font-semibold">Marketing Messages</span>
-              <span className="block text-black/60 mt-0.5">
-                Promotions, sales, new product announcements, and special offers from GAIN Power. Frequency may vary (approx. 4–6 msgs/month).
-              </span>
-            </span>
-          </label>
+          {/* SMS consent — mandatory */}
+          <div>
+            <p className="block text-sm font-semibold text-black mb-2">
+              Text Message Consent <span className="text-red-600">*</span>
+            </p>
+            <div className="space-y-4">
+              {/* Marketing consent */}
+              <label className="flex items-start gap-3 cursor-pointer">
+                <Checkbox
+                  checked={marketing}
+                  onCheckedChange={(v) => setMarketing(v === true)}
+                  className="mt-0.5"
+                />
+                <span className="text-sm text-black">
+                  <span className="font-semibold">Marketing Messages</span>
+                  <span className="block text-black/60 mt-0.5">
+                    Promotions, sales, new product announcements, and special offers from GAIN Power. Frequency may vary (approx. 4–6 msgs/month).
+                  </span>
+                </span>
+              </label>
 
-          {/* Transactional consent */}
-          <label className="flex items-start gap-3 cursor-pointer">
-            <Checkbox
-              checked={transactional}
-              onCheckedChange={(v) => setTransactional(v === true)}
-              className="mt-0.5"
-            />
-            <span className="text-sm text-black">
-              <span className="font-semibold">Transactional Messages</span>
-              <span className="block text-black/60 mt-0.5">
-                Application status updates, account alerts, and reminders. Frequency depends on your activity.
-              </span>
-            </span>
-          </label>
+              {/* Transactional consent */}
+              <label className="flex items-start gap-3 cursor-pointer">
+                <Checkbox
+                  checked={transactional}
+                  onCheckedChange={(v) => setTransactional(v === true)}
+                  className="mt-0.5"
+                />
+                <span className="text-sm text-black">
+                  <span className="font-semibold">Transactional Messages</span>
+                  <span className="block text-black/60 mt-0.5">
+                    Application status updates, account alerts, and reminders. Frequency depends on your activity.
+                  </span>
+                </span>
+              </label>
+            </div>
+            {consentError && (
+              <p className="text-xs text-red-600 mt-1.5">Please opt in to at least one message category to continue.</p>
+            )}
+          </div>
 
           {/* Legal consent — required */}
           <label className="flex items-start gap-3 cursor-pointer">
@@ -141,7 +154,7 @@ export default function Register() {
 
           {/* Disclosure footer */}
           <div className="bg-[#f4f4f4] border border-black/5 rounded-xl p-4 text-xs text-black/70 leading-relaxed">
-            <p><span className="font-semibold">Msg &amp; data rates may apply.</span> Message frequency varies by consent type. You are not required to consent as a condition of purchase.</p>
+            <p><span className="font-semibold">Msg &amp; data rates may apply.</span> Message frequency varies by consent type. Consent to text messages is required to create an account and receive application-status updates and account alerts; opt-in to marketing messages is optional.</p>
             <p className="mt-2">Reply <span className="font-semibold">STOP</span> to opt out of any or all messages at any time. Reply <span className="font-semibold">HELP</span> for help or contact us at support@gainpower.app.</p>
             <p className="mt-2">For more information, see our{" "}
               <a href="/terms" className="text-[#144fd9] font-medium hover:underline">Terms of Service</a>{" "}
@@ -158,9 +171,9 @@ export default function Register() {
             <ShieldCheck className="w-5 h-5 mr-2" />
             Yes, Sign Me Up!
           </Button>
-          {!legal && (
+          {(!legal || !phoneValid || !wantsMessages) && (
             <p className="text-center text-xs text-black/50 -mt-1">
-              Agree to the Terms and Privacy Policy to continue.
+              Add your mobile number, opt in to text messages, and agree to the Terms and Privacy Policy to continue.
             </p>
           )}
         </div>
