@@ -1,9 +1,11 @@
 import React, { useState, useEffect, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { base44 } from '@/api/base44Client';
-import { Search, X, Users, Building2, Briefcase, Calendar, FileText, BookOpen, Package, Loader2 } from 'lucide-react';
+import { Search, X, Users, Building2, Briefcase, Calendar, FileText, BookOpen, Package, Compass, Loader2 } from 'lucide-react';
+import { searchSitePages } from '@/lib/sitePagesIndex';
 
 const TYPE_CONFIG = {
+  pages: { label: 'Pages', icon: Compass, color: 'text-cyan-600 bg-cyan-50' },
   members: { label: 'People', icon: Users, color: 'text-blue-600 bg-blue-50' },
   orgs: { label: 'Organizations', icon: Building2, color: 'text-purple-600 bg-purple-50' },
   jobs: { label: 'Jobs', icon: Briefcase, color: 'text-green-600 bg-green-50' },
@@ -36,13 +38,20 @@ export default function GlobalSearch() {
     }
     setLoading(true);
     debounceRef.current = setTimeout(async () => {
+      // Static page matches are computed client-side and always shown first.
+      const pageMatches = searchSitePages(query);
       try {
         const res = await base44.functions.invoke('searchEverything', { q: query });
-        setResults(res.data.results || {});
-        setTotalHits(res.data.totalHits || 0);
+        const merged = { ...(res.data.results || {}) };
+        if (pageMatches.length) merged.pages = pageMatches;
+        setResults(merged);
+        setTotalHits((res.data.totalHits || 0) + pageMatches.length);
         setSelectedIndex(-1);
       } catch (e) {
-        // silently fail
+        // Backend failed — still show static page matches if any.
+        setResults(pageMatches.length ? { pages: pageMatches } : {});
+        setTotalHits(pageMatches.length);
+        setSelectedIndex(-1);
       }
       setLoading(false);
     }, 250);
