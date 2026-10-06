@@ -103,7 +103,7 @@ export default async function (req: Request) {
       });
 
     return Response.json({ ok: true, count: jobs.length, jobs, generated_at: new Date().toISOString() });
-  } catch (error) {
+  } catch (_error) {
     return Response.json({ error: 'Unable to load jobs' }, { status: 500 });
   }
 }
