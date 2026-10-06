@@ -9,6 +9,7 @@ import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
 import MpxBanner from "@/components/home/MpxBanner";
 import MpxCard from "@/components/home/MpxCard";
+import TalentTransitionCard from "@/components/home/TalentTransitionCard";
 import { Link } from "react-router-dom";
 import { useActivityFeed, FILTERS } from "@/hooks/useActivityFeed";
 import { Zap, ArrowRight } from "lucide-react";
@@ -161,9 +162,10 @@ export default function HomeDashboard() {
           )}
         </main>
 
-        {/* Right rail: MPX, then jobs and featured organizations */}
+        {/* Right rail: MPX + Talent in Transition, then jobs and featured organizations */}
         <aside className="space-y-4">
           <MpxCard />
+          <TalentTransitionCard />
           <FeedRightSidebar />
         </aside>
       </div>
