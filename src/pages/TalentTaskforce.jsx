@@ -50,8 +50,7 @@ export default function TalentTaskforce() {
     queryFn: async () => {
       const page = await base44.entities.MemberProfile.filter(
         { status: "approved" },
-        "-created_date",
-        { limit: 200 }
+        { sort: "-created_date", limit: 200 }
       );
       const items = page.items ?? page;
       const bucketKeys = CATEGORIES.map(catKey);
