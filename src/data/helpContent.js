@@ -157,6 +157,61 @@ export const HELP_TOPICS = [
     ],
   },
   {
+    slug: "become-advisor",
+    group: "connect",
+    icon: "message",
+    color: "#12ccf7",
+    label: "Become an advisor",
+    summary: "Step-by-step guide to opting in, getting approved, and offering career advice or coaching.",
+    questions: [
+      {
+        id: "advisor-overview",
+        q: "What is a GAIN Power advisor?",
+        a: "An advisor is an approved member who offers career guidance to the community. There are two types: Career Advisors (free) volunteer time for informational interviews and casual advice, and Professional Coaches (paid) offer formal, paid coaching booked through their own scheduling link. Advisors appear in a filtered view of People so members can find and book them.",
+      },
+      {
+        id: "advisor-step-1",
+        q: "Step 1 — Complete your member profile",
+        a: "Before you can advise, your personal profile must be set up. From the top-right user menu choose 'Edit Profile' and complete the Basics, Work, and Skills tabs at minimum — your name, headshot, current title, and location are used on your advisor card. Your profile must be approved by GAIN before your advisor opt-in is reviewed.",
+      },
+      {
+        id: "advisor-step-2",
+        q: "Step 2 — Opt in as an advisor",
+        a: "In 'Edit Profile', open the Advisor tab and turn on 'I want to be an advisor'. This adds you to the review queue (your advisor status starts as 'pending') but does not publish anything yet.",
+      },
+      {
+        id: "advisor-step-3",
+        q: "Step 3 — Choose your type and add details",
+        a: "Pick 'Career Advisor (Free)' or 'Professional Coach (Paid)'. Then fill in your advisor bio, areas of expertise, suggested session themes, years of experience, and a monthly session cap that fits your availability. These details tell members what you can help with and what to ask you.",
+      },
+      {
+        id: "advisor-step-4",
+        q: "Step 4 — Add your calendar link",
+        a: "Add a personal scheduling link (for example Calendly) in the Availability tab. This link is required to make the advising option live on your profile — without it, members can't book you, so your advisor listing stays hidden until you add one.",
+      },
+      {
+        id: "advisor-step-5",
+        q: "Step 5 — Save and submit for review",
+        a: "Save your profile. Your advisor opt-in is sent to GAIN for review. An admin approves your advisor status, after which you appear in the advisor directory. You'll be able to see your status ('pending', 'approved', or 'paused') on the Advisor tab of your profile.",
+      },
+      {
+        id: "advisor-where-shown",
+        q: "Where do I appear as an advisor?",
+        a: "Once approved, you're listed in the advisor directory — a filtered view of People found under Community → Advisors. Members browse by expertise and theme, then book a session through your calendar link.",
+      },
+      {
+        id: "advisor-pause",
+        q: "Can I pause or stop advising?",
+        a: "Yes. Open the Advisor tab in 'Edit Profile' and turn the advisor toggle off, or contact GAIN to pause your status. Turning it off removes you from the advisor directory until you opt back in.",
+      },
+      {
+        id: "advisor-payment",
+        q: "Do advisors get paid through GAIN Power?",
+        a: "Free Career Advisors are not paid. Professional Coaches set their own rates and handle their own bookings and payments through their scheduling link — GAIN Power does not process coach payments or take a fee. The platform connects you with members; the rest is between you and the person you coach.",
+      },
+    ],
+  },
+  {
     slug: "jobs",
     group: "jobs",
     icon: "briefcase",
