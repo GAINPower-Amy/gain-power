@@ -222,35 +222,6 @@ export default function UserDashboard() {
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex items-center gap-4 mb-8">
-        <div className="w-14 h-14 rounded-full bg-black/5 flex items-center justify-center">
-          <span className="text-xl font-bold text-black/20">{user.full_name?.[0] || "U"}</span>
-        </div>
-        <div>
-          <h1 className="text-2xl font-bold">{user.full_name}</h1>
-          <p className="text-sm text-black/50">{user.email}</p>
-        </div>
-      </div>
-
-      {myProfile && (
-        <>
-          <OnboardingSurveyModal 
-            profile={myProfile} 
-            onComplete={() => {
-              base44.functions.invoke('getMyMemberProfile', {}).then(r => setMyProfile((r?.data || r)?.profile || null));
-            }} 
-          />
-          <NextStepsWidget 
-            myProfile={myProfile} 
-            recommendedJobs={displayJobs}
-            recommendedConnections={displayConnections}
-            hiringOrgs={hiringOrgs}
-            recommendedContent={displayContent}
-            recommendedEvents={recommendedEvents}
-          />
-        </>
-      )}
-
       <Tabs defaultValue={defaultTab}>
         <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
           <TabsTrigger value="matches" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
@@ -293,6 +264,35 @@ export default function UserDashboard() {
             <Trophy className="w-4 h-4 mr-1.5" /> My Nominations ({myNominations.length})
           </TabsTrigger>
         </TabsList>
+
+        <div className="flex items-center gap-4 mb-8 mt-6">
+          <div className="w-14 h-14 rounded-full bg-black/5 flex items-center justify-center">
+            <span className="text-xl font-bold text-black/20">{user.full_name?.[0] || "U"}</span>
+          </div>
+          <div>
+            <h1 className="text-2xl font-bold">{user.full_name}</h1>
+            <p className="text-sm text-black/50">{user.email}</p>
+          </div>
+        </div>
+
+        {myProfile && (
+          <>
+            <OnboardingSurveyModal 
+              profile={myProfile} 
+              onComplete={() => {
+                base44.functions.invoke('getMyMemberProfile', {}).then(r => setMyProfile((r?.data || r)?.profile || null));
+              }} 
+            />
+            <NextStepsWidget 
+              myProfile={myProfile} 
+              recommendedJobs={displayJobs}
+              recommendedConnections={displayConnections}
+              hiringOrgs={hiringOrgs}
+              recommendedContent={displayContent}
+              recommendedEvents={recommendedEvents}
+            />
+          </>
+        )}
 
         <TabsContent value="matches" className="py-6">
           <AIMatchmaker user={user} />
