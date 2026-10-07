@@ -148,6 +148,7 @@ import OurStory from './pages/OurStory';
 import VendorAnswers from './pages/VendorAnswers';
 import StandardSolicitations from './pages/StandardSolicitations';
 import RFPPortal from './pages/RFPPortal';
+import StandardRFP from './pages/StandardRFP';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import OrgEdit from './pages/OrgEdit';
 import OrgDashboard from './pages/OrgDashboard';
@@ -294,6 +295,7 @@ const AuthenticatedApp = () => {
           to the ProtectedRoute below, which redirects them to /waitlist (the front door). */}
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       <Route path="/directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/directories" element={<Navigate to="/directory" replace />} />
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
@@ -316,6 +318,7 @@ const AuthenticatedApp = () => {
       <Route path="/pricing" element={<LayoutWrapper currentPageName="Pricing"><Pricing /></LayoutWrapper>} />
       <Route path="/why-list-your-org" element={<LayoutWrapper currentPageName="WhyListYourOrg"><WhyListYourOrg /></LayoutWrapper>} />
       <Route path="/standard-solicitations" element={<LayoutWrapper currentPageName="StandardSolicitations"><StandardSolicitations /></LayoutWrapper>} />
+      <Route path="/standard-rfp" element={<LayoutWrapper currentPageName="StandardRFP"><StandardRFP /></LayoutWrapper>} />
       <Route path="/RFPPortal" element={<LayoutWrapper currentPageName="RFPPortal"><RFPPortal /></LayoutWrapper>} />
       <Route path="/WhyListYourOrg" element={<Navigate to="/why-list-your-org" replace />} />
       <Route path="/getinvolved" element={<LayoutWrapper currentPageName="GetInvolved"><Pages.GetInvolved /></LayoutWrapper>} />

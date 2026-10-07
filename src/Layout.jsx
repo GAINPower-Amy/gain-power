@@ -29,7 +29,6 @@ const NAV_ITEMS = [
   {
     label: "Jobs & Careers",
     children: [
-      { label: "Find Jobs", path: "/jobs" },
       { label: "Career Center", path: "/CareersHub" },
       { label: "Talent in Transition", path: "/talent-in-transition" }
     ]
@@ -38,13 +37,9 @@ const NAV_ITEMS = [
     label: "Directories",
     children: [
       { label: "Directory Home", path: "/directory" },
-      { label: "Government & Public Institutions", path: "/DirectoryGovernment" },
       { label: "Political Parties, Candidates & Committees", path: "/DirectoryPolitical" },
       { label: "Nonprofits", path: "/DirectoryNonprofits" },
-      { label: "Businesses, Consultants & Vendors", path: "/DirectoryBusinesses" },
-      { label: "Media", path: "/DirectoryMedia" },
-      { label: "Services Marketplace", path: "/ServicesHub" },
-      { label: "GAIN Standard RFPs", path: "/standard-solicitations" }
+      { label: "Consultants & Service Providers", path: "/DirectoryBusinesses" }
     ]
   },
   {
@@ -62,9 +57,10 @@ const NAV_ITEMS = [
     ]
   },
   {
-    label: "Learn",
+    label: "Resources",
     children: [
       { label: "Resources Hub", path: "/resources" },
+      { label: "Standard RFPs", path: "/standard-rfp" },
       { label: "GAIN Power Newsletter ↗", path: "https://gainpower.substack.com" }
     ]
   },

@@ -14,7 +14,7 @@ export default function CareersHub() {
 
   const { data: featuredJobs = [], isLoading } = useQuery({
     queryKey: ['careersHubFeatured'],
-    queryFn: () => base44.entities.Job.filter({ status: 'published', featured: true }, '-published_at', 6)
+    queryFn: () => base44.entities.Job.filter({ status: 'published' }, '-created_date', 6)
   });
 
   const handleSearch = (e) => {
