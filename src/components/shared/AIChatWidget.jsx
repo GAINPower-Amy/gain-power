@@ -67,15 +67,15 @@ export default function AIChatWidget() {
       {/* Floating button */}
       <button
         onClick={() => setOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 flex items-center gap-2 bg-black text-white px-4 py-3 rounded-full shadow-2xl hover:bg-black/80 transition-all duration-300 ${open ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"}`}
+        className={`fixed top-[152px] right-6 z-50 flex items-center gap-2 bg-black text-white px-4 py-3 rounded-full shadow-2xl hover:bg-black/80 transition-all duration-300 ${open ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"}`}
       >
         <Sparkles className="w-4 h-4 text-[#12ccf7]" />
         <span className="text-sm font-medium">AI Assistant</span>
       </button>
 
       {/* Chat panel */}
-      <div className={`fixed bottom-6 right-6 z-50 flex flex-col bg-white rounded-2xl shadow-2xl border border-black/10 transition-all duration-300 ${open ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}`}
-        style={{ width: 360, height: 520 }}>
+      <div className={`fixed top-[152px] right-6 z-50 flex flex-col bg-white rounded-2xl shadow-2xl border border-black/10 transition-all duration-300 ${open ? "opacity-100 scale-100" : "opacity-0 scale-90 pointer-events-none"}`}
+        style={{ width: 360, maxHeight: 'calc(100vh - 168px)', height: 520 }}>
         {/* Header */}
         <div className="flex items-center gap-3 px-4 py-3 border-b border-black/8 bg-black rounded-t-2xl">
           <div className="w-7 h-7 rounded-full bg-[#12ccf7]/20 flex items-center justify-center">

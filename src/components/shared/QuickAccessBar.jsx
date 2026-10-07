@@ -4,7 +4,7 @@ import { Briefcase, Building2, UserPlus } from 'lucide-react';
 
 export default function QuickAccessBar() {
   return (
-    <div className="fixed bottom-6 right-6 z-50 flex flex-col gap-2">
+    <div className="fixed top-[260px] right-6 z-50 flex flex-col gap-2">
       <div className="bg-white p-2 rounded-2xl shadow-2xl border border-black/10 flex flex-col gap-2">
         <Link 
           to="/Jobs" 

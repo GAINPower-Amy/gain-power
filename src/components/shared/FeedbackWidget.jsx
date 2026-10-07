@@ -67,7 +67,7 @@ export default function FeedbackWidget() {
     <>
       {/* Passive prompt bubble */}
       {prompted && !open && (
-        <div className="fixed bottom-24 right-6 z-50 max-w-xs animate-in slide-in-from-bottom-4 fade-in duration-300">
+        <div className="fixed top-[204px] right-6 z-50 max-w-xs animate-in slide-in-from-bottom-4 fade-in duration-300">
           <div className="bg-white border border-black/10 rounded-2xl shadow-xl p-4 relative">
             <button
               onClick={handleDismissPrompt}
@@ -98,7 +98,7 @@ export default function FeedbackWidget() {
       {!prompted && (
         <button
           onClick={handleOpen}
-          className="fixed bottom-6 right-6 z-50 w-12 h-12 bg-[#bffa30] hover:bg-[#bffa30]/80 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 active:scale-95"
+          className="fixed top-[204px] right-6 z-50 w-12 h-12 bg-[#bffa30] hover:bg-[#bffa30]/80 rounded-full shadow-lg flex items-center justify-center transition-all hover:scale-110 active:scale-95"
           title="Share feedback"
         >
           <MessageSquarePlus className="w-5 h-5 text-black" />
@@ -107,7 +107,7 @@ export default function FeedbackWidget() {
 
       {/* Feedback panel */}
       {open && (
-        <div className="fixed bottom-6 right-6 z-50 w-80 bg-white rounded-2xl shadow-2xl border border-black/10 overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-200">
+        <div className="fixed top-[204px] right-6 z-50 w-80 bg-white rounded-2xl shadow-2xl border border-black/10 overflow-hidden animate-in slide-in-from-bottom-4 fade-in duration-200">
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 bg-black text-white">
             <div className="flex items-center gap-2">
