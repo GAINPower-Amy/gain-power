@@ -350,6 +350,16 @@ export default function Layout({ children, currentPageName }) {
                               <p className="text-xs text-black/50">Answers reused on every standard RFP</p>
                             </div>
                           </Link>
+
+                          <Link to="/OrgDashboard" className="flex items-start gap-3 group">
+                            <div className="p-2 bg-cyan-50 text-cyan-600 rounded-lg group-hover:bg-cyan-100 transition-colors">
+                              <Building2 className="w-4 h-4" />
+                            </div>
+                            <div>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-cyan-600 transition-colors">Your Organization(s)</h4>
+                              <p className="text-xs text-black/50">Manage your org profiles, jobs, and team</p>
+                            </div>
+                          </Link>
                         </div>
                       </div>
 
