@@ -223,47 +223,17 @@ export default function UserDashboard() {
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       <Tabs defaultValue={defaultTab}>
-        <TabsList className="bg-transparent border-b border-black/10 rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
+        <div className="sticky top-[145px] z-40 bg-white border-b border-black/10 shadow-[0_4px_12px_-8px_rgba(0,0,0,0.15)]">
+        <TabsList className="bg-transparent rounded-none w-full justify-start gap-0 h-auto p-0 flex-wrap">
           <TabsTrigger value="matches" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Sparkles className="w-4 h-4 mr-1.5" /> AI Matches
           </TabsTrigger>
-          <TabsTrigger value="impact" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Zap className="w-4 h-4 mr-1.5" /> Impact
-          </TabsTrigger>
-          <TabsTrigger value="my-pages" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Building2 className="w-4 h-4 mr-1.5" /> My Pages
-          </TabsTrigger>
-          <TabsTrigger value="lists" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <FolderOpen className="w-4 h-4 mr-1.5" /> My Lists
-          </TabsTrigger>
-          <TabsTrigger value="inbox" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <MessageSquare className="w-4 h-4 mr-1.5" /> Inbox ({myConversations.length})
-          </TabsTrigger>
-          <TabsTrigger value="follows" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Heart className="w-4 h-4 mr-1.5" /> Following ({followedOrgs.length})
-          </TabsTrigger>
-          <TabsTrigger value="bookmarks" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Bookmark className="w-4 h-4 mr-1.5" /> Bookmarks ({bookmarkedOrgs.length + savedJobs.length})
-          </TabsTrigger>
-          <TabsTrigger value="saved" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <FileText className="w-4 h-4 mr-1.5" /> Saved ({contentBookmarks.length})
-          </TabsTrigger>
-          <TabsTrigger value="alerts" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Bell className="w-4 h-4 mr-1.5" /> Job Alerts
-          </TabsTrigger>
-          <TabsTrigger value="rsvps" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Calendar className="w-4 h-4 mr-1.5" /> RSVPs ({rsvpEvents.length})
-          </TabsTrigger>
-          <TabsTrigger value="referrals" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <Share2 className="w-4 h-4 mr-1.5" /> Refer &amp; Earn
-          </TabsTrigger>
-          <TabsTrigger value="purchases" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
-            <CreditCard className="w-4 h-4 mr-1.5" /> Purchases
-          </TabsTrigger>
+...
           <TabsTrigger value="nominations" className="rounded-none border-b-2 border-transparent data-[state=active]:border-black data-[state=active]:bg-transparent px-4 py-3 text-sm">
             <Trophy className="w-4 h-4 mr-1.5" /> My Nominations ({myNominations.length})
           </TabsTrigger>
         </TabsList>
+        </div>
 
         <div className="flex items-center gap-4 mb-8 mt-6">
           <div className="w-14 h-14 rounded-full bg-black/5 flex items-center justify-center">
