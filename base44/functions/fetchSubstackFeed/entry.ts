@@ -98,10 +98,27 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const limit = body.limit || 3;
     const feedKey = body.feed || null; // optional: fetch just one feed
+    const rawUrl = body.url || null; // optional: fetch an arbitrary member-provided feed URL
 
-    const feedsToFetch = feedKey
-      ? FEEDS.filter((f) => f.key === feedKey)
-      : FEEDS;
+    let feedsToFetch;
+    if (rawUrl) {
+      if (!/^https?:\/\//i.test(rawUrl)) {
+        return Response.json({ error: "Invalid feed URL" }, { status: 400 });
+      }
+      const url = rawUrl.endsWith("/feed") ? rawUrl : `${rawUrl.replace(/\/$/, "")}/feed`;
+      let label = "Newsletter";
+      let homeUrl = rawUrl;
+      try {
+        const u = new URL(rawUrl);
+        label = u.hostname.replace(/^www\./, "");
+        homeUrl = `${u.protocol}//${u.host}`;
+      } catch {}
+      feedsToFetch = [{ key: "custom", name: label, url, color: "#ff6719", homeUrl }];
+    } else {
+      feedsToFetch = feedKey
+        ? FEEDS.filter((f) => f.key === feedKey)
+        : FEEDS;
+    }
 
     const results = await Promise.all(feedsToFetch.map((f) => parseFeed(f, limit)));
 

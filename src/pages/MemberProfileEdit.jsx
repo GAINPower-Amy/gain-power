@@ -1105,7 +1105,13 @@ export default function MemberProfileEdit() {
             <Input value={profile.tiktok_url} onChange={(e) => setProfile({ ...profile, tiktok_url: e.target.value })} placeholder="TikTok URL" className="rounded-lg" />
             <Input value={profile.youtube_url} onChange={(e) => setProfile({ ...profile, youtube_url: e.target.value })} placeholder="YouTube URL" className="rounded-lg" />
             <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
-            <Input value={profile.substack_url} onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })} placeholder="Substack URL" className="rounded-lg" />
+            <Input
+              value={profile.substack_url}
+              onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })}
+              placeholder="https://yourname.substack.com"
+              className="rounded-lg"
+            />
+            <p className="text-xs text-black/45 -mt-1">Your Substack homepage or feed URL. The 3 most recent posts appear on your public profile.</p>
 
             <div className="pt-3 border-t border-black/10 space-y-3">
               <div>

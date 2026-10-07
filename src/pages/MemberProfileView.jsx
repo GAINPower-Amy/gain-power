@@ -6,6 +6,7 @@ import { createPageUrl } from "../utils";
 import { Linkedin, Twitter, Globe, Facebook, Instagram, Zap, Target, Heart, Building2, Calendar, Mail } from "lucide-react";
 import SkillEndorsements from "../components/members/SkillEndorsements";
 import TrainingsSection from "../components/members/TrainingsSection";
+import MemberSubstackFeed from "../components/members/MemberSubstackFeed";
 import ProfileReviewsSection from "../components/members/ProfileReviewsSection";
 import ConnectionButton from "../components/members/ConnectionButton";
 import { safeUrl } from "@/lib/safeUrl";
@@ -497,6 +498,11 @@ export default function MemberProfileView() {
               <h2 className="text-xl font-bold mb-4">About</h2>
               <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap"><TextWithMentions text={profile.bio} /></p>
             </div>
+          )}
+
+          {/* Member Newsletter Feed */}
+          {safeUrl(profile.substack_url) && (
+            <MemberSubstackFeed substackUrl={profile.substack_url} memberName={profile.full_name?.split(" ")[0] || "Member"} />
           )}
 
           {/* Values Highlight Card */}
