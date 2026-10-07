@@ -2,7 +2,8 @@ import React, { useState, useEffect, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Save, Upload } from "lucide-react";
+import { ArrowLeft, Save, Upload, User, Briefcase, Sparkles, Link as LinkIcon, Calendar, Heart, MessageSquare, Shield, CheckCircle2 } from "lucide-react";
+import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import TrainingEditor from "../components/members/TrainingEditor";
 import WorkHistoryEditor from "../components/members/WorkHistoryEditor";
@@ -640,10 +641,22 @@ export default function MemberProfileEdit() {
         else if (score >= 80) progressLabel = "You're almost there!";
         else if (score >= 40) progressLabel = "Great start!";
 
+        const TABS = [
+          { id: "basics", label: "Basics", icon: User, fields: ["full_name", "headshot", "bio", "location"] },
+          { id: "work", label: "Work", icon: Briefcase, fields: ["current_title", "current_employer"] },
+          { id: "skills", label: "Skills", icon: Sparkles, fields: ["skills", "political_skills"] },
+          { id: "links", label: "Links", icon: LinkIcon, fields: ["linkedin_url"] },
+          { id: "availability", label: "Availability", icon: Calendar, fields: ["here_to"] },
+          { id: "values", label: "Values", icon: Heart, fields: ["values"] },
+          { id: "advisor", label: "Advisor", icon: MessageSquare, fields: [] },
+          { id: "privacy", label: "Privacy", icon: Shield, fields: [] },
+        ];
+        const tabComplete = (tab) => tab.fields.every((f) => !missing.some((m) => m.field === f));
+
         return (
         <div className="space-y-6">
           {/* Progress Bar */}
-          <div className="bg-white border border-black/10 rounded-xl p-6 shadow-sm mb-6">
+          <div className="bg-white border border-black/10 rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
               <h3 className="font-bold text-sm">Profile Completion</h3>
               <span className="font-bold text-[#144fd9]">{score}%</span>
@@ -666,7 +679,7 @@ export default function MemberProfileEdit() {
             )}
           </div>
 
-          <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          <div className="grid sm:grid-cols-2 gap-4">
             <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 flex flex-col items-start justify-between gap-4">
               <div>
                 <h3 className="font-semibold text-[#144fd9]">Import from LinkedIn</h3>
@@ -705,670 +718,691 @@ export default function MemberProfileEdit() {
             </div>
           </div>
 
-          {/* Basic Info */}
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
-            <div>
-              <Label>Profile URL <span className="text-black/30 font-normal">(optional)</span></Label>
-              <div className="flex items-center gap-2 mt-1">
-                <span className="text-sm text-black/50 shrink-0 truncate max-w-[45%]">{CANONICAL_ORIGIN}/profile/</span>
-                <Input
-                  value={profile.slug}
-                  onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '') })}
-                  placeholder="yourname"
-                  className={`rounded-lg flex-1 ${slugStatus === "taken" ? "border-red-400 focus-visible:ring-red-200" : slugStatus === "available" ? "border-green-400 focus-visible:ring-green-200" : ""}`}
-                />
-              </div>
-              {slugStatus === "checking" && <p className="text-xs text-black/40 mt-1">Checking availability…</p>}
-              {slugStatus === "taken" && <p className="text-xs text-red-600 mt-1 font-medium">That username is already taken.</p>}
-              {slugStatus === "available" && profile.slug && <p className="text-xs text-green-700 mt-1 font-medium">Available — {CANONICAL_ORIGIN}/profile/{profile.slug}</p>}
-              <p className="text-xs text-black/40 mt-1">Letters, numbers, and hyphens only. This becomes your public profile link — your email is never shown in the URL.</p>
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label>Full Name <span className="text-red-500">*</span></Label>
-                <Input value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} className="mt-1 rounded-lg" />
-              </div>
-              <div>
-                <Label>Pronouns</Label>
-                <Input value={profile.pronouns} onChange={(e) => setProfile({ ...profile, pronouns: e.target.value })} placeholder="e.g. she/her" className="mt-1 rounded-lg" />
-              </div>
-            </div>
-            <div>
-              <Label>Headshot</Label>
-              {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
-              <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
-              <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
-            </div>
-            <div className="col-span-2">
-              <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
-              <Input value={profile.video_pitch_url} onChange={(e) => setProfile({ ...profile, video_pitch_url: e.target.value })} placeholder="https://youtube.com/watch?v=... or TikTok/Vimeo link" className="mt-1 rounded-lg" />
-              <p className="text-xs text-black/40 mt-1">Add a short intro video to stand out to recruiters and connections.</p>
-            </div>
-            <div>
-              <Label>How are you involved in democracy, elections, advocacy, or governing? <span className="text-red-500">*</span></Label>
-              <Textarea value={profile.democracy_involvement} onChange={(e) => setProfile({ ...profile, democracy_involvement: e.target.value })} placeholder="e.g. I organize local voter registration drives..." rows={3} className="mt-1 mb-4 rounded-lg" />
-            </div>
-            <div>
-              <div className="flex items-center justify-between mt-1 mb-1">
-                <Label>Bio</Label>
-                <AIWritingHelper
-                  label="Member Bio"
-                  context={{ name: profile.full_name, title: profile.current_title, employer: profile.current_employer, location: profile.location, skills: profile.skills?.join(", "), how_you_work: screening.screening_how_you_work, background: screening.screening_background }}
-                  promptHint="2-3 sentences in first person. Highlight their role, experience in progressive/democratic politics, and what they bring to the GAIN community."
-                  onInsert={(text) => setProfile((p) => ({ ...p, bio: text }))}
-                />
-              </div>
-              <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="rounded-lg" />
-            </div>
-            <div className="grid grid-cols-2 gap-4">
-              <div>
-                <Label>Location</Label>
-                <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
-              </div>
-              <div>
-                <Label>Phone Number <span className="text-red-500">*</span></Label>
-                <Input value={profile.phone_number} onChange={(e) => setProfile({ ...profile, phone_number: e.target.value })} placeholder="e.g. (555) 123-4567" className="mt-1 rounded-lg" />
-              </div>
-            </div>
-            <div>
-              <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-              <Input value={alternateEmailsInput} disabled className="mt-1 rounded-lg bg-slate-50" />
-              <p className="text-xs text-black/40 mt-1">
-                Add or verify additional emails in{" "}
-                <Link to="/UserSettings" className="text-[#144fd9] font-medium hover:underline underline-offset-2">
-                  Settings → Verified Email Identities
-                </Link>
-                . Emails must be verified before they can be linked to your GAIN identity.
-              </p>
-            </div>
-          </div>
-
-          {/* Privacy */}
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Privacy &amp; Contact Info</h2>
-            <p className="text-xs text-black/50">Your contact info is never public. You can choose to share it with members you have accepted as connections.</p>
-            <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
-                  checked={profile.show_email_to_connections}
-                  onCheckedChange={(v) => setProfile({ ...profile, show_email_to_connections: v })}
-                />
-                <span className="text-sm font-medium">Show my email address to my accepted connections</span>
-              </label>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
-                  checked={profile.show_phone_to_connections}
-                  onCheckedChange={(v) => setProfile({ ...profile, show_phone_to_connections: v })}
-                />
-                <span className="text-sm font-medium">Show my phone number to my accepted connections</span>
-              </label>
-            </div>
-
-            <div className="mt-4 border border-[#144fd9]/20 rounded-xl p-4 bg-[#144fd9]/[0.02]">
-              <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
-                  checked={!!profile.public_contact_email}
-                  onCheckedChange={(v) => setProfile({ ...profile, public_contact_email: v ? (profile.public_contact_email || user?.email || "") : "" })}
-                />
-                <span className="text-sm font-medium">Let anyone email me for training, panel, or media invites</span>
-              </label>
-              {profile.public_contact_email && (
-                <div className="mt-3">
-                  <Label>Public contact email</Label>
-                  <Input
-                    type="email"
-                    value={profile.public_contact_email}
-                    onChange={(e) => setProfile({ ...profile, public_contact_email: e.target.value })}
-                    placeholder="e.g. press@yourdomain.com"
-                    className="mt-1 rounded-lg"
-                  />
-                  <p className="text-xs text-black/40 mt-1">This email is visible to anyone viewing your profile, including non-members. Use an address you check for press and speaking invites.</p>
-                </div>
-              )}
-            </div>
-            
-            <div className="mt-4 border-t border-black/10 pt-4">
-               <h3 className="font-medium text-sm mb-2">Platform Notifications</h3>
-               <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
-                  checked={profile.sms_opt_in}
-                  onCheckedChange={(v) => setProfile({ ...profile, sms_opt_in: v })}
-                />
-                <div>
-                  <p className="text-sm font-medium">I agree to receive SMS text messages</p>
-                  <p className="text-xs text-black/40">You may receive SMS texts from GAIN Power regarding platform updates, events, or important notifications.</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          {/* Work */}
-          <div className="space-y-6">
-            <div className="space-y-4">
-              <h2 className="font-semibold border-b border-black/10 pb-2">Profile Headline</h2>
-              <p className="text-sm text-black/50">Choose the one title and organization you want shown directly under your name. Your complete current and past work history lives below.</p>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <Label>Headline Title <span className="text-red-500">*</span></Label>
-                  <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
-                </div>
-                <div>
-                  <Label>Headline Organization</Label>
-                  <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
-                </div>
-              </div>
-            </div>
-
-            {user && (
-              <WorkHistoryEditor
-                user={user}
-                profile={profile}
-                onHeadlineChange={({ current_title, current_employer }) => setProfile((prev) => ({ ...prev, current_title, current_employer }))}
-              />
-            )}
-
-            <div>
-              <Label>Political Skills <span className="text-black/30 font-normal">(select all that apply)</span></Label>
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {[...new Set([...POLITICAL_SKILLS, ...(profile.political_skills || [])])].map(skill => {
-                  const active = profile.political_skills?.includes(skill);
+          <Tabs defaultValue="basics" className="w-full">
+            <div className="border border-black/10 rounded-xl p-1.5 mb-4 bg-white">
+              <TabsList className="flex w-full gap-1 overflow-x-auto bg-transparent p-0 h-auto flex-nowrap">
+                {TABS.map((t) => {
+                  const complete = tabComplete(t);
                   return (
-                    <button
-                      key={skill}
-                      type="button"
-                      onClick={() => {
-                        const updated = active
-                          ? profile.political_skills.filter(s => s !== skill)
-                          : [...(profile.political_skills || []), skill];
-                        setProfile({ ...profile, political_skills: updated });
-                      }}
-                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                        active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/20 hover:border-black/40"
-                      }`}
-                    >
-                      {skill}
-                    </button>
+                    <TabsTrigger key={t.id} value={t.id} className="flex items-center gap-1.5 whitespace-nowrap text-xs sm:text-sm rounded-lg data-[state=active]:bg-black data-[state=active]:text-white px-3 py-2 shrink-0">
+                      <t.icon className="w-3.5 h-3.5 shrink-0" />
+                      {t.label}
+                      {complete
+                        ? <CheckCircle2 className="w-3.5 h-3.5 text-green-500 data-[state=active]:text-green-300 shrink-0" />
+                        : <span className="w-2.5 h-2.5 rounded-full bg-amber-400 shrink-0" />}
+                    </TabsTrigger>
                   );
                 })}
+              </TabsList>
+            </div>
+
+            {/* BASICS */}
+            <TabsContent value="basics" className="space-y-4 mt-0 focus-visible:outline-none">
+              <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
+              <div>
+                <Label>Profile URL <span className="text-black/30 font-normal">(optional)</span></Label>
+                <div className="flex items-center gap-2 mt-1">
+                  <span className="text-sm text-black/50 shrink-0 truncate max-w-[45%]">{CANONICAL_ORIGIN}/profile/</span>
+                  <Input
+                    value={profile.slug}
+                    onChange={(e) => setProfile({ ...profile, slug: e.target.value.toLowerCase().replace(/[^a-z0-9-]/g, '').replace(/^-+|-+$/g, '') })}
+                    placeholder="yourname"
+                    className={`rounded-lg flex-1 ${slugStatus === "taken" ? "border-red-400 focus-visible:ring-red-200" : slugStatus === "available" ? "border-green-400 focus-visible:ring-green-200" : ""}`}
+                  />
+                </div>
+                {slugStatus === "checking" && <p className="text-xs text-black/40 mt-1">Checking availability…</p>}
+                {slugStatus === "taken" && <p className="text-xs text-red-600 mt-1 font-medium">That username is already taken.</p>}
+                {slugStatus === "available" && profile.slug && <p className="text-xs text-green-700 mt-1 font-medium">Available — {CANONICAL_ORIGIN}/profile/{profile.slug}</p>}
+                <p className="text-xs text-black/40 mt-1">Letters, numbers, and hyphens only. This becomes your public profile link — your email is never shown in the URL.</p>
               </div>
-              <div className="flex gap-2 mt-3">
-                <Input 
-                  value={customPoliticalSkill} 
-                  onChange={(e) => setCustomPoliticalSkill(e.target.value)} 
-                  placeholder="Add a custom skill..." 
-                  className="rounded-lg text-sm max-w-xs" 
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Full Name <span className="text-red-500">*</span></Label>
+                  <Input value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} className="mt-1 rounded-lg" />
+                </div>
+                <div>
+                  <Label>Pronouns</Label>
+                  <Input value={profile.pronouns} onChange={(e) => setProfile({ ...profile, pronouns: e.target.value })} placeholder="e.g. she/her" className="mt-1 rounded-lg" />
+                </div>
+              </div>
+              <div>
+                <Label>Headshot</Label>
+                {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
+                <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
+                <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+              </div>
+              <div>
+                <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
+                <Input value={profile.video_pitch_url} onChange={(e) => setProfile({ ...profile, video_pitch_url: e.target.value })} placeholder="https://youtube.com/watch?v=... or TikTok/Vimeo link" className="mt-1 rounded-lg" />
+                <p className="text-xs text-black/40 mt-1">Add a short intro video to stand out to recruiters and connections.</p>
+              </div>
+              <div>
+                <Label>How are you involved in democracy, elections, advocacy, or governing? <span className="text-red-500">*</span></Label>
+                <Textarea value={profile.democracy_involvement} onChange={(e) => setProfile({ ...profile, democracy_involvement: e.target.value })} placeholder="e.g. I organize local voter registration drives..." rows={3} className="mt-1 mb-4 rounded-lg" />
+              </div>
+              <div>
+                <div className="flex items-center justify-between mt-1 mb-1">
+                  <Label>Bio</Label>
+                  <AIWritingHelper
+                    label="Member Bio"
+                    context={{ name: profile.full_name, title: profile.current_title, employer: profile.current_employer, location: profile.location, skills: profile.skills?.join(", "), how_you_work: screening.screening_how_you_work, background: screening.screening_background }}
+                    promptHint="2-3 sentences in first person. Highlight their role, experience in progressive/democratic politics, and what they bring to the GAIN community."
+                    onInsert={(text) => setProfile((p) => ({ ...p, bio: text }))}
+                  />
+                </div>
+                <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="rounded-lg" />
+              </div>
+              <div className="grid grid-cols-2 gap-4">
+                <div>
+                  <Label>Location</Label>
+                  <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
+                </div>
+                <div>
+                  <Label>Phone Number <span className="text-red-500">*</span></Label>
+                  <Input value={profile.phone_number} onChange={(e) => setProfile({ ...profile, phone_number: e.target.value })} placeholder="e.g. (555) 123-4567" className="mt-1 rounded-lg" />
+                </div>
+              </div>
+              <div>
+                <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+                <Input value={alternateEmailsInput} disabled className="mt-1 rounded-lg bg-slate-50" />
+                <p className="text-xs text-black/40 mt-1">
+                  Add or verify additional emails in{" "}
+                  <Link to="/UserSettings" className="text-[#144fd9] font-medium hover:underline underline-offset-2">
+                    Settings → Verified Email Identities
+                  </Link>
+                  . Emails must be verified before they can be linked to your GAIN identity.
+                </p>
+              </div>
+            </TabsContent>
+
+            {/* WORK */}
+            <TabsContent value="work" className="space-y-6 mt-0 focus-visible:outline-none">
+              <div className="space-y-4">
+                <h2 className="font-semibold border-b border-black/10 pb-2">Profile Headline</h2>
+                <p className="text-sm text-black/50">Choose the one title and organization you want shown directly under your name. Your complete current and past work history lives below.</p>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Headline Title <span className="text-red-500">*</span></Label>
+                    <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
+                  </div>
+                  <div>
+                    <Label>Headline Organization</Label>
+                    <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
+                  </div>
+                </div>
+              </div>
+
+              {user && (
+                <WorkHistoryEditor
+                  user={user}
+                  profile={profile}
+                  onHeadlineChange={({ current_title, current_employer }) => setProfile((prev) => ({ ...prev, current_title, current_employer }))}
+                />
+              )}
+
+              <div>
+                <Label>Experience Level</Label>
+                <Select value={profile.experience_level} onValueChange={(v) => setProfile({ ...profile, experience_level: v })}>
+                  <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your level" /></SelectTrigger>
+                  <SelectContent>
+                    {EXPERIENCE_LEVELS.map(l => <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div>
+                <Label>Industry <span className="text-black/30 font-normal">(for better searchability)</span></Label>
+                <Select value={profile.industry || ""} onValueChange={(v) => setProfile({ ...profile, industry: v })}>
+                  <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your industry" /></SelectTrigger>
+                  <SelectContent>
+                    {INDUSTRY_OPTIONS.map(io => <SelectItem key={io.value} value={io.value}>{io.label}</SelectItem>)}
+                  </SelectContent>
+                </Select>
+              </div>
+
+              <div>
+                <Label>Resume / CV (for 1-Click Apply)</Label>
+                <div className="mt-1 flex items-center gap-3">
+                  <label className="cursor-pointer px-4 py-2 border border-[#144fd9]/30 bg-[#144fd9]/5 rounded-lg text-sm font-medium text-[#144fd9] hover:bg-[#144fd9]/10 transition-colors flex items-center gap-2">
+                    <Upload className="w-4 h-4" />
+                    {profile.resume_url ? "Replace Resume" : "Upload Resume"}
+                    <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeUpload} />
+                  </label>
+                  {profile.resume_url && (
+                    <span className="text-sm font-medium text-green-700 bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
+                      Resume Saved
+                    </span>
+                  )}
+                </div>
+                <p className="text-xs text-black/40 mt-2">
+                  Securely store your resume to apply for jobs instantly. Only shared with employers when you apply. (PDF/Word, Max 5MB).
+                </p>
+              </div>
+
+              <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
+                <p className="text-xs font-black tracking-widest text-black/40">AVAILABILITY</p>
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={profile.open_to_hiring}
+                    onCheckedChange={(v) => setProfile({ ...profile, open_to_hiring: v })}
+                  />
+                  <div>
+                    <p className="text-sm font-medium">I'm open to hiring / looking for talent</p>
+                    <p className="text-xs text-black/40">Shows a "Hiring" badge — surfaces your profile to job seekers</p>
+                  </div>
+                </label>
+              </div>
+            </TabsContent>
+
+            {/* SKILLS */}
+            <TabsContent value="skills" className="space-y-6 mt-0 focus-visible:outline-none">
+              <div>
+                <Label>Political Skills <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {[...new Set([...POLITICAL_SKILLS, ...(profile.political_skills || [])])].map(skill => {
+                    const active = profile.political_skills?.includes(skill);
+                    return (
+                      <button
+                        key={skill}
+                        type="button"
+                        onClick={() => {
+                          const updated = active
+                            ? profile.political_skills.filter(s => s !== skill)
+                            : [...(profile.political_skills || []), skill];
+                          setProfile({ ...profile, political_skills: updated });
+                        }}
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                          active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/20 hover:border-black/40"
+                        }`}
+                      >
+                        {skill}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex gap-2 mt-3">
+                  <Input
+                    value={customPoliticalSkill}
+                    onChange={(e) => setCustomPoliticalSkill(e.target.value)}
+                    placeholder="Add a custom skill..."
+                    className="rounded-lg text-sm max-w-xs"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (customPoliticalSkill.trim() && !profile.political_skills?.includes(customPoliticalSkill.trim())) {
+                          setProfile({ ...profile, political_skills: [...(profile.political_skills || []), customPoliticalSkill.trim()] });
+                          setCustomPoliticalSkill("");
+                        }
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
                       if (customPoliticalSkill.trim() && !profile.political_skills?.includes(customPoliticalSkill.trim())) {
                         setProfile({ ...profile, political_skills: [...(profile.political_skills || []), customPoliticalSkill.trim()] });
                         setCustomPoliticalSkill("");
                       }
-                    }
-                  }}
-                />
-                <Button 
-                  type="button" 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => {
-                    if (customPoliticalSkill.trim() && !profile.political_skills?.includes(customPoliticalSkill.trim())) {
-                      setProfile({ ...profile, political_skills: [...(profile.political_skills || []), customPoliticalSkill.trim()] });
-                      setCustomPoliticalSkill("");
-                    }
-                  }}
-                >
-                  Add
-                </Button>
+                    }}
+                  >
+                    Add
+                  </Button>
+                </div>
               </div>
-            </div>
-            {/* Expertise Tags */}
-            <div>
-              <Label>Areas of Expertise <span className="text-black/30 font-normal">(select all that apply)</span></Label>
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {EXPERTISE_TAGS.map(tag => {
-                  const active = profile.expertise_tags?.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => {
-                        const updated = active
-                          ? profile.expertise_tags.filter(t => t !== tag)
-                          : [...(profile.expertise_tags || []), tag];
-                        setProfile({ ...profile, expertise_tags: updated });
-                      }}
-                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                        active ? "bg-[#144fd9] text-white border-[#144fd9]" : "bg-white text-[#144fd9]/70 border-[#144fd9]/30 hover:border-[#144fd9]/60"
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex gap-2 mt-3">
-                <Input 
-                  value={customExpertiseTag} 
-                  onChange={(e) => setCustomExpertiseTag(e.target.value)} 
-                  placeholder="Add a custom expertise..." 
-                  className="rounded-lg text-sm max-w-xs" 
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
+              <div>
+                <Label>Areas of Expertise <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {EXPERTISE_TAGS.map(tag => {
+                    const active = profile.expertise_tags?.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => {
+                          const updated = active
+                            ? profile.expertise_tags.filter(t => t !== tag)
+                            : [...(profile.expertise_tags || []), tag];
+                          setProfile({ ...profile, expertise_tags: updated });
+                        }}
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                          active ? "bg-[#144fd9] text-white border-[#144fd9]" : "bg-white text-[#144fd9]/70 border-[#144fd9]/30 hover:border-[#144fd9]/60"
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex gap-2 mt-3">
+                  <Input
+                    value={customExpertiseTag}
+                    onChange={(e) => setCustomExpertiseTag(e.target.value)}
+                    placeholder="Add a custom expertise..."
+                    className="rounded-lg text-sm max-w-xs"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (customExpertiseTag.trim() && !profile.expertise_tags?.includes(customExpertiseTag.trim())) {
+                          setProfile({ ...profile, expertise_tags: [...(profile.expertise_tags || []), customExpertiseTag.trim()] });
+                          setCustomExpertiseTag("");
+                        }
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
                       if (customExpertiseTag.trim() && !profile.expertise_tags?.includes(customExpertiseTag.trim())) {
                         setProfile({ ...profile, expertise_tags: [...(profile.expertise_tags || []), customExpertiseTag.trim()] });
                         setCustomExpertiseTag("");
                       }
-                    }
-                  }}
-                />
-                <Button 
-                  type="button" 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => {
-                    if (customExpertiseTag.trim() && !profile.expertise_tags?.includes(customExpertiseTag.trim())) {
-                      setProfile({ ...profile, expertise_tags: [...(profile.expertise_tags || []), customExpertiseTag.trim()] });
-                      setCustomExpertiseTag("");
-                    }
-                  }}
-                >
-                  Add
-                </Button>
+                    }}
+                  >
+                    Add
+                  </Button>
+                </div>
               </div>
-            </div>
-
-            {/* Interest Tags */}
-            <div>
-              <Label>Areas of Interest & Advocacy <span className="text-black/30 font-normal">(select all that apply)</span></Label>
-              <div className="flex flex-wrap gap-1.5 mt-2">
-                {INTEREST_TAGS.map(tag => {
-                  const active = profile.interest_tags?.includes(tag);
-                  return (
-                    <button
-                      key={tag}
-                      type="button"
-                      onClick={() => {
-                        const updated = active
-                          ? profile.interest_tags.filter(t => t !== tag)
-                          : [...(profile.interest_tags || []), tag];
-                        setProfile({ ...profile, interest_tags: updated });
-                      }}
-                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                        active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"
-                      }`}
-                    >
-                      {tag}
-                    </button>
-                  );
-                })}
-              </div>
-              <div className="flex gap-2 mt-3">
-                <Input 
-                  value={customInterestTag} 
-                  onChange={(e) => setCustomInterestTag(e.target.value)} 
-                  placeholder="Add a custom interest..." 
-                  className="rounded-lg text-sm max-w-xs" 
-                  onKeyDown={(e) => {
-                    if (e.key === 'Enter') {
-                      e.preventDefault();
+              <div>
+                <Label>Areas of Interest & Advocacy <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+                <div className="flex flex-wrap gap-1.5 mt-2">
+                  {INTEREST_TAGS.map(tag => {
+                    const active = profile.interest_tags?.includes(tag);
+                    return (
+                      <button
+                        key={tag}
+                        type="button"
+                        onClick={() => {
+                          const updated = active
+                            ? profile.interest_tags.filter(t => t !== tag)
+                            : [...(profile.interest_tags || []), tag];
+                          setProfile({ ...profile, interest_tags: updated });
+                        }}
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                          active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"
+                        }`}
+                      >
+                        {tag}
+                      </button>
+                    );
+                  })}
+                </div>
+                <div className="flex gap-2 mt-3">
+                  <Input
+                    value={customInterestTag}
+                    onChange={(e) => setCustomInterestTag(e.target.value)}
+                    placeholder="Add a custom interest..."
+                    className="rounded-lg text-sm max-w-xs"
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') {
+                        e.preventDefault();
+                        if (customInterestTag.trim() && !profile.interest_tags?.includes(customInterestTag.trim())) {
+                          setProfile({ ...profile, interest_tags: [...(profile.interest_tags || []), customInterestTag.trim()] });
+                          setCustomInterestTag("");
+                        }
+                      }
+                    }}
+                  />
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => {
                       if (customInterestTag.trim() && !profile.interest_tags?.includes(customInterestTag.trim())) {
                         setProfile({ ...profile, interest_tags: [...(profile.interest_tags || []), customInterestTag.trim()] });
                         setCustomInterestTag("");
                       }
-                    }
-                  }}
-                />
-                <Button 
-                  type="button" 
-                  variant="outline" 
-                  size="sm"
-                  onClick={() => {
-                    if (customInterestTag.trim() && !profile.interest_tags?.includes(customInterestTag.trim())) {
-                      setProfile({ ...profile, interest_tags: [...(profile.interest_tags || []), customInterestTag.trim()] });
-                      setCustomInterestTag("");
-                    }
-                  }}
-                >
-                  Add
-                </Button>
-              </div>
-            </div>
-
-            <div>
-              <Label>Other Skills <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-              <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Public Speaking, Project Management" className="mt-1 rounded-lg" />
-            </div>
-            <div>
-              <Label>Experience Level</Label>
-              <Select value={profile.experience_level} onValueChange={(v) => setProfile({ ...profile, experience_level: v })}>
-                <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your level" /></SelectTrigger>
-                <SelectContent>
-                  {EXPERIENCE_LEVELS.map(l => <SelectItem key={l.value} value={l.value}>{l.label}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </div>
-            <div>
-              <Label>Industry <span className="text-black/30 font-normal">(for better searchability)</span></Label>
-              <Select value={profile.industry || ""} onValueChange={(v) => setProfile({ ...profile, industry: v })}>
-                <SelectTrigger className="mt-1 rounded-lg"><SelectValue placeholder="Select your industry" /></SelectTrigger>
-                <SelectContent>
-                  {INDUSTRY_OPTIONS.map(io => <SelectItem key={io.value} value={io.value}>{io.label}</SelectItem>)}
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div>
-              <Label>Resume / CV (for 1-Click Apply)</Label>
-              <div className="mt-1 flex items-center gap-3">
-                <label className="cursor-pointer px-4 py-2 border border-[#144fd9]/30 bg-[#144fd9]/5 rounded-lg text-sm font-medium text-[#144fd9] hover:bg-[#144fd9]/10 transition-colors flex items-center gap-2">
-                  <Upload className="w-4 h-4" />
-                  {profile.resume_url ? "Replace Resume" : "Upload Resume"}
-                  <input type="file" accept=".pdf,.doc,.docx" className="hidden" onChange={handleResumeUpload} />
-                </label>
-                {profile.resume_url && (
-                  <span className="text-sm font-medium text-green-700 bg-green-50 px-3 py-1.5 rounded-lg border border-green-200">
-                    Resume Saved
-                  </span>
-                )}
-              </div>
-              <p className="text-xs text-black/40 mt-2">
-                Securely store your resume to apply for jobs instantly. Only shared with employers when you apply. (PDF/Word, Max 5MB).
-              </p>
-            </div>
-
-            <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
-              <p className="text-xs font-black tracking-widest text-black/40">AVAILABILITY</p>
-              <label className="flex items-center gap-3 cursor-pointer">
-                <Checkbox
-                  checked={profile.open_to_hiring}
-                  onCheckedChange={(v) => setProfile({ ...profile, open_to_hiring: v })}
-                />
-                <div>
-                  <p className="text-sm font-medium">I'm open to hiring / looking for talent</p>
-                  <p className="text-xs text-black/40">Shows a "Hiring" badge — surfaces your profile to job seekers</p>
-                </div>
-              </label>
-            </div>
-          </div>
-
-          {/* Links */}
-          <div className="space-y-4">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
-            <Input value={screening.linkedin_url} onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })} placeholder="LinkedIn URL" className="rounded-lg" />
-            <Input value={profile.facebook_url} onChange={(e) => setProfile({ ...profile, facebook_url: e.target.value })} placeholder="Facebook URL" className="rounded-lg" />
-            <Input value={profile.twitter_url} onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value })} placeholder="X / Twitter URL" className="rounded-lg" />
-            <Input value={profile.instagram_url} onChange={(e) => setProfile({ ...profile, instagram_url: e.target.value })} placeholder="Instagram URL" className="rounded-lg" />
-            <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL" className="rounded-lg" />
-            <Input value={profile.tiktok_url} onChange={(e) => setProfile({ ...profile, tiktok_url: e.target.value })} placeholder="TikTok URL" className="rounded-lg" />
-            <Input value={profile.youtube_url} onChange={(e) => setProfile({ ...profile, youtube_url: e.target.value })} placeholder="YouTube URL" className="rounded-lg" />
-            <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
-            <Input
-              value={profile.substack_url}
-              onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })}
-              placeholder="https://yourname.substack.com"
-              className="rounded-lg"
-            />
-            <p className="text-xs text-black/45 -mt-1">Your Substack homepage or feed URL. The 3 most recent posts appear on your public profile.</p>
-
-            <div className="pt-3 border-t border-black/10 space-y-3">
-              <div>
-                <Label className="text-sm font-semibold">Websites</Label>
-                <p className="text-xs text-black/45 mt-1">Add your personal site, portfolio, campaign, fundraising page, or other public websites. Keep these current so people can find your work.</p>
-              </div>
-              {(profile.website_links || []).map((link, index) => (
-                <div key={index} className="rounded-xl border border-black/10 p-3 space-y-3 bg-black/[0.01]">
-                  <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-3">
-                    <Select value={link.type || "personal"} onValueChange={(value) => {
-                      const website_links = [...(profile.website_links || [])];
-                      website_links[index] = { ...website_links[index], type: value };
-                      setProfile({ ...profile, website_links });
-                    }}>
-                      <SelectTrigger className="rounded-lg"><SelectValue placeholder="Website type" /></SelectTrigger>
-                      <SelectContent>
-                        {WEBSITE_TYPES.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
-                      </SelectContent>
-                    </Select>
-                    <Input value={link.url || ""} onChange={(e) => {
-                      const website_links = [...(profile.website_links || [])];
-                      website_links[index] = { ...website_links[index], url: e.target.value };
-                      setProfile({ ...profile, website_links });
-                    }} placeholder="https://example.com" className="rounded-lg" />
-                  </div>
-                  <div className="flex gap-3 items-center">
-                    <Input value={link.label || ""} onChange={(e) => {
-                      const website_links = [...(profile.website_links || [])];
-                      website_links[index] = { ...website_links[index], label: e.target.value };
-                      setProfile({ ...profile, website_links });
-                    }} placeholder="Optional custom label" className="rounded-lg" />
-                    <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: profile.website_links.filter((_, i) => i !== index) })} className="shrink-0 rounded-lg text-red-600">Remove</Button>
-                  </div>
-                </div>
-              ))}
-              <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: [...(profile.website_links || []), { type: "personal", url: "", label: "" }] })} className="rounded-lg">+ Add website</Button>
-            </div>
-          </div>
-
-          {/* GAIN Exchange */}
-          <div className="space-y-6 bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 p-6 rounded-xl border border-[#12ccf7]/20">
-            <div>
-              <h2 className="text-lg font-bold text-black mb-1">The GAIN Exchange</h2>
-              <p className="text-sm text-black/60 leading-relaxed">
-                We believe in paying it forward. This community is built on 6 degrees of separation and showing how you're a changemaker building power. Let folks know how you want to be of service, and what you've GAINed here.
-              </p>
-            </div>
-            
-            <div className="space-y-4">
-              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
-                <Label className="text-sm font-semibold text-black">How do you seek to build and <span className="font-black text-[#144fd9] tracking-tight">GAIN</span> power? <span className="text-black/40 font-normal ml-1">(What are you looking to learn, build, or grow?)</span></Label>
-                <Textarea
-                  value={profile.gain_looking_for}
-                  onChange={(e) => setProfile({ ...profile, gain_looking_for: e.target.value })}
-                  placeholder="e.g. I'm looking to connect with digital strategists to build a coalition in the Midwest..."
-                  rows={3}
-                  className="mt-2 rounded-lg bg-transparent"
-                />
-              </div>
-
-              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
-                <Label className="text-sm font-semibold text-black">How do you want to be of service? <span className="font-black text-[#eb00b0] tracking-tight">PAY IT FORWARD</span> <span className="text-black/40 font-normal ml-1">(What are you offering to teach, lead, or share?)</span></Label>
-                <Textarea
-                  value={profile.gain_offering}
-                  onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
-                  placeholder="e.g. I can advise junior organizers in field operations or help people navigate VAN..."
-                  rows={3}
-                  className="mt-2 rounded-lg bg-transparent"
-                />
-              </div>
-
-              <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
-                <Label className="text-sm font-semibold text-black">What have you <span className="font-black text-[#00bf63] tracking-tight">GAINed</span> from GAIN Power? <span className="text-black/40 font-normal ml-1">(Connections, jobs, insights, skills)</span></Label>
-                <Textarea
-                  value={profile.gained_from_gain_power}
-                  onChange={(e) => setProfile({ ...profile, gained_from_gain_power: e.target.value })}
-                  placeholder="e.g. I found my last job here and met an incredible career advisor through an office hours session..."
-                  rows={3}
-                  className="mt-2 rounded-lg bg-transparent"
-                />
-              </div>
-            </div>
-          </div>
-
-          {/* Availability */}
-          <div className="space-y-3">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Availability</h2>
-            <p className="text-xs text-black/50">Select all that apply. These show on your profile so people know how to engage you.</p>
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
-              {OPEN_TO_OPTIONS.map(({ value, label, hint }) => (
-                <label key={value} className="flex items-start gap-2 text-sm cursor-pointer">
-                  <Checkbox
-                    checked={profile.open_to_categories?.includes(value)}
-                    onCheckedChange={(checked) => {
-                      const cats = checked
-                        ? [...(profile.open_to_categories || []), value]
-                        : (profile.open_to_categories || []).filter((v) => v !== value);
-                      const patch = { open_to_categories: cats };
-                      if (value === "employment") patch.open_to_work = checked;
-                      setProfile({ ...profile, ...patch });
                     }}
-                  />
-                  <span>
-                    {label}
-                    {hint && <span className="block text-xs text-black/40">{hint}</span>}
-                  </span>
-                </label>
-              ))}
-            </div>
+                  >
+                    Add
+                  </Button>
+                </div>
+              </div>
+              <div>
+                <Label>Other Skills <span className="text-black/30 font-normal">(comma-separated)</span></Label>
+                <Input value={skillsInput} onChange={(e) => setSkillsInput(e.target.value)} placeholder="e.g. Public Speaking, Project Management" className="mt-1 rounded-lg" />
+              </div>
+            </TabsContent>
 
-            {profile.open_to_categories?.includes("training_workshops") && (
-              <div className="mt-2">
-                <Label className="text-sm font-semibold">What do you train or speak on?</Label>
-                <Textarea
-                  value={profile.open_to_training_description}
-                  onChange={(e) => setProfile({ ...profile, open_to_training_description: e.target.value })}
-                  placeholder="e.g. Field organizing 101, digital ad strategy, fundraising for first-time candidates…"
-                  rows={2}
-                  maxLength={500}
+            {/* LINKS */}
+            <TabsContent value="links" className="space-y-4 mt-0 focus-visible:outline-none">
+              <h2 className="font-semibold border-b border-black/10 pb-2">Social Links</h2>
+              <Input value={screening.linkedin_url} onChange={(e) => setScreening({ ...screening, linkedin_url: e.target.value })} placeholder="LinkedIn URL" className="rounded-lg" />
+              <Input value={profile.facebook_url} onChange={(e) => setProfile({ ...profile, facebook_url: e.target.value })} placeholder="Facebook URL" className="rounded-lg" />
+              <Input value={profile.twitter_url} onChange={(e) => setProfile({ ...profile, twitter_url: e.target.value })} placeholder="X / Twitter URL" className="rounded-lg" />
+              <Input value={profile.instagram_url} onChange={(e) => setProfile({ ...profile, instagram_url: e.target.value })} placeholder="Instagram URL" className="rounded-lg" />
+              <Input value={profile.bluesky_url} onChange={(e) => setProfile({ ...profile, bluesky_url: e.target.value })} placeholder="Bluesky URL" className="rounded-lg" />
+              <Input value={profile.tiktok_url} onChange={(e) => setProfile({ ...profile, tiktok_url: e.target.value })} placeholder="TikTok URL" className="rounded-lg" />
+              <Input value={profile.youtube_url} onChange={(e) => setProfile({ ...profile, youtube_url: e.target.value })} placeholder="YouTube URL" className="rounded-lg" />
+              <Input value={profile.medium_url} onChange={(e) => setProfile({ ...profile, medium_url: e.target.value })} placeholder="Medium URL" className="rounded-lg" />
+              <Input
+                value={profile.substack_url}
+                onChange={(e) => setProfile({ ...profile, substack_url: e.target.value })}
+                placeholder="https://yourname.substack.com"
+                className="rounded-lg"
+              />
+              <p className="text-xs text-black/45 -mt-1">Your Substack homepage or feed URL. The 3 most recent posts appear on your public profile.</p>
+
+              <div className="pt-3 border-t border-black/10 space-y-3">
+                <div>
+                  <Label className="text-sm font-semibold">Websites</Label>
+                  <p className="text-xs text-black/45 mt-1">Add your personal site, portfolio, campaign, fundraising page, or other public websites. Keep these current so people can find your work.</p>
+                </div>
+                {(profile.website_links || []).map((link, index) => (
+                  <div key={index} className="rounded-xl border border-black/10 p-3 space-y-3 bg-black/[0.01]">
+                    <div className="grid grid-cols-1 sm:grid-cols-[220px_1fr] gap-3">
+                      <Select value={link.type || "personal"} onValueChange={(value) => {
+                        const website_links = [...(profile.website_links || [])];
+                        website_links[index] = { ...website_links[index], type: value };
+                        setProfile({ ...profile, website_links });
+                      }}>
+                        <SelectTrigger className="rounded-lg"><SelectValue placeholder="Website type" /></SelectTrigger>
+                        <SelectContent>
+                          {WEBSITE_TYPES.map((option) => <SelectItem key={option.value} value={option.value}>{option.label}</SelectItem>)}
+                        </SelectContent>
+                      </Select>
+                      <Input value={link.url || ""} onChange={(e) => {
+                        const website_links = [...(profile.website_links || [])];
+                        website_links[index] = { ...website_links[index], url: e.target.value };
+                        setProfile({ ...profile, website_links });
+                      }} placeholder="https://example.com" className="rounded-lg" />
+                    </div>
+                    <div className="flex gap-3 items-center">
+                      <Input value={link.label || ""} onChange={(e) => {
+                        const website_links = [...(profile.website_links || [])];
+                        website_links[index] = { ...website_links[index], label: e.target.value };
+                        setProfile({ ...profile, website_links });
+                      }} placeholder="Optional custom label" className="rounded-lg" />
+                      <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: profile.website_links.filter((_, i) => i !== index) })} className="shrink-0 rounded-lg text-red-600">Remove</Button>
+                    </div>
+                  </div>
+                ))}
+                <Button type="button" variant="outline" onClick={() => setProfile({ ...profile, website_links: [...(profile.website_links || []), { type: "personal", url: "", label: "" }] })} className="rounded-lg">+ Add website</Button>
+              </div>
+            </TabsContent>
+
+            {/* AVAILABILITY */}
+            <TabsContent value="availability" className="space-y-3 mt-0 focus-visible:outline-none">
+              <h2 className="font-semibold border-b border-black/10 pb-2">Availability</h2>
+              <p className="text-xs text-black/50">Select all that apply. These show on your profile so people know how to engage you.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-3">
+                {OPEN_TO_OPTIONS.map(({ value, label, hint }) => (
+                  <label key={value} className="flex items-start gap-2 text-sm cursor-pointer">
+                    <Checkbox
+                      checked={profile.open_to_categories?.includes(value)}
+                      onCheckedChange={(checked) => {
+                        const cats = checked
+                          ? [...(profile.open_to_categories || []), value]
+                          : (profile.open_to_categories || []).filter((v) => v !== value);
+                        const patch = { open_to_categories: cats };
+                        if (value === "employment") patch.open_to_work = checked;
+                        setProfile({ ...profile, ...patch });
+                      }}
+                    />
+                    <span>
+                      {label}
+                      {hint && <span className="block text-xs text-black/40">{hint}</span>}
+                    </span>
+                  </label>
+                ))}
+              </div>
+
+              {profile.open_to_categories?.includes("training_workshops") && (
+                <div className="mt-2">
+                  <Label className="text-sm font-semibold">What do you train or speak on?</Label>
+                  <Textarea
+                    value={profile.open_to_training_description}
+                    onChange={(e) => setProfile({ ...profile, open_to_training_description: e.target.value })}
+                    placeholder="e.g. Field organizing 101, digital ad strategy, fundraising for first-time candidates…"
+                    rows={2}
+                    maxLength={500}
+                    className="mt-1 rounded-lg"
+                  />
+                </div>
+              )}
+
+              <div className="mt-3">
+                <Label className="text-sm font-semibold">Personal calendar link</Label>
+                <Input
+                  value={profile.calendar_link}
+                  onChange={(e) => setProfile({ ...profile, calendar_link: e.target.value })}
+                  placeholder="https://calendly.com/your-handle"
                   className="mt-1 rounded-lg"
                 />
+                <p className="text-xs text-black/40 mt-1">
+                  Required to make the <span className="font-semibold">advising</span> option live on your profile. Without it, that option stays hidden from other members.
+                </p>
               </div>
-            )}
+            </TabsContent>
 
-            <div className="mt-3">
-              <Label className="text-sm font-semibold">Personal calendar link</Label>
-              <Input
-                value={profile.calendar_link}
-                onChange={(e) => setProfile({ ...profile, calendar_link: e.target.value })}
-                placeholder="https://calendly.com/your-handle"
-                className="mt-1 rounded-lg"
-              />
-              <p className="text-xs text-black/40 mt-1">
-                Required to make the <span className="font-semibold">advising</span> option live on your profile. Without it, that option stays hidden from other members.
-              </p>
-            </div>
-          </div>
-
-          {/* Values */}
-          <div className="space-y-3">
-            <h2 className="font-semibold border-b border-black/10 pb-2">Values Alignment</h2>
-            {[
-              ["values_pro_democracy", "Pro-Democracy"],
-              ["values_reproductive_freedom", "Reproductive Freedom"],
-              ["values_union_friendly", "Union-Friendly"],
-              ["values_climate_action", "Climate Action"],
-              ["values_racial_justice", "Racial Justice"],
-              ["values_gender_equity", "Gender Equity"],
-            ].map(([key, label]) => (
-              <label key={key} className="flex items-center gap-2 text-sm">
-                <Checkbox checked={profile[key]} onCheckedChange={(v) => setProfile({ ...profile, [key]: v })} /> {label}
-              </label>
-            ))}
-          </div>
-
-          {/* Advisor opt-in */}
-          <div className="space-y-5 border border-[#12ccf7]/30 rounded-xl p-5 bg-[#12ccf7]/5">
-            <label className="flex items-start gap-3 cursor-pointer">
-              <Checkbox
-                checked={profile.is_advisor}
-                onCheckedChange={(v) => setProfile({ ...profile, is_advisor: v })}
-              />
-              <div>
-                <p className="text-sm font-bold text-black">I want to be an advisor</p>
-                <p className="text-xs text-black/50">Opt in to be listed in the advisor directory (a filtered view of People). Your name, headshot, title, and location above are used on your advisor card. Submissions are reviewed by GAIN before going live.</p>
+            {/* VALUES & EXCHANGE */}
+            <TabsContent value="values" className="space-y-6 mt-0 focus-visible:outline-none">
+              <div className="space-y-3">
+                <h2 className="font-semibold border-b border-black/10 pb-2">Values Alignment</h2>
+                {[
+                  ["values_pro_democracy", "Pro-Democracy"],
+                  ["values_reproductive_freedom", "Reproductive Freedom"],
+                  ["values_union_friendly", "Union-Friendly"],
+                  ["values_climate_action", "Climate Action"],
+                  ["values_racial_justice", "Racial Justice"],
+                  ["values_gender_equity", "Gender Equity"],
+                ].map(([key, label]) => (
+                  <label key={key} className="flex items-center gap-2 text-sm">
+                    <Checkbox checked={profile[key]} onCheckedChange={(v) => setProfile({ ...profile, [key]: v })} /> {label}
+                  </label>
+                ))}
               </div>
-            </label>
 
-            {profile.is_advisor && (
-              <>
+              <div className="space-y-4 bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 p-6 rounded-xl border border-[#12ccf7]/20">
                 <div>
-                  <Label className="text-sm font-semibold">What type of advisor are you?</Label>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
-                    <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "free_advice" ? "border-[#144fd9] bg-[#144fd9]/5" : "border-black/15 hover:border-black/30"}`}>
-                      <div className="flex items-center gap-2">
-                        <input type="radio" name="advisor_type" checked={profile.advisor_type === "free_advice"} onChange={() => setProfile({ ...profile, advisor_type: "free_advice" })} className="w-4 h-4" />
-                        <span className="text-sm font-semibold">Career Advisor (Free)</span>
-                      </div>
-                      <p className="text-xs text-black/50 ml-6 mt-1">Volunteer time for informational interviews and casual career advice.</p>
-                    </label>
-                    <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "paid_coach" ? "border-amber-500 bg-amber-50" : "border-black/15 hover:border-black/30"}`}>
-                      <div className="flex items-center gap-2">
-                        <input type="radio" name="advisor_type" checked={profile.advisor_type === "paid_coach"} onChange={() => setProfile({ ...profile, advisor_type: "paid_coach" })} className="w-4 h-4" />
-                        <span className="text-sm font-semibold">Professional Coach (Paid)</span>
-                      </div>
-                      <p className="text-xs text-black/50 ml-6 mt-1">Formal, paid coaching. We link to your scheduling link above.</p>
-                    </label>
+                  <h2 className="text-lg font-bold text-black mb-1">The GAIN Exchange</h2>
+                  <p className="text-sm text-black/60 leading-relaxed">
+                    We believe in paying it forward. This community is built on 6 degrees of separation and showing how you're a changemaker building power. Let folks know how you want to be of service, and what you've GAINed here.
+                  </p>
+                </div>
+
+                <div className="space-y-4">
+                  <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                    <Label className="text-sm font-semibold text-black">How do you seek to build and <span className="font-black text-[#144fd9] tracking-tight">GAIN</span> power? <span className="text-black/40 font-normal ml-1">(What are you looking to learn, build, or grow?)</span></Label>
+                    <Textarea
+                      value={profile.gain_looking_for}
+                      onChange={(e) => setProfile({ ...profile, gain_looking_for: e.target.value })}
+                      placeholder="e.g. I'm looking to connect with digital strategists to build a coalition in the Midwest..."
+                      rows={3}
+                      className="mt-2 rounded-lg bg-transparent"
+                    />
                   </div>
-                  <p className="text-xs text-black/40 mt-2">Your personal calendar link (under Availability above) is what members use to book you.</p>
-                </div>
 
-                <div>
-                  <Label className="text-sm font-semibold">Advisor Bio</Label>
-                  <Textarea value={profile.advisor_bio} onChange={(e) => setProfile({ ...profile, advisor_bio: e.target.value })} placeholder="Tell members about your career journey and what you can help with..." rows={3} className="mt-1 rounded-lg" />
-                </div>
-
-                <div>
-                  <Label className="text-sm font-semibold">Areas of Expertise</Label>
-                  <div className="flex flex-wrap gap-1.5 mt-2">
-                    {ADVISOR_EXPERTISE_AREAS.map(area => {
-                      const active = profile.advisor_expertise_areas?.includes(area);
-                      return (
-                        <button key={area} type="button" onClick={() => {
-                          const updated = active ? profile.advisor_expertise_areas.filter(a => a !== area) : [...(profile.advisor_expertise_areas || []), area];
-                          setProfile({ ...profile, advisor_expertise_areas: updated });
-                        }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#12ccf7] text-black border-[#12ccf7]" : "bg-white text-black/60 border-black/20 hover:border-black/40"}`}>{area}</button>
-                      );
-                    })}
+                  <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                    <Label className="text-sm font-semibold text-black">How do you want to be of service? <span className="font-black text-[#eb00b0] tracking-tight">PAY IT FORWARD</span> <span className="text-black/40 font-normal ml-1">(What are you offering to teach, lead, or share?)</span></Label>
+                    <Textarea
+                      value={profile.gain_offering}
+                      onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
+                      placeholder="e.g. I can advise junior organizers in field operations or help people navigate VAN..."
+                      rows={3}
+                      className="mt-2 rounded-lg bg-transparent"
+                    />
                   </div>
-                </div>
 
-                <div>
-                  <Label className="text-sm font-semibold">Suggested Session Themes</Label>
-                  <p className="text-xs text-black/50 mb-2">What specific topics do you love advising on? Helps members know what to ask you.</p>
-                  <div className="flex flex-wrap gap-1.5">
-                    {ADVISOR_SESSION_THEMES.map(theme => {
-                      const active = profile.advisor_session_themes?.includes(theme);
-                      return (
-                        <button key={theme} type="button" onClick={() => {
-                          const updated = active ? profile.advisor_session_themes.filter(t => t !== theme) : [...(profile.advisor_session_themes || []), theme];
-                          setProfile({ ...profile, advisor_session_themes: updated });
-                        }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"}`}>{theme}</button>
-                      );
-                    })}
+                  <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
+                    <Label className="text-sm font-semibold text-black">What have you <span className="font-black text-[#00bf63] tracking-tight">GAINed</span> from GAIN Power? <span className="text-black/40 font-normal ml-1">(Connections, jobs, insights, skills)</span></Label>
+                    <Textarea
+                      value={profile.gained_from_gain_power}
+                      onChange={(e) => setProfile({ ...profile, gained_from_gain_power: e.target.value })}
+                      placeholder="e.g. I found my last job here and met an incredible career advisor through an office hours session..."
+                      rows={3}
+                      className="mt-2 rounded-lg bg-transparent"
+                    />
                   </div>
                 </div>
+              </div>
+            </TabsContent>
 
-                <div className="grid grid-cols-2 gap-4">
+            {/* ADVISOR */}
+            <TabsContent value="advisor" className="space-y-5 mt-0 focus-visible:outline-none">
+              <div className="space-y-5 border border-[#12ccf7]/30 rounded-xl p-5 bg-[#12ccf7]/5">
+                <label className="flex items-start gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={profile.is_advisor}
+                    onCheckedChange={(v) => setProfile({ ...profile, is_advisor: v })}
+                  />
                   <div>
-                    <Label className="text-sm font-semibold">Years of Experience</Label>
-                    <Input type="number" value={profile.advisor_years_experience} onChange={(e) => setProfile({ ...profile, advisor_years_experience: e.target.value })} placeholder="e.g. 10" className="mt-1 rounded-lg" />
-                  </div>
-                  <div>
-                    <Label className="text-sm font-semibold">Monthly Session Cap</Label>
-                    <Input type="number" value={profile.advisor_monthly_session_cap} onChange={(e) => setProfile({ ...profile, advisor_monthly_session_cap: parseInt(e.target.value) || 0 })} placeholder="e.g. 4" className="mt-1 rounded-lg" />
-                  </div>
-                </div>
-
-                <label className="flex items-center gap-3 cursor-pointer">
-                  <Checkbox checked={profile.advisor_offers_trainings} onCheckedChange={(v) => setProfile({ ...profile, advisor_offers_trainings: v })} />
-                  <div>
-                    <p className="text-sm font-medium">I'm open to leading trainings or panels</p>
-                    <p className="text-xs text-black/40">GAIN Power can contact you to participate in official programming.</p>
+                    <p className="text-sm font-bold text-black">I want to be an advisor</p>
+                    <p className="text-xs text-black/50">Opt in to be listed in the advisor directory (a filtered view of People). Your name, headshot, title, and location above are used on your advisor card. Submissions are reviewed by GAIN before going live.</p>
                   </div>
                 </label>
 
-                {existingProfile?.advisor_status && existingProfile.advisor_status !== "pending" && (
-                  <p className="text-xs text-black/50">Advisor status: <span className="font-semibold capitalize">{existingProfile.advisor_status}</span></p>
-                )}
-              </>
-            )}
-          </div>
+                {profile.is_advisor && (
+                  <>
+                    <div>
+                      <Label className="text-sm font-semibold">What type of advisor are you?</Label>
+                      <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-2">
+                        <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "free_advice" ? "border-[#144fd9] bg-[#144fd9]/5" : "border-black/15 hover:border-black/30"}`}>
+                          <div className="flex items-center gap-2">
+                            <input type="radio" name="advisor_type" checked={profile.advisor_type === "free_advice"} onChange={() => setProfile({ ...profile, advisor_type: "free_advice" })} className="w-4 h-4" />
+                            <span className="text-sm font-semibold">Career Advisor (Free)</span>
+                          </div>
+                          <p className="text-xs text-black/50 ml-6 mt-1">Volunteer time for informational interviews and casual career advice.</p>
+                        </label>
+                        <label className={`border rounded-lg p-3 cursor-pointer ${profile.advisor_type === "paid_coach" ? "border-amber-500 bg-amber-50" : "border-black/15 hover:border-black/30"}`}>
+                          <div className="flex items-center gap-2">
+                            <input type="radio" name="advisor_type" checked={profile.advisor_type === "paid_coach"} onChange={() => setProfile({ ...profile, advisor_type: "paid_coach" })} className="w-4 h-4" />
+                            <span className="text-sm font-semibold">Professional Coach (Paid)</span>
+                          </div>
+                          <p className="text-xs text-black/50 ml-6 mt-1">Formal, paid coaching. We link to your scheduling link above.</p>
+                        </label>
+                      </div>
+                      <p className="text-xs text-black/40 mt-2">Your personal calendar link (under Availability above) is what members use to book you.</p>
+                    </div>
 
-          {/* Trainings */}
-          {existingProfile && (
-            <TrainingEditor memberEmail={user?.email} />
-          )}
+                    <div>
+                      <Label className="text-sm font-semibold">Advisor Bio</Label>
+                      <Textarea value={profile.advisor_bio} onChange={(e) => setProfile({ ...profile, advisor_bio: e.target.value })} placeholder="Tell members about your career journey and what you can help with..." rows={3} className="mt-1 rounded-lg" />
+                    </div>
+
+                    <div>
+                      <Label className="text-sm font-semibold">Areas of Expertise</Label>
+                      <div className="flex flex-wrap gap-1.5 mt-2">
+                        {ADVISOR_EXPERTISE_AREAS.map(area => {
+                          const active = profile.advisor_expertise_areas?.includes(area);
+                          return (
+                            <button key={area} type="button" onClick={() => {
+                              const updated = active ? profile.advisor_expertise_areas.filter(a => a !== area) : [...(profile.advisor_expertise_areas || []), area];
+                              setProfile({ ...profile, advisor_expertise_areas: updated });
+                            }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#12ccf7] text-black border-[#12ccf7]" : "bg-white text-black/60 border-black/20 hover:border-black/40"}`}>{area}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div>
+                      <Label className="text-sm font-semibold">Suggested Session Themes</Label>
+                      <p className="text-xs text-black/50 mb-2">What specific topics do you love advising on? Helps members know what to ask you.</p>
+                      <div className="flex flex-wrap gap-1.5">
+                        {ADVISOR_SESSION_THEMES.map(theme => {
+                          const active = profile.advisor_session_themes?.includes(theme);
+                          return (
+                            <button key={theme} type="button" onClick={() => {
+                              const updated = active ? profile.advisor_session_themes.filter(t => t !== theme) : [...(profile.advisor_session_themes || []), theme];
+                              setProfile({ ...profile, advisor_session_themes: updated });
+                            }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"}`}>{theme}</button>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-4">
+                      <div>
+                        <Label className="text-sm font-semibold">Years of Experience</Label>
+                        <Input type="number" value={profile.advisor_years_experience} onChange={(e) => setProfile({ ...profile, advisor_years_experience: e.target.value })} placeholder="e.g. 10" className="mt-1 rounded-lg" />
+                      </div>
+                      <div>
+                        <Label className="text-sm font-semibold">Monthly Session Cap</Label>
+                        <Input type="number" value={profile.advisor_monthly_session_cap} onChange={(e) => setProfile({ ...profile, advisor_monthly_session_cap: parseInt(e.target.value) || 0 })} placeholder="e.g. 4" className="mt-1 rounded-lg" />
+                      </div>
+                    </div>
+
+                    <label className="flex items-center gap-3 cursor-pointer">
+                      <Checkbox checked={profile.advisor_offers_trainings} onCheckedChange={(v) => setProfile({ ...profile, advisor_offers_trainings: v })} />
+                      <div>
+                        <p className="text-sm font-medium">I'm open to leading trainings or panels</p>
+                        <p className="text-xs text-black/40">GAIN Power can contact you to participate in official programming.</p>
+                      </div>
+                    </label>
+
+                    {existingProfile?.advisor_status && existingProfile.advisor_status !== "pending" && (
+                      <p className="text-xs text-black/50">Advisor status: <span className="font-semibold capitalize">{existingProfile.advisor_status}</span></p>
+                    )}
+                  </>
+                )}
+              </div>
+
+              {existingProfile && (
+                <TrainingEditor memberEmail={user?.email} />
+              )}
+            </TabsContent>
+
+            {/* PRIVACY */}
+            <TabsContent value="privacy" className="space-y-4 mt-0 focus-visible:outline-none">
+              <h2 className="font-semibold border-b border-black/10 pb-2">Privacy &amp; Contact Info</h2>
+              <p className="text-xs text-black/50">Your contact info is never public. You can choose to share it with members you have accepted as connections.</p>
+              <div className="space-y-3 border border-black/8 rounded-xl p-4 bg-black/[0.01]">
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={profile.show_email_to_connections}
+                    onCheckedChange={(v) => setProfile({ ...profile, show_email_to_connections: v })}
+                  />
+                  <span className="text-sm font-medium">Show my email address to my accepted connections</span>
+                </label>
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={profile.show_phone_to_connections}
+                    onCheckedChange={(v) => setProfile({ ...profile, show_phone_to_connections: v })}
+                  />
+                  <span className="text-sm font-medium">Show my phone number to my accepted connections</span>
+                </label>
+              </div>
+
+              <div className="mt-4 border border-[#144fd9]/20 rounded-xl p-4 bg-[#144fd9]/[0.02]">
+                <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={!!profile.public_contact_email}
+                    onCheckedChange={(v) => setProfile({ ...profile, public_contact_email: v ? (profile.public_contact_email || user?.email || "") : "" })}
+                  />
+                  <span className="text-sm font-medium">Let anyone email me for training, panel, or media invites</span>
+                </label>
+                {profile.public_contact_email && (
+                  <div className="mt-3">
+                    <Label>Public contact email</Label>
+                    <Input
+                      type="email"
+                      value={profile.public_contact_email}
+                      onChange={(e) => setProfile({ ...profile, public_contact_email: e.target.value })}
+                      placeholder="e.g. press@yourdomain.com"
+                      className="mt-1 rounded-lg"
+                    />
+                    <p className="text-xs text-black/40 mt-1">This email is visible to anyone viewing your profile, including non-members. Use an address you check for press and speaking invites.</p>
+                  </div>
+                )}
+              </div>
+
+              <div className="mt-4 border-t border-black/10 pt-4">
+                 <h3 className="font-medium text-sm mb-2">Platform Notifications</h3>
+                 <label className="flex items-center gap-3 cursor-pointer">
+                  <Checkbox
+                    checked={profile.sms_opt_in}
+                    onCheckedChange={(v) => setProfile({ ...profile, sms_opt_in: v })}
+                  />
+                  <div>
+                    <p className="text-sm font-medium">I agree to receive SMS text messages</p>
+                    <p className="text-xs text-black/40">You may receive SMS texts from GAIN Power regarding platform updates, events, or important notifications.</p>
+                  </div>
+                </label>
+              </div>
+            </TabsContent>
+          </Tabs>
 
           {/* Honeypot - hidden from users, visible to bots */}
           <input
@@ -1382,11 +1416,11 @@ export default function MemberProfileEdit() {
             aria-hidden="true"
           />
 
-          <div className="flex gap-3">
+          <div className="flex gap-3 sticky bottom-4 bg-white/90 backdrop-blur border border-black/10 rounded-xl p-3 shadow-sm z-10">
             {!existingProfile && (
               <Button variant="outline" onClick={() => setStep(1)} className="rounded-full">← Back</Button>
             )}
-            <Button onClick={handleSave} disabled={saving || slugStatus === "taken"} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
+            <Button onClick={handleSave} disabled={saving || slugStatus === "taken"} className="bg-black text-white hover:bg-black/80 rounded-full px-8 flex-1 sm:flex-none">
               <Save className="w-4 h-4 mr-2" /> {saving ? "Saving..." : existingProfile ? "Save Changes" : "Submit for Review"}
             </Button>
           </div>
