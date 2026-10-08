@@ -93,7 +93,7 @@ Deno.serve(async (req) => {
 
         // Too-fast submission (bots): only enforced when the client reports a start time.
         const startedMs = Number(started_at);
-        if (startedMs && Date.now() - startedMs < 3000) {
+        if (startedMs && Date.now() - startedMs < 2000) {
             await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "too_fast", email: form.email });
             return Response.json({ success: true, message: "Application received." });
         }

@@ -142,15 +142,6 @@ export default function FeedbackWidget() {
                 >
                   Next <ChevronRight className="w-4 h-4 ml-1" />
                 </Button>
-                
-                <div className="mt-4 pt-4 border-t border-black/10 text-center">
-                  <p className="text-xs font-semibold mb-2">Want to chat with us?</p>
-                  <a href="https://join.slack.com/t/gainpower/shared_invite/zt-396iuhl3q-~UDj~tlXvA37duUm~0lZFQ" target="_blank" rel="noopener noreferrer">
-                    <Button variant="outline" className="w-full rounded-full border-[#144fd9] text-[#144fd9] hover:bg-[#144fd9]/10 text-xs h-8">
-                      Join our Community Slack
-                    </Button>
-                  </a>
-                </div>
               </div>
             )}
 
