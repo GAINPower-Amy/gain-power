@@ -1,8 +1,9 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import TurnstileWidget from "@/components/shared/TurnstileWidget";
 
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#12ccf7]/60 placeholder:text-white/25 transition-colors";
 
@@ -31,6 +32,10 @@ function validate(form) {
 export default function WaitlistHero() {
   const [submitted, setSubmitted] = useState(false);
   const [loading, setLoading] = useState(false);
+  const startedAtRef = useRef(Date.now());
+  const [honeypot, setHoneypot] = useState("");
+  const [tsEnabled, setTsEnabled] = useState(false);
+  const [tsToken, setTsToken] = useState("");
   const [formError, setFormError] = useState("");
   const [fieldErrors, setFieldErrors] = useState({});
   const [form, setForm] = useState(() => {
@@ -56,6 +61,10 @@ export default function WaitlistHero() {
       setFormError("Please fill in the required fields to join the waitlist.");
       return;
     }
+    if (tsEnabled && !tsToken) {
+      setFormError("Please complete the human check, then try again.");
+      return;
+    }
     setLoading(true);
     try {
       const res = await base44.functions.invoke("submitAccessApplication", {
@@ -74,7 +83,9 @@ export default function WaitlistHero() {
           why_join: "Joined from the waitlist landing page",
           referred_by: form.referred_by || "",
         },
-        honeypot: "",
+        honeypot,
+        started_at: startedAtRef.current,
+        turnstile_token: tsToken,
       });
       const data = res?.data || {};
       if (data.success === false) {
@@ -296,6 +307,10 @@ export default function WaitlistHero() {
               </span>
             </label>
             {fieldErrors.agreed_to_code_of_conduct && <p className="text-red-400 text-[11px] text-left">{fieldErrors.agreed_to_code_of_conduct}</p>}
+            <div className="absolute left-[-9999px] top-[-9999px]" aria-hidden="true">
+              <input type="text" tabIndex={-1} value={honeypot} onChange={(e) => setHoneypot(e.target.value)} autoComplete="off" />
+            </div>
+            <TurnstileWidget onToken={setTsToken} onEnabled={setTsEnabled} />
             {formError && (
               <p className="text-red-400 text-xs text-center font-medium bg-red-400/10 border border-red-400/20 rounded-lg px-3 py-2">
                 {formError}

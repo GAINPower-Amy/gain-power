@@ -1,10 +1,11 @@
-import React, { useState } from "react";
+import React, { useState, useRef } from "react";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/AuthContext";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
+import TurnstileWidget from "@/components/shared/TurnstileWidget";
 
 const PERKS = [
   { icon: Users, label: "People Directory", desc: "Find and connect with thousands of pro-democracy professionals" },
@@ -66,6 +67,9 @@ export default function Apply() {
   const [codeSuccess, setCodeSuccess] = useState(false);
   const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", practitioner_status: "", roles: [], geographic_scope: "", work_states_text: "", press_credentials: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [honeypot, setHoneypot] = useState("");
+  const startedAtRef = useRef(Date.now());
+  const [tsEnabled, setTsEnabled] = useState(false);
+  const [tsToken, setTsToken] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [fastTrack, setFastTrack] = useState(false);
@@ -105,6 +109,11 @@ export default function Apply() {
     e.preventDefault();
     setSubmitting(true);
     setSubmitError("");
+    if (tsEnabled && !tsToken) {
+        setSubmitError("Please complete the human check below, then submit again.");
+        setSubmitting(false);
+        return;
+    }
     if (form.roles.length === 0) {
         setSubmitError("Please select at least one role — tell us how you show up in this space.");
         setSubmitting(false);
@@ -118,7 +127,7 @@ export default function Apply() {
             ? work_states_text.split(",").map(s => s.trim()).filter(Boolean)
             : [],
         };
-        const res = await base44.functions.invoke("submitAccessApplication", { form: payload, honeypot });
+        const res = await base44.functions.invoke("submitAccessApplication", { form: payload, honeypot, started_at: startedAtRef.current, turnstile_token: tsToken });
         if (res.data?.success === false && res.data?.duplicate) {
             setSubmitError(res.data.message);
             setSubmitting(false);
@@ -598,6 +607,7 @@ export default function Apply() {
                     <input type="text" tabIndex="-1" value={honeypot} onChange={e => setHoneypot(e.target.value)} autoComplete="off" />
                   </div>
 
+                  <TurnstileWidget onToken={setTsToken} onEnabled={setTsEnabled} />
                   {submitError && <p className="text-red-400 text-xs text-center font-medium mt-2">{submitError}</p>}
                   
                   <Button type="submit" disabled={submitting} className="w-full bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full font-bold py-3 text-sm mt-1">
