@@ -29,27 +29,9 @@ Deno.serve(async (req) => {
             await base44.asServiceRole.entities.MemberProfile.update(member.id, { referral_code: referralCode });
         }
 
-        // 1. Send Welcome Email Sequence
-        await base44.asServiceRole.integrations.Core.SendEmail({
-            to: email,
-            subject: `Welcome to the Community, ${name}!`,
-            body: `
-                <div style="font-family: sans-serif; max-w: 600px; margin: 0 auto; color: #333;">
-                    <h1 style="color: #144fd9;">Welcome to GAIN Power!</h1>
-                    <p>Hi ${name},</p>
-                    <p>Great news — your member profile has been approved! You are now officially part of our professional network.</p>
-                    <p>To get the most out of your membership, we've set up a quick checklist for you:</p>
-                    <ul>
-                        <li><strong>Add a Headshot:</strong> Profiles with photos receive up to 3x more engagement.</li>
-                        <li><strong>List Your Skills:</strong> Make it easy for organizations and peers to find you.</li>
-                        <li><strong>Explore Jobs & Events:</strong> Dive into the directory and see what's happening.</li>
-                    </ul>
-                    <p>Log in to your dashboard to see your notifications and complete these steps.</p>
-                    <br/>
-                    <p>Best,<br/>The GAIN Power Team</p>
-                </div>
-            `
-        });
+        // Welcome email is now sent from the builder's connected Gmail account
+        // by the "Gmail Welcome Email" workflow (calls sendGmailWelcome), so the
+        // platform SendEmail welcome is intentionally not duplicated here.
 
         // 2. Set up initial profile checklist via Notifications
         const checklistItems = [
