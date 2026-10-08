@@ -1,11 +1,69 @@
 import React from "react";
-import { Globe, Users, Award, Shield } from "lucide-react";
+import { Globe, Users, Award, Shield, Compass, Mail, Heart } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
+import {
+  CREATOR,
+  GAIN_POWER_URL,
+  AMPLIFY_POWER_URL,
+  GAINIVERSE_LINKS,
+  NEWSLETTER_LINKS,
+  PARTICIPATION_LINKS,
+  GAIN_POWER_SOCIAL,
+} from "@/lib/gainiverseLinks";
 
 export default function About() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
+      {/* This platform (GAINPower.app) — placed above the shared About GAIN Power section */}
+      <section className="mb-16 space-y-6">
+        <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#144fd9]">This Platform</p>
+        <h1 className="text-3xl font-bold">GAINPower.app</h1>
+        <p className="text-lg text-black/70 leading-relaxed">
+          GAINPower.app is our career platform, professional community, and marketplace for Democratic and progressive democracy work. People can explore jobs and career opportunities, employers can find talent, and candidates, campaigns, and organizations can discover the consultants, services, products, tools, and technology they need. Our directories also help people understand the organizations in our community and find opportunities to connect and collaborate.
+        </p>
+        <div className="bg-black/5 p-6 rounded-2xl space-y-3 text-sm text-black/70">
+          <p className="font-semibold text-black">Our directories are organized so you can find each kind of organization:</p>
+          <ul className="space-y-2">
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#12ccf7] shrink-0" /><span><strong>Political provider hub &amp; marketplace:</strong> consulting firms, independent consultants, freelancers, service providers, products, tools, and technology.</span></li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#12ccf7] shrink-0" /><span><strong>Nonprofit directory:</strong> 501(c)(3) and 501(c)(4) organizations, with their classifications clearly identified.</span></li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#12ccf7] shrink-0" /><span><strong>PAC directory:</strong> political action committees, with their roles and priorities clearly identified.</span></li>
+            <li className="flex items-start gap-2"><span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#12ccf7] shrink-0" /><span>Party committees, candidates and campaigns, government entities, and labor organizations each have their own categories.</span></li>
+          </ul>
+          <p className="text-black/50 pt-1">Some features are in development and will continue to expand.</p>
+        </div>
+      </section>
+
+      {/* About GAIN Power — shared copy */}
+      <section className="mb-16 space-y-6 max-w-3xl">
+        <h2 className="text-3xl font-bold">About GAIN Power</h2>
+        <p className="text-lg text-black/70 leading-relaxed">
+          GAIN Power powers the people who power our democracy. We are a professional community on a mission to demystify, diversify, and democratize our politics and democracy&mdash;helping people find jobs, organizations find talent, and the Democratic and progressive community do its work more effectively. Through networking, professional development, marketing, resources, events, and career opportunities, we help people enter, navigate, and build lasting careers in elections, advocacy, organizing, governing, media, and the broader work of democracy.
+        </p>
+        <p className="text-lg text-black/70 leading-relaxed">
+          Our movement is fragmented, and too often the people doing this work lack the support, access, and connections they need to succeed and stay in it. We build platforms, directories, marketplaces, hiring tools, training resources, gatherings, awards, and newsletters that help close those gaps. Each makes a different part of our community easier to understand and engage with. Together, they connect people, knowledge, talent, services, and opportunities across organizations and election cycles&mdash;because a stronger democracy requires sustained investment in the people who make it work.
+        </p>
+      </section>
+
+      {/* Creator credit */}
+      <section className="mb-16 space-y-4">
+        <h2 className="text-3xl font-bold">Created by Amy Pritchard</h2>
+        <p className="text-lg text-black/70 leading-relaxed">
+          This platform was created by <a href={CREATOR.url} target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Amy Pritchard</a>, founder of <a href={GAIN_POWER_URL} target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">GAIN Power</a> and <a href={AMPLIFY_POWER_URL} target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Amplify Power</a>, her primary political consulting company. Her work connects political strategy, communications, organizing, leadership development, and technology to expand who can participate, lead, and build power in our democracy.
+        </p>
+        <p className="text-sm text-black/50 leading-relaxed">
+          Amy created this platform; GAIN Power stewards the RootsCamp gathering today. RootsCamp itself is a longstanding convening with its own history.
+        </p>
+      </section>
+
+      {/* Community gratitude */}
+      <section className="mb-16 space-y-4 max-w-3xl">
+        <h2 className="text-3xl font-bold">Made possible by our community</h2>
+        <p className="text-lg text-black/70 leading-relaxed">
+          Our work is made possible by a generous community of sponsors, members, donors, partners, volunteers, advisors, contributors, and users. Your funding, expertise, relationships, ideas, feedback, and participation help bring these tools to life and make them better. We are deeply grateful to everyone who invests in this community, shares what they know, and uses these resources to strengthen democracy.
+        </p>
+      </section>
+
       <div className="mb-16 space-y-16">
         {/* Hero / Vision & Mission */}
         <div className="max-w-3xl space-y-6">
@@ -113,6 +171,66 @@ export default function About() {
       <div className="mt-16 mb-16">
         <ContactForm />
       </div>
+
+      {/* Explore the GAINiverse */}
+      <section className="mt-16 mb-16">
+        <div className="flex items-center gap-2 mb-2">
+          <Compass className="w-6 h-6 text-[#144fd9]" />
+          <h2 className="text-3xl font-bold">Explore the GAINiverse</h2>
+        </div>
+        <p className="text-black/60 mb-8 max-w-2xl">Connected organizations, programs, and tools supporting the people who power democracy.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {GAINIVERSE_LINKS.map((item) => (
+            <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="block border border-black/10 rounded-xl p-4 hover:border-[#12ccf7] hover:shadow-sm transition-colors">
+              <p className="font-semibold text-black">{item.name}</p>
+              <p className="text-sm text-black/50 mt-0.5">{item.desc}</p>
+            </a>
+          ))}
+        </div>
+        <p className="text-xs text-black/40 mt-6 leading-relaxed">
+          Democracy University is fiscally sponsored by Global GAIN. Democrats.app is an independent platform, not an official Democratic Party application.
+        </p>
+      </section>
+
+      {/* Read and stay connected — newsletters & participation */}
+      <section className="mt-16 mb-16">
+        <div className="flex items-center gap-2 mb-2">
+          <Mail className="w-6 h-6 text-[#144fd9]" />
+          <h2 className="text-3xl font-bold">Read and stay connected</h2>
+        </div>
+        <p className="text-black/60 mb-8 max-w-2xl">Our publications share career opportunities, practical knowledge, community stories, organizing lessons, and ideas for strengthening democracy. Choose the publications that match your interests.</p>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-8">
+          {NEWSLETTER_LINKS.map((item) => (
+            <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="flex items-center justify-between gap-2 border border-black/10 rounded-xl p-4 hover:border-[#12ccf7] hover:shadow-sm transition-colors">
+              <span className="font-medium text-black">{item.name}</span>
+              <span className="text-xs text-[#144fd9] font-semibold">Read &rarr;</span>
+            </a>
+          ))}
+        </div>
+        <h3 className="font-bold text-lg mb-3">Get involved</h3>
+        <div className="flex flex-wrap gap-3">
+          {PARTICIPATION_LINKS.map((item) => (
+            <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 border border-black/15 rounded-full px-4 py-2 text-sm font-medium text-black/70 hover:border-black hover:text-black transition-colors">
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </section>
+
+      {/* Follow GAIN Power */}
+      <section className="mt-16 mb-16">
+        <div className="flex items-center gap-2 mb-2">
+          <Heart className="w-6 h-6 text-[#eb00b0]" />
+          <h2 className="text-3xl font-bold">Follow GAIN Power</h2>
+        </div>
+        <div className="flex flex-wrap gap-3 mt-4">
+          {GAIN_POWER_SOCIAL.map((item) => (
+            <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 bg-black/5 rounded-full px-4 py-2 text-sm font-medium text-black/70 hover:bg-[#12ccf7] hover:text-black transition-colors">
+              {item.name}
+            </a>
+          ))}
+        </div>
+      </section>
 
       <div className="border-t border-black/10 pt-12">
         <h2 className="text-2xl font-bold mb-4">Community Standards</h2>

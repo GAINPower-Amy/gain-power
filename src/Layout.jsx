@@ -13,6 +13,7 @@ import NotificationBell from "@/components/shared/NotificationBell";
 import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
+import { GAINIVERSE_LINKS, FOOTER_CREDIT, GAIN_POWER_SOCIAL } from "@/lib/gainiverseLinks";
 import { Menu, X, ChevronDown, User, Building2, Bookmark,
   Settings, LogOut, Briefcase, Calendar, Users, BookOpen, Crown, Share2, Shield, FolderOpen, Sparkles, Lock
 } from "lucide-react";
@@ -682,7 +683,41 @@ export default function Layout({ children, currentPageName }) {
               </div>
             </div>
           </div>
-          <div className="border-t border-white/10 mt-12 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+          {/* Compact credit + expandable GAINiverse + social */}
+          <div className="border-t border-white/10 mt-12 pt-8 space-y-6">
+            <p className="text-sm text-white/60 leading-relaxed max-w-3xl">
+              {FOOTER_CREDIT.segments.map((seg, i) =>
+                seg.plain ? (
+                  <span key={i}>{seg.text}</span>
+                ) : (
+                  <a key={i} href={seg.url} target="_blank" rel="noopener noreferrer" className="text-white underline-offset-2 hover:underline hover:text-[#12ccf7]">{seg.text}</a>
+                )
+              )}
+            </p>
+
+            <details className="group">
+              <summary className="cursor-pointer list-none flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
+                <ChevronDown className="w-4 h-4 transition-transform group-open:rotate-180" />
+                Explore the GAINiverse
+              </summary>
+              <p className="text-xs text-white/40 mt-3 mb-4 max-w-2xl">Connected organizations, programs, and tools supporting the people who power democracy.</p>
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-6 gap-y-2">
+                {GAINIVERSE_LINKS.map((item) => (
+                  <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="text-sm text-white/60 hover:text-[#12ccf7] py-1 truncate">
+                    {item.name}
+                  </a>
+                ))}
+              </div>
+            </details>
+
+            <div className="flex flex-wrap gap-x-4 gap-y-2">
+              {GAIN_POWER_SOCIAL.map((item) => (
+                <a key={item.name} href={item.url} target="_blank" rel="noopener noreferrer" className="text-xs text-white/50 hover:text-white">{item.name}</a>
+              ))}
+            </div>
+          </div>
+
+          <div className="border-t border-white/10 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/30">© 2026 GAINPower. All rights reserved.</p>
             <div className="flex gap-6">
               <Link to="/diversity" className="text-xs text-white/50 hover:text-white">Diversity · Equity · Inclusion · Accessibility · Anti-Racism</Link>
