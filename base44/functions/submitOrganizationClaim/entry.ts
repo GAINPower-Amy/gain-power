@@ -1,5 +1,5 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
-import { pushToCrm } from "../../shared/crmPush.ts";
+import { alertAdmins } from "../../shared/adminAlert.ts";
 
 const normalize = (value) => String(value || "").trim().toLowerCase();
 function domain(value) {
@@ -85,7 +85,7 @@ Deno.serve(async (req) => {
       claim_status: "pending",
       claimed_by_email: claimEmail
     });
-    await pushToCrm({
+    await alertAdmins(base44, {
       kind: "org_claim",
       title: `Org claim pending: ${org.org_name}`,
       body: `${claimEmail}${domainMatch ? " (domain matches)" : " (domain does NOT match — needs review)"}`,

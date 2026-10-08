@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { secrets } from 'base44:runtime';
-import { pushToCrm } from '../../shared/crmPush.ts';
+import { alertAdmins } from '../../shared/adminAlert.ts';
 
 
 // Escape user-controlled text before interpolating into HTML email body.
@@ -97,11 +97,11 @@ export default async function(req) {
     }
 
     // 2) Best-effort push to the GAINiverse CRM (replaces the old Slack post).
-    await pushToCrm({
+    await alertAdmins(base44, {
       kind: 'access_application',
       title: `New waitlist signup: ${app.full_name || app.email}`,
       body: `${app.email}${app.organization ? ' · ' + app.organization : ''} · Source: ${source}`,
-      link_url: REVIEW_URL,
+      path: '/AdminApplications',
       external_id: `waitlist:${app.id}`,
       metadata: { application_id: app.id },
     });

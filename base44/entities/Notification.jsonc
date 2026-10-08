@@ -19,7 +19,8 @@
         "org_article",
         "rfp_match",
         "service_inquiry",
-        "badge"
+        "badge",
+        "admin_alert"
       ],
       "description": "Notification type"
     },

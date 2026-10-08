@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
-import { pushToCrm } from '../../shared/crmPush.ts';
+import { alertAdmins } from '../../shared/adminAlert.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -57,7 +57,7 @@ Uploaded/Recorded Video: ${videoFileUrl || 'None provided'}
             from_name: "GAINPower Contact Form"
         });
 
-        await pushToCrm({
+        await alertAdmins(base44, {
             kind: 'contact_form',
             title: `Contact form: ${name}`,
             body: `${email} — ${message.slice(0, 300)}`,

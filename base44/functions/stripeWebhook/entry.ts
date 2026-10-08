@@ -3,7 +3,7 @@ import Stripe from 'npm:stripe@17.4.0';
 import { waitUntil } from "base44:runtime";
 import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
 import { escapeHtml } from "../../shared/security.ts";
-import { pushToCrm } from "../../shared/crmPush.ts";
+import { alertAdmins } from "../../shared/adminAlert.ts";
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const WEBHOOK_SECRET = Deno.env.get('STRIPE_WEBHOOK_SECRET');
@@ -96,13 +96,13 @@ Deno.serve(async (req) => {
       }
     } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
-      waitUntil(pushToCrm({
+      const base44 = createClientFromRequest(req);
+      waitUntil(alertAdmins(base44, {
         kind: 'payment',
         title: `Payment received: $${((session.amount_total || 0) / 100).toFixed(2)}`,
         body: session.customer_details?.email || session.customer_email || '',
         external_id: `stripe:${session.id}`,
       }));
-      const base44 = createClientFromRequest(req);
 
       const sendReceipt = async (email, subject, itemName, amountCents, transactionId, extraFields = [], intro = 'Thank you for your payment!') => {
         if (!email) { console.log('Receipt skipped — no email'); return; }
