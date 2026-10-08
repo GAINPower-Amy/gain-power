@@ -57,6 +57,76 @@ export const HELP_TOPICS = [
     ],
   },
   {
+    slug: "navigating-the-site",
+    group: "start",
+    icon: "compass",
+    color: "#12ccf7",
+    label: "Navigating the site",
+    summary: "Get around GAIN Power: the top menus, your account menu, search, and mobile.",
+    questions: [
+      {
+        id: "site-overview",
+        q: "How is the site organized?",
+        a: "GAIN Power has five top-level menus — Jobs & Careers, Directories, Community, Resources, and About — plus your account menu (the person icon, top right). Most drop-down menus group related pages so you can jump straight to what you need. The same menus appear on mobile inside the hamburger (three-line) button. There's also a global search icon in the header that searches across jobs, people, and organizations.",
+      },
+      {
+        id: "jobs-menu",
+        q: "Where do I find jobs and career tools?",
+        a: "Open 'Jobs & Careers' in the top navigation. It links to the Career Center (the main job board where you search, save, and apply to jobs) and to the Talent in Transition hub for people between roles. Your own saved and applied jobs live under your account menu → 'My Dashboard' and 'Bookmarks'.",
+      },
+      {
+        id: "directories-menu",
+        q: "What's in the Directories menu?",
+        a: "The Directories menu helps you browse the community by organization type: Directory Home (the entry point), Political Parties/Candidates & Committees, Nonprofits, and Consultants & Service Providers. Each directory is a separate listing with its own filters. Service providers and firms live in the consultants directory; nonprofits, campaigns, and committees have their own categories.",
+      },
+      {
+        id: "community-menu",
+        q: "What can I do in the Community menu?",
+        a: "Community is where the network lives: the Activity Feed (posts and updates), People (the member directory), Advisors (members offering career advice or coaching), Become an Advisor (to opt in), Office Hours, Talent Taskforce, MPX Employer Services, Events, and the Ecosystem Map. Use People to find and connect with members, and Events to find upcoming gatherings.",
+      },
+      {
+        id: "resources-menu",
+        q: "What's in the Resources menu?",
+        a: "Resources points to the Resources Hub (guides, trainings, tools, tips, and Q&A), Standard RFPs (ready-to-use solicitation templates), and this Help Center. The GAIN Power newsletter link opens our Substack in a new tab.",
+      },
+      {
+        id: "about-menu",
+        q: "What's in the About menu?",
+        a: "About holds our story, the About GAIN Power overview, our Diversity & Anti-Racism commitment, Pricing & Plans, the Help Center, Contact Us, the Pitch Deck, and Advertise on GAIN. Use Contact Us from here any time you need to reach a human.",
+      },
+      {
+        id: "account-menu",
+        q: "What's in my account menu?",
+        a: "Click the person icon (top right) to open your account menu. It links to My Dashboard (overview of your activity), Edit Profile, Bookmarks (saved jobs and content), My Network (connections), Sessions & Advising, Tools & Resources, the Answer Library (for vendors), and Your Organization(s). The lower 'Settings & More' section has Getting Started, Membership, Refer & Earn, and Settings. Admins see an additional Admin Center section. Sign out is at the bottom.",
+      },
+      {
+        id: "global-search",
+        q: "How does search work?",
+        a: "The magnifying glass icon in the header opens global search, which searches across jobs, people, and organizations. On directory and jobs pages there are also page-level filters and a search box to narrow results by keyword, location, category, or type.",
+      },
+      {
+        id: "dashboard-shortcut",
+        q: "How do I get back to my dashboard?",
+        a: "Your dashboard is always one click away: open the account menu (person icon, top right) and choose 'My Dashboard'. If you're signed out, you'll be sent to sign in first. The dashboard is your home base for activity, recommendations, saved items, and your profile.",
+      },
+      {
+        id: "notifications-messages",
+        q: "Where are my notifications and messages?",
+        a: "The bell icon in the header shows platform notifications; the message icon next to it opens your private conversations. Both are visible when you're signed in. You can also reach messages from the account menu.",
+      },
+      {
+        id: "mobile-nav",
+        q: "How do I get around on my phone?",
+        a: "On mobile, tap the hamburger (three-line) button to see all five menus plus account shortcuts. A bottom navigation bar stays visible while you browse, with quick access to Home, Feed, Jobs, Explore (search), and Profile. You can also install GAIN Power to your home screen for an app-like experience from the mobile menu.",
+      },
+      {
+        id: "cant-find-page",
+        q: "I can't find a page — what should I do?",
+        a: "Try global search from the header first. If you still can't find it, check the Help Center topics here, or use 'Contact Us' on the About menu and we'll point you to the right place.",
+      },
+    ],
+  },
+  {
     slug: "membership",
     group: "start",
     icon: "heart",

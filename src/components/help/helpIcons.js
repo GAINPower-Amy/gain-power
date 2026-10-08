@@ -1,4 +1,4 @@
-import { User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, BookOpen } from "lucide-react";
+import { User, Building2, Briefcase, MessageSquare, Award, Settings, Heart, BookOpen, Compass } from "lucide-react";
 
 // Maps the string icon keys used in src/data/helpContent.js to lucide components.
 export const HELP_ICONS = {
@@ -9,6 +9,7 @@ export const HELP_ICONS = {
   award: Award,
   settings: Settings,
   heart: Heart,
+  compass: Compass,
 };
 
 export const FallbackHelpIcon = BookOpen;
