@@ -15,7 +15,7 @@ Deno.serve(async (req) => {
         const adminEmail = Deno.env.get("ADMIN_EMAIL");
 
         if (!name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
-            return Response.json({ error: 'Valid name, email, and message are required.' }, { status: 400 });
+            return Response.json({ error: 'Valid name, email, and message are required.', v: 2 }, { status: 400 });
         }
         for (const value of [videoUrl, videoFileUrl]) {
             if (value && !/^https:\/\//i.test(value)) {

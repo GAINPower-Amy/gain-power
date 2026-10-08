@@ -77,7 +77,7 @@ Deno.serve(async (req) => {
             agreed_to_code_of_conduct: rawForm.agreed_to_code_of_conduct === true,
         };
         if (!form.full_name || !form.email || !form.phone_number || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email)) {
-            return Response.json({ success: false, message: 'Required application information is missing or invalid.' }, { status: 400 });
+            return Response.json({ success: false, message: 'Required application information is missing or invalid.', v: 2 }, { status: 400 });
         }
 
         // Honeypot check
