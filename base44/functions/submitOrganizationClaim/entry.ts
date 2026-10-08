@@ -1,4 +1,5 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
+import { pushToCrm } from "../../shared/crmPush.ts";
 
 const normalize = (value) => String(value || "").trim().toLowerCase();
 function domain(value) {
@@ -83,6 +84,13 @@ Deno.serve(async (req) => {
     await base44.asServiceRole.entities.Organization.update(orgId, {
       claim_status: "pending",
       claimed_by_email: claimEmail
+    });
+    await pushToCrm({
+      kind: "org_claim",
+      title: `Org claim pending: ${org.org_name}`,
+      body: `${claimEmail}${domainMatch ? " (domain matches)" : " (domain does NOT match — needs review)"}`,
+      external_id: `claim:${claim.id}`,
+      metadata: { claim_id: claim.id, org_id: orgId },
     });
     return Response.json({ success: true, status: "pending", claim_id: claim.id, domain_match: domainMatch });
   } catch (error) {

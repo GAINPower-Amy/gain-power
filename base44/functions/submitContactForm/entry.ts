@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { pushToCrm } from '../../shared/crmPush.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -54,6 +55,12 @@ Uploaded/Recorded Video: ${videoFileUrl || 'None provided'}
             subject: `New Contact Form Submission from ${name}`,
             body: body,
             from_name: "GAINPower Contact Form"
+        });
+
+        await pushToCrm({
+            kind: 'contact_form',
+            title: `Contact form: ${name}`,
+            body: `${email} — ${message.slice(0, 300)}`,
         });
 
         return Response.json({ success: true });

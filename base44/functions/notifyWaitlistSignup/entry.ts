@@ -1,9 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { secrets } from 'base44:runtime';
+import { pushToCrm } from '../../shared/crmPush.ts';
 
-const CHANNEL = '#waitlist-signups';
-const BOT_USERNAME = 'GAIN Power Waitlist';
-const BOT_ICON_EMOJI = ':mailbox_with_mail:';
 
 // Escape user-controlled text before interpolating into HTML email body.
 function escapeHtml(value) {
@@ -98,49 +96,15 @@ export default async function(req) {
       }
     }
 
-    // 2) Best-effort Slack post (does not fail the automation if Slack errors).
-    try {
-      const { accessToken } = await base44.asServiceRole.connectors.getConnection('slackbot');
-      const message = {
-        channel: CHANNEL,
-        text: `New waitlist signup: ${app.full_name}`,
-        username: BOT_USERNAME,
-        icon_emoji: BOT_ICON_EMOJI,
-        blocks: [
-          {
-            type: 'section',
-            text: {
-              type: 'mrkdwn',
-              text: `:mailbox_with_mail: *New Waitlist Signup*\n*Name:* ${app.full_name}\n*Email:* <mailto:${app.email}|${app.email}>\n*Phone:* ${app.phone_number || '—'}${org}${linkedin}${referral}\n*Source:* ${source}`,
-            },
-          },
-          {
-            type: 'actions',
-            elements: [
-              {
-                type: 'button',
-                text: { type: 'plain_text', text: 'Review application' },
-                url: REVIEW_URL,
-              },
-            ],
-          },
-        ],
-      };
-      const response = await fetch('https://slack.com/api/chat.postMessage', {
-        method: 'POST',
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify(message),
-      });
-      const result = await response.json();
-      if (!result.ok) {
-        console.error('Slack error:', result.error);
-      }
-    } catch (e) {
-      console.error('Slack notify error:', e.message);
-    }
+    // 2) Best-effort push to the GAINiverse CRM (replaces the old Slack post).
+    await pushToCrm({
+      kind: 'access_application',
+      title: `New waitlist signup: ${app.full_name || app.email}`,
+      body: `${app.email}${app.organization ? ' · ' + app.organization : ''} · Source: ${source}`,
+      link_url: REVIEW_URL,
+      external_id: `waitlist:${app.id}`,
+      metadata: { application_id: app.id },
+    });
 
     return Response.json({ success: true });
   } catch (error) {
