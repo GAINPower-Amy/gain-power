@@ -1,6 +1,6 @@
 // Best-effort push of admin/staff alerts to the GAINiverse CRM (receiveGainPowerNotification).
 // Never throws and never blocks the calling flow. Dormant until both secrets are set:
-//   CRM_NOTIFY_URL    e.g. https://tasteful-gain-power-pulse.base44.app/functions/receiveGainPowerNotification
+//   CRM_NOTIFY_URL    e.g. https://gainiverse.org/functions/receiveGainPowerNotification
 //   CRM_NOTIFY_SECRET must equal WEBHOOK_SECRET_GAINPOWER in the CRM app
 // Only send staff-facing alerts here. Never member DMs, comments or other private content.
 
