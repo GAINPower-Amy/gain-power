@@ -1,0 +1,40 @@
+{
+  "name": "Gmail Welcome Email",
+  "description": "Sends a branded welcome email from the builder's connected Gmail account when a member profile is approved.",
+  "trigger": {
+    "condition": "${ (.trigger.changed_fields | index(\"status\") != null) and (.trigger.data.status == \"approved\") }",
+    "config": {
+      "trigger_type": "entity",
+      "events": [
+        "update"
+      ],
+      "entity_name": "MemberProfile"
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "gmail_welcome_email",
+      "version": "1.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "send_gmail": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "sendGmailWelcome",
+            "args": {
+              "entity_id": "${ .trigger.entity_id }"
+            }
+          },
+          "then": "end",
+          "x-base44": {
+            "title": "Send Gmail welcome",
+            "description": "Branded welcome from connected Gmail"
+          }
+        }
+      }
+    ]
+  }
+}

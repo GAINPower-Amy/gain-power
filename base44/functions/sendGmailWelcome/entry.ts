@@ -1,8 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 
-// Workspace-registered Gmail connector ("Personal Gmail (Send)").
-// Shared (BYO_SHARED) connection: the app builder's Gmail account sends on behalf of the app.
-const GMAIL_CONNECTOR_ID = '6abc5342a656e8ffd0d5ab6c';
+// Gmail SHARED connector: the app builder's Gmail account sends on behalf of the app.
 const BRAND = 'GAIN Power';
 const APP_URL = 'https://gainpower.app';
 const LOGO_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/4a81fd5c4_12ccf7gainpowericonfavicon.png';
@@ -146,7 +144,7 @@ export default async function(req) {
     const text = welcomeText(name);
     const raw = base64urlRaw(buildRawMime(to, subject, html, text));
 
-    const connection = await base44.asServiceRole.connectors.getWorkspaceConnection(GMAIL_CONNECTOR_ID);
+    const connection = await base44.asServiceRole.connectors.getConnection('gmail');
     const accessToken = connection && connection.accessToken;
     if (!accessToken) return Response.json({ error: 'gmail_not_connected' }, { status: 412 });
 
