@@ -94,20 +94,20 @@ Deno.serve(async (req) => {
         // Too-fast submission (bots): only enforced when the client reports a start time.
         const startedMs = Number(started_at);
         if (startedMs && Date.now() - startedMs < 3000) {
-            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "too_fast", email: form.email });
             return Response.json({ success: true, message: "Application received." });
         }
 
         // Disposable email domains
         const emailDomain = form.email.split('@')[1] || '';
         if (DISPOSABLE_DOMAINS.has(emailDomain)) {
-            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "disposable_email", email: form.email });
             return Response.json({ success: false, message: "Please use a lasting email address (not a temporary or disposable one) to apply." }, { status: 400 });
         }
 
         // Cloudflare Turnstile (dormant until TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are set)
         if (!(await verifyTurnstile(String(turnstile_token || ''), ip))) {
-            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "turnstile_failed", email: form.email });
             return Response.json({ success: false, message: "Please complete the human check and try again." }, { status: 400 });
         }
 

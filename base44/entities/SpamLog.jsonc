@@ -14,7 +14,10 @@
       "type": "string",
       "enum": [
         "honeypot",
-        "rate_limit"
+        "rate_limit",
+        "too_fast",
+        "disposable_email",
+        "turnstile_failed"
       ]
     },
     "email": {
