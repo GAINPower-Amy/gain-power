@@ -1,5 +1,31 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
+const DISPOSABLE_DOMAINS = new Set([
+    'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org','guerrillamail.biz','guerrillamail.de',
+    'sharklasers.com','grr.la','10minutemail.com','10minutemail.net','tempmail.com','temp-mail.org','temp-mail.io',
+    'throwawaymail.com','yopmail.com','yopmail.net','trashmail.com','trashmail.net','getnada.com','dispostable.com',
+    'maildrop.cc','fakeinbox.com','mailnesia.com','mintemail.com','moakt.com','tempr.email','emailondeck.com',
+    'spamgourmet.com','mohmal.com','burnermail.io','mailcatch.com','tempinbox.com','discard.email','getairmail.com',
+]);
+
+async function verifyTurnstile(token: string, ip: string) {
+    const secret = Deno.env.get('TURNSTILE_SECRET_KEY');
+    const siteKey = Deno.env.get('TURNSTILE_SITE_KEY');
+    // Dormant until BOTH keys are configured, so the form can never lock itself out.
+    if (!secret || !siteKey) return true;
+    if (!token) return false;
+    try {
+        const body = new URLSearchParams({ secret, response: token });
+        if (ip && ip !== 'unknown') body.set('remoteip', ip);
+        const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+        const data = await res.json();
+        return data?.success === true;
+    } catch (_) {
+        // Cloudflare unreachable: fail open so real people are not blocked.
+        return true;
+    }
+}
+
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -8,7 +34,7 @@ Deno.serve(async (req) => {
              return new Response(null, { status: 200 });
         }
         
-        const { form: rawForm = {}, honeypot } = await req.json();
+        const { form: rawForm = {}, honeypot, started_at, turnstile_token } = await req.json();
         const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(',')[0].trim();
 
         const VALID_ROLES = ['consultant','freelancer_independent','party_staff','nonprofit_staff','advocacy_staff','union_staff','union_leadership','campaign_staff','government_staff','donor','activist_volunteer','trainer','student_aspiring','journalist_press','other'];
@@ -63,6 +89,26 @@ Deno.serve(async (req) => {
             });
             // Auto-reject silently
             return Response.json({ success: true, message: "Application received." });
+        }
+
+        // Too-fast submission (bots): only enforced when the client reports a start time.
+        const startedMs = Number(started_at);
+        if (startedMs && Date.now() - startedMs < 3000) {
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            return Response.json({ success: true, message: "Application received." });
+        }
+
+        // Disposable email domains
+        const emailDomain = form.email.split('@')[1] || '';
+        if (DISPOSABLE_DOMAINS.has(emailDomain)) {
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            return Response.json({ success: false, message: "Please use a lasting email address (not a temporary or disposable one) to apply." }, { status: 400 });
+        }
+
+        // Cloudflare Turnstile (dormant until TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are set)
+        if (!(await verifyTurnstile(String(turnstile_token || ''), ip))) {
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "honeypot", email: form.email });
+            return Response.json({ success: false, message: "Please complete the human check and try again." }, { status: 400 });
         }
 
         // Rate limit check
