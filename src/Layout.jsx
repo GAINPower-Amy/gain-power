@@ -74,7 +74,6 @@ const NAV_ITEMS = [
       { label: "Pricing & Plans", path: "/pricing" },
       { label: "Help Center", path: "/Help" },
       { label: "Contact Us", path: "/contact" },
-      { label: "Pitch Deck", path: "/deck" },
       { label: "Advertise on GAIN", path: "/AdvertiseWithGAIN" }
     ]
   }

@@ -84,7 +84,6 @@ import UserDashboard from './pages/UserDashboard';
 import MemberPerks from './pages/MemberPerks';
 import RFPCreate from './pages/RFPCreate';
 import RFPDetail from './pages/RFPDetail';
-import Deck from './pages/Deck';
 import GetInvolved from './pages/GetInvolved';
 
 import __Layout from './Layout.jsx';
@@ -128,7 +127,6 @@ export const PAGES = {
     "MemberPerks": MemberPerks,
     "RFPCreate": RFPCreate,
     "RFPDetail": RFPDetail,
-    "Deck": Deck,
     "GetInvolved": GetInvolved,
 }
 

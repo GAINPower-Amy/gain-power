@@ -143,7 +143,6 @@ import MySessions from './pages/MySessions';
 import EcosystemMap from './pages/EcosystemMap';
 import FindYourLane from './pages/FindYourLane';
 import CareerExplorer from './pages/CareerExplorer';
-import Deck from './pages/Deck';
 import OurStory from './pages/OurStory';
 import VendorAnswers from './pages/VendorAnswers';
 import StandardSolicitations from './pages/StandardSolicitations';
@@ -385,7 +384,6 @@ const AuthenticatedApp = () => {
         <Route path="/CareerExplorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/careers-explorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
-        <Route path="/deck" element={<LayoutWrapper currentPageName="Deck"><Deck /></LayoutWrapper>} />
         <Route path="/directory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
