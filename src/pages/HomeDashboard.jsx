@@ -7,7 +7,6 @@ import PromotedFeedCard from "@/components/feed/PromotedFeedCard";
 import { BiteCard, TickerItem } from "@/components/feed/FeedCards";
 import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
-import MpxBanner from "@/components/home/MpxBanner";
 import MpxCard from "@/components/home/MpxCard";
 import TalentTransitionCard from "@/components/home/TalentTransitionCard";
 import { Link } from "react-router-dom";
@@ -68,9 +67,6 @@ export default function HomeDashboard() {
 
         {/* Center feed */}
         <main className="space-y-4 min-w-0">
-          {/* MPX partnership banner */}
-          <MpxBanner />
-
           {/* Composer */}
           <div className="rounded-2xl border border-black/10 bg-white p-4">
             <QuickPostComposer
