@@ -115,6 +115,7 @@ import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
 import GettingStarted from './pages/GettingStarted';
 import TalentTransition from "./pages/TalentTransition";
 import AdminTalentTransition from "./pages/AdminTalentTransition";
+import Writing from './pages/Writing';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -299,6 +300,7 @@ const AuthenticatedApp = () => {
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
+      <Route path="/writing" element={<LayoutWrapper currentPageName="Writing"><Writing /></LayoutWrapper>} />
       <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
       <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
       <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
