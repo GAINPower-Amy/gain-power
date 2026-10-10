@@ -127,10 +127,22 @@ export default function Home() {
 
   const handleSearch = (e) => {
     e.preventDefault();
+    if (!isAuth) {
+      navigate('/login');
+      return;
+    }
     const q = e.target.search.value;
     if (q) {
       document.dispatchEvent(new CustomEvent('open-global-search', { detail: { query: q } }));
       e.target.reset();
+    }
+  };
+
+  // Every search/browse entry point on the public landing requires an account.
+  const requireLogin = (e) => {
+    if (!isAuth) {
+      e.preventDefault();
+      navigate('/login');
     }
   };
 
@@ -242,7 +254,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Meet progressive professionals and grow your network.
                 </p>
-                <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
+                <Link to="/People" onClick={requireLogin} className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
                   Find People
                 </Link>
               </div>
@@ -256,7 +268,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Explore roles across campaigns.
                 </p>
-                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+                <Link to="/Jobs" onClick={requireLogin} className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
                   Browse Jobs
                 </Link>
               </div>
@@ -270,7 +282,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Consultants, products and services, tools, technology, vendors.
                 </p>
-                <Link to="/marketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                <Link to="/marketplace" onClick={requireLogin} className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                   Browse Services
                 </Link>
               </div>
@@ -284,7 +296,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Find government, political organizations, nonprofits, businesses, and media.
                 </p>
-                <Link to="/directory" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
+                <Link to="/directory" onClick={requireLogin} className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
                   Browse Organizations
                 </Link>
               </div>
@@ -329,7 +341,7 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Jobs</h2>
-              <Link to="/Jobs" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
+              <Link to="/Jobs" onClick={requireLogin} className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Jobs <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -384,7 +396,7 @@ export default function Home() {
           <div>
             <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
               <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight drop-shadow-[2px_2px_0px_rgba(0,0,0,0.1)]">Events</h2>
-              <Link to="/Events" className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
+              <Link to="/Events" onClick={requireLogin} className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/60 hover:text-black transition-colors mb-1">
                 All Events <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
