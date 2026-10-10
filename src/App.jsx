@@ -290,8 +290,9 @@ const AuthenticatedApp = () => {
       <Route path="/embed/partner-kit" element={<EmbedPartnerKit />} />
 
       {/* Public discovery routes — approved/published records only.
-          Note: "/" is intentionally NOT public — unauthenticated visitors fall through
-          to the ProtectedRoute below, which redirects them to /waitlist (the front door). */}
+          "/" is public: signed-out visitors see the marketing hero page; signed-in members
+          see the activity-feed dashboard (the Home component branches on auth status). */}
+      <Route path="/" element={<LayoutWrapper currentPageName={mainPageKey}><MainPage /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       <Route path="/directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
       <Route path="/directories" element={<Navigate to="/directory" replace />} />
@@ -334,11 +335,6 @@ const AuthenticatedApp = () => {
 
       {/* Protected workflows — authentication required */}
       <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
-        <Route path="/" element={
-          <LayoutWrapper currentPageName={mainPageKey}>
-            <MainPage />
-          </LayoutWrapper>
-        } />
         {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path) && !path.startsWith("Admin")).map(([path, Page]) => (
           <Route
             key={path}
