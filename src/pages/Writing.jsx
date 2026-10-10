@@ -60,7 +60,7 @@ function FeedBlock({ pub, feed, loading }) {
   return (
     <div className="py-10">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-6">
+      <div className="flex gap-3 mb-6">
         <div className="flex gap-3">
           <div className="w-[2px] flex-shrink-0 self-stretch min-h-[3rem]" style={{ backgroundColor: pub.accent }} />
           <div>
@@ -72,13 +72,6 @@ function FeedBlock({ pub, feed, loading }) {
             </h2>
             <p className="text-sm md:text-base text-gray-600 mt-2 max-w-2xl leading-relaxed">{pub.description}</p>
           </div>
-        </div>
-        <div className="md:pt-1 shrink-0">
-          <SubscribeButton
-            url={pub.url}
-            accent={pub.accent}
-            label={pub.type === "linkedin" ? "Subscribe on LinkedIn" : "Subscribe on Substack"}
-          />
         </div>
       </div>
 
