@@ -596,6 +596,18 @@
       },
       "type": "string"
     },
+    "hidden_from_gainpower": {
+      "default": false,
+      "description": "Admin-controlled flag to suppress this organization from GAIN Power surfaces (directory, feeds, search). Does not delete the record.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
     "hidden_tabs": {
       "description": "Tabs to hide on the organization profile",
       "items": {
