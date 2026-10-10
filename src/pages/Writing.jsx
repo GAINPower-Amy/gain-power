@@ -10,6 +10,11 @@ const CURSIVE = "'Caveat', cursive";
 
 const PUBLICATIONS = [
   {
+    key: "gainpower", type: "substack", name: "GAIN Power",
+    url: "https://gainpower.substack.com", accent: "#bffa30",
+    description: "Building progressive power — strategy, organizing, and the infrastructure that fuels movements.",
+  },
+  {
     key: "amypritchard", type: "substack", name: "Amy Pritchard",
     url: "https://amypritchard.substack.com", accent: "#12ccf7",
     description: "Raw, unfiltered writing from the trenches of progressive politics — insider stories, global democracy insights, and intersectional strategy.",
@@ -18,11 +23,6 @@ const PUBLICATIONS = [
     key: "democracyuniversity", type: "substack", name: "Democracy University",
     url: "https://democracyuniversity.substack.com", accent: "#00bf63",
     description: "Training, education, and practical know-how for organizers, candidates, and movement builders.",
-  },
-  {
-    key: "gainpower", type: "substack", name: "GAIN Power",
-    url: "https://gainpower.substack.com", accent: "#bffa30",
-    description: "Building progressive power — strategy, organizing, and the infrastructure that fuels movements.",
   },
   {
     key: "consultantclass", type: "substack", name: "Consultant Class",
