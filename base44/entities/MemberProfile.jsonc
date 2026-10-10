@@ -1089,68 +1089,6 @@
       "type": "string",
       "format": "date-time"
     },
-    "agreed_to_nda": {
-      "type": "boolean",
-      "default": false,
-      "description": "Member has agreed to the GAIN Power Non-Disclosure Agreement. Required before accessing the community on login.",
-      "rls": {
-        "read": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
-        },
-        "write": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
-        }
-      }
-    },
-    "agreed_to_pledge": {
-      "type": "boolean",
-      "default": false,
-      "description": "Member has signed the Community Pledge (Code of Conduct). Required before accessing the community on login.",
-      "rls": {
-        "read": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
-        },
-        "write": {
-          "$or": [
-            {
-              "data.user_email": "{{user.email}}"
-            },
-            {
-              "user_condition": {
-                "role": "admin"
-              }
-            }
-          ]
-        }
-      }
-    },
     "boosted_until": {
       "type": "string",
       "format": "date-time",
