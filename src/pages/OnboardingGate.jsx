@@ -33,7 +33,7 @@ export default function OnboardingGate() {
       return;
     }
     if (!form.agreed_to_nda || !form.agreed_to_pledge) {
-      setError("Please review and agree to both the NDA and the Community Pledge to continue.");
+      setError("Please review and agree to both the NDA and the Code of Conduct to continue.");
       return;
     }
     setSaving(true);
@@ -63,7 +63,7 @@ export default function OnboardingGate() {
           </div>
           <h1 className="text-3xl font-black uppercase tracking-tight text-black">One last step</h1>
           <p className="text-black/60 text-sm mt-2 max-w-md">
-            Before you can access the GAIN Power community, confirm your details and agree to the Non-Disclosure Agreement and Community Pledge.
+            Before you can access the GAIN Power community, confirm your details and agree to the Non-Disclosure Agreement and Code of Conduct.
           </p>
         </div>
 
@@ -140,7 +140,7 @@ export default function OnboardingGate() {
               <span className="text-xs text-black/70 leading-relaxed">
                 I have read and agree to the{" "}
                 <Link to="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="font-bold text-[#144fd9] underline">
-                  Community Pledge &amp; Code of Conduct
+                  Code of Conduct
                 </Link>
                 . *
               </span>

@@ -122,7 +122,7 @@ export default function Layout({ children, currentPageName }) {
         const profile = gainAccount?.profile || null;
         if (cancelled) return;
 
-        // Membership gate: every member must sign the NDA + Community Pledge and
+        // Membership gate: every member must sign the NDA + Code of Conduct and
         // complete their core profile (phone, location, current employer) before
         // accessing the community. Email is established on login via GAIN ID.
         const requirementsMet = profile
