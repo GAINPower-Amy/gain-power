@@ -110,8 +110,24 @@ export default function Layout({ children, currentPageName }) {
       return;
     }
 
-    // Authenticated — skip profile gate for admins, moderators, and public pages
-    if (user.role === 'admin' || user.role === 'moderator' || PUBLIC_PAGES.includes(currentPageName)) {
+    // Authenticated — admins and moderators skip the gate entirely.
+    if (user.role === 'admin' || user.role === 'moderator') {
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    // Profile-completion and auth-flow pages must never be gated, otherwise the
+    // gate would redirect back to the same page forever.
+    const FLOW_PAGES = ['Apply', 'PendingApproval', 'MemberProfileEdit', 'Login', 'Register', 'ForgotPassword', 'ResetPassword'];
+    if (FLOW_PAGES.includes(currentPageName)) {
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    // Other public pages stay browsable without a completed profile (public content).
+    // Home is intentionally excluded: for signed-in members it renders the activity
+    // feed, so it must run the same completion gate as the rest of the app.
+    if (PUBLIC_PAGES.includes(currentPageName) && currentPageName !== 'Home') {
       setIsCheckingProfile(false);
       return;
     }
@@ -122,6 +138,16 @@ export default function Layout({ children, currentPageName }) {
         const profile = gainAccount?.profile || null;
         if (cancelled) return;
         if (profile && profile.status === "approved") {
+          // Approved members must still carry the required identity fields.
+          // Anyone missing phone, email, location, or current employer is sent
+          // to finish their profile before they can use the platform.
+          const hasRequiredIdentity =
+            profile.phone_number && profile.user_email &&
+            profile.location && profile.current_employer;
+          if (!hasRequiredIdentity) {
+            navigate("/MemberProfileEdit");
+            return;
+          }
           setIsCheckingProfile(false);
           return;
         }
@@ -605,7 +631,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Main Content */}
       <main className="pb-14 lg:pb-0">
-        {isCheckingProfile && currentPageName !== "Home" ? (
+        {isCheckingProfile && (currentPageName !== "Home" || isAuth) ? (
           <div className="flex items-center justify-center min-h-[50vh]">
             <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
           </div>
