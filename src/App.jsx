@@ -299,18 +299,18 @@ const AuthenticatedApp = () => {
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
-      <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><MemberGate contentLabel="this article"><ThoughtLeadershipDetail /></MemberGate></LayoutWrapper>} />
-      <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><MemberGate contentLabel="this article"><ThoughtLeadershipDetail /></MemberGate></LayoutWrapper>} />
+      <Route path="/ThoughtLeadershipDetail" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
+      <Route path="/article/:id" element={<LayoutWrapper currentPageName="ThoughtLeadershipDetail"><ThoughtLeadershipDetail /></LayoutWrapper>} />
       <Route path="/posts" element={<LayoutWrapper currentPageName="Posts"><Posts /></LayoutWrapper>} />
-      <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><MemberGate contentLabel="this post"><PostDetail /></MemberGate></LayoutWrapper>} />
+      <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
-      <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail"><MemberGate contentLabel="this event">{Pages.EventDetail ? <Pages.EventDetail /> : null}</MemberGate></LayoutWrapper>} />
-      <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail"><MemberGate contentLabel="this event">{Pages.EventDetail ? <Pages.EventDetail /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
+      <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
-      <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView"><MemberGate contentLabel="member profiles">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</LayoutWrapper>} />
       <Route path="/user/:slug" element={<LegacyProfileRedirect />} />
       <Route path="/member/:slug" element={<LegacyProfileRedirect />} />
-      <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail"><MemberGate contentLabel="full job details">{Pages.JobDetail ? <Pages.JobDetail /> : null}</MemberGate></LayoutWrapper>} />
+      <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail">{Pages.JobDetail ? <Pages.JobDetail /> : null}</LayoutWrapper>} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
