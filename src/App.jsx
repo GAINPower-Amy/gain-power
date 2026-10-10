@@ -49,6 +49,7 @@ import ActivityFeed from './pages/ActivityFeed';
 import SkillMarketplace from './pages/SkillMarketplace';
 import Recommendations from './pages/Recommendations';
 import Apply from './pages/Apply';
+import OnboardingGate from './pages/OnboardingGate';
 import PendingApproval from './pages/PendingApproval';
 import AdminAccessCodes from './pages/AdminAccessCodes';
 import AdminMembers from './pages/AdminMembers';
@@ -519,6 +520,7 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/PendingApproval" element={<PendingApproval />} />
+        <Route path="/OnboardingGate" element={<OnboardingGate />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
             <AdminOnly><AdminAccessCodes /></AdminOnly>

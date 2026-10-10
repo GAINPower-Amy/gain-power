@@ -94,7 +94,7 @@ export default function Layout({ children, currentPageName }) {
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
-    "GetInvolved"
+    "GetInvolved", "OnboardingGate"
   ];
 
   useEffect(() => {
@@ -121,6 +121,25 @@ export default function Layout({ children, currentPageName }) {
       try {
         const profile = gainAccount?.profile || null;
         if (cancelled) return;
+
+        // Membership gate: every member must sign the NDA + Community Pledge and
+        // complete their core profile (phone, location, current employer) before
+        // accessing the community. Email is established on login via GAIN ID.
+        const requirementsMet = profile
+          && profile.agreed_to_nda
+          && profile.agreed_to_pledge
+          && profile.phone_number
+          && profile.location
+          && profile.current_employer;
+        if (!requirementsMet && currentPageName !== "OnboardingGate") {
+          navigate("/OnboardingGate");
+          return;
+        }
+        if (requirementsMet && currentPageName === "OnboardingGate") {
+          navigate("/");
+          return;
+        }
+
         if (profile && profile.status === "approved") {
           setIsCheckingProfile(false);
           return;

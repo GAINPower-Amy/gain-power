@@ -9,7 +9,8 @@ const ALLOWED_FIELDS = new Set([
   'values_pro_democracy','values_reproductive_freedom','values_union_friendly','values_climate_action','values_racial_justice',
   'values_gender_equity','screening_how_you_work','screening_background','screening_how_heard','phone_number','sms_opt_in',
   'show_phone_to_connections','show_email_to_connections','resume_url','slug','career_goals','interests',
-  'is_advisor','advisor_type','advisor_bio','advisor_expertise_areas','advisor_session_themes','advisor_offers_trainings','advisor_years_experience','advisor_monthly_session_cap'
+  'is_advisor','advisor_type','advisor_bio','advisor_expertise_areas','advisor_session_themes','advisor_offers_trainings','advisor_years_experience','advisor_monthly_session_cap',
+  'agreed_to_nda','agreed_to_pledge'
 ]);
 
 Deno.serve(async (req) => {
