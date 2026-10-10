@@ -221,8 +221,8 @@ export default function Layout({ children, currentPageName }) {
           🛠️ We're building something new here. In the meantime, our <span className="underline font-bold">Career Center is live and fully functioning</span> →
         </a>
         <div className="bg-yellow-400 text-black px-4 py-2 text-center text-xs font-semibold tracking-wide">
-          ⚠️ BETA VERSION: This site is currently in beta. It contains bugs, test data, and AI-generated content that should not be treated as real. Many posts are synthetic for testing.
-          <Link to="/SubmitFeedback" className="ml-2 underline hover:text-black/70">Report a bug or share feedback.</Link>
+          ⚠️ Beta site: GAINPower.app is in beta and may contain bugs and test data. Some posts are synthetic and should not be treated as real.
+          <Link to="/SubmitFeedback" className="ml-2 underline hover:text-black/70">Report a bug or share feedback →</Link>
         </div>
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
