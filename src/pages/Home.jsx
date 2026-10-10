@@ -207,6 +207,9 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
+                <Link to="/waitlist" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#bffa30]/90 transition-colors">
+                  Join GAIN Power
+                </Link>
                 <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Post a Job
                 </Link>
