@@ -192,7 +192,10 @@ export default function OrgCompare() {
     },
   ];
 
-  const rows = rowDefs.filter((row) => row.hasData(orgs));
+  // Show every comparison row; missing data renders as — per the page description,
+  // so the full field set (tactics, issues, communities, hiring, transparency…) is
+  // always visible instead of disappearing when an org hasn't filled it in.
+  const rows = rowDefs;
 
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
