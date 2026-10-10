@@ -29,8 +29,10 @@ export default function FeedLeftSidebar({ user, profile }) {
   return (
     <aside className="space-y-4">
       {/* Profile card */}
-      <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
-        <div className="h-20 bg-gradient-to-br from-[#12ccf7] via-[#144fd9] to-[#eb00b0]" />
+      <div className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+        <div className="h-24 bg-gradient-to-br from-[#12ccf7] via-[#144fd9] to-[#eb00b0] relative">
+          <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 1px, transparent 1px), radial-gradient(circle at 70% 60%, rgba(255,255,255,0.4) 1px, transparent 1px)", backgroundSize: "24px 24px, 32px 32px" }} />
+        </div>
         <div className="px-4 pb-4">
           <div className="-mt-8 mb-2">
             <div className="w-16 h-16 rounded-full bg-white p-1 shadow-sm">
@@ -58,7 +60,7 @@ export default function FeedLeftSidebar({ user, profile }) {
       </div>
 
       {/* Nav shortcuts */}
-      <nav className="rounded-2xl border border-black/10 bg-white overflow-hidden">
+      <nav className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
         <ul>
           {NAV.map(({ label, icon: Icon, to }) => (
             <li key={to}>

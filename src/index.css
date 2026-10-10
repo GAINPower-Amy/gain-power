@@ -147,3 +147,14 @@
     @apply bg-transparent p-0 text-inherit;
   }
 }
+
+@keyframes kenburns {
+  0% { transform: scale(1) translate(0, 0); }
+  100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [class*="animate-\\[kenburns"] {
+    animation: none !important;
+  }
+}

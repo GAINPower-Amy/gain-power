@@ -41,7 +41,7 @@ export default function DailyPrompt({ onUsePrompt, className = "" }) {
   const prompt = PROMPTS[dayOfYear % PROMPTS.length];
 
   return (
-    <div className={`bg-gradient-to-r from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 rounded-xl border border-[#12ccf7]/20 p-4 ${className}`}>
+    <div className={`bg-gradient-to-r from-[#12ccf7]/15 via-[#bffa30]/15 to-[#eb00b0]/15 rounded-xl border-2 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${className}`}>
       <div className="flex items-start gap-3">
         <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] flex items-center justify-center shrink-0">
           <Sparkles className="w-4 h-4 text-white" />
