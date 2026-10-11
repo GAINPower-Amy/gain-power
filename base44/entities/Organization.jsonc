@@ -1245,8 +1245,60 @@
         "independent_media",
         "creator_enterprise",
         "other",
-        "broadcaster"
+        "broadcaster",
+        "company",
+        "nonprofit",
+        "political",
+        "academic"
       ],
+      "type": "string"
+    },
+    "subtype": {
+      "description": "Organization subtype / legal form (e.g. corporation, 501c3, pac). Distinct from org_type, which is the sector-level classification. Optional, no default.",
+      "enum": [
+        "corporation",
+        "llc",
+        "sole_proprietor",
+        "partnership",
+        "501c3",
+        "501c4",
+        "501c5",
+        "501c6",
+        "party_committee",
+        "candidate_committee",
+        "pac",
+        "ballot_measure_committee",
+        "public",
+        "private_nonprofit",
+        "private_forprofit",
+        "other",
+        "for_profit",
+        "unincorporated",
+        "association",
+        "fiscally_sponsored",
+        "527"
+      ],
+      "type": "string"
+    },
+    "subtype_status": {
+      "description": "Confidence level of the subtype classification: confirmed (verified), guessed (inferred), or needs_review (pending). Optional, defaults to needs_review.",
+      "enum": [
+        "confirmed",
+        "guessed",
+        "needs_review"
+      ],
+      "default": "needs_review",
+      "type": "string"
+    },
+    "migration_flag": {
+      "description": "Migration triage flag for the taxonomy migration process: none, needs_review, placeholder, or research. Optional, defaults to none.",
+      "enum": [
+        "none",
+        "needs_review",
+        "placeholder",
+        "research"
+      ],
+      "default": "none",
       "type": "string"
     },
     "org_values": {
