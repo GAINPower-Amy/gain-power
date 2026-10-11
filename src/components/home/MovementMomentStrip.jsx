@@ -49,8 +49,8 @@ const SLIDES = [
   },
 ];
 
-const BG_IMAGE =
-  "https://images.unsplash.com/photo-1540317580384-e5d43616b9aa?q=80&w=2000&auto=format&fit=crop";
+const BG_VIDEO =
+  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/GainPowerhomepagevideo.mp4";
 
 export default function MovementMomentStrip() {
   const [idx, setIdx] = useState(0);
@@ -66,15 +66,17 @@ export default function MovementMomentStrip() {
 
   return (
     <div className="relative rounded-2xl overflow-hidden border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-h-[180px]">
-      {/* Background */}
+      {/* Background video (same as logged-out home hero) */}
       <div className="absolute inset-0">
-        <img
-          src={BG_IMAGE}
-          alt=""
-          aria-hidden="true"
-          className={`w-full h-full object-cover ${reduce ? "" : "animate-[kenburns_18s_ease-in-out_infinite_alternate]"}`}
+        <video
+          src={BG_VIDEO}
+          autoPlay
+          muted
+          loop
+          playsInline
+          className="w-full h-full object-cover object-center grayscale opacity-60"
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/70 to-black/50" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/65 to-black/50" />
         <div
           className="absolute inset-0 opacity-20"
           style={{ background: `linear-gradient(135deg, ${s.accent}, transparent 60%)` }}
