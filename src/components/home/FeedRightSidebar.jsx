@@ -38,11 +38,11 @@ export default function FeedRightSidebar() {
   return (
     <aside className="space-y-4">
       {/* Open Jobs */}
-      <div className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="flex items-center gap-2 px-4 py-3 border-b-2 border-black bg-[#12ccf7]/10">
-          <Briefcase className="w-4 h-4 text-[#144fd9]" />
-          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Open Jobs</h3>
-          <Link to="/jobs" className="ml-auto text-[11px] font-semibold text-[#144fd9] hover:underline">All</Link>
+      <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-black/10">
+          <Briefcase className="w-4 h-4 text-black/50" />
+          <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-black/60">Open Jobs</h3>
+          <Link to="/jobs" className="ml-auto text-[11px] font-semibold text-black/60 hover:text-black hover:underline">All</Link>
         </div>
         <ul>
           {jobs.length === 0 && (
@@ -74,11 +74,11 @@ export default function FeedRightSidebar() {
       </div>
 
       {/* Organizations */}
-      <div className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="flex items-center gap-2 px-4 py-3 border-b-2 border-black bg-[#eb00b0]/10">
-          <Building2 className="w-4 h-4 text-[#eb00b0]" />
-          <h3 className="text-xs font-black tracking-[0.15em] uppercase text-black/70">Featured Organizations</h3>
-          <Link to="/directory" className="ml-auto text-[11px] font-semibold text-[#144fd9] hover:underline">Browse</Link>
+      <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
+        <div className="flex items-center gap-2 px-4 py-3 border-b border-black/10">
+          <Building2 className="w-4 h-4 text-black/50" />
+          <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-black/60">Featured Organizations</h3>
+          <Link to="/directory" className="ml-auto text-[11px] font-semibold text-black/60 hover:text-black hover:underline">Browse</Link>
         </div>
         <ul>
           {orgsToShow.length === 0 && (
