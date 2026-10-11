@@ -16,8 +16,8 @@ Deno.serve(async (req) => {
         let archivedCount = 0;
 
         for (const org of orgs) {
-            // Check if it's a campaign or ballot measure and has an election date
-            if ((org.org_type === 'candidate_campaign' || org.org_type === 'ballot_measure') && org.election_date) {
+            // Check if it's a political campaign/ballot-measure committee and has an election date
+            if (org.org_type === 'political' && (org.subtype === 'candidate_committee' || org.subtype === 'ballot_measure_committee') && org.election_date) {
                 const electionDate = new Date(org.election_date);
                 const electionYear = electionDate.getFullYear();
                 
