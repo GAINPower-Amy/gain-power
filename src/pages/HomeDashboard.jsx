@@ -162,9 +162,9 @@ export default function HomeDashboard() {
 
         {/* Right rail: MPX + Talent in Transition, then jobs and featured organizations */}
         <aside className="space-y-4">
-          <MpxCard />
-          <TalentTransitionCard />
           <FeedRightSidebar />
+          <TalentTransitionCard />
+          <MpxCard />
         </aside>
       </div>
     </div>
