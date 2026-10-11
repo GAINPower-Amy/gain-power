@@ -1,32 +1,51 @@
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence, useReducedMotion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Users, Briefcase, Building2, Landmark } from "lucide-react";
 import { Link } from "react-router-dom";
 
-const MESSAGES = [
-  {
-    eyebrow: "The Movement",
-    headline: "We power the people who power democracy.",
-    sub: "One network for organizers, advocates, and leaders refusing to sit this out.",
-    cta: { label: "Our Story", to: "/our-story" },
-  },
+/**
+ * Rotating takeover banner above the dashboard feed.
+ * Cycles through the four home-page discovery cards (Make Connections,
+ * Find Jobs, Browse Marketplace, Browse Organizations). Each slide is a
+ * full-width takeover styled as a neo-brutalist card. Designed so a paid
+ * "Promoted" slide can be injected later in the same slot.
+ */
+const SLIDES = [
   {
     eyebrow: "Connect",
-    headline: "Your next ally is one conversation away.",
-    sub: "Build real relationships with progressive operatives across the country.",
+    title: "Make Connections",
+    sub: "Meet progressive professionals and grow your network.",
     cta: { label: "Find People", to: "/people" },
+    accent: "#12ccf7",
+    Icon: Users,
+    iconColor: "text-black",
   },
   {
     eyebrow: "Opportunity",
-    headline: "Find your lane in the democracy workforce.",
-    sub: "Roles across campaigns, nonprofits, and movement organizations.",
+    title: "Find Jobs",
+    sub: "Explore roles across campaigns, nonprofits, and movement organizations.",
     cta: { label: "Browse Jobs", to: "/jobs" },
+    accent: "#bffa30",
+    Icon: Briefcase,
+    iconColor: "text-black",
   },
   {
     eyebrow: "Build Power",
-    headline: "Organize. Mobilize. Win. Together.",
-    sub: "Share knowledge, lift up talent, and grow the movement every day.",
-    cta: { label: "Join the Feed", to: "/ActivityFeed" },
+    title: "Browse Political Marketplace",
+    sub: "Consultants, products and services, tools, technology, vendors.",
+    cta: { label: "Browse Services", to: "/marketplace" },
+    accent: "#eb00b0",
+    Icon: Building2,
+    iconColor: "text-white",
+  },
+  {
+    eyebrow: "Discover",
+    title: "Browse Organizations",
+    sub: "Find government, political organizations, nonprofits, businesses, and media.",
+    cta: { label: "Browse Organizations", to: "/directory" },
+    accent: "#00bf63",
+    Icon: Landmark,
+    iconColor: "text-white",
   },
 ];
 
@@ -39,15 +58,15 @@ export default function MovementMomentStrip() {
 
   useEffect(() => {
     if (reduce) return;
-    const t = setInterval(() => setIdx((i) => (i + 1) % MESSAGES.length), 5500);
+    const t = setInterval(() => setIdx((i) => (i + 1) % SLIDES.length), 5500);
     return () => clearInterval(t);
   }, [reduce]);
 
-  const m = MESSAGES[idx];
+  const s = SLIDES[idx];
 
   return (
-    <div className="relative rounded-2xl overflow-hidden border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-h-[210px]">
-      {/* Background image with optional ken-burns drift */}
+    <div className="relative rounded-2xl overflow-hidden border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] min-h-[180px]">
+      {/* Background */}
       <div className="absolute inset-0">
         <img
           src={BG_IMAGE}
@@ -55,78 +74,122 @@ export default function MovementMomentStrip() {
           aria-hidden="true"
           className={`w-full h-full object-cover ${reduce ? "" : "animate-[kenburns_18s_ease-in-out_infinite_alternate]"}`}
         />
-        <div className="absolute inset-0 bg-gradient-to-br from-black/85 via-black/65 to-[#eb00b0]/30" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black/90 via-black/70 to-black/50" />
+        <div
+          className="absolute inset-0 opacity-20"
+          style={{ background: `linear-gradient(135deg, ${s.accent}, transparent 60%)` }}
+        />
       </div>
 
       {/* Content */}
-      <div className="relative px-6 py-8 sm:px-10 sm:py-10 flex flex-col justify-center min-h-[210px] max-w-2xl">
-        <div className="flex items-center gap-2 mb-3">
-          <span className="relative flex h-2.5 w-2.5">
-            {!reduce && (
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#12ccf7] opacity-75" />
-            )}
-            <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#12ccf7]" />
-          </span>
-          <AnimatePresence mode="wait">
-            <motion.span
-              key={`eyebrow-${idx}`}
-              initial={reduce ? false : { opacity: 0, y: 6 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
-              transition={{ duration: 0.4 }}
-              className="text-[10px] font-black tracking-[0.25em] uppercase text-[#12ccf7]"
-            >
-              {m.eyebrow}
-            </motion.span>
-          </AnimatePresence>
-        </div>
-
+      <div className="relative px-6 py-7 sm:px-10 sm:py-9 flex items-center gap-6 min-h-[180px]">
+        {/* Icon badge */}
         <AnimatePresence mode="wait">
-          <motion.h2
-            key={`head-${idx}`}
-            initial={reduce ? false : { opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
-            transition={{ duration: 0.45 }}
-            className="text-2xl sm:text-[2rem] font-black uppercase tracking-tight text-white leading-[1.08] mb-2"
+          <motion.div
+            key={`icon-${idx}`}
+            initial={reduce ? false : { opacity: 0, scale: 0.8, rotate: -6 }}
+            animate={{ opacity: 1, scale: 1, rotate: 0 }}
+            exit={reduce ? { opacity: 0 } : { opacity: 0, scale: 0.8 }}
+            transition={{ duration: 0.4 }}
+            className="w-14 h-14 sm:w-16 sm:h-16 rounded-xl border-2 border-black flex items-center justify-center shrink-0 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)]"
+            style={{ background: s.accent }}
           >
-            {m.headline}
-          </motion.h2>
+            <s.Icon className={`w-7 h-7 sm:w-8 sm:h-8 ${s.iconColor}`} />
+          </motion.div>
         </AnimatePresence>
 
-        <AnimatePresence mode="wait">
-          <motion.p
-            key={`sub-${idx}`}
-            initial={reduce ? false : { opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={reduce ? { opacity: 0 } : { opacity: 0 }}
-            transition={{ duration: 0.45, delay: 0.05 }}
-            className="text-sm text-white/75 font-medium mb-5 max-w-md"
-          >
-            {m.sub}
-          </motion.p>
-        </AnimatePresence>
-
-        <div className="flex items-center gap-4">
-          <Link
-            to={m.cta.to}
-            className="inline-flex items-center gap-1.5 bg-[#bffa30] text-black px-5 py-2.5 rounded-full font-bold uppercase tracking-wider text-[11px] border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all"
-          >
-            {m.cta.label} <ArrowRight className="w-3.5 h-3.5" />
-          </Link>
-          <div className="flex gap-1.5">
-            {MESSAGES.map((_, i) => (
-              <button
-                key={i}
-                onClick={() => setIdx(i)}
-                aria-label={`Go to slide ${i + 1}`}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === idx ? "w-6 bg-[#12ccf7]" : "w-1.5 bg-white/30 hover:bg-white/50"
-                }`}
-              />
-            ))}
+        {/* Text + CTA */}
+        <div className="flex-1 min-w-0 max-w-2xl">
+          <div className="flex items-center gap-2 mb-2">
+            <span className="relative flex h-2.5 w-2.5">
+              {!reduce && (
+                <span className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75" style={{ background: s.accent }} />
+              )}
+              <span className="relative inline-flex rounded-full h-2.5 w-2.5" style={{ background: s.accent }} />
+            </span>
+            <AnimatePresence mode="wait">
+              <motion.span
+                key={`eyebrow-${idx}`}
+                initial={reduce ? false : { opacity: 0, y: 6 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={reduce ? { opacity: 0 } : { opacity: 0, y: -6 }}
+                transition={{ duration: 0.4 }}
+                className="text-[10px] font-black tracking-[0.25em] uppercase"
+                style={{ color: s.accent }}
+              >
+                {s.eyebrow}
+              </motion.span>
+            </AnimatePresence>
           </div>
+
+          <AnimatePresence mode="wait">
+            <motion.h2
+              key={`head-${idx}`}
+              initial={reduce ? false : { opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0, y: -10 }}
+              transition={{ duration: 0.45 }}
+              className="text-xl sm:text-2xl font-black uppercase tracking-tight text-white leading-[1.08] mb-1.5"
+            >
+              {s.title}
+            </motion.h2>
+          </AnimatePresence>
+
+          <AnimatePresence mode="wait">
+            <motion.p
+              key={`sub-${idx}`}
+              initial={reduce ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduce ? { opacity: 0 } : { opacity: 0 }}
+              transition={{ duration: 0.45, delay: 0.05 }}
+              className="text-sm text-white/75 font-medium mb-4 max-w-md"
+            >
+              {s.sub}
+            </motion.p>
+          </AnimatePresence>
+
+          <Link
+            to={s.cta.to}
+            className="inline-flex items-center gap-1.5 text-black px-5 py-2.5 rounded-full font-bold uppercase tracking-wider text-[11px] border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 hover:shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] transition-all"
+            style={{ background: s.accent }}
+          >
+            {s.cta.label} <ArrowRight className="w-3.5 h-3.5" />
+          </Link>
         </div>
+
+        {/* Pagination dots */}
+        <div className="hidden sm:flex flex-col gap-1.5 shrink-0">
+          {SLIDES.map((_, i) => (
+            <button
+              key={i}
+              onClick={() => setIdx(i)}
+              aria-label={`Go to slide ${i + 1}`}
+              className="rounded-full transition-all"
+              style={{
+                height: 6,
+                width: i === idx ? 24 : 6,
+                background: i === idx ? s.accent : "rgba(255,255,255,0.3)",
+              }}
+            />
+          ))}
+        </div>
+      </div>
+
+      {/* Mobile dots */}
+      <div className="sm:hidden absolute bottom-3 right-4 flex gap-1.5">
+        {SLIDES.map((_, i) => (
+          <button
+            key={i}
+            onClick={() => setIdx(i)}
+            aria-label={`Go to slide ${i + 1}`}
+            className="rounded-full transition-all"
+            style={{
+              height: 6,
+              width: i === idx ? 24 : 6,
+              background: i === idx ? s.accent : "rgba(255,255,255,0.3)",
+            }}
+          />
+        ))}
       </div>
     </div>
   );
