@@ -13,26 +13,27 @@ const SLIDES = [
     title: "Make Connections",
     cta: { label: "Find People", to: "/people" },
     accent: "#12ccf7",
+    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
   },
   {
     title: "Find Jobs",
     cta: { label: "Browse Jobs", to: "/jobs" },
     accent: "#bffa30",
+    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png",
   },
   {
     title: "Browse the Marketplace",
     cta: { label: "Browse Services", to: "/marketplace" },
     accent: "#eb00b0",
+    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png",
   },
   {
     title: "Browse Organizations",
     cta: { label: "Browse Directory", to: "/directory" },
     accent: "#00bf63",
+    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png",
   },
 ];
-
-const BG_VIDEO =
-  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/GainPowerhomepagevideo.mp4";
 
 export default function MovementMomentStrip() {
   const [idx, setIdx] = useState(0);
@@ -48,16 +49,14 @@ export default function MovementMomentStrip() {
 
   return (
     <div className="relative rounded-xl overflow-hidden h-[120px] sm:h-[140px]">
-      {/* Background video */}
-      <video
-        src={BG_VIDEO}
-        autoPlay
-        muted
-        loop
-        playsInline
-        className="absolute inset-0 w-full h-full object-cover object-center"
+      {/* Background photo per slide */}
+      <img
+        key={idx}
+        src={s.img}
+        alt=""
+        className="absolute inset-0 w-full h-full object-cover transition-opacity duration-700"
       />
-      <div className="absolute inset-0 bg-black/55" />
+      <div className="absolute inset-0 bg-black/60" />
 
       {/* Content — centered, minimal */}
       <div className="relative h-full flex items-center justify-between px-6 sm:px-10">

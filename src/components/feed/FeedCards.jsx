@@ -3,6 +3,15 @@ import { Link } from "react-router-dom";
 import { MapPin, Clock, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils";
 
+// Default thematic photos when a feed record has no image of its own.
+export const DEFAULT_PHOTOS = {
+  job: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png",
+  event: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
+  post: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png",
+  org_post: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png",
+  member: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
+};
+
 export const TYPE_META = {
   job: { label: "HIRING", accent: "#12ccf7" },
   event: { label: "EVENT", accent: "#eb00b0" },
@@ -99,9 +108,9 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
         <span className="text-[10px] text-black/25 ml-auto shrink-0">{timeAgo(item._date)}</span>
       </div>
 
-      {item._avatar && (
+      {(item._avatar || DEFAULT_PHOTOS[item._type]) && (
         <div className="w-full aspect-[16/10] rounded-xl mb-3 overflow-hidden bg-black/5">
-          <img src={item._avatar} alt="" className="w-full h-full object-contain" />
+          <img src={item._avatar || DEFAULT_PHOTOS[item._type]} alt="" className="w-full h-full object-cover object-center" />
         </div>
       )}
 

@@ -237,7 +237,12 @@ export default function Home() {
             {/* RIGHT COLUMN: WIDGETS */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               {/* Find Talent & Members Card */}
-              <div id="tour-talent" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-talent" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
+                <div className="w-full h-24 relative overflow-hidden shrink-0">
+                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12ccf7]/40 to-transparent" />
+                </div>
+                <div className="p-6 w-full flex flex-col items-center flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Users className="w-6 h-6" />
                 </div>
@@ -248,10 +253,16 @@ export default function Home() {
                 <Link to="/People" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
                   Find People
                 </Link>
+                </div>
               </div>
 
               {/* Find Jobs Card */}
-              <div id="tour-jobs" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-jobs" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
+                <div className="w-full h-24 relative overflow-hidden shrink-0">
+                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#bffa30]/40 to-transparent" />
+                </div>
+                <div className="p-6 w-full flex flex-col items-center flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Briefcase className="w-6 h-6 text-black" />
                 </div>
@@ -262,10 +273,16 @@ export default function Home() {
                 <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
                   Browse Jobs
                 </Link>
+                </div>
               </div>
 
               {/* Hire Consultants Card */}
-              <div id="tour-consultants" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-consultants" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
+                <div className="w-full h-24 relative overflow-hidden shrink-0">
+                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/40 to-transparent" />
+                </div>
+                <div className="p-6 w-full flex flex-col items-center flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
@@ -276,10 +293,16 @@ export default function Home() {
                 <Link to="/marketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                   Browse Services
                 </Link>
+                </div>
               </div>
 
               {/* Browse Organizations Card */}
-              <div id="tour-organizations" className="bg-white rounded-2xl p-6 border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center">
+              <div id="tour-organizations" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
+                <div className="w-full h-24 relative overflow-hidden shrink-0">
+                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#00bf63]/40 to-transparent" />
+                </div>
+                <div className="p-6 w-full flex flex-col items-center flex-1">
                 <div className="w-12 h-12 rounded-xl bg-[#00bf63] border-2 border-black text-white flex items-center justify-center mb-4">
                   <Landmark className="w-6 h-6" />
                 </div>
@@ -290,6 +313,7 @@ export default function Home() {
                 <Link to="/directory" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#00bf63] hover:text-white transition-colors">
                   Browse Organizations
                 </Link>
+                </div>
               </div>
             </div>
           </div>

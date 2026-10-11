@@ -30,7 +30,9 @@ export default function FeedLeftSidebar({ user, profile }) {
     <aside className="space-y-4">
       {/* Profile card */}
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
-        <div className="h-20 bg-black relative">
+        <div className="h-20 relative overflow-hidden">
+          <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png" alt="" className="w-full h-full object-cover" />
+          <div className="absolute inset-0 bg-black/40" />
         </div>
         <div className="px-4 pb-4">
           <div className="-mt-10 mb-2">
