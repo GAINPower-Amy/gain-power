@@ -725,7 +725,7 @@ export default function MemberProfileEdit() {
 
           <Tabs defaultValue="basics" className="w-full">
             <div className="border border-black/10 rounded-xl p-1.5 mb-4 bg-white">
-              <TabsList className="flex w-full gap-1 overflow-x-auto bg-transparent p-0 h-auto flex-nowrap">
+              <TabsList className="flex w-full gap-1 bg-transparent p-0 h-auto flex-wrap">
                 {TABS.map((t) => {
                   const complete = tabComplete(t);
                   return (
