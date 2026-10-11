@@ -41,18 +41,18 @@ export default function DailyPrompt({ onUsePrompt, className = "" }) {
   const prompt = PROMPTS[dayOfYear % PROMPTS.length];
 
   return (
-    <div className={`bg-gradient-to-r from-[#12ccf7]/15 via-[#bffa30]/15 to-[#eb00b0]/15 rounded-xl border-2 border-black p-4 shadow-[3px_3px_0px_0px_rgba(0,0,0,1)] ${className}`}>
+    <div className={`bg-black/3 rounded-xl border border-black/10 p-4 ${className}`}>
       <div className="flex items-start gap-3">
-        <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] flex items-center justify-center shrink-0">
+        <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center shrink-0">
           <Sparkles className="w-4 h-4 text-white" />
         </div>
         <div className="flex-1 min-w-0">
-          <p className="text-[10px] font-black uppercase tracking-widest text-[#eb00b0] mb-1">Daily Prompt</p>
+          <p className="text-[10px] font-bold uppercase tracking-widest text-black/40 mb-1">Daily Prompt</p>
           <p className="text-sm font-semibold text-black leading-snug mb-2">{prompt}</p>
           {onUsePrompt && (
             <button
               onClick={() => onUsePrompt(prompt)}
-              className="text-xs font-bold text-[#144fd9] hover:text-[#144fd9]/70 flex items-center gap-1 transition-colors"
+              className="text-xs font-bold text-black/60 hover:text-black flex items-center gap-1 transition-colors"
             >
               Respond to this <ArrowRight className="w-3 h-3" />
             </button>

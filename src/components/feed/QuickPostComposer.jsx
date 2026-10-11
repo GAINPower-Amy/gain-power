@@ -63,7 +63,7 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
           onClick={() => setExpanded(true)}
           className="w-full flex items-center gap-3 text-left text-black/40 hover:text-black/70 transition-colors"
         >
-          <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] flex items-center justify-center text-white font-bold text-sm shrink-0">
+          <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm shrink-0">
             {memberName.charAt(0).toUpperCase()}
           </div>
           <span className="text-sm font-medium">What's happening in the movement, {memberName.split(" ")[0]}?</span>
@@ -71,7 +71,7 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
       ) : (
         <div>
           <div className="flex items-start gap-3">
-            <div className="w-10 h-10 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] flex items-center justify-center text-white font-bold text-sm shrink-0">
+            <div className="w-10 h-10 rounded-full bg-black flex items-center justify-center text-white font-bold text-sm shrink-0">
               {memberName.charAt(0).toUpperCase()}
             </div>
             <div className="flex-1">
@@ -95,8 +95,8 @@ export default function QuickPostComposer({ user, onPostCreated, prefillText }) 
                     Request to add to resource directory
                   </button>
                 ) : (
-                  <div className="inline-flex items-center gap-2 text-[11px] bg-[#12ccf7]/10 border border-[#12ccf7]/30 rounded-full px-3 py-1.5">
-                    <BookmarkPlus className="w-3.5 h-3.5 text-[#144fd9]" />
+                  <div className="inline-flex items-center gap-2 text-[11px] bg-black/5 border border-black/10 rounded-full px-3 py-1.5">
+                  <BookmarkPlus className="w-3.5 h-3.5 text-black/50" />
                     <span className="text-black/50">Add as</span>
                     <select
                       value={directoryType}

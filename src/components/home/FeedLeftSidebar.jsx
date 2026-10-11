@@ -29,15 +29,14 @@ export default function FeedLeftSidebar({ user, profile }) {
   return (
     <aside className="space-y-4">
       {/* Profile card */}
-      <div className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
-        <div className="h-24 bg-gradient-to-br from-[#12ccf7] via-[#144fd9] to-[#eb00b0] relative">
-          <div className="absolute inset-0 opacity-20 mix-blend-overlay" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, rgba(255,255,255,0.6) 1px, transparent 1px), radial-gradient(circle at 70% 60%, rgba(255,255,255,0.4) 1px, transparent 1px)", backgroundSize: "24px 24px, 32px 32px" }} />
+      <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
+        <div className="h-20 bg-black relative">
         </div>
         <div className="px-4 pb-4">
-          <div className="-mt-8 mb-2">
-            <div className="w-16 h-16 rounded-full bg-white p-1 shadow-sm">
+          <div className="-mt-10 mb-2">
+            <div className="w-20 h-20 rounded-full bg-white p-1">
               {headshot ? (
-                <img src={headshot} alt={name} className="w-full h-full rounded-full object-contain bg-black/5" />
+                <img src={headshot} alt={name} className="w-full h-full rounded-full object-cover object-top" />
               ) : (
                 <div className="w-full h-full rounded-full bg-black/5 flex items-center justify-center text-lg font-bold text-black/40">
                   {name?.[0]}
@@ -60,7 +59,7 @@ export default function FeedLeftSidebar({ user, profile }) {
       </div>
 
       {/* Nav shortcuts */}
-      <nav className="rounded-2xl border-2 border-black bg-white overflow-hidden shadow-[4px_4px_0px_0px_rgba(0,0,0,1)]">
+      <nav className="rounded-xl border border-black/10 bg-white overflow-hidden">
         <ul>
           {NAV.map(({ label, icon: Icon, to }) => (
             <li key={to}>
@@ -86,7 +85,7 @@ function Stat({ label, value, icon: Icon }) {
   return (
     <div className="flex flex-col items-center">
       <Icon className="w-3.5 h-3.5 text-black/30 mb-0.5" />
-      <span className="text-sm font-bold text-[#144fd9]">{Number(value || 0).toLocaleString()}</span>
+      <span className="text-sm font-bold text-black">{Number(value || 0).toLocaleString()}</span>
       <span className="text-[10px] text-black/40 uppercase tracking-wide">{label}</span>
     </div>
   );
