@@ -563,36 +563,51 @@ export default function MemberProfileView() {
             </div>
           )}
           
-          {/* Professional Experience */}
-          {sortedWorkRelationships.length > 0 && (
-            <div className="bg-white rounded-xl border border-slate-200 p-6">
-              <h2 className="text-xl font-bold mb-5">Experience</h2>
-              <div className="space-y-0">
-                {sortedWorkRelationships.map((rel, index) => {
-                  const org = orgMap.get(rel.org_id);
-                  const start = rel.start_date ? new Date(`${rel.start_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null;
-                  const end = rel.is_current ? "Present" : (rel.end_date ? new Date(`${rel.end_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null);
-                  const relationshipLabel = rel.relationship_type?.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
-                  return (
-                    <div key={rel.id} className={`flex gap-4 py-5 ${index !== sortedWorkRelationships.length - 1 ? "border-b border-slate-100" : ""}`}>
-                      <Link to={`/org/${org?.slug || rel.org_id}`} className="w-14 h-14 rounded-xl shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
-                        {org?.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <Building2 className="w-6 h-6 text-slate-400" />}
-                      </Link>
-                      <div className="min-w-0 flex-1">
-                        <div className="flex flex-wrap items-center gap-2">
-                          <h3 className="font-bold text-base text-slate-900">{rel.title}</h3>
-                          {rel.is_current && <Badge className="bg-[#bffa30]/25 text-green-900 border-0 text-[10px]">Current</Badge>}
-                          {rel.is_verified && <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Verified</Badge>}
-                        </div>
-                        <Link to={`/org/${org?.slug || rel.org_id}`} className="text-sm font-medium text-slate-700 hover:text-[#144fd9] hover:underline">{rel.org_name || org?.org_name}</Link>
-                        <p className="text-xs text-slate-500 mt-1 capitalize">{relationshipLabel}{start || end ? ` · ${start || ""}${start && end ? " – " : ""}${end || ""}` : ""}</p>
-                      </div>
+          {/* Professional Experience — current employers, then past (LinkedIn / resume style) */}
+          {(() => {
+            const current = sortedWorkRelationships.filter((r) => r.is_current);
+            const past = sortedWorkRelationships.filter((r) => !r.is_current);
+            if (!current.length && !past.length) return null;
+            const Row = ({ rel }) => {
+              const org = orgMap.get(rel.org_id);
+              const start = rel.start_date ? new Date(`${rel.start_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null;
+              const end = rel.is_current ? "Present" : (rel.end_date ? new Date(`${rel.end_date}T00:00:00`).toLocaleDateString(undefined, { month: "short", year: "numeric" }) : null);
+              const relationshipLabel = rel.relationship_type?.replace(/_/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
+              return (
+                <div className="flex gap-4 py-4">
+                  <Link to={`/org/${org?.slug || rel.org_id}`} className="w-14 h-14 rounded-xl shrink-0 bg-slate-100 border border-slate-200 flex items-center justify-center overflow-hidden">
+                    {org?.logo ? <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" /> : <Building2 className="w-6 h-6 text-slate-400" />}
+                  </Link>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <h3 className="font-bold text-base text-slate-900">{rel.title}</h3>
+                      {rel.is_verified && <Badge className="bg-[#144fd9]/10 text-[#144fd9] border-0 text-[10px]">Verified</Badge>}
                     </div>
-                  );
-                })}
+                    <Link to={`/org/${org?.slug || rel.org_id}`} className="text-sm font-medium text-slate-700 hover:text-[#144fd9] hover:underline">{rel.org_name || org?.org_name}</Link>
+                    <p className="text-xs text-slate-500 mt-1 capitalize">{relationshipLabel}{start || end ? ` · ${start || ""}${start && end ? " – " : ""}${end || ""}` : ""}</p>
+                    {rel.description && <p className="text-sm text-slate-700 mt-2 leading-relaxed whitespace-pre-wrap">{rel.description}</p>}
+                  </div>
+                </div>
+              );
+            };
+            return (
+              <div className="bg-white rounded-xl border border-slate-200 p-6">
+                <h2 className="text-xl font-bold mb-5">Experience</h2>
+                {current.length > 0 && (
+                  <div className="mb-5">
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1">Current employer{current.length !== 1 ? "s" : ""}</h3>
+                    <div className="divide-y divide-slate-100">{current.map((rel) => <Row key={rel.id} rel={rel} />)}</div>
+                  </div>
+                )}
+                {past.length > 0 && (
+                  <div>
+                    {current.length > 0 && <h3 className="text-xs font-bold uppercase tracking-wider text-slate-500 mb-1 mt-3">Past employers</h3>}
+                    <div className="divide-y divide-slate-100">{past.map((rel) => <Row key={rel.id} rel={rel} />)}</div>
+                  </div>
+                )}
               </div>
-            </div>
-          )}
+            );
+          })()}
 
           {/* Validations / Recommendations */}
           {validations.length > 0 && (

@@ -33,6 +33,11 @@
       "type": "string",
       "description": "Role or title"
     },
+    "description": {
+      "type": "string",
+      "description": "Resume-style description of what the member did in this role (achievements, scope, responsibilities)",
+      "maxLength": 2000
+    },
     "relationship_type": {
       "type": "string",
       "enum": [

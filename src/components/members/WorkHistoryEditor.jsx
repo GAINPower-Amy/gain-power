@@ -6,6 +6,7 @@ import { publicList } from "@/lib/publicContent";
 import { createPageUrl } from "../../utils";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -30,6 +31,7 @@ const RELATIONSHIP_TYPES = [
 const EMPTY = {
   org_id: "",
   title: "",
+  description: "",
   relationship_type: "employee",
   is_current: true,
   start_date: "",
@@ -88,6 +90,7 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
     setForm({
       org_id: rel.org_id || "",
       title: rel.title || "",
+      description: rel.description || "",
       relationship_type: rel.relationship_type || "employee",
       is_current: rel.is_current !== false,
       start_date: rel.start_date || "",
@@ -116,6 +119,7 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
         start_date: form.start_date || undefined,
         end_date: form.is_current ? undefined : (form.end_date || undefined),
         is_public: !!form.is_public,
+        description: form.description?.trim() || undefined,
         source: "member_submitted",
       };
       if (editingId) await base44.entities.PersonOrganizationRelationship.update(editingId, payload);
@@ -206,13 +210,26 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
           <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.is_public} onCheckedChange={(v) => setForm((prev) => ({ ...prev, is_public: !!v }))} /> Show on my public profile</label>
         </div>
 
+        <div>
+          <Label>What you did there <span className="text-black/30 font-normal">(optional, resume-style)</span></Label>
+          <Textarea
+            value={form.description}
+            onChange={(e) => setForm((prev) => ({ ...prev, description: e.target.value }))}
+            placeholder="e.g. Ran a 12-state field program that knocked 1.2M doors and lifted turnout 4 points…"
+            rows={3}
+            maxLength={2000}
+            className="mt-1"
+          />
+          <p className="text-xs text-black/35 mt-1">Add 1-3 lines on scope and impact, the way you would on a resume or LinkedIn.</p>
+        </div>
+
         <Button type="button" onClick={handleSave} disabled={saving} className="rounded-full bg-black text-white hover:bg-black/85"><Plus className="w-4 h-4 mr-2" />{saving ? "Saving…" : editingId ? "Update Experience" : "Add Experience"}</Button>
       </div>
 
-      <div className="space-y-3">
-        {isLoading && <div className="text-sm text-black/40">Loading experience…</div>}
-        {!isLoading && sorted.length === 0 && <div className="border border-dashed border-black/15 rounded-xl p-5 text-sm text-black/45">No organization relationships yet. Add your current and past roles above.</div>}
-        {sorted.map((rel) => {
+      {(() => {
+        const currentList = sorted.filter((r) => r.is_current);
+        const pastList = sorted.filter((r) => !r.is_current);
+        const renderRel = (rel) => {
           const org = orgMap.get(rel.org_id);
           const label = RELATIONSHIP_TYPES.find(([value]) => value === rel.relationship_type)?.[1] || rel.relationship_type?.replace(/_/g, " ");
           return (
@@ -222,13 +239,32 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
                 <div className="flex flex-wrap gap-2 items-center"><p className="font-semibold">{rel.title}</p>{rel.is_current && <Badge className="bg-[#bffa30]/25 text-green-900 border-0 text-[10px]">Current</Badge>}{!rel.is_public && <Badge variant="outline" className="text-[10px]">Private</Badge>}</div>
                 <p className="text-sm text-black/55 mt-0.5">{rel.org_name || org?.org_name} · {label}</p>
                 <p className="text-xs text-black/35 mt-1">{formatDate(rel.start_date) || "Start date not set"} – {rel.is_current ? "Present" : (formatDate(rel.end_date) || "End date not set")}</p>
+                {rel.description && <p className="text-sm text-black/65 mt-2 leading-relaxed whitespace-pre-wrap">{rel.description}</p>}
                 {rel.is_current && <button type="button" onClick={() => setHeadline(rel)} className="text-xs font-medium text-[#144fd9] hover:underline mt-2 inline-flex items-center gap-1"><Star className="w-3 h-3" /> Use as profile headline</button>}
               </div>
               <div className="flex gap-1"><Button type="button" variant="ghost" size="icon" onClick={() => handleEdit(rel)}><Pencil className="w-4 h-4" /></Button><Button type="button" variant="ghost" size="icon" onClick={() => handleDelete(rel.id)}><Trash2 className="w-4 h-4 text-red-500" /></Button></div>
             </div>
           );
-        })}
-      </div>
+        };
+        return (
+          <div className="space-y-4">
+            {isLoading && <div className="text-sm text-black/40">Loading experience…</div>}
+            {!isLoading && sorted.length === 0 && <div className="border border-dashed border-black/15 rounded-xl p-5 text-sm text-black/45">No organization relationships yet. Add your current and past roles above.</div>}
+            {!isLoading && currentList.length > 0 && (
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-black/40 mb-2">Current employer{currentList.length !== 1 ? "s" : ""}</p>
+                <div className="space-y-3">{currentList.map(renderRel)}</div>
+              </div>
+            )}
+            {!isLoading && pastList.length > 0 && (
+              <div>
+                <p className="text-xs font-bold uppercase tracking-wider text-black/40 mb-2">Past employers</p>
+                <div className="space-y-3">{pastList.map(renderRel)}</div>
+              </div>
+            )}
+          </div>
+        );
+      })()}
     </div>
   );
 }
