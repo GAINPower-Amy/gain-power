@@ -277,8 +277,25 @@
       "type": "array"
     },
     "category_tags": {
-      "description": "Free-form category tags for the organization",
+      "description": "Category tags for the organization (fixed list)",
       "items": {
+        "enum": [
+          "media",
+          "technology",
+          "product_service",
+          "legal_services",
+          "consulting",
+          "research_polling",
+          "recruiting_staffing",
+          "finance",
+          "events_venues",
+          "foundation",
+          "labor",
+          "training_career",
+          "funding",
+          "academic",
+          "other"
+        ],
         "type": "string"
       },
       "type": "array"
@@ -338,8 +355,17 @@
       "type": "number"
     },
     "client_focus": {
-      "description": "Client-focus tags describing who the organization serves",
+      "description": "Client-focus tags describing who the organization serves (fixed list)",
       "items": {
+        "enum": [
+          "government",
+          "funders",
+          "campaigns",
+          "party_work",
+          "labor",
+          "nonprofits",
+          "media"
+        ],
         "type": "string"
       },
       "type": "array"
@@ -707,8 +733,28 @@
       "type": "array"
     },
     "issue_tags": {
-      "description": "Issue-area tags for the organization",
+      "description": "Issue-area tags for the organization (fixed list)",
       "items": {
+        "enum": [
+          "labor_rights",
+          "press_freedom",
+          "voting_rights",
+          "democracy",
+          "democracy_reform",
+          "education",
+          "climate",
+          "environment",
+          "healthcare",
+          "reproductive_rights",
+          "economic_justice",
+          "housing",
+          "immigration",
+          "criminal_justice",
+          "civil_rights",
+          "gun_safety",
+          "foreign_policy",
+          "tech_policy"
+        ],
         "type": "string"
       },
       "type": "array"
@@ -1600,8 +1646,23 @@
       "type": "array"
     },
     "target_tags": {
-      "description": "Target constituency tags for the organization",
+      "description": "Target constituency tags for the organization (fixed list)",
       "items": {
+        "enum": [
+          "women",
+          "lgbtq_plus",
+          "black_communities",
+          "latino_communities",
+          "asian_american_pacific_islander",
+          "indigenous_communities",
+          "veterans",
+          "young_people",
+          "rural_communities",
+          "disability_community",
+          "working_class",
+          "first_gen",
+          "faith_communities"
+        ],
         "type": "string"
       },
       "type": "array"
@@ -1662,8 +1723,14 @@
       "type": "array"
     },
     "unionized_workforce": {
-      "default": false,
-      "type": "boolean"
+      "default": "not_answered",
+      "description": "Whether the organization has a unionized workforce",
+      "enum": [
+        "yes",
+        "no",
+        "not_answered"
+      ],
+      "type": "string"
     },
     "values_climate_action": {
       "default": false,
