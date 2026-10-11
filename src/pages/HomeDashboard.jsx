@@ -70,7 +70,7 @@ export default function HomeDashboard() {
         {/* Center feed */}
         <main className="space-y-4 min-w-0">
           {/* Composer */}
-          <div className="rounded-2xl border-2 border-black bg-white p-4 shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 transition-all">
+          <div className="rounded-xl border border-black/10 bg-white p-4 transition-all hover:border-black/20">
             <QuickPostComposer
               user={user}
               prefillText={prefillText}
@@ -116,7 +116,7 @@ export default function HomeDashboard() {
 
               {/* Quick Scan ticker */}
               {ticker.length > 0 && (
-                <div className="rounded-2xl border-2 border-black bg-white shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
+                <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
                   <div className="bg-gradient-to-r from-black to-zinc-900 px-5 py-3.5 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
                       <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#bffa30]">
