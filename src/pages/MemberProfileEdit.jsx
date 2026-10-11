@@ -7,6 +7,7 @@ import { Tabs, TabsList, TabsTrigger, TabsContent } from "@/components/ui/tabs";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import TrainingEditor from "../components/members/TrainingEditor";
 import WorkHistoryEditor from "../components/members/WorkHistoryEditor";
+import ProfilePreviewHeader from "../components/members/ProfilePreviewHeader";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -557,7 +558,7 @@ export default function MemberProfileEdit() {
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
   return (
-    <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 bg-[#f3f2ef] min-h-screen">
       <Link to={createPageUrl("UserDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back
       </Link>
@@ -655,6 +656,10 @@ export default function MemberProfileEdit() {
 
         return (
         <div className="space-y-6">
+          {/* Live preview that mirrors the public profile header, so edits are
+              visible exactly where they'll appear. */}
+          <ProfilePreviewHeader profile={profile} />
+
           {/* Progress Bar */}
           <div className="bg-white border border-black/10 rounded-xl p-6 shadow-sm">
             <div className="flex items-center justify-between mb-2">
