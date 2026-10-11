@@ -183,6 +183,7 @@ import AdminRevenue from './pages/AdminRevenue';
 import SecurityPublishGate from './pages/SecurityPublishGate';
 import TalentTaskforce from './pages/TalentTaskforce';
 import BecomeAdvisor from './pages/BecomeAdvisor';
+import AdminTaxonomyReview from './pages/AdminTaxonomyReview';
 
 
 const { Pages, Layout, mainPage } = pagesConfig;
@@ -537,6 +538,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminOrgs" element={
           <LayoutWrapper currentPageName="AdminOrgs">
             <AdminOnly><AdminOrgs /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminTaxonomyReview" element={
+          <LayoutWrapper currentPageName="AdminTaxonomyReview">
+            <AdminOnly><AdminTaxonomyReview /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminOrgEnricher" element={
