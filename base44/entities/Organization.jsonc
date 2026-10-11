@@ -276,6 +276,13 @@
       },
       "type": "array"
     },
+    "category_tags": {
+      "description": "Free-form category tags for the organization",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
     "claim_status": {
       "default": "unclaimed",
       "description": "Status of the org claim request",
@@ -329,6 +336,13 @@
     "click_count": {
       "default": 0,
       "type": "number"
+    },
+    "client_focus": {
+      "description": "Client-focus tags describing who the organization serves",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
     },
     "community_size": {
       "description": "Members, supporters, or list size (self-defined, self-reported scale)",
@@ -692,6 +706,13 @@
       },
       "type": "array"
     },
+    "issue_tags": {
+      "description": "Issue-area tags for the organization",
+      "items": {
+        "type": "string"
+      },
+      "type": "array"
+    },
     "issues_voter_guides": {
       "default": false,
       "description": "Does this org publish voter guides?",
@@ -753,6 +774,17 @@
       "description": "Do you want to be listed in our marketplace?",
       "type": "boolean"
     },
+    "labor_relationship": {
+      "default": "none",
+      "description": "Relationship to the labor movement",
+      "enum": [
+        "labor_organization",
+        "labor_funded",
+        "labor_adjacent",
+        "none"
+      ],
+      "type": "string"
+    },
     "languages_served": {
       "description": "Languages in which this org operates or serves constituents",
       "items": {
@@ -802,6 +834,15 @@
         "sole_proprietorship",
         "unincorporated",
         "other"
+      ],
+      "type": "string"
+    },
+    "level": {
+      "description": "Optional government level this organization operates at",
+      "enum": [
+        "federal",
+        "state",
+        "local"
       ],
       "type": "string"
     },
@@ -1554,6 +1595,13 @@
           "small_business_owners",
           "general_public"
         ],
+        "type": "string"
+      },
+      "type": "array"
+    },
+    "target_tags": {
+      "description": "Target constituency tags for the organization",
+      "items": {
         "type": "string"
       },
       "type": "array"
