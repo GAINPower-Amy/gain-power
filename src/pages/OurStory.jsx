@@ -188,7 +188,7 @@ export default function OurStory() {
             className="mt-12 flex flex-wrap gap-4 justify-center"
           >
             <Link
-              to="/Join"
+              to="/Apply"
               className="bg-[#12ccf7] text-black px-8 py-4 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90 transition-colors flex items-center gap-2"
             >
               Join the Network <ArrowRight className="w-4 h-4" />

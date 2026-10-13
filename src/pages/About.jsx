@@ -162,7 +162,7 @@ export default function About() {
           <p className="text-white/80 mb-6 max-w-2xl mx-auto">
             Whether you're a seasoned campaign professional, an emerging leader, or an organization driving change, GAIN Power is your space to connect, grow, and make an impact. We're creating the infrastructure needed for progressive professionals to thrive.
           </p>
-          <a href="/Join" className="inline-block bg-[#bffa30] text-black font-bold px-8 py-3 rounded-full hover:bg-white transition-colors">
+          <a href="/Apply" className="inline-block bg-[#bffa30] text-black font-bold px-8 py-3 rounded-full hover:bg-white transition-colors">
             Build Power Together
           </a>
         </div>

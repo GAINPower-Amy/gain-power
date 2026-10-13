@@ -32,7 +32,7 @@ export default function PremiumLock({ isPaid, isOwner, orgId, children, label = 
               : "This organization has not yet unlocked this premium section."}
           </p>
           {isOwner && (
-            <Link to={createPageUrl("Join")}>
+            <Link to="/Apply">
               <Button className="bg-black text-white hover:bg-black/80 rounded-full text-xs font-bold uppercase tracking-wider gap-2">
                 <Sparkles className="w-3.5 h-3.5" /> Upgrade Plan
               </Button>

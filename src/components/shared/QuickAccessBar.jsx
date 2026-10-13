@@ -25,7 +25,7 @@ export default function QuickAccessBar() {
           </span>
         </Link>
         <Link 
-          to="/Join" 
+          to="/Apply"
           className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-black text-white hover:bg-black/80 transition-colors"
         >
           <UserPlus className="w-5 h-5" />

@@ -34,7 +34,7 @@ export default function CommunityHub() {
             <h1 className="text-4xl sm:text-6xl font-black uppercase leading-none mb-6">Connect with the Movement</h1>
             <p className="text-lg sm:text-xl text-white/80 mb-8 max-w-2xl">Join 10,000+ progressive professionals — organizers, strategists, communicators, and leaders building a better democracy together.</p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/Join"><Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8">Join the Network</Button></Link>
+              <Link to="/Apply"><Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8">Join the Network</Button></Link>
               <Link to="/People"><Button variant="outline" className="bg-transparent text-white border-white/30 hover:bg-white/10 rounded-full px-8">Browse Members</Button></Link>
             </div>
           </div>
@@ -147,7 +147,7 @@ export default function CommunityHub() {
             <Zap className="w-10 h-10 text-[#bffa30] mb-4" />
             <h2 className="text-2xl sm:text-3xl font-black uppercase mb-4">Become a Member</h2>
             <p className="text-white/80 mb-6">Create your profile, connect with peers, access career tools, and join the movement for a stronger democracy.</p>
-            <Link to="/Join"><Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8">Join GAIN Power</Button></Link>
+            <Link to="/Apply"><Button className="bg-[#bffa30] text-black hover:bg-[#bffa30]/90 rounded-full px-8">Join GAIN Power</Button></Link>
           </div>
         </div>
       </section>

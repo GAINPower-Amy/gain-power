@@ -284,6 +284,7 @@ const AuthenticatedApp = () => {
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
       <Route path="/Apply" element={<Apply />} />
+      <Route path="/Join" element={<Navigate to="/Apply" replace />} />
       <Route path="/talent-in-transition" element={<TalentTransition />} />
       <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
       <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
