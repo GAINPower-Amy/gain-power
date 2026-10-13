@@ -68,7 +68,6 @@ const NAV_ITEMS = [
   {
     label: "About",
     children: [
-      { label: "Our Story", path: "/our-story" },
       { label: "About GAIN Power", path: "/about" },
       { label: "Diversity & Anti-Racism", path: "/diversity" },
       { label: "Pricing & Plans", path: "/pricing" },

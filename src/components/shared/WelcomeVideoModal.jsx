@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
-import { X, ArrowRight } from 'lucide-react';
+import { X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 
 const STORAGE_KEY = 'gainpower_welcome_video_seen';
@@ -64,16 +64,9 @@ export default function WelcomeVideoModal() {
                 The leadership network for the people who defend democracy. Organize. Mobilize. Win.
               </p>
               <div className="flex flex-wrap gap-3 justify-center mt-6">
-                <Link
-                  to="/our-story"
-                  onClick={close}
-                  className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90 flex items-center gap-2 transition-colors"
-                >
-                  Our Story <ArrowRight className="w-4 h-4" />
-                </Link>
                 <button
                   onClick={close}
-                  className="bg-white/10 text-white border border-white/20 px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/20 transition-colors"
+                  className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-[#12ccf7]/90 flex items-center gap-2 transition-colors"
                 >
                   Explore
                 </button>
