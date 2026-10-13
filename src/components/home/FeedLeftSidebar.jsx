@@ -29,14 +29,14 @@ export default function FeedLeftSidebar({ user, profile }) {
   return (
     <aside className="space-y-4">
       {/* Profile card */}
-      <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
-        <div className="h-20 relative overflow-hidden">
+      <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
+        <div className="h-24 relative overflow-hidden">
           <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/40" />
         </div>
         <div className="px-4 pb-4">
-          <div className="-mt-10 mb-2">
-            <div className="w-20 h-20 rounded-full bg-white p-1">
+          <div className="flex justify-center -mt-12 mb-3">
+            <div className="w-20 h-20 rounded-full ring-4 ring-white bg-white overflow-hidden shadow-sm">
               {headshot ? (
                 <img src={headshot} alt={name} className="w-full h-full rounded-full object-cover object-top" />
               ) : (
@@ -46,16 +46,18 @@ export default function FeedLeftSidebar({ user, profile }) {
               )}
             </div>
           </div>
-          <Link to="/CandidateProfile" className="font-bold text-sm hover:text-[#144fd9]">{name}</Link>
-          {headline && <p className="text-xs text-black/55 mt-0.5 leading-snug">{headline}</p>}
-          {location && <p className="text-[11px] text-black/35 mt-1">{location}</p>}
+          <div className="text-center">
+            <Link to="/CandidateProfile" className="font-bold text-sm hover:text-[#144fd9] block">{name}</Link>
+            {headline && <p className="text-xs text-black/55 mt-1 leading-snug">{headline}</p>}
+            {location && <p className="text-[11px] text-black/35 mt-0.5">{location}</p>}
+          </div>
         </div>
-        <div className="border-t border-black/5 px-4 py-3 grid grid-cols-3 gap-2 text-center">
+        <div className="border-t border-black/5 px-4 py-3.5 grid grid-cols-3 gap-2 text-center">
           <Stat label="Views" value={views} icon={Eye} />
           <Stat label="Posts" value={posts} icon={FileText} />
           <Stat label="Network" value={connections} icon={Users} />
         </div>
-        <Link to="/MemberProfileEdit" className="block border-t border-black/5 px-4 py-2.5 text-[11px] text-black/45 hover:bg-black/5 hover:text-black transition-colors">
+        <Link to="/MemberProfileEdit" className="block border-t border-black/5 px-4 py-3 text-[11px] text-black/45 hover:bg-black/5 hover:text-black transition-colors">
           View &amp; edit profile
         </Link>
       </div>
