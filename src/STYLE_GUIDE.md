@@ -6,6 +6,19 @@
 
 ---
 
+## Imagery Policy: No AI-Generated Images
+
+No AI-generated images may appear anywhere on the site. All imagery — hero photos, banners, avatars, share cards, illustrations, placeholders — must come from one of:
+
+- Real stock photography (Unsplash, etc.)
+- A user-uploaded file
+- An organization-provided logo / photo / video
+- An original in-app asset (SVG, CSS, base64 icon)
+
+Empty states and default avatars use a plain silhouette, initials block, or neutral lucide icon — never an AI-generated face or scene. The `generateImage` functions in the share-card components are html2canvas DOM snapshots, not AI, and are allowed. When a feature needs a new image, choose a real stock photo or an upload; do not use the AI image generator.
+
+---
+
 ## Design Philosophy
 
 GAIN Power's interface operates across **two visual modes** that serve different contexts:

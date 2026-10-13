@@ -13,6 +13,17 @@ Before making any meaningful code, schema, permission, identity, organization, p
 Security is part of the definition of done for every feature.
 
 
+## Imagery Policy: No AI-Generated Images
+
+**This is a hard, site-wide rule.** No AI-generated images may appear anywhere on GAINPower.app — not on pages, components, entity records, share cards, banners, emails, or placeholders.
+
+Scope:
+- Do **not** call the `GenerateImage` / `GenerateVideo` Core integrations, any text-to-image or image-to-image AI model, or any "generate image from prompt" capability to produce an asset for the site. Treat those integrations as removed from the toolkit for visual asset creation.
+- All images must come from one of these sources only: real stock photography (e.g. Unsplash), a user-uploaded file, an organization-provided logo/photo/video, or an original asset built in-app (SVG, CSS, icons).
+- Member and org avatars come from member/org records. Default/empty-state placeholders must be a plain silhouette, initials block, or neutral icon — never an AI-generated face or scene.
+- Note: the `generateImage` functions in `ContentSocialShare.jsx`, `NominationSocialShare.jsx`, and `WinnerSocialShare.jsx` use **html2canvas** to snapshot a DOM card into a PNG. That is a UI capture tool, not AI generation, and is allowed.
+- If a request asks to "generate an image" or add imagery, default to sourcing a real stock photo or an upload — do not reach for the AI image generator.
+
 ## Production-Readiness Control
 
 Before changing any P0/P1 surface, read `PRODUCTION_READINESS.md` in addition to `SECURITY_PROTOCOL.md`.
