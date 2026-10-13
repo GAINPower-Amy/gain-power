@@ -102,7 +102,7 @@ export default function Layout({ children, currentPageName }) {
     // Not authenticated — redirect to waitlist
     if (!isAuth || !user) {
       if (!isAuth && !PUBLIC_PAGES.includes(currentPageName)) {
-        window.location.href = '/waitlist';
+        window.location.href = '/Apply';
         return;
       }
       setIsCheckingProfile(false);
@@ -277,7 +277,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Right Side */}
             <div className="flex items-center gap-1.5">
               <ThemeToggle />
-              <Link to="/waitlist" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
+              <Link to="/Apply" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
                 Join
               </Link>
               <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#bffa30]/90 transition-colors shrink-0">
@@ -704,7 +704,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>
                 <Link to="/pricing" className="block text-sm text-white/50 hover:text-white">Pricing</Link>
                 <Link to="/RateSheet" className="block text-sm text-white/50 hover:text-white">Rate Sheet</Link>
-                <Link to="/waitlist" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
+                <Link to="/Apply" className="block text-sm text-white/50 hover:text-white">Join / Donate</Link>
               </div>
             </div>
           </div>

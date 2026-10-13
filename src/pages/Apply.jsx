@@ -1,4 +1,5 @@
-import React, { useState, useRef } from "react";
+import React, { useState, useRef, useEffect } from "react";
+import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound, ShieldAlert } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -6,6 +7,9 @@ import { Label } from "@/components/ui/label";
 import { useAuth } from "@/lib/AuthContext";
 import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 import TurnstileWidget from "@/components/shared/TurnstileWidget";
+import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
+import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
+import GeoBlockedScreen from "@/components/waitlist/GeoBlockedScreen";
 
 const PERKS = [
   { icon: Users, label: "People Directory", desc: "Find and connect with thousands of pro-democracy professionals" },
@@ -59,7 +63,49 @@ const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 tex
 export default function Apply() {
   const urlParams = new URLSearchParams(window.location.search);
   const refCode = urlParams.get("ref") || "";
+  const codeParam = urlParams.get("code") || "";
   const intentParam = urlParams.get("intent");
+
+  const [geoStatus, setGeoStatus] = useState("checking"); // checking | allowed | blocked
+  const [countryCode, setCountryCode] = useState("");
+
+  useEffect(() => {
+    (async () => {
+      // A stored access code skips the geo gate (named exceptions).
+      if (localStorage.getItem("gainpower_bypass_code") || codeParam || refCode) {
+        if (codeParam || refCode) localStorage.setItem("gainpower_bypass_code", codeParam || refCode);
+        setGeoStatus("allowed");
+        return;
+      }
+      // Authenticated users (members/admins) never hit the geo gate.
+      try {
+        const isAuth = await base44.auth.isAuthenticated();
+        if (isAuth) {
+          setGeoStatus("allowed");
+          return;
+        }
+      } catch {
+        // proceed to geo check if auth lookup fails
+      }
+      try {
+        // Fail open if the geo lookup is slow or unreachable (e.g. preview crawlers,
+        // restricted networks) rather than trapping the visitor behind the block screen.
+        const controller = new AbortController();
+        const timeout = setTimeout(() => controller.abort(), 3500);
+        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
+        clearTimeout(timeout);
+        const data = await res.json();
+        if (data && data.success !== false && data.country_code) {
+          setCountryCode(data.country_code);
+          setGeoStatus(["US", "RW"].includes(data.country_code) ? "allowed" : "blocked");
+        } else {
+          setGeoStatus("allowed"); // fail open if lookup returns no usable country
+        }
+      } catch {
+        setGeoStatus("allowed"); // fail open on network error or timeout
+      }
+    })();
+  }, [codeParam, refCode]);
 
   const [mode, setMode] = useState(intentParam || "choose"); // choose | code | apply | org
   const [codeInput, setCodeInput] = useState("");
@@ -182,6 +228,18 @@ export default function Apply() {
     }
   };
 
+  if (geoStatus === "checking") {
+    return (
+      <div className="min-h-screen bg-black flex items-center justify-center">
+        <div className="w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin" />
+      </div>
+    );
+  }
+
+  if (geoStatus === "blocked") {
+    return <GeoBlockedScreen countryCode={countryCode} onBypass={() => setGeoStatus("allowed")} />;
+  }
+
   // Success screens
   if (submitted) return (
     <div className="min-h-screen bg-black flex items-center justify-center px-4">
@@ -230,7 +288,38 @@ export default function Apply() {
 
   return (
     <div className="min-h-screen bg-black text-white">
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 py-16 flex flex-col lg:flex-row gap-16 items-center min-h-screen">
+      {/* Career center banner — the job board is live while the platform is built */}
+      <a
+        href="https://careercenter.gainpower.org/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="block w-full bg-[#12ccf7] text-black text-center px-4 py-2.5 text-sm font-semibold hover:bg-[#12ccf7]/90 transition-colors"
+      >
+        🛠️ We're building something new here. In the meantime, our{" "}
+        <span className="underline font-bold">Career Center is live and fully functioning</span>
+        {" "}→
+      </a>
+
+      {/* Employer + member entry — fixed top right */}
+      <div className="fixed top-12 right-4 z-50 flex items-center gap-2">
+        <a
+          href="https://careercenter.gainpower.org/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-full bg-[#bffa30] text-black text-xs font-bold hover:bg-[#bffa30]/90 transition-colors"
+        >
+          Employers: Post a Job
+        </a>
+        <Link
+          to="/login"
+          className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-white/70 text-xs font-semibold hover:bg-white/10 hover:text-white transition-colors backdrop-blur-sm"
+        >
+          Approved members: Log in
+        </Link>
+      </div>
+
+      {/* Conversion: marketing hero + join form */}
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 pt-16 pb-12 flex flex-col lg:flex-row gap-12 items-start">
 
         {/* Left: hero / value props */}
         <div className="flex-1 lg:max-w-lg">
@@ -239,12 +328,12 @@ export default function Apply() {
             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png" alt="GAIN Power" className="h-5 w-auto" />
           </div>
 
-          <p className="text-[10px] font-black tracking-[0.35em] text-[#bffa30] mb-4">PRIVATE BETA · LIMITED ACCESS</p>
+          <p className="text-[10px] font-black tracking-[0.35em] text-[#bffa30] mb-4">PRIVATE BETA · REQUEST ACCESS</p>
           <h1 className="text-4xl sm:text-5xl font-black leading-[1.05] mb-5">
-            The network<br />built for<br /><span className="text-[#bffa30]">democracy pros.</span>
+            The home for people<br />who <span className="text-[#bffa30]">defend democracy.</span>
           </h1>
           <p className="text-white/55 text-base leading-relaxed mb-10 max-w-sm">
-            GAIN Power connects progressive campaign staff, organizers, vendors, and advocates — one community to find opportunities, share knowledge, and build the movement.
+            Jobs, consultants, community, trainings, and thought leadership — all in one place built for the progressive movement. We're onboarding in waves. Get on the list.
           </p>
 
           <div className="space-y-4">
@@ -619,6 +708,21 @@ export default function Apply() {
           </div>
         </div>
       </div>
+
+      {/* Marketing: what's inside + product preview (no forms — conversion happens above) */}
+      <WaitlistFeatures />
+      <WaitlistPreview />
+
+      {/* Footer */}
+      <footer className="bg-black border-t border-white/5 py-10 px-4">
+        <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/b1266a233_WhiteSquarebackgroundFisticonforbase55.png" alt="" className="w-7 h-7 rounded-lg" />
+            <span className="text-white/40 text-sm font-semibold">GAIN Power</span>
+          </div>
+          <p className="text-white/20 text-xs">© 2026 GAIN Power. Private beta. All rights reserved.</p>
+        </div>
+      </footer>
     </div>
   );
 }

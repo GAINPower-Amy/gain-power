@@ -41,7 +41,7 @@ export default function MemberGate({ children, contentLabel = "this page" }) {
       </p>
       <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
         <Link
-          to="/waitlist"
+          to="/Apply"
           className="px-6 py-3 bg-[#12ccf7] text-black text-sm font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors"
         >
           Join GAIN Power

@@ -231,7 +231,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 ]);
 
 const PUBLIC_PATHS = new Set([
-  '/', '/waitlist', '/login', '/register',
+  '/', '/waitlist', '/apply', '/login', '/register',
   '/embed/consultants',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
@@ -283,6 +283,7 @@ const AuthenticatedApp = () => {
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
+      <Route path="/Apply" element={<Apply />} />
       <Route path="/talent-in-transition" element={<TalentTransition />} />
       <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
       <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
@@ -337,7 +338,7 @@ const AuthenticatedApp = () => {
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
       {/* Protected workflows — authentication required */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/waitlist" replace />} />}>
+      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/Apply" replace />} />}>
         {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path) && !path.startsWith("Admin")).map(([path, Page]) => (
           <Route
             key={path}
@@ -510,7 +511,7 @@ const AuthenticatedApp = () => {
             <Recommendations />
           </LayoutWrapper>
         } />
-        <Route path="/Apply" element={<Apply />} />
+
         <Route path="/GettingStarted" element={
           <LayoutWrapper currentPageName="GettingStarted">
             <GettingStarted />
