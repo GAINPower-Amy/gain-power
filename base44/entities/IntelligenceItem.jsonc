@@ -117,6 +117,10 @@
     "external_refs": {
       "type": "object",
       "description": "Optional IDs/URLs in Airtable, Base44 apps, CRM, Otter, etc."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
     }
   },
   "required": [

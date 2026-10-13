@@ -1,7 +1,12 @@
 {
   "name": "NoopTest",
   "type": "object",
-  "properties": {},
+  "properties": {
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
   "rls": {
     "create": {
       "user_condition": {

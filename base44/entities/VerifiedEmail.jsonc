@@ -66,6 +66,10 @@
       "type": "boolean",
       "default": false,
       "description": "Primary contact/login email for the canonical identity"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
     }
   },
   "required": [

@@ -58,6 +58,10 @@
     "feedback": {
       "type": "string",
       "description": "Overall feedback. Shared with the vendor only when the RFP's rubric visibility is public."
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
     }
   },
   "required": [
