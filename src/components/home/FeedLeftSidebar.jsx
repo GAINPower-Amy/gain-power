@@ -31,7 +31,7 @@ export default function FeedLeftSidebar({ user, profile }) {
       {/* Profile card */}
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
         <div className="h-20 relative overflow-hidden">
-          <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png" alt="" className="w-full h-full object-cover" />
+          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
           <div className="absolute inset-0 bg-black/40" />
         </div>
         <div className="px-4 pb-4">

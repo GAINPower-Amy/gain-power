@@ -13,25 +13,25 @@ const SLIDES = [
     title: "Make Connections",
     cta: { label: "Find People", to: "/people" },
     accent: "#12ccf7",
-    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
+    img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70",
   },
   {
     title: "Find Jobs",
     cta: { label: "Browse Jobs", to: "/jobs" },
     accent: "#bffa30",
-    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png",
+    img: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70",
   },
   {
     title: "Browse the Marketplace",
     cta: { label: "Browse Services", to: "/marketplace" },
     accent: "#eb00b0",
-    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png",
+    img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=70",
   },
   {
     title: "Browse Organizations",
     cta: { label: "Browse Directory", to: "/directory" },
     accent: "#00bf63",
-    img: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png",
+    img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70",
   },
 ];
 

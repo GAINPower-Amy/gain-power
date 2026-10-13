@@ -239,7 +239,7 @@ export default function Home() {
               {/* Find Talent & Members Card */}
               <div id="tour-talent" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
-                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#12ccf7]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
@@ -259,7 +259,7 @@ export default function Home() {
               {/* Find Jobs Card */}
               <div id="tour-jobs" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
-                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#bffa30]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
@@ -279,7 +279,7 @@ export default function Home() {
               {/* Hire Consultants Card */}
               <div id="tour-consultants" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
-                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
@@ -299,7 +299,7 @@ export default function Home() {
               {/* Browse Organizations Card */}
               <div id="tour-organizations" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
-                  <img src="https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png" alt="" className="w-full h-full object-cover" />
+                  <img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#00bf63]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">

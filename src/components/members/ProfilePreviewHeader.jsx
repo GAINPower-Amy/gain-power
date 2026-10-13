@@ -3,7 +3,7 @@ import React from "react";
 // Same cover imagery used by the public member profile view, so the edit
 // preview visually matches what visitors will see.
 const COVER_IMG =
-  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/009dafb71_generated_image.png";
+  "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70";
 
 /**
  * Read-only profile header that mirrors MemberProfileView's intro card.

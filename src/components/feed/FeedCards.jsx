@@ -5,11 +5,11 @@ import { createPageUrl } from "@/utils";
 
 // Default thematic photos when a feed record has no image of its own.
 export const DEFAULT_PHOTOS = {
-  job: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/68f6071dc_generated_image.png",
-  event: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
-  post: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3af0c2406_generated_image.png",
-  org_post: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7b9ce1cfa_generated_image.png",
-  member: "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/cd6e5a8ce_generated_image.png",
+  job: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70",
+  event: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70",
+  post: "https://images.unsplash.com/photo-1494172961521-33799ddd43a5?auto=format&fit=crop&w=1200&q=70",
+  org_post: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70",
+  member: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70",
 };
 
 export const TYPE_META = {
