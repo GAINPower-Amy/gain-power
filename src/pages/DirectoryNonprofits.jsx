@@ -24,7 +24,9 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const [search, setSearch] = useState(urlParams.get("q") || "");
   const [showResults, setShowResults] = useState(!!urlParams.get("q"));
   const [selectedOrgTypeFilter, setSelectedOrgTypeFilter] = useState(null);
-  const isLandingView = !showResults && !search;
+  // The businesses directory skips the category landing grid and shows all
+  // organizations directly with the filter sidebar.
+  const isLandingView = sector !== "business" && !showResults && !search;
 
   const handleSelectCategory = (orgType) => {
     setSelectedOrgTypeFilter(orgType);
