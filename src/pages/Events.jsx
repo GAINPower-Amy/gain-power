@@ -39,6 +39,8 @@ export default function Events() {
   const [search, setSearch] = useState("");
   const [locType, setLocType] = useState("all");
   const [stateFilter, setStateFilter] = useState("all");
+  const [dateFrom, setDateFrom] = useState("");
+  const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const stateFilterState = stateFilter !== "all" ? US_STATES.find((s) => s.code === stateFilter) : null;
 
@@ -53,6 +55,14 @@ export default function Events() {
       const q = search.toLowerCase();
       result = result.filter((e) => e.title?.toLowerCase().includes(q) || e.org_name?.toLowerCase().includes(q) || e.location?.toLowerCase().includes(q));
     }
+    if (dateFrom) {
+      const from = new Date(dateFrom + "T00:00:00");
+      result = result.filter((e) => new Date(e.start_time) >= from);
+    }
+    if (dateTo) {
+      const to = new Date(dateTo + "T23:59:59");
+      result = result.filter((e) => new Date(e.start_time) <= to);
+    }
     if (locType !== "all") result = result.filter((e) => e.event_type === locType);
     if (stateFilter !== "all") {
       const st = US_STATES.find((s) => s.code === stateFilter);
@@ -64,7 +74,7 @@ export default function Events() {
     }
     result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
     return result;
-  }, [events, search, locType, stateFilter]);
+  }, [events, search, locType, stateFilter, dateFrom, dateTo]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -129,6 +139,24 @@ export default function Events() {
                 ))}
               </SelectContent>
             </Select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">From Date</label>
+            <input
+              type="date"
+              value={dateFrom}
+              onChange={(e) => setDateFrom(e.target.value)}
+              className="mt-2 w-44 rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
+            />
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">To Date</label>
+            <input
+              type="date"
+              value={dateTo}
+              onChange={(e) => setDateTo(e.target.value)}
+              className="mt-2 w-44 rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
+            />
           </div>
         </div>
       )}
