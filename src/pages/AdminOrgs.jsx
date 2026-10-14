@@ -4,7 +4,7 @@ import { base44 } from "@/api/base44Client";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
-import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save, Check, Clock } from "lucide-react";
+import { Building2, Search, Download, AlertCircle, Trash2, Shield, ShieldCheck, Edit, X, Save, Check, Clock, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
@@ -481,6 +481,20 @@ export default function AdminOrgs() {
               <div className="bg-blue-50 p-4 rounded-xl border border-blue-100">
                 <h4 className="font-bold text-blue-900 text-sm mb-3 flex items-center gap-2"><AlertCircle className="w-4 h-4"/> Organization Details (Read-only)</h4>
                 <div className="grid grid-cols-2 gap-4 text-sm text-blue-800/80">
+                  <div className="col-span-2 flex items-center justify-between gap-3 bg-white/60 rounded-lg px-3 py-2 border border-blue-100">
+                    <div className="min-w-0">
+                      <strong className="block text-blue-900/60 text-xs uppercase mb-0.5">Organization ID</strong>
+                      <code className="text-xs text-blue-900 break-all">{selectedOrg.id}</code>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => { navigator.clipboard?.writeText(selectedOrg.id); toast.success("Organization ID copied"); }}
+                      className="shrink-0 p-1.5 rounded-md hover:bg-blue-100 text-blue-700"
+                      title="Copy ID"
+                    >
+                      <Copy className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Org Type</strong> {(selectedOrg.org_type || 'N/A').replace(/_/g, ' ')}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Legal Structure</strong> {selectedOrg.legal_structure || 'N/A'}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Location</strong> {selectedOrg.primary_location || 'N/A'}</div>
