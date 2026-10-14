@@ -6,7 +6,7 @@
 // (PrivateFileOwner) instead, so only the actual uploader can mint signed URLs.
 import type { Base44Client } from "npm:@base44/sdk@0.8.44";
 
-function isPrivateUri(value: string): boolean {
+export function isPrivateUri(value: string): boolean {
   const u = String(value || "").trim();
   return u.startsWith("private/") || u.includes("mp/private/");
 }

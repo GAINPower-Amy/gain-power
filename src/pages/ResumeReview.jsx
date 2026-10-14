@@ -49,7 +49,11 @@ export default function ResumeReview() {
       const uploadRes = await base44.integrations.Core.UploadPrivateFile({ file });
       if (!uploadRes || !uploadRes.file_uri) throw new Error("Upload failed");
 
-      // 2. Call our backend function
+      // 2. Record ownership in the private-file ledger so the analysis
+      // function is authorized to mint a signed URL for this upload.
+      await base44.functions.invoke("registerPrivateUpload", { file_uri: uploadRes.file_uri });
+
+      // 3. Call our analysis function
       setUploading(false);
       setAnalyzing(true);
       

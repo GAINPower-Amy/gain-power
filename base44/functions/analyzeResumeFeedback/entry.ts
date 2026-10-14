@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
-import { callerOwnsPrivateFile } from '../../shared/fileOwnership.ts';
+import { callerOwnsPrivateFile, isPrivateUri } from '../../shared/fileOwnership.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -12,7 +12,7 @@ Deno.serve(async (req) => {
         const payload = await req.json();
         const { file_uri, goals = [], interests = [] } = payload;
         
-        if (!file_uri || !file_uri.startsWith("private/")) {
+        if (!file_uri || !isPrivateUri(file_uri)) {
             return Response.json({ error: 'A private resume file is required' }, { status: 400 });
         }
 
