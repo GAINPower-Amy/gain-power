@@ -36,9 +36,9 @@ export default function FeedLeftSidebar({ user, profile }) {
         </div>
         <div className="px-4 pb-4">
           <div className="flex justify-center -mt-12 mb-3">
-            <div className="w-20 h-20 rounded-full ring-4 ring-white bg-white overflow-hidden shadow-sm">
+            <div className="w-20 h-20 rounded-full ring-4 ring-white bg-black/5 overflow-hidden shadow-sm">
               {headshot ? (
-                <img src={headshot} alt={name} className="w-full h-full rounded-full object-cover object-top" />
+                <img src={headshot} alt={name} className="w-full h-full rounded-full object-contain" />
               ) : (
                 <div className="w-full h-full rounded-full bg-black/5 flex items-center justify-center text-lg font-bold text-black/40">
                   {name?.[0]}
