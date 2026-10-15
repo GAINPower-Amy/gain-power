@@ -58,10 +58,23 @@ Deno.serve(async req => {
       user_email: valid.email, title, description, source: "form",
     }, "-created_date", 5);
     if (prior.some(row => Date.now() - new Date(row.created_date).getTime() < 24 * 60 * 60 * 1000)) return reply({ success: true });
+    // Best-effort: link the submission to an existing member profile by email so
+    // admins reviewing the queue can open the submitter's profile directly. The
+    // link is a convenience only; the self-reported email is not ownership proof.
+    let member_profile_id: string | undefined;
+    let member_profile_slug: string | undefined;
+    try {
+      const profiles = await base44.asServiceRole.entities.MemberProfile.filter(
+        { user_email: valid.email }, "-created_date", 5,
+      );
+      const match = (profiles as any[]).find(p => p && p.slug);
+      if (match) { member_profile_id = match.id; member_profile_slug = match.slug; }
+    } catch { /* link is best-effort; never block the submission */ }
     await base44.asServiceRole.entities.SiteFeedback.create({
       user_email: valid.email, user_name: valid.name, feedback_type: valid.intent === "correction" ? "bug" : "general",
       category: "resources", title, description, page_url: "/talent-in-transition",
       status: "new", source: "form",
+      member_profile_id, member_profile_slug,
     });
     return reply({ success: true });
   } catch {

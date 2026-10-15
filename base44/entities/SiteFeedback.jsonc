@@ -84,6 +84,14 @@
         "form"
       ],
       "default": "widget"
+    },
+    "member_profile_id": {
+      "type": "string",
+      "description": "MemberProfile id linked to the submitter by email, when one exists. Admin convenience link only; self-reported email is not ownership proof."
+    },
+    "member_profile_slug": {
+      "type": "string",
+      "description": "MemberProfile slug for a one-click link from the admin review queue to the submitter's public profile."
     }
   },
   "required": [
