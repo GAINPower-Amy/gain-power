@@ -1,11 +1,11 @@
 // GAINiverse shared Terms of Use — canonical source: GAINiverse Websites Content for
 // Compliance and Security project, legal/terms-of-use.md. Edit there first, then sync here.
-export const TERMS_EFFECTIVE_DATE = "[DATE]";
+export const TERMS_EFFECTIVE_DATE = "October 15, 2026";
 
 export const termsOfUse = `
 ## 1. Who we are and what these Terms cover
 
-These Terms of Use ("Terms") govern your use of the websites, web applications, tools, toolkits, trainings, newsletters and other online services (the "Services") operated by GAIN Power, LLC ("GAIN Power") or Global GAIN, [Inc.] ("Global GAIN"), together with their projects, including GAINpower.org, GlobalGAIN.org, and any site that links to these Terms.
+These Terms of Use ("Terms") govern your use of the websites, web applications, tools, toolkits, trainings, newsletters and other online services (the "Services") operated by GAIN Power, LLC ("GAIN Power") or Global GAIN ("Global GAIN"), together with their projects, including GAINpower.org, GlobalGAIN.org, and any site that links to these Terms.
 
 The "Operator" of a Service is the organization named in that Service's footer or "About" page. "We," "us" and "our" mean the Operator. GAIN Power and Global GAIN are separate organizations; each is responsible only for the Services it operates.
 
@@ -13,11 +13,11 @@ By using a Service, you agree to these Terms and to our [Privacy Policy](/privac
 
 ## 2. Eligibility
 
-You must be at least [16] years old to create an account, apply for opportunities or submit content, and at least 18 (or the age of majority where you live) to make a payment or donation. The Services are not directed to children under 13.
+You must be at least 16 years old to create an account, apply for opportunities or submit content, and at least 18 (or the age of majority where you live) to make a payment or donation. The Services are not directed to children under 13.
 
 ## 3. Accounts
 
-You are responsible for the accuracy of the information you provide, for keeping your login credentials confidential, and for all activity under your account. Tell us promptly at [support@gainpower.org] if you believe your account has been compromised. We may suspend or close accounts that violate these Terms.
+You are responsible for the accuracy of the information you provide, for keeping your login credentials confidential, and for all activity under your account. Tell us promptly at amy@gainpower.org if you believe your account has been compromised. We may suspend or close accounts that violate these Terms.
 
 ## 4. Acceptable use
 
@@ -41,7 +41,7 @@ You confirm that you have the right to submit Your Content and that it does not 
 
 The Services, including text, curricula, trainings, toolkits, templates, graphics, logos, software and the names GAIN Power, Global GAIN, GAINiverse and Democracy University, are owned by the Operator or its licensors and protected by intellectual property laws.
 
-Unless a specific resource says otherwise, you may view, download and use our toolkits and templates for your own personal, educational, campaign or nonprofit work. You may not resell them, republish them as your own, or remove attribution. Ask us at [info@gainpower.org] for other permissions.
+Unless a specific resource says otherwise, you may view, download and use our toolkits and templates for your own personal, educational, campaign or nonprofit work. You may not resell them, republish them as your own, or remove attribution. Ask us at amy@gainpower.org for other permissions.
 
 ## 7. Jobs, career services and opportunities
 
@@ -57,7 +57,7 @@ Payments are processed by third-party processors subject to their own terms. Pri
 
 - **Global GAIN** is a 501(c)(3) organization. Donations to Global GAIN are tax-deductible to the extent permitted by law, and we will provide a receipt.
 - **GAIN Power** is a limited liability company. Payments to GAIN Power are not tax-deductible as charitable contributions.
-- Donations are generally non-refundable. For paid trainings, events or memberships, the refund terms shown at purchase apply; otherwise contact us within [14] days and we will consider requests in good faith.
+- Donations are generally non-refundable. For paid trainings, events or memberships, the refund terms shown at purchase apply; otherwise contact us within 14 days and we will consider requests in good faith.
 - Recurring payments continue until you cancel through your account or by contacting us.
 
 ## 10. Communications
@@ -90,7 +90,7 @@ You may stop using the Services at any time and may delete your account. We may 
 
 ## 17. Governing law and disputes
 
-These Terms are governed by the laws of the Commonwealth of Massachusetts, without regard to its conflict-of-laws rules. Any dispute will be brought exclusively in the state or federal courts located in [Middlesex / Suffolk] County, Massachusetts, and you and the Operator consent to their jurisdiction. Before filing a claim, you agree to contact us at [legal@gainpower.org] and try to resolve the dispute informally for at least 30 days.
+These Terms are governed by the laws of the Commonwealth of Massachusetts, without regard to its conflict-of-laws rules. Any dispute will be brought exclusively in the state or federal courts located in Middlesex County, Massachusetts, and you and the Operator consent to their jurisdiction. Before filing a claim, you agree to contact us at amy@gainpower.org and try to resolve the dispute informally for at least 30 days.
 
 ## 18. Changes to these Terms
 
@@ -102,9 +102,9 @@ If any part of these Terms is unenforceable, the rest stays in effect. Our failu
 
 ## 20. Contact
 
-GAIN Power, LLC · [MAILING ADDRESS] · [legal@gainpower.org]
+GAIN Power, LLC · mailing address available on request · amy@gainpower.org
 
-Global GAIN · [MAILING ADDRESS] · [info@globalgain.org]
+Global GAIN · mailing address available on request · amy@gainpower.org
 
 ---
 

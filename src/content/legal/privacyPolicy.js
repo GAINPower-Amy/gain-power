@@ -1,11 +1,11 @@
 // GAINiverse shared Privacy Policy — canonical source: GAINiverse Websites Content for
 // Compliance and Security project, legal/privacy-policy.md. Edit there first, then sync here.
-export const PRIVACY_EFFECTIVE_DATE = "[DATE]";
+export const PRIVACY_EFFECTIVE_DATE = "October 15, 2026";
 
 export const privacyPolicy = `
 ## 1. Who we are
 
-This Privacy Policy explains how GAIN Power, LLC ("GAIN Power") and Global GAIN, [Inc.] ("Global GAIN") collect, use and share personal information through the websites, apps, tools, toolkits, trainings, newsletters and other services that link to this policy (the "Services"). The organization named in a Service's footer is the "Operator" and is responsible for the personal information collected through that Service. "We" and "us" mean the Operator.
+This Privacy Policy explains how GAIN Power, LLC ("GAIN Power") and Global GAIN ("Global GAIN") collect, use and share personal information through the websites, apps, tools, toolkits, trainings, newsletters and other services that link to this policy (the "Services"). The organization named in a Service's footer is the "Operator" and is responsible for the personal information collected through that Service. "We" and "us" mean the Operator.
 
 **The short version:** we collect what we need to run our programs, we never sell your personal information, and we never share your mobile number or opt-in consent with third parties for their marketing.
 
@@ -81,7 +81,7 @@ We use administrative, technical and physical safeguards appropriate to the info
 
 ## 11. Your choices and rights
 
-Wherever you live, you can ask us to access, correct, download or delete your personal information, or to stop using it for marketing. You can update most account information yourself. To make a request, email [privacy@gainpower.org]. We will verify your request and respond within 30 days (or sooner where the law requires). We will not discriminate against you for exercising your rights. Depending on where you live, you may have additional rights under local law, including the right to appeal our decision or complain to a data protection authority.
+Wherever you live, you can ask us to access, correct, download or delete your personal information, or to stop using it for marketing. You can update most account information yourself. To make a request, email amy@gainpower.org. We will verify your request and respond within 30 days (or sooner where the law requires). We will not discriminate against you for exercising your rights. Depending on where you live, you may have additional rights under local law, including the right to appeal our decision or complain to a data protection authority.
 
 ## 12. International users
 
@@ -101,11 +101,11 @@ We may update this policy. We will post the new version with a new effective dat
 
 ## 16. Contact us
 
-Privacy questions or requests: [privacy@gainpower.org]
+Privacy questions or requests: amy@gainpower.org
 
-GAIN Power, LLC · [MAILING ADDRESS]
+GAIN Power, LLC · mailing address available on request
 
-Global GAIN · [MAILING ADDRESS]
+Global GAIN · mailing address available on request
 
 ---
 
