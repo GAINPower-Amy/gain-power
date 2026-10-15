@@ -69,7 +69,9 @@ Deno.serve(async req => {
       );
       const match = (profiles as any[]).find(p => p && p.slug);
       if (match) { member_profile_id = match.id; member_profile_slug = match.slug; }
-    } catch { /* link is best-effort; never block the submission */ }
+    } catch { /* profile lookup failed; treat as unattached */ }
+    // This form must attach to the submitter's member profile — no orphan entries.
+    if (!member_profile_id) return reply({ error: "A GAIN Power member profile is required to submit this request." }, 400);
     await base44.asServiceRole.entities.SiteFeedback.create({
       user_email: valid.email, user_name: valid.name, feedback_type: valid.intent === "correction" ? "bug" : "general",
       category: "resources", title, description, page_url: "/talent-in-transition",
