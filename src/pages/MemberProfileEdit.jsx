@@ -797,7 +797,7 @@ export default function MemberProfileEdit() {
                   <img src={profile.cover_image} alt="Cover preview" className="w-full h-24 rounded-lg object-cover mt-2 mb-2 border border-black/10" />
                 )}
                 <Input type="file" accept="image/*" onChange={handleCoverUpload} className="mt-1" />
-                <p className="text-xs text-black/40 mt-1">Recommended: 1200×400px wide banner. Shown at the top of your public profile. Max 2MB.</p>
+                <p className="text-xs text-black/40 mt-1">Recommended: <strong>1500×500px</strong> wide banner (3:1 ratio). It's shown at the top of your public profile and dashboard card and crops to fit, so keep key details away from the far edges. JPG or PNG, max 2MB.</p>
               </div>
               <div>
                 <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
