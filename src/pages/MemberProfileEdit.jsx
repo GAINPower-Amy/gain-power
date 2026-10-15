@@ -160,6 +160,7 @@ export default function MemberProfileEdit() {
     full_name: "",
     pronouns: "",
     headshot: "",
+    cover_image: "",
     bio: "",
     video_pitch_url: "",
     democracy_involvement: "",
@@ -351,6 +352,7 @@ export default function MemberProfileEdit() {
           full_name: ep.full_name || me.full_name || "",
           pronouns: ep.pronouns || "",
           headshot: ep.headshot || "",
+          cover_image: ep.cover_image || "",
           bio: ep.bio || "",
           video_pitch_url: ep.video_pitch_url || "",
           democracy_involvement: ep.democracy_involvement || "",
@@ -441,6 +443,19 @@ export default function MemberProfileEdit() {
     if (!file) return;
     const { file_url } = await base44.integrations.Core.UploadFile({ file });
     setProfile((p) => ({ ...p, headshot: file_url }));
+  };
+
+  const handleCoverUpload = async (e) => {
+    const file = e.target.files[0];
+    if (!file) return;
+    const toastId = toast.loading("Uploading cover photo...");
+    try {
+      const { file_url } = await base44.integrations.Core.UploadFile({ file });
+      setProfile((p) => ({ ...p, cover_image: file_url }));
+      toast.success("Cover photo updated — remember to Save Changes.", { id: toastId });
+    } catch (err) {
+      toast.error("Failed to upload cover photo.", { id: toastId });
+    }
   };
 
   const handleResumeUpload = async (e) => {
@@ -775,6 +790,14 @@ export default function MemberProfileEdit() {
                 {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
                 <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
                 <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+              </div>
+              <div>
+                <Label>Cover Photo</Label>
+                {profile.cover_image && (
+                  <img src={profile.cover_image} alt="Cover preview" className="w-full h-24 rounded-lg object-cover mt-2 mb-2 border border-black/10" />
+                )}
+                <Input type="file" accept="image/*" onChange={handleCoverUpload} className="mt-1" />
+                <p className="text-xs text-black/40 mt-1">Recommended: 1200×400px wide banner. Shown at the top of your public profile. Max 2MB.</p>
               </div>
               <div>
                 <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>

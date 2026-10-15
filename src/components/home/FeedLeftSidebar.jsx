@@ -33,7 +33,7 @@ export default function FeedLeftSidebar({ user, profile }) {
         {/* Cover — hard-capped slim banner; image can never exceed this box */}
         <div className="relative h-20 max-h-20 overflow-hidden bg-slate-900">
           <img
-            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70"
+            src={profile?.cover_image || "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70"}
             alt=""
             className="block w-full h-full max-h-20 object-cover"
           />

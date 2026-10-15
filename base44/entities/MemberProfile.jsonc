@@ -85,6 +85,10 @@
     "headshot": {
       "type": "string"
     },
+    "cover_image": {
+      "type": "string",
+      "description": "Optional cover/banner image URL for the member's profile header. Stored publicly so logged-out visitors can see it."
+    },
     "resume_url": {
       "type": "string",
       "description": "Private URI to candidate's resume for 1-Click Apply",

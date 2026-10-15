@@ -32,7 +32,7 @@ export default function ProfilePreviewHeader({ profile = {} }) {
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative mb-6 shadow-sm">
       {/* Cover */}
       <div className="h-28 sm:h-36 bg-black relative">
-        <img src={COVER_IMG} alt="" className="w-full h-full object-cover" />
+        <img src={profile.cover_image || COVER_IMG} alt="" className="w-full h-full object-cover" />
         <div className="absolute inset-0 bg-black/10" />
         <div className="absolute top-3 right-3 bg-black/70 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">
           Editing · Live Preview

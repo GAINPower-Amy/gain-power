@@ -299,7 +299,7 @@ export default function MemberProfileView() {
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative mb-6">
             {/* Cover Image */}
             <div className="h-32 sm:h-40 bg-black relative">
-              <img src="https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70" alt="Cover" className="w-full h-full object-cover" />
+              <img src={profile.cover_image || "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70"} alt="Cover" className="w-full h-full object-cover" />
             </div>
             
             <div className="px-6 pb-6 relative">
