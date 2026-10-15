@@ -8,6 +8,7 @@ import AIWritingHelper from "../components/shared/AIWritingHelper";
 import TrainingEditor from "../components/members/TrainingEditor";
 import WorkHistoryEditor from "../components/members/WorkHistoryEditor";
 import ProfilePreviewHeader from "../components/members/ProfilePreviewHeader";
+import ImageUploadField from "@/components/shared/ImageUploadField";
 import { Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -438,26 +439,6 @@ export default function MemberProfileEdit() {
     return () => { if (slugDebounceRef.current) clearTimeout(slugDebounceRef.current); };
   }, [profile.slug, existingProfile]);
 
-  const handleHeadshotUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const { file_url } = await base44.integrations.Core.UploadFile({ file });
-    setProfile((p) => ({ ...p, headshot: file_url }));
-  };
-
-  const handleCoverUpload = async (e) => {
-    const file = e.target.files[0];
-    if (!file) return;
-    const toastId = toast.loading("Uploading cover photo...");
-    try {
-      const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      setProfile((p) => ({ ...p, cover_image: file_url }));
-      toast.success("Cover photo updated — remember to Save Changes.", { id: toastId });
-    } catch (err) {
-      toast.error("Failed to upload cover photo.", { id: toastId });
-    }
-  };
-
   const handleResumeUpload = async (e) => {
     const file = e.target.files[0];
     if (!file) return;
@@ -786,18 +767,24 @@ export default function MemberProfileEdit() {
                 </div>
               </div>
               <div>
-                <Label>Headshot</Label>
-                {profile.headshot && <img src={profile.headshot} className="w-16 h-16 rounded-full object-cover mt-2 mb-2" />}
-                <Input type="file" accept="image/*" onChange={handleHeadshotUpload} className="mt-1" />
-                <p className="text-xs text-black/40 mt-1">Recommended: 400×400px square. Max 2MB.</p>
+                <ImageUploadField
+                  label="Headshot"
+                  value={profile.headshot}
+                  onChange={(url) => setProfile((p) => ({ ...p, headshot: url }))}
+                  previewClassName="w-20 h-20 rounded-full object-cover"
+                  emptyClassName="w-20 h-20 rounded-full"
+                  helper={<>Recommended: 400×400px square. Max 2MB. You can drag &amp; drop or copy/paste an image too.</>}
+                />
               </div>
               <div>
-                <Label>Cover Photo</Label>
-                {profile.cover_image && (
-                  <img src={profile.cover_image} alt="Cover preview" className="w-full h-24 rounded-lg object-cover mt-2 mb-2 border border-black/10" />
-                )}
-                <Input type="file" accept="image/*" onChange={handleCoverUpload} className="mt-1" />
-                <p className="text-xs text-black/40 mt-1">Recommended: <strong>1500×500px</strong> wide banner (3:1 ratio). It's shown at the top of your public profile and dashboard card and crops to fit, so keep key details away from the far edges. JPG or PNG, max 2MB.</p>
+                <ImageUploadField
+                  label="Cover Photo"
+                  value={profile.cover_image}
+                  onChange={(url) => setProfile((p) => ({ ...p, cover_image: url }))}
+                  previewClassName="w-full h-24 rounded-lg object-cover"
+                  emptyClassName="w-full h-24 rounded-lg"
+                  helper={<>Recommended: <strong>1500×500px</strong> wide banner (3:1 ratio). Shown at the top of your public profile and dashboard card, and crops to fit, so keep key details away from the far edges. JPG or PNG, max 2MB. You can drag &amp; drop or copy/paste an image too.</>}
+                />
               </div>
               <div>
                 <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
