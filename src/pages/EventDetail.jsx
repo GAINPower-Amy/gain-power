@@ -140,7 +140,7 @@ export default function EventDetail() {
       `DTSTART:${fmt(event.start_datetime)}`,
       event.end_datetime ? `DTEND:${fmt(event.end_datetime)}` : '',
       event.location_text ? `LOCATION:${event.location_text}` : '',
-      event.virtual_link ? `URL:${event.virtual_link}` : event.registration_link ? `URL:${event.registration_link}` : '',
+      event.virtual_link ? `URL:${event.virtual_link}` : event.registration_url ? `URL:${event.registration_url}` : '',
       event.description ? `DESCRIPTION:${event.description.replace(/\n/g, '\\n').replace(/[#*>`]/g, '').slice(0, 500)}` : '',
       'END:VEVENT', 'END:VCALENDAR',
     ].filter(Boolean).join('\r\n');
@@ -259,22 +259,23 @@ export default function EventDetail() {
       )}
 
       <div className="flex gap-3 mt-4 flex-wrap">
-        {event.registration_link && (
-          <a href={event.registration_link} target="_blank" rel="noopener noreferrer">
+        {event.registration_url ? (
+          <a href={event.registration_url} target="_blank" rel="noopener noreferrer">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
-              <ExternalLink className="w-4 h-4 mr-2" /> Register
+              <ExternalLink className="w-4 h-4 mr-2" /> Register on partner site
             </Button>
           </a>
-        )}
-        {!existingRsvp && (
-          <Button
-            variant="default"
-            className="rounded-full bg-[#144fd9] hover:bg-[#144fd9]/90"
-            onClick={() => handleRsvp("going")}
-            disabled={ticketTypes.length > 0 && !selectedTicketTypeId}
-          >
-            <Ticket className="w-4 h-4 mr-1" /> Register / RSVP {goingCount > 0 && `(${goingCount})`}
-          </Button>
+        ) : (
+          !existingRsvp && (
+            <Button
+              variant="default"
+              className="rounded-full bg-[#144fd9] hover:bg-[#144fd9]/90"
+              onClick={() => handleRsvp("going")}
+              disabled={ticketTypes.length > 0 && !selectedTicketTypeId}
+            >
+              <Ticket className="w-4 h-4 mr-1" /> Register / RSVP {goingCount > 0 && `(${goingCount})`}
+            </Button>
+          )
         )}
         {!existingRsvp && (
           <Button variant={rsvpStatus === "interested" ? "default" : "outline"} className="rounded-full" onClick={() => handleRsvp("interested")}>
