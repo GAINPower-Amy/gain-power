@@ -30,15 +30,21 @@ export default function FeedLeftSidebar({ user, profile }) {
     <aside className="space-y-4">
       {/* Profile card */}
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
-        <div className="h-24 relative overflow-hidden">
-          <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
+        {/* Cover — hard-capped slim banner; image can never exceed this box */}
+        <div className="relative h-20 max-h-20 overflow-hidden bg-slate-900">
+          <img
+            src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70"
+            alt=""
+            className="block w-full h-full max-h-20 object-cover"
+          />
           <div className="absolute inset-0 bg-black/40" />
         </div>
-        <div className="px-4 pb-4">
-          <div className="flex justify-center -mt-12 mb-3">
-            <div className="w-20 h-20 rounded-full ring-4 ring-white bg-black/5 overflow-hidden shadow-sm">
+        {/* Identity — sits below the cover; headshot straddles only its bottom edge */}
+        <div className="px-4 pb-4 pt-6 relative">
+          <div className="flex justify-center -mt-12 mb-2 relative z-10">
+            <div className="w-20 h-20 rounded-full ring-4 ring-white bg-black/5 overflow-hidden shadow-sm shrink-0">
               {headshot ? (
-                <img src={headshot} alt={name} className="w-full h-full rounded-full object-contain" />
+                <img src={headshot} alt={name} className="block w-full h-full object-cover" />
               ) : (
                 <div className="w-full h-full rounded-full bg-black/5 flex items-center justify-center text-lg font-bold text-black/40">
                   {name?.[0]}
