@@ -42,6 +42,7 @@ export default function Events() {
   const [dateFrom, setDateFrom] = useState("");
   const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
+  const [hostFilter, setHostFilter] = useState("all");
   const stateFilterState = stateFilter !== "all" ? US_STATES.find((s) => s.code === stateFilter) : null;
 
   const { data: events = [], isLoading } = useQuery({
@@ -71,6 +72,16 @@ export default function Events() {
     [orgs]
   );
 
+  // Distinct host organizations that actually have events, for the Host filter.
+  const hostOptions = useMemo(() => {
+    const linked = orgs
+      .filter((o) => o.org_name)
+      .map((o) => ({ id: o.id, name: o.org_name }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+    const hasUnlinked = events.some((e) => !e.org_id);
+    return [...linked, ...(hasUnlinked ? [{ id: "gain_power", name: "GAIN Power" }] : [])];
+  }, [orgs, events]);
+
   const filtered = useMemo(() => {
     let result = [...events];
     if (search) {
@@ -86,6 +97,11 @@ export default function Events() {
       result = result.filter((e) => new Date(e.start_time) <= to);
     }
     if (locType !== "all") result = result.filter((e) => e.event_type === locType);
+    if (hostFilter !== "all") {
+      result = hostFilter === "gain_power"
+        ? result.filter((e) => !e.org_id)
+        : result.filter((e) => e.org_id === hostFilter);
+    }
     if (stateFilter !== "all") {
       const st = US_STATES.find((s) => s.code === stateFilter);
       const needles = st ? [st.code.toLowerCase(), st.name.toLowerCase()] : [];
@@ -96,7 +112,7 @@ export default function Events() {
     }
     result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
     return result;
-  }, [events, search, locType, stateFilter, dateFrom, dateTo]);
+  }, [events, search, locType, stateFilter, dateFrom, dateTo, hostFilter]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -147,6 +163,18 @@ export default function Events() {
                 <SelectItem value="virtual">Virtual</SelectItem>
                 <SelectItem value="in_person">In-Person</SelectItem>
                 <SelectItem value="hybrid">Hybrid</SelectItem>
+              </SelectContent>
+            </Select>
+          </div>
+          <div>
+            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Host</label>
+            <Select value={hostFilter} onValueChange={setHostFilter}>
+              <SelectTrigger className="mt-2 w-48 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+              <SelectContent>
+                <SelectItem value="all">All hosts</SelectItem>
+                {hostOptions.map((h) => (
+                  <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>
+                ))}
               </SelectContent>
             </Select>
           </div>
