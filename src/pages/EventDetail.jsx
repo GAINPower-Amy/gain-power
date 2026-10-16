@@ -5,7 +5,7 @@ import { useQuery } from "@tanstack/react-query";
 import { Link, useParams } from "react-router-dom";
 import { createPageUrl } from "../utils";
 import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download } from "lucide-react";
-import AttendeeList from "../components/events/AttendeeList";
+
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import ReactMarkdown from "react-markdown";
@@ -300,7 +300,6 @@ export default function EventDetail() {
         </div>
       )}
 
-      <AttendeeList eventId={eventId} user={user} isOrganizer={isOrganizer} />
     </div>
   );
 }
