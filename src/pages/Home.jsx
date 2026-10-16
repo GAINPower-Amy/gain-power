@@ -138,7 +138,7 @@ export default function Home() {
   if (isAuth) {
     return (
       <div className="bg-[#f4f2ee] min-h-screen">
-        <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
+        <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
         {showOnboarding && (
           <OnboardingWizard
             user={onboardingUser}
@@ -154,7 +154,7 @@ export default function Home() {
   return (
     <div className="bg-white min-h-screen">
       <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />
-      <PageMeta title="GAIN Power | Organize. Mobilize. Win." />
+      <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
 
       {/* Onboarding Wizard */}
       {showOnboarding && (
@@ -203,7 +203,7 @@ export default function Home() {
               </h1>
               
               <p className="text-lg text-white/80 leading-relaxed mb-8 font-medium">
-                GAIN Power connects progressive campaign staff, organizers, nonprofit leaders, and activists — one community to find opportunities, share knowledge, and build the movement.
+                <strong className="text-white">Our mission:</strong> to power the people who power democracy. GAIN Power connects progressive campaign staff, organizers, nonprofit leaders, and activists — one community to find opportunities, share knowledge, and build the movement.
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
@@ -216,6 +216,9 @@ export default function Home() {
                 <Link to="/Apply?intent=org" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
                   Create Organization Page
                 </Link>
+                <a href="https://gainpower.substack.com" target="_blank" rel="noopener noreferrer" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-white/90 transition-colors">
+                  Get the Newsletter
+                </a>
               </div>
               
               <form id="tour-search" onSubmit={handleSearch} className="flex items-center max-w-xl bg-[#1a1a1a]/80 backdrop-blur-md border border-white/10 rounded-full p-2">

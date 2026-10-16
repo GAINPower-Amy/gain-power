@@ -195,7 +195,7 @@ export default function Layout({ children, currentPageName }) {
 
   return (
     <div className="w-full min-w-0 min-h-screen bg-white text-black font-sans">
-      <PageMeta title={currentPageName} />
+      {currentPageName !== "Home" && <PageMeta title={currentPageName} />}
       <style>{`
         @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
         :root {
@@ -282,7 +282,7 @@ export default function Layout({ children, currentPageName }) {
               <Link to="/Apply" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
                 Join
               </Link>
-              <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#bffa30]/90 transition-colors shrink-0">
+              <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center px-3 py-1.5 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#bffa30]/90 transition-colors shrink-0">
                 Donate
               </a>
               {isAuth && <NotificationBell user={user} />}
