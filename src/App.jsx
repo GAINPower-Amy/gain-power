@@ -55,7 +55,6 @@ import AdminMembers from './pages/AdminMembers';
 import AdminOrgs from './pages/AdminOrgs';
 import AdminOrgEnricher from './pages/AdminOrgEnricher';
 import Referral from './pages/Referral';
-import JobProducts from './pages/JobProducts';
 import AdminJobProducts from './pages/AdminJobProducts';
 import CheckoutPage from './pages/CheckoutPage';
 import CheckoutSuccess from './pages/CheckoutSuccess';
@@ -555,11 +554,6 @@ const AuthenticatedApp = () => {
         <Route path="/Referral" element={
           <LayoutWrapper currentPageName="Referral">
             <Referral />
-          </LayoutWrapper>
-        } />
-        <Route path="/JobProducts" element={
-          <LayoutWrapper currentPageName="JobProducts">
-            <JobProducts />
           </LayoutWrapper>
         } />
         <Route path="/AdminJobProducts" element={

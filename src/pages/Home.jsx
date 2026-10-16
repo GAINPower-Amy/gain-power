@@ -210,9 +210,9 @@ export default function Home() {
                 <Link to="/Apply" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#bffa30]/90 transition-colors">
                   Join GAIN Power
                 </Link>
-                <Link to="/JobProducts" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
+                <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Post a Job
-                </Link>
+                </a>
                 <Link to="/Apply?intent=org" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
                   Create Organization Page
                 </Link>
@@ -489,9 +489,9 @@ export default function Home() {
             </div>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/JobProducts" className="bg-black text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-black/80 transition-colors">
+            <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="bg-black text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-black/80 transition-colors">
               Post a Job
-            </Link>
+            </a>
             <Link to="/WhyListYourOrg" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/90 transition-colors">
               Learn More
             </Link>

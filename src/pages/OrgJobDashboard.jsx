@@ -194,7 +194,7 @@ export default function OrgJobDashboard() {
             <p className="text-3xl font-bold">{credits}</p>
             {credits === 0 && (
               <button
-                onClick={() => navigate(`/JobProducts?org_id=${orgId}`)}
+                onClick={() => window.location.href = "https://careercenter.gainpower.org/"}
                 className="text-xs text-red-600 font-semibold hover:underline mb-1"
               >
                 Buy more →
@@ -222,7 +222,7 @@ export default function OrgJobDashboard() {
             <p className="text-sm font-semibold text-amber-800">You're out of job post credits</p>
             <p className="text-xs text-amber-700 mt-0.5">Purchase credits to publish new job listings on GAIN Power.</p>
           </div>
-          <Button size="sm" onClick={() => navigate(`/JobProducts?org_id=${orgId}`)} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
+          <Button size="sm" onClick={() => window.location.href = "https://careercenter.gainpower.org/"} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
             Buy Credits
           </Button>
         </div>

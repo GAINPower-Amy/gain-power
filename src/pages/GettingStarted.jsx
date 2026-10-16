@@ -9,16 +9,21 @@ import {
   Users, BookOpen, Calendar, Store, UserPlus, ShieldCheck, Sparkles
 } from "lucide-react";
 
-const ActionCard = ({ icon: Icon, title, description, to, color = "#12ccf7" }) => (
-  <Link to={to} className="group border-2 border-black rounded-2xl p-5 bg-white shadow-[4px_4px_0_#000] hover:-translate-y-0.5 transition-transform">
-    <div className="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center mb-4" style={{ backgroundColor: color }}>
-      <Icon className="w-5 h-5" />
-    </div>
-    <h3 className="font-black text-base">{title}</h3>
-    <p className="text-xs text-black/55 mt-1 leading-relaxed">{description}</p>
-    <span className="inline-flex items-center gap-1 text-xs font-bold mt-4 group-hover:gap-2 transition-all">Go <ArrowRight className="w-3 h-3" /></span>
-  </Link>
-);
+const ActionCard = ({ icon: Icon, title, description, to, color = "#12ccf7" }) => {
+  const isExternal = /^https?:\/\//i.test(to || "");
+  const Wrapper = isExternal ? "a" : Link;
+  const wrapperProps = isExternal ? { href: to, target: "_blank", rel: "noopener noreferrer" } : { to };
+  return (
+    <Wrapper {...wrapperProps} className="group border-2 border-black rounded-2xl p-5 bg-white shadow-[4px_4px_0_#000] hover:-translate-y-0.5 transition-transform">
+      <div className="w-10 h-10 rounded-xl border-2 border-black flex items-center justify-center mb-4" style={{ backgroundColor: color }}>
+        <Icon className="w-5 h-5" />
+      </div>
+      <h3 className="font-black text-base">{title}</h3>
+      <p className="text-xs text-black/55 mt-1 leading-relaxed">{description}</p>
+      <span className="inline-flex items-center gap-1 text-xs font-bold mt-4 group-hover:gap-2 transition-all">Go <ArrowRight className="w-3 h-3" /></span>
+    </Wrapper>
+  );
+};
 
 export default function GettingStarted() {
   const { user, gainAccount, isLoadingAuth, checkAppState } = useAuth();
@@ -147,7 +152,7 @@ export default function GettingStarted() {
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
             <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#eb00b0" />
             <ActionCard icon={UserPlus} title="Build your team" description="Connect team members and manage organization permissions separately from public staff roles." to="/OrgDashboard" color="#12ccf7" />
-            <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="/JobProducts" color="#bffa30" />
+            <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="https://careercenter.gainpower.org/" color="#bffa30" />
             <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/ServicesHub" color="#ffaffc" />
           </div>
         </section>

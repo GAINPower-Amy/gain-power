@@ -259,7 +259,7 @@ export default function CheckoutPage() {
         const orgId = searchParams.get('org_id');
 
         if (!productId || !orgId) {
-          navigate('/JobProducts');
+          window.location.href = "https://careercenter.gainpower.org/";
           return;
         }
 
@@ -269,7 +269,7 @@ export default function CheckoutPage() {
         ]);
 
         if (!products[0] || !orgs[0]) {
-          navigate('/JobProducts');
+          window.location.href = "https://careercenter.gainpower.org/";
           return;
         }
 

@@ -492,11 +492,11 @@ export default function DirectoryConsultants() {
               <h3 className="font-semibold text-sm text-slate-900">Is your organization also hiring?</h3>
               <p className="text-xs text-slate-500 mt-1">Reach thousands of progressive professionals by posting your open roles on our job board.</p>
             </div>
-            <Link to={createPageUrl("JobProducts")} className="shrink-0">
+            <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="shrink-0">
               <Button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
                 Post a Job
               </Button>
-            </Link>
+            </a>
           </div>
 
           {isLoading ? (

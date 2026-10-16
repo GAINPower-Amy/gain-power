@@ -383,11 +383,11 @@ export default function Jobs() {
           >
             <Bell className="w-4 h-4" /> Create Job Alert
           </Button>
-          <Link to="/JobProducts">
+          <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer">
             <Button className="gap-2 bg-[#bffa30] text-black hover:bg-[#bffa30]/90 font-bold uppercase tracking-wider border-0">
               <Briefcase className="w-4 h-4" /> Post a Job
             </Button>
-          </Link>
+          </a>
         </div>
       </div>
 

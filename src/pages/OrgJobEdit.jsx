@@ -564,7 +564,7 @@ export default function OrgJobEdit() {
                         <p className="text-sm font-semibold text-amber-800">No job post credits remaining</p>
                         <p className="text-xs text-amber-700 mt-0.5">You can save as draft and purchase credits to publish later.</p>
                       </div>
-                      <Button size="sm" onClick={() => window.location.href = `/JobProducts?org_id=${orgId}`} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">Buy Credits</Button>
+                      <Button size="sm" onClick={() => window.location.href = "https://careercenter.gainpower.org/"} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">Buy Credits</Button>
                     </div>
                   )}
 
