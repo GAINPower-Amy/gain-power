@@ -31,7 +31,7 @@ export default function PostReactions({ postId, postType, currentUser, currentUs
 
   const toggle = useMutation({
     mutationFn: async (type) => {
-      if (!currentUser) return;
+      if (!currentUser) { base44.auth.redirectToLogin(); return; }
       if (myReaction) {
         if (myReaction.reaction_type === type) {
           await base44.entities.PostReaction.delete(myReaction.id);
@@ -67,8 +67,8 @@ export default function PostReactions({ postId, postType, currentUser, currentUs
         return (
           <button
             key={type}
-            onClick={() => currentUser && toggle.mutate(type)}
-            disabled={!currentUser || toggle.isPending}
+            onClick={() => { if (!currentUser) return base44.auth.redirectToLogin(); toggle.mutate(type); }}
+            disabled={toggle.isPending}
             title={names || `Be the first to ${label.toLowerCase()}`}
             className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-medium transition-all disabled:opacity-50 ${
               active ? activeClass : "border-black/10 text-black/50 hover:bg-black/5"

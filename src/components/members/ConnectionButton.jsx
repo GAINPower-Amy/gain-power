@@ -74,6 +74,15 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
   const isSender = connection?.requester_email === currentUser?.email;
   const isReceiver = connection?.recipient_email === currentUser?.email;
 
+  // Visitors (not signed in) see the Connect button, but clicking sends them to login.
+  if (!currentUser) {
+    return (
+      <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => base44.auth.redirectToLogin()}>
+        <UserPlus className="w-4 h-4 mr-1.5" /> Connect
+      </Button>
+    );
+  }
+
   if (!connection) {
     return (
       <div className="relative">
