@@ -85,8 +85,13 @@ export default function AIChatWidget() {
             <p className="text-sm font-semibold text-white">GAIN Power Assistant</p>
             <p className="text-[10px] text-white/40">Powered by AI</p>
           </div>
-          <button onClick={() => setOpen(false)} className="p-1.5 hover:bg-white/10 rounded-full transition-colors">
-            <X className="w-4 h-4 text-white/60" />
+          <button
+            onClick={() => setOpen(false)}
+            title="Close assistant"
+            aria-label="Close assistant"
+            className="p-2 hover:bg-white/15 rounded-full transition-colors group"
+          >
+            <X className="w-5 h-5 text-white group-hover:text-white" />
           </button>
         </div>
 
