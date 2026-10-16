@@ -7,7 +7,6 @@ import MessageNotificationBell from "@/components/messages/MessageNotificationBe
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import AdBanner from "@/components/shared/AdBanner";
 import AIChatWidget from "@/components/shared/AIChatWidget";
-import FeedbackWidget from "@/components/shared/FeedbackWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
 import NotificationBell from "@/components/shared/NotificationBell";
 import GlobalSearch from "@/components/search/GlobalSearch";
@@ -647,7 +646,6 @@ export default function Layout({ children, currentPageName }) {
       </div>
 
       <AIChatWidget />
-      <FeedbackWidget />
       <WelcomeVideoModal />
       <MobileBottomNav />
 
