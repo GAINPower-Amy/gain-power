@@ -721,6 +721,9 @@ export default function Layout({ children, currentPageName }) {
                 )
               )}
             </p>
+            <p className="text-xs text-white/40 leading-relaxed max-w-3xl">
+              GAIN Power is a project of GAIN Power, LLC and is not a 501(c)(3). <a href="https://globalgain.org/" target="_blank" rel="noopener noreferrer" className="text-white/60 underline-offset-2 hover:underline hover:text-[#12ccf7]">Global GAIN</a> is our affiliated 501(c)(3) nonprofit.
+            </p>
 
             <details className="group">
               <summary className="cursor-pointer list-none flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white">
