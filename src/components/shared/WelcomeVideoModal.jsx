@@ -10,18 +10,7 @@ export default function WelcomeVideoModal() {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    // Only show on the home page to first-time, unauthenticated visitors.
-    // Logged-in members land on "/" as their dashboard — never interrupt them
-    // with the welcome intro.
-    if (window.location.pathname !== '/') return;
-    if (localStorage.getItem(STORAGE_KEY) || sessionStorage.getItem(STORAGE_KEY)) return;
-    let cancelled = false;
-    let t;
-    base44.auth.isAuthenticated().then(authed => {
-      if (cancelled || authed) return;
-      t = setTimeout(() => setOpen(true), 1500);
-    });
-    return () => { cancelled = true; if (t) clearTimeout(t); };
+    // Disabled: welcome modal no longer appears on the home page landing.
   }, []);
 
   const close = () => {
