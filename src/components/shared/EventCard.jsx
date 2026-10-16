@@ -1,10 +1,17 @@
 import React, { useState, useEffect } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { MapPin, Clock, Video, Building2, CheckCircle } from "lucide-react";
 import SaveButton from "./SaveButton";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
+
+// Default host shown for events with no linked Organization.
+const GAIN_POWER_HOST = {
+  org_name: "GAIN Power",
+  slug: null,
+  logo: "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png",
+};
 
 const LOCATION_ICONS = {
   virtual: Video,
@@ -12,12 +19,20 @@ const LOCATION_ICONS = {
   hybrid: Building2,
 };
 
-export default function EventCard({ event }) {
+export default function EventCard({ event, hostOrg }) {
+  const navigate = useNavigate();
   const LocationIcon = LOCATION_ICONS[event.event_type] || MapPin;
   const startDate = event.start_time ? moment(event.start_time) : null;
   const [user, setUser] = useState(null);
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
+
+  const host = hostOrg || (event.org_name ? { org_name: event.org_name } : GAIN_POWER_HOST);
+  const goHost = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    if (host.slug) navigate(`/org/${host.slug}`);
+  };
 
   const orgSlug = event.org_name ? event.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
   const dateStr = startDate ? startDate.format('YYYY-MM-DD') : 'date';
@@ -67,9 +82,20 @@ export default function EventCard({ event }) {
           <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">
             {event.title}
           </h3>
-          {event.org_name && (
-            <p className="text-xs text-black/50 mt-0.5">Hosted by {event.org_name}</p>
-          )}
+          <div className="flex items-center gap-1.5 mt-0.5">
+            <img
+              src={host.logo || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png"}
+              alt={host.org_name}
+              className="w-4 h-4 rounded object-contain bg-black/[0.03] shrink-0"
+            />
+            <button
+              type="button"
+              onClick={goHost}
+              className={`text-xs text-black/50 hover:text-black hover:underline underline-offset-2 truncate ${host.slug ? "cursor-pointer" : "cursor-default"}`}
+            >
+              Hosted by {host.org_name}
+            </button>
+          </div>
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {startDate && (
               <span className="flex items-center gap-1 text-[10px] text-black/40">

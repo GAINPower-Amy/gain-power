@@ -49,6 +49,28 @@ export default function Events() {
     queryFn: () => publicList("Event", { status: "published" }, "start_datetime", 200),
   });
 
+  // Resolve the hosting Organization for each event from its org_id link.
+  const orgIds = useMemo(
+    () => Array.from(new Set(events.map((e) => e.org_id).filter(Boolean))),
+    [events]
+  );
+  const { data: orgs = [] } = useQuery({
+    queryKey: ["event-host-orgs", orgIds.join(",")],
+    queryFn: async () => {
+      if (!orgIds.length) return [];
+      const res = await base44.entities.Organization.filter(
+        { id: { $in: orgIds } },
+        { fields: ["org_name", "slug", "logo"], limit: 200 }
+      );
+      return Array.isArray(res) ? res : res.items || [];
+    },
+    enabled: orgIds.length > 0,
+  });
+  const orgById = useMemo(
+    () => Object.fromEntries(orgs.map((o) => [o.id, o])),
+    [orgs]
+  );
+
   const filtered = useMemo(() => {
     let result = [...events];
     if (search) {
@@ -174,7 +196,7 @@ export default function Events() {
       ) : filtered.length === 0 ? (
         <div className="text-center py-20"><Calendar className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">No events found.</p></div>
       ) : viewMode === "list" ? (
-        <div className="space-y-3">{filtered.map((ev) => <EventCard key={ev.id} event={ev} />)}</div>
+        <div className="space-y-3">{filtered.map((ev) => <EventCard key={ev.id} event={ev} hostOrg={ev.org_id ? orgById[ev.org_id] : undefined} />)}</div>
       ) : null
       }
 
