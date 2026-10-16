@@ -9,7 +9,7 @@ import AdBanner from "@/components/shared/AdBanner";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
 import NotificationBell from "@/components/shared/NotificationBell";
-import DisclaimerBanners from "@/components/shared/DisclaimerBanners";
+
 import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
@@ -213,7 +213,6 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Top Bar */}
       <header className="sticky top-0 z-50 bg-white border-b border-black/10">
-        <DisclaimerBanners />
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}

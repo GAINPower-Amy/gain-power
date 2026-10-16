@@ -6,7 +6,6 @@ import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
 import { publicList } from "@/lib/publicContent";
 import PageMeta from "@/components/shared/PageMeta";
-import DisclaimerBanners from "@/components/shared/DisclaimerBanners";
 import { CHECKLIST, OFFICIAL, PROGRAM_PLAN, RESOURCES, SOURCE_REVIEW_DATE, STATES, TASK_FORCE_ROLES } from "@/data/talentTransition";
 import "./TalentTransition.css";
 
@@ -153,7 +152,7 @@ export default function TalentTransition() {
  const pages={essentials:Essentials,states:StateResources,careers:Careers,events:Sessions,community:Community,"task-force":TaskForce,resources:Library,plan:Plan};
  const Page=section?pages[section]:Home;
  return <div className="tt-site"><PageMeta title={section?SECTION_TITLES[section]||"Talent in Transition":"Talent in Transition"} description="Post-election resources, state benefits guidance, career opportunities, professional networking, and support for the people who power democracy."/>
- <DisclaimerBanners /> <a className="tt-skip" href="#tt-main">Skip to content</a><header className="tt-header"><div className="tt-header-inner"><Link to={ROOT} className="tt-brand"><span className="tt-brand-symbol"><Sparkles size={22}/></span><span><strong>Talent in Transition</strong><small>A GAIN Power resource center</small></span></Link><Link to="/" className="tt-back">GAIN Power home <ArrowUpRight size={15}/></Link></div><nav aria-label="Talent in Transition" className="tt-nav">{NAV.map(([slug,label])=><NavLink key={slug} to={join(slug)} end={slug===""} className={({isActive})=>isActive?"tt-nav-active":""}>{label}</NavLink>)}</nav></header>
+ <a className="tt-skip" href="#tt-main">Skip to content</a><header className="tt-header"><div className="tt-header-inner"><Link to={ROOT} className="tt-brand"><span className="tt-brand-symbol"><Sparkles size={22}/></span><span><strong>Talent in Transition</strong><small>A GAIN Power resource center</small></span></Link><Link to="/" className="tt-back">GAIN Power home <ArrowUpRight size={15}/></Link></div><nav aria-label="Talent in Transition" className="tt-nav">{NAV.map(([slug,label])=><NavLink key={slug} to={join(slug)} end={slug===""} className={({isActive})=>isActive?"tt-nav-active":""}>{label}</NavLink>)}</nav></header>
  <div className="tt-progress" aria-hidden="true"><span/></div>
   <div className="tt-ticker" role="presentation"><span>50 states</span><span>DC</span><span>5 U.S. territories</span><span>Free to browse</span></div>
   <main id="tt-main" className="tt-main">{Page?<Page/>:<><Intro title="Let's find what you need.">This section is not available. Use the navigation above to explore Talent in Transition.</Intro><Action to={ROOT}>Back to the resource center</Action></>}</main>

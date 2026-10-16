@@ -9,6 +9,7 @@ import PageNotFound from './lib/PageNotFound';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
+import DisclaimerBanners from '@/components/shared/DisclaimerBanners';
 import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
@@ -276,8 +277,10 @@ const AuthenticatedApp = () => {
   }
 
   return (
-    <Routes>
-      <Route path="/login" element={<Login />} />
+    <>
+      {!location.pathname.startsWith('/embed') && <DisclaimerBanners />}
+      <Routes>
+        <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
 
       {/* Public routes — accessible without authentication */}
@@ -984,6 +987,7 @@ const AuthenticatedApp = () => {
         <Route path="*" element={<PageNotFound />} />
       </Route>
     </Routes>
+    </>
   );
 };
 
