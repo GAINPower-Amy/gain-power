@@ -281,7 +281,7 @@ export default function Layout({ children, currentPageName }) {
               <Link to="/Apply" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
                 Join
               </Link>
-              <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center px-3 py-1.5 bg-[#bffa30] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#bffa30]/90 transition-colors shrink-0">
+              <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center px-3.5 py-1.5 bg-black text-[#bffa30] text-xs font-extrabold uppercase tracking-wide rounded-full hover:bg-black/80 ring-1 ring-black transition-colors shrink-0 shadow-sm">
                 Donate
               </a>
               {isAuth && <NotificationBell user={user} />}
