@@ -9,6 +9,7 @@ import AdBanner from "@/components/shared/AdBanner";
 import AIChatWidget from "@/components/shared/AIChatWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
 import NotificationBell from "@/components/shared/NotificationBell";
+import DisclaimerBanners from "@/components/shared/DisclaimerBanners";
 import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
@@ -212,18 +213,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* Top Bar */}
       <header className="sticky top-0 z-50 bg-white border-b border-black/10">
-        <a
-          href="https://careercenter.gainpower.org/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="block w-full bg-[#12ccf7] text-black text-center px-4 py-2 text-xs font-semibold tracking-wide hover:bg-[#12ccf7]/90 transition-colors"
-        >
-          🛠️ We're building something new here. In the meantime, our <span className="underline font-bold">Career Center is live and fully functioning</span> →
-        </a>
-        <div className="bg-yellow-400 text-black px-4 py-2 text-center text-xs font-semibold tracking-wide">
-          ⚠️ Beta site: GAINPower.app is in beta and may contain bugs and test data. Some posts are synthetic and should not be treated as real.
-          <Link to="/SubmitFeedback" className="ml-2 underline hover:text-black/70">Report a bug or share feedback →</Link>
-        </div>
+        <DisclaimerBanners />
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
