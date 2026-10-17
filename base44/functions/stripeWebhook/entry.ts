@@ -5,6 +5,7 @@ import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
 import { escapeHtml } from "../../shared/security.ts";
 import { alertAdmins } from "../../shared/adminAlert.ts";
 import { MEMBERSHIP_TIERS, recomputeModules, buildMembershipPatch } from "../../shared/membershipTiers.ts";
+import { provisionAtsCompany } from "../../shared/atsProvision.ts";
 
 // Supplemental (non-module) co-benefits retained from the credit era so existing
 // systems (Careers Page Sync ingestion, awards credits) keep working. Job posting
@@ -52,6 +53,15 @@ Deno.serve(async (req) => {
             await syncToHub(base44, { action_type: "membership_lapsed", source_record_id: org_id, entity_name: "Organization", email: null, person_name: null, gain_id: null, event_name: "org_membership", action_detail: "canceled", payload: { org_id } });
           } catch (e) { console.error("hub sync membership_lapsed error", e?.message || e); }
         })());
+        waitUntil((async () => {
+          try {
+            const atsOrg = await base44.asServiceRole.entities.Organization.get(org_id).catch(() => null);
+            if (atsOrg) {
+              const r = await provisionAtsCompany(base44, atsOrg, { status: "cancelled" });
+              console.log(`ATS provision (cancelled) for org ${org_id}:`, JSON.stringify(r));
+            }
+          } catch (e) { console.error("ATS provision cancelled error", e?.message || e); }
+        })());
       }
     } else if (event.type === 'invoice.paid') {
       const invoice = event.data.object;
@@ -81,6 +91,17 @@ Deno.serve(async (req) => {
             });
             await base44.asServiceRole.entities.Organization.update(subscription.metadata.org_id, patch);
             console.log(`Renewed annual benefits for org ${subscription.metadata.org_id}`);
+            waitUntil((async () => {
+              try {
+                if (Array.isArray(patch.modules) && patch.modules.includes("ats")) {
+                  const atsOrg = await base44.asServiceRole.entities.Organization.get(subscription.metadata.org_id).catch(() => null);
+                  if (atsOrg) {
+                    const r = await provisionAtsCompany(base44, atsOrg, { status: "active" });
+                    console.log(`ATS provision (renewal) for org ${subscription.metadata.org_id}:`, JSON.stringify(r));
+                  }
+                }
+              } catch (e) { console.error("ATS provision renewal error", e?.message || e); }
+            })());
             waitUntil((async () => {
               try {
                 let custEmail = null;
@@ -124,6 +145,17 @@ Deno.serve(async (req) => {
           });
           await base44.asServiceRole.entities.Organization.update(orgId, patch);
           console.log(`Org ${orgId} subscription updated to ${tier}; modules recomputed`);
+          waitUntil((async () => {
+            try {
+              if (Array.isArray(patch.modules) && patch.modules.includes("ats")) {
+                const atsOrg = await base44.asServiceRole.entities.Organization.get(orgId).catch(() => null);
+                if (atsOrg) {
+                  const r = await provisionAtsCompany(base44, atsOrg, { status: "active" });
+                  console.log(`ATS provision (updated) for org ${orgId}:`, JSON.stringify(r));
+                }
+              }
+            } catch (e) { console.error("ATS provision updated error", e?.message || e); }
+          })());
         }
       }
     } else if (event.type === 'checkout.session.completed') {
@@ -219,6 +251,17 @@ Deno.serve(async (req) => {
             const identity = await resolveIdentity(base44, customerEmail);
             await syncToHub(base44, { action_type: "became_member", source_record_id: org_id, entity_name: "Organization", email: customerEmail, person_name: identity.person_name, gain_id: identity.gain_id, event_name: tier, action_detail: tier, amount: session.amount_total ? session.amount_total / 100 : null, payload: { org_id, tier, billing_cycle: 'annual' } });
           } catch (e) { console.error("hub sync became_member error", e?.message || e); }
+        })());
+        waitUntil((async () => {
+          try {
+            if (Array.isArray(patch.modules) && patch.modules.includes("ats")) {
+              const atsOrg = await base44.asServiceRole.entities.Organization.get(org_id).catch(() => null);
+              if (atsOrg) {
+                const r = await provisionAtsCompany(base44, atsOrg, { status: "active" });
+                console.log(`ATS provision (checkout) for org ${org_id}:`, JSON.stringify(r));
+              }
+            }
+          } catch (e) { console.error("ATS provision checkout error", e?.message || e); }
         })());
       } else if (session.metadata?.type === 'digital_resource') {
         const { resource_id, buyer_email, buyer_name, creator_email } = session.metadata;
