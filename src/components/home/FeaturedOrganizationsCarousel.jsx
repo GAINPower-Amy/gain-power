@@ -18,7 +18,7 @@ export default function FeaturedOrganizationsCarousel() {
     queryFn: () => base44.entities.Organization.filter({ 
       status: "approved", 
       featured: true,
-      membership_plan: { $in: ["small", "medium", "large"] }
+      membership_plan: { $in: ["essentials", "organization_member", "talent_partner", "leadership_partner", "leadership_circle", "job_spiders", "infrastructure_partner"] }
     }, "-created_date", 12),
   });
 

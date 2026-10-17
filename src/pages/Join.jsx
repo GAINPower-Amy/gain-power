@@ -5,6 +5,7 @@ import { User, Building2, Heart, ArrowRight, Check, Tag, X } from "lucide-react"
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
 
 const INDIVIDUAL_FEATURES = [
   "Member-only resources & content",
@@ -14,65 +15,15 @@ const INDIVIDUAL_FEATURES = [
   "Newsletter & updates",
 ];
 
-const ORG_PLANS = [
-  {
-    name: "Free",
-    price: "$0/mo",
-    seats: "1 admin",
-    features: [
-      "Basic directory listing",
-      "Public profile (limited fields)",
-      "Publish posts & events",
-      "Community access"
-    ]
-  },
-  {
-    name: "Small",
-    price: "$99/mo",
-    seats: "Up to 3 admins",
-    features: [
-      "Everything in Free",
-      "Full public profile",
-      "Team page (up to 5 members)",
-      "2 job posts/month",
-      "1 Award nomination credit",
-      "Receive RFP requests (Vendors)",
-      "Donation button (Causes)"
-    ]
-  },
-  {
-    name: "Medium",
-    price: "$249/mo",
-    seats: "Up to 10 admins",
-    features: [
-      "Everything in Small",
-      "Featured directory placement",
-      "5 job posts/month",
-      "2 Award nomination credits",
-      "50% off Award nominations",
-      "Direct lead messaging",
-      "Case studies & portfolio",
-      "Client testimonials"
-    ],
-    highlight: true
-  },
-  {
-    name: "Large",
-    price: "$499/mo",
-    seats: "Up to 25 admins",
-    features: [
-      "Everything in Medium",
-      "Premium featured placement",
-      "Team page (unlimited members)",
-      "12 job posts/month",
-      "5 Award nomination credits",
-      "1 VCF booth credit",
-      "50% off Award nominations",
-      "GAIN Spider access",
-      "Dedicated account manager",
-      "Priority phone support"
-    ]
-  },
+const ORG_LADDER = [
+  ["Basic Page", "Free"],
+  ["Essentials", "$495/yr"],
+  ["Organization Member", "$1,000/yr"],
+  ["Talent Partner", "$2,500/yr"],
+  ["Leadership Partner", "$5,000/yr"],
+  ["Leadership Circle", "$10,000/yr"],
+  ["Job Spiders", "$15,000/yr"],
+  ["Infrastructure Partner", "$25,000+/yr"]
 ];
 
 export default function Join() {
@@ -265,27 +216,17 @@ export default function Join() {
             <p className="text-sm text-black/50 mt-1">List your pro-democracy organization and connect with the community fighting for free and fair elections</p>
           </div>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
-          {ORG_PLANS.map((plan) => (
-            <div key={plan.name} className={`border rounded-2xl p-6 ${plan.highlight ? "border-black shadow-lg" : "border-black/8"}`}>
-              {plan.highlight && (
-                <span className="text-[10px] font-semibold bg-[#bffa30] px-2 py-0.5 rounded-full uppercase tracking-wider">Most Popular</span>
-              )}
-              <h3 className="text-lg font-bold mt-2">{plan.name}</h3>
-              <p className="text-2xl font-bold mt-2">{plan.price}</p>
-              <p className="text-xs text-black/40 mt-1">{plan.seats}</p>
-              <ul className="space-y-2 mt-5">
-                {plan.features.map((f) => (
-                  <li key={f} className="flex items-start gap-2 text-sm">
-                    <Check className="w-4 h-4 text-[#00bf63] shrink-0 mt-0.5" /> {f}
-                  </li>
-                ))}
-              </ul>
-              <Button className={`w-full mt-6 rounded-full ${plan.highlight ? "bg-black text-white hover:bg-black/80" : "bg-white text-black border border-black/20 hover:bg-black/5"}`} onClick={handleJoin}>
-                Get Started
-              </Button>
-            </div>
-          ))}
+        <div className="rounded-2xl border border-black/8 p-8">
+          <p className="text-sm text-black/60 mb-5">Annual memberships for organizations of every size — from a basic directory Page to unlimited recruitment.</p>
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-6">
+            {ORG_LADDER.map(([name, price]) => (
+              <div key={name} className="border border-black/8 rounded-xl p-4 text-center">
+                <p className="text-xs font-semibold text-black/70">{name}</p>
+                <p className="text-sm font-bold mt-1">{price}</p>
+              </div>
+            ))}
+          </div>
+          <Link to="/Pricing"><Button className="bg-black text-white hover:bg-black/80 rounded-full">View Plans &amp; Pricing <ArrowRight className="w-4 h-4 ml-1" /></Button></Link>
         </div>
       </div>
 

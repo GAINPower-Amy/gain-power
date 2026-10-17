@@ -9,6 +9,7 @@ import {
 } from 'lucide-react';
 import Walkthrough from '@/components/shared/Walkthrough';
 import KanbanBoard from '@/components/kanban/KanbanBoard';
+import { tierName } from "@/lib/orgTiers";
 
 const STATUS_CONFIG = {
   draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-600 border-gray-200' },
@@ -57,6 +58,8 @@ export default function OrgJobDashboard() {
 
   const selectedOrg = userOrgs?.find(m => m.org_id === orgId)?.org;
   const credits = selectedOrg?.job_post_credits || 0;
+  const hasJobPostingModule = Array.isArray(selectedOrg?.modules) && selectedOrg.modules.includes("job_posting");
+  const canPublish = hasJobPostingModule || credits > 0;
 
   // Group applications by job_id
   const appCountByJob = useMemo(() => {
@@ -188,16 +191,22 @@ export default function OrgJobDashboard() {
           <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">New / Unread</p>
           <p className="text-3xl font-bold text-[#144fd9]">{newApps}</p>
         </div>
-        <div className={`rounded-2xl p-5 border ${credits === 0 ? 'bg-red-50 border-red-200' : 'bg-[#bffa30]/20 border-[#bffa30]/50'}`}>
-          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">Post Credits</p>
+        <div className={`rounded-2xl p-5 border ${canPublish ? 'bg-[#bffa30]/20 border-[#bffa30]/50' : 'bg-red-50 border-red-200'}`}>
+          <p className="text-xs text-black/40 font-medium uppercase tracking-wider mb-1">{hasJobPostingModule ? 'Job Posting' : 'Post Credits'}</p>
           <div className="flex items-end gap-2">
-            <p className="text-3xl font-bold">{credits}</p>
-            {credits === 0 && (
+            {hasJobPostingModule ? (
+              <div>
+                <p className="text-2xl font-bold">Unlimited</p>
+                <p className="text-[11px] text-black/50 -mt-0.5">{tierName(selectedOrg?.membership_plan)} member</p>
+              </div>
+            ) : credits > 0 ? (
+              <p className="text-3xl font-bold">{credits}</p>
+            ) : (
               <button
-                onClick={() => window.location.href = "https://careercenter.gainpower.org/"}
+                onClick={() => navigate('/Pricing')}
                 className="text-xs text-red-600 font-semibold hover:underline mb-1"
               >
-                Buy more →
+                Become a member →
               </button>
             )}
           </div>
@@ -215,16 +224,17 @@ export default function OrgJobDashboard() {
       </div>
 
       {/* Credits / Billing Notice */}
-      {credits === 0 && (
+      {!canPublish && (
         <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4 mb-6">
           <CreditCard className="w-5 h-5 text-amber-600 shrink-0" />
           <div className="flex-1">
-            <p className="text-sm font-semibold text-amber-800">You're out of job post credits</p>
-            <p className="text-xs text-amber-700 mt-0.5">Purchase credits to publish new job listings on GAIN Power.</p>
+            <p className="text-sm font-semibold text-amber-800">Become a member to post jobs</p>
+            <p className="text-xs text-amber-700 mt-0.5">Start an annual membership for unlimited posting, or post à la carte on the Career Center.</p>
           </div>
-          <Button size="sm" onClick={() => window.location.href = "https://careercenter.gainpower.org/"} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">
-            Buy Credits
-          </Button>
+          <div className="flex items-center gap-2 shrink-0">
+            <Button size="sm" variant="outline" onClick={() => navigate('/Pricing')}>View Plans</Button>
+            <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
+          </div>
         </div>
       )}
 
@@ -270,7 +280,7 @@ export default function OrgJobDashboard() {
           {
             target: '#new-job-btn',
             title: 'Post Your First Job',
-            content: 'Click here to create a new job posting. You will need Job Post Credits to publish it.'
+            content: 'Click here to create a new job posting. Publishing requires a job_posting membership or an à la carte post.'
           },
           {
             target: '#ai-insights-section',

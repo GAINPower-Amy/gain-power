@@ -16,6 +16,7 @@ import { toast } from "sonner";
 import ReactQuill from "react-quill";
 import "react-quill/dist/quill.snow.css";
 import { sanitizeHtml } from "@/lib/sanitizeHtml";
+import { tierName } from "@/lib/orgTiers";
 
 const DEFAULT_FORM = {
   title: "", description: "", job_requirements: "", employment_type: "full_time", location_type: "remote", location_text: "",
@@ -87,6 +88,8 @@ export default function OrgJobEdit() {
   });
 
   const credits = org?.job_post_credits || 0;
+  const hasJobPostingModule = Array.isArray(org?.modules) && org.modules.includes("job_posting");
+  const canPublish = hasJobPostingModule || credits > 0;
   const canBoost = Array.isArray(org?.modules) && org.modules.includes("placement_boost");
   const canDistribute = Array.isArray(org?.modules) && org.modules.includes("distribution_boost");
 
@@ -108,9 +111,8 @@ export default function OrgJobEdit() {
 
     if (desiredStatus === "published") {
       if (org?.status !== "approved") { toast.error("Your organization profile must be approved and listed in the directory to publish jobs."); return; }
-      // Publishing always requires a paid credit (membership or à la carte). The server-side
-      // automation consumes the credit on publish; this guard gives immediate feedback.
-      if (credits <= 0) { toast.error("No job post credits. Purchase a job post or a membership to publish."); return; }
+      // Publishing requires the job_posting membership module or a legacy job post credit.
+      if (!canPublish) { toast.error("Become a member to post jobs, or post à la carte on the Career Center."); return; }
       if (!editing) {
         data.published_at = new Date().toISOString();
       }
@@ -128,7 +130,7 @@ export default function OrgJobEdit() {
       try {
         await base44.functions.invoke("setJobStatus", { job_id: savedJob.id || editing, status: "published" });
       } catch (e) {
-        toast.error("Unable to publish — ensure your organization has job post credits.");
+        toast.error("Unable to publish — become a member to post jobs.");
       }
     }
     setShowForm(false); setEditing(null);
@@ -143,10 +145,10 @@ export default function OrgJobEdit() {
     try {
       const res = await base44.functions.invoke("setJobStatus", { job_id: j.id, status: "published", renew: true });
       if (res?.data?.error) throw new Error(res.data.error);
-      toast.success(j.featured ? "Renewed for another 60 days" : "Renewed for another 30 days");
+      toast.success("Renewed for another 30 days");
       queryClient.invalidateQueries({ queryKey: ["org-jobs-edit", orgId] });
     } catch (e) {
-      toast.error("Could not renew — publishing requires a paid job post credit or membership.");
+      toast.error("Could not renew — publishing requires the job_posting membership module or a legacy credit.");
     }
   };
 
@@ -228,14 +230,25 @@ export default function OrgJobEdit() {
       </div>
 
       {!showForm && (
-        <div className="border border-black/8 rounded-xl p-4 mb-8 flex items-center justify-between">
-          <span className="text-sm">Job Post Credits: <strong>{credits}</strong></span>
-          {credits === 0 ? (
-            <div className="flex items-center gap-2 text-sm text-black/50">
-              <Lock className="w-4 h-4" /> Purchase credits to publish jobs
-            </div>
+        <div className="border border-black/8 rounded-xl p-4 mb-8 flex items-center justify-between gap-3">
+          {hasJobPostingModule ? (
+            <>
+              <span className="text-sm">Job posting: <strong>Unlimited</strong> <span className="text-black/40">— {tierName(org?.membership_plan)} member</span></span>
+              <span className="text-xs text-green-600 font-medium">Ready to publish</span>
+            </>
+          ) : credits > 0 ? (
+            <>
+              <span className="text-sm">Job Post Credits: <strong>{credits}</strong></span>
+              <span className="text-xs text-green-600 font-medium">Ready to publish</span>
+            </>
           ) : (
-            <span className="text-xs text-green-600 font-medium">Ready to publish</span>
+            <>
+              <span className="text-sm text-black/60">Become a member to post jobs</span>
+              <div className="flex items-center gap-2">
+                <Link to="/Pricing"><Button variant="outline" size="sm" className="rounded-full">View Plans</Button></Link>
+                <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button variant="outline" size="sm" className="rounded-full">Post à la carte — $149</Button></a>
+              </div>
+            </>
           )}
         </div>
       )}
@@ -255,13 +268,13 @@ export default function OrgJobEdit() {
                     <SelectTrigger><SelectValue /></SelectTrigger>
                     <SelectContent>
                       <SelectItem value="regular">Regular Job Post (30 days)</SelectItem>
-                      <SelectItem value="featured">Featured Job (60 days)</SelectItem>
+                      <SelectItem value="featured">Featured Job (30 days, priority placement)</SelectItem>
                     </SelectContent>
                   </Select>
                   <p className="text-xs text-black/40">
                     {form.product_selection === "featured"
-                      ? "Featured jobs run for 60 days with priority placement, newsletter promotion, and social sharing."
-                      : "Standard 30-day listing with Google syndication. Member discounts apply automatically."}
+                      ? "Featured jobs get priority placement, newsletter promotion, and social sharing for 30 days."
+                      : "Standard 30-day listing with Google syndication. Members post unlimited."}
                   </p>
                 </div>
 
@@ -556,15 +569,18 @@ export default function OrgJobEdit() {
                     </div>
                   </div>
 
-                  {/* Credits check */}
-                  {credits === 0 && (
+                  {/* Membership check */}
+                  {!canPublish && (
                     <div className="flex items-center gap-3 bg-amber-50 border border-amber-200 rounded-xl px-5 py-4">
                       <Lock className="w-5 h-5 text-amber-600 shrink-0" />
                       <div className="flex-1">
-                        <p className="text-sm font-semibold text-amber-800">No job post credits remaining</p>
-                        <p className="text-xs text-amber-700 mt-0.5">You can save as draft and purchase credits to publish later.</p>
+                        <p className="text-sm font-semibold text-amber-800">Become a member to publish jobs</p>
+                        <p className="text-xs text-amber-700 mt-0.5">Save as draft and start a membership, or post à la carte on the Career Center.</p>
                       </div>
-                      <Button size="sm" onClick={() => window.location.href = "https://careercenter.gainpower.org/"} className="bg-amber-600 hover:bg-amber-700 text-white shrink-0">Buy Credits</Button>
+                      <div className="flex items-center gap-2 shrink-0">
+                        <Link to="/Pricing"><Button size="sm" variant="outline">View Plans</Button></Link>
+                        <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
+                      </div>
                     </div>
                   )}
 
@@ -575,7 +591,7 @@ export default function OrgJobEdit() {
                       <SelectTrigger className="mt-1 w-48"><SelectValue /></SelectTrigger>
                       <SelectContent>
                         <SelectItem value="draft">Save as Draft</SelectItem>
-                        <SelectItem value="published" disabled={credits === 0}>Publish Now {credits === 0 ? "(no credits)" : ""}</SelectItem>
+                        <SelectItem value="published" disabled={!canPublish}>Publish Now {!canPublish ? "(member required)" : ""}</SelectItem>
                       </SelectContent>
                     </Select>
                     <p className="text-xs text-black/40 mt-1">
