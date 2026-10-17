@@ -4,32 +4,144 @@
   "properties": {
     "job_id": {
       "type": "string",
-      "description": "ID of the Job posting"
+      "description": "ID of the Job posting",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "org_id": {
       "type": "string",
-      "description": "ID of the Organization"
+      "description": "ID of the Organization",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "job_title": {
       "type": "string",
-      "description": "Job title (denormalized)"
+      "description": "Job title (denormalized)",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "candidate_name": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "candidate_email": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "candidate_phone": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "resume_url": {
       "type": "string",
-      "description": "URL to candidate's resume"
+      "description": "URL to candidate's resume",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "cover_letter": {
       "type": "string",
-      "description": "Cover letter text"
+      "description": "Cover letter text",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "status": {
       "type": "string",
