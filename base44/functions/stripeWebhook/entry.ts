@@ -217,7 +217,7 @@ Deno.serve(async (req) => {
         waitUntil((async () => {
           try {
             const identity = await resolveIdentity(base44, customerEmail);
-            await syncToHub(base44, { action_type: "became_member", source_record_id: org_id, entity_name: "Organization", email: customerEmail, person_name: identity.person_name, gain_id: identity.gain_id, event_name: tier, action_detail: tier, amount: session.amount_total ? session.amount_total / 100 : null, payload: { org_id, tier, billing_cycle: billingCycle } });
+            await syncToHub(base44, { action_type: "became_member", source_record_id: org_id, entity_name: "Organization", email: customerEmail, person_name: identity.person_name, gain_id: identity.gain_id, event_name: tier, action_detail: tier, amount: session.amount_total ? session.amount_total / 100 : null, payload: { org_id, tier, billing_cycle: 'annual' } });
           } catch (e) { console.error("hub sync became_member error", e?.message || e); }
         })());
       } else if (session.metadata?.type === 'digital_resource') {
