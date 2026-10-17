@@ -43,9 +43,19 @@ const TIERS = [
 
 const PLAN_LABELS = Object.fromEntries(TIERS.map((t) => [t.id, t.name]));
 
+const TIER_PRICE_CENTS = {
+  essentials: 49500,
+  organization_member: 100000,
+  talent_partner: 250000,
+  leadership_partner: 500000,
+  leadership_circle: 1000000,
+  job_spiders: 1500000
+};
+
 export default function OrgMembershipUpgrade() {
   const [searchParams, setSearchParams] = useSearchParams();
   const orgId = searchParams.get("org_id");
+  const tierParam = searchParams.get("tier");
   const [user, setUser] = useState(null);
   const [loadingTier, setLoadingTier] = useState("");
   const [portalLoading, setPortalLoading] = useState(false);
@@ -69,7 +79,9 @@ export default function OrgMembershipUpgrade() {
 
   useEffect(() => {
     if (!orgId && myOrgsData?.length === 1) {
-      setSearchParams({ org_id: myOrgsData[0].organization.id }, { replace: true });
+      const params = { org_id: myOrgsData[0].organization.id };
+      if (tierParam) params.tier = tierParam;
+      setSearchParams(params, { replace: true });
     }
   }, [orgId, myOrgsData, setSearchParams]);
 
@@ -89,13 +101,37 @@ export default function OrgMembershipUpgrade() {
 
   const canEdit = !!orgAccess?.can_bill;
 
+  // Determine which tier buttons are locked for the current active plan.
+  // 'current' = same plan; 'included' = lower tier already covered by a custom
+  // or higher-priced active plan. Locked tiers are disabled and relabeled.
+  const currentPlanId = org?.membership_plan && org.membership_plan !== "none" ? org.membership_plan : null;
+  const isActive = currentPlanId && (!org?.membership_expires_at || new Date(org.membership_expires_at) > new Date());
+  const isCustomCurrent = currentPlanId === "infrastructure_partner";
+  const currentPriceCents = isCustomCurrent ? Infinity : (TIER_PRICE_CENTS[currentPlanId] || 0);
+  const tierLock = (tier) => {
+    if (!isActive) return null;
+    if (currentPlanId === tier.id) return "current";
+    if (isCustomCurrent || currentPriceCents > (TIER_PRICE_CENTS[tier.id] || 0)) return "included";
+    return null;
+  };
+
+  useEffect(() => {
+    if (orgId && tierParam) {
+      const el = document.getElementById(`tier-${tierParam}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+  }, [orgId, tierParam, org]);
+
   const handleCheckout = async (tier) => {
     setLoadingTier(tier);
     try {
       const res = await base44.functions.invoke("stripeOrgCheckout", { orgId, tier, billing_cycle: "annual" });
       if (res.data.url) window.location.href = res.data.url;
       else toast.error(res.data.error || "Could not start checkout.");
-    } catch { toast.error("Failed to start checkout session."); }
+    } catch (err) {
+      const msg = err?.response?.data?.error || err?.message || "Failed to start checkout session.";
+      toast.error(msg);
+    }
     setLoadingTier("");
   };
 
@@ -114,7 +150,7 @@ export default function OrgMembershipUpgrade() {
   if (!orgId) {
     const myOrgs = myOrgsData || [];
     if (myOrgs.length === 0) return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">No organization linked yet</p><p className="text-black/40 text-sm mb-6">You need to manage an organization before upgrading its membership.</p><Link to="/Apply?intent=org"><Button className="rounded-full">Create an Organization</Button></Link></div>;
-    return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">Select an organization</p><p className="text-black/40 text-sm mb-6">Choose which organization to upgrade.</p><div className="space-y-3 max-w-md mx-auto">{myOrgs.map(({ organization }) => <Link key={organization.id} to={`/OrgMembershipUpgrade?org_id=${organization.id}`}><div className="border border-black/10 rounded-2xl p-4 hover:border-black/30 transition-colors text-left flex items-center gap-3">{organization.logo && <img src={organization.logo} className="w-10 h-10 rounded-lg object-cover" alt="" />}<div><p className="font-semibold text-sm">{organization.org_name}</p><p className="text-xs text-black/40">{organization.org_type?.replaceAll("_", " ")}</p></div></div></Link>)}</div></div>;
+    return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">Select an organization</p><p className="text-black/40 text-sm mb-6">Choose which organization to upgrade.</p><div className="space-y-3 max-w-md mx-auto">{myOrgs.map(({ organization }) => <Link key={organization.id} to={tierParam ? `/OrgMembershipUpgrade?org_id=${organization.id}&tier=${tierParam}` : `/OrgMembershipUpgrade?org_id=${organization.id}`}><div className="border border-black/10 rounded-2xl p-4 hover:border-black/30 transition-colors text-left flex items-center gap-3">{organization.logo && <img src={organization.logo} className="w-10 h-10 rounded-lg object-cover" alt="" />}<div><p className="font-semibold text-sm">{organization.org_name}</p><p className="text-xs text-black/40">{organization.org_type?.replaceAll("_", " ")}</p></div></div></Link>)}</div></div>;
   }
 
   if (!org || !canEdit) return <div className="max-w-2xl mx-auto px-4 py-20 text-center"><Building2 className="w-12 h-12 text-black/10 mx-auto mb-4" /><p className="font-bold text-lg mb-2">Access Denied</p><p className="text-black/40 text-sm">You must be an organization administrator to manage its membership.</p></div>;
@@ -129,16 +165,16 @@ export default function OrgMembershipUpgrade() {
         <Star className="w-12 h-12 text-yellow-400 fill-yellow-400 mx-auto mb-4" />
         <h2 className="text-2xl font-bold">Recruit better. Participate year-round.</h2>
         <p className="text-black/50 mt-2 max-w-2xl mx-auto">Every paid plan includes unlimited 30-day job postings (renew anytime), GAIN Talent ATS, and tiered community benefits. Annual billing only.</p>
-        {org.membership_plan !== "none" && <div className="mt-4 flex flex-col items-center gap-3"><div className="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">Current Plan: {PLAN_LABELS[org.membership_plan] || org.membership_plan.replaceAll("_", " ")}</div><Button variant="outline" onClick={handleManageBilling} disabled={portalLoading} className="rounded-full">{portalLoading ? "Loading..." : "Manage Billing"}</Button></div>}
+        {org.membership_plan !== "none" && <div className="mt-4 flex flex-col items-center gap-3"><div className="bg-green-50 text-green-700 px-4 py-2 rounded-xl text-sm font-semibold">Current Plan: {PLAN_LABELS[org.membership_plan] || org.membership_plan.replaceAll("_", " ")}</div><Button variant="outline" onClick={handleManageBilling} disabled={portalLoading} className="rounded-full bg-white text-black border border-black hover:bg-black/5">{portalLoading ? "Loading..." : "Manage Billing"}</Button></div>}
       </div>
       <div className="grid md:grid-cols-2 xl:grid-cols-3 gap-6">
-        {TIERS.map((tier) => <div key={tier.id} className={`border rounded-2xl p-6 flex flex-col bg-white ${tier.id === "talent_partner" ? "border-black shadow-lg" : "border-black/10"}`}>
+        {TIERS.map((tier) => <div id={`tier-${tier.id}`} key={tier.id} className={`border rounded-2xl p-6 flex flex-col bg-white ${tier.id === "talent_partner" ? "border-black shadow-lg" : "border-black/10"} ${tierParam === tier.id ? "ring-2 ring-black" : ""}`}>
           {tier.id === "talent_partner" && <div className="mb-2"><span className="text-[10px] font-semibold bg-[#bffa30] px-2 py-0.5 rounded-full uppercase">Most Popular</span></div>}
           <h3 className="text-lg font-bold">{tier.name}</h3><p className="text-xs text-black/50 mt-1">{tier.seats}</p>
           <div className="my-6"><span className="text-3xl font-black">{tier.annualLabel}</span></div>
           <ul className="space-y-3 mb-4 flex-1">{tier.features.map((f) => <li key={f} className="flex items-start gap-2 text-sm"><Check className="w-4 h-4 text-green-500 shrink-0 mt-0.5" />{f}</li>)}</ul>
           <p className="text-[11px] text-black/45 mb-6">{tier.fairUse}</p>
-          <Button onClick={() => handleCheckout(tier.id)} disabled={!!loadingTier || org.membership_plan === tier.id} className={`w-full rounded-full ${tier.id === "talent_partner" ? "bg-black text-white" : "bg-white text-black border border-black/20"}`}>{org.membership_plan === tier.id ? "Current Plan" : loadingTier === tier.id ? "Loading..." : "Select Annual Plan"}</Button>
+          <Button onClick={() => handleCheckout(tier.id)} disabled={!!loadingTier || tierLock(tier) === "current" || tierLock(tier) === "included"} className={`w-full rounded-full ${tier.id === "talent_partner" ? "bg-black text-white" : "bg-white text-black border border-black/20"}`}>{tierLock(tier) === "current" ? "Current Plan" : tierLock(tier) === "included" ? "Included in your plan" : loadingTier === tier.id ? "Loading..." : "Select Annual Plan"}</Button>
         </div>)}
       </div>
       <div className="mt-8 rounded-2xl bg-black text-white p-6 text-center"><h3 className="font-bold text-lg">Infrastructure Partner — $25,000+/year</h3><p className="text-white/70 text-sm mt-2">Everything in Job Spiders, custom/high-volume partnership, multi-Page support, and institution-level strategy. <Link to="/Contact" className="underline">Contact GAIN Power</Link> for a tailored agreement.</p></div>

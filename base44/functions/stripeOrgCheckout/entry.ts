@@ -45,6 +45,24 @@ Deno.serve(async (req) => {
     }
     if (!canBill) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
+    // Safety: refuse self-serve checkout for orgs that already have an active
+    // custom, same, or higher-priced plan — they must use Manage Billing or
+    // contact us to change plans. Active = membership_plan set and not expired.
+    const org = await base44.asServiceRole.entities.Organization.get(orgId).catch(() => null);
+    if (!org) return Response.json({ error: 'Organization not found.' }, { status: 404 });
+    const currentPlan = org.membership_plan && org.membership_plan !== 'none' ? org.membership_plan : null;
+    const isActive = currentPlan && (!org.membership_expires_at || new Date(org.membership_expires_at) > new Date());
+    if (isActive) {
+      const currentDef = MEMBERSHIP_TIERS[currentPlan];
+      const isCustom = currentDef?.custom === true;
+      const sameTier = currentPlan === tier;
+      const higher = !!currentDef && typeof currentDef.priceAnnualCents === 'number' && currentDef.priceAnnualCents > plan.priceAnnualCents;
+      if (sameTier || isCustom || higher) {
+        const currentLabel = currentDef?.name || currentPlan.replaceAll('_', ' ');
+        return Response.json({ error: `This organization is already on ${currentLabel}. Use Manage Billing or contact us to change plans.` }, { status: 409 });
+      }
+    }
+
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [{
