@@ -24,11 +24,11 @@ Deno.serve(async (req) => {
                 // Honor explicit expiry date set at publish time
                 if (new Date(job.expires_at) < currentDate) shouldExpire = true;
             } else {
-                // Fallback: hard-expire if older than 60 days from publish/creation
+                // Fallback: hard-expire if older than 30 days from publish/creation
                 const startDateStr = job.published_at || job.created_date;
                 if (startDateStr) {
                     const daysDifference = (currentDate.getTime() - new Date(startDateStr).getTime()) / (1000 * 60 * 60 * 24);
-                    if (daysDifference > 60) shouldExpire = true;
+                    if (daysDifference > 30) shouldExpire = true;
                 }
             }
             if (shouldExpire) {

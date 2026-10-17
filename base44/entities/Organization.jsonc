@@ -1039,6 +1039,7 @@
       "default": "none",
       "enum": [
         "none",
+        "essentials",
         "small",
         "medium",
         "large",
@@ -1258,7 +1259,7 @@
       "enum": [
         "corporation",
         "llc",
-        "sole_proprietor",
+        "sole_proprietorship",
         "partnership",
         "501c3",
         "501c4",

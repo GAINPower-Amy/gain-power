@@ -1,6 +1,4 @@
 {
-  "name": "Expire Old Jobs (60 Days)",
-  "description": "",
   "trigger": {
     "condition": null,
     "config": {
@@ -18,10 +16,11 @@
       "ends_after_count": null
     }
   },
+  "description": "",
   "definition": {
     "document": {
       "dsl": "1.0.0",
-      "name": "expire_old_jobs_60_days",
+      "name": "expire_old_jobs_30_days",
       "version": "1.0",
       "namespace": "base44"
     },
@@ -38,7 +37,5 @@
       }
     ]
   },
-  "x-base44-migrated-from-automation": {
-    "legacy_payload_function": "expireOldJobs"
-  }
+  "name": "Expire Old Jobs (30 Days)"
 }

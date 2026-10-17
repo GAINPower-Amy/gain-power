@@ -1,31 +1,29 @@
-import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import Stripe from 'npm:stripe@17.4.0';
+import { MEMBERSHIP_TIERS, SELF_SERVE_TIER_IDS } from '../../shared/membershipTiers.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 
-// Annual (year) and monthly (month) pricing in cents.
-const PLANS = {
-  organization_member: { annual: 100000, monthly: 10000, name: 'Organization Member' },
-  talent_partner: { annual: 250000, monthly: 25000, name: 'Talent Partner' },
-  leadership_partner: { annual: 500000, monthly: 50000, name: 'Leadership Partner' },
-  leadership_circle: { annual: 1000000, monthly: 100000, name: 'Leadership Circle' },
-  job_spiders: { annual: 1500000, monthly: 150000, name: 'Job Spiders' }
-};
-
+// Annual-only organization membership checkout. Monthly billing is not offered.
+// Prices and modules come from base44/shared/membershipTiers.ts.
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
 
-    const { orgId, tier, billing_cycle = 'annual' } = await req.json();
+    const { orgId, tier, billing_cycle } = await req.json();
     if (!orgId || !tier) return Response.json({ error: 'Missing params' }, { status: 400 });
-    if (billing_cycle !== 'annual' && billing_cycle !== 'monthly') {
-      return Response.json({ error: 'Invalid billing cycle' }, { status: 400 });
+    // Annual only — reject any monthly request explicitly.
+    if (billing_cycle && billing_cycle !== 'annual') {
+      return Response.json({ error: 'Only annual billing is available for organization memberships.' }, { status: 400 });
+    }
+    if (!SELF_SERVE_TIER_IDS.includes(tier)) {
+      return Response.json({ error: 'Invalid plan. Infrastructure Partnerships are arranged directly with GAIN Power.' }, { status: 400 });
     }
 
-    const plan = PLANS[tier];
-    if (!plan) return Response.json({ error: 'Invalid plan. Infrastructure Partnerships are arranged directly with GAIN Power.' }, { status: 400 });
+    const plan = MEMBERSHIP_TIERS[tier];
+    const amount = plan.priceAnnualCents;
 
     let canBill = user.role === 'admin';
     let identity = null;
@@ -47,18 +45,14 @@ Deno.serve(async (req) => {
     }
     if (!canBill) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
-    const amount = billing_cycle === 'monthly' ? plan.monthly : plan.annual;
-    const interval = billing_cycle === 'monthly' ? 'month' : 'year';
-    const cycleLabel = billing_cycle === 'monthly' ? 'Monthly' : 'Annual';
-
     const session = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
       line_items: [{
         price_data: {
           currency: 'usd',
-          product_data: { name: `GAIN Power ${plan.name} — ${cycleLabel} Membership` },
+          product_data: { name: `GAIN Power ${plan.name} — Annual Membership` },
           unit_amount: amount,
-          recurring: { interval }
+          recurring: { interval: 'year' }
         },
         quantity: 1
       }],
@@ -73,8 +67,8 @@ Deno.serve(async (req) => {
           org_id: orgId,
           gain_id: identity?.gain_id || '',
           tier,
-          billing_cycle,
-          pricing_version: '2026-v2'
+          billing_cycle: 'annual',
+          pricing_version: '2026-v3'
         }
       },
       metadata: {
@@ -82,8 +76,8 @@ Deno.serve(async (req) => {
         type: 'org_membership',
         org_id: orgId,
         tier,
-        billing_cycle,
-        pricing_version: '2026-v2'
+        billing_cycle: 'annual',
+        pricing_version: '2026-v3'
       }
     });
 
