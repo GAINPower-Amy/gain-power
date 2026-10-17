@@ -4,6 +4,20 @@ import { waitUntil } from "base44:runtime";
 import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
 import { escapeHtml } from "../../shared/security.ts";
 import { alertAdmins } from "../../shared/adminAlert.ts";
+import { MEMBERSHIP_TIERS, recomputeModules, buildMembershipPatch } from "../../shared/membershipTiers.ts";
+
+// Supplemental (non-module) co-benefits retained from the credit era so existing
+// systems (Careers Page Sync ingestion, awards credits) keep working. Job posting
+// is now module-gated; job_post_credits are no longer granted here.
+const CO_BENEFITS: Record<string, { syncDays: number; activeLimit: number; nominations: number; booths: number; discount: number }> = {
+  essentials: { syncDays: 0, activeLimit: 0, nominations: 0, booths: 0, discount: 0 },
+  organization_member: { syncDays: 60, activeLimit: 5, nominations: 1, booths: 0, discount: 10 },
+  talent_partner: { syncDays: 90, activeLimit: 10, nominations: 2, booths: 0, discount: 15 },
+  leadership_partner: { syncDays: 180, activeLimit: 25, nominations: 5, booths: 1, discount: 20 },
+  leadership_circle: { syncDays: 365, activeLimit: 50, nominations: 8, booths: 2, discount: 25 },
+  job_spiders: { syncDays: 365, activeLimit: 100, nominations: 10, booths: 2, discount: 30 },
+  infrastructure_partner: { syncDays: 365, activeLimit: 100, nominations: 10, booths: 2, discount: 30 },
+};
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const WEBHOOK_SECRET = Deno.env.get('STRIPE_WEBHOOK_SECRET');
@@ -20,18 +34,16 @@ Deno.serve(async (req) => {
       const base44 = createClientFromRequest(req);
       if (subscription.metadata?.type === 'org_membership') {
         const org_id = subscription.metadata.org_id;
+        const now = new Date();
+        const cur = await base44.asServiceRole.entities.Organization.get(org_id).catch(() => null);
+        const modules = recomputeModules(Array.isArray(cur?.modules) ? cur.modules : [], []);
         await base44.asServiceRole.entities.Organization.update(org_id, {
           membership_plan: 'none',
-          job_post_credits: 0,
-          job_credits_granted: 0,
-          job_discount_pct: 0,
-          nomination_credits: 0,
-          vcf_booth_credits: 0,
-          nomination_discount_pct: 0,
+          modules,
+          membership_expires_at: now.toISOString(),
           spider_included: false,
           careers_sync_active_job_limit: 0,
-          membership_expires_at: new Date().toISOString(),
-          careers_sync_expires_at: new Date().toISOString(),
+          careers_sync_expires_at: now.toISOString(),
           stripe_subscription_id: null
         });
         console.log(`Org ${org_id} membership canceled`);
@@ -47,39 +59,28 @@ Deno.serve(async (req) => {
         const subscription = await stripe.subscriptions.retrieve(String(invoice.subscription));
         if (subscription.metadata?.type === 'org_membership') {
           const base44 = createClientFromRequest(req);
-          const renewalBenefits = {
-            organization_member: { credits: 6, discount: 10, syncDays: 60, activeLimit: 5 },
-            talent_partner: { credits: 16, discount: 15, syncDays: 90, activeLimit: 10 },
-            leadership_partner: { credits: 35, discount: 20, syncDays: 180, activeLimit: 25 },
-            leadership_circle: { credits: 60, discount: 25, syncDays: 365, activeLimit: 50 },
-            infrastructure_partner: { credits: 60, discount: 30, syncDays: 365, activeLimit: 100 }
-          };
           const tier = subscription.metadata.tier;
-          const plan = renewalBenefits[tier];
-          if (plan) {
+          const billingCycle = subscription.metadata.billing_cycle || 'annual';
+          const co = CO_BENEFITS[tier];
+          if (co && MEMBERSHIP_TIERS[tier]) {
             const now = new Date();
             const membershipExpires = new Date(now);
-            const billingCycle = subscription.metadata.billing_cycle || 'annual';
-            if (billingCycle === 'monthly') {
-              membershipExpires.setMonth(membershipExpires.getMonth() + 1);
-            } else {
-              membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
-            }
-            const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
-            await base44.asServiceRole.entities.Organization.update(subscription.metadata.org_id, {
-              membership_plan: tier,
-              job_post_credits: plan.credits,
-              job_credits_granted: plan.credits,
-              job_discount_pct: plan.discount,
-              spider_included: true,
-              careers_sync_started_at: now.toISOString(),
-              careers_sync_expires_at: syncExpires.toISOString(),
-              careers_sync_active_job_limit: plan.activeLimit,
-              membership_started_at: now.toISOString(),
-              membership_expires_at: membershipExpires.toISOString(),
-              stripe_subscription_id: subscription.id
+            membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
+            const cur = await base44.asServiceRole.entities.Organization.get(subscription.metadata.org_id).catch(() => null);
+            const patch = buildMembershipPatch({
+              existingModules: Array.isArray(cur?.modules) ? cur.modules : [],
+              tier,
+              membershipStartedAt: now.toISOString(),
+              membershipExpiresAt: membershipExpires.toISOString(),
+              syncDays: co.syncDays,
+              activeLimit: co.activeLimit,
+              nominations: co.nominations,
+              booths: co.booths,
+              discount: co.discount,
+              stripeSubscriptionId: subscription.id,
             });
-            console.log(`Renewed ${billingCycle} benefits for org ${subscription.metadata.org_id}`);
+            await base44.asServiceRole.entities.Organization.update(subscription.metadata.org_id, patch);
+            console.log(`Renewed annual benefits for org ${subscription.metadata.org_id}`);
             waitUntil((async () => {
               try {
                 let custEmail = null;
@@ -92,6 +93,37 @@ Deno.serve(async (req) => {
               } catch (e) { console.error("hub sync membership_renewed error", e?.message || e); }
             })());
           }
+        }
+      }
+    } else if (event.type === 'customer.subscription.updated') {
+      const subscription = event.data.object;
+      if (subscription.metadata?.type === 'org_membership') {
+        const base44 = createClientFromRequest(req);
+        const tier = subscription.metadata.tier;
+        const orgId = subscription.metadata.org_id;
+        const co = CO_BENEFITS[tier];
+        if (co && MEMBERSHIP_TIERS[tier]) {
+          const now = new Date();
+          let expires = subscription.current_period_end
+            ? new Date(subscription.current_period_end * 1000)
+            : new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+          if (isNaN(expires.getTime())) expires = new Date(now.getFullYear() + 1, now.getMonth(), now.getDate());
+          const cur = await base44.asServiceRole.entities.Organization.get(orgId).catch(() => null);
+          const patch = buildMembershipPatch({
+            existingModules: Array.isArray(cur?.modules) ? cur.modules : [],
+            tier,
+            membershipStartedAt: now.toISOString(),
+            membershipExpiresAt: expires.toISOString(),
+            syncDays: co.syncDays,
+            activeLimit: co.activeLimit,
+            nominations: co.nominations,
+            booths: co.booths,
+            discount: co.discount,
+            stripeCustomerId: subscription.customer ? String(subscription.customer) : undefined,
+            stripeSubscriptionId: subscription.id,
+          });
+          await base44.asServiceRole.entities.Organization.update(orgId, patch);
+          console.log(`Org ${orgId} subscription updated to ${tier}; modules recomputed`);
         }
       }
     } else if (event.type === 'checkout.session.completed') {
@@ -154,50 +186,34 @@ Deno.serve(async (req) => {
       } else if (session.metadata?.type === 'org_membership') {
         const { org_id, tier } = session.metadata;
         
-        const PLAN_BENEFITS = {
-          organization_member: { credits: 6, discount: 10, syncDays: 60, activeLimit: 5, nominations: 1, booths: 0 },
-          talent_partner: { credits: 16, discount: 15, syncDays: 90, activeLimit: 10, nominations: 2, booths: 0 },
-          leadership_partner: { credits: 35, discount: 20, syncDays: 180, activeLimit: 25, nominations: 5, booths: 1 },
-          leadership_circle: { credits: 60, discount: 25, syncDays: 365, activeLimit: 50, nominations: 8, booths: 2 },
-          infrastructure_partner: { credits: 60, discount: 30, syncDays: 365, activeLimit: 100, nominations: 10, booths: 2 },
-          small: { credits: 2, discount: 0, syncDays: 0, activeLimit: 0, nominations: 1, booths: 0 },
-          medium: { credits: 5, discount: 0, syncDays: 0, activeLimit: 0, nominations: 2, booths: 0 },
-          large: { credits: 12, discount: 0, syncDays: 365, activeLimit: 25, nominations: 5, booths: 1 }
-        };
-        const plan = PLAN_BENEFITS[tier];
-        if (!plan) throw new Error(`Unknown organization membership tier: ${tier}`);
-
+        const co = CO_BENEFITS[tier];
+        if (!co || !MEMBERSHIP_TIERS[tier]) {
+          throw new Error(`Unknown organization membership tier: ${tier}`);
+        }
+        const tierDef = MEMBERSHIP_TIERS[tier];
         const now = new Date();
         const membershipExpires = new Date(now);
-        const billingCycle = session.metadata?.billing_cycle || 'annual';
-        if (billingCycle === 'monthly') {
-          membershipExpires.setMonth(membershipExpires.getMonth() + 1);
-        } else {
-          membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
-        }
-        const syncExpires = new Date(now.getTime() + plan.syncDays * 86400000);
+        membershipExpires.setFullYear(membershipExpires.getFullYear() + 1);
 
-        await base44.asServiceRole.entities.Organization.update(org_id, {
-          membership_plan: tier,
-          stripe_customer_id: session.customer,
-          stripe_subscription_id: session.subscription,
-          job_post_credits: plan.credits,
-          job_credits_granted: plan.credits,
-          job_discount_pct: plan.discount,
-          nomination_credits: plan.nominations,
-          vcf_booth_credits: plan.booths,
-          nomination_discount_pct: tier === 'organization_member' ? 0 : 50,
-          spider_included: plan.syncDays > 0,
-          careers_sync_started_at: plan.syncDays > 0 ? now.toISOString() : null,
-          careers_sync_expires_at: plan.syncDays > 0 ? syncExpires.toISOString() : null,
-          careers_sync_active_job_limit: plan.activeLimit,
-          membership_started_at: now.toISOString(),
-          membership_expires_at: membershipExpires.toISOString()
+        const cur = await base44.asServiceRole.entities.Organization.get(org_id).catch(() => null);
+        const patch = buildMembershipPatch({
+          existingModules: Array.isArray(cur?.modules) ? cur.modules : [],
+          tier,
+          membershipStartedAt: now.toISOString(),
+          membershipExpiresAt: membershipExpires.toISOString(),
+          syncDays: co.syncDays,
+          activeLimit: co.activeLimit,
+          nominations: co.nominations,
+          booths: co.booths,
+          discount: co.discount,
+          stripeCustomerId: session.customer,
+          stripeSubscriptionId: session.subscription,
         });
-        console.log(`Org ${org_id} upgraded to ${tier} (${billingCycle}); publication approval remains admin-controlled`);
+        await base44.asServiceRole.entities.Organization.update(org_id, patch);
+        console.log(`Org ${org_id} upgraded to ${tier}; modules: ${tierDef.modules.join(', ')}`);
         const tierLabel = tier.split('_').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-        const cycleLabel = billingCycle === 'monthly' ? 'Monthly' : 'Annual';
-        await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — ${cycleLabel} Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: cycleLabel }, { label: 'Included jobs', value: String(plan.credits) }, { label: 'Additional-job discount', value: `${plan.discount}%` }], `Thank you for becoming a GAIN Power ${tierLabel}. Your ${cycleLabel.toLowerCase()} benefits are now active.`);
+        const fairUseLabel = tierDef.fair_use_posts === null ? 'Unlimited' : String(tierDef.fair_use_posts);
+        await sendReceipt(customerEmail, `Payment Receipt: GAIN Power ${tierLabel}`, `GAIN Power ${tierLabel} — Annual Membership`, session.amount_total, session.id, [{ label: 'Plan', value: tierLabel }, { label: 'Billing', value: 'Annual' }, { label: 'Fair-use posts', value: fairUseLabel }, { label: 'Modules', value: tierDef.modules.join(', ') }], `Thank you for becoming a GAIN Power ${tierLabel}. Your annual benefits are now active.`);
         waitUntil((async () => {
           try {
             const identity = await resolveIdentity(base44, customerEmail);
@@ -267,15 +283,8 @@ Deno.serve(async (req) => {
       } else if (session.metadata?.type === 'feature_job') {
         const { job_id } = session.metadata;
         if (job_id) {
-          const featuredJob = await base44.asServiceRole.entities.Job.get(job_id).catch(() => null);
-          const featuredUpdate: Record<string, unknown> = { featured: true };
-          // Featuring is the paid premium: a live job gets the 60-day window.
-          if (featuredJob?.status === 'published') {
-            const premiumEnd = Date.now() + 60 * 86400000;
-            const current = featuredJob.expires_at ? new Date(featuredJob.expires_at).getTime() : 0;
-            if (current < premiumEnd) featuredUpdate.expires_at = new Date(premiumEnd).toISOString();
-          }
-          await base44.asServiceRole.entities.Job.update(job_id, featuredUpdate);
+          // Featuring no longer extends a job's 30-day hard stop.
+          await base44.asServiceRole.entities.Job.update(job_id, { featured: true });
           console.log(`Job ${job_id} featured`);
           await sendReceipt(customerEmail, `Payment Receipt: Feature Job Listing`, 'Feature Job Listing', session.amount_total, session.id, [], `Thank you for your payment! Your job is now featured on GAIN Power.`);
         }

@@ -1,9 +1,14 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { waitUntil } from 'base44:runtime';
+import { evaluateFairUse } from '../../shared/fairUse.ts';
 
-// Allows a job's owner to unpublish/expire their own job, and republish
-// ONLY if the job was previously paid (a completed JobOrder exists or
-// publish_credit_consumed_at is set, or the org has job_post_credits).
-// Admins and moderators can set any status directly.
+const EDIT_ROLES = new Set(['primary_admin', 'owner', 'admin', 'editor']);
+
+// Allows a job's owner to unpublish/expire their own job, and republish ONLY if
+// the org has the job_posting module, a legacy job_post_credits balance, or the
+// job already carries a publish-credit marker. Admins and moderators can set any
+// status directly. Authorization is the job creator OR an OrgMembership manager
+// of the job's org — contact_email matching alone is no longer sufficient.
 export default async function (req) {
   try {
     const base44 = createClientFromRequest(req);
@@ -22,27 +27,32 @@ export default async function (req) {
     if (!job) return Response.json({ error: 'Job not found' }, { status: 404 });
 
     const isAdmin = user.role === 'admin' || user.role === 'moderator';
-    const isOwner = job.created_by_id === user.id || job.contact_email === user.email;
+    const isCreator = job.created_by_id === user.id;
 
-    if (!isAdmin && !isOwner) {
+    // Authorization: job creator OR an OrgMembership manager of the job's org.
+    let isOrgManager = false;
+    if (job.org_id && !isCreator) {
+      const memberships = await base44.asServiceRole.entities.OrgMembership.filter(
+        { org_id: job.org_id, auth_user_ids: user.id }, null, 5
+      ).catch(() => []);
+      isOrgManager = memberships.some((m) => EDIT_ROLES.has(m.org_role));
+    }
+    if (!isAdmin && !isCreator && !isOrgManager) {
       return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
 
-    // Non-admins can only publish if the job was previously paid
-    if (!isAdmin && status === 'published') {
+    const org = job.org_id ? await base44.asServiceRole.entities.Organization.get(job.org_id).catch(() => null) : null;
+    const hasJobPostingModule = Array.isArray(org?.modules) && org.modules.includes('job_posting');
+
+    // Publish entitlement (non-admins): job_posting module, or legacy credits.
+    // Career Center sync and ATS-pushed jobs keep their existing exemptions.
+    const isCareersSync = job.source === 'career_center';
+    const isAtsJob = !!job.module_gated_at && String(job.external_id || '').startsWith('ats:');
+    if (!isAdmin && status === 'published' && !isCareersSync && !isAtsJob) {
+      const hasLegacyCredits = org ? Number(org.job_post_credits || 0) > 0 : false;
       const hasCreditMarker = !!job.publish_credit_consumed_at;
-      let hasJobOrder = false;
-      let hasOrgCredits = false;
-      if (job.org_id) {
-        const orders = await base44.asServiceRole.entities.JobOrder.filter(
-          { org_id: job.org_id, status: 'completed' }, null, 1
-        );
-        hasJobOrder = orders.length > 0;
-        const org = await base44.asServiceRole.entities.Organization.get(job.org_id).catch(() => null);
-        hasOrgCredits = Number(org?.job_post_credits || 0) > 0;
-      }
-      if (!hasCreditMarker && !hasJobOrder && !hasOrgCredits) {
-        return Response.json({ error: 'Publishing requires a paid job post credit or membership.' }, { status: 403 });
+      if (!hasJobPostingModule && !hasLegacyCredits && !hasCreditMarker) {
+        return Response.json({ error: 'Publishing requires the job_posting membership module or a paid job post credit.' }, { status: 403 });
       }
     }
 
@@ -50,15 +60,36 @@ export default async function (req) {
     if (status === 'published' && !job.published_at) {
       updates.published_at = new Date().toISOString();
     }
-    // Hard stop: a listing lives 30 days (60 for a paid featured listing). Only publishing a
-    // job that is not currently live, or an explicit renew, restarts the clock. Re-saving or
-    // editing a live job never extends it. expires_at is server-controlled (admin-write only).
+    // Hard stop: every listing lives 30 days, including featured ones. Only a
+    // publish of a not-currently-live job, or an explicit renew, restarts the
+    // clock. Re-saving or editing a live job never extends it; expires_at is
+    // server-controlled.
     if (status === 'published' && (renew === true || job.status !== 'published' || !job.expires_at)) {
-      const days = job.featured === true ? 60 : 30;
-      updates.expires_at = new Date(Date.now() + days * 86400000).toISOString();
+      updates.expires_at = new Date(Date.now() + 30 * 86400000).toISOString();
     }
 
     await base44.asServiceRole.entities.Job.update(job_id, updates);
+
+    // Fair-use review flag (never blocks). Set on a publish or renew for orgs on
+    // a tier with a finite fair_use_posts.
+    waitUntil((async () => {
+      if (status !== 'published' || !org?.id) return;
+      if (renew !== true && job.status === 'published') return; // re-save of a live job doesn't recount
+      try {
+        const fair = await evaluateFairUse(base44, { id: org.id, membership_plan: org.membership_plan });
+        if (!fair?.exceeded) return;
+        const reason = fair.reason || '';
+        const now = new Date().toISOString();
+        const cur = await base44.asServiceRole.entities.Organization.get(org.id).catch(() => null);
+        if (cur && (cur.fair_use_flag_reason !== reason || !cur.fair_use_flagged_at)) {
+          await base44.asServiceRole.entities.Organization.update(org.id, {
+            fair_use_flagged_at: now,
+            fair_use_flag_reason: reason,
+          });
+        }
+      } catch (e) { /* non-fatal: fair-use flag is review-only */ }
+    })());
+
     return Response.json({ success: true });
   } catch (error) {
     return Response.json({ error: error?.message || 'Unable to update job status' }, { status: 500 });

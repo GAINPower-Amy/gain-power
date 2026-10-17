@@ -44,6 +44,12 @@ Deno.serve(async (req) => {
     const org = await base44.asServiceRole.entities.Organization.get(job.org_id).catch(() => null);
     if (!org) return Response.json({ skipped: true, reason: 'org_not_found' });
 
+    // Module-gated orgs publish without consuming credits.
+    const hasJobPostingModule = Array.isArray(org.modules) && org.modules.includes('job_posting');
+    if (hasJobPostingModule) {
+      return Response.json({ success: true, module_gated: true });
+    }
+
     const credits = Number(org.job_post_credits || 0);
     if (credits <= 0) {
       await base44.asServiceRole.entities.Job.update(job.id, { status: 'draft' });
