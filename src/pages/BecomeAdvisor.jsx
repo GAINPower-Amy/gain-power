@@ -163,7 +163,7 @@ export default function BecomeAdvisor() {
         </div>
       </div>
 
-      <div className="max-w-3xl mx-auto px-4 sm:px-6 -mt-8">
+      <div className="relative z-10 max-w-3xl mx-auto px-4 sm:px-6 -mt-8">
         {/* Status card */}
         <div className={`bg-white rounded-2xl border border-slate-200 shadow-sm p-5 mb-6 flex items-center gap-3`}>
           <div className={`w-10 h-10 rounded-full ${statusMeta.bg} flex items-center justify-center shrink-0`}>
