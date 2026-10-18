@@ -44,7 +44,7 @@ export default async function(req) {
 
     const adminEmail = secrets.get('ADMIN_EMAIL');
     // Beta app domain (gainpower.org still points to the legacy marketing site).
-    const REVIEW_URL = 'https://gainpower.app/AdminApplications';
+    const REVIEW_URL = 'https://gainpower.org/AdminApplications';
 
     const source = app.how_heard || (app.why_join === 'Joined from the waitlist landing page'
       ? 'Waitlist landing page'

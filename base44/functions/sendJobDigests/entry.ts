@@ -76,7 +76,7 @@ Deno.serve(async (req) => {
       const matchedJobs = relevantJobs.filter(j => matchesFilters(j, alert));
 
       if (matchedJobs.length > 0) {
-        const safeHost = escapeHtml((req.headers.get('host') || 'gainpower.app').replace(/[^a-zA-Z0-9.\-:]/g, ''));
+        const safeHost = escapeHtml((req.headers.get('host') || 'gainpower.org').replace(/[^a-zA-Z0-9.\-:]/g, ''));
         const e = (v) => escapeHtml(v);
         let jobListHtml = matchedJobs.map(j => `
           <div style="margin-bottom: 15px; padding-bottom: 15px; border-bottom: 1px solid #eee;">

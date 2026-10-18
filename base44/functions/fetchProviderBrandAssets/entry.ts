@@ -8,7 +8,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 const MAX_TARGETS = 10;
 const FETCH_TIMEOUT_MS = 7000;
 const MAX_HTML_CHARS = 500000;
-const BOT_UA = 'GAINPowerBot/1.0 (+https://gain-org-link.base44.app)';
+const BOT_UA = 'GAINPowerBot/1.0 (+https://gainpower.org)';
 const BROWSER_UA = 'Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0 Safari/537.36';
 
 const PRIVATE_HOST = /^(localhost|127\.|0\.0\.0\.0|10\.|192\.168\.|172\.(1[6-9]|2[0-9]|3[01])\.|169\.254\.|\[::1\])/i;

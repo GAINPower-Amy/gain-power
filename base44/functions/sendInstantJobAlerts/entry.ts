@@ -61,7 +61,7 @@ Deno.serve(async (req) => {
       return Response.json({ status: 'skipped', reason: 'Already was published' });
     }
 
-    const appUrl = 'https://gain-org-link.base44.app';
+    const appUrl = 'https://gainpower.org';
     const orgSlug = job.org_name ? job.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'company';
     const dateStr = job.published_at ? job.published_at.split('T')[0] : new Date().toISOString().split('T')[0];
     const jobUrl = job.slug

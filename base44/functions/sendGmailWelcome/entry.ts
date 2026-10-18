@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
 
 // Gmail SHARED connector: the app builder's Gmail account sends on behalf of the app.
 const BRAND = 'GAIN Power';
-const APP_URL = 'https://gainpower.app';
+const APP_URL = 'https://gainpower.org';
 const LOGO_URL = 'https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/4a81fd5c4_12ccf7gainpowericonfavicon.png';
 
 function escapeHtml(s) {

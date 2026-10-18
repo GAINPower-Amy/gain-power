@@ -57,7 +57,7 @@ export default async function (req: Request): Promise<Response> {
     // Paid upgrade: create a Stripe Checkout session and return its URL. The
     // webhook grants the plan after payment is confirmed.
     const pricing = PLAN_PRICING[planId];
-    const origin = req.headers.get('origin') || 'https://gain-org-link.base44.app';
+    const origin = req.headers.get('origin') || 'https://gainpower.org';
     const success_url = safeReturnUrl(body?.return_url, origin, '/MembershipManagement?upgraded=1');
     const cancel_url = safeReturnUrl(body?.return_url, origin, '/MembershipManagement?canceled=1');
 

@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
                     vars: {
                         sender_name: message.sender_name || message.sender_email,
                         message_preview: message.content ? message.content.substring(0, 200) : '',
-                        link: `https://gainpower.app${notificationLink}`
+                        link: `https://gainpower.org${notificationLink}`
                     },
                     fallbackSubject: 'New message from {{sender_name}}',
                     fallbackBody: 'You have received a new message from {{sender_name}} on GAIN Power.\n\nMessage preview:\n"{{message_preview}}..."\n\nView and reply here: {{link}}',

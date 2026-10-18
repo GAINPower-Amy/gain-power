@@ -39,9 +39,9 @@ Deno.serve(async (req) => {
         <p>We've missed you on <strong>GAIN Power</strong>! It's been about ${daysInactive} days since you last visited.</p>
         <p>A lot has happened since then — here's what you might have missed:</p>
         <ul>
-          <li><strong>New Jobs:</strong> Fresh opportunities posted by campaigns and progressive orgs → <a href="https://gainpower.app/Jobs">Browse Jobs</a></li>
-          <li><strong>New Connections:</strong> Members are joining every day and looking to connect → <a href="https://gainpower.app/People">Meet People</a></li>
-          <li><strong>Events & Trainings:</strong> Virtual and in-person events to help you grow → <a href="https://gainpower.app/Events">View Events</a></li>
+          <li><strong>New Jobs:</strong> Fresh opportunities posted by campaigns and progressive orgs → <a href="https://gainpower.org/Jobs">Browse Jobs</a></li>
+          <li><strong>New Connections:</strong> Members are joining every day and looking to connect → <a href="https://gainpower.org/People">Meet People</a></li>
+          <li><strong>Events & Trainings:</strong> Virtual and in-person events to help you grow → <a href="https://gainpower.org/Events">View Events</a></li>
         </ul>
         <p>Come back and see what's new. If there's anything we can do to make GAIN Power more useful for you, just reply to this email — we read every response.</p>
         <p>Hope to see you back soon,<br/>The GAIN Power Team</p>`;

@@ -6,7 +6,7 @@ export const CREATOR = {
   url: "https://amypritchard.com/",
 };
 
-export const GAIN_POWER_URL = "https://gainpower.app/";
+export const GAIN_POWER_URL = "https://gainpower.org/";
 export const AMPLIFY_POWER_URL = "https://amplifypower.org/";
 
 // Compact one-line credit used in the footer and About page.
@@ -26,7 +26,7 @@ export const FOOTER_CREDIT = {
 // The GAINiverse — connected organizations, programs, and tools.
 export const GAINIVERSE_LINKS = [
   { name: "GAIN Plan", desc: "Our dynamic prospectus", url: "https://gainplan.org/" },
-  { name: "GAIN Power", desc: "Career platform, community, and marketplace", url: "https://gainpower.app/" },
+  { name: "GAIN Power", desc: "Career platform, community, and marketplace", url: "https://gainpower.org/" },
   { name: "GAINPower.org", desc: "Organization and program information", url: "https://gainpower.org/" },
   { name: "Career Center", desc: "Jobs for talent and hiring for employers", url: "https://careercenter.gainpower.org/" },
   { name: "GAIN ATS", desc: "Hiring tools and executive search", url: "https://gainats.com/" },

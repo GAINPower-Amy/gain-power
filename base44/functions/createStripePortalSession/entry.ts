@@ -38,7 +38,7 @@ Deno.serve(async (req) => {
 
     const session = await stripe.billingPortal.sessions.create({
       customer: org.stripe_customer_id,
-      return_url: `https://gain-org-link.base44.app/OrgInvoices?org_id=${orgId}`,
+      return_url: `https://gainpower.org/OrgInvoices?org_id=${orgId}`,
     });
 
     return Response.json({ url: session.url });

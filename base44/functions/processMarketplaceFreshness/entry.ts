@@ -66,7 +66,7 @@ export default async function(req: Request) {
             await base44.asServiceRole.integrations.Core.SendEmail({
               to: email,
               subject: `${org.org_name}'s GAIN marketplace page was archived for staleness`,
-              body: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:620px;margin:0 auto;padding:24px;color:#171717"><h2>Your marketplace page is archived</h2><p><strong>${org.org_name}</strong>'s marketplace listing went 180 days without a manager update or confirmation, so it has been removed from marketplace discovery until it is reconfirmed.</p><p>The underlying GAIN organization record has not been deleted.</p><p><a href="https://gainpower.app/OrgDashboard" style="display:inline-block;background:#111;color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Review and restore page</a></p></div>`,
+              body: `<div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',sans-serif;max-width:620px;margin:0 auto;padding:24px;color:#171717"><h2>Your marketplace page is archived</h2><p><strong>${org.org_name}</strong>'s marketplace listing went 180 days without a manager update or confirmation, so it has been removed from marketplace discovery until it is reconfirmed.</p><p>The underlying GAIN organization record has not been deleted.</p><p><a href="https://gainpower.org/OrgDashboard" style="display:inline-block;background:#111;color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Review and restore page</a></p></div>`,
               from_name: 'GAIN Power',
             });
           } catch (_) {}
@@ -95,7 +95,7 @@ export default async function(req: Request) {
           <p><strong>${org.org_name}</strong>'s marketplace page has not been confirmed or updated in <strong>${age} days</strong>.</p>
           <p>Accurate, current information helps both providers and people looking for services. If everything is still correct, you do not need to edit anything — simply open your organization dashboard and click <strong>Everything is still accurate</strong>.</p>
           ${daysRemaining <= 30 ? `<p style="padding:12px 14px;background:#fff4e5;border-radius:10px"><strong>${daysRemaining} days remain</strong> before the marketplace listing is archived for staleness. Archiving the marketplace listing does not delete the GAIN organization record, and confirming the information restores it.</p>` : ''}
-          <p><a href="https://gainpower.app/OrgDashboard" style="display:inline-block;background:#111;color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Review or confirm page</a></p>
+          <p><a href="https://gainpower.org/OrgDashboard" style="display:inline-block;background:#111;color:white;text-decoration:none;padding:12px 20px;border-radius:999px;font-weight:600">Review or confirm page</a></p>
           <p style="font-size:13px;color:#666;margin-top:28px">GAIN Power uses freshness confirmation to keep marketplace information useful. Freshness is not a quality score and does not affect the default relevance ranking.</p>
         </div>`;
 

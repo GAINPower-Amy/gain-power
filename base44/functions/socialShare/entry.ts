@@ -20,7 +20,7 @@ Deno.serve(async (req) => {
     const forwardedHost = req.headers.get("x-forwarded-host") || "";
     const allowedHosts = new Set(["gainpower.app", "www.gainpower.app", "gainpower.org", "www.gainpower.org"]);
     const candidateHost = forwardedHost.split(',')[0].trim().toLowerCase();
-    const redirectOrigin = allowedHosts.has(candidateHost) ? `https://${candidateHost}` : "https://gainpower.app";
+    const redirectOrigin = allowedHosts.has(candidateHost) ? `https://${candidateHost}` : "https://gainpower.org";
     
     let title = SITE_NAME;
     let description = "Grassroots Advocacy, Initiatives and Network - powering progressive infrastructure.";

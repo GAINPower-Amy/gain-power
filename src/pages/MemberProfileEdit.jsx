@@ -40,7 +40,7 @@ import { toast } from "sonner";
 
 // Canonical production origin so the public profile URL preview always shows the
 // real domain instead of whichever preview/sandbox host the builder is on.
-const CANONICAL_ORIGIN = "https://gainpower.app";
+const CANONICAL_ORIGIN = "https://gainpower.org";
 
 const HOW_HEARD_OPTIONS = [
   "A colleague or friend",

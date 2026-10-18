@@ -29,13 +29,13 @@ Deno.serve(async (req) => {
         <p>Welcome to <strong>GAIN Power</strong> — the largest network of progressive professionals. Your profile has been approved and you're officially in!</p>
         <p>Here's how to get the most out of your membership:</p>
         <ul>
-          ${wantsJobs ? '<li><strong>🔍 Find Jobs:</strong> Browse hundreds of roles on campaigns and at progressive orgs → <a href="https://gainpower.app/Jobs">View Jobs</a></li>' : ''}
-          ${wantsNetwork ? '<li><strong>🤝 Build Your Network:</strong> Connect with fellow organizers and professionals → <a href="https://gainpower.app/People">Browse People</a></li>' : ''}
-          ${wantsLearn ? '<li><strong>📚 Level Up:</strong> Access trainings, masterclasses, and thought leadership → <a href="https://gainpower.app/LearningDashboard">Start Learning</a></li>' : ''}
-          ${!hasHereTo ? '<li><strong>🛠️ Complete Your Profile:</strong> Add your skills and goals to get personalized recommendations → <a href="https://gainpower.app/CandidateProfile">Update Profile</a></li>' : ''}
-          <li><strong>📅 Upcoming Events:</strong> Meet the community at virtual and in-person gatherings → <a href="https://gainpower.app/Events">See Events</a></li>
+          ${wantsJobs ? '<li><strong>🔍 Find Jobs:</strong> Browse hundreds of roles on campaigns and at progressive orgs → <a href="https://gainpower.org/Jobs">View Jobs</a></li>' : ''}
+          ${wantsNetwork ? '<li><strong>🤝 Build Your Network:</strong> Connect with fellow organizers and professionals → <a href="https://gainpower.org/People">Browse People</a></li>' : ''}
+          ${wantsLearn ? '<li><strong>📚 Level Up:</strong> Access trainings, masterclasses, and thought leadership → <a href="https://gainpower.org/LearningDashboard">Start Learning</a></li>' : ''}
+          ${!hasHereTo ? '<li><strong>🛠️ Complete Your Profile:</strong> Add your skills and goals to get personalized recommendations → <a href="https://gainpower.org/CandidateProfile">Update Profile</a></li>' : ''}
+          <li><strong>📅 Upcoming Events:</strong> Meet the community at virtual and in-person gatherings → <a href="https://gainpower.org/Events">See Events</a></li>
         </ul>
-        <p>If you have any questions, just reply to this email or visit our <a href="https://gainpower.app/Help">Help Center</a>.</p>
+        <p>If you have any questions, just reply to this email or visit our <a href="https://gainpower.org/Help">Help Center</a>.</p>
         <p>Let's build the movement together,<br/>The GAIN Power Team</p>`;
 
       await base44.asServiceRole.integrations.Core.SendEmail({

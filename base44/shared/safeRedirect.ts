@@ -9,11 +9,13 @@
  */
 
 const APP_ID = "698df6f8e4033c78a98bc691";
-const CANONICAL_ORIGIN = "https://gain-org-link.base44.app";
+const CANONICAL_ORIGIN = "https://gainpower.org";
 const TRUSTED_HOSTS = new Set([
   "gain-org-link.base44.app",
   "gainpower.org",
   "www.gainpower.org",
+  "gainpower.app",
+  "www.gainpower.app",
 ]);
 
 function trustedOrigin(value: string | null | undefined): string | null {

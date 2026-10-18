@@ -1,7 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 
-const APP_URL = 'https://gain-org-link.base44.app';
+const APP_URL = 'https://gainpower.org';
 
 // Mirrors the client-side normalization in src/lib/standardQuestions.js — the two must agree,
 // since a vendor's standing answer is looked up by this key on both sides.

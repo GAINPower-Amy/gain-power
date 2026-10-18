@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Check, Copy, ExternalLink, Code2, Palette, Link2 } from "lucide-react";
 
-const BASE_URL = "https://gain-org-link.base44.app/embed/consultants";
+const BASE_URL = "https://gainpower.org/embed/consultants";
 
 function buildSrc(params = {}) {
   const usp = new URLSearchParams();
@@ -212,7 +212,7 @@ export default function EmbedPartnerKit() {
       <footer className="border-t border-black/10 bg-white">
         <div className="max-w-5xl mx-auto px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-3">
           <p className="text-xs text-black/40">© 2026 GAIN Power. A leadership network for pro-democracy professionals.</p>
-          <a href="https://gain-org-link.base44.app" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#144fd9] hover:underline">gain-org-link.base44.app</a>
+          <a href="https://gainpower.org" target="_blank" rel="noopener noreferrer" className="text-xs font-semibold text-[#144fd9] hover:underline">gainpower.org</a>
         </div>
       </footer>
     </div>

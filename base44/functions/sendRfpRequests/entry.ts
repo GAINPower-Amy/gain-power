@@ -42,7 +42,7 @@ export default async function (req) {
     const budget_range = String(rfp.budget_range || 'Not specified');
     const timeline = String(rfp.timeline || 'Not specified');
     const deadline = rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Not specified';
-    const proposal_url = `https://gain-org-link.base44.app/RFPDetail?id=${rfp_id}`;
+    const proposal_url = `https://gainpower.org/RFPDetail?id=${rfp_id}`;
 
     // Fetch vendor organizations from the database by trusted IDs only.
     const orgs = await base44.asServiceRole.entities.Organization.filter({

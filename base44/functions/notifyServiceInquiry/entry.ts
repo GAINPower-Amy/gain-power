@@ -36,7 +36,7 @@ export default async function (req) {
       : inquiry.sender_email;
     const messageBody = inquiry.message || inquiry.description || '(no message provided)';
     const dashboardPath = '/VendorDashboard';
-    const appUrl = 'https://gain-org-link.base44.app';
+    const appUrl = 'https://gainpower.org';
     const dashboardLink = appUrl ? appUrl + dashboardPath : dashboardPath;
 
 

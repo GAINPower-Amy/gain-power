@@ -12,7 +12,7 @@ export interface AdminAlert {
   metadata?: Record<string, unknown>;
 }
 
-const APP_URL = 'https://gainpower.app';
+const APP_URL = 'https://gainpower.org';
 
 export async function alertAdmins(base44: any, alert: AdminAlert): Promise<void> {
   try {

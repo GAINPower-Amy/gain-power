@@ -50,10 +50,10 @@ Deno.serve(async (req) => {
         </div>
         <p><strong>Tips to boost your visibility:</strong></p>
         <ul>
-          <li>Post a new job to get featured in our job digest → <a href="https://gainpower.app/OrgJobDashboard">Post a Job</a></li>
-          <li>Share a thought leadership piece to establish expertise → <a href="https://gainpower.app/Posts">Write a Post</a></li>
-          <li>Update your profile with recent projects and case studies → <a href="https://gainpower.app/OrgDashboard">Edit Profile</a></li>
-          ${org.membership_plan === 'none' ? '<li><strong>Upgrade your plan</strong> for more job post credits and premium placement → <a href="https://gainpower.app/OrgMembershipUpgrade">View Plans</a></li>' : ''}
+          <li>Post a new job to get featured in our job digest → <a href="https://gainpower.org/OrgJobDashboard">Post a Job</a></li>
+          <li>Share a thought leadership piece to establish expertise → <a href="https://gainpower.org/Posts">Write a Post</a></li>
+          <li>Update your profile with recent projects and case studies → <a href="https://gainpower.org/OrgDashboard">Edit Profile</a></li>
+          ${org.membership_plan === 'none' ? '<li><strong>Upgrade your plan</strong> for more job post credits and premium placement → <a href="https://gainpower.org/OrgMembershipUpgrade">View Plans</a></li>' : ''}
         </ul>
         <p>Thanks for being part of the GAIN Power community,<br/>The GAIN Power Team</p>`;
 

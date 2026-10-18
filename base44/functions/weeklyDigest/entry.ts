@@ -69,7 +69,7 @@ This week's highlights:
     const accentLime = '#bffa30';
     const accentPink = '#eb00b0';
     const accentMint = '#48f1d0';
-    const baseUrl = 'https://gainpower.app';
+    const baseUrl = 'https://gainpower.org';
 
     const jobsHtml = newJobs.length > 0 ? `
       <tr><td style="padding: 32px 0 16px;">
@@ -208,7 +208,7 @@ This week's highlights:
         <!-- Footer -->
         <tr><td style="background: #000; padding: 28px 40px; margin-top: 16px;">
           <p style="margin: 0 0 8px; font-size: 13px; color: rgba(255,255,255,0.5);">You're receiving this because you're an active GAIN Power member.</p>
-          <a href="${baseUrl}" style="font-size: 12px; font-weight: 700; color: ${accentLime}; text-decoration: none;">Visit gainpower.app →</a>
+          <a href="${baseUrl}" style="font-size: 12px; font-weight: 700; color: ${accentLime}; text-decoration: none;">Visit gainpower.org →</a>
         </td></tr>
 
       </table>

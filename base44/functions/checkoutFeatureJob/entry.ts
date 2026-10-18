@@ -50,8 +50,8 @@ Deno.serve(async (req) => {
         quantity: 1,
       }],
       mode: 'payment',
-      success_url: `https://gain-org-link.base44.app/OrgJobDashboard?org_id=${orgId}`,
-      cancel_url: `https://gain-org-link.base44.app/OrgJobDashboard?org_id=${orgId}`,
+      success_url: `https://gainpower.org/OrgJobDashboard?org_id=${orgId}`,
+      cancel_url: `https://gainpower.org/OrgJobDashboard?org_id=${orgId}`,
       customer_email: user.email,
       metadata: {
         base44_app_id: Deno.env.get('BASE44_APP_ID'),

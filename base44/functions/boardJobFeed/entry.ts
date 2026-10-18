@@ -17,7 +17,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 //    credit/billing markers or internal provenance fields
 //  - honors anonymous_posting and custom company names
 
-const HUB_ORIGIN = 'https://gainpower.app';
+const HUB_ORIGIN = 'https://gainpower.org';
 const MAX_JOBS = 200;
 
 // Which job types each board app may read. Add a board by adding a line.

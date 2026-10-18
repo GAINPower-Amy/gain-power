@@ -7,7 +7,7 @@ import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
 // Submit this function's URL in Google Search Console as the jobs sitemap,
 // and/or reference it from robots.txt via a Sitemap: line.
 
-const SITE = "https://gainpower.app";
+const SITE = "https://gainpower.org";
 
 function esc(s: string): string {
   return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&apos;");

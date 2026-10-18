@@ -31,7 +31,7 @@ Deno.serve(async (req) => {
       return Response.json({ skipped: true, reason: 'Organization already claimed' });
     }
 
-    const orgUrl = `https://gainpower.app/org/${org.slug}`;
+    const orgUrl = `https://gainpower.org/org/${org.slug}`;
 
     await base44.asServiceRole.integrations.Core.SendEmail({
       to: contactEmail,
