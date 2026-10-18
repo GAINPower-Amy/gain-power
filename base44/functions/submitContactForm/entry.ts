@@ -1,6 +1,24 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { alertAdmins } from '../../shared/adminAlert.ts';
 
+async function verifyTurnstile(token: string, ip: string) {
+    const secret = Deno.env.get('TURNSTILE_SECRET_KEY');
+    const siteKey = Deno.env.get('TURNSTILE_SITE_KEY');
+    // Dormant until BOTH keys are configured, so the form can never lock itself out.
+    if (!secret || !siteKey) return true;
+    if (!token) return false;
+    try {
+        const body = new URLSearchParams({ secret, response: token });
+        if (ip && ip !== 'unknown') body.set('remoteip', ip);
+        const res = await fetch('https://challenges.cloudflare.com/turnstile/v0/siteverify', { method: 'POST', body });
+        const data = await res.json();
+        return data?.success === true;
+    } catch (_) {
+        // Cloudflare unreachable: fail open so real people are not blocked.
+        return true;
+    }
+}
+
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -21,6 +39,17 @@ Deno.serve(async (req) => {
             if (value && !/^https:\/\//i.test(value)) {
                 return Response.json({ error: 'Video links must use HTTPS.' }, { status: 400 });
             }
+        }
+
+        // Bot checks: hidden honeypot field, too-fast submission, Cloudflare Turnstile.
+        const honeypot = String(input?.honeypot || '');
+        const startedAt = Number(input?.started_at || 0);
+        if (honeypot || (startedAt && Date.now() - startedAt < 3000)) {
+            await base44.asServiceRole.entities.PublicRequestLog.create({ request_type: 'contact_form', ip_address: ip, identifier: 'bot_check', blocked: true });
+            return Response.json({ success: true });
+        }
+        if (!(await verifyTurnstile(String(input?.turnstile_token || ''), ip))) {
+            return Response.json({ error: 'Please complete the human check and try again.' }, { status: 400 });
         }
 
         const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: 'contact_form', ip_address: ip });
