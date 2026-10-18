@@ -10,7 +10,7 @@ Disallow: /functions/
 Disallow: /api/
 Allow: /
 
-Sitemap: https://gainpower.app/sitemap.xml
+Sitemap: https://gainpower.org/sitemap.xml
 
 # AI search crawlers (cited in AI answers) — allowed
 User-agent: OAI-SearchBot
