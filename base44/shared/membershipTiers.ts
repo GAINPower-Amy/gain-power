@@ -77,6 +77,21 @@ export const SELF_SERVE_TIER_IDS = Object.keys(MEMBERSHIP_TIERS).filter(
   (id) => !MEMBERSHIP_TIERS[id].custom
 );
 
+// Resolve a tier from a Stripe line-item unit_amount (price in cents).
+// Only matches self-serve tiers — custom tiers (e.g. infrastructure_partner,
+// priceAnnualCents 0) are identified solely via subscription metadata. The
+// webhook uses this to keep the Organization membership record in sync with
+// tier changes made through the Stripe Customer Portal or Dashboard, which
+// update the price but not the app-set metadata.
+export function tierFromUnitAmount(unitAmount: number | null | undefined): string | null {
+  if (unitAmount == null) return null;
+  for (const id of SELF_SERVE_TIER_IDS) {
+    const t = MEMBERSHIP_TIERS[id];
+    if (t && t.priceAnnualCents === unitAmount) return id;
+  }
+  return null;
+}
+
 // Recompute the modules array for an org moving to a tier.
 // Preserves add-on modules (donate_button, lead_gen_funnel, a_la_carte) the org
 // already had, removes tier-owned modules from the previous tier, then adds this

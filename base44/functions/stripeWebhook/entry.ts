@@ -4,7 +4,7 @@ import { waitUntil } from "base44:runtime";
 import { syncToHub, resolveIdentity } from "../../shared/gainSync.ts";
 import { escapeHtml } from "../../shared/security.ts";
 import { alertAdmins } from "../../shared/adminAlert.ts";
-import { MEMBERSHIP_TIERS, recomputeModules, buildMembershipPatch } from "../../shared/membershipTiers.ts";
+import { MEMBERSHIP_TIERS, recomputeModules, buildMembershipPatch, tierFromUnitAmount } from "../../shared/membershipTiers.ts";
 import { provisionAtsCompany } from "../../shared/atsProvision.ts";
 
 // Supplemental (non-module) co-benefits retained from the credit era so existing
@@ -69,7 +69,11 @@ Deno.serve(async (req) => {
         const subscription = await stripe.subscriptions.retrieve(String(invoice.subscription));
         if (subscription.metadata?.type === 'org_membership') {
           const base44 = createClientFromRequest(req);
-          const tier = subscription.metadata.tier;
+          // Tier is authoritative from the line-item price (Portal/Dashboard
+          // changes update price, not metadata); fall back to metadata.
+          const lineItem = subscription.items?.data?.[0];
+          const unitAmount = lineItem?.price?.unit_amount;
+          const tier = tierFromUnitAmount(unitAmount) || subscription.metadata.tier;
           const billingCycle = subscription.metadata.billing_cycle || 'annual';
           const co = CO_BENEFITS[tier];
           if (co && MEMBERSHIP_TIERS[tier]) {
@@ -120,7 +124,11 @@ Deno.serve(async (req) => {
       const subscription = event.data.object;
       if (subscription.metadata?.type === 'org_membership') {
         const base44 = createClientFromRequest(req);
-        const tier = subscription.metadata.tier;
+        // Tier is authoritative from the line-item price (Portal/Dashboard
+        // changes update price, not metadata); fall back to metadata.
+        const lineItem = subscription.items?.data?.[0];
+        const unitAmount = lineItem?.price?.unit_amount;
+        const tier = tierFromUnitAmount(unitAmount) || subscription.metadata.tier;
         const orgId = subscription.metadata.org_id;
         const co = CO_BENEFITS[tier];
         if (co && MEMBERSHIP_TIERS[tier]) {
