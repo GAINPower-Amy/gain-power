@@ -238,7 +238,8 @@ const PUBLIC_PATHS = new Set([
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations',
-  '/code-of-conduct', '/nda', '/getinvolved'
+  '/code-of-conduct', '/nda', '/getinvolved',
+  '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
 ]);
 
 const isPublicRoute = (pathname) => {
@@ -270,6 +271,7 @@ const COMING_SOON_MODE = true;
 const COMING_SOON_ALLOWED = new Set([
   '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
+  '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
 ]);
 const isComingSoonAllowed = (pathname) => {
   const p = pathname.toLowerCase().replace(/\/+$/, '') || '/';
@@ -315,6 +317,11 @@ const AuthenticatedApp = () => {
       <Routes>
         <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      {/* Password reset must be reachable while signed out */}
+      <Route path="/forgot-password" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
+      <Route path="/ForgotPassword" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
+      <Route path="/reset-password" element={Pages.ResetPassword ? <Pages.ResetPassword /> : null} />
+      <Route path="/ResetPassword" element={Pages.ResetPassword ? <Pages.ResetPassword /> : null} />
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
@@ -351,6 +358,15 @@ const AuthenticatedApp = () => {
       <Route path="/user/:slug" element={<LegacyProfileRedirect />} />
       <Route path="/member/:slug" element={<LegacyProfileRedirect />} />
       <Route path="/job/:slug" element={<LayoutWrapper currentPageName="JobDetail">{Pages.JobDetail ? <Pages.JobDetail /> : null}</LayoutWrapper>} />
+      {/* Legacy ?id= detail links used across the app (createPageUrl("JobDetail") etc.) */}
+      <Route path="/JobDetail" element={<LayoutWrapper currentPageName="JobDetail">{Pages.JobDetail ? <Pages.JobDetail /> : null}</LayoutWrapper>} />
+      <Route path="/EventDetail" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
+      <Route path="/PostDetail" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
+      <Route path="/OrgProfile" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
+      <Route path="/ThoughtLeadership" element={<Navigate to="/thought-leadership" replace />} />
+      <Route path="/Home" element={<Navigate to="/" replace />} />
+      <Route path="/ConsultantsHub" element={<Navigate to="/ServicesHub" replace />} />
+      <Route path="/ProgramIdea" element={<Navigate to="/Awards" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
