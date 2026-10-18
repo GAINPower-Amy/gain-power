@@ -103,3 +103,21 @@ Disallow: /
 
 User-agent: PetalBot
 Disallow: /
+
+User-agent: SeekportBot
+Disallow: /
+
+User-agent: serpstatbot
+Disallow: /
+
+User-agent: Barkrowler
+Disallow: /
+
+User-agent: MegaIndex.ru
+Disallow: /
+
+User-agent: SeznamBot
+Disallow: /
+
+User-agent: Screaming Frog SEO Spider
+Disallow: /
