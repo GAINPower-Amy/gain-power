@@ -116,8 +116,5 @@ Disallow: /
 User-agent: MegaIndex.ru
 Disallow: /
 
-User-agent: SeznamBot
-Disallow: /
-
 User-agent: Screaming Frog SEO Spider
 Disallow: /
