@@ -6,6 +6,7 @@ import NavigationTracker from '@/lib/NavigationTracker'
 import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation, useParams } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
+import { resolveLegacyPath } from './lib/legacyRedirects';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -265,6 +266,12 @@ const LegacyProfileRedirect = () => {
 const AuthenticatedApp = () => {
   const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
   const location = useLocation();
+
+  // Old gainpower.org (WordPress) links: send them to the matching new page.
+  const legacyTarget = resolveLegacyPath(location.pathname);
+  if (legacyTarget && legacyTarget !== location.pathname) {
+    return <Navigate to={legacyTarget + (location.search || '')} replace />;
+  }
 
   // Only show the auth loading gate for non-public routes
   const isPublicPath = isPublicRoute(location.pathname);
