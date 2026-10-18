@@ -2,12 +2,13 @@ import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ShieldCheck, Phone } from "lucide-react";
+import { ShieldCheck, Phone, Mail, Lock } from "lucide-react";
 
-// Capture granular SMS messaging consent at account creation so the post-SSO
-// onboarding flow can persist it to the member profile. Keys are intentionally
-// separate (marketing vs transactional) per TCPA best practice and the spec.
+// Capture granular SMS messaging consent at account creation so the
+// post-sign-up onboarding flow can persist it to the member profile. Keys are
+// intentionally separate (marketing vs transactional) per TCPA best practice.
 const persistConsent = ({ phone, marketing, transactional }) => {
   try {
     window.sessionStorage.setItem(
@@ -15,9 +16,14 @@ const persistConsent = ({ phone, marketing, transactional }) => {
       JSON.stringify({ phone, marketing, transactional, consentedAt: new Date().toISOString() })
     );
   } catch (e) {
-    /* sessionStorage may be unavailable in private mode — fail silently, SSO still proceeds */
+    /* sessionStorage may be unavailable in private mode — fail silently */
   }
 };
+
+// Resolve a same-origin returnTo so each sign-up path lands the member back
+// where they were heading (falls back to the home dashboard).
+const rawReturn = new URLSearchParams(window.location.search).get("returnTo") || "/";
+const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn : "/";
 
 export default function Register() {
   const [phone, setPhone] = useState("");
@@ -26,15 +32,26 @@ export default function Register() {
   const [legal, setLegal] = useState(false);
   const [touched, setTouched] = useState(false);
 
-  // SSO is the only account-creation path. Text-message consent is OPTIONAL:
-  // TCPA / A2P 10DLC rules require that SMS consent is never a condition of
-  // signing up. Only the Terms + Privacy checkbox is required. A phone number is
-  // required only if the member opts in to a text-message category.
+  // Email/password registration state
+  const [step, setStep] = useState("consent"); // 'consent' | 'otp'
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirm, setConfirm] = useState("");
+  const [otpCode, setOtpCode] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  // SSO + consent validation
   const wantsMessages = marketing || transactional;
   const phoneValid = phone.trim().length >= 10;
   const consentError = touched && phone.trim().length > 0 && !wantsMessages;
   const phoneError = touched && wantsMessages && !phoneValid;
   const canContinue = legal && (!wantsMessages || phoneValid);
+
+  // Email/password validation
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  const passwordsMatch = password.length >= 8 && password === confirm;
+  const canEmailRegister = legal && emailValid && passwordsMatch;
 
   const formatPhone = (raw) => {
     const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -53,25 +70,124 @@ export default function Register() {
     return out;
   };
 
-  const handleSubmit = () => {
+  // SSO path (existing)
+  const handleSso = () => {
     setTouched(true);
     if (!canContinue) return;
     if (wantsMessages) persistConsent({ phone: phone.trim(), marketing, transactional });
-    base44.auth.loginWithProvider("sso", "/");
+    base44.auth.loginWithProvider("sso", returnTo);
   };
 
+  // Email/password: register does NOT log in; user is unverified → OTP step.
+  const handleEmailRegister = async (e) => {
+    e.preventDefault();
+    setTouched(true);
+    setError("");
+    if (!canEmailRegister) return;
+    setLoading(true);
+    try {
+      if (wantsMessages) persistConsent({ phone: phone.trim(), marketing, transactional });
+      await base44.auth.register({ email, password });
+      setStep("otp");
+    } catch (err) {
+      setError(err?.response?.data?.error || err?.message || "Could not create your account.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleVerifyOtp = async (e) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    try {
+      const res = await base44.auth.verifyOtp({ email, otpCode });
+      const token = res?.access_token;
+      if (token) await base44.auth.setToken(token);
+      window.location.href = returnTo; // hard redirect — auth provider re-initializes
+    } catch (err) {
+      setError(err?.response?.data?.error || err?.message || "That code didn't work. Try again.");
+      setLoading(false);
+    }
+  };
+
+  const handleResendOtp = async () => {
+    setError("");
+    try {
+      await base44.auth.resendOtp(email);
+    } catch (e) {
+      /* ignore resend failures */
+    }
+  };
+
+  // ---- OTP verification step ----
+  if (step === "otp") {
+    return (
+      <div className="min-h-screen flex items-center justify-center bg-[#f4f4f4] px-4 py-10">
+        <div className="w-full max-w-md bg-white rounded-2xl border border-black/10 shadow-sm p-8">
+          <div className="text-center mb-6">
+            <Mail className="w-11 h-11 mx-auto mb-4 text-[#144fd9]" />
+            <h1 className="text-2xl font-black tracking-tight text-black">Check your email</h1>
+            <p className="text-black/60 mt-2 text-sm">
+              We sent a verification code to <span className="font-semibold text-black">{email}</span>. Enter it below to finish creating your account.
+            </p>
+          </div>
+          <form onSubmit={handleVerifyOtp} className="space-y-4">
+            <div>
+              <Label htmlFor="otp" className="text-xs font-semibold text-black/60">Verification code</Label>
+              <Input
+                id="otp"
+                type="text"
+                inputMode="numeric"
+                autoComplete="one-time-code"
+                value={otpCode}
+                onChange={(e) => setOtpCode(e.target.value.replace(/\D/g, "").slice(0, 6))}
+                placeholder="123456"
+                className="mt-1 h-11 text-center tracking-[0.4em] font-bold"
+                required
+              />
+            </div>
+            {error && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">{error}</p>}
+            <Button type="submit" className="w-full h-11 font-bold bg-[#144fd9] text-white hover:bg-[#144fd9]/90" disabled={loading || otpCode.length < 4}>
+              {loading ? "Verifying…" : "Verify & continue"}
+            </Button>
+          </form>
+          <button onClick={handleResendOtp} className="block mx-auto mt-4 text-xs text-[#144fd9] hover:underline">
+            Didn't get a code? Resend
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // ---- Consent + registration step ----
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#f4f4f4] px-4 py-10">
       <div className="w-full max-w-md bg-white rounded-2xl border border-black/10 shadow-sm p-8">
         <div className="text-center">
           <ShieldCheck className="w-11 h-11 mx-auto mb-4 text-[#144fd9]" />
-          <h1 className="text-2xl font-black tracking-tight text-black">Create or access your GAIN ID</h1>
+          <h1 className="text-2xl font-black tracking-tight text-black">Create or access your account</h1>
           <p className="text-black/60 mt-2 mb-6 text-sm">
-            Account creation and sign-in are handled securely through GAIN ID. Text-message updates are optional.
+            Sign up with GAIN ID single sign-on, or with email and password. Text-message updates are optional.
           </p>
         </div>
 
-        {/* SMS consent form */}
+        {/* Primary: SSO */}
+        <Button
+          onClick={handleSso}
+          disabled={loading}
+          className="w-full h-12 font-bold bg-[#144fd9] text-white hover:bg-[#144fd9]/90 disabled:opacity-50"
+        >
+          <ShieldCheck className="w-5 h-5 mr-2" />
+          Yes, Sign Me Up with GAIN ID!
+        </Button>
+
+        <div className="flex items-center gap-3 my-6">
+          <div className="h-px flex-1 bg-black/10" />
+          <span className="text-xs text-black/40 font-medium uppercase">or</span>
+          <div className="h-px flex-1 bg-black/10" />
+        </div>
+
         <div className="space-y-5">
           {/* Phone number */}
           <div>
@@ -104,13 +220,8 @@ export default function Register() {
               By checking a box below, I agree to receive recurring automated text messages from GAIN Power at the mobile number provided. Consent is not a condition of registration or any purchase.
             </p>
             <div className="space-y-4">
-              {/* Marketing consent */}
               <label className="flex items-start gap-3 cursor-pointer">
-                <Checkbox
-                  checked={marketing}
-                  onCheckedChange={(v) => setMarketing(v === true)}
-                  className="mt-0.5"
-                />
+                <Checkbox checked={marketing} onCheckedChange={(v) => setMarketing(v === true)} className="mt-0.5" />
                 <span className="text-sm text-black">
                   <span className="font-semibold">Promotional &amp; informational messages</span>
                   <span className="block text-black/60 mt-0.5">
@@ -118,14 +229,8 @@ export default function Register() {
                   </span>
                 </span>
               </label>
-
-              {/* Transactional consent */}
               <label className="flex items-start gap-3 cursor-pointer">
-                <Checkbox
-                  checked={transactional}
-                  onCheckedChange={(v) => setTransactional(v === true)}
-                  className="mt-0.5"
-                />
+                <Checkbox checked={transactional} onCheckedChange={(v) => setTransactional(v === true)} className="mt-0.5" />
                 <span className="text-sm text-black">
                   <span className="font-semibold">Account &amp; application messages</span>
                   <span className="block text-black/60 mt-0.5">
@@ -141,11 +246,7 @@ export default function Register() {
 
           {/* Legal consent — required */}
           <label className="flex items-start gap-3 cursor-pointer">
-            <Checkbox
-              checked={legal}
-              onCheckedChange={(v) => setLegal(v === true)}
-              className="mt-0.5"
-            />
+            <Checkbox checked={legal} onCheckedChange={(v) => setLegal(v === true)} className="mt-0.5" />
             <span className="text-sm text-black">
               I have read and agree to the{" "}
               <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Terms of Use</a>{" "}
@@ -154,6 +255,72 @@ export default function Register() {
               <span className="text-red-600"> *</span>
             </span>
           </label>
+
+          {/* Email + password registration */}
+          <form onSubmit={handleEmailRegister} className="space-y-3 pt-1">
+            <div>
+              <Label htmlFor="reg-email" className="text-xs font-semibold text-black/60">Email</Label>
+              <div className="relative mt-1">
+                <Mail className="w-4 h-4 text-black/30 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Input
+                  id="reg-email"
+                  type="email"
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  placeholder="you@example.com"
+                  className="pl-9 h-11"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="reg-password" className="text-xs font-semibold text-black/60">Password</Label>
+              <div className="relative mt-1">
+                <Lock className="w-4 h-4 text-black/30 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Input
+                  id="reg-password"
+                  type="password"
+                  autoComplete="new-password"
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="At least 8 characters"
+                  className="pl-9 h-11"
+                  required
+                />
+              </div>
+            </div>
+            <div>
+              <Label htmlFor="reg-confirm" className="text-xs font-semibold text-black/60">Confirm password</Label>
+              <div className="relative mt-1">
+                <Lock className="w-4 h-4 text-black/30 absolute left-3 top-1/2 -translate-y-1/2" />
+                <Input
+                  id="reg-confirm"
+                  type="password"
+                  autoComplete="new-password"
+                  value={confirm}
+                  onChange={(e) => setConfirm(e.target.value)}
+                  placeholder="Re-enter password"
+                  className="pl-9 h-11"
+                  required
+                />
+              </div>
+              {touched && password && confirm && password !== confirm && (
+                <p className="text-xs text-red-600 mt-1">Passwords do not match.</p>
+              )}
+            </div>
+
+            {error && <p className="text-sm text-red-600 bg-red-50 border border-red-100 rounded-lg px-3 py-2">{error}</p>}
+
+            <Button type="submit" className="w-full h-11 font-bold bg-black text-white hover:bg-black/85" disabled={loading || !canEmailRegister}>
+              {loading ? "Creating account…" : "Create account with email"}
+            </Button>
+            {legal && !canEmailRegister && (
+              <p className="text-center text-xs text-black/50 -mt-1">
+                {!emailValid ? "Enter a valid email." : !passwordsMatch ? "Passwords must match and be at least 8 characters." : ""}
+              </p>
+            )}
+          </form>
 
           {/* Disclosure footer */}
           <div className="bg-[#f4f4f4] border border-black/5 rounded-xl p-4 text-xs text-black/70 leading-relaxed">
@@ -166,20 +333,6 @@ export default function Register() {
               <a href="/privacy" className="text-[#144fd9] font-medium hover:underline">Privacy Policy</a>.
             </p>
           </div>
-
-          <Button
-            onClick={handleSubmit}
-            disabled={!canContinue}
-            className="w-full h-12 font-bold bg-[#144fd9] text-white hover:bg-[#144fd9]/90 disabled:opacity-50"
-          >
-            <ShieldCheck className="w-5 h-5 mr-2" />
-            Yes, Sign Me Up!
-          </Button>
-          {!canContinue && (
-            <p className="text-center text-xs text-black/50 -mt-1">
-              {legal ? "Add a valid mobile number for the text messages you selected." : "Agree to the Terms of Use and Privacy Policy to continue."}
-            </p>
-          )}
         </div>
       </div>
     </div>
