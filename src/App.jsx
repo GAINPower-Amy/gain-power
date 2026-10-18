@@ -263,9 +263,35 @@ const LegacyProfileRedirect = () => {
   return <Navigate to={`/profile/${slug}`} replace />;
 };
 
+// COMING SOON MODE: visitors who are not signed in only see the waitlist page
+// (plus login/registration and legal pages). Signed-in members and admins see the full site.
+// Set to false at launch.
+const COMING_SOON_MODE = true;
+const COMING_SOON_ALLOWED = new Set([
+  '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval',
+  '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
+]);
+const isComingSoonAllowed = (pathname) => {
+  const p = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  return COMING_SOON_ALLOWED.has(p) || p.startsWith('/embed');
+};
+
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings } = useAuth();
+  const { isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
   const location = useLocation();
+
+  if (COMING_SOON_MODE && !isComingSoonAllowed(location.pathname)) {
+    if (isLoadingAuth) {
+      return (
+        <div className="fixed inset-0 flex items-center justify-center">
+          <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
+        </div>
+      );
+    }
+    if (!isAuthenticated) {
+      return <Navigate to={'/waitlist' + (location.search || '')} replace />;
+    }
+  }
 
   // Old gainpower.org (WordPress) links: send them to the matching new page.
   const legacyTarget = resolveLegacyPath(location.pathname);
