@@ -7,20 +7,37 @@ import { base44 } from "@/api/base44Client";
 import { toast } from "sonner";
 import { useAuthAction } from "@/hooks/useAuthAction";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
+import TurnstileWidget from "@/components/shared/TurnstileWidget";
 
 export default function Contact() {
   const [form, setForm] = useState({ name: "", email: "", message: "" });
   const [sending, setSending] = useState(false);
+  const [honeypot, setHoneypot] = useState("");
+  const [tsToken, setTsToken] = useState("");
+  const [tsEnabled, setTsEnabled] = useState(false);
+  const [startedAt] = useState(() => Date.now());
   const requireAuth = useAuthAction();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    if (tsEnabled && !tsToken) {
+      toast.error("Please complete the human check first.");
+      return;
+    }
     requireAuth(async () => {
       setSending(true);
-      await base44.functions.invoke("submitContactForm", { name: form.name, email: form.email, message: form.message });
-      toast.success("Message sent! We'll get back to you soon.");
-      setForm({ name: "", email: "", message: "" });
-      setSending(false);
+      try {
+        await base44.functions.invoke("submitContactForm", {
+          name: form.name, email: form.email, message: form.message,
+          honeypot, started_at: startedAt, turnstile_token: tsToken,
+        });
+        toast.success("Message sent! We'll get back to you soon.");
+        setForm({ name: "", email: "", message: "" });
+      } catch (err) {
+        toast.error(err?.response?.data?.error || "Message could not be sent. Please try again.");
+      } finally {
+        setSending(false);
+      }
     });
   };
 
@@ -34,6 +51,10 @@ export default function Contact() {
           <Input placeholder="Your name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} required className="rounded-xl" />
           <Input type="email" placeholder="Your email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} required className="rounded-xl" />
           <Textarea placeholder="Your message" value={form.message} onChange={(e) => setForm({ ...form, message: e.target.value })} required rows={5} className="rounded-xl" />
+          <div aria-hidden="true" style={{ position: "absolute", left: "-10000px", width: 1, height: 1, overflow: "hidden" }}>
+            <label>Leave this field empty<input type="text" tabIndex={-1} autoComplete="off" value={honeypot} onChange={(e) => setHoneypot(e.target.value)} /></label>
+          </div>
+          <TurnstileWidget onToken={setTsToken} onEnabled={setTsEnabled} />
           <Button type="submit" disabled={sending} className="bg-black text-white hover:bg-black/80 rounded-full px-6">
             <Send className="w-4 h-4 mr-2" /> {sending ? "Sending..." : "Send Message"}
           </Button>
