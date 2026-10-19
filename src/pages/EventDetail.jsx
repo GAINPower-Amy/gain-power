@@ -144,6 +144,15 @@ export default function EventDetail() {
     myOrgs.includes(event.org_id)
   );
 
+  const handleDelete = async () => {
+    if (!window.confirm(`Delete "${event.title}"? Its RSVPs are removed too and this cannot be undone.`)) return;
+    setDeleting(true);
+    await base44.entities.Event.delete(event.id);
+    await base44.entities.EventRSVP.deleteMany({ event_id: event.id });
+    toast.success("Event deleted");
+    navigate("/events");
+  };
+
   const downloadICS = () => {
     if (!event) return;
     const fmt = (d) => new Date(d).toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
@@ -185,6 +194,25 @@ export default function EventDetail() {
       <Link to={createPageUrl("Events")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back to Events
       </Link>
+
+      {user?.role === "admin" && (
+        <div className="flex items-center gap-2 mb-6">
+          <Link to="/EventCreate">
+            <Button size="sm" variant="outline" className="rounded-full">
+              <Plus className="w-3.5 h-3.5 mr-1" /> New Event
+            </Button>
+          </Link>
+          <Button
+            size="sm"
+            variant="outline"
+            onClick={handleDelete}
+            disabled={deleting}
+            className="rounded-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+          >
+            <Trash2 className="w-3.5 h-3.5 mr-1" /> {deleting ? "Deleting…" : "Delete Event"}
+          </Button>
+        </div>
+      )}
 
       {event.featured_image && (
         <div className="rounded-2xl overflow-hidden mb-8 h-64">
@@ -308,6 +336,8 @@ export default function EventDetail() {
         </Button>
         <ShareButton className="rounded-full" title={event.title} url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`} />
       </div>
+
+      <AttendeeList eventId={eventId} user={user} isOrganizer={isOrganizer} />
 
       {event.recording_video_url && (
         <div className="mt-8">
