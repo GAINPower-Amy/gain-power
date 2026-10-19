@@ -2,9 +2,9 @@ import React, { useState, useEffect } from "react";
 import PageMeta from "../components/shared/PageMeta";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Link, useParams } from "react-router-dom";
+import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download, Trash2, Plus } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -12,10 +12,13 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
+import AttendeeList from "../components/events/AttendeeList";
+import { toast } from "sonner";
 import { publicList } from "@/lib/publicContent";
 
 export default function EventDetail() {
   const { id: paramId, slug: paramSlug } = useParams();
+  const navigate = useNavigate();
   const urlParams = new URLSearchParams(window.location.search);
   const queryId = urlParams.get("id");
   const eventIdParam = paramSlug || paramId || queryId;
@@ -23,6 +26,7 @@ export default function EventDetail() {
   const [myOrgs, setMyOrgs] = useState([]);
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
+  const [deleting, setDeleting] = useState(false);
 
   useEffect(() => {
     (async () => {
