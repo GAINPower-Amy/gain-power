@@ -14,6 +14,14 @@ const ROLE_LABELS = {
 const PRACTITIONER_LABELS = { full_time: "Full-time practitioner", aspiring: "Aspiring practitioner", activist_volunteer: "Activist / volunteer" };
 const SCOPE_LABELS = { domestic_us: "U.S.-wide", specific_states: "Specific states", global_international: "Global" };
 
+const referrerHost = (url) => {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "");
+  } catch {
+    return url;
+  }
+};
+
 export default function AdminApplications() {
   const queryClient = useQueryClient();
   const [isAdmin, setIsAdmin] = useState(false);
@@ -161,6 +169,16 @@ export default function AdminApplications() {
                     </td>
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.how_heard || "-"}</div>
+                      {app.referrer_url && (
+                        <div className="text-xs text-slate-500 mt-1" title={app.referrer_url}>
+                          Came from {referrerHost(app.referrer_url)}
+                        </div>
+                      )}
+                      {[app.utm_source, app.utm_medium, app.utm_campaign].filter(Boolean).length > 0 && (
+                        <div className="text-[10px] text-slate-400 mt-1" title="Campaign tags on the link they arrived on">
+                          {[app.utm_source, app.utm_medium, app.utm_campaign].filter(Boolean).join(" · ")}
+                        </div>
+                      )}
                       {app.referred_by && (
                         <div className="text-xs text-[#144fd9] mt-1 bg-[#144fd9]/10 inline-block px-2 py-0.5 rounded-full">
                           Ref: {app.referred_by} {referrers.find(r => r.referral_code === app.referred_by) ? `(${referrers.find(r => r.referral_code === app.referred_by).full_name})` : ''}

@@ -10,6 +10,7 @@ import TurnstileWidget from "@/components/shared/TurnstileWidget";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
 import GeoBlockedScreen from "@/components/waitlist/GeoBlockedScreen";
+import { getSignupSource } from "@/lib/signupSource";
 
 const PERKS = [
   { icon: Users, label: "People Directory", desc: "Find and connect with thousands of pro-democracy professionals" },
@@ -169,6 +170,7 @@ export default function Apply() {
         const { work_states_text, ...rest } = form;
         const payload = {
           ...rest,
+          ...getSignupSource(),
           work_states: form.geographic_scope === "specific_states"
             ? work_states_text.split(",").map(s => s.trim()).filter(Boolean)
             : [],

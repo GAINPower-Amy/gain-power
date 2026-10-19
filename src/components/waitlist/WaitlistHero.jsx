@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { base44 } from "@/api/base44Client";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import TurnstileWidget from "@/components/shared/TurnstileWidget";
+import { getSignupSource } from "@/lib/signupSource";
 
 const INPUT = "w-full bg-white/5 border border-white/15 rounded-xl px-4 py-3 text-white text-sm focus:outline-none focus:border-[#12ccf7]/60 placeholder:text-white/25 transition-colors";
 
@@ -17,6 +18,19 @@ const REQUIRED_FIELDS = [
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PHONE_RE = /^[+\d][\d\s().-]{6,}$/;
 
+// A fixed list so answers can be counted, plus a write-in for everything else.
+const HEARD_OPTIONS = [
+  "LinkedIn",
+  "Instagram",
+  "X / Twitter",
+  "A GAIN Power email",
+  "A friend or colleague",
+  "An event",
+  "Google or another search",
+  "A job posting",
+  "Other",
+];
+
 function validate(form) {
   const errors = {};
   for (const f of REQUIRED_FIELDS) {
@@ -26,6 +40,9 @@ function validate(form) {
   if (form.phone_number && !PHONE_RE.test(form.phone_number.trim())) errors.phone_number = "Enter a valid phone number.";
   if (!form.agreed_to_nda) errors.agreed_to_nda = "You must agree to the NDA to join the waitlist.";
   if (!form.agreed_to_code_of_conduct) errors.agreed_to_code_of_conduct = "You must agree to the Code of Conduct to join the waitlist.";
+  if (!form.how_heard || (form.how_heard === "Other" && !String(form.how_heard_other || "").trim())) {
+    errors.how_heard = "Please tell us how you heard about GAIN Power.";
+  }
   return errors;
 }
 
@@ -43,7 +60,7 @@ export default function WaitlistHero() {
     const params = new URLSearchParams(window.location.search);
     const code = params.get("code") || params.get("ref") || "";
     if (code) localStorage.setItem("gainpower_bypass_code", code);
-    return { first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false, agreed_to_code_of_conduct: false, referred_by: code };
+    return { first_name: "", last_name: "", email: "", phone_number: "", organization: "", state: "", how_heard: "", how_heard_other: "", wants_beta_invite: false, sms_opt_in: false, agreed_to_nda: false, agreed_to_code_of_conduct: false, referred_by: code };
   });
 
   const setField = (key, value) => {
@@ -81,7 +98,9 @@ export default function WaitlistHero() {
           agreed_to_nda: form.agreed_to_nda,
           agreed_to_code_of_conduct: form.agreed_to_code_of_conduct,
           why_join: "Joined from the waitlist landing page",
+          how_heard: form.how_heard === "Other" ? form.how_heard_other.trim() : form.how_heard,
           referred_by: form.referred_by || "",
+          ...getSignupSource(),
         },
         honeypot,
         started_at: startedAtRef.current,
@@ -240,6 +259,26 @@ export default function WaitlistHero() {
                 aria-invalid={!!fieldErrors.phone_number}
               />
               {fieldErrors.phone_number && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.phone_number}</p>}
+            </div>
+            <div>
+              <select
+                value={form.how_heard}
+                onChange={(e) => setField("how_heard", e.target.value)}
+                className={`${INPUT} appearance-none [color-scheme:dark] ${fieldErrors.how_heard ? "border-red-400/70 focus:border-red-400" : ""}`}
+                aria-invalid={!!fieldErrors.how_heard}
+              >
+                <option value="" disabled>How did you hear about GAIN Power? *</option>
+                {HEARD_OPTIONS.map((option) => <option key={option} value={option}>{option}</option>)}
+              </select>
+              {form.how_heard === "Other" && (
+                <input
+                  value={form.how_heard_other}
+                  onChange={(e) => setField("how_heard_other", e.target.value)}
+                  placeholder="Tell us where *"
+                  className={`${INPUT} mt-2`}
+                />
+              )}
+              {fieldErrors.how_heard && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.how_heard}</p>}
             </div>
             <label className="flex items-start gap-3 cursor-pointer select-none">
               <input

@@ -101,6 +101,7 @@
       "type": "string"
     },
     "how_heard": {
+      "description": "Applicant's own answer to how they heard about GAIN Power \u2014 a fixed choice, or free text when they pick Other",
       "type": "string"
     },
     "last_name": {
@@ -137,6 +138,22 @@
     },
     "referred_by": {
       "description": "Referral code of the member who referred this applicant",
+      "type": "string"
+    },
+    "referrer_url": {
+      "description": "External page the applicant arrived from, captured in the browser at first landing. Empty when the visit was direct or came from our own site. Admin only.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
     "roles": {
@@ -186,6 +203,54 @@
     },
     "tier": {
       "description": "Approval tier computed at submission: Standard / Fast-track / Instant",
+      "type": "string"
+    },
+    "utm_campaign": {
+      "description": "Campaign tag from the link the applicant arrived on (?utm_campaign=\u2026). Admin only.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "utm_medium": {
+      "description": "Channel tag from the link the applicant arrived on (?utm_medium=\u2026). Admin only.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "utm_source": {
+      "description": "Source tag from the link the applicant arrived on (?utm_source=\u2026), captured in the browser at first landing. Admin only.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
       "type": "string"
     },
     "wants_beta_invite": {

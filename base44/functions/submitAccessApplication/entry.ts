@@ -59,6 +59,11 @@ Deno.serve(async (req) => {
             democracy_involvement: String(rawForm.democracy_involvement || '').trim().slice(0, 3000),
             why_join: String(rawForm.why_join || '').trim().slice(0, 3000),
             how_heard: String(rawForm.how_heard || '').trim().slice(0, 500),
+            // Arrival source, captured in the browser before the redirect to signup.
+            utm_source: String(rawForm.utm_source || '').trim().slice(0, 200),
+            utm_medium: String(rawForm.utm_medium || '').trim().slice(0, 200),
+            utm_campaign: String(rawForm.utm_campaign || '').trim().slice(0, 200),
+            referrer_url: String(rawForm.referrer_url || '').trim().slice(0, 500),
             referred_by: String(rawForm.referred_by || '').trim().slice(0, 100),
             linkedin_url: String(rawForm.linkedin_url || '').trim().slice(0, 1000),
             gain_looking_for: String(rawForm.gain_looking_for || '').trim().slice(0, 2000),
