@@ -22,8 +22,8 @@ export default function CalendarView({ events }) {
 
   const eventsByDate = {};
   events.forEach((e) => {
-    if (!e.start_datetime) return;
-    const key = moment(e.start_datetime).format("YYYY-MM-DD");
+    if (!e.start_time) return;
+    const key = moment(e.start_time).format("YYYY-MM-DD");
     if (!eventsByDate[key]) eventsByDate[key] = [];
     eventsByDate[key].push(e);
   });
@@ -75,9 +75,7 @@ export default function CalendarView({ events }) {
               </div>
               <div className="space-y-0.5">
                 {dayEvents.slice(0, 3).map((ev) => {
-                  const orgSlug = ev.org_name ? ev.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
-                  const dateStr = ev.start_datetime ? moment(ev.start_datetime).format('YYYY-MM-DD') : 'date';
-                  const eventLink = ev.slug ? `/${orgSlug}/events/${dateStr}/${ev.slug}` : `/EventDetail?id=${ev.id}`;
+                  const eventLink = `/event/${ev.slug || ev.id}`;
                   return (
                   <Link
                     key={ev.id}

@@ -43,11 +43,12 @@ export default function Events() {
   const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [hostFilter, setHostFilter] = useState("all");
+  const [showPast, setShowPast] = useState(false);
   const stateFilterState = stateFilter !== "all" ? US_STATES.find((s) => s.code === stateFilter) : null;
 
   const { data: events = [], isLoading } = useQuery({
     queryKey: ["all-events"],
-    queryFn: () => publicList("Event", { status: "published" }, "start_datetime", 200),
+    queryFn: () => publicList("Event", { status: "published" }, "start_time", 200),
   });
 
   // Resolve the hosting Organization for each event from its org_id link.
@@ -110,9 +111,17 @@ export default function Events() {
         return needles.some((n) => loc.includes(n));
       });
     }
+    // Upcoming first: hide events that have already ended unless the visitor asks for them.
+    if (!showPast) {
+      const now = new Date();
+      result = result.filter((e) => {
+        const ref = e.end_time || e.start_time;
+        return ref ? new Date(ref) >= now : true;
+      });
+    }
     result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
     return result;
-  }, [events, search, locType, stateFilter, dateFrom, dateTo, hostFilter]);
+  }, [events, search, locType, stateFilter, dateFrom, dateTo, hostFilter, showPast]);
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
@@ -217,7 +226,21 @@ export default function Events() {
         </div>
       )}
 
-      {viewMode === "list" && <p className="text-xs text-black/40 mb-4">{filtered.length} event{filtered.length !== 1 ? "s" : ""}</p>}
+      {viewMode === "list" && (
+        <div className="flex items-center justify-between gap-3 mb-4">
+          <p className="text-xs text-black/40">
+            {filtered.length} {showPast ? "" : "upcoming "}event{filtered.length !== 1 ? "s" : ""}
+          </p>
+          <button
+            onClick={() => setShowPast((v) => !v)}
+            className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors ${
+              showPast ? "border-black/30 text-black bg-black/5" : "border-black/10 text-black/40 hover:text-black hover:border-black/30"
+            }`}
+          >
+            {showPast ? "Showing past events" : "Show past events"}
+          </button>
+        </div>
+      )}
 
       {isLoading ? (
         <div className="space-y-3">{Array(4).fill(0).map((_, i) => <div key={i} className="h-20 bg-black/[0.02] border border-black/8 rounded-xl animate-pulse" />)}</div>

@@ -55,6 +55,16 @@ export default function EventDetail() {
 
   const eventId = event?.id || eventIdParam;
 
+  // Resolve the hosting Organization for the "Hosted by" line (public-safe read).
+  const { data: hostOrg } = useQuery({
+    queryKey: ["event-host-org", event?.org_id],
+    queryFn: async () => {
+      const r = await publicList("Organization", { id: event.org_id }, null, 1);
+      return r[0] || null;
+    },
+    enabled: !!event?.org_id,
+  });
+
   const { data: rsvps = [] } = useQuery({
     queryKey: ["event-rsvp", eventId, user?.email],
     queryFn: () => base44.entities.EventRSVP.filter({ event_id: eventId, user_email: user.email }),
@@ -64,7 +74,8 @@ export default function EventDetail() {
   const { data: allRsvps = [] } = useQuery({
     queryKey: ["event-rsvps-count", eventId],
     queryFn: () => base44.entities.EventRSVP.filter({ event_id: eventId }),
-    enabled: !!eventId,
+    // RSVP records are owner-only, so counts load for signed-in members only.
+    enabled: !!eventId && !!user,
   });
 
   const [selectedTicketTypeId, setSelectedTicketTypeId] = useState("");
@@ -137,9 +148,9 @@ export default function EventDetail() {
       'BEGIN:VEVENT',
       `UID:${event.id}@gainpower.org`,
       `SUMMARY:${event.title}`,
-      `DTSTART:${fmt(event.start_datetime)}`,
-      event.end_datetime ? `DTEND:${fmt(event.end_datetime)}` : '',
-      event.location_text ? `LOCATION:${event.location_text}` : '',
+      `DTSTART:${fmt(event.start_time)}`,
+      event.end_time ? `DTEND:${fmt(event.end_time)}` : '',
+      event.location ? `LOCATION:${event.location}` : '',
       event.virtual_link ? `URL:${event.virtual_link}` : event.registration_url ? `URL:${event.registration_url}` : '',
       event.description ? `DESCRIPTION:${event.description.replace(/\n/g, '\\n').replace(/[#*>`]/g, '').slice(0, 500)}` : '',
       'END:VEVENT', 'END:VCALENDAR',
@@ -157,8 +168,8 @@ export default function EventDetail() {
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!event) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><Calendar className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Event not found.</p></div>;
 
-  const start = event.start_datetime ? moment(event.start_datetime) : null;
-  const end = event.end_datetime ? moment(event.end_datetime) : null;
+  const start = event.start_time ? moment(event.start_time) : null;
+  const end = event.end_time ? moment(event.end_time) : null;
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
@@ -178,9 +189,15 @@ export default function EventDetail() {
       )}
 
       <h1 className="text-2xl md:text-3xl font-bold">{event.title}</h1>
-      {event.org_name && (
-        <Link to={createPageUrl("OrgProfile") + `?id=${event.org_id}`} className="text-sm text-black/50 hover:text-[#144fd9] mt-1 block">
-          Hosted by {event.org_name}
+      {hostOrg?.org_name && (
+        <Link
+          to={hostOrg.slug ? `/org/${hostOrg.slug}` : createPageUrl("OrgProfile") + `?id=${event.org_id}`}
+          className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-[#144fd9] mt-1"
+        >
+          {hostOrg.logo && (
+            <img src={hostOrg.logo} alt="" className="w-5 h-5 rounded object-contain bg-black/[0.03]" />
+          )}
+          Hosted by {hostOrg.org_name}
         </Link>
       )}
 
@@ -195,13 +212,13 @@ export default function EventDetail() {
             <Clock className="w-4 h-4" /> {start.format("h:mm A")} {end && `– ${end.format("h:mm A")}`}
           </span>
         )}
-        {event.location_type && (
+        {event.event_type && (
           <Badge variant="outline" className="border-black/10 text-xs">
-            {event.location_type === "virtual" ? <Video className="w-3 h-3 mr-1" /> : <MapPin className="w-3 h-3 mr-1" />}
-            {event.location_type === "virtual" ? "Virtual" : event.location_type === "hybrid" ? "Hybrid" : "In-Person"}
+            {event.event_type === "virtual" ? <Video className="w-3 h-3 mr-1" /> : <MapPin className="w-3 h-3 mr-1" />}
+            {event.event_type === "virtual" ? "Virtual" : event.event_type === "hybrid" ? "Hybrid" : "In-Person"}
           </Badge>
         )}
-        {event.location_text && <span className="text-sm text-black/40">{event.location_text}</span>}
+        {event.location && <span className="text-sm text-black/40">{event.location}</span>}
       </div>
 
       {/* Ticket type selector */}
@@ -282,6 +299,9 @@ export default function EventDetail() {
             Interested {interestedCount > 0 && `(${interestedCount})`}
           </Button>
         )}
+        <Button variant="outline" className="rounded-full" onClick={downloadICS}>
+          <Download className="w-4 h-4 mr-1" /> Add to Calendar
+        </Button>
         <ShareButton className="rounded-full" title={event.title} url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`} />
       </div>
 

@@ -81,8 +81,9 @@ export const LEGACY_PATTERNS = [
   [/^\/talent-in-transition-resources(\/|$)/i, "/talent-in-transition"],
   [/^\/(search-directory|search-the-gain-power-directory|directory-search|add-listing|add-directory-listing|submit-listing|edit-listing|listing-author|gd-single-lists[^\/]*|lists|location-2|location)(\/|$)/i, "/directory"],
   [/^\/(organization|companies|organizations)(\/|$)/i, "/directory"],
+  // Old WordPress events used a trailing date segment; the new app serves its own
+  // canonical /event/<slug> pages, so only the dated legacy form is redirected here.
   [/^\/event\/[^\/]+\/\d{4}-\d{2}-\d{2}(\/|$)/i, "/events"],
-  [/^\/event\/(?![0-9a-f]{24}\/?$)[^\/]+\/?$/i, "/events"],
   [/^\/(events\/.+|series|venue|organizer)(\/|$)/i, "/events"],
   [/^\/community\/members(\/|$)/i, "/people"],
   [/^\/(community|forums|topics|topic-tag)(\/|$)/i, "/CommunityHub"],
