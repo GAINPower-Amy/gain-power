@@ -736,7 +736,7 @@ export default function Layout({ children, currentPageName }) {
 
           <div className="border-t border-white/10 mt-8 pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
             <p className="text-xs text-white/40">GAIN Power is a project of the GAINiverse. © {new Date().getFullYear()} GAIN Power, LLC. All rights reserved. · <a href="mailto:amy@gainpower.org" className="hover:text-white/70">amy@gainpower.org</a></p>
-            <div className="flex gap-6">
+            <div className="flex flex-wrap justify-center gap-x-6 gap-y-2">
               <Link to="/diversity" className="text-xs text-white/50 hover:text-white">Diversity · Equity · Inclusion · Accessibility · Anti-Racism</Link>
               <Link to="/terms" className="text-xs text-white/50 hover:text-white">Terms of Use</Link>
               <Link to="/privacy" className="text-xs text-white/50 hover:text-white">Privacy Policy</Link>

@@ -33,6 +33,15 @@ const US_STATES = [
   { code: "WV", name: "West Virginia" }, { code: "WI", name: "Wisconsin" }, { code: "WY", name: "Wyoming" },
 ];
 
+const EVENT_CATEGORIES = [
+  { value: "networking", label: "Networking" },
+  { value: "training", label: "Training" },
+  { value: "fundraiser", label: "Fundraiser" },
+  { value: "rally", label: "Rally" },
+  { value: "panel", label: "Panel" },
+  { value: "other", label: "Other" },
+];
+
 export default function Events() {
   const { user } = useAuth();
   const [viewMode, setViewMode] = useState("list");
@@ -43,7 +52,26 @@ export default function Events() {
   const [dateTo, setDateTo] = useState("");
   const [showFilters, setShowFilters] = useState(false);
   const [hostFilter, setHostFilter] = useState("all");
+  const [categoryFilter, setCategoryFilter] = useState("all");
   const [showPast, setShowPast] = useState(false);
+
+  const activeFilterCount = [
+    locType !== "all",
+    categoryFilter !== "all",
+    hostFilter !== "all",
+    stateFilter !== "all",
+    !!dateFrom,
+    !!dateTo,
+  ].filter(Boolean).length;
+
+  const clearFilters = () => {
+    setLocType("all");
+    setCategoryFilter("all");
+    setHostFilter("all");
+    setStateFilter("all");
+    setDateFrom("");
+    setDateTo("");
+  };
   const stateFilterState = stateFilter !== "all" ? US_STATES.find((s) => s.code === stateFilter) : null;
 
   const { data: events = [], isLoading } = useQuery({
@@ -87,7 +115,12 @@ export default function Events() {
     let result = [...events];
     if (search) {
       const q = search.toLowerCase();
-      result = result.filter((e) => e.title?.toLowerCase().includes(q) || e.org_name?.toLowerCase().includes(q) || e.location?.toLowerCase().includes(q));
+      result = result.filter((e) =>
+        e.title?.toLowerCase().includes(q) ||
+        e.location?.toLowerCase().includes(q) ||
+        (e.org_name || "").toLowerCase().includes(q) ||
+        (e.org_id && orgById[e.org_id]?.org_name?.toLowerCase().includes(q))
+      );
     }
     if (dateFrom) {
       const from = new Date(dateFrom + "T00:00:00");
@@ -98,6 +131,7 @@ export default function Events() {
       result = result.filter((e) => new Date(e.start_time) <= to);
     }
     if (locType !== "all") result = result.filter((e) => e.event_type === locType);
+    if (categoryFilter !== "all") result = result.filter((e) => e.category === categoryFilter);
     if (hostFilter !== "all") {
       result = hostFilter === "gain_power"
         ? result.filter((e) => !e.org_id)
@@ -111,21 +145,33 @@ export default function Events() {
         return needles.some((n) => loc.includes(n));
       });
     }
-    // Upcoming first: hide events that have already ended unless the visitor asks for them.
-    if (!showPast) {
-      const now = new Date();
-      result = result.filter((e) => {
-        const ref = e.end_time || e.start_time;
-        return ref ? new Date(ref) >= now : true;
-      });
-    }
-    result.sort((a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0) || new Date(a.start_time) - new Date(b.start_time));
-    return result;
-  }, [events, search, locType, stateFilter, dateFrom, dateTo, hostFilter, showPast]);
+    // Upcoming first. When past events are shown they follow the upcoming ones,
+    // most recently ended first, so they never push the live list down the page.
+    const now = new Date();
+    const isPast = (e) => {
+      const ref = e.end_time || e.start_time;
+      return ref ? new Date(ref) < now : false;
+    };
+    const byStartAsc = (a, b) => new Date(a.start_time) - new Date(b.start_time);
+    const byStartDesc = (a, b) => new Date(b.start_time) - new Date(a.start_time);
+    const featuredFirst = (a, b) => (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
+
+    const upcoming = result
+      .filter((e) => !isPast(e))
+      .sort((a, b) => featuredFirst(a, b) || byStartAsc(a, b));
+    if (!showPast) return upcoming;
+    const past = result.filter(isPast).sort(byStartDesc);
+    return [...upcoming, ...past];
+  }, [events, search, locType, stateFilter, dateFrom, dateTo, hostFilter, categoryFilter, showPast, orgById]);
+
+  const now = new Date();
+  const upcomingCount = filtered.filter((e) => new Date(e.end_time || e.start_time) >= now).length;
+  const pastCount = filtered.length - upcomingCount;
+  const hasActiveFilters = activeFilterCount > 0 || !!search;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex items-start justify-between mb-8">
+      <div className="flex flex-wrap items-start justify-between gap-4 mb-8">
         <div>
           <h1 className="text-3xl md:text-4xl font-bold tracking-tight">Events</h1>
           <p className="text-black/50 mt-2">Conferences, meetups, trainings, and more</p>
@@ -158,98 +204,135 @@ export default function Events() {
         </div>
         <Button variant="outline" onClick={() => setShowFilters(!showFilters)} className="rounded-xl border-black/10">
           <SlidersHorizontal className="w-4 h-4 mr-2" /> Filters
+          {activeFilterCount > 0 && (
+            <span className="ml-2 inline-flex items-center justify-center min-w-5 h-5 px-1.5 rounded-full bg-black text-white text-[10px] font-bold">
+              {activeFilterCount}
+            </span>
+          )}
         </Button>
       </div>
 
       {showFilters && (
-        <div className="border border-black/10 rounded-xl p-5 mb-6 flex flex-wrap gap-8">
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Format</label>
-            <Select value={locType} onValueChange={setLocType}>
-              <SelectTrigger className="mt-2 w-40 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All</SelectItem>
-                <SelectItem value="virtual">Virtual</SelectItem>
-                <SelectItem value="in_person">In-Person</SelectItem>
-                <SelectItem value="hybrid">Hybrid</SelectItem>
-              </SelectContent>
-            </Select>
+        <div className="border border-black/10 rounded-xl p-5 mb-6">
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-5">
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Category</label>
+              <Select value={categoryFilter} onValueChange={setCategoryFilter}>
+                <SelectTrigger className="mt-2 w-full rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All categories</SelectItem>
+                  {EVENT_CATEGORIES.map((c) => (
+                    <SelectItem key={c.value} value={c.value}>{c.label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Format</label>
+              <Select value={locType} onValueChange={setLocType}>
+                <SelectTrigger className="mt-2 w-full rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All formats</SelectItem>
+                  <SelectItem value="virtual">Virtual</SelectItem>
+                  <SelectItem value="in_person">In-Person</SelectItem>
+                  <SelectItem value="hybrid">Hybrid</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Host</label>
+              <Select value={hostFilter} onValueChange={setHostFilter}>
+                <SelectTrigger className="mt-2 w-full rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All hosts</SelectItem>
+                  {hostOptions.map((h) => (
+                    <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">State</label>
+              <Select value={stateFilter} onValueChange={setStateFilter}>
+                <SelectTrigger className="mt-2 w-full rounded-lg border-black/10"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="all">All states</SelectItem>
+                  {US_STATES.map((s) => (
+                    <SelectItem key={s.code} value={s.code}>{s.name}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">From Date</label>
+              <input
+                type="date"
+                value={dateFrom}
+                onChange={(e) => setDateFrom(e.target.value)}
+                className="mt-2 w-full rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
+              />
+            </div>
+            <div>
+              <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">To Date</label>
+              <input
+                type="date"
+                value={dateTo}
+                onChange={(e) => setDateTo(e.target.value)}
+                className="mt-2 w-full rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
+              />
+            </div>
           </div>
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">Host</label>
-            <Select value={hostFilter} onValueChange={setHostFilter}>
-              <SelectTrigger className="mt-2 w-48 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All hosts</SelectItem>
-                {hostOptions.map((h) => (
-                  <SelectItem key={h.id} value={h.id}>{h.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">State</label>
-            <Select value={stateFilter} onValueChange={setStateFilter}>
-              <SelectTrigger className="mt-2 w-48 rounded-lg border-black/10"><SelectValue /></SelectTrigger>
-              <SelectContent>
-                <SelectItem value="all">All states</SelectItem>
-                {US_STATES.map((s) => (
-                  <SelectItem key={s.code} value={s.code}>{s.name}</SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
-          </div>
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">From Date</label>
-            <input
-              type="date"
-              value={dateFrom}
-              onChange={(e) => setDateFrom(e.target.value)}
-              className="mt-2 w-44 rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
-            />
-          </div>
-          <div>
-            <label className="text-xs font-semibold text-black/50 uppercase tracking-wider">To Date</label>
-            <input
-              type="date"
-              value={dateTo}
-              onChange={(e) => setDateTo(e.target.value)}
-              className="mt-2 w-44 rounded-lg border border-black/10 px-3 py-2 text-sm focus:outline-none focus:border-black/30"
-            />
-          </div>
+          {activeFilterCount > 0 && (
+            <button
+              onClick={clearFilters}
+              className="mt-5 text-xs font-semibold text-black/50 hover:text-black underline underline-offset-4"
+            >
+              Clear all filters
+            </button>
+          )}
         </div>
       )}
 
-      {viewMode === "calendar" && (
-        <div className="border border-black/10 rounded-2xl p-4 mb-6">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-4">
+        <p className="text-xs text-black/40">
+          {isLoading
+            ? "Loading events…"
+            : showPast
+              ? `${upcomingCount} upcoming · ${pastCount} past`
+              : `${upcomingCount} upcoming event${upcomingCount !== 1 ? "s" : ""}`}
+        </p>
+        <button
+          onClick={() => setShowPast((v) => !v)}
+          className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors ${
+            showPast ? "border-black/30 text-black bg-black/5" : "border-black/10 text-black/40 hover:text-black hover:border-black/30"
+          }`}
+        >
+          {showPast ? "Showing past events" : "Show past events"}
+        </button>
+      </div>
+
+      {viewMode === "calendar" ? (
+        <div className="border border-black/10 rounded-2xl p-4">
           <CalendarView events={filtered} />
         </div>
-      )}
-
-      {viewMode === "list" && (
-        <div className="flex items-center justify-between gap-3 mb-4">
-          <p className="text-xs text-black/40">
-            {filtered.length} {showPast ? "" : "upcoming "}event{filtered.length !== 1 ? "s" : ""}
-          </p>
-          <button
-            onClick={() => setShowPast((v) => !v)}
-            className={`text-xs font-semibold px-3 py-1.5 rounded-full border transition-colors ${
-              showPast ? "border-black/30 text-black bg-black/5" : "border-black/10 text-black/40 hover:text-black hover:border-black/30"
-            }`}
-          >
-            {showPast ? "Showing past events" : "Show past events"}
-          </button>
-        </div>
-      )}
-
-      {isLoading ? (
+      ) : isLoading ? (
         <div className="space-y-3">{Array(4).fill(0).map((_, i) => <div key={i} className="h-20 bg-black/[0.02] border border-black/8 rounded-xl animate-pulse" />)}</div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20"><Calendar className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">No events found.</p></div>
-      ) : viewMode === "list" ? (
+        <div className="text-center py-20">
+          <Calendar className="w-12 h-12 text-black/10 mx-auto" />
+          <p className="mt-4 text-black/40">No events found.</p>
+          {hasActiveFilters && (
+            <button
+              onClick={clearFilters}
+              className="mt-4 text-sm font-semibold text-black underline underline-offset-4 hover:text-[#144fd9]"
+            >
+              Clear filters
+            </button>
+          )}
+        </div>
+      ) : (
         <div className="space-y-3">{filtered.map((ev) => <EventCard key={ev.id} event={ev} hostOrg={ev.org_id ? orgById[ev.org_id] : undefined} />)}</div>
-      ) : null
-      }
+      )}
 
       <div className="mt-12">
         <MobilizeEventsFeed

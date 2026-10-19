@@ -34,8 +34,6 @@ export default function EventCard({ event, hostOrg }) {
     if (host.slug) navigate(`/org/${host.slug}`);
   };
 
-  const orgSlug = event.org_name ? event.org_name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '') : 'organization';
-  const dateStr = startDate ? startDate.format('YYYY-MM-DD') : 'date';
   const eventLink = `/event/${event.slug || event.id}`;
 
   useEffect(() => {
@@ -60,7 +58,7 @@ export default function EventCard({ event, hostOrg }) {
   };
 
   return (
-    <div className="group block bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300">
+    <div className="group bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300">
       <Link to={eventLink} className="flex flex-col sm:flex-row">
         <div className="w-full sm:w-48 h-32 sm:h-auto shrink-0 bg-black/5">
           <img 
@@ -69,12 +67,12 @@ export default function EventCard({ event, hostOrg }) {
             className="w-full h-full object-cover" 
           />
         </div>
-        <div className="flex flex-1 min-w-0">
+        <div className="flex flex-1 min-w-0 flex-col sm:flex-row">
           {/* Date block */}
           {startDate && (
-            <div className="w-20 shrink-0 bg-black/[0.03] flex flex-col items-center justify-center p-3 border-r border-black/5">
+            <div className="shrink-0 flex flex-row sm:flex-col items-center justify-center gap-1.5 sm:gap-0 bg-black/[0.03] px-4 py-2 sm:p-3 sm:w-20 border-b sm:border-b-0 sm:border-r border-black/5">
             <span className="text-[10px] font-semibold uppercase text-black/40">{startDate.format("MMM")}</span>
-            <span className="text-2xl font-bold leading-tight">{startDate.format("DD")}</span>
+            <span className="text-lg sm:text-2xl font-bold leading-tight">{startDate.format("DD")}</span>
             <span className="text-[10px] text-black/40">{startDate.format("ddd")}</span>
           </div>
         )}
@@ -114,7 +112,7 @@ export default function EventCard({ event, hostOrg }) {
             )}
           </div>
         </div>
-        <div className="flex flex-col items-end justify-between p-3 shrink-0 gap-2 border-l border-black/5">
+        <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 p-3 shrink-0 border-t sm:border-t-0 sm:border-l border-black/5">
           <SaveButton
             contentType="event"
             contentId={event.id}
