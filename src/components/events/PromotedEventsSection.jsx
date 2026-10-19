@@ -7,10 +7,11 @@ import moment from "moment";
 
 export default function PromotedEventsSection() {
   const { data: promoted = [], isLoading } = useQuery({
-    queryKey: ["promoted-events"],
+    queryKey: ["promoted-events", "gain-only"],
     queryFn: async () => {
-      // Surface GAIN's OWN upcoming events (not partner/Mobilize events),
-      // promoted ones first, so they stay front and center for everyone.
+      // Surface GAIN's OWN upcoming events only. Partner-hosted events (those linked
+      // to an organization) are never featured here — they belong to their own org
+      // and to the partner feed, not to a GAIN Power endorsement.
       const res = await base44.entities.Event.filter(
         { status: "published" },
         { sort: "start_time", limit: 24 }
@@ -18,6 +19,7 @@ export default function PromotedEventsSection() {
       const rows = Array.isArray(res) ? res : res?.items || [];
       const now = new Date();
       return rows
+        .filter((e) => !e.org_id)
         .filter((e) => new Date(e.end_time || e.start_time) >= now)
         .sort(
           (a, b) =>
