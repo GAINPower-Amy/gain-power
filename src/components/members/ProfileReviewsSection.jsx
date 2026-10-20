@@ -292,7 +292,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
               </div>
 
               <div className="flex justify-end gap-2 pt-4">
-                <Button variant="outline" onClick={() => { setShowReviewModal(false); setReviewTarget(null); }}>Cancel</Button>
+                <Button variant="outline" className="bg-white text-black border-slate-300 hover:bg-slate-50" onClick={() => { setShowReviewModal(false); setReviewTarget(null); }}>Cancel</Button>
                 <Button onClick={handleSubmitReview}>Submit Recommendation</Button>
               </div>
             </div>
@@ -339,7 +339,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
               </div>
 
               <div className="flex justify-end gap-2 pt-4">
-                <Button variant="outline" onClick={() => setShowRequestModal(false)}>Cancel</Button>
+                <Button variant="outline" className="bg-white text-black border-slate-300 hover:bg-slate-50" onClick={() => setShowRequestModal(false)}>Cancel</Button>
                 <Button 
                   onClick={handleRequestReview} 
                   disabled={requestForm.review_type === 'resume' && !currentUserProfile?.resume_url}
