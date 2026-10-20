@@ -260,7 +260,8 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     if (progressiveClientsOnly) result = result.filter(o => o.progressive_clients_only);
     if (womenOwned) result = result.filter(o => o.women_owned);
     if (bipocOwned) result = result.filter(o => o.black_owned || o.latino_owned || o.aapi_owned || o.indigenous_owned || o.majority_minority_owned);
-    if (unionizedWorkforce) result = result.filter(o => o.unionized_workforce || o.values_union_friendly);
+    // unionized_workforce is an enum (yes / no / not_answered); "not_answered" must not match.
+    if (unionizedWorkforce) result = result.filter(o => o.unionized_workforce === "yes" || o.values_union_friendly);
     if (endorsesCandidates) result = result.filter((o) => o.endorses_candidates);
     if (donatesToCandidates) result = result.filter((o) => o.donates_to_candidates);
     if (makesIndependentExpenditures) result = result.filter((o) => o.makes_independent_expenditures);
