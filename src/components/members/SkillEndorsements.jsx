@@ -27,18 +27,56 @@ export default function SkillEndorsements({ profile, currentUser, currentUserPro
         skill,
         note: note || "",
       }),
-    onSuccess: () => {
+    onMutate: async ({ skill, note }) => {
+      await queryClient.cancelQueries({ queryKey: ["skill-endorsements", profile.user_email] });
+      const previous = queryClient.getQueryData(["skill-endorsements", profile.user_email]);
+      // Optimistic: highlight the button right away, then confirm or roll back.
+      queryClient.setQueryData(["skill-endorsements", profile.user_email], (old = []) => [
+        ...old,
+        {
+          id: `temp-${skill}`,
+          skill,
+          note: note || "",
+          endorsed_user_email: profile.user_email,
+          endorser_email: currentUser?.email,
+          endorser_name: currentUserProfile?.full_name || currentUser?.full_name,
+          endorser_headshot: currentUserProfile?.headshot || null,
+        },
+      ]);
+      return { previous };
+    },
+    onError: (err, _vars, context) => {
+      if (context?.previous) queryClient.setQueryData(["skill-endorsements", profile.user_email], context.previous);
+      toast.error(err?.message ? `Couldn't save your endorsement: ${err.message}` : "Couldn't save your endorsement — please try again.");
+    },
+    onSuccess: (created, { skill }) => {
+      queryClient.setQueryData(["skill-endorsements", profile.user_email], (old = []) =>
+        old.map((e) => (e.id === `temp-${skill}` ? { ...e, id: created?.id || e.id } : e))
+      );
       queryClient.invalidateQueries({ queryKey: ["skill-endorsements", profile.user_email] });
-      toast.success("Skill endorsed successfully!");
+      toast.success(`Thanks! You endorsed ${skill}.`);
     },
   });
 
   const unendorseMutation = useMutation({
     mutationFn: (id) => base44.entities.SkillEndorsement.delete(id),
+    onMutate: async (id) => {
+      await queryClient.cancelQueries({ queryKey: ["skill-endorsements", profile.user_email] });
+      const previous = queryClient.getQueryData(["skill-endorsements", profile.user_email]);
+      queryClient.setQueryData(["skill-endorsements", profile.user_email], (old = []) => old.filter((e) => e.id !== id));
+      return { previous };
+    },
+    onError: (_err, _id, context) => {
+      if (context?.previous) queryClient.setQueryData(["skill-endorsements", profile.user_email], context.previous);
+      toast.error("Couldn't remove your endorsement — please try again.");
+    },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["skill-endorsements", profile.user_email] });
     },
   });
+
+  const pendingSkill = endorseMutation.isPending ? endorseMutation.variables?.skill : null;
+  const removingId = unendorseMutation.isPending ? unendorseMutation.variables : null;
 
   const getSkillEndorsements = (skill) => endorsements.filter((e) => e.skill === skill);
   const myEndorsement = (skill) => endorsements.find((e) => e.skill === skill && e.endorser_email === currentUser?.email);
@@ -63,8 +101,11 @@ export default function SkillEndorsements({ profile, currentUser, currentUserPro
       <div className="space-y-2">
         {profile.skills.map((skill) => {
           const skillEndorsements = getSkillEndorsements(skill);
-          const endorsed = !!myEndorsement(skill);
+          const my = myEndorsement(skill);
+          const endorsed = !!my;
           const isExpanded = expandedSkill === skill;
+          const isSaving = pendingSkill === skill;
+          const isRemoving = !!my && removingId === my.id;
 
           return (
             <div key={skill} className="border border-black/8 rounded-xl overflow-hidden">
@@ -96,14 +137,15 @@ export default function SkillEndorsements({ profile, currentUser, currentUserPro
                 {!isOwnProfile && currentUser && (
                   <button
                     onClick={() => endorsed ? handleEndorse(skill) : setExpandedSkill(isExpanded ? null : skill)}
-                    className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all font-medium ${
+                    disabled={isSaving || isRemoving}
+                    className={`flex items-center gap-1.5 text-xs px-3 py-1.5 rounded-full transition-all font-medium disabled:opacity-60 ${
                       endorsed
                         ? "bg-[#144fd9]/10 text-[#144fd9] hover:bg-[#144fd9]/20"
                         : "bg-black/5 text-black/50 hover:bg-black/10 hover:text-black"
                     }`}
                   >
                     <ThumbsUp className={`w-3 h-3 ${endorsed ? "fill-[#144fd9]" : ""}`} />
-                    {endorsed ? "Endorsed" : "Endorse"}
+                    {isSaving ? "Endorsing…" : endorsed ? "Endorsed" : "Endorse"}
                   </button>
                 )}
               </div>
@@ -139,7 +181,7 @@ export default function SkillEndorsements({ profile, currentUser, currentUserPro
                         className="text-xs resize-none"
                       />
                       <div className="flex gap-2">
-                        <Button size="sm" onClick={() => handleEndorse(skill)} className="text-xs bg-black text-white rounded-full h-7">
+                        <Button size="sm" onClick={() => handleEndorse(skill)} disabled={isSaving} className="text-xs bg-black text-white rounded-full h-7">
                           <ThumbsUp className="w-3 h-3 mr-1" /> Endorse {skill}
                         </Button>
                         <Button size="sm" variant="ghost" onClick={() => setExpandedSkill(null)} className="text-xs rounded-full h-7">
