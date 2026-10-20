@@ -229,7 +229,7 @@ export default function MemberProfileEdit() {
     advisor_expertise_areas: [],
     advisor_session_themes: [],
     advisor_offers_trainings: false,
-    advisor_years_experience: "",
+    advisor_years_experience: undefined,
     advisor_monthly_session_cap: 4,
   });
 
@@ -427,7 +427,11 @@ export default function MemberProfileEdit() {
           advisor_expertise_areas: ep.advisor_expertise_areas || [],
           advisor_session_themes: ep.advisor_session_themes || [],
           advisor_offers_trainings: ep.advisor_offers_trainings || false,
-          advisor_years_experience: ep.advisor_years_experience || "",
+          // Number field — never hold an empty string here, the entity rejects it on save.
+          advisor_years_experience:
+            ep.advisor_years_experience == null || ep.advisor_years_experience === ""
+              ? undefined
+              : Number(ep.advisor_years_experience),
           advisor_monthly_session_cap: ep.advisor_monthly_session_cap ?? 4,
         });
         setSkillsInput((ep.skills || []).join(", "));
@@ -1408,7 +1412,8 @@ export default function MemberProfileEdit() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <Label className="text-sm font-semibold">Years of Experience</Label>
-                        <Input type="number" value={profile.advisor_years_experience} onChange={(e) => setProfile({ ...profile, advisor_years_experience: e.target.value })} placeholder="e.g. 10" className="mt-1 rounded-lg" />
+                        <Input type="number" value={profile.advisor_years_experience ?? ""} onChange={(e) => { const v = e.target.value; setProfile({ ...profile, advisor_years_experience: v === "" ? undefined : Number(v) }); }} placeholder="e.g. 10" className="mt-1 rounded-lg" />
+                        <p className="text-xs text-black/40 mt-1">How many years you've worked in this space. Shown on your advisor card in the advisor directory. Optional.</p>
                       </div>
                       <div>
                         <Label className="text-sm font-semibold">Monthly Session Cap</Label>
