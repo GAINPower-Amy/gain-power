@@ -1,7 +1,8 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Button } from "@/components/ui/button";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { UserPlus, UserCheck, Clock, X } from "lucide-react";
 import { toast } from "sonner";
 
@@ -9,22 +10,6 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
   const [showNote, setShowNote] = useState(false);
   const [note, setNote] = useState("");
   const queryClient = useQueryClient();
-  const popupRef = useRef(null);
-
-  useEffect(() => {
-    if (!showNote) return;
-    const handleClickOutside = (e) => {
-      if (popupRef.current && !popupRef.current.contains(e.target)) {
-        setShowNote(false);
-      }
-    };
-    // Delay to avoid the button click that opened it from immediately closing it
-    const timer = setTimeout(() => document.addEventListener("mousedown", handleClickOutside), 100);
-    return () => {
-      clearTimeout(timer);
-      document.removeEventListener("mousedown", handleClickOutside);
-    };
-  }, [showNote]);
 
   const { data: connections = [] } = useQuery({
     queryKey: ["connection", currentUser?.email, targetProfile?.user_email],
@@ -85,31 +70,31 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
 
   if (!connection) {
     return (
-      <div className="relative">
-        <Button size="sm" className={`rounded-full ${className || ""}`} onClick={() => setShowNote(!showNote)}>
-          <UserPlus className="w-4 h-4 mr-1.5" /> Connect
-        </Button>
-        {showNote && (
-          <div ref={popupRef} className="absolute right-0 top-full mt-2 z-50 bg-white border border-black/10 rounded-2xl shadow-xl p-4 w-72">
-            <p className="text-sm font-semibold mb-2">Add a note (optional)</p>
-            <textarea
-              className="w-full text-sm border border-black/10 rounded-lg p-2 resize-none focus:outline-none focus:ring-1 focus:ring-black"
-              rows={3}
-              placeholder="Introduce yourself..."
-              value={note}
-              onChange={(e) => setNote(e.target.value)}
-            />
-            <div className="flex gap-2 mt-2">
-              <Button variant="outline" size="sm" className="flex-1" onClick={() => setShowNote(false)}>
-                Cancel
-              </Button>
-              <Button size="sm" className="flex-1" onClick={() => sendRequest.mutate()} disabled={sendRequest.isPending}>
-                {sendRequest.isPending ? "Sending..." : "Connect"}
-              </Button>
-            </div>
+      <Popover open={showNote} onOpenChange={setShowNote}>
+        <PopoverTrigger asChild>
+          <Button size="sm" className={`rounded-full ${className || ""}`}>
+            <UserPlus className="w-4 h-4 mr-1.5" /> Connect
+          </Button>
+        </PopoverTrigger>
+        <PopoverContent align="end" className="w-72 p-4 bg-white border border-black/10 rounded-2xl shadow-xl">
+          <p className="text-sm font-semibold mb-2">Add a note (optional)</p>
+          <textarea
+            className="w-full text-sm text-black bg-white border border-black/10 rounded-lg p-2 resize-none focus:outline-none focus:ring-1 focus:ring-black"
+            rows={3}
+            placeholder="Introduce yourself..."
+            value={note}
+            onChange={(e) => setNote(e.target.value)}
+          />
+          <div className="flex gap-2 mt-2">
+            <Button variant="outline" size="sm" className="flex-1" onClick={() => setShowNote(false)}>
+              Cancel
+            </Button>
+            <Button size="sm" className="flex-1" onClick={() => sendRequest.mutate()} disabled={sendRequest.isPending}>
+              {sendRequest.isPending ? "Sending..." : "Connect"}
+            </Button>
           </div>
-        )}
-      </div>
+        </PopoverContent>
+      </Popover>
     );
   }
 
