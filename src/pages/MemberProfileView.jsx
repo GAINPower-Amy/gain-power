@@ -312,8 +312,8 @@ export default function MemberProfileView() {
                   </div>
                   {(() => {
                     const cats = profile.open_to_categories || [];
-                    const isWork = profile.open_to_work || cats.includes("employment") || profile.here_to?.includes("job_opportunities");
-                    const isHiring = profile.open_to_hiring || profile.here_to?.includes("hiring_talent");
+                    const isWork = profile.open_to_work || cats.includes("employment");
+                    const isHiring = profile.open_to_hiring;
                     const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
                     
                     if (isWork) return (

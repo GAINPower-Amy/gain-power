@@ -13,9 +13,8 @@ const COVER_IMG =
  */
 export default function ProfilePreviewHeader({ profile = {} }) {
   const cats = Array.isArray(profile.open_to_categories) ? profile.open_to_categories : [];
-  const isWork =
-    profile.open_to_work || cats.includes("employment") || profile.here_to?.includes("job_opportunities");
-  const isHiring = profile.open_to_hiring || profile.here_to?.includes("hiring_talent");
+  const isWork = profile.open_to_work || cats.includes("employment");
+  const isHiring = profile.open_to_hiring;
   const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
 
   let badge = null;
