@@ -747,7 +747,7 @@ export default function MemberProfileView() {
                   value={messageSubject}
                   onChange={(e) => setMessageSubject(e.target.value)}
                   placeholder="e.g. Collaboration on field program"
-                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm focus:outline-none focus:border-black/40"
+                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm bg-white text-black placeholder-black/40 focus:outline-none focus:border-black/40"
                 />
               </div>
               <div>
@@ -759,7 +759,7 @@ export default function MemberProfileView() {
                   onChange={(e) => setMessageContent(e.target.value)}
                   placeholder="Type your message here..."
                   rows={4}
-                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm focus:outline-none focus:border-black/40 resize-none"
+                  className="w-full px-4 py-2.5 border border-black/15 rounded-xl text-sm bg-white text-black placeholder-black/40 focus:outline-none focus:border-black/40 resize-none"
                   autoFocus
                 />
               </div>
