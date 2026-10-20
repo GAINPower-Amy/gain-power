@@ -94,11 +94,19 @@ export async function enforcePublicAccess(
   const restricted = detectRestrictedAgent(req);
   const cap = restricted ? Math.min(restrictedMaxRequests ?? maxRequests, maxRequests) : maxRequests;
 
-  const since = Date.now() - windowMs;
-  const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: requestType, ip_address: ip });
+  // Read only the current window. Previously every historical row for this IP was
+  // pulled on each public request (thousands, growing without bound), which made
+  // ordinary page loads slower and slower until they timed out.
+  const sinceIso = new Date(Date.now() - windowMs).toISOString();
   // Only served pulls consume the budget — refused attempts are already turned away
-  // and must not eat into a legitimate caller's allowance.
-  const recent = prior.filter((row: any) => row.blocked !== true && new Date(row.created_date).getTime() > since);
+  // and must not eat into a legitimate caller's allowance. The cap is always well
+  // below this limit, so a full page still means "at or over budget".
+  const recent = await base44.asServiceRole.entities.PublicRequestLog.filter({
+    request_type: requestType,
+    ip_address: ip,
+    created_date: { $gte: sinceIso },
+    blocked: { $ne: true },
+  }, "-created_date", 300);
   if (recent.length >= cap) {
     const identifier = restricted ? `rate-limited:${restricted}` : "rate-limited";
     await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier, blocked: true });
