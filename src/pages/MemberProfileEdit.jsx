@@ -143,12 +143,29 @@ const OPEN_TO_OPTIONS = [
   { value: "media_commentary", label: "Available for media commentary / interviews", hint: "Press, podcasts, and on-camera interviews" },
 ];
 
+// Which tab each completion item lives on, so a "missing item" pill can jump
+// straight to the field it is talking about.
+const FIELD_TAB = {
+  full_name: "basics",
+  headshot: "basics",
+  bio: "basics",
+  location: "basics",
+  current_title: "basics",
+  current_employer: "basics",
+  here_to: "basics",
+  linkedin_url: "links",
+  skills: "skills",
+  political_skills: "skills",
+  values: "values",
+};
+
 export default function MemberProfileEdit() {
   const navigate = useNavigate();
   const [user, setUser] = useState(null);
   const [existingProfile, setExistingProfile] = useState(null);
   const [saving, setSaving] = useState(false);
   const [step, setStep] = useState(1); // 1 = screening, 2 = full profile
+  const [activeTab, setActiveTab] = useState("basics");
 
   const [screening, setScreening] = useState({
     screening_how_you_work: "",
@@ -476,8 +493,15 @@ export default function MemberProfileEdit() {
   };
 
   const handleSave = async () => {
-    if (!profile.full_name || !profile.current_title || !profile.phone_number || !profile.democracy_involvement) {
-      toast.error("Name, title, phone number, and democracy involvement are required");
+    const missingRequired = [
+      !profile.full_name && "full name",
+      !profile.current_title && "profile title",
+      !profile.phone_number && "phone number",
+      !profile.democracy_involvement && "democracy involvement",
+    ].filter(Boolean);
+    if (missingRequired.length > 0) {
+      setActiveTab("basics");
+      toast.error(`Still needed on the Basics tab: ${missingRequired.join(", ")}.`);
       return;
     }
 
@@ -639,11 +663,11 @@ export default function MemberProfileEdit() {
         else if (score >= 40) progressLabel = "Great start!";
 
         const TABS = [
-          { id: "basics", label: "Basics", icon: User, fields: ["full_name", "headshot", "bio", "location"] },
-          { id: "work", label: "Work", icon: Briefcase, fields: ["current_title", "current_employer"] },
+          { id: "basics", label: "Basics", icon: User, fields: ["full_name", "headshot", "bio", "location", "current_title", "current_employer", "here_to"] },
+          { id: "work", label: "Work", icon: Briefcase, fields: [] },
           { id: "skills", label: "Skills", icon: Sparkles, fields: ["skills", "political_skills"] },
           { id: "links", label: "Links", icon: LinkIcon, fields: ["linkedin_url"] },
-          { id: "availability", label: "Availability", icon: Calendar, fields: ["here_to"] },
+          { id: "availability", label: "Availability", icon: Calendar, fields: [] },
           { id: "values", label: "Values", icon: Heart, fields: ["values"] },
           { id: "advisor", label: "Advisor", icon: MessageSquare, fields: [] },
           { id: "privacy", label: "Privacy", icon: Shield, fields: [] },
@@ -668,12 +692,18 @@ export default function MemberProfileEdit() {
             <p className="text-sm font-medium mb-4">{progressLabel}</p>
             {missing.length > 0 && (
               <div>
-                <p className="text-xs text-black/50 uppercase tracking-wider font-semibold mb-2">Missing Items to Complete Your Profile:</p>
+                <p className="text-xs text-black/50 uppercase tracking-wider font-semibold mb-1">Missing Items to Complete Your Profile:</p>
+                <p className="text-xs text-black/40 mb-2">Click one to jump straight to it. Everything marked <span className="text-red-500 font-bold">*</span> is required before you can submit.</p>
                 <div className="flex flex-wrap gap-2">
                   {missing.map((item, idx) => (
-                    <span key={idx} className="inline-flex items-center text-xs bg-amber-50 text-amber-700 border border-amber-200 px-2.5 py-1 rounded-md">
+                    <button
+                      key={idx}
+                      type="button"
+                      onClick={() => setActiveTab(FIELD_TAB[item.field] || "basics")}
+                      className="inline-flex items-center text-xs bg-amber-50 text-amber-700 border border-amber-200 hover:border-amber-400 hover:bg-amber-100 px-2.5 py-1 rounded-md transition-colors"
+                    >
                       {item.label} <span className="ml-1 opacity-70">(+{item.points}%)</span>
-                    </span>
+                    </button>
                   ))}
                 </div>
               </div>
@@ -719,7 +749,7 @@ export default function MemberProfileEdit() {
             </div>
           </div>
 
-          <Tabs defaultValue="basics" className="w-full">
+          <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
             <div className="border border-black/10 rounded-xl p-1.5 mb-4 bg-white">
               <TabsList className="flex w-full gap-1 bg-transparent p-0 h-auto flex-wrap">
                 {TABS.map((t) => {
@@ -740,6 +770,9 @@ export default function MemberProfileEdit() {
             {/* BASICS */}
             <TabsContent value="basics" className="space-y-4 mt-0 focus-visible:outline-none">
               <h2 className="font-semibold border-b border-black/10 pb-2">Basic Information</h2>
+              <div className="bg-[#144fd9]/5 border border-[#144fd9]/20 rounded-xl p-4 text-sm text-black/70">
+                Everything required to submit your profile lives on this tab. Fill in the fields marked <span className="text-red-500 font-bold">*</span> and hit Save — the other tabs are optional and can be filled in later.
+              </div>
               <div>
                 <Label>Profile URL <span className="text-black/30 font-normal">(optional)</span></Label>
                 <div className="flex items-center gap-2 mt-1">
@@ -760,10 +793,33 @@ export default function MemberProfileEdit() {
                 <div>
                   <Label>Full Name <span className="text-red-500">*</span></Label>
                   <Input value={profile.full_name} onChange={(e) => setProfile({ ...profile, full_name: e.target.value })} className="mt-1 rounded-lg" />
+                  <p className="text-xs text-black/40 mt-1">The name you want shown on your profile.</p>
                 </div>
                 <div>
                   <Label>Pronouns</Label>
                   <Input value={profile.pronouns} onChange={(e) => setProfile({ ...profile, pronouns: e.target.value })} placeholder="e.g. she/her" className="mt-1 rounded-lg" />
+                  <p className="text-xs text-black/40 mt-1">Shown next to your name. Leave blank to hide it.</p>
+                </div>
+              </div>
+              <div className="rounded-xl border border-[#144fd9]/20 bg-[#144fd9]/[0.03] p-4 space-y-3">
+                <div>
+                  <h3 className="font-semibold text-sm">Your Profile Title</h3>
+                  <p className="text-xs text-black/50 mt-0.5">
+                    This is the single line shown directly under your name everywhere on GAIN — like a LinkedIn headline.
+                    Keep it short: your role, and where you do it.
+                  </p>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div>
+                    <Label>Profile Title <span className="text-red-500">*</span></Label>
+                    <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} placeholder="e.g. Digital Director" className="mt-1 rounded-lg" />
+                    <p className="text-xs text-black/40 mt-1">Required. Your role or job title — not a full sentence.</p>
+                  </div>
+                  <div>
+                    <Label>Organization</Label>
+                    <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} placeholder="e.g. ACLU" className="mt-1 rounded-lg" />
+                    <p className="text-xs text-black/40 mt-1">Where you do that role. Leave blank if you're independent.</p>
+                  </div>
                 </div>
               </div>
               <div>
@@ -793,7 +849,8 @@ export default function MemberProfileEdit() {
               </div>
               <div>
                 <Label>How are you involved in democracy, elections, advocacy, or governing? <span className="text-red-500">*</span></Label>
-                <Textarea value={profile.democracy_involvement} onChange={(e) => setProfile({ ...profile, democracy_involvement: e.target.value })} placeholder="e.g. I organize local voter registration drives..." rows={3} className="mt-1 mb-4 rounded-lg" />
+                <Textarea value={profile.democracy_involvement} onChange={(e) => setProfile({ ...profile, democracy_involvement: e.target.value })} placeholder="e.g. I organize local voter registration drives..." rows={3} className="mt-1 rounded-lg" />
+                <p className="text-xs text-black/40 mt-1 mb-4">1–3 sentences on your actual work. This is what reviewers read first, so be specific — name the campaigns, orgs, or issues you work on.</p>
               </div>
               <div>
                 <div className="flex items-center justify-between mt-1 mb-1">
@@ -806,15 +863,18 @@ export default function MemberProfileEdit() {
                   />
                 </div>
                 <Textarea value={profile.bio} onChange={(e) => setProfile({ ...profile, bio: e.target.value })} placeholder="A short bio about you..." rows={4} className="rounded-lg" />
+                <p className="text-xs text-black/40 mt-1">2–3 sentences, written in first person. What you do, how long you've done it, and what you bring to the community. Plain language beats buzzwords.</p>
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
                   <Label>Location</Label>
                   <Input value={profile.location} onChange={(e) => setProfile({ ...profile, location: e.target.value })} placeholder="City, State" className="mt-1 rounded-lg" />
+                  <p className="text-xs text-black/40 mt-1">Used to surface local jobs, events, and members.</p>
                 </div>
                 <div>
                   <Label>Phone Number <span className="text-red-500">*</span></Label>
                   <Input value={profile.phone_number} onChange={(e) => setProfile({ ...profile, phone_number: e.target.value })} placeholder="e.g. (555) 123-4567" className="mt-1 rounded-lg" />
+                  <p className="text-xs text-black/40 mt-1">Required to verify you're a real person. Never shown publicly — you control who sees it on the Privacy tab.</p>
                 </div>
               </div>
               <div>
@@ -828,23 +888,40 @@ export default function MemberProfileEdit() {
                   . Emails must be verified before they can be linked to your GAIN identity.
                 </p>
               </div>
+              <div>
+                <Label>What are you here to do? <span className="text-black/30 font-normal">(select all that apply)</span></Label>
+                <p className="text-xs text-black/40 mt-1 mb-2">Pick everything that applies. This shapes who we suggest you connect with.</p>
+                <div className="flex flex-wrap gap-1.5">
+                  {HERE_TO_OPTIONS.map(({ value, label }) => {
+                    const active = profile.here_to?.includes(value);
+                    return (
+                      <button
+                        key={value}
+                        type="button"
+                        onClick={() => {
+                          const next = active
+                            ? (profile.here_to || []).filter((v) => v !== value)
+                            : [...(profile.here_to || []), value];
+                          setProfile({ ...profile, here_to: next });
+                        }}
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
+                          active ? "bg-black text-white border-black" : "bg-white text-black/60 border-black/20 hover:border-black/40"
+                        }`}
+                      >
+                        {label}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
             </TabsContent>
 
             {/* WORK */}
             <TabsContent value="work" className="space-y-6 mt-0 focus-visible:outline-none">
-              <div className="space-y-4">
-                <h2 className="font-semibold border-b border-black/10 pb-2">Profile Headline</h2>
-                <p className="text-sm text-black/50">Choose the one title and organization you want shown directly under your name. Your complete current and past work history lives below.</p>
-                <div className="grid grid-cols-2 gap-4">
-                  <div>
-                    <Label>Headline Title <span className="text-red-500">*</span></Label>
-                    <Input value={profile.current_title} onChange={(e) => setProfile({ ...profile, current_title: e.target.value })} className="mt-1 rounded-lg" />
-                  </div>
-                  <div>
-                    <Label>Headline Organization</Label>
-                    <Input value={profile.current_employer} onChange={(e) => setProfile({ ...profile, current_employer: e.target.value })} className="mt-1 rounded-lg" />
-                  </div>
-                </div>
+              <div className="bg-black/[0.03] border border-black/10 rounded-xl p-3 text-xs text-black/60">
+                Your <span className="font-semibold">Profile Title</span> and organization now live on the{" "}
+                <button type="button" onClick={() => setActiveTab("basics")} className="text-[#144fd9] font-semibold hover:underline">Basics</button>{" "}
+                tab. Below, add every role you hold or have held — then use the ★ button on any current role to set it as your headline.
               </div>
 
               {user && (

@@ -148,7 +148,7 @@ export default function WorkHistoryEditor({ user, profile, onHeadlineChange }) {
   const setHeadline = async (rel) => {
     const orgName = rel.org_name || orgMap.get(rel.org_id)?.org_name || "";
     onHeadlineChange?.({ current_title: rel.title || "", current_employer: orgName });
-    toast.success("Profile headline updated");
+    toast.success("Profile headline updated — see it on the Basics tab");
   };
 
   const sorted = [...relationships].sort((a, b) => {
