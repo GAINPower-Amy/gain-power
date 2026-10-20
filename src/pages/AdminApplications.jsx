@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
-import { Check, X, FileText, ClipboardCheck, AlertTriangle } from "lucide-react";
+import { Check, X, FileText, ClipboardCheck, AlertTriangle, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { toast } from "sonner";
 
@@ -79,6 +79,24 @@ export default function AdminApplications() {
     }
   });
 
+  const allowMutation = useMutation({
+    mutationFn: async (app) => {
+      await base44.entities.GeoAllowlist.create({
+        email: app.email,
+        full_name: app.full_name || "",
+        is_active: true,
+      });
+      await base44.entities.AccessApplication.update(app.id, { geo_flagged: false });
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["admin-applications"] });
+      toast.success("Added to the allowed list — their next application won't be flagged");
+    },
+    onError: (err) => {
+      toast.error(err.message || "Could not add them to the allowed list");
+    }
+  });
+
   if (!isAdmin) return null;
 
   return (
@@ -121,6 +139,14 @@ export default function AdminApplications() {
                       {app.tier === "Instant" && <span className="bg-[#bffa30]/20 text-green-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Instant</span>}
                       {app.tier === "Fast-track" && <span className="bg-blue-100 text-blue-700 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Fast-Track</span>}
                       {(!app.tier || app.tier === "Standard") && <span className="bg-slate-100 text-slate-600 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide">Standard</span>}
+                      {app.geo_flagged && (
+                        <span
+                          className="bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wide ml-1"
+                          title={app.geo_country ? `Applied from ${app.geo_country}, outside the standard regions` : "Applied from outside the standard regions"}
+                        >
+                          Outside regions{app.geo_country ? ` · ${app.geo_country}` : ""}
+                        </span>
+                      )}
                     </td>
                     <td className="px-6 py-4 align-top">
                       <div className="text-slate-900">{app.current_role || "-"}</div>
@@ -225,6 +251,15 @@ export default function AdminApplications() {
                           <div className="text-[10px] text-slate-400 mt-1">
                               Triggered by: {app.domain_triggered || app.bypass_code_used}
                           </div>
+                      )}
+                      {app.geo_flagged && (
+                        <button
+                          onClick={() => allowMutation.mutate(app)}
+                          disabled={allowMutation.isPending}
+                          className="text-[11px] font-bold text-amber-700 hover:bg-amber-50 border border-amber-200 px-2.5 py-1 rounded-lg transition-colors inline-flex items-center gap-1 mt-1 disabled:opacity-50"
+                        >
+                          <Globe className="w-3 h-3" /> Allow from abroad
+                        </button>
                       )}
                     </td>
                   </tr>

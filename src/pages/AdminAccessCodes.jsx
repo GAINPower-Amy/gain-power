@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Plus, Key, FileText, CheckCircle2, XCircle, Trash2, ToggleLeft, ToggleRight } from "lucide-react";
+import { Plus, Key, FileText, CheckCircle2, XCircle, Trash2, ToggleLeft, ToggleRight, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
 const STATUS_COLORS = {
@@ -13,12 +13,18 @@ const STATUS_COLORS = {
 export default function AdminAccessCodes() {
   const [tab, setTab] = useState("codes");
   const [newCode, setNewCode] = useState({ code: "", label: "", max_uses: "" });
+  const [newAllowed, setNewAllowed] = useState({ email: "", full_name: "" });
   const [adding, setAdding] = useState(false);
   const qc = useQueryClient();
 
   const { data: codes = [] } = useQuery({
     queryKey: ["access-codes"],
     queryFn: () => base44.entities.AccessCode.list("-created_date"),
+  });
+
+  const { data: allowed = [] } = useQuery({
+    queryKey: ["geo-allowlist"],
+    queryFn: () => base44.entities.GeoAllowlist.list("-created_date"),
   });
 
   const { data: applications = [] } = useQuery({
@@ -51,6 +57,29 @@ export default function AdminAccessCodes() {
     qc.invalidateQueries(["access-codes"]);
   };
 
+  const addAllowed = async (e) => {
+    e.preventDefault();
+    setAdding(true);
+    await base44.entities.GeoAllowlist.create({
+      email: newAllowed.email.trim().toLowerCase(),
+      full_name: newAllowed.full_name.trim(),
+      is_active: true,
+    });
+    setNewAllowed({ email: "", full_name: "" });
+    qc.invalidateQueries(["geo-allowlist"]);
+    setAdding(false);
+  };
+
+  const toggleAllowed = async (row) => {
+    await base44.entities.GeoAllowlist.update(row.id, { is_active: !row.is_active });
+    qc.invalidateQueries(["geo-allowlist"]);
+  };
+
+  const deleteAllowed = async (id) => {
+    await base44.entities.GeoAllowlist.delete(id);
+    qc.invalidateQueries(["geo-allowlist"]);
+  };
+
   const updateApp = async (id, status) => {
     await base44.entities.AccessApplication.update(id, { status });
     qc.invalidateQueries(["access-applications"]);
@@ -66,13 +95,16 @@ export default function AdminAccessCodes() {
       </div>
 
       {/* Tabs */}
-      <div className="flex gap-1 bg-black/[0.04] rounded-xl p-1 w-fit mb-8">
+      <div className="flex flex-wrap gap-1 bg-black/[0.04] rounded-xl p-1 w-fit mb-8">
         <button onClick={() => setTab("codes")} className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${tab === "codes" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}>
           <Key className="w-4 h-4" /> Access Codes ({codes.length})
         </button>
         <button onClick={() => setTab("apps")} className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${tab === "apps" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}>
           <FileText className="w-4 h-4" /> Applications ({applications.length})
           {pendingCount > 0 && <span className="bg-amber-400 text-black text-[10px] font-black px-1.5 py-0.5 rounded-full">{pendingCount}</span>}
+        </button>
+        <button onClick={() => setTab("geo")} className={`px-4 py-2 rounded-lg text-sm font-medium transition-all flex items-center gap-1.5 ${tab === "geo" ? "bg-white shadow text-black" : "text-black/50 hover:text-black"}`}>
+          <Globe className="w-4 h-4" /> Allowed from abroad ({allowed.length})
         </button>
       </div>
 
@@ -163,6 +195,57 @@ export default function AdminAccessCodes() {
               ))}
             </div>
           )}
+        </div>
+      )}
+
+      {tab === "geo" && (
+        <div className="space-y-6">
+          {/* Add a named exception */}
+          <div className="border border-black/10 rounded-2xl p-5">
+            <p className="text-xs font-black tracking-widest text-black/40 mb-1">PEOPLE WHO MAY APPLY FROM ANYWHERE</p>
+            <p className="text-xs text-black/50 mb-4 leading-relaxed max-w-2xl">
+              Applications from outside the United States and Rwanda are no longer turned away — they come through flagged
+              for your review. Add someone here and their application arrives unflagged.
+            </p>
+            <form onSubmit={addAllowed} className="flex gap-3 flex-wrap">
+              <input value={newAllowed.email} onChange={e => setNewAllowed({ ...newAllowed, email: e.target.value })}
+                placeholder="name@example.com" type="email" required
+                className="border border-black/15 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black/40 flex-1 min-w-48" />
+              <input value={newAllowed.full_name} onChange={e => setNewAllowed({ ...newAllowed, full_name: e.target.value })}
+                placeholder="Name (optional)"
+                className="border border-black/15 rounded-lg px-3 py-2 text-sm focus:outline-none focus:border-black/40 w-44" />
+              <Button type="submit" disabled={adding} className="bg-black text-white rounded-lg">
+                <Plus className="w-4 h-4 mr-1" /> Allow
+              </Button>
+            </form>
+          </div>
+
+          {/* Allowed list */}
+          <div className="border border-black/10 rounded-2xl overflow-hidden">
+            {allowed.length === 0 ? (
+              <p className="text-center py-10 text-black/30 text-sm">Nobody added yet.</p>
+            ) : (
+              <div className="divide-y divide-black/5">
+                {allowed.map(row => (
+                  <div key={row.id} className={`flex items-center gap-4 px-5 py-3 ${!row.is_active ? "opacity-40" : ""}`}>
+                    <span className="text-sm font-medium flex-1 truncate">{row.email}</span>
+                    <span className="text-sm text-black/50 w-40 truncate hidden sm:block">{row.full_name || <span className="text-black/20">No name</span>}</span>
+                    <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full shrink-0 ${row.is_active ? "bg-green-100 text-green-700" : "bg-black/5 text-black/30"}`}>
+                      {row.is_active ? "ACTIVE" : "OFF"}
+                    </span>
+                    <div className="flex items-center gap-1 shrink-0">
+                      <button onClick={() => toggleAllowed(row)} className="p-1.5 rounded hover:bg-black/5 transition-colors text-black/40 hover:text-black">
+                        {row.is_active ? <ToggleRight className="w-4 h-4 text-green-600" /> : <ToggleLeft className="w-4 h-4" />}
+                      </button>
+                      <button onClick={() => deleteAllowed(row.id)} className="p-1.5 rounded hover:bg-red-50 transition-colors text-black/30 hover:text-red-500">
+                        <Trash2 className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            )}
+          </div>
         </div>
       )}
     </div>

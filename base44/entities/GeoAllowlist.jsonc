@@ -1,0 +1,48 @@
+{
+  "name": "GeoAllowlist",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Email address of a person allowed to apply from outside the standard regions"
+    },
+    "full_name": {
+      "type": "string",
+      "description": "Who this is, for the admin's own reference"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Why this person is allowed to apply from anywhere"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Turn off to stop exempting this person without deleting the record"
+    }
+  },
+  "required": [
+    "email"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

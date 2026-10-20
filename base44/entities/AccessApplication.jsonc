@@ -50,6 +50,39 @@
       },
       "type": "string"
     },
+    "geo_country": {
+      "description": "Country the application came from, detected from the submitting IP \u2014 admin only",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "geo_flagged": {
+      "default": false,
+      "description": "True when the application came from outside the standard regions and the applicant is not on the GeoAllowlist. Review signal only \u2014 it never blocks the application. Admin only.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "boolean"
+    },
     "current_role": {
       "type": "string"
     },

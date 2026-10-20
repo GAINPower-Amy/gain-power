@@ -207,17 +207,26 @@ Deno.serve(async (req) => {
             }
         }
 
-        // Geo gate: restrict to the US and Rwanda, unless a valid admin access code was used
-        const ALLOWED_COUNTRIES = ["US", "RW"];
-        if (!used_admin_access_code && ip && ip !== "unknown") {
+        // Region check: an application from outside the standard regions is still
+        // accepted, but arrives flagged for review — unless the applicant is a named
+        // exception on the GeoAllowlist, or arrived with a valid access code.
+        const STANDARD_REGIONS = ["US", "RW"];
+        let geo_country = "";
+        let geo_flagged = false;
+        if (ip && ip !== "unknown") {
             try {
                 const geoRes = await fetch(`https://ipwho.is/${ip}`);
                 const geo = await geoRes.json();
-                if (geo && geo.success !== false && geo.country_code && !ALLOWED_COUNTRIES.includes(geo.country_code)) {
-                    return Response.json({ success: false, geo_blocked: true, message: "GAIN Power is currently only available in the United States." });
+                if (geo && geo.success !== false && geo.country_code) {
+                    geo_country = String(geo.country_code).toUpperCase().slice(0, 2);
+                    if (!STANDARD_REGIONS.includes(geo_country) && !used_admin_access_code) {
+                        const allowlisted = await base44.asServiceRole.entities.GeoAllowlist.filter({ email: form.email, is_active: true });
+                        geo_flagged = allowlisted.length === 0;
+                    }
                 }
             } catch {
-                // geo lookup failed — fail open so legitimate users aren't blocked
+                // geo lookup failed — leave the application unflagged rather than
+                // flagging a legitimate applicant on a network error
             }
         }
 
@@ -239,7 +248,9 @@ Deno.serve(async (req) => {
             tier,
             bypass_code_used,
             domain_triggered,
-            client_ip: ip
+            client_ip: ip,
+            geo_country,
+            geo_flagged
         });
 
         return Response.json({ success: true, status: "pending", tier });

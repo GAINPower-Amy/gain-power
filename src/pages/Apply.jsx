@@ -1,4 +1,4 @@
-import React, { useState, useRef, useEffect } from "react";
+import React, { useState, useRef } from "react";
 import { Link } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { CheckCircle2, Key, ArrowRight, Users, Briefcase, BookOpen, Zap, Building2, UserRound, ShieldAlert } from "lucide-react";
@@ -9,7 +9,6 @@ import OnboardingWizard from "@/components/onboarding/OnboardingWizard";
 import TurnstileWidget from "@/components/shared/TurnstileWidget";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
-import GeoBlockedScreen from "@/components/waitlist/GeoBlockedScreen";
 import { getSignupSource } from "@/lib/signupSource";
 
 const PERKS = [
@@ -67,52 +66,11 @@ export default function Apply() {
   const codeParam = urlParams.get("code") || "";
   const intentParam = urlParams.get("intent");
 
-  const [geoStatus, setGeoStatus] = useState("checking"); // checking | allowed | blocked
-  const [countryCode, setCountryCode] = useState("");
-
-  useEffect(() => {
-    (async () => {
-      // A stored access code skips the geo gate (named exceptions).
-      if (localStorage.getItem("gainpower_bypass_code") || codeParam || refCode) {
-        if (codeParam || refCode) localStorage.setItem("gainpower_bypass_code", codeParam || refCode);
-        setGeoStatus("allowed");
-        return;
-      }
-      // Authenticated users (members/admins) never hit the geo gate.
-      try {
-        const isAuth = await base44.auth.isAuthenticated();
-        if (isAuth) {
-          setGeoStatus("allowed");
-          return;
-        }
-      } catch {
-        // proceed to geo check if auth lookup fails
-      }
-      try {
-        // Fail open if the geo lookup is slow or unreachable (e.g. preview crawlers,
-        // restricted networks) rather than trapping the visitor behind the block screen.
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3500);
-        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
-        clearTimeout(timeout);
-        const data = await res.json();
-        if (data && data.success !== false && data.country_code) {
-          setCountryCode(data.country_code);
-          setGeoStatus(["US", "RW"].includes(data.country_code) ? "allowed" : "blocked");
-        } else {
-          setGeoStatus("allowed"); // fail open if lookup returns no usable country
-        }
-      } catch {
-        setGeoStatus("allowed"); // fail open on network error or timeout
-      }
-    })();
-  }, [codeParam, refCode]);
-
   const [mode, setMode] = useState(intentParam || "choose"); // choose | code | apply | org
   const [codeInput, setCodeInput] = useState("");
   const [codeError, setCodeError] = useState("");
   const [codeSuccess, setCodeSuccess] = useState(false);
-  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", practitioner_status: "", roles: [], geographic_scope: "", work_states_text: "", press_credentials: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
+  const [form, setForm] = useState({ full_name: "", email: "", phone_number: "", current_role: "", organization: "", democracy_involvement: "", why_join: "", how_heard: "", referred_by: refCode || codeParam, linkedin_url: "", experience_level: "", skills_text: "", gain_looking_for: "", gain_offering: "", practitioner_status: "", roles: [], geographic_scope: "", work_states_text: "", press_credentials: "", agreed_to_nda: false, agreed_to_code_of_conduct: false });
   const [honeypot, setHoneypot] = useState("");
   const startedAtRef = useRef(Date.now());
   const [tsEnabled, setTsEnabled] = useState(false);
@@ -229,18 +187,6 @@ export default function Apply() {
       setOrgSubmitting(false);
     }
   };
-
-  if (geoStatus === "checking") {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (geoStatus === "blocked") {
-    return <GeoBlockedScreen countryCode={countryCode} onBypass={() => setGeoStatus("allowed")} />;
-  }
 
   // Success screens
   if (submitted) return (

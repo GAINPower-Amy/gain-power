@@ -1,67 +1,12 @@
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { base44 } from "@/api/base44Client";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
-import GeoBlockedScreen from "@/components/waitlist/GeoBlockedScreen";
 
 export default function Waitlist() {
-  const [geoStatus, setGeoStatus] = useState("checking"); // checking | allowed | blocked
-  const [countryCode, setCountryCode] = useState("");
-
-  useEffect(() => {
-    (async () => {
-      // A stored access code skips the geo gate (named exceptions).
-      if (localStorage.getItem("gainpower_bypass_code")) {
-        setGeoStatus("allowed");
-        return;
-      }
-      // Authenticated users (members/admins) never hit the geo gate.
-      try {
-        const isAuth = await base44.auth.isAuthenticated();
-        if (isAuth) {
-          setGeoStatus("allowed");
-          return;
-        }
-      } catch {
-        // proceed to geo check if auth lookup fails
-      }
-      try {
-        // Fail open if the geo lookup is slow or unreachable (e.g. preview crawlers,
-        // restricted networks) rather than trapping the visitor behind the block screen.
-        const controller = new AbortController();
-        const timeout = setTimeout(() => controller.abort(), 3500);
-        const res = await fetch("https://ipwho.is/", { signal: controller.signal });
-        clearTimeout(timeout);
-        const data = await res.json();
-        if (data && data.success !== false && data.country_code) {
-          setCountryCode(data.country_code);
-          // Allowed regions: United States and Rwanda (staff exceptions).
-          setGeoStatus(["US", "RW"].includes(data.country_code) ? "allowed" : "blocked");
-        } else {
-          setGeoStatus("allowed"); // fail open if lookup returns no usable country
-        }
-      } catch {
-        setGeoStatus("allowed"); // fail open on network error or timeout
-      }
-    })();
-  }, []);
-
-  if (geoStatus === "checking") {
-    return (
-      <div className="min-h-screen bg-black flex items-center justify-center">
-        <div className="w-8 h-8 border-4 border-white/20 border-t-white rounded-full animate-spin" />
-      </div>
-    );
-  }
-
-  if (geoStatus === "blocked") {
-    return <GeoBlockedScreen countryCode={countryCode} onBypass={() => setGeoStatus("allowed")} />;
-  }
-
   return (
     <div className="min-h-screen bg-black">
       {/* Career center banner — the job board is live while the platform is built */}
