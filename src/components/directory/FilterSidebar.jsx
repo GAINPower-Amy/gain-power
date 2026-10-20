@@ -89,6 +89,10 @@ export default function FilterSidebar({
   offersFellowships = false,
   offersGrants = false,
   
+  // Optional map of which boolean toggles can match at least one organization.
+  // When it is not provided, every toggle is shown (previous behaviour).
+  availableToggles = null,
+  
   showVendorFilters = true,
   showPoliticalFilters = true,
   
@@ -131,6 +135,22 @@ export default function FilterSidebar({
 
   const displayedLocations = showAllLocations ? locations : locations.slice(0, 5);
   const displayedStates = showAllStates ? states : states.slice(0, 8);
+
+  // A toggle is hidden unless it can match something, so nobody is offered a filter
+  // that leads to an empty result set.
+  const toggleDefs = [
+    { key: "endorsesCandidates", label: "Endorses Candidates", checked: endorsesCandidates, onChange: onEndorsesCandidatesChange, visible: showPoliticalFilters },
+    { key: "donatesToCandidates", label: "Donates to Candidates", checked: donatesToCandidates, onChange: onDonatesToCandidatesChange, visible: showPoliticalFilters },
+    { key: "makesIndependentExpenditures", label: "Makes Independent Expenditures", checked: makesIndependentExpenditures, onChange: onMakesIndependentExpendituresChange, visible: showPoliticalFilters },
+    { key: "progressiveClients", label: "Democratic/Progressive Clients Only", checked: progressiveClientsOnly, onChange: onProgressiveClientsChange, visible: showVendorFilters },
+    { key: "verified", label: "Verified Only", checked: verifiedOnly, onChange: onVerifiedChange, visible: true },
+    { key: "womenOwned", label: "Women-Owned", checked: womenOwned, onChange: onWomenOwnedChange, visible: showVendorFilters },
+    { key: "bipocOwned", label: "BIPOC-Owned", checked: bipocOwned, onChange: onBipocOwnedChange, visible: showVendorFilters },
+    { key: "unionizedWorkforce", label: "Union-Friendly", checked: unionizedWorkforce, onChange: onUnionizedWorkforceChange, visible: showVendorFilters },
+  ];
+  const visibleToggles = toggleDefs.filter(
+    (toggle) => toggle.visible && (!availableToggles || availableToggles[toggle.key] === true)
+  );
 
   return (
     <div className="w-full lg:w-64 shrink-0 space-y-4">
@@ -246,51 +266,17 @@ export default function FilterSidebar({
           <FilterSection title="Specialty / Service" items={specialties} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
         )}
 
-        {/* Boolean Toggles */}
-        <div className="border-t border-black/8 pt-4 space-y-3">
-          {showPoliticalFilters && (
-            <>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={endorsesCandidates} onCheckedChange={onEndorsesCandidatesChange} />
-                <span className="text-black/70">Endorses Candidates</span>
+        {/* Boolean Toggles — only the ones that can match something */}
+        {visibleToggles.length > 0 && (
+          <div className="border-t border-black/8 pt-4 space-y-3">
+            {visibleToggles.map((toggle) => (
+              <label key={toggle.key} className="flex items-center gap-2.5 text-sm cursor-pointer">
+                <Checkbox checked={toggle.checked} onCheckedChange={toggle.onChange} />
+                <span className="text-black/70">{toggle.label}</span>
               </label>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={donatesToCandidates} onCheckedChange={onDonatesToCandidatesChange} />
-                <span className="text-black/70">Donates to Candidates</span>
-              </label>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={makesIndependentExpenditures} onCheckedChange={onMakesIndependentExpendituresChange} />
-                <span className="text-black/70">Makes Independent Expenditures</span>
-              </label>
-            </>
-          )}
-          {showVendorFilters && (
-            <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-              <Checkbox checked={progressiveClientsOnly} onCheckedChange={onProgressiveClientsChange} />
-              <span className="text-black/70">Democratic/Progressive Clients Only</span>
-            </label>
-          )}
-          <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-            <Checkbox checked={verifiedOnly} onCheckedChange={onVerifiedChange} />
-            <span className="text-black/70">Verified Only</span>
-          </label>
-          {showVendorFilters && (
-            <>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={womenOwned} onCheckedChange={onWomenOwnedChange} />
-                <span className="text-black/70">Women-Owned</span>
-              </label>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={bipocOwned} onCheckedChange={onBipocOwnedChange} />
-                <span className="text-black/70">BIPOC-Owned</span>
-              </label>
-              <label className="flex items-center gap-2.5 text-sm cursor-pointer">
-                <Checkbox checked={unionizedWorkforce} onCheckedChange={onUnionizedWorkforceChange} />
-                <span className="text-black/70">Union-Friendly</span>
-              </label>
-            </>
-          )}
-        </div>
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );

@@ -294,6 +294,34 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
 
   const legalStructureOptions = Object.entries(LEGAL_STRUCTURE_LABELS).map(([value, label]) => ({ value, label }));
 
+  // Only offer filter choices that actually match at least one organization in this
+  // sector, so no filter can be clicked into an empty result set.
+  const availableGeographyScopes = useMemo(
+    () => geographyScopes.filter((s) => orgs.some((o) => o.geography_scope === s.value)),
+    [orgs]
+  );
+  const availableTactics = useMemo(
+    () => tactics.filter((t) => orgs.some((o) => Array.isArray(o.tactics_programs) && o.tactics_programs.includes(t.value))),
+    [orgs]
+  );
+  const availableLegalStructures = useMemo(
+    () => legalStructureOptions.filter((s) => orgs.some((o) => o.legal_structure === s.value)),
+    [orgs]
+  );
+  const availableToggles = useMemo(() => {
+    const any = (test) => orgs.some(test);
+    return {
+      verified: any((o) => o.is_verified || o.verification_status === "verified"),
+      progressiveClients: any((o) => o.progressive_clients_only),
+      womenOwned: any((o) => o.women_owned),
+      bipocOwned: any((o) => o.black_owned || o.latino_owned || o.aapi_owned || o.indigenous_owned || o.majority_minority_owned),
+      unionizedWorkforce: any((o) => o.unionized_workforce === "yes" || o.values_union_friendly),
+      endorsesCandidates: any((o) => o.endorses_candidates),
+      donatesToCandidates: any((o) => o.donates_to_candidates),
+      makesIndependentExpenditures: any((o) => o.makes_independent_expenditures),
+    };
+  }, [orgs]);
+
   const activeFilters = [
     verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce,
     selectedLocations.length > 0,
@@ -483,12 +511,13 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
 
           locations={availableLocations}
           sizes={[]}
-          geographyScopes={geographyScopes}
+          geographyScopes={availableGeographyScopes}
           states={statesServed}
           constituencies={constituencies}
-          tactics={tactics}
+          tactics={availableTactics}
           issueFocus={availableIssueFocus}
-          legalStructures={legalStructureOptions}
+          legalStructures={availableLegalStructures}
+          availableToggles={availableToggles}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
           selectedSpecialties={selectedSpecialties}
