@@ -136,7 +136,9 @@ export default function OrgCompare() {
     {
       label: "Unionized Workforce",
       hasData: (list) => list.some((o) => o.unionized_workforce),
-      render: (org) => (org.unionized_workforce ? "Yes" : "—"),
+      // Field is an enum (yes / no / not_answered) — "not_answered" must not read as Yes.
+      render: (org) =>
+        org.unionized_workforce === "yes" ? "Yes" : org.unionized_workforce === "no" ? "No" : "—",
     },
     {
       label: "Legal Structure",
@@ -192,7 +194,11 @@ export default function OrgCompare() {
     },
   ];
 
-  const rows = rowDefs.filter((row) => row.hasData(orgs));
+  // Show every comparison row, even when none of the selected organizations has
+  // filled that field in yet. A missing value is neutral and renders as "—", exactly
+  // as the note above the table promises — hiding the whole row made the comparison
+  // look empty for organizations with sparse profiles.
+  const rows = rowDefs;
 
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
