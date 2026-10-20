@@ -248,6 +248,9 @@ export default function WaitlistHero() {
                 aria-invalid={!!fieldErrors.email}
               />
               {fieldErrors.email && <p className="text-red-400 text-[11px] mt-1 text-left">{fieldErrors.email}</p>}
+              <p className="text-white/35 text-[11px] leading-relaxed text-left mt-1.5">
+                Use an address that identifies you. We respect your privacy, and we ask you to respect our need to know who we're admitting. Alias and relay addresses can't be approved.
+              </p>
             </div>
             <div>
               <input

@@ -17,6 +17,7 @@
         "rate_limit",
         "too_fast",
         "disposable_email",
+        "alias_email",
         "turnstile_failed"
       ]
     },

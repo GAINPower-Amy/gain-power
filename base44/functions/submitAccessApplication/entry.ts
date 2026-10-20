@@ -8,6 +8,23 @@ const DISPOSABLE_DOMAINS = new Set([
     'spamgourmet.com','mohmal.com','burnermail.io','mailcatch.com','tempinbox.com','discard.email','getairmail.com',
 ]);
 
+// Email aliases and relays. These forward to a real inbox, but they hide who the applicant
+// is. GAIN Power is a vetted community: we respect an applicant's wish to keep their address
+// private, and we ask them to respect our need to know who we are admitting.
+const ALIAS_DOMAINS = new Set([
+    // SimpleLogin / Proton Pass
+    'simplelogin.com','simplelogin.io','simplelogin.co','slmail.me','passinbox.com',
+    'passmail.net','passmail.com','passmail.to','passmail.club','passmail.online','passmail.cc','passmail.uk',
+    // Addy.io (formerly AnonAddy)
+    'addy.io','anonaddy.com','anonaddy.me',
+    // Firefox Relay
+    'mozmail.com','relay.firefox.com',
+    // Apple Hide My Email
+    'privaterelay.appleid.com',
+    // DuckDuckGo Email Protection
+    'duck.com',
+]);
+
 async function verifyTurnstile(token: string, ip: string) {
     const secret = Deno.env.get('TURNSTILE_SECRET_KEY');
     const siteKey = Deno.env.get('TURNSTILE_SITE_KEY');
@@ -107,7 +124,20 @@ Deno.serve(async (req) => {
         const emailDomain = form.email.split('@')[1] || '';
         if (DISPOSABLE_DOMAINS.has(emailDomain)) {
             await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "disposable_email", email: form.email });
-            return Response.json({ success: false, message: "Please use a lasting email address (not a temporary or disposable one) to apply." }, { status: 400 });
+            // 200 so the applicant reads this message instead of a generic failure.
+            return Response.json({ success: false, message: "Please use a lasting email address (not a temporary or disposable one) to apply." });
+        }
+
+        // Email aliases / relays. The address works, but it hides who the applicant is,
+        // so we cannot confirm they belong to this community.
+        if (ALIAS_DOMAINS.has(emailDomain)) {
+            await base44.asServiceRole.entities.SpamLog.create({ ip_address: ip, type: "alias_email", email: form.email });
+            // 200 so the applicant reads this message instead of a generic failure.
+            return Response.json({
+                success: false,
+                alias_blocked: true,
+                message: "GAIN Power is a vetted community. We respect your wish to keep your email private, and we ask you to respect our need to know who we are admitting. This address hides your identity, so we cannot confirm that you are part of this community. Please apply with an email address that identifies you.",
+            });
         }
 
         // Cloudflare Turnstile (dormant until TURNSTILE_SITE_KEY and TURNSTILE_SECRET_KEY are set)
