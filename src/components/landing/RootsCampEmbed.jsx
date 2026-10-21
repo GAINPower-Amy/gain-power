@@ -24,6 +24,11 @@ export default function RootsCampEmbed() {
       </div>
 
       <div className="relative max-w-3xl mx-auto">
+        <div className="text-center mb-8">
+          <h2 className="text-2xl sm:text-3xl font-black uppercase tracking-tight text-white">
+            Learn more about RootsCamp(s)
+          </h2>
+        </div>
         <motion.div
           initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
