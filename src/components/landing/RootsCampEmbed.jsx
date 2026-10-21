@@ -1,32 +1,19 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
-import { ArrowRight, Heart, MessageCircle, BadgeCheck } from "lucide-react";
+import { ArrowRight, ExternalLink } from "lucide-react";
 
-const POSTS = [
-  {
-    avatar: "O",
-    avatarBg: "#7c3aed",
-    name: "Organizer Memes",
-    handle: "@OrganizerMemes",
-    time: "Sep 1",
-    content:
-      "Anon: any advice for a 20 year old graduating in 2028 & applying for campaign jobs? I'm interning at a fundraising firm but scared to apply directly to campaigns when I graduate due to instability/$.",
-    comments: 14,
-    hearts: 59,
-  },
-  {
-    avatar: "D",
-    avatarBg: "#2563eb",
-    name: "Daniel Deriso",
-    handle: "@DanielDeriso",
-    time: "18h",
-    content:
-      "Gain Power Jobs That Are Left jobs board. FO gigs for 2028 will pay pretty well and provide benefits. A great way to get your licks in and get experience that makes future jobs easier to find.",
-    comments: 0,
-    hearts: 12,
-  },
-];
+// Real rootscamp.app metadata (og:title / og:description / og:image).
+// The site sets X-Frame-Options: DENY and ships no public feed, so we render an
+// honest preview card linking out to the live site rather than a fake feed.
+const ROOTSCAMP = {
+  url: "https://rootscamp.app",
+  title: "RootsCamp",
+  tagline:
+    "A decentralized network platform for organizing post-election unconferences, equipping local leaders with toolkits, and archiving grassroots lessons in a shared national commons.",
+  image:
+    "https://media.base44.com/images/public/6a6859971c3bc638ff49f4b6/933ee2fd9_Rootscampsocial2026.png/v1/fill/w_1200,h_630/933ee2fd9_Rootscampsocial2026.png",
+};
 
 export default function RootsCampEmbed() {
   return (
