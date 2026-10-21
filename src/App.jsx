@@ -577,6 +577,7 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/PendingApproval" element={<PendingApproval />} />
+        <Route path="/Admincontrol" element={<Navigate to="/AdminAccessCodes" replace />} />
         <Route path="/AdminAccessCodes" element={
           <LayoutWrapper currentPageName="AdminAccessCodes">
             <AdminOnly><AdminAccessCodes /></AdminOnly>
