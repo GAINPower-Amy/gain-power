@@ -1,10 +1,15 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Checkbox } from "@/components/ui/checkbox";
 import { ShieldCheck, Phone, Mail, Lock } from "lucide-react";
+
+// Foreign visitors must enter a private access code on the region gate before
+// they can reach registration. A session bypass (set after a valid code) skips
+// the redirect so a verified foreign visitor can complete sign-up.
+const REGION_BYPASS_KEY = "gainpower_region_bypass";
 
 // Capture granular SMS messaging consent at account creation so the
 // post-sign-up onboarding flow can persist it to the member profile. Keys are
@@ -31,6 +36,26 @@ export default function Register() {
   const [transactional, setTransactional] = useState(false);
   const [legal, setLegal] = useState(false);
   const [touched, setTouched] = useState(false);
+
+  // Geo gate: send foreign visitors to the region gate unless they already
+  // entered a valid access code this session.
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        if (sessionStorage.getItem(REGION_BYPASS_KEY)) return;
+        const res = await base44.functions.invoke("detectRegion", {});
+        const data = res?.data || {};
+        if (!cancelled && data.allowed === false) {
+          window.location.href = "/region-gate";
+        }
+      } catch {
+        // Detection failure must never block registration.
+      }
+    })();
+    return () => { cancelled = true; };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // Email/password registration state
   const [step, setStep] = useState("consent"); // 'consent' | 'otp'

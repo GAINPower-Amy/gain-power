@@ -14,6 +14,7 @@ import DisclaimerBanners from '@/components/shared/DisclaimerBanners';
 import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
+import RegionGate from '@/pages/RegionGate';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
 import VideoHub from './pages/VideoHub';
@@ -269,7 +270,7 @@ const LegacyProfileRedirect = () => {
 // Set to false at launch.
 const COMING_SOON_MODE = true;
 const COMING_SOON_ALLOWED = new Set([
-  '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval',
+  '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
 ]);
@@ -317,6 +318,7 @@ const AuthenticatedApp = () => {
       <Routes>
         <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
+      <Route path="/region-gate" element={<RegionGate />} />
       {/* Password reset must be reachable while signed out */}
       <Route path="/forgot-password" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
       <Route path="/ForgotPassword" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
