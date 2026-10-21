@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Briefcase, Mail } from "lucide-react";
+import RootsCampEmbed from "@/components/landing/RootsCampEmbed";
 
 export default function Landing() {
   return (
@@ -130,6 +131,9 @@ export default function Landing() {
           ))}
         </div>
       </section>
+
+      {/* RootsCamp embed — real site preview */}
+      <RootsCampEmbed />
 
       {/* Footer */}
       <footer className="bg-black border-t border-white/5 py-10 px-4">
