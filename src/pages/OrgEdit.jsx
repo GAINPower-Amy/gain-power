@@ -161,52 +161,63 @@ export default function OrgEdit() {
     if ((form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && !form.election_date) { toast.error("Election Date is required for campaigns"); return; }
     if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
     setSaving(true);
-
-    if (form.website) {
-      const existingUrl = await base44.entities.Organization.filter({ website: form.website });
-      if (existingUrl.some(org => org.id !== orgId)) {
-        toast.error("An organization with this website already exists.");
-        setSaving(false);
-        return;
+    try {
+      if (form.website) {
+        const existingUrl = await base44.entities.Organization.filter({ website: form.website });
+        if (existingUrl.some(org => org.id !== orgId)) {
+          toast.error("An organization with this website already exists.");
+          return;
+        }
       }
-    }
 
-    const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-    const tags = selectedServices;
-    const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
-    const betaCoupon = localStorage.getItem("gainpower_beta_coupon");
-    const isBeta = betaCoupon === "FREE2026" || betaCoupon === "DEMOCRACYFREE";
-    const data = { 
-      ...form, 
-      slug, 
-      tags, 
-      categories,
-      states_served: selectedStates,
-      issue_focus: selectedIssues,
-      program_tactic_focus: selectedProgramTactics,
-      target_constituencies: selectedTargetConstituencies,
-      ...(isBeta ? { is_beta: true } : {})
-    };
+      const slug = form.slug || form.org_name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+      const tags = selectedServices;
+      const categories = catsInput.split(",").map((c) => c.trim()).filter(Boolean);
+      const betaCoupon = localStorage.getItem("gainpower_beta_coupon");
+      const isBeta = betaCoupon === "FREE2026" || betaCoupon === "DEMOCRACYFREE";
+      const data = { 
+        ...form, 
+        slug, 
+        tags, 
+        categories,
+        states_served: selectedStates,
+        issue_focus: selectedIssues,
+        program_tactic_focus: selectedProgramTactics,
+        target_constituencies: selectedTargetConstituencies,
+        ...(isBeta ? { is_beta: true } : {})
+      };
 
-    // Never send an admin-managed publication status from an owner-facing form.
-    if (user.role !== "admin") delete data.status;
+      // Never send an admin-managed publication status from an owner-facing form.
+      if (user.role !== "admin") delete data.status;
 
-    if (orgId) {
-      await base44.entities.Organization.update(orgId, data);
-      if (getOrganizationSector(form) === "business") {
-        await base44.functions.invoke("markMarketplaceListingFresh", { org_id: orgId, action: "updated" });
+      if (orgId) {
+        await base44.entities.Organization.update(orgId, data);
+        if (getOrganizationSector(form) === "business") {
+          await base44.functions.invoke("markMarketplaceListingFresh", { org_id: orgId, action: "updated" });
+        }
+        toast.success("Organization updated");
+      } else {
+        // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
+        delete data.status;
+        const response = await base44.functions.invoke("createManagedOrganization", { organization: data });
+        if (!response?.data?.success) {
+          const code = response?.data?.code;
+          if (code === "PERSON_PROFILE_REQUIRED") {
+            toast.error("Complete your personal GAIN profile before creating an organization.");
+            navigate(createPageUrl("MemberProfileEdit"));
+            return;
+          }
+          throw new Error(response?.data?.error || "Organization creation did not return a record");
+        }
+        toast.success("Organization submitted for approval");
+        navigate(createPageUrl("OrgDashboard"));
       }
-      toast.success("Organization updated");
-    } else {
-      // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
-      delete data.status;
-      const response = await base44.functions.invoke("createManagedOrganization", { organization: data });
-      const newOrg = response?.data?.organization;
-      if (!newOrg?.id) throw new Error("Organization creation did not return a record");
-      toast.success("Organization submitted for approval");
-      navigate(createPageUrl("OrgDashboard"));
+    } catch (err) {
+      console.error("OrgEdit save error:", err);
+      toast.error(err?.response?.data?.error || err?.data?.error || err?.message || "Unable to save organization. Please try again.");
+    } finally {
+      setSaving(false);
     }
-    setSaving(false);
   };
 
   const aboutRef = React.useRef(null);
