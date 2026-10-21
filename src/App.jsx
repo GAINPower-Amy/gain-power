@@ -15,6 +15,7 @@ import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
 import Register from '@/pages/Register';
 import RegionGate from '@/pages/RegionGate';
+import Landing from '@/pages/Landing';
 import ThoughtLeadership from './pages/ThoughtLeadership';
 import ThoughtLeadershipDetail from './pages/ThoughtLeadershipDetail';
 import VideoHub from './pages/VideoHub';
@@ -233,7 +234,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 ]);
 
 const PUBLIC_PATHS = new Set([
-  '/', '/waitlist', '/apply', '/login', '/register',
+  '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
   '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
@@ -270,7 +271,7 @@ const LegacyProfileRedirect = () => {
 // Set to false at launch.
 const COMING_SOON_MODE = true;
 const COMING_SOON_ALLOWED = new Set([
-  '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
+  '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
 ]);
@@ -292,7 +293,7 @@ const AuthenticatedApp = () => {
       );
     }
     if (!isAuthenticated) {
-      return <Navigate to={'/waitlist' + (location.search || '')} replace />;
+      return <Navigate to={'/landing' + (location.search || '')} replace />;
     }
   }
 
@@ -327,6 +328,7 @@ const AuthenticatedApp = () => {
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
+      <Route path="/landing" element={<Landing />} />
       <Route path="/Apply" element={<Apply />} />
       <Route path="/Join" element={<Navigate to="/Apply" replace />} />
       <Route path="/talent-in-transition" element={<TalentTransition />} />
