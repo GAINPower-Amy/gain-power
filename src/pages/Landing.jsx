@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight, Briefcase, Mail } from "lucide-react";
 import RootsCampEmbed from "@/components/landing/RootsCampEmbed";
+import DemocracyUniversityEmbed from "@/components/landing/DemocracyUniversityEmbed";
 
 export default function Landing() {
   return (
@@ -134,6 +135,9 @@ export default function Landing() {
 
       {/* RootsCamp embed — real site preview */}
       <RootsCampEmbed />
+
+      {/* Democracy University embed — real site preview */}
+      <DemocracyUniversityEmbed />
 
       {/* Footer */}
       <footer className="bg-black border-t border-white/5 py-10 px-4">
