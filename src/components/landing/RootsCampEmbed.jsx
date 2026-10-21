@@ -108,52 +108,39 @@ export default function RootsCampEmbed() {
             </a>
           </div>
 
-          <div className="divide-y divide-white/5">
-            {POSTS.map((post, i) => (
-              <article key={i} className="px-5 py-4 hover:bg-white/[0.02] transition-colors">
-                <div className="flex items-start gap-3">
-                  <div
-                    className="w-10 h-10 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0"
-                    style={{ backgroundColor: post.avatarBg }}
-                  >
-                    {post.avatar}
-                  </div>
-                  <div className="min-w-0 flex-1">
-                    <div className="flex items-center gap-1.5 flex-wrap">
-                      <span className="text-white font-bold text-[15px]">{post.name}</span>
-                      <BadgeCheck className="w-4 h-4 text-[#12ccf7]" fill="#12ccf7" />
-                      <span className="text-white/40 text-sm font-medium">{post.handle}</span>
-                      <span className="text-white/30 text-sm">· {post.time}</span>
-                    </div>
-                    <p className="text-white/85 text-[15px] leading-relaxed mt-1.5">
-                      {post.content}
-                    </p>
-                    <div className="flex items-center gap-5 mt-3">
-                      {post.comments > 0 && (
-                        <span className="inline-flex items-center gap-1.5 text-white/40 text-xs font-medium">
-                          <MessageCircle className="w-4 h-4" />
-                          {post.comments}
-                        </span>
-                      )}
-                      <span className="inline-flex items-center gap-1.5 text-white/40 text-xs font-medium">
-                        <Heart className="w-4 h-4" />
-                        {post.hearts}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </article>
-            ))}
+          <a
+            href={ROOTSCAMP.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="block group"
+          >
+            <div className="relative overflow-hidden border-b border-white/5">
+              <img
+                src={ROOTSCAMP.image}
+                alt={`${ROOTSCAMP.title} preview`}
+                className="w-full aspect-[1200/630] object-cover transition-transform duration-500 group-hover:scale-[1.02]"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent" />
+              <div className="absolute bottom-3 left-4 right-4 flex items-center gap-2">
+                <span className="w-2 h-2 rounded-full bg-[#ff00d4]" />
+                <span className="text-white text-sm font-bold">{ROOTSCAMP.title}</span>
+              </div>
+            </div>
+          </a>
+
+          <div className="px-5 py-4">
+            <p className="text-white/65 text-sm leading-relaxed">{ROOTSCAMP.tagline}</p>
           </div>
 
-          <div className="px-5 py-3 border-t border-white/5 bg-black/40">
+          <div className="px-5 pb-5">
             <a
-              href="https://rootscamp.app/"
+              href={ROOTSCAMP.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="block text-center text-white/50 text-xs font-semibold hover:text-white/80 transition-colors"
+              className="group inline-flex w-full items-center justify-center gap-2 bg-[#bffa30] text-black px-5 py-3 rounded-full font-black uppercase tracking-wider text-xs hover:bg-[#bffa30]/90 transition-all hover:scale-[1.01]"
             >
-              See more on RootsCamp →
+              Open RootsCamp
+              <ExternalLink className="w-4 h-4 group-hover:translate-x-0.5 transition-transform" />
             </a>
           </div>
         </motion.div>
