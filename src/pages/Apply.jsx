@@ -134,8 +134,8 @@ export default function Apply() {
             : [],
         };
         const res = await base44.functions.invoke("submitAccessApplication", { form: payload, honeypot, started_at: startedAtRef.current, turnstile_token: tsToken });
-        if (res.data?.success === false && res.data?.duplicate) {
-            setSubmitError(res.data.message);
+        if (res.data?.success === false) {
+            setSubmitError(res.data.message || "We couldn't submit your application. Please try again.");
             setSubmitting(false);
             return;
         }

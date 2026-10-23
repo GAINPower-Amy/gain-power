@@ -102,6 +102,13 @@ Deno.serve(async (req) => {
             return Response.json({ success: false, message: 'Required application information is missing or invalid.', v: 2 }, { status: 400 });
         }
 
+        // The Non-Disclosure Agreement and the Code of Conduct are mandatory for every
+        // applicant. The forms enforce this in the browser; it is re-checked here
+        // because this endpoint can be called directly.
+        if (form.agreed_to_nda !== true || form.agreed_to_code_of_conduct !== true) {
+            return Response.json({ success: false, message: 'You must agree to the Non-Disclosure Agreement and the Code of Conduct to apply.' }, { status: 400 });
+        }
+
         // Honeypot check
         if (honeypot) {
             await base44.asServiceRole.entities.SpamLog.create({
