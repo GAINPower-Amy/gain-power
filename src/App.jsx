@@ -274,17 +274,13 @@ const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
-  // Opened to signed-out visitors while the rest of the site stays gated.
-  '/events', '/talent-in-transition',
 ]);
 const isComingSoonAllowed = (pathname) => {
   const p = pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  // Every content page now requires a login. Only the sign-in/registration and
+  // legal pages stay reachable without an account, plus partner embeds.
   return COMING_SOON_ALLOWED.has(p)
-    || p.startsWith('/embed')
-    || p.startsWith('/event/')
-    || p.startsWith('/talent-in-transition')
-    // Organization-hosted event pages: /:orgSlug/events/:dateStr/:slug
-    || /^\/[^/]+\/events\/[^/]+\/[^/]+$/.test(p);
+    || p.startsWith('/embed');
 };
 
 const AuthenticatedApp = () => {

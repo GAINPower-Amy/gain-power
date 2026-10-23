@@ -26,6 +26,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 
+// Require an approved, completed member profile before the rest of the app unlocks.
+// Turned off for now so members can browse right after logging in.
+const REQUIRE_PROFILE_COMPLETION = false;
+
 const NAV_ITEMS = [
   {
     label: "Jobs & Careers",
@@ -129,6 +133,13 @@ export default function Layout({ children, currentPageName }) {
     // Home is intentionally excluded: for signed-in members it renders the activity
     // feed, so it must run the same completion gate as the rest of the app.
     if (PUBLIC_PAGES.includes(currentPageName) && currentPageName !== 'Home') {
+      setIsCheckingProfile(false);
+      return;
+    }
+
+    // Profile completion is temporarily optional — a member who has just logged in
+    // can browse without finishing their profile.
+    if (!REQUIRE_PROFILE_COMPLETION) {
       setIsCheckingProfile(false);
       return;
     }
