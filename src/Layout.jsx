@@ -296,12 +296,17 @@ export default function Layout({ children, currentPageName }) {
                   </DropdownMenuTrigger>
                   <DropdownMenuContent align="end" className="w-[750px] p-0 overflow-hidden bg-white shadow-xl rounded-xl border border-black/10">
                     <div className="flex">
-                      <div className="w-[30%] bg-slate-900 relative hidden sm:block">
-                        <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&amp;w=600&amp;auto=format&amp;fit=crop" className="absolute inset-0 w-full h-full object-cover opacity-40 grayscale" />
-                        <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/90 via-black/40 to-transparent" />
-                        <div className="relative p-6 h-full flex flex-col justify-end">
-                          <h3 className="text-white font-black text-xl leading-tight uppercase">Your Workspace</h3>
-                          <p className="text-white/90 font-medium text-xs mt-2">Manage your profile, network, and settings.</p>
+                      <div className="w-[30%] bg-black relative hidden sm:block">
+                        <div className="relative p-6 h-full flex flex-col justify-between">
+                          <img
+                            src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png"
+                            alt="GAIN Power"
+                            className="h-5 w-auto"
+                          />
+                          <div>
+                            <h3 className="text-white font-black text-xl leading-tight uppercase">Your Workspace</h3>
+                            <p className="text-white/70 font-medium text-xs mt-2">Manage your profile, network, and settings.</p>
+                          </div>
                         </div>
                       </div>
                       <div className="w-full sm:w-[70%] p-6 grid grid-cols-2 gap-6">

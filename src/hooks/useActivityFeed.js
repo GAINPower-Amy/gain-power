@@ -143,14 +143,25 @@ export function useActivityFeed(user) {
     }));
 
     const twoWeeksAgo = new Date(now - 14 * 24 * 60 * 60 * 1000);
-    newMembers.filter((m) => new Date(m.created_date) > twoWeeksAgo).forEach((m) => items.push({
-      ...m, _type: "member", _date: m.created_date,
-      _title: `${m.full_name} joined GAIN Power`,
-      _body: m.current_title && m.current_employer ? `${m.current_title} at ${m.current_employer}` : m.bio?.slice(0, 120),
-      _avatar: m.headshot,
-      _link: `/member/${m.user_email}`,
-      _priority: 1, _rich: !!m.headshot,
-    }));
+    // One entry per person, earliest first. A member with more than one profile
+    // record would otherwise appear several times in a row in the feed.
+    const seenMembers = new Set();
+    newMembers
+      .filter((m) => new Date(m.created_date) > twoWeeksAgo)
+      .sort((a, b) => new Date(a.created_date) - new Date(b.created_date))
+      .forEach((m) => {
+        const key = (m.user_email || m.full_name || "").trim().toLowerCase();
+        if (!key || seenMembers.has(key)) return;
+        seenMembers.add(key);
+        items.push({
+          ...m, _type: "member", _date: m.created_date,
+          _title: `${m.full_name} joined GAIN Power`,
+          _body: m.current_title && m.current_employer ? `${m.current_title} at ${m.current_employer}` : m.bio?.slice(0, 120),
+          _avatar: m.headshot,
+          _link: `/member/${m.user_email}`,
+          _priority: 1, _rich: !!m.headshot,
+        });
+      });
 
     return items.sort((a, b) => {
       if (b._priority !== a._priority) return b._priority - a._priority;
