@@ -437,6 +437,7 @@ export default function Layout({ children, currentPageName }) {
                                       <DropdownMenuItem asChild><Link to="/AdminOrgs" className="cursor-pointer">Org CRM</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminTaxonomyReview" className="cursor-pointer">Taxonomy Review</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminOrgStatus" className="cursor-pointer">Org Status Dashboard</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminApplicationStatus" className="cursor-pointer">Application Status</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminWaitlist" className="cursor-pointer">Waitlist Signups</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
