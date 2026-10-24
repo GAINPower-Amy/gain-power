@@ -121,17 +121,27 @@ export function useActivityFeed(user) {
       _rich: !!e.cover_image,
     }));
 
-    memberPosts.forEach((p) => items.push({
-      ...p, _type: "post", _date: p.published_at || p.created_date,
-      _title: p.author_name, _body: p.body?.slice(0, 240),
-      // Surface a short excerpt as the subtitle so multiple posts by the
-      // same author are distinguishable in the ticker (the title alone is
-      // just the name, which made consecutive posts look like duplicates).
-      _org: p.body ? p.body.replace(/\s+/g, " ").trim().slice(0, 90) : "",
-      _avatar: p.author_headshot,
-      _link: `/post/${p.id}?type=member`,
-      _priority: 1, _rich: !!p.author_headshot,
-    }));
+    // One entry per author, newest first. A member posting twice produced two
+    // cards with the same photo and the same name, which read as duplicates.
+    const seenAuthors = new Set();
+    [...memberPosts]
+      .sort((a, b) => new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date))
+      .forEach((p) => {
+        const key = (p.author_email || p.author_name || "").trim().toLowerCase();
+        if (!key || seenAuthors.has(key)) return;
+        seenAuthors.add(key);
+        items.push({
+          ...p, _type: "post", _date: p.published_at || p.created_date,
+          _title: p.author_name,
+          // The body is the card's only text. The subtitle used to repeat the
+          // same opening words directly above it, so one post looked like two.
+          _body: p.body ? p.body.replace(/\s+/g, " ").trim().slice(0, 240) : "",
+          _org: "",
+          _avatar: p.author_headshot,
+          _link: `/post/${p.id}?type=member`,
+          _priority: 1, _rich: !!p.author_headshot,
+        });
+      });
 
     orgPosts.forEach((p) => items.push({
       ...p, _type: "org_post", _date: p.published_at || p.created_date,
