@@ -33,6 +33,21 @@ export function timeAgo(date) {
   return new Date(date).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 }
 
+// An event reads as the day it happens. The day its record was created says
+// nothing about that, and every event added in one batch used to show the
+// same date no matter when each one actually takes place.
+export function feedDate(item) {
+  if (item._type === "event" && item.start_time) {
+    const when = new Date(item.start_time);
+    const thisYear = when.getFullYear() === new Date().getFullYear();
+    return when.toLocaleDateString(
+      "en-US",
+      thisYear ? { month: "short", day: "numeric" } : { month: "short", day: "numeric", year: "numeric" }
+    );
+  }
+  return timeAgo(item._date);
+}
+
 // Hero / Feature card
 export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
@@ -179,7 +194,7 @@ export function TickerItem({ item }) {
           {meta.label}
         </span>
         <p className="text-sm font-semibold text-black/90 flex-1 truncate">{item._title}</p>
-        <span className="text-[10px] text-black/30 shrink-0 hidden sm:block">{timeAgo(item._date)}</span>
+        <span className="text-[10px] text-black/30 shrink-0 hidden sm:block">{feedDate(item)}</span>
         {item._link && (
           <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-black/70 group-hover:translate-x-0.5 transition-all shrink-0" />
         )}
