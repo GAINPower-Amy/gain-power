@@ -26,6 +26,13 @@ Deno.serve(async (req) => {
 
     const body = await req.json();
     const data = body?.organization || body || {};
+    // The NDA and Code of Conduct checkboxes are required, not advisory: reject the
+    // request outright rather than trusting the browser-side `required` attribute.
+    if (data.agreed_to_nda !== true || data.agreed_to_code_of_conduct !== true) {
+      return Response.json({
+        error: 'You must agree to the Non-Disclosure Agreement and the Code of Conduct to create an organization.'
+      }, { status: 400 });
+    }
     if (!String(data.org_name || '').trim() || !String(data.org_type || '').trim()) {
       return Response.json({ error: 'Organization name and type are required' }, { status: 400 });
     }

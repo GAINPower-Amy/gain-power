@@ -35,6 +35,8 @@ export default function Register() {
   const [marketing, setMarketing] = useState(false);
   const [transactional, setTransactional] = useState(false);
   const [legal, setLegal] = useState(false);
+  const [nda, setNda] = useState(false);
+  const [coc, setCoc] = useState(false);
   const [touched, setTouched] = useState(false);
 
   // Geo gate: send foreign visitors to the region gate unless they already
@@ -71,12 +73,14 @@ export default function Register() {
   const phoneValid = phone.trim().length >= 10;
   const consentError = touched && phone.trim().length > 0 && !wantsMessages;
   const phoneError = touched && wantsMessages && !phoneValid;
-  const canContinue = legal && (!wantsMessages || phoneValid);
+  // Every sign-up path (GAIN ID, Google, email) requires all three agreements.
+  const agreementsAccepted = legal && nda && coc;
+  const canContinue = agreementsAccepted && (!wantsMessages || phoneValid);
 
   // Email/password validation
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const passwordsMatch = password.length >= 8 && password === confirm;
-  const canEmailRegister = legal && emailValid && passwordsMatch;
+  const canEmailRegister = agreementsAccepted && emailValid && passwordsMatch;
 
   const formatPhone = (raw) => {
     const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -296,6 +300,28 @@ export default function Register() {
               <span className="text-red-600"> *</span>
             </span>
           </label>
+
+          <label className="flex items-start gap-3 cursor-pointer">
+            <Checkbox checked={nda} onCheckedChange={(v) => setNda(v === true)} className="mt-0.5" />
+            <span className="text-sm text-black">
+              I agree to the{" "}
+              <a href="/nda" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Non-Disclosure Agreement</a>.
+              <span className="text-red-600"> *</span>
+            </span>
+          </label>
+
+          <label className="flex items-start gap-3 cursor-pointer">
+            <Checkbox checked={coc} onCheckedChange={(v) => setCoc(v === true)} className="mt-0.5" />
+            <span className="text-sm text-black">
+              I have read and agree to the{" "}
+              <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Code of Conduct</a>.
+              <span className="text-red-600"> *</span>
+            </span>
+          </label>
+
+          {touched && !agreementsAccepted && (
+            <p className="text-xs text-red-600 -mt-2">Accept the Terms of Use, NDA, and Code of Conduct to continue.</p>
+          )}
 
           {/* Email + password registration */}
           <form onSubmit={handleEmailRegister} className="space-y-3 pt-1">
