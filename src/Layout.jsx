@@ -651,7 +651,9 @@ export default function Layout({ children, currentPageName }) {
         <AdBanner placement="global_bottom" className="h-24 md:h-28" />
       </div>
 
-      <AIChatWidget />
+      {/* The AI assistant stays off the signed-in home dashboard, where the
+          feed itself is the focus. It is still available on every other page. */}
+      {!(isAuth && currentPageName === "Home") && <AIChatWidget />}
       <WelcomeVideoModal />
       <MobileBottomNav />
 
