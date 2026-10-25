@@ -598,7 +598,7 @@ export default function Layout({ children, currentPageName }) {
                   </div>
                   <div>
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
-                    <Link to="/DirectoryConsultants" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
+                    <Link to="/DirectoryBusinesses" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
                     <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Manage Organization</Link>
                     <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>

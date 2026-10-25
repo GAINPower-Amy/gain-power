@@ -65,7 +65,7 @@ export default function TrendingSection() {
             </div>
           )}
           <Link
-            to="/DirectoryConsultants"
+            to="/DirectoryBusinesses"
             className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors"
           >
             Browse All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />

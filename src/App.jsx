@@ -28,7 +28,6 @@ import DirectoryGovernment from './pages/DirectoryGovernment';
 import DirectoryPolitical from './pages/DirectoryPolitical';
 import DirectoryBusinesses from './pages/DirectoryBusinesses';
 import DirectoryMedia from './pages/DirectoryMedia';
-import DirectoryConsultants from './pages/DirectoryConsultants';
 import VendorDashboard from './pages/VendorDashboard';
 import Messages from './pages/Messages';
 import MembershipManagement from './pages/MembershipManagement';
