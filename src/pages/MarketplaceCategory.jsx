@@ -58,7 +58,7 @@ export default function MarketplaceCategory() {
   const submitSearch = (event) => {
     event.preventDefault();
     const q = search.trim();
-    navigate(`/ServicesHub?mode=organization&category=${encodeURIComponent(slug)}${q ? `&q=${encodeURIComponent(q)}` : ""}`);
+    navigate(`/DirectoryBusinesses?mode=organization&category=${encodeURIComponent(slug)}${q ? `&q=${encodeURIComponent(q)}` : ""}`);
   };
 
   if (categoriesLoading) {
@@ -113,7 +113,7 @@ export default function MarketplaceCategory() {
 
         <section className="mt-7 grid md:grid-cols-3 gap-4">
           {PROVIDER_TYPES.map(({ mode, label, icon: Icon }) => (
-            <Link key={mode} to={`/ServicesHub?mode=${mode}&category=${encodeURIComponent(slug)}`} className="group rounded-2xl bg-white border border-[#ded8cf] p-5 hover:shadow-md transition-all">
+            <Link key={mode} to={`/DirectoryBusinesses?mode=${mode}&category=${encodeURIComponent(slug)}`} className="group rounded-2xl bg-white border border-[#ded8cf] p-5 hover:shadow-md transition-all">
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3"><div className="w-10 h-10 rounded-xl bg-[#eef3ff] flex items-center justify-center"><Icon className="w-5 h-5 text-[#144fd9]" /></div><div><p className="font-semibold">{label}</p><p className="text-xs text-black/40 mt-0.5">{providerCounts[mode] || 0} currently represented</p></div></div>
                 <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#144fd9] group-hover:translate-x-0.5 transition-all" />
@@ -129,7 +129,7 @@ export default function MarketplaceCategory() {
               <h2 className="mt-2 text-3xl font-black tracking-tight">Service families</h2>
               <p className="mt-2 text-sm text-black/50">Choose the specific kind of work you need, or browse the full category.</p>
             </div>
-            <Link to={`/ServicesHub?mode=organization&category=${encodeURIComponent(slug)}`} className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9]">Browse all {category.name} providers <ArrowRight className="w-4 h-4" /></Link>
+            <Link to={`/DirectoryBusinesses?mode=organization&category=${encodeURIComponent(slug)}`} className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9]">Browse all {category.name} providers <ArrowRight className="w-4 h-4" /></Link>
           </div>
 
           {families.length === 0 ? (
@@ -137,7 +137,7 @@ export default function MarketplaceCategory() {
           ) : (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
               {families.map((family) => (
-                <Link key={family.id} to={`/ServicesHub?mode=organization&category=${encodeURIComponent(slug)}&service=${encodeURIComponent(family.slug)}`} className="group rounded-2xl border border-[#ded8cf] bg-white p-4 hover:border-black/20 hover:shadow-sm transition-all">
+                <Link key={family.id} to={`/DirectoryBusinesses?mode=organization&category=${encodeURIComponent(slug)}&service=${encodeURIComponent(family.slug)}`} className="group rounded-2xl border border-[#ded8cf] bg-white p-4 hover:border-black/20 hover:shadow-sm transition-all">
                   <div className="flex items-start justify-between gap-3">
                     <div>
                       <h3 className="font-semibold leading-snug">{family.name}</h3>
@@ -173,7 +173,7 @@ export default function MarketplaceCategory() {
               <h2 className="mt-2 text-2xl font-black">Build a shortlist, compare providers, then request proposals.</h2>
               <p className="mt-2 text-sm text-white/60 leading-relaxed">The marketplace is designed as a decision workflow—not a static directory. Filter by the criteria you care about, compare the options you choose side by side, then send the same project request to selected providers.</p>
             </div>
-            <Link to={`/ServicesHub?mode=organization&category=${encodeURIComponent(slug)}`}><Button className="rounded-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 px-6">Start comparing providers <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
+            <Link to={`/DirectoryBusinesses?mode=organization&category=${encodeURIComponent(slug)}`}><Button className="rounded-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 px-6">Start comparing providers <ArrowRight className="w-4 h-4 ml-2" /></Button></Link>
           </div>
         </section>
       </main>

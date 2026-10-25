@@ -153,7 +153,7 @@ export default function GettingStarted() {
             <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#eb00b0" />
             <ActionCard icon={UserPlus} title="Build your team" description="Connect team members and manage organization permissions separately from public staff roles." to="/OrgDashboard" color="#12ccf7" />
             <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="https://careercenter.gainpower.org/" color="#bffa30" />
-            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/ServicesHub" color="#ffaffc" />
+            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/DirectoryBusinesses" color="#ffaffc" />
           </div>
         </section>
 

@@ -19,7 +19,7 @@ export default function MarketplaceHome() {
   const submitSearch = (event) => {
     event.preventDefault();
     const q = search.trim();
-    navigate(`/ServicesHub?mode=organization${q ? `&q=${encodeURIComponent(q)}` : ""}`);
+    navigate(`/DirectoryBusinesses?mode=organization${q ? `&q=${encodeURIComponent(q)}` : ""}`);
   };
 
   return (
@@ -55,7 +55,7 @@ export default function MarketplaceHome() {
       <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="grid md:grid-cols-3 gap-4">
           {PROVIDER_TYPES.map(({ mode, label, description, icon: Icon }) => (
-            <Link key={mode} to={`/ServicesHub?mode=${mode}`} className="group rounded-2xl border border-[#ded8cf] bg-white p-5 hover:shadow-md transition-all">
+            <Link key={mode} to={`/DirectoryBusinesses?mode=${mode}`} className="group rounded-2xl border border-[#ded8cf] bg-white p-5 hover:shadow-md transition-all">
               <div className="flex items-start gap-4">
                 <div className="w-11 h-11 rounded-xl bg-[#eef3ff] flex items-center justify-center"><Icon className="w-5 h-5 text-[#144fd9]" /></div>
                 <div className="flex-1">
@@ -85,7 +85,7 @@ export default function MarketplaceHome() {
             ))}
           </div>
           <div className="mt-6">
-            <Link to="/ServicesHub?mode=organization" className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9]">Browse everything <ArrowRight className="w-4 h-4" /></Link>
+            <Link to="/DirectoryBusinesses?mode=organization" className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9]">Browse everything <ArrowRight className="w-4 h-4" /></Link>
           </div>
         </div>
       </section>

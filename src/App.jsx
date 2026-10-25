@@ -165,7 +165,6 @@ import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import AdminStandards from './pages/AdminStandards';
-import ServicesHub from './pages/ServicesHub';
 import MarketplaceHome from './pages/MarketplaceHome';
 import MarketplaceCategory from './pages/MarketplaceCategory';
 import MarketplaceCompare from './pages/MarketplaceCompare';
@@ -373,7 +372,7 @@ const AuthenticatedApp = () => {
       <Route path="/OrgProfile" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
       <Route path="/ThoughtLeadership" element={<Navigate to="/thought-leadership" replace />} />
       <Route path="/Home" element={<Navigate to="/" replace />} />
-      <Route path="/ConsultantsHub" element={<Navigate to="/ServicesHub" replace />} />
+      <Route path="/ConsultantsHub" element={<Navigate to="/DirectoryBusinesses" replace />} />
       <Route path="/ProgramIdea" element={<Navigate to="/Awards" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
@@ -417,7 +416,8 @@ const AuthenticatedApp = () => {
         <Route path="/marketplace/shortlist" element={<LayoutWrapper currentPageName="MarketplaceShortlist"><MarketplaceShortlist /></LayoutWrapper>} />
         <Route path="/marketplace/manage" element={<LayoutWrapper currentPageName="MarketplaceListingManager"><MarketplaceListingManager /></LayoutWrapper>} />
         <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
-        <Route path="/ServicesHub" element={<LayoutWrapper currentPageName="ServicesHub"><ServicesHub /></LayoutWrapper>} />
+        {/* Retired: the marketplace merged into the business & consultants directory. */}
+        <Route path="/ServicesHub" element={<Navigate to="/DirectoryBusinesses" replace />} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/ConsultantCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
@@ -474,7 +474,7 @@ const AuthenticatedApp = () => {
             {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
-        <Route path="/DirectoryConsultants" element={<Navigate to="/ServicesHub?mode=organization" replace />} />
+        <Route path="/DirectoryConsultants" element={<Navigate to="/DirectoryBusinesses" replace />} />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
@@ -1021,7 +1021,7 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/become-an-advisor" element={<Navigate to="/BecomeAdvisor" replace />} />
-        {/* GigMarketplace now redirects to /ServicesHub from the public routes above */}
+        {/* GigMarketplace now redirects to /DirectoryBusinesses from the public routes above */}
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">
             <AdminOnly><GigDetail /></AdminOnly>
