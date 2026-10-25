@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import OrgLogo from "@/components/shared/OrgLogo";
 import RequestIntroDialog from "../directory/RequestIntroDialog";
 import ActivitySignals from "../directory/ActivitySignals";
 import {
@@ -44,7 +45,6 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
   const queryClient = useQueryClient();
   const [user, setUser] = useState(null);
   const [isIntroOpen, setIsIntroOpen] = useState(false);
-  const [logoError, setLogoError] = useState(false);
 
   React.useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -205,13 +205,10 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
 
         <div className="p-5 pt-0 relative">
           {/* Logo */}
-          <div className={`w-16 h-16 rounded-xl border-[3px] border-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center ${org.logo ? "bg-white" : "bg-slate-100"}`}>
-            {org.logo && !logoError ? (
-              <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" onError={() => setLogoError(true)} />
-            ) : (
-              <span className="text-2xl font-black text-slate-400 uppercase">{org.org_name?.[0]}</span>
-            )}
-          </div>
+          <OrgLogo
+            org={org}
+            className="w-16 h-16 rounded-xl border-[3px] border-white shadow-md -mt-8 relative z-10 overflow-hidden flex items-center justify-center"
+          />
 
           <div className="mt-4">
             <div className="flex items-center gap-1.5">
