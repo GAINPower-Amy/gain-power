@@ -1,7 +1,7 @@
 import React, { useState, useMemo, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
-import { Search, X, Building2, ArrowLeft, Landmark, Scale } from "lucide-react";
+import { Search, X, Building2, ArrowLeft, Landmark, Scale, Send } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -9,6 +9,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid";
+import RFPRequestDialog from "../components/directory/RFPRequestDialog";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
 import { publicList } from "@/lib/publicContent";
 import { SECTOR_LABELS, SECTOR_DESCRIPTIONS, ORG_TYPE_LABELS, getOrganizationSector, sectorQuery } from "@/lib/organizationTaxonomy";
@@ -60,6 +61,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const [offersFellowships, setOffersFellowships] = useState(false);
   const [offersGrants, setOffersGrants] = useState(false);
   const [compareList, setCompareList] = useState([]);
+  const [rfpDialogOpen, setRfpDialogOpen] = useState(false);
   const [verifiedOnly, setVerifiedOnly] = useState(false);
   const [progressiveClientsOnly, setProgressiveClientsOnly] = useState(false);
   const [womenOwned, setWomenOwned] = useState(false);
@@ -93,6 +95,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       return rows.filter(org => getOrganizationSector(org) === sector);
     },
   });
+
+  const selectedVendors = useMemo(
+    () => orgs.filter((org) => compareList.includes(org.id)),
+    [orgs, compareList]
+  );
 
   const availableLocations = useMemo(() => {
     const locs = new Set(orgs.filter((o) => o.primary_location).map((o) => o.primary_location));
@@ -595,10 +602,25 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
                   <Scale className="w-4 h-4 mr-1.5" /> Compare ({compareList.length})
                 </Button>
               </Link>
+              {sector === "business" && (
+                <Button
+                  variant="outline"
+                  className="rounded-full border-[#eb00b0]/30 text-[#eb00b0] hover:bg-[#eb00b0]/10"
+                  onClick={() => setRfpDialogOpen(true)}
+                >
+                  <Send className="w-4 h-4 mr-1.5" /> Request Proposals
+                </Button>
+              )}
             </div>
           </div>
         </div>
       )}
+
+      <RFPRequestDialog
+        isOpen={rfpDialogOpen}
+        onClose={() => setRfpDialogOpen(false)}
+        selectedVendors={selectedVendors}
+      />
     </div>
   );
 }
