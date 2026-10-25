@@ -10,6 +10,7 @@ import OrgCard from "../components/shared/OrgCard";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import CampaignCategoryGrid from "../components/directory/CampaignCategoryGrid";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
+import { serviceOptions } from "@/lib/directoryFilters";
 
 const CAMPAIGN_TYPES = [
   { value: "candidate_campaign", label: "Candidate Campaign" },
@@ -88,14 +89,7 @@ export default function DirectoryCampaigns() {
     return Array.from(locs).sort().map((loc) => ({ value: loc, label: loc }));
   }, [orgs]);
 
-  const availableSpecialties = useMemo(() => {
-    const specs = new Set();
-    orgs.forEach((o) => {
-      if (Array.isArray(o.tags)) o.tags.forEach((t) => specs.add(t));
-      if (Array.isArray(o.categories)) o.categories.forEach((c) => specs.add(c));
-    });
-    return Array.from(specs).sort().map((spec) => ({ value: spec, label: spec }));
-  }, [orgs]);
+  const availableSpecialties = useMemo(() => serviceOptions(orgs, ["categories", "tags"]), [orgs]);
 
   const geographyScopes = [
     { value: "national", label: "National" },

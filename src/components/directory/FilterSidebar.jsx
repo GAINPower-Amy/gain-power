@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { Checkbox } from "@/components/ui/checkbox";
+import { hasChoices } from "@/lib/directoryFilters";
 
 const FilterSection = ({ title, items, selected, onToggle, isMulti = true }) => {
   const [expanded, setExpanded] = useState(true);
@@ -132,9 +133,11 @@ export default function FilterSidebar({
 }) {
   const [showAllLocations, setShowAllLocations] = useState(false);
   const [showAllStates, setShowAllStates] = useState(false);
+  const [showAllSpecialties, setShowAllSpecialties] = useState(false);
 
   const displayedLocations = showAllLocations ? locations : locations.slice(0, 5);
   const displayedStates = showAllStates ? states : states.slice(0, 8);
+  const displayedSpecialties = showAllSpecialties ? specialties : specialties.slice(0, 8);
 
   // A toggle is hidden unless it can match something, so nobody is offered a filter
   // that leads to an empty result set.
@@ -170,7 +173,7 @@ export default function FilterSidebar({
       {/* Filters Container */}
       <div className="bg-white border border-black/8 rounded-xl p-4 space-y-4">
         {/* Location Filter */}
-        {locations.length > 0 && (
+        {hasChoices(locations) && (
           <FilterSection
             title="Location"
             items={displayedLocations}
@@ -190,7 +193,7 @@ export default function FilterSidebar({
         )}
 
         {/* Category (matches landing grid) */}
-        {orgTypes.length > 0 && (
+        {hasChoices(orgTypes) && (
           <FilterSection title="Organization Type" items={orgTypes} selected={selectedOrgTypes} onToggle={onOrgTypeChange} />
         )}
 
@@ -199,30 +202,30 @@ export default function FilterSidebar({
         )}
 
         {/* Issue Focus */}
-        {issueFocus.length > 0 && (
+        {hasChoices(issueFocus) && (
           <FilterSection title="Issue Focus" items={issueFocus} selected={selectedIssueFocus} onToggle={onIssueFocusChange} />
         )}
 
         {/* Who They Serve */}
-        {targetConstituencies.length > 0 && (
+        {hasChoices(targetConstituencies) && (
           <FilterSection title="Communities Served" items={targetConstituencies} selected={selectedTargetConstituencies} onToggle={onTargetConstituencyChange} />
         )}
-        {constituencies.length > 0 && (
+        {hasChoices(constituencies) && (
           <FilterSection title="Community/Constituency (Legacy)" items={constituencies} selected={selectedConstituencies} onToggle={onConstituencyChange} />
         )}
 
         {/* How They Work (Tactics) */}
-        {programTacticFocus.length > 0 && (
+        {hasChoices(programTacticFocus) && (
           <FilterSection title="Functions / Activities" items={programTacticFocus} selected={selectedProgramTacticFocus} onToggle={onProgramTacticFocusChange} />
         )}
 
         {/* Geography */}
-        {geographyScopes.length > 0 && (
+        {hasChoices(geographyScopes) && (
           <FilterSection title="Geographic Scope" items={geographyScopes} selected={selectedGeographyScopes} onToggle={onGeographyScopeChange} />
         )}
 
         {/* Org Identity / Values */}
-        {orgValues.length > 0 && (
+        {hasChoices(orgValues) && (
           <FilterSection title="Org Identity / Values" items={orgValues} selected={selectedOrgValues} onToggle={onOrgValueChange} />
         )}
         {values.length > 0 && (
@@ -230,27 +233,27 @@ export default function FilterSidebar({
         )}
 
         {/* Training & Fellowships */}
-        {trainingFocus.length > 0 && (
+        {hasChoices(trainingFocus) && (
           <FilterSection title="Training Focus" items={trainingFocus} selected={selectedTrainingFocus} onToggle={onTrainingFocusChange} />
         )}
 
         {/* Languages Served */}
-        {languagesServed.length > 0 && (
+        {hasChoices(languagesServed) && (
           <FilterSection title="Languages Served" items={languagesServed} selected={selectedLanguagesServed} onToggle={onLanguageServedChange} />
         )}
 
         {/* Hiring Status */}
-        {hiringStatuses.length > 0 && (
+        {hasChoices(hiringStatuses) && (
           <FilterSection title="Hiring Status" items={hiringStatuses} selected={selectedHiringStatuses} onToggle={onHiringStatusChange} />
         )}
 
         {/* Legal Structure */}
-        {legalStructures && legalStructures.length > 0 && (
+        {hasChoices(legalStructures) && (
           <FilterSection title="Legal Structure" items={legalStructures} selected={selectedLegalStructures} onToggle={onLegalStructureChange} />
         )}
 
         {/* States Served */}
-        {states.length > 0 && (
+        {hasChoices(states) && (
           <>
             <FilterSection title="States Served" items={displayedStates} selected={selectedStates} onToggle={onStateChange} />
             {states.length > 8 && !showAllStates && (
@@ -262,8 +265,15 @@ export default function FilterSidebar({
         )}
 
         {/* Specialty/Services Filter */}
-        {specialties.length > 0 && (
-          <FilterSection title="Specialty / Service" items={specialties} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
+        {hasChoices(specialties) && (
+          <>
+            <FilterSection title="Specialty / Service" items={displayedSpecialties} selected={selectedSpecialties} onToggle={onSpecialtyChange} />
+            {specialties.length > 8 && !showAllSpecialties && (
+              <button onClick={() => setShowAllSpecialties(true)} className="text-xs font-medium text-black/60 hover:text-black transition-colors">
+                Show {specialties.length - 8} more services...
+              </button>
+            )}
+          </>
         )}
 
         {/* Boolean Toggles — only the ones that can match something */}

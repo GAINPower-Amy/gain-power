@@ -12,6 +12,7 @@ import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
 import { publicList } from "@/lib/publicContent";
+import { serviceOptions } from "@/lib/directoryFilters";
 import { SECTOR_LABELS, SECTOR_DESCRIPTIONS, ORG_TYPE_LABELS, getOrganizationSector, sectorQuery } from "@/lib/organizationTaxonomy";
 import { LEGAL_STRUCTURE_LABELS } from "@/lib/orgFieldLabels";
 
@@ -100,6 +101,10 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     () => orgs.filter((org) => compareList.includes(org.id)),
     [orgs, compareList]
   );
+
+  // Services are built from what the organizations list about themselves, so
+  // every offered service matches real listings.
+  const availableSpecialties = useMemo(() => serviceOptions(orgs), [orgs]);
 
   const availableLocations = useMemo(() => {
     const locs = new Set(orgs.filter((o) => o.primary_location).map((o) => o.primary_location));
@@ -329,6 +334,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     };
   }, [orgs]);
 
+  // This directory is about what a firm does and where it works, so the
+  // nonprofit/political sections are left out and the type list is hidden
+  // (every listing currently shares a single type).
+  const isVendor = sector === "business";
+
   const activeFilters = [
     verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce,
     selectedLocations.length > 0,
@@ -475,15 +485,15 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
         <FilterSidebar
           showVendorFilters={sector === "business"}
           showPoliticalFilters={sector === "political" || sector === "nonprofit"}
-          orgTypes={availableOrgTypes}
+          orgTypes={isVendor ? [] : availableOrgTypes}
           budgetScales={availableBudgetScales}
           teamSizes={availableTeamSizes}
-          targetConstituencies={availableTargetConstituencies}
-          programTacticFocus={availableProgramTacticFocus}
+          targetConstituencies={isVendor ? [] : availableTargetConstituencies}
+          programTacticFocus={isVendor ? [] : availableProgramTacticFocus}
           geographyRegions={availableGeographyRegions}
-          orgValues={availableOrgValues}
-          trainingFocus={availableTrainingFocus}
-          languagesServed={availableLanguagesServed}
+          orgValues={isVendor ? [] : availableOrgValues}
+          trainingFocus={isVendor ? [] : availableTrainingFocus}
+          languagesServed={isVendor ? [] : availableLanguagesServed}
 
           selectedOrgTypes={selectedOrgTypes}
           selectedBudgetScales={selectedBudgetScales}
@@ -518,12 +528,13 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
 
           locations={availableLocations}
           sizes={[]}
+          specialties={isVendor ? availableSpecialties : []}
           geographyScopes={availableGeographyScopes}
           states={statesServed}
           constituencies={constituencies}
           tactics={availableTactics}
-          issueFocus={availableIssueFocus}
-          legalStructures={availableLegalStructures}
+          issueFocus={isVendor ? [] : availableIssueFocus}
+          legalStructures={isVendor ? [] : availableLegalStructures}
           availableToggles={availableToggles}
           selectedLocations={selectedLocations}
           selectedSizes={[]}
@@ -551,6 +562,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           onTacticChange={toggleTactic}
           onIssueFocusChange={toggleIssueFocus}
           onLegalStructureChange={toggleLegalStructure}
+          onSpecialtyChange={toggleSpecialty}
           onVerifiedChange={setVerifiedOnly}
           onReset={resetFilters}
           activeFiltersCount={activeFilters}
