@@ -164,8 +164,6 @@ import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
 import AdminContentTemplates from './pages/AdminContentTemplates';
 import AdminStandards from './pages/AdminStandards';
-import MarketplaceHome from './pages/MarketplaceHome';
-import MarketplaceCategory from './pages/MarketplaceCategory';
 import MarketplaceCompare from './pages/MarketplaceCompare';
 import MarketplaceShortlist from './pages/MarketplaceShortlist';
 import MarketplaceListingManager from './pages/MarketplaceListingManager';
@@ -409,8 +407,9 @@ const AuthenticatedApp = () => {
           />
         ))}
 
-        <Route path="/marketplace" element={<LayoutWrapper currentPageName="MarketplaceHome"><MarketplaceHome /></LayoutWrapper>} />
-        <Route path="/marketplace/category/:slug" element={<LayoutWrapper currentPageName="MarketplaceCategory"><MarketplaceCategory /></LayoutWrapper>} />
+        {/* The marketplace hub duplicated the business & consultants directory. */}
+        <Route path="/marketplace" element={<Navigate to="/DirectoryBusinesses" replace />} />
+        <Route path="/marketplace/category/:slug" element={<Navigate to="/DirectoryBusinesses" replace />} />
         <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
         <Route path="/marketplace/shortlist" element={<LayoutWrapper currentPageName="MarketplaceShortlist"><MarketplaceShortlist /></LayoutWrapper>} />
         <Route path="/marketplace/manage" element={<LayoutWrapper currentPageName="MarketplaceListingManager"><MarketplaceListingManager /></LayoutWrapper>} />

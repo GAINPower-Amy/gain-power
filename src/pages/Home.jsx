@@ -293,7 +293,7 @@ export default function Home() {
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Consultants, products and services, tools, technology, vendors.
                 </p>
-                <Link to="/marketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                <Link to="/DirectoryBusinesses" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
                   Browse Services
                 </Link>
                 </div>
