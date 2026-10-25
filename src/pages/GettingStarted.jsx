@@ -116,7 +116,7 @@ export default function GettingStarted() {
                   <p className="text-sm text-black/55 mt-1">Search first. If the organization already has a GAIN page, claim it. Create a new page only when no canonical listing exists.</p>
                   {profileReady && (
                     <div className="flex flex-wrap gap-2 mt-4">
-                      <Link to="/democracydirectories"><Button variant="outline" className="rounded-full border-black"><Search className="w-4 h-4 mr-2" /> Search for my organization</Button></Link>
+                      <Link to="/democracydirectory"><Button variant="outline" className="rounded-full border-black"><Search className="w-4 h-4 mr-2" /> Search for my organization</Button></Link>
                       <Link to="/OrgEdit"><Button className="rounded-full bg-[#eb00b0] hover:bg-[#eb00b0]/90 text-white">Create a new organization</Button></Link>
                       {orgReady && <Link to="/OrgDashboard"><Button variant="outline" className="rounded-full border-black">Manage my organizations</Button></Link>}
                     </div>
@@ -153,7 +153,7 @@ export default function GettingStarted() {
             <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#eb00b0" />
             <ActionCard icon={UserPlus} title="Build your team" description="Connect team members and manage organization permissions separately from public staff roles." to="/OrgDashboard" color="#12ccf7" />
             <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="https://careercenter.gainpower.org/" color="#bffa30" />
-            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/democracydirectories/marketplace" color="#ffaffc" />
+            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/democracydirectory/marketplace" color="#ffaffc" />
           </div>
         </section>
 

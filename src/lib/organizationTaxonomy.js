@@ -14,8 +14,8 @@ export const SECTOR_DESCRIPTIONS = {
   media: "News outlets, journalism organizations, publishers, independent media, and creator enterprises.",
 };
 export const SECTOR_PATHS = {
-  government: "/democracydirectories/government", political: "/democracydirectories/political",
-  nonprofit: "/democracydirectories/nonprofits", business: "/democracydirectories/marketplace", media: "/DirectoryMedia",
+  government: "/democracydirectory/government", political: "/democracydirectory/political",
+  nonprofit: "/democracydirectory/nonprofits", business: "/democracydirectory/marketplace", media: "/DirectoryMedia",
 };
 const definitions = [
   ["government_office", "Official Government Office", ["government"]],

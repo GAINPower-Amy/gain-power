@@ -56,7 +56,7 @@ export const SITE_PAGES = [
     id: 'services-hub',
     title: 'Services Marketplace',
     subtitle: 'Browse vetted consultants, vendors & firms',
-    url: '/democracydirectories/marketplace',
+    url: '/democracydirectory/marketplace',
     keywords: ['services marketplace', 'marketplace', 'consultants', 'vendors', 'firms'],
   },
   {

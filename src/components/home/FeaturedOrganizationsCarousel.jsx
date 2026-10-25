@@ -32,7 +32,7 @@ export default function FeaturedOrganizationsCarousel() {
           <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Organizations</h2>
         </div>
         <Link
-          to="/democracydirectories"
+          to="/democracydirectory"
           className="group flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors mb-1"
         >
           Browse All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />

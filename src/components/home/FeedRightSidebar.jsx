@@ -78,7 +78,7 @@ export default function FeedRightSidebar() {
         <div className="flex items-center gap-2 px-4 py-3 border-b border-black/10">
           <Building2 className="w-4 h-4 text-black/50" />
           <h3 className="text-xs font-bold tracking-[0.15em] uppercase text-black/60">Featured Organizations</h3>
-          <Link to="/democracydirectories" className="ml-auto text-[11px] font-semibold text-black/60 hover:text-black hover:underline">Browse</Link>
+          <Link to="/democracydirectory" className="ml-auto text-[11px] font-semibold text-black/60 hover:text-black hover:underline">Browse</Link>
         </div>
         <ul>
           {orgsToShow.length === 0 && (

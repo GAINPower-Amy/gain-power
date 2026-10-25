@@ -79,8 +79,8 @@ export const LEGACY_PATTERNS = [
   [/^\/powerfulideaawards(\/|$)/i, "/Awards"],
   [/^\/(virtual-career-fair|ndtc-and-gain-power-virtual-career-fair|gain-power-virtual-career-fairs-info-for-employers|virtual-career-fair-employer-information|representative-?career[^\/]*)(\/|$)/i, "/career-fairs"],
   [/^\/talent-in-transition-resources(\/|$)/i, "/talent-in-transition"],
-  [/^\/(search-directory|search-the-gain-power-directory|directory-search|add-listing|add-directory-listing|submit-listing|edit-listing|listing-author|gd-single-lists[^\/]*|lists|location-2|location)(\/|$)/i, "/democracydirectories"],
-  [/^\/(organization|companies|organizations)(\/|$)/i, "/democracydirectories"],
+  [/^\/(search-directory|search-the-gain-power-directory|directory-search|add-listing|add-directory-listing|submit-listing|edit-listing|listing-author|gd-single-lists[^\/]*|lists|location-2|location)(\/|$)/i, "/democracydirectory"],
+  [/^\/(organization|companies|organizations)(\/|$)/i, "/democracydirectory"],
   // Old WordPress events used a trailing date segment; the new app serves its own
   // canonical /event/<slug> pages, so only the dated legacy form is redirected here.
   [/^\/event\/[^\/]+\/\d{4}-\d{2}-\d{2}(\/|$)/i, "/events"],

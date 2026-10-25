@@ -77,7 +77,7 @@ export default function JobCard({ job }) {
               Explore hiring organization →
             </span>
             <span className="text-slate-300 text-[10px] hidden sm:inline">•</span>
-            <Link to="/democracydirectories/marketplace" onClick={(e) => e.stopPropagation()} className="text-xs text-slate-400 hover:text-slate-600 transition-colors hidden sm:inline">
+            <Link to="/democracydirectory/marketplace" onClick={(e) => e.stopPropagation()} className="text-xs text-slate-400 hover:text-slate-600 transition-colors hidden sm:inline">
               Need a vendor? Browse Services
             </Link>
           </div>

@@ -233,7 +233,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
-  '/jobs', '/directory', '/democracydirectories', '/people', '/resources', '/thoughtleadership',
+  '/jobs', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations',
@@ -267,6 +267,12 @@ const LegacyProfileRedirect = () => {
 const DirectoryRedirect = ({ to }) => {
   const location = useLocation();
   return <Navigate to={to + (location.search || '')} replace />;
+};
+
+// Old plural path /democracydirectories/... forwards to /democracydirectory/...
+const PluralDirectoryRedirect = () => {
+  const location = useLocation();
+  return <Navigate to={location.pathname.replace('/democracydirectories', '/democracydirectory') + (location.search || '')} replace />;
 };
 
 // COMING SOON MODE: visitors who are not signed in only see the waitlist page
@@ -350,9 +356,12 @@ const AuthenticatedApp = () => {
           see the activity-feed dashboard (the Home component branches on auth status). */}
       <Route path="/" element={<LayoutWrapper currentPageName={mainPageKey}><MainPage /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
-      <Route path="/democracydirectories" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
-      <Route path="/directory" element={<Navigate to="/democracydirectories" replace />} />
-      <Route path="/directories" element={<Navigate to="/democracydirectories" replace />} />
+      <Route path="/democracydirectory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/directory" element={<Navigate to="/democracydirectory" replace />} />
+      <Route path="/directories" element={<Navigate to="/democracydirectory" replace />} />
+      {/* The old plural path forwards to /democracydirectory, keeping any filters */}
+      <Route path="/democracydirectories" element={<PluralDirectoryRedirect />} />
+      <Route path="/democracydirectories/:rest" element={<PluralDirectoryRedirect />} />
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />
@@ -376,7 +385,7 @@ const AuthenticatedApp = () => {
       <Route path="/OrgProfile" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
       <Route path="/ThoughtLeadership" element={<Navigate to="/thought-leadership" replace />} />
       <Route path="/Home" element={<Navigate to="/" replace />} />
-      <Route path="/ConsultantsHub" element={<Navigate to="/democracydirectories/marketplace" replace />} />
+      <Route path="/ConsultantsHub" element={<Navigate to="/democracydirectory/marketplace" replace />} />
       <Route path="/ProgramIdea" element={<Navigate to="/Awards" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
@@ -415,14 +424,14 @@ const AuthenticatedApp = () => {
         ))}
 
         {/* The marketplace hub duplicated the business & consultants directory. */}
-        <Route path="/marketplace" element={<Navigate to="/democracydirectories/marketplace" replace />} />
-        <Route path="/marketplace/category/:slug" element={<Navigate to="/democracydirectories/marketplace" replace />} />
+        <Route path="/marketplace" element={<Navigate to="/democracydirectory/marketplace" replace />} />
+        <Route path="/marketplace/category/:slug" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
         <Route path="/marketplace/shortlist" element={<LayoutWrapper currentPageName="MarketplaceShortlist"><MarketplaceShortlist /></LayoutWrapper>} />
         <Route path="/marketplace/manage" element={<LayoutWrapper currentPageName="MarketplaceListingManager"><MarketplaceListingManager /></LayoutWrapper>} />
         <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
         {/* Retired: the marketplace merged into the business & consultants directory. */}
-        <Route path="/ServicesHub" element={<Navigate to="/democracydirectories/marketplace" replace />} />
+        <Route path="/ServicesHub" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/ConsultantCompare" element={<Navigate to="/marketplace/compare" replace />} />
         <Route path="/CareersHub" element={<LayoutWrapper currentPageName="CareersHub"><CareersHub /></LayoutWrapper>} />
@@ -432,16 +441,16 @@ const AuthenticatedApp = () => {
         <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
         <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
 
-        <Route path="/democracydirectories/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
-        <Route path="/democracydirectories/marketplace" element={<LayoutWrapper currentPageName="DirectoryBusinesses"><DirectoryBusinesses /></LayoutWrapper>} />
-        <Route path="/democracydirectories/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
-        <Route path="/democracydirectories/government" element={<LayoutWrapper currentPageName="DirectoryGovernment"><DirectoryGovernment /></LayoutWrapper>} />
+        <Route path="/democracydirectory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
+        <Route path="/democracydirectory/marketplace" element={<LayoutWrapper currentPageName="DirectoryBusinesses"><DirectoryBusinesses /></LayoutWrapper>} />
+        <Route path="/democracydirectory/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
+        <Route path="/democracydirectory/government" element={<LayoutWrapper currentPageName="DirectoryGovernment"><DirectoryGovernment /></LayoutWrapper>} />
         <Route path="/DirectoryMedia" element={<LayoutWrapper currentPageName="DirectoryMedia"><DirectoryMedia /></LayoutWrapper>} />
-        {/* Retired sector URLs forward to their new home under /democracydirectories */}
-        <Route path="/DirectoryNonprofits" element={<DirectoryRedirect to="/democracydirectories/nonprofits" />} />
-        <Route path="/DirectoryBusinesses" element={<DirectoryRedirect to="/democracydirectories/marketplace" />} />
-        <Route path="/DirectoryPolitical" element={<DirectoryRedirect to="/democracydirectories/political" />} />
-        <Route path="/DirectoryGovernment" element={<DirectoryRedirect to="/democracydirectories/government" />} />
+        {/* Retired sector URLs forward to their new home under /democracydirectory */}
+        <Route path="/DirectoryNonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
+        <Route path="/DirectoryBusinesses" element={<DirectoryRedirect to="/democracydirectory/marketplace" />} />
+        <Route path="/DirectoryPolitical" element={<DirectoryRedirect to="/democracydirectory/political" />} />
+        <Route path="/DirectoryGovernment" element={<DirectoryRedirect to="/democracydirectory/government" />} />
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
@@ -454,7 +463,7 @@ const AuthenticatedApp = () => {
         <Route path="/CareerExplorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/careers-explorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
-        <Route path="/directory/nonprofits" element={<DirectoryRedirect to="/democracydirectories/nonprofits" />} />
+        <Route path="/directory/nonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
         <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
         <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
@@ -484,7 +493,7 @@ const AuthenticatedApp = () => {
             {Pages.JobDetail ? <Pages.JobDetail /> : <div>Loading...</div>}
           </LayoutWrapper>
         } />
-        <Route path="/DirectoryConsultants" element={<Navigate to="/democracydirectories/marketplace" replace />} />
+        <Route path="/DirectoryConsultants" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/DirectoryCampaigns" element={
           <LayoutWrapper currentPageName="DirectoryCampaigns">
             <DirectoryCampaigns />
@@ -1032,7 +1041,7 @@ const AuthenticatedApp = () => {
         } />
         <Route path="/become-an-advisor" element={<Navigate to="/BecomeAdvisor" replace />} />
         {/* Gig browsing folded into the businesses & consultants directory. */}
-        <Route path="/GigMarketplace" element={<Navigate to="/democracydirectories/marketplace" replace />} />
+        <Route path="/GigMarketplace" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">
             <AdminOnly><GigDetail /></AdminOnly>

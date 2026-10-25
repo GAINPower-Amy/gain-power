@@ -7,7 +7,7 @@ const NAV_ITEMS = [
   { path: '/', label: 'Home', icon: Home },
   { path: '/ActivityFeed', label: 'Feed', icon: Newspaper },
   { path: '/Jobs', label: 'Jobs', icon: Briefcase },
-  { path: '/democracydirectories', label: 'Explore', icon: Search },
+  { path: '/democracydirectory', label: 'Explore', icon: Search },
   { path: '/CandidateProfile', label: 'Profile', icon: User },
 ];
 

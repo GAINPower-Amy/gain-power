@@ -41,10 +41,10 @@ const NAV_ITEMS = [
   {
     label: "Directories",
     children: [
-      { label: "Directory Home", path: "/democracydirectories" },
-      { label: "Political Parties, Candidates & Committees", path: "/democracydirectories/political" },
-      { label: "Nonprofits", path: "/democracydirectories/nonprofits" },
-      { label: "Consultants & Service Providers", path: "/democracydirectories/marketplace" }
+      { label: "Directory Home", path: "/democracydirectory" },
+      { label: "Political Parties, Candidates & Committees", path: "/democracydirectory/political" },
+      { label: "Nonprofits", path: "/democracydirectory/nonprofits" },
+      { label: "Consultants & Service Providers", path: "/democracydirectory/marketplace" }
     ]
   },
   {
@@ -196,7 +196,7 @@ export default function Layout({ children, currentPageName }) {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/democracydirectories?q=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/democracydirectory?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchOpen(false);
       setSearchQuery("");
     }
@@ -594,11 +594,11 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Coaching</Link>
                     <Link to="/Jobs" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find a Campaign</Link>
                     {/* Temporarily hidden — training hub returns later. */}
-                    <Link to="/democracydirectories/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Browse Businesses &amp; Consultants</Link>
+                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Browse Businesses &amp; Consultants</Link>
                   </div>
                   <div>
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
-                    <Link to="/democracydirectories/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
+                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
                     <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Manage Organization</Link>
                     <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>
@@ -675,11 +675,11 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Explore</h4>
               <div className="space-y-2">
-                <Link to="/democracydirectories" className="block text-sm text-white/50 hover:text-white">Organizations</Link>
+                <Link to="/democracydirectory" className="block text-sm text-white/50 hover:text-white">Organizations</Link>
                 <Link to="/jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
                 <Link to="/events" className="block text-sm text-white/50 hover:text-white">Events</Link>
                 <Link to="/posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
-                <Link to="/democracydirectories/marketplace" className="block text-sm text-white/50 hover:text-white">Businesses &amp; Consultants</Link>
+                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Businesses &amp; Consultants</Link>
               </div>
             </div>
             <div>
@@ -698,7 +698,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Apply" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
                 <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 hover:text-white">Post a Job</a>
-                <Link to="/democracydirectories/marketplace" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
+                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Find Consultants</Link>
                 <Link to="/people" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>

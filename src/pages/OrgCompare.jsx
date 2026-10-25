@@ -63,7 +63,7 @@ export default function OrgCompare() {
         <p className="text-black/50 mt-2">
           Select up to 4 organizations from the directory and compare them side by side.
         </p>
-        <Link to="/democracydirectories/nonprofits">
+        <Link to="/democracydirectory/nonprofits">
           <Button className="mt-5 rounded-full">Back to Directory</Button>
         </Link>
       </div>
@@ -78,7 +78,7 @@ export default function OrgCompare() {
         <p className="text-black/50 mt-2">
           One or more selected organizations are no longer publicly listed. Try selecting different organizations.
         </p>
-        <Link to="/democracydirectories/nonprofits">
+        <Link to="/democracydirectory/nonprofits">
           <Button className="mt-5 rounded-full">Back to Directory</Button>
         </Link>
       </div>
@@ -203,7 +203,7 @@ export default function OrgCompare() {
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <Link to="/democracydirectories/nonprofits" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black">
+        <Link to="/democracydirectory/nonprofits" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black">
           <ArrowLeft className="w-4 h-4" /> Back to Directory
         </Link>
         <div className="mt-5">

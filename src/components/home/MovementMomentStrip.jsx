@@ -23,13 +23,13 @@ const SLIDES = [
   },
   {
     title: "Browse the Marketplace",
-    cta: { label: "Browse Services", to: "/democracydirectories/marketplace" },
+    cta: { label: "Browse Services", to: "/democracydirectory/marketplace" },
     accent: "#eb00b0",
     img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=70",
   },
   {
     title: "Browse Organizations",
-    cta: { label: "Browse Directory", to: "/democracydirectories" },
+    cta: { label: "Browse Directory", to: "/democracydirectory" },
     accent: "#00bf63",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70",
   },

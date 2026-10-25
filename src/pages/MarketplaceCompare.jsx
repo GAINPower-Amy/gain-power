@@ -204,7 +204,7 @@ export default function MarketplaceCompare() {
   if (isLoading) return <div className="max-w-6xl mx-auto px-4 py-16 text-center text-black/40">Loading comparison…</div>;
 
   if (items.length < 2) {
-    return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Choose at least two {mode === "organization" ? "providers" : "products"} to compare.</h1><Link to={`/democracydirectories/marketplace?mode=${mode}`}><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
+    return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Choose at least two {mode === "organization" ? "providers" : "products"} to compare.</h1><Link to={`/democracydirectory/marketplace?mode=${mode}`}><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
   }
 
   const renderLens = (item, criterion) => {
@@ -279,7 +279,7 @@ export default function MarketplaceCompare() {
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
-        <Link to={`/democracydirectories/marketplace?${backParams.toString()}`} className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to Marketplace</Link>
+        <Link to={`/democracydirectory/marketplace?${backParams.toString()}`} className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to Marketplace</Link>
         <div className="mt-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#144fd9]">GAIN Marketplace · Context-aware comparison</p>

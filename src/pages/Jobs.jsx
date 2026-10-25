@@ -456,7 +456,7 @@ export default function Jobs() {
               <h3 className="font-semibold text-sm text-slate-900">Need help instead of hiring staff?</h3>
               <p className="text-xs text-slate-500 mt-1">Find top progressive consultants, agencies, and tech vendors.</p>
             </div>
-            <Link to="/democracydirectories/marketplace" className="shrink-0">
+            <Link to="/democracydirectory/marketplace" className="shrink-0">
               <Button variant="outline" className="border-[#eb00b0]/20 text-[#eb00b0] hover:bg-[#eb00b0]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
                 Browse Services
               </Button>
