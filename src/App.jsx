@@ -1019,7 +1019,8 @@ const AuthenticatedApp = () => {
           </LayoutWrapper>
         } />
         <Route path="/become-an-advisor" element={<Navigate to="/BecomeAdvisor" replace />} />
-        {/* GigMarketplace now redirects to /DirectoryBusinesses from the public routes above */}
+        {/* Gig browsing folded into the businesses & consultants directory. */}
+        <Route path="/GigMarketplace" element={<Navigate to="/DirectoryBusinesses" replace />} />
         <Route path="/gig/:slug" element={
           <LayoutWrapper currentPageName="GigDetail">
             <AdminOnly><GigDetail /></AdminOnly>
