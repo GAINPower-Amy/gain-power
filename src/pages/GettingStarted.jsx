@@ -116,7 +116,7 @@ export default function GettingStarted() {
                   <p className="text-sm text-black/55 mt-1">Search first. If the organization already has a GAIN page, claim it. Create a new page only when no canonical listing exists.</p>
                   {profileReady && (
                     <div className="flex flex-wrap gap-2 mt-4">
-                      <Link to="/Directory"><Button variant="outline" className="rounded-full border-black"><Search className="w-4 h-4 mr-2" /> Search for my organization</Button></Link>
+                      <Link to="/democracydirectories"><Button variant="outline" className="rounded-full border-black"><Search className="w-4 h-4 mr-2" /> Search for my organization</Button></Link>
                       <Link to="/OrgEdit"><Button className="rounded-full bg-[#eb00b0] hover:bg-[#eb00b0]/90 text-white">Create a new organization</Button></Link>
                       {orgReady && <Link to="/OrgDashboard"><Button variant="outline" className="rounded-full border-black">Manage my organizations</Button></Link>}
                     </div>

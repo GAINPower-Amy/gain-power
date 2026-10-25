@@ -16,7 +16,7 @@ export default function QuickAccessBar() {
           </span>
         </Link>
         <Link 
-          to="/Directory" 
+          to="/democracydirectories" 
           className="group relative w-12 h-12 flex items-center justify-center rounded-xl bg-[#12ccf7] text-black hover:bg-[#0da0c4] transition-colors"
         >
           <Building2 className="w-5 h-5" />

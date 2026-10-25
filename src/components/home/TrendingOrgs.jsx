@@ -24,7 +24,7 @@ export default function TrendingOrgs() {
           <TrendingUp className="w-4 h-4 text-white" />
         </div>
         <h2 className="text-2xl font-black uppercase tracking-tight">Trending Now</h2>
-        <Link to="/Directory" className="ml-auto text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors">
+        <Link to="/democracydirectories" className="ml-auto text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors">
           View All →
         </Link>
       </div>

@@ -233,7 +233,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
-  '/jobs', '/directory', '/people', '/resources', '/thoughtleadership',
+  '/jobs', '/directory', '/democracydirectories', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations',
@@ -344,8 +344,9 @@ const AuthenticatedApp = () => {
           see the activity-feed dashboard (the Home component branches on auth status). */}
       <Route path="/" element={<LayoutWrapper currentPageName={mainPageKey}><MainPage /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
-      <Route path="/directory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
-      <Route path="/directories" element={<Navigate to="/directory" replace />} />
+      <Route path="/democracydirectories" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      <Route path="/directory" element={<Navigate to="/democracydirectories" replace />} />
+      <Route path="/directories" element={<Navigate to="/democracydirectories" replace />} />
       <Route path="/people" element={<LayoutWrapper currentPageName="People"><Pages.People /></LayoutWrapper>} />
       <Route path="/resources" element={<LayoutWrapper currentPageName="Resources"><Resources /></LayoutWrapper>} />
       <Route path="/thought-leadership" element={<LayoutWrapper currentPageName="ThoughtLeadership"><ThoughtLeadership /></LayoutWrapper>} />

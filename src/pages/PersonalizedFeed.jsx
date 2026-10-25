@@ -166,7 +166,7 @@ export default function PersonalizedFeed() {
             We need to know more about what you like! Follow organizations or add more skills to your profile to get personalized recommendations here.
           </p>
           <div className="flex gap-4 justify-center">
-            <Link to="/Directory" className="bg-black text-white px-6 py-2 rounded-full font-medium text-sm hover:bg-black/80">
+            <Link to="/democracydirectories" className="bg-black text-white px-6 py-2 rounded-full font-medium text-sm hover:bg-black/80">
               Browse Organizations
             </Link>
             <Link to="/UserDashboard" className="bg-black/5 text-black px-6 py-2 rounded-full font-medium text-sm hover:bg-black/10">

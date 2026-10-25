@@ -134,7 +134,7 @@ export default function ForYouSection() {
           <div>
             <div className="flex items-center justify-between mb-4">
               <h3 className="text-xl font-bold">Organizations You Might Like</h3>
-              <Link to={createPageUrl("Directory")} className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors">
+              <Link to="/democracydirectories" className="group flex items-center gap-1 text-xs font-bold uppercase tracking-wider text-black/50 hover:text-black transition-colors">
                 View All <ArrowRight className="w-3 h-3 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>

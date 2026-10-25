@@ -88,7 +88,7 @@ export default function WhyListYourOrg() {
                 <ArrowRight className="w-4 h-4 ml-2" />
               </Button>
             </Link>
-            <Link to="/directory">
+            <Link to="/democracydirectories">
               <Button
                 size="lg"
                 variant="outline"

@@ -149,7 +149,7 @@ export default function GuideDetail() {
             <p className="text-white/40 text-sm mt-1">Browse values-aligned organizations for this service.</p>
           </div>
           <Link
-            to={createPageUrl("Directory")}
+            to="/democracydirectories"
             className="shrink-0 bg-[#12ccf7] text-black px-6 py-3 rounded-full text-xs font-bold uppercase tracking-wider hover:bg-[#12ccf7]/90 transition-colors"
           >
             Browse Marketplace

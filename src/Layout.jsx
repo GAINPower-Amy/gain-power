@@ -41,7 +41,7 @@ const NAV_ITEMS = [
   {
     label: "Directories",
     children: [
-      { label: "Directory Home", path: "/directory" },
+      { label: "Directory Home", path: "/democracydirectories" },
       { label: "Political Parties, Candidates & Committees", path: "/DirectoryPolitical" },
       { label: "Nonprofits", path: "/DirectoryNonprofits" },
       { label: "Consultants & Service Providers", path: "/DirectoryBusinesses" }
@@ -196,7 +196,7 @@ export default function Layout({ children, currentPageName }) {
   const handleSearch = (e) => {
     e.preventDefault();
     if (searchQuery.trim()) {
-      navigate(`/Directory?q=${encodeURIComponent(searchQuery.trim())}`);
+      navigate(`/democracydirectories?q=${encodeURIComponent(searchQuery.trim())}`);
       setSearchOpen(false);
       setSearchQuery("");
     }
@@ -675,7 +675,7 @@ export default function Layout({ children, currentPageName }) {
             <div>
               <h4 className="font-semibold text-sm mb-3">Explore</h4>
               <div className="space-y-2">
-                <Link to="/directory" className="block text-sm text-white/50 hover:text-white">Organizations</Link>
+                <Link to="/democracydirectories" className="block text-sm text-white/50 hover:text-white">Organizations</Link>
                 <Link to="/jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
                 <Link to="/events" className="block text-sm text-white/50 hover:text-white">Events</Link>
                 <Link to="/posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
