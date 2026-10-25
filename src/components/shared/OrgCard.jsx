@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import OrgCover from "@/components/shared/OrgCover";
 import OrgLogo from "@/components/shared/OrgLogo";
 import RequestIntroDialog from "../directory/RequestIntroDialog";
 import ActivitySignals from "../directory/ActivitySignals";
@@ -177,13 +178,15 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
       <Link to={`/org/${org.slug || org.id}`} className="block">
         {/* Cover */}
         <div className="h-28 bg-black/5 relative overflow-hidden">
-          {org.cover_image ? (
-            <img src={org.cover_image} alt="" className="w-full h-full object-cover" />
-          ) : (
-            <div className="w-full h-full flex items-center justify-center" style={{ background: TYPE_GRADIENTS[org.org_type] || TYPE_GRADIENTS.other }}>
-              <span className="text-white/20 text-3xl font-black uppercase tracking-wider">{ORG_TYPE_LABELS[org.org_type]?.split(" ")[0] || "ORG"}</span>
-            </div>
-          )}
+          <OrgCover
+            src={org.cover_image}
+            className="w-full h-full object-cover"
+            fallback={
+              <div className="w-full h-full flex items-center justify-center" style={{ background: TYPE_GRADIENTS[org.org_type] || TYPE_GRADIENTS.other }}>
+                <span className="text-white/20 text-3xl font-black uppercase tracking-wider">{ORG_TYPE_LABELS[org.org_type]?.split(" ")[0] || "ORG"}</span>
+              </div>
+            }
+          />
           <div className="absolute top-3 right-3 flex gap-2">
             {org.membership_plan && org.membership_plan !== "none" && (
               <span className="text-[10px] font-semibold bg-gradient-to-r from-amber-400 to-orange-500 text-white px-2 py-0.5 rounded-full uppercase tracking-wider shadow-sm">
