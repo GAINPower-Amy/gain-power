@@ -9,13 +9,13 @@ import {
 } from 'lucide-react';
 
 const orgTypes = [
-  { label: 'Government & Public Institutions', icon: Landmark, desc: 'Official offices, agencies, legislative bodies, and public institutions', path: '/DirectoryGovernment' },
-  { label: 'Businesses, Consultants & Vendors', icon: Building2, desc: 'Firms, freelancers, technology companies, and service providers', path: '/DirectoryBusinesses' },
+  { label: 'Government & Public Institutions', icon: Landmark, desc: 'Official offices, agencies, legislative bodies, and public institutions', path: '/democracydirectories/government' },
+  { label: 'Businesses, Consultants & Vendors', icon: Building2, desc: 'Firms, freelancers, technology companies, and service providers', path: '/democracydirectories/marketplace' },
   { label: 'Media', icon: Newspaper, desc: 'Journalism, publishers, independent media, and creators', path: '/DirectoryMedia' },
-  { label: 'Nonprofits & Advocacy', icon: Heart, desc: '501(c)(3) and 501(c)(4) organizations fighting for progressive causes', path: '/DirectoryNonprofits' },
-  { label: 'PACs & Super PACs', icon: Vote, desc: 'Political action committees supporting progressive candidates and issues', path: '/DirectoryPolitical' },
+  { label: 'Nonprofits & Advocacy', icon: Heart, desc: '501(c)(3) and 501(c)(4) organizations fighting for progressive causes', path: '/democracydirectories/nonprofits' },
+  { label: 'PACs & Super PACs', icon: Vote, desc: 'Political action committees supporting progressive candidates and issues', path: '/democracydirectories/political' },
   { label: 'Candidate Campaigns', icon: Users, desc: 'Democratic and progressive campaigns at every level', path: '/DirectoryCampaigns' },
-  { label: 'Party Committees', icon: Landmark, desc: 'Democratic party committees at the national, state, and local level', path: '/DirectoryPolitical' },
+  { label: 'Party Committees', icon: Landmark, desc: 'Democratic party committees at the national, state, and local level', path: '/democracydirectories/political' },
 ];
 
 export default function Directory() {
@@ -40,7 +40,7 @@ export default function Directory() {
               Explore government, political organizations, nonprofits, businesses, and media across the democracy ecosystem.
             </p>
             <div className="flex flex-wrap gap-3">
-              <Link to="/DirectoryNonprofits"><Button className="bg-white text-black hover:bg-white/90 rounded-full px-8">Browse Nonprofits</Button></Link>
+              <Link to="/democracydirectories/nonprofits"><Button className="bg-white text-black hover:bg-white/90 rounded-full px-8">Browse Nonprofits</Button></Link>
               <Link to="/DirectoryCampaigns"><Button variant="outline" className="bg-transparent text-white border-white/30 hover:bg-white/10 rounded-full px-8">Browse Campaigns</Button></Link>
             </div>
           </div>
@@ -97,7 +97,7 @@ export default function Directory() {
               <h2 className="text-2xl font-black uppercase tracking-tight text-black">Featured Organizations</h2>
               <p className="text-sm text-black/50 mt-1">Organizations making an impact in the progressive movement</p>
             </div>
-            <Link to="/DirectoryNonprofits"><Button variant="outline" className="!rounded-full">View All <ArrowRight className="w-4 h-4" /></Button></Link>
+            <Link to="/democracydirectories/nonprofits"><Button variant="outline" className="!rounded-full">View All <ArrowRight className="w-4 h-4" /></Button></Link>
           </div>
           {isLoading ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -124,7 +124,7 @@ export default function Directory() {
           ) : (
             <div className="text-center py-12 text-black/40">
               <Building2 className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>No featured organizations right now. <Link to="/DirectoryNonprofits" className="text-black font-semibold underline">Browse all →</Link></p>
+              <p>No featured organizations right now. <Link to="/democracydirectories/nonprofits" className="text-black font-semibold underline">Browse all →</Link></p>
             </div>
           )}
         </div>

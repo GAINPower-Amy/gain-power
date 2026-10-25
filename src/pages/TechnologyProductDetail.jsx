@@ -37,12 +37,12 @@ export default function TechnologyProductDetail() {
   const categoryName = categories.find(c => c.slug === product?.category)?.name || product?.category?.replace(/[-_]/g, " ");
 
   if (isLoading) return <div className="max-w-5xl mx-auto px-4 py-16 text-center text-black/40">Loading product…</div>;
-  if (!product) return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Product not found.</h1><Link to="/DirectoryBusinesses?mode=technology_product"><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
+  if (!product) return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Product not found.</h1><Link to="/democracydirectories/marketplace?mode=technology_product"><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
 
   return (
     <div className="min-h-screen bg-[#f7f4ef]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
-        <Link to="/DirectoryBusinesses?mode=technology_product" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4"/> Back to Technology</Link>
+        <Link to="/democracydirectories/marketplace?mode=technology_product" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4"/> Back to Technology</Link>
 
         <div className="mt-6 bg-white rounded-3xl border border-[#ded8cf] overflow-hidden shadow-sm">
           <div className="h-44 bg-slate-900 relative overflow-hidden">
@@ -84,7 +84,7 @@ export default function TechnologyProductDetail() {
                     <div><dt className="text-black/40">Demo</dt><dd className="font-medium">{product.demo_available ? "Available" : "Not listed"}</dd></div>
                   </dl>
                 </div>
-                <Link to={`/DirectoryBusinesses?mode=technology_product&category=${encodeURIComponent(product.category || "")}`}><Button variant="outline" className="w-full rounded-full">See comparable products</Button></Link>
+                <Link to={`/democracydirectories/marketplace?mode=technology_product&category=${encodeURIComponent(product.category || "")}`}><Button variant="outline" className="w-full rounded-full">See comparable products</Button></Link>
               </aside>
             </div>
           </div>

@@ -277,5 +277,5 @@ export function marketplaceResultsUrl({ mode = "organization", category, service
   if (category) params.set("category", category);
   if (service) params.set("service", service);
   if (q) params.set("q", q);
-  return `/DirectoryBusinesses?${params.toString()}`;
+  return `/democracydirectories/marketplace?${params.toString()}`;
 }

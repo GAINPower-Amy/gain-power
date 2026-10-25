@@ -23,7 +23,7 @@ const SLIDES = [
   },
   {
     title: "Browse the Marketplace",
-    cta: { label: "Browse Services", to: "/DirectoryBusinesses" },
+    cta: { label: "Browse Services", to: "/democracydirectories/marketplace" },
     accent: "#eb00b0",
     img: "https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=70",
   },

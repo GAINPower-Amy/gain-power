@@ -135,7 +135,7 @@ export default function ProcurementProjectDetail() {
 
         <div className="flex items-center justify-between mb-4">
           <h2 className="text-xl font-bold text-slate-900">Candidates in Evaluation ({projectVendors.length})</h2>
-          <Link to="/DirectoryBusinesses">
+          <Link to="/democracydirectories/marketplace">
             <Button variant="outline" className="rounded-full bg-white">Add Candidates from Directory</Button>
           </Link>
         </div>
@@ -145,7 +145,7 @@ export default function ProcurementProjectDetail() {
             <Building2 className="w-12 h-12 text-slate-300 mx-auto mb-4" />
             <h3 className="text-lg font-semibold mb-2">No candidates added yet</h3>
             <p className="text-slate-500 mb-6">Go to the directory to find and add consultants to this hiring workspace.</p>
-            <Link to="/DirectoryBusinesses">
+            <Link to="/democracydirectories/marketplace">
               <Button>Browse Directory</Button>
             </Link>
           </div>
