@@ -27,17 +27,6 @@ const SECTORS = [
   },
   {
     index: "03",
-    title: "Government",
-    desc: "Official offices, agencies, legislative bodies, courts, and election authorities.",
-    path: "/democracydirectory/government",
-    sub: [
-      { label: "Federal & state offices", path: "/democracydirectory/government" },
-      { label: "Agencies & courts", path: "/democracydirectory/government" },
-      { label: "Election authorities", path: "/democracydirectory/government" },
-    ],
-  },
-  {
-    index: "04",
     title: "Businesses & Consultants",
     desc: "Firms, freelancers, technology companies, and service providers who power the movement.",
     path: "/democracydirectory/marketplace",
@@ -48,7 +37,7 @@ const SECTORS = [
     ],
   },
   {
-    index: "05",
+    index: "04",
     title: "Media",
     desc: "Journalism, publishers, independent media, and creators covering democracy.",
     path: "/DirectoryMedia",
@@ -71,7 +60,7 @@ export default function DirectorySectorGrid() {
             <p className="text-[11px] font-bold uppercase tracking-[0.3em] text-black/50">Browse</p>
           </div>
           <h2 className="font-display text-4xl sm:text-5xl uppercase text-black leading-none">
-            Five sectors. One ecosystem.
+            Four sectors. One ecosystem.
           </h2>
         </div>
         <Link
@@ -82,11 +71,11 @@ export default function DirectorySectorGrid() {
         </Link>
       </div>
 
-      <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {SECTORS.map((sector, i) => (
+      <div className="grid md:grid-cols-2 gap-4">
+        {SECTORS.map((sector) => (
           <article
             key={sector.title}
-            className={`group p-6 sm:p-8 bg-black text-white rounded-3xl transition-colors ${i === 0 ? "lg:col-span-2" : ""}`}
+            className="group p-6 sm:p-8 bg-black text-white rounded-3xl transition-colors"
           >
             <span className="font-display text-[#bffa30] text-xl">{sector.index}</span>
             <h3 className="font-display text-2xl sm:text-3xl uppercase mt-2 leading-tight">

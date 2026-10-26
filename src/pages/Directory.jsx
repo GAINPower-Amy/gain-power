@@ -58,7 +58,7 @@ export default function Directory() {
     <div className="min-h-screen bg-white text-black">
       <PageMeta
         title="Democracy Directory"
-        description="The Democracy Directory from GAIN Power — browse government offices, campaigns, nonprofits, consultants, and media across the pro-democracy ecosystem."
+        description="The Democracy Directory from GAIN Power — browse campaigns, nonprofits, consultants, and media across the pro-democracy ecosystem."
       />
 
       <DirectoryHero

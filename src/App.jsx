@@ -24,7 +24,7 @@ import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
-import DirectoryGovernment from './pages/DirectoryGovernment';
+
 import DirectoryPolitical from './pages/DirectoryPolitical';
 import DirectoryBusinesses from './pages/DirectoryBusinesses';
 import DirectoryMedia from './pages/DirectoryMedia';
@@ -444,13 +444,15 @@ const AuthenticatedApp = () => {
         <Route path="/democracydirectory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/democracydirectory/marketplace" element={<LayoutWrapper currentPageName="DirectoryBusinesses"><DirectoryBusinesses /></LayoutWrapper>} />
         <Route path="/democracydirectory/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
-        <Route path="/democracydirectory/government" element={<LayoutWrapper currentPageName="DirectoryGovernment"><DirectoryGovernment /></LayoutWrapper>} />
+        {/* Government sector hidden for now — direct visits land on the directory hub.
+            To bring it back: render DirectoryGovernment here again and restore its tile. */}
+        <Route path="/democracydirectory/government" element={<Navigate to="/democracydirectory" replace />} />
         <Route path="/DirectoryMedia" element={<LayoutWrapper currentPageName="DirectoryMedia"><DirectoryMedia /></LayoutWrapper>} />
         {/* Retired sector URLs forward to their new home under /democracydirectory */}
         <Route path="/DirectoryNonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
         <Route path="/DirectoryBusinesses" element={<DirectoryRedirect to="/democracydirectory/marketplace" />} />
         <Route path="/DirectoryPolitical" element={<DirectoryRedirect to="/democracydirectory/political" />} />
-        <Route path="/DirectoryGovernment" element={<DirectoryRedirect to="/democracydirectory/government" />} />
+        <Route path="/DirectoryGovernment" element={<DirectoryRedirect to="/democracydirectory" />} />
         <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
         <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
