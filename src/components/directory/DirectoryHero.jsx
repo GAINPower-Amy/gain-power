@@ -43,7 +43,7 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
         </h1>
 
         <p className="mt-8 text-base sm:text-xl text-white/70 max-w-2xl leading-relaxed">
-          Every pro-democracy organization in one place — campaigns, nonprofits, consultants, and media.
+          Pro-Democracy Organizations and allies working together to build a stronger future.
         </p>
 
         <form onSubmit={submit} className="mt-10 flex flex-col sm:flex-row gap-3 max-w-2xl">
