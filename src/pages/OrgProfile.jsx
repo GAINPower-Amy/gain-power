@@ -601,7 +601,15 @@ export default function OrgProfile() {
 
         {/* Tabs */}
         {(() => {
-          const availableTabs = [
+          // Sector-based ordering: companies lead with Services and move Events later; nonprofits keep the default order (Programs comes with its data field).
+          const leadTabs = org.sector === "business" ? ["about", "gigs"] : ["about"];
+          const demotedTabs = org.sector === "business" ? ["events"] : [];
+          const orderTabs = (list) => [
+            ...leadTabs.map((v) => list.find((t) => t.value === v)).filter(Boolean),
+            ...list.filter((t) => !leadTabs.includes(t.value) && !demotedTabs.includes(t.value)),
+            ...list.filter((t) => demotedTabs.includes(t.value)),
+          ];
+          const availableTabs = orderTabs([
             { value: "about", label: "About", icon: Building2 },
             { value: "team", label: "Team", icon: Users, count: relationshipProfiles.length, isEmpty: relationshipProfiles.length === 0 },
             { value: "culture", label: "Culture", icon: Heart, isEmpty: !employerBrand && !org.culture_video_url },
@@ -617,7 +625,7 @@ export default function OrgProfile() {
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
-          ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty);
+          ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty));
 
           const defaultTab = availableTabs[0]?.value || "about";
 
