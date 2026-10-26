@@ -61,7 +61,6 @@ const LEGAL_STRUCTURE_LABELS = {
   "other": "Other",
 };
 
-const DEFAULT_COVER = "https://images.unsplash.com/photo-1522071820081-009f0129c71c?w=1200&auto=format&fit=crop";
 
 const VALUES_LABELS = {
   values_pro_democracy: "Pro-Democracy",
@@ -419,8 +418,8 @@ export default function OrgProfile() {
         imageAlt={org.share_image_alt || org.org_name}
       />
       {/* Cover */}
-      <div className="h-48 md:h-64 bg-black/5 relative group/cover">
-        <img src={org.cover_image || DEFAULT_COVER} alt="" className="w-full h-full object-cover" />
+      <div className="h-48 md:h-64 bg-black relative group/cover">
+        {org.cover_image && <img src={org.cover_image} alt="" className="w-full h-full object-cover" />}
         {(user?.role === "admin" || isOrgMember) && (
           <div className="absolute inset-0 opacity-0 group-hover/cover:opacity-100 transition-opacity">
             <OrgPhotoEditOverlay

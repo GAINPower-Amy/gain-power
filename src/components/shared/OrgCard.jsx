@@ -21,25 +21,6 @@ import {
 import { toast } from "sonner";
 
 
-const TYPE_GRADIENTS = {
-  political_consulting: "linear-gradient(135deg, #8b5cf6, #7c3aed)",
-  tech_data_vendor: "linear-gradient(135deg, #3b82f6, #0891b2)",
-  creative_media_vendor: "linear-gradient(135deg, #ec4899, #e11d48)",
-  legal_compliance_accounting: "linear-gradient(135deg, #475569, #1e293b)",
-  fundraising_vendor: "linear-gradient(135deg, #10b981, #0d9488)",
-  field_organizing_vendor: "linear-gradient(135deg, #f97316, #d97706)",
-  training_coaching: "linear-gradient(135deg, #6366f1, #2563eb)",
-  nonprofit_advocacy: "linear-gradient(135deg, #14b8a6, #16a34a)",
-  party_committee: "linear-gradient(135deg, #2563eb, #4338ca)",
-  pac_super_pac: "linear-gradient(135deg, #ef4444, #f97316)",
-  voter_education_registration: "linear-gradient(135deg, #06b6d4, #2563eb)",
-  labor_union: "linear-gradient(135deg, #d97706, #b91c1c)",
-  candidate_campaign: "linear-gradient(135deg, #f43f5e, #ec4899)",
-  ballot_measure: "linear-gradient(135deg, #d946ef, #9333ea)",
-  coalition_table: "linear-gradient(135deg, #22c55e, #059669)",
-  academic_institute: "linear-gradient(135deg, #64748b, #1d4ed8)",
-  other: "linear-gradient(135deg, #64748b, #334155)",
-};
 
 export default function OrgCard({ org, showDonate = false, onTagClick, selectedForCompare = false, compareListLength = 0, onToggleCompare }) {
   const navigate = useNavigate();
@@ -181,11 +162,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
           <OrgCover
             src={org.cover_image}
             className="w-full h-full object-cover"
-            fallback={
-              <div className="w-full h-full flex items-center justify-center" style={{ background: TYPE_GRADIENTS[org.org_type] || TYPE_GRADIENTS.other }}>
-                <span className="text-white/20 text-3xl font-black uppercase tracking-wider">{ORG_TYPE_LABELS[org.org_type]?.split(" ")[0] || "ORG"}</span>
-              </div>
-            }
+            fallback={<div className="w-full h-full bg-black" />}
           />
           <div className="absolute top-3 right-3 flex gap-2">
             {org.membership_plan && org.membership_plan !== "none" && (
