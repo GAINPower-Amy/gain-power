@@ -8,8 +8,7 @@ import { ShieldCheck, Shield, Mail, Lock } from "lucide-react";
 const rawReturn = new URLSearchParams(window.location.search).get("returnTo") || "/";
 const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn : "/";
 
-// Placeholder photo until the member-supplied real photo arrives.
-const HERO_PHOTO = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7fce87741_generated_45448805.jpg";
+const HERO_PHOTO = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7919bda52_amychuckreynajasmineatpia2025.JPG";
 
 export default function Login() {
   const [email, setEmail] = useState("");
@@ -61,8 +60,8 @@ export default function Login() {
       <aside className="relative bg-black overflow-hidden shrink-0 h-[36vh] min-h-[300px] lg:h-auto lg:min-h-screen lg:w-[55%]">
         <img
           src={HERO_PHOTO}
-          alt="Pro-democracy rally"
-          className="absolute inset-0 w-full h-full object-cover origin-[60%_40%] animate-[zoom_24s_ease-in-out_infinite_alternate]"
+          alt="GAIN Power members at the Powerful IDEA Awards"
+          className="absolute inset-0 w-full h-full object-cover object-center animate-[zoom_24s_ease-in-out_infinite_alternate]"
         />
         <div className="absolute inset-0 bg-[linear-gradient(160deg,rgba(0,0,0,0.88)_0%,rgba(0,20,28,0.55)_45%,rgba(18,204,247,0.45)_100%)]" />
         <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,0.85)_0%,rgba(0,0,0,0)_40%)]" />
