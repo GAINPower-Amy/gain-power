@@ -1,7 +1,13 @@
 // Versioned CRM observations. No login, email-permission or payment writes.
 export const SOURCES = {
-  gain_power: { app_id: '698df6f8e4033c78a98bc691', entities: ['MemberProfile', 'Organization'] },
-  democracy_university: { app_id: '6a31b70c81881a9027715e7b', entities: ['CrmPerson','ProProfile','TrainerApplication','AdvisorSubmission','ManualEditorApplication','ManualContribution','Partnership','ResourceSubmission'] },
+ gainiverse: {app_id:'6a89f20fc44f2c2299b5bde1',entities:['CRMRegistrationProfile']},
+  rootscamp: {"app_id":"6a6859971c3bc638ff49f4b6","entities":["CRMRegistrationProfile","User","Contact","RegistrationProfile","RSVP","Organization"],"organization_entities":["Organization"]},
+  democracy_media: {"app_id":"6ac24707739d109b03baa199","entities":["CRMRegistrationProfile","User","Organization","Person","ProfileClaim"],"organization_entities":["Organization"]},
+  labor_unions: {"app_id":"6ac544b0203510a1e48f79de","entities":["CRMRegistrationProfile","User","Organization","Person"],"organization_entities":["Organization"]},
+  democrats: {"app_id":"6a77acdaf5d931b7e5842478","entities":["CRMRegistrationProfile","User","Organization","Profile","EngagementProfile","EventRegistration"],"organization_entities":["Organization"]},
+  powerful_idea_awards: {"app_id":"6aac0f50240844f591713127","entities":["CRMRegistrationProfile","User","Nomination"],"organization_entities":[]},
+  gain_power: { app_id: '698df6f8e4033c78a98bc691', entities: ['CRMRegistrationProfile','MemberProfile', 'Organization'] },
+  democracy_university: { app_id: '6a31b70c81881a9027715e7b', entities: ['CRMRegistrationProfile','CrmPerson','ProProfile','TrainerApplication','AdvisorSubmission','ManualEditorApplication','ManualContribution','Partnership','ResourceSubmission'] },
 };
 export function clean(v, max = 300) { return typeof v === 'string' ? v.trim().slice(0, max) : ''; }
 export function safeUrl(v) {
@@ -31,7 +37,7 @@ export function normalize(body) {
   if (!source_record_id || !/^[\w:-]+$/.test(source_record_id)) throw new Error('invalid_record_id');
   if (!body.source_updated_at || !Number.isFinite(Date.parse(body.source_updated_at))) throw new Error('invalid_version');
   const p = body.observation || {};
-  const kind = body.source_entity === 'Organization' ? 'organization' : 'person';
+  const kind = body.source_entity === 'Organization' || source.organization_entities?.includes(body.source_entity) ? 'organization' : 'person';
   const email = clean(p.email,320).toLowerCase();
   if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) throw new Error('invalid_email');
   const observation = kind === 'organization' ? {
@@ -40,6 +46,7 @@ export function normalize(body) {
     first_name:clean(p.first_name,200), last_name:clean(p.last_name,200), email,
     gain_id_claim:clean(p.gain_id_claim,100), local_user_id:clean(p.local_user_id,200),
     relationship:clean(p.relationship,100), linkedin_url:safeUrl(p.linkedin_url),
+    ...(body.source_entity === 'CRMRegistrationProfile' ? Object.fromEntries(['organization_name','job_title','city','state','postal_code','country_code','phone'].map(key=>[key,clean(p[key],200)])) : {}),
   };
   if (kind === 'organization' ? !observation.name : !observation.email && !observation.local_user_id && !observation.gain_id_claim) throw new Error('missing_identity');
   return {schema_version:1,source_app:body.source_app,source_app_id:source.app_id,source_entity:body.source_entity,source_record_id,source_updated_at:new Date(body.source_updated_at).toISOString(),kind,observation};
@@ -68,7 +75,7 @@ export async function plan(entities, event) {
   if(event.kind === 'person') {
     if(o.gain_id_claim) for(const p of await find(entities.Individual,{gain_id:o.gain_id_claim},3)) candidates.set(p.id,p);
     if(o.email) {
-      for(const p of await find(entities.Individual,{$or:[{email:exact(o.email)},{email_secondary:exact(o.email)},{additional_emails:{$in:[o.email]}}]},20)) candidates.set(p.id,p);
+      for(const p of await find(entities.Individual,{$or:[{email:exact(o.email)},{email_secondary:exact(o.email)},{additional_emails:exact(o.email)}]},20)) candidates.set(p.id,p);
       for(const row of await find(entities.ContactEmail,{email:o.email},20)) {
         if(row.individual_id) candidates.set(row.individual_id,{id:row.individual_id});
         if(row.organization_id) return {action:'review',reason:'shared_or_organization_email'};
