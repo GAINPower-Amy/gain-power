@@ -1,5 +1,9 @@
 # GAINPower.app Production Readiness Dashboard
 
+## Current authentication decision — October 27, 2026
+
+Amy approved Base44-native authentication in place of Auth0/GAIN ID sign-in. Native verification, recovery and member/organization approval boundaries remain required. Permanent internal gain_id values remain CRM identifiers. See NATIVE_AUTH_CRM_ROLLOUT.md for affected files, privacy checks and rollback. The earlier audit below is historical; its Auth0-only assumption is superseded. Manual cross-user RLS and signed-in onboarding tests remain outstanding, so this change does not declare the whole platform ready for broader launch.
+
 **Audit date:** 2026-09-18  
 **App:** GAIN Power  
 **Base44 app id:** `698df6f8e4033c78a98bc691`  
