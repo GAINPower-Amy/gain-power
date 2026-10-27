@@ -1,0 +1,74 @@
+{
+  "name": "CRMDirectOutbox",
+  "type": "object",
+  "description": "Private durable queue for minimal direct CRM observations; never marketing permission or login authority.",
+  "properties": {
+    "event_key": {
+      "type": "string"
+    },
+    "source_entity": {
+      "type": "string"
+    },
+    "source_record_id": {
+      "type": "string"
+    },
+    "payload": {
+      "type": "object"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "retry",
+        "delivered",
+        "needs_review",
+        "blocked"
+      ]
+    },
+    "attempts": {
+      "type": "number"
+    },
+    "next_attempt_at": {
+      "type": "string"
+    },
+    "last_attempt_at": {
+      "type": "string"
+    },
+    "last_error": {
+      "type": "string"
+    },
+    "receipt_id": {
+      "type": "string"
+    },
+    "canonical_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "event_key",
+    "payload",
+    "status"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
