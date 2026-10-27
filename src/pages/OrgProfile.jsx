@@ -12,6 +12,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { getOrganizationSector } from "@/lib/organizationTaxonomy";
 import { Link, useParams } from "react-router-dom";
 import { getMemberUrl } from "../utils/profileUrls";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
@@ -601,8 +602,8 @@ export default function OrgProfile() {
         {/* Tabs */}
         {(() => {
           // Sector-based ordering: companies lead with Services and move Events later; nonprofits keep the default order (Programs comes with its data field).
-          // Companies: sector "business", or legacy records with no sector and org_type "company".
-          const isCompany = org.sector === "business" || (!org.sector && org.org_type === "company");
+          // Companies use the shared sector rules (sector field, or inferred from org_type / legal structure).
+          const isCompany = getOrganizationSector(org) === "business";
           const leadTabs = isCompany ? ["about", "gigs"] : ["about"];
           const demotedTabs = isCompany ? ["events"] : [];
           const orderTabs = (list) => [
