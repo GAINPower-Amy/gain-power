@@ -1,6 +1,7 @@
 import {createClientFromRequest} from 'npm:@base44/sdk@0.8.57';
 import {sendQueued} from '../../shared/crmDirectSend.ts';
 
+// Uses the verified edge-compatible direct CRM transport.
 export default async function(req: Request) {
   const base44=createClientFromRequest(req);
   const user=await base44.auth.me().catch(()=>null);

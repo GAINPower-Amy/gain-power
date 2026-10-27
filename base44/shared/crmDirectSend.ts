@@ -43,7 +43,7 @@ export async function postObservation(payload, dryRun = false) {
   const raw=JSON.stringify({...payload,...(dryRun ? {dry_run:true} : {})});
   const timestamp=String(Date.now());
   const signature=await sign(secret,timestamp,raw);
-  const response=await fetch(url,{method:'POST',redirect:'manual',signal:AbortSignal.timeout(45000),headers:{'Content-Type':'application/json','X-CRM-Source':payload.source_app,'X-CRM-Timestamp':timestamp,'X-CRM-Signature':signature},body:raw});
+  const response=await fetch(url,{method:'POST',redirect:'manual',headers:{'Content-Type':'application/json','X-CRM-Source':payload.source_app,'X-CRM-Timestamp':timestamp,'X-CRM-Signature':signature},body:raw});
   if(response.status>=300 && response.status<400) return {success:false,error:'receiver_redirect_blocked',retryable:false};
   const result=await response.json().catch(()=>({success:false,error:'invalid_receiver_response'}));
   if(!response.ok) return {success:false,error:clean(result.error,100)||'receiver_failed',retryable:response.status>=500 || response.status===429};
