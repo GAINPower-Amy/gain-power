@@ -1,0 +1,235 @@
+Page Name,Full URL,Description
+Home,https://gainpower.org/,Signed-in member dashboard (activity feed); signed-out visitors see the marketing hero
+Landing,https://gainpower.org/landing,Coming-soon marketing landing page
+Waitlist,https://gainpower.org/waitlist,Waitlist signup page with geo gate
+Login,https://gainpower.org/login,Member sign-in (GAIN ID / Google / email + password)
+Register,https://gainpower.org/register,Account creation with OTP verification and required legal agreements
+Forgot Password,https://gainpower.org/forgot-password,Request a password reset email
+Reset Password,https://gainpower.org/reset-password,Set a new password from the emailed reset link
+Region Gate,https://gainpower.org/region-gate,Access gate where visitors outside served regions enter a private access code
+Apply,https://gainpower.org/Apply,Membership and organization application form (NDA and Code of Conduct required)
+Pending Approval,https://gainpower.org/PendingApproval,Holding screen while an application is under review
+Talent in Transition,https://gainpower.org/talent-in-transition,Program hub for campaign staffers between jobs
+CRM Registration,https://gainpower.org/registration,GAINiverse CRM network registration flow
+CRM Console,https://gainpower.org/crm,CRM network console
+404 Not Found,https://gainpower.org/<any-unknown-path>,Page-not-found screen for unknown URLs
+Consultant Directory Embed,https://gainpower.org/embed/consultants,Embeddable consultant directory for partner sites
+Embed Partner Kit,https://gainpower.org/embed,Partner embed toolkit
+Embed Partner Kit (alias),https://gainpower.org/embed/partner-kit,Partner embed toolkit (alias)
+Jobs,https://gainpower.org/jobs,Public job board with search and filters
+Job Detail,https://gainpower.org/job/<job-slug>,Full job posting page (also reachable at /<org-slug>/<date>/<job-slug>)
+Democracy Directory,https://gainpower.org/democracydirectory,Directory home: search all organizations and browse sectors
+Nonprofit Directory,https://gainpower.org/democracydirectory/nonprofits,Nonprofit and advocacy organization listings
+Political Directory,https://gainpower.org/democracydirectory/political,Parties candidates committees campaigns and PACs
+Consultants & Services Directory,https://gainpower.org/democracydirectory/marketplace,Businesses consultants and service providers marketplace
+Media Directory,https://gainpower.org/DirectoryMedia,News outlets publishers and independent media listings
+Campaign Directory,https://gainpower.org/DirectoryCampaigns,Candidate campaigns and ballot measures directory
+People,https://gainpower.org/people,Member directory with advisors tab
+Member Profile,https://gainpower.org/profile/<member-slug>,Public member profile page
+Organization Profile,https://gainpower.org/org/<org-slug>,Public organization profile page
+Events,https://gainpower.org/events,Community events calendar with RSVP
+Event Detail,https://gainpower.org/event/<event-id>,Event page with details and tickets (also /<org-slug>/events/<date>/<slug>)
+Posts,https://gainpower.org/posts,Community posts feed
+Post Detail,https://gainpower.org/post/<post-id>,Single post with comments and reactions
+Thought Leadership,https://gainpower.org/thought-leadership,Articles and essays from members
+Article Detail,https://gainpower.org/article/<article-id>,Single thought leadership article
+Writing,https://gainpower.org/writing,Member writing feed
+Resources,https://gainpower.org/resources,Guides tools trainings Q&A and tips hub
+Guide Detail,https://gainpower.org/guide/<guide-id>,Single guide page
+Advisor Detail,https://gainpower.org/advisor/<advisor-id>,Advisor profile with booking
+Help Center,https://gainpower.org/help,Help documentation (also /Help)
+Help Topic,https://gainpower.org/help/<topic-id>,Single help topic
+About,https://gainpower.org/about,About GAIN Power
+Our Story,https://gainpower.org/our-story,Origin story and mission
+Diversity,https://gainpower.org/diversity,Diversity and anti-racism statement
+Contact,https://gainpower.org/contact,Contact form
+Pricing,https://gainpower.org/pricing,Membership plans and pricing
+Why List Your Org,https://gainpower.org/why-list-your-org,Benefits of listing an organization in the directory
+Testimonials,https://gainpower.org/testimonials,Member testimonials gallery
+Submit a Testimonial,https://gainpower.org/testimonial,Testimonial submission form
+Get Involved,https://gainpower.org/getinvolved,Ways to get involved
+Advertise With GAIN,https://gainpower.org/AdvertiseWithGAIN,Ad placement info and purchase
+Rate Sheet,https://gainpower.org/RateSheet,Advertising and job posting rate sheet (also /rate-sheet)
+Code of Conduct,https://gainpower.org/code-of-conduct,Community Code of Conduct
+NDA,https://gainpower.org/nda,Mutual NDA text
+Privacy Policy,https://gainpower.org/privacy,Privacy policy
+Terms of Service,https://gainpower.org/terms,Terms of use
+Cookie Policy,https://gainpower.org/cookie-policy,Cookie policy
+Recommendation Guidelines,https://gainpower.org/recommendation-guidelines,Guidelines for member recommendations
+Standard Solicitations,https://gainpower.org/standard-solicitations,Standard solicitation library
+Standard RFP,https://gainpower.org/standard-rfp,Standard RFP templates
+RFP Portal,https://gainpower.org/RFPPortal,RFP listings portal
+User Dashboard,https://gainpower.org/UserDashboard,Personal activity dashboard (login required)
+Edit Member Profile,https://gainpower.org/MemberProfileEdit,Member profile editor (login required)
+User Settings,https://gainpower.org/UserSettings,Account settings (login required)
+Membership Management,https://gainpower.org/MembershipManagement,Plan and billing management (login required)
+My Credits,https://gainpower.org/MyCredits,Boost credit balance and history (login required)
+Referral,https://gainpower.org/Referral,Referral link and points (login required)
+Getting Started,https://gainpower.org/GettingStarted,Onboarding checklist (also /getting-started; login required)
+Connected Apps,https://gainpower.org/ConnectedApps,Connected third-party apps (login required)
+Member Perks,https://gainpower.org/MemberPerks,Member benefits and perks (login required)
+Roadmap,https://gainpower.org/roadmap,Feature requests and voting (also /Roadmap; login required)
+Submit Feedback,https://gainpower.org/SubmitFeedback,Bug report and feedback form (login required)
+Messages,https://gainpower.org/Messages,Direct messages inbox (login required)
+My Connections,https://gainpower.org/MyConnections,Connections list (login required)
+My Sessions,https://gainpower.org/MySessions,Advising sessions (login required)
+Office Hours,https://gainpower.org/OfficeHours,Office hours scheduling (login required)
+Become an Advisor,https://gainpower.org/BecomeAdvisor,Advisor opt-in form (login required)
+Candidate Profile,https://gainpower.org/CandidateProfile,Job-seeker profile and bookmarks (login required)
+Career Hub,https://gainpower.org/CareersHub,Career resources hub (login required)
+Career Agent,https://gainpower.org/CareerAgent,AI career coach (login required)
+Career Path,https://gainpower.org/CareerPath,Career path explorer (login required)
+Career Explorer,https://gainpower.org/CareerExplorer,Role explorer (also /careers-explorer; login required)
+Find Your Lane,https://gainpower.org/FindYourLane,Career lane quiz (also /find-your-lane; login required)
+Salary Benchmarking,https://gainpower.org/SalaryBenchmarking,Salary comparisons (login required)
+Resume Review,https://gainpower.org/ResumeReview,AI resume feedback (login required)
+Interview Simulator,https://gainpower.org/InterviewSimulator,Interview practice (admin only)
+Personalized Feed,https://gainpower.org/PersonalizedFeed,Personalized recommendations (login required)
+Activity Feed,https://gainpower.org/ActivityFeed,Community activity feed (login required)
+Community Hub,https://gainpower.org/CommunityHub,Community programs hub (login required)
+Ecosystem Map,https://gainpower.org/EcosystemMap,Interactive ecosystem map (also /ecosystem-map; login required)
+Talent Taskforce,https://gainpower.org/talent-taskforce,Talent taskforce program (login required)
+Skill Marketplace,https://gainpower.org/SkillMarketplace,Skills marketplace (login required)
+Learning Dashboard,https://gainpower.org/LearningDashboard,Learning progress and courses (login required)
+Video Hub,https://gainpower.org/VideoHub,Video library (login required)
+Recommendations,https://gainpower.org/Recommendations,Recommendations received and given (login required)
+Mobile Job Discover,https://gainpower.org/MobileJobDiscover,Swipe-style mobile job discovery (login required)
+Add To Home Screen,https://gainpower.org/AddToHomeScreen,Install app instructions (login required)
+Job Applications,https://gainpower.org/JobApplications,Your job applications (login required)
+My Digital Products,https://gainpower.org/MyDigitalProducts,Purchased digital resources (login required)
+Digital Marketplace,https://gainpower.org/DigitalMarketplace,Digital resources store (login required)
+Digital Resource Detail,https://gainpower.org/resource/<resource-id>,Single digital resource page (login required)
+Submit Digital Resource,https://gainpower.org/SubmitDigitalResource,Publish a digital resource (login required)
+Submit Article,https://gainpower.org/SubmitArticle,Submit a thought leadership article (login required)
+Submit Spotlight,https://gainpower.org/SubmitSpotlight,Share your story form (also /shareyourstory; login required)
+Submit Resource,https://gainpower.org/SubmitResource,Submit a resource (login required)
+Request Training,https://gainpower.org/RequestTraining,Request a training (login required)
+Awards,https://gainpower.org/Awards,Awards programs overview (login required)
+Award Nominate,https://gainpower.org/AwardNominate,Nominate someone for an award (login required)
+Award Vote,https://gainpower.org/AwardVote,Cast award votes (login required)
+Award Winners,https://gainpower.org/award-winners,Award winners gallery (also /AwardWinners; login required)
+Honorary Council,https://gainpower.org/honorary-council,Elected officials honorary leadership (login required)
+Team Page,https://gainpower.org/TeamPage,Team page (login required)
+Org Dashboard,https://gainpower.org/OrgDashboard,Manage your organization (login required)
+Org Edit,https://gainpower.org/OrgEdit,Edit basic org profile (login required)
+Org Premium Edit,https://gainpower.org/OrgPremiumEdit,Edit premium org profile sections (login required)
+Org Job Dashboard,https://gainpower.org/OrgJobDashboard,Employer job management (login required)
+Org Job Edit,https://gainpower.org/OrgJobEdit,Create or edit a job posting (login required)
+Org Post Edit,https://gainpower.org/OrgPostEdit,Create or edit an org post (login required)
+Org Event Edit,https://gainpower.org/OrgEventEdit,Create or edit an event (login required)
+Org Team Edit,https://gainpower.org/OrgTeamEdit,Edit org team page (login required)
+Event Create,https://gainpower.org/EventCreate,Create an event (login required)
+Org Event Tickets,https://gainpower.org/OrgEventTickets,Event ticket sales management (login required)
+Org Analytics,https://gainpower.org/OrgAnalytics,Organization analytics (login required)
+Org Invoices,https://gainpower.org/OrgInvoices,Organization invoices (login required)
+Org Membership Upgrade,https://gainpower.org/OrgMembershipUpgrade,Upgrade org membership plan (login required)
+Org Compare,https://gainpower.org/orgs/compare,Compare selected organizations side by side (login required)
+Marketplace Compare,https://gainpower.org/marketplace/compare,Compare marketplace providers (login required)
+Marketplace Shortlist,https://gainpower.org/marketplace/shortlist,Saved provider shortlist (login required)
+Marketplace Listing Manager,https://gainpower.org/marketplace/manage,Manage your marketplace listing (login required)
+Vendor Dashboard,https://gainpower.org/VendorDashboard,Vendor home page (login required)
+Vendor Answers,https://gainpower.org/VendorAnswers,Standing answers reused on standard RFPs (login required)
+Vendor Score Dashboard,https://gainpower.org/VendorScoreDashboard,Provider scorecard dashboard (login required)
+RFP Create,https://gainpower.org/RFPCreate,Create an RFP (login required)
+RFP Detail,https://gainpower.org/RFPDetail,RFP detail page (login required)
+Submit Proposal,https://gainpower.org/SubmitProposal,Respond to an RFP with a proposal (login required)
+Project Dashboard,https://gainpower.org/ProjectDashboard,Procurement project dashboard (login required)
+Technology Product Detail,https://gainpower.org/TechnologyProductDetail,Tech product detail page (login required)
+Gig Detail,https://gainpower.org/gig/<gig-slug>,Gig detail page (admin only)
+Gig Create,https://gainpower.org/GigCreate,Create a gig listing (admin only)
+Gig Manage,https://gainpower.org/GigManage,Manage gigs (admin only)
+My Gig Orders,https://gainpower.org/MyGigOrders,Gig purchase orders (admin only)
+Checkout,https://gainpower.org/CheckoutPage,Stripe checkout page
+Checkout Success,https://gainpower.org/CheckoutSuccess,Payment success handoff
+Event Checkout Success,https://gainpower.org/EventCheckoutSuccess,Event ticket purchase success
+LinkedIn Agent,https://gainpower.org/LinkedInAgent,LinkedIn auto-poster tool (login required)
+RootsCamp,https://gainpower.org/rootscamp,RootsCamp program page (also /Programs/RootsCamp)
+Career Fairs,https://gainpower.org/career-fairs,Career fairs program (also /ProgramCareerFairs)
+MPX Employer Services,https://gainpower.org/employer-services,MPX employer services (also /ProgramMPX)
+Admin Dashboard,https://gainpower.org/AdminDashboard,Main admin overview (admin only)
+Admin CRM,https://gainpower.org/AdminCRM,Unified CRM console (admin only)
+Admin Members,https://gainpower.org/AdminMembers,Member CRM (admin only)
+Admin Orgs,https://gainpower.org/AdminOrgs,Organization CRM (admin only)
+Admin Taxonomy Review,https://gainpower.org/AdminTaxonomyReview,Organization taxonomy review (admin only)
+Admin Org Enricher,https://gainpower.org/AdminOrgEnricher,AI organization builder (admin only)
+Admin Org Status,https://gainpower.org/AdminOrgStatus,Organization status dashboard (admin only)
+Admin Org Completeness,https://gainpower.org/AdminOrgCompleteness,Org profile completeness audit (admin only)
+Admin Applications,https://gainpower.org/AdminApplications,Membership application review (admin only)
+Admin Application Status,https://gainpower.org/AdminApplicationStatus,Application status dashboard (admin only)
+Admin Waitlist,https://gainpower.org/AdminWaitlist,Waitlist signups review (admin only)
+Admin Advisors,https://gainpower.org/AdminAdvisors,Advisor review and moderation (admin only)
+Admin Access Codes,https://gainpower.org/AdminAccessCodes,Access code management (admin only)
+Admin Domain Allowlist,https://gainpower.org/AdminDomainAllowlist,Trusted email domain allowlist (admin only)
+Admin Spam Log,https://gainpower.org/AdminSpamLog,Anti-spam log review (admin only)
+Admin Hub Sync,https://gainpower.org/AdminHubSync,GAINiverse hub sync status (admin only)
+Admin Share Images,https://gainpower.org/AdminShareImages,Social share image audit (admin only)
+Admin Feedback,https://gainpower.org/AdminFeedback,Feedback and bug reports review (admin only)
+Admin Moderation,https://gainpower.org/AdminModeration,Flagged posts and reports queue (admin or moderator)
+Admin Guides,https://gainpower.org/AdminGuides,Guides management (admin only)
+Admin Posts,https://gainpower.org/AdminPosts,Posts moderation (admin only)
+Admin Jobs,https://gainpower.org/AdminJobs,Jobs moderation (admin only)
+Admin Job Distribution,https://gainpower.org/AdminJobDistribution,Job distribution settings (admin only)
+Admin Job Org Matching,https://gainpower.org/AdminJobOrgMatching,Job to organization matching review (admin only)
+Admin Job Orders,https://gainpower.org/AdminJobOrders,Job order tracking (admin only)
+Admin Job Products,https://gainpower.org/AdminJobProducts,Job posting products management (admin only)
+Admin Org Feeds,https://gainpower.org/AdminOrgFeeds,Org careers feed approvals (admin only)
+Admin Firm Import,https://gainpower.org/AdminFirmImport,Bulk import firms (admin only)
+Admin Email Templates,https://gainpower.org/AdminEmailTemplates,Email template management (admin only)
+Admin Transactional Emails,https://gainpower.org/AdminTransactionalEmails,Transactional email log (admin only)
+Admin Digital Resources,https://gainpower.org/AdminDigitalResources,Digital resources moderation (admin only)
+Admin Thought Leadership,https://gainpower.org/AdminThoughtLeadership,Articles moderation (admin only)
+Admin Directory Requests,https://gainpower.org/AdminDirectoryRequests,Directory listing requests (admin only)
+Admin Directory Analytics,https://gainpower.org/AdminDirectoryAnalytics,Directory traffic analytics (admin only)
+Admin Testimonials,https://gainpower.org/AdminTestimonials,Testimonials moderation (admin only)
+Admin Content Templates,https://gainpower.org/AdminContentTemplates,Content templates management (admin only)
+Admin Standards,https://gainpower.org/AdminStandards,GAIN Standards management (admin only)
+Admin Ads,https://gainpower.org/AdminAds,Advertisement management (admin only)
+Admin Badges,https://gainpower.org/AdminBadges,Badge management (admin only)
+Admin Polls,https://gainpower.org/AdminPolls,Polls management (admin only)
+Admin Ecosystem Gaps,https://gainpower.org/AdminEcosystemGaps,Ecosystem gap analysis (admin only)
+Admin Profile Completeness,https://gainpower.org/AdminProfileCompleteness,Member profile completeness audit (admin only)
+Admin Homepage,https://gainpower.org/AdminHomepage,Front page curation (admin only)
+Admin Revenue,https://gainpower.org/AdminRevenue,Revenue dashboard (admin only)
+Admin Talent Transition,https://gainpower.org/AdminTalentTransition,Talent in Transition program admin (admin only)
+Analytics,https://gainpower.org/Analytics,Site analytics (admin only)
+Security Publish Gate,https://gainpower.org/SecurityPublishGate,Pre-publish security signoff (admin only)
+Democracy Activists News,https://gainpower.org/DemocracyActivistsNews,Admin news dashboard (also /democracy-activists-news; admin only)
+Interview Scheduler,https://gainpower.org/InterviewScheduler,Interview scheduling (admin only)
+Interview Feedback,https://gainpower.org/InterviewFeedback,Interview feedback review (admin only)
+Procurement Projects,https://gainpower.org/ProcurementProjects,Procurement projects list (admin only)
+Procurement Project Detail,https://gainpower.org/project/<project-id>,Single procurement project (admin only)
+Redirect: /directory,https://gainpower.org/directory,Redirects to /democracydirectory
+Redirect: /directories,https://gainpower.org/directories,Redirects to /democracydirectory
+Redirect: /democracydirectories,https://gainpower.org/democracydirectories,Redirects to /democracydirectory
+Redirect: /user/<slug>,https://gainpower.org/user/<member-slug>,Redirects to /profile/<slug>
+Redirect: /member/<slug>,https://gainpower.org/member/<member-slug>,Redirects to /profile/<slug>
+Redirect: /Home,https://gainpower.org/Home,Redirects to /
+Redirect: /Join,https://gainpower.org/Join,Redirects to /Apply
+Redirect: /ThoughtLeadership,https://gainpower.org/ThoughtLeadership,Redirects to /thought-leadership
+Redirect: /marketplace,https://gainpower.org/marketplace,Redirects to /democracydirectory/marketplace
+Redirect: /ServicesHub,https://gainpower.org/ServicesHub,Redirects to /democracydirectory/marketplace
+Redirect: /GigMarketplace,https://gainpower.org/GigMarketplace,Redirects to /democracydirectory/marketplace
+Redirect: /ConsultantsHub,https://gainpower.org/ConsultantsHub,Redirects to /democracydirectory/marketplace
+Redirect: /OrgsHub,https://gainpower.org/OrgsHub,Redirects to /democracydirectory
+Redirect: /EditProfile,https://gainpower.org/EditProfile,Redirects to /MemberProfileEdit
+Redirect: /AdvisorOnboarding,https://gainpower.org/AdvisorOnboarding,Redirects to /MemberProfileEdit
+Redirect: /MyTickets,https://gainpower.org/MyTickets,Redirects to /events
+Redirect: /WinnersGallery,https://gainpower.org/WinnersGallery,Redirects to /award-winners
+Redirect: /become-an-advisor,https://gainpower.org/become-an-advisor,Redirects to /BecomeAdvisor
+Redirect: /ProgramIdea,https://gainpower.org/ProgramIdea,Redirects to /Awards
+Redirect: /MarketplaceCompare,https://gainpower.org/MarketplaceCompare,Redirects to /marketplace/compare
+Redirect: /ConsultantCompare,https://gainpower.org/ConsultantCompare,Redirects to /marketplace/compare
+Redirect: /DirectoryNonprofits,https://gainpower.org/DirectoryNonprofits,Redirects to /democracydirectory/nonprofits
+Redirect: /DirectoryBusinesses,https://gainpower.org/DirectoryBusinesses,Redirects to /democracydirectory/marketplace
+Redirect: /DirectoryPolitical,https://gainpower.org/DirectoryPolitical,Redirects to /democracydirectory/political
+Redirect: /DirectoryGovernment,https://gainpower.org/DirectoryGovernment,Redirects to /democracydirectory
+Redirect: /democracydirectory/government,https://gainpower.org/democracydirectory/government,Redirects to /democracydirectory
+Redirect: /directory/nonprofits,https://gainpower.org/directory/nonprofits,Redirects to /democracydirectory/nonprofits
+Redirect: /WhyListYourOrg,https://gainpower.org/WhyListYourOrg,Redirects to /why-list-your-org
+Redirect: /GetInvolved,https://gainpower.org/GetInvolved,Redirects to /getinvolved
+Redirect: /TalentTransition,https://gainpower.org/TalentTransition,Redirects to /talent-in-transition
+Redirect: /networking-guide,https://gainpower.org/networking-guide,Shows the People page
+Redirect: /Admincontrol,https://gainpower.org/Admincontrol,Redirects to /AdminAccessCodes
+Redirect: /orgCRM,https://gainpower.org/orgCRM,Redirects to /AdminOrgs
+Redirect: /ProcurementProjectDetail,https://gainpower.org/ProcurementProjectDetail,Redirects to /ProcurementProjects
+Redirect: /MyGigOrders legacy path /GigMarketplace,https://gainpower.org/GigMarketplace,Redirects to /democracydirectory/marketplace
