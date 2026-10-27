@@ -1,0 +1,55 @@
+{
+  "name": "CRM Direct Synthetic Pilot",
+  "description": "Temporary integration verification using only two synthetic CRM pilot records.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "0 0 1 1 *",
+      "one_time_date": null,
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "crm_direct_gain_pilot",
+      "version": "1.0.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "pilot_member": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncMemberProfileToGainiverse",
+            "args": {
+              "member_id": "6ae00dee053aaa7444ed945d"
+            }
+          },
+          "then": "pilot_org"
+        }
+      },
+      {
+        "pilot_org": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "syncOrganizationToGainiverse",
+            "args": {
+              "org_id": "6ae00df03657a7aeecaf1b47"
+            }
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}
