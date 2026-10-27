@@ -1,12 +1,83 @@
 {
-  "generated_at": "2026-10-27T12:45:28.868Z",
+  "generated_at": "2026-10-27T20:42:33.341Z",
   "mode": "changed",
-  "scanned_files": 0,
+  "scanned_files": 2,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 10,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 246,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 296,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 321,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 324,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 324,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 327,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 334,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 335,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 346,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 349,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    }
+  ]
 }
