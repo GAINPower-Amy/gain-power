@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 import fs from 'node:fs';
 import path from 'node:path';
+import { inspectNativeAuth } from './native-auth-policy.mjs';
 
 const APP_NAME = 'GAINPower.app';
 const root = process.cwd();
@@ -57,26 +58,10 @@ const srcFiles = walk(path.join(root, 'src')).filter(f => /\.(jsx?|tsx?)$/i.test
 const functionFiles = walk(path.join(root, 'base44', 'functions')).filter(f => /\.(jsx?|tsx?)$/i.test(f));
 const entityFiles = walk(path.join(root, 'base44', 'entities')).filter(f => /\.jsonc?$/i.test(f));
 
-// 1) Auth0/GAIN ID must be the only credential-issuing login path.
-const authForbidden = [
-  [/loginViaEmailPassword\s*\(/, 'Base44 email/password login is enabled'],
-  [/loginWithProvider\s*\(\s*["']google["']/, 'Direct Google login bypasses the required Auth0/GAIN ID path'],
-  [/\.auth\.register\s*\(/, 'Base44-native account registration is enabled'],
-  [/\.auth\.verifyOtp\s*\(/, 'Base44-native OTP verification is enabled'],
-  [/\.auth\.resendOtp\s*\(/, 'Base44-native OTP flow is enabled'],
-];
-let ssoSeen = false;
-for (const file of srcFiles) {
-  const text = read(file);
-  if (/loginWithProvider\s*\(\s*["']sso["']/.test(text)) ssoSeen = true;
-  for (const [re, detail] of authForbidden) {
-    if (re.test(text)) add('CRITICAL', 'AUTH0_ONLY', rel(file), detail);
-  }
-  if (/path\s*=\s*["']\/(?:forgot-password|reset-password)["']|path=["']\/(?:forgot-password|reset-password)["']/.test(text)) {
-    add('HIGH', 'NATIVE_PASSWORD_ROUTE', rel(file), 'Native password-recovery route is present; remove/redirect it when Auth0-only migration is complete.');
-  }
+// 1) Approved Base44 native authentication, including verification and recovery.
+for (const finding of inspectNativeAuth(Object.fromEntries(srcFiles.map(file=>[rel(file),read(file)])))) {
+ add(finding.severity,finding.rule,finding.file,finding.detail);
 }
-if (!ssoSeen) add('CRITICAL', 'AUTH0_SSO_MISSING', 'src', 'No loginWithProvider("sso") path was found.');
 
 // 2) Secrets must never be embedded in browser code or committed source.
 const hardSecretPatterns = [

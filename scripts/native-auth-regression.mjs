@@ -1,0 +1,21 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {inspectNativeAuth} from './native-auth-policy.mjs';
+import {safeAuthReturn} from '../src/lib/authReturn.js';
+const names=['Login','Register','ForgotPassword','ResetPassword'];
+const sources=Object.fromEntries(names.map(n=>['src/pages/'+n+'.jsx',fs.readFileSync('src/pages/'+n+'.jsx','utf8')]));
+assert.deepEqual(inspectNativeAuth(sources),[]);
+for(const value of ['https://evil.invalid','//evil.invalid','/\\evil.invalid','/%2fevil.invalid','/%5cevil.invalid','/%252fevil.invalid','/%255cevil.invalid','/\n//evil.invalid','javascript:alert(1)','/%zz',null,'/a'.repeat(1500)])assert.equal(safeAuthReturn(value),'/');
+for(const value of ['/crm','/registration','/profile/alex?x=one%20two','/jobs?search=organizing&state=DC'])assert.equal(safeAuthReturn(value),value);
+assert.equal(safeAuthReturn('https://evil.invalid','/registration'),'/registration');
+for(const n of names){const changed={...sources,['src/pages/'+n+'.jsx']:''};assert(inspectNativeAuth(changed).some(f=>f.rule==='NATIVE_AUTH_INCOMPLETE'));}
+for(const sample of ['base44.auth.loginWithProvider("sso")','handleProvider("sso")'])assert(inspectNativeAuth({...sources,'src/Bypass.jsx':sample}).some(f=>f.rule==='AUTH_PROVIDER_POLICY'));
+const register=sources['src/pages/Register.jsx'],login=sources['src/pages/Login.jsx'];
+assert(register.includes('legal && nda && coc'));
+assert(register.includes('marketing, setMarketing] = useState(false)'));
+assert(register.includes('transactional, setTransactional] = useState(false)'));
+assert(register.includes('const canEmailRegister = canContinue && emailValid && passwordsMatch'));
+assert(login.includes('if (!result?.access_token) throw'));
+assert(login.includes('window.location.assign(returnTo)'));
+for(const p of ['/crm','/registration'])assert(fs.readFileSync('src/App.jsx','utf8').includes('path="'+p+'"'));
+console.log('PASS native auth policy, missing-control/SSO negative fixtures, 17 redirect cases, OTP token guard, consent and CRM routes');

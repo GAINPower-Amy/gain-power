@@ -4,7 +4,7 @@ This file is a standing development rule for GAINPower.app. Security is part of 
 
 ## Non-negotiable invariants
 
-1. **GAIN ID / Auth0 is the only approved authentication path.** Base44-native email/password, direct Google login, native registration/OTP, and native password recovery are migration blockers and must not be reintroduced once removed. Dedicated Auth0 test identities must be used for adversarial role testing.
+1. **Base44 native authentication is the approved sign-in path (Amy approved October 27, 2026).** Native email/password, email verification through OTP, native password recovery, and Base44 Google sign-in are permitted. Auth0/GAIN ID SSO is removed from the user-facing login flow for now. Preserve permanent internal `gain_id` values and server-side identity links; these are CRM identifiers, not a requirement to use Auth0. Verification, pending approval, protected roles and organization-claim authorization remain required. Use dedicated Base44 test identities for adversarial role testing.
 2. **Person = `gain_id`. Email is not identity.** Email is a credential/contact/verification method only.
 3. **GAIN stewards the canonical Organization record.** Claiming grants management rights; it does not transfer ownership of the canonical record.
 4. **Staff relationship != organization management permission.** Employment/founder/consultant relationships and admin/editor permissions are separate.
@@ -43,7 +43,7 @@ Run:
 npm run verify
 ```
 
-This performs a build, the changed-files Security Sentinel scan, and the shared platform security regression scan (Auth0-only paths, protected roles/claims, secrets, sensitive payment fields, RLS, and admin/export surfaces).
+This performs a build, the changed-files Security Sentinel scan, and the shared platform security regression scan (approved native authentication paths, protected roles/claims, secrets, sensitive payment fields, RLS, and admin/export surfaces).
 
 For a release, broad permission change, new entity, new service-role function, payment change, public endpoint, webhook, organization-management change, or identity change, also run:
 

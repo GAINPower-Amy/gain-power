@@ -1,12 +1,12 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeAuthReturn } from "@/lib/authReturn";
 import { Link } from "react-router-dom";
-import { ShieldCheck, Shield, Mail, Lock } from "lucide-react";
+import { ShieldCheck, Mail, Lock } from "lucide-react";
 
 // Resolve a same-origin returnTo so each sign-in method lands the member back
 // where they were heading (falls back to the home dashboard).
-const rawReturn = new URLSearchParams(window.location.search).get("returnTo") || "/";
-const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn : "/";
+const returnTo = safeAuthReturn(new URLSearchParams(window.location.search).get("returnTo"));
 
 const HERO_PHOTO = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7919bda52_amychuckreynajasmineatpia2025.JPG";
 
@@ -22,22 +22,22 @@ export default function Login() {
     setError("");
     setLoading(true);
     try {
-      // loginViaEmailPassword sets the token, then hard-redirects to the
-      // post-login destination (the SDK resolves the returnTo query param).
-      await base44.auth.loginViaEmailPassword(email, password);
+      const result = await base44.auth.loginViaEmailPassword(email, password);
+      if (!result?.access_token) throw new Error("Sign-in did not complete. Please try again.");
+      window.location.assign(returnTo);
     } catch (err) {
       setError(err?.response?.data?.error || err?.message || "Could not sign in. Check your email and password.");
       setLoading(false);
     }
   };
 
-  const handleProvider = (provider) => async () => {
+  const handleGoogle = async () => {
     setError("");
-    setProviderLoading(provider);
+    setProviderLoading("google");
     try {
-      await base44.auth.loginWithProvider(provider, returnTo);
+      await base44.auth.loginWithProvider("google", returnTo);
     } catch (err) {
-      setError(err?.response?.data?.error || err?.message || `Could not start ${provider} sign-in.`);
+      setError(err?.response?.data?.error || err?.message || "Could not start Google sign-in.");
       setProviderLoading("");
     }
   };
@@ -93,23 +93,6 @@ export default function Login() {
               Sign in
             </h1>
             <div className="w-16 h-[6px] bg-[#bffa30] mt-[22px] animate-[rise_0.9s_cubic-bezier(0.2,0.8,0.2,1)_0.55s_both]" />
-          </div>
-
-          {/* Primary: member single sign-on (GAIN ID) */}
-          <button
-            type="button"
-            onClick={handleProvider("sso")}
-            disabled={!!providerLoading || loading}
-            className="w-full h-14 flex items-center justify-center gap-2.5 bg-[#12ccf7] text-black font-bold text-[15px] uppercase tracking-[0.04em] shadow-[6px_6px_0_#000] transition-[background,color,box-shadow,border-color] duration-[250ms] hover:bg-[#bffa30] active:shadow-[2px_2px_0_#000] disabled:opacity-50 disabled:pointer-events-none"
-          >
-            <Shield className="w-5 h-5" strokeWidth={2} />
-            {providerLoading === "sso" ? "Redirecting…" : "Continue"}
-          </button>
-
-          <div className="flex items-center gap-3.5 my-7">
-            <div className="h-px flex-1 bg-black/15" />
-            <span className="text-xs font-semibold uppercase tracking-[0.12em] text-black/45">or</span>
-            <div className="h-px flex-1 bg-black/15" />
           </div>
 
           {/* Email + password */}
@@ -178,7 +161,7 @@ export default function Login() {
           {/* Google */}
           <button
             type="button"
-            onClick={handleProvider("google")}
+            onClick={handleGoogle}
             disabled={!!providerLoading || loading}
             className="w-full h-[52px] flex items-center justify-center gap-2.5 bg-white text-black border-2 border-black font-bold text-[15px] uppercase tracking-[0.04em] transition-[background,color,box-shadow,border-color] duration-[250ms] hover:bg-[#bffa30] active:bg-[#12ccf7] disabled:opacity-50 disabled:pointer-events-none"
           >

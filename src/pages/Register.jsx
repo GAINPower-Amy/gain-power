@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeAuthReturn } from "@/lib/authReturn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -27,8 +28,7 @@ const persistConsent = ({ phone, marketing, transactional }) => {
 
 // Resolve a same-origin returnTo so each sign-up path lands the member back
 // where they were heading (falls back to the home dashboard).
-const rawReturn = new URLSearchParams(window.location.search).get("returnTo") || "/";
-const returnTo = rawReturn.startsWith("/") && !rawReturn.startsWith("//") ? rawReturn : "/";
+const returnTo = safeAuthReturn(new URLSearchParams(window.location.search).get("returnTo"), "/registration");
 
 export default function Register() {
   const [phone, setPhone] = useState("");
@@ -68,19 +68,19 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
-  // SSO + consent validation
+  // Registration and optional text-message consent validation
   const wantsMessages = marketing || transactional;
   const phoneValid = phone.trim().length >= 10;
   const consentError = touched && phone.trim().length > 0 && !wantsMessages;
   const phoneError = touched && wantsMessages && !phoneValid;
-  // Every sign-up path (GAIN ID, Google, email) requires all three agreements.
+  // Both native email and Google signup require all three agreements.
   const agreementsAccepted = legal && nda && coc;
   const canContinue = agreementsAccepted && (!wantsMessages || phoneValid);
 
   // Email/password validation
   const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   const passwordsMatch = password.length >= 8 && password === confirm;
-  const canEmailRegister = agreementsAccepted && emailValid && passwordsMatch;
+  const canEmailRegister = canContinue && emailValid && passwordsMatch;
 
   const formatPhone = (raw) => {
     const digits = raw.replace(/\D/g, "").slice(0, 11);
@@ -99,13 +99,13 @@ export default function Register() {
     return out;
   };
 
-  // Provider sign-up (GAIN ID SSO or Google). Consent must be valid first,
+  // Google sign-up requires the same agreements and optional SMS validation,
   // because the provider redirect creates the account.
-  const handleProvider = (provider) => () => {
+  const handleGoogle = () => {
     setTouched(true);
     if (!canContinue) return;
     if (wantsMessages) persistConsent({ phone: phone.trim(), marketing, transactional });
-    base44.auth.loginWithProvider(provider, returnTo);
+    base44.auth.loginWithProvider("google", returnTo);
   };
 
   // Email/password: register does NOT log in; user is unverified → OTP step.
@@ -133,7 +133,8 @@ export default function Register() {
     try {
       const res = await base44.auth.verifyOtp({ email, otpCode });
       const token = res?.access_token;
-      if (token) await base44.auth.setToken(token);
+      if (!token) throw new Error("Verification did not complete. Please try again.");
+      await base44.auth.setToken(token);
       window.location.href = returnTo; // hard redirect — auth provider re-initializes
     } catch (err) {
       setError(err?.response?.data?.error || err?.message || "That code didn't work. Try again.");
@@ -198,23 +199,13 @@ export default function Register() {
           <ShieldCheck className="w-11 h-11 mx-auto mb-4 text-[#144fd9]" />
           <h1 className="text-2xl font-black tracking-tight text-black">Create or access your account</h1>
           <p className="text-black/60 mt-2 mb-6 text-sm">
-            Sign up with GAIN ID single sign-on, Google, or email and password. Text-message updates are optional.
+            Sign up with Google or email and password. Text-message updates are optional.
           </p>
         </div>
 
-        {/* Primary: SSO */}
-        <Button
-          onClick={handleProvider("sso")}
-          disabled={loading}
-          className="w-full h-12 font-bold bg-[#144fd9] text-white hover:bg-[#144fd9]/90 disabled:opacity-50"
-        >
-          <ShieldCheck className="w-5 h-5 mr-2" />
-          Yes, Sign Me Up with GAIN ID!
-        </Button>
-
         <Button
           variant="outline"
-          onClick={handleProvider("google")}
+          onClick={handleGoogle}
           disabled={loading}
           className="w-full h-11 mt-3 font-semibold bg-white text-black border-black/20 hover:bg-black/5"
         >
