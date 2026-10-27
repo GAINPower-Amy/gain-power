@@ -46,7 +46,7 @@ export function normalize(body) {
     first_name:clean(p.first_name,200), last_name:clean(p.last_name,200), email,
     gain_id_claim:clean(p.gain_id_claim,100), local_user_id:clean(p.local_user_id,200),
     relationship:clean(p.relationship,100), linkedin_url:safeUrl(p.linkedin_url),
-    ...(body.source_entity === 'CRMRegistrationProfile' ? Object.fromEntries(['organization_name','job_title','city','state','postal_code','country_code','phone'].map(key=>[key,clean(p[key],200)])) : {}),
+    ...(body.source_entity === 'CRMRegistrationProfile' ? {...Object.fromEntries(['organization_name','job_title','city','state','postal_code','country_code','phone'].map(key=>[key,clean(p[key],200)])),interests:Array.isArray(p.interests)?p.interests.filter(v=>['learn','career','hire','connect','support'].includes(v)):[],email_marketing_status:['subscribed','unsubscribed'].includes(p.email_marketing_status)?p.email_marketing_status:'unknown',notice_version:clean(p.notice_version,100),preference_recorded_at:clean(p.completed_at,100)} : {}),
   };
   if (kind === 'organization' ? !observation.name : !observation.email && !observation.local_user_id && !observation.gain_id_claim) throw new Error('missing_identity');
   return {schema_version:1,source_app:body.source_app,source_app_id:source.app_id,source_entity:body.source_entity,source_record_id,source_updated_at:new Date(body.source_updated_at).toISOString(),kind,observation};
@@ -129,6 +129,9 @@ export async function receive(entities, controlId, input, dryRun = false) {
     }
     const receipt = await entities.CRMDirectReceipt.create({event_id,payload_hash,source_app:event.source_app,source_entity:event.source_entity,source_record_id:event.source_record_id,source_updated_at:event.source_updated_at,kind:event.kind,observation:event.observation,status:'processing',received_at:new Date().toISOString()});
     const p = await plan(entities,event);
+    if(event.source_entity === 'CRMRegistrationProfile' && p.action !== 'stale' && ['subscribed','unsubscribed'].includes(event.observation.email_marketing_status) && event.observation.email && Number.isFinite(Date.parse(event.observation.preference_recorded_at))) {
+      await entities.CRMEmailPreference.create({user_id:event.observation.local_user_id,email:event.observation.email,scope:event.source_app,status:event.observation.email_marketing_status,notice_version:event.observation.notice_version,recorded_at:event.observation.preference_recorded_at,source:event.source_app + ':registration'});
+    }
     const finish = async (status, extra = {}) => {
       await entities.CRMDirectReceipt.update(receipt.id,{status,...extra});
       return {success:true,status,receipt_id:receipt.id,canonical_id:extra.canonical_id || ''};
