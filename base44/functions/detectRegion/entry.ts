@@ -39,7 +39,11 @@ export default async function (req: Request): Promise<Response> {
       }
     }
 
-    const allowed = STANDARD_REGIONS.includes(country);
+    // Only a positively detected foreign country triggers the gate. An empty
+    // country (geo service failed, rate-limited, or unknown IP) must fail open —
+    // the geo gate is a UX filter, never a hard block, and a failed lookup must
+    // not lock out US visitors.
+    const allowed = !country || STANDARD_REGIONS.includes(country);
     return Response.json({ allowed, country, country_name, ip }, { headers: PUBLIC_DATA_HEADERS });
   } catch (error) {
     return Response.json({ allowed: true, country: '', country_name: '', error: 'Could not determine region.' }, { status: 500, headers: PUBLIC_DATA_HEADERS });
