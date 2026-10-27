@@ -601,8 +601,10 @@ export default function OrgProfile() {
         {/* Tabs */}
         {(() => {
           // Sector-based ordering: companies lead with Services and move Events later; nonprofits keep the default order (Programs comes with its data field).
-          const leadTabs = org.sector === "business" ? ["about", "gigs"] : ["about"];
-          const demotedTabs = org.sector === "business" ? ["events"] : [];
+          // Companies: sector "business", or legacy records with no sector and org_type "company".
+          const isCompany = org.sector === "business" || (!org.sector && org.org_type === "company");
+          const leadTabs = isCompany ? ["about", "gigs"] : ["about"];
+          const demotedTabs = isCompany ? ["events"] : [];
           const orderTabs = (list) => [
             ...leadTabs.map((v) => list.find((t) => t.value === v)).filter(Boolean),
             ...list.filter((t) => !leadTabs.includes(t.value) && !demotedTabs.includes(t.value)),
