@@ -1,28 +1,14 @@
 {
-  "generated_at": "2026-10-27T20:43:01.532Z",
+  "generated_at": "2026-10-27T20:47:09.979Z",
   "mode": "full",
   "scanned_files": 814,
   "counts": {
-    "CRITICAL": 2,
+    "CRITICAL": 0,
     "HIGH": 1539,
     "MEDIUM": 87,
     "LOW": 0
   },
   "findings": [
-    {
-      "severity": "CRITICAL",
-      "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 1,
-      "message": "Raw caller-controlled object appears to be written directly. Construct an allowlisted server-owned object instead.",
-      "rule": "DIRECT_CALLER_WRITE"
-    },
-    {
-      "severity": "CRITICAL",
-      "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 1,
-      "message": "Service-role function reads a protected identity/authorization field directly from caller input.",
-      "rule": "CALLER_PROTECTED_FIELD"
-    },
     {
       "severity": "HIGH",
       "file": "base44/functions/agentIntakeWebhook/entry.ts",
@@ -1461,21 +1447,21 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 21,
+      "line": 23,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 25,
+      "line": 27,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 25,
+      "line": 27,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -1839,14 +1825,21 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 114,
+      "line": 115,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 137,
+      "line": 138,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/gainPartnerProfile/entry.ts",
+      "line": 151,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -1860,63 +1853,56 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 159,
+      "line": 163,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 167,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 167,
+      "line": 163,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 168,
+      "line": 164,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 168,
+      "line": 164,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 174,
+      "line": 170,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 174,
+      "line": 170,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 183,
+      "line": 179,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 271,
+      "line": 267,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
@@ -10897,7 +10883,7 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 30,
+      "line": 32,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },
@@ -10918,7 +10904,7 @@
     {
       "severity": "MEDIUM",
       "file": "base44/functions/gainPartnerProfile/entry.ts",
-      "line": 99,
+      "line": 100,
       "message": "Secret access present. Confirm secret is never returned or logged.",
       "rule": "SECRET_REVIEW"
     },

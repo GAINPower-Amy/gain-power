@@ -16,15 +16,17 @@ export default async function(req:Request){
   const prior=profiles[0];
   if(body.action==='get')return Response.json({profile:publicProfile(prior,user)});
   if(body.action!=='save')return Response.json({error:'invalid_action'},{status:400});
-  let input;try{input=registrationInput(body,user);}catch(e){return Response.json({error:e.message},{status:400});}
-  if(input.email_marketing_status!=='unknown'&&(!prior||prior.email_marketing_status!==input.email_marketing_status||prior.email!==input.email)){
-    await E.CRMEmailPreference.create({user_id:user.id,email:input.email,scope:SOURCE,status:input.email_marketing_status,notice_version:input.notice_version,recorded_at:input.completed_at,source:'registration_profile'});
+  let checked;try{checked=registrationInput(body,user);}catch(e){return Response.json({error:e.message},{status:400});}
+  // Explicit server-owned write projection: never persist the request container.
+  const profileWrite={user_id:user.id,email:checked.email,first_name:checked.first_name,last_name:checked.last_name,organization_name:checked.organization_name,job_title:checked.job_title,city:checked.city,state:checked.state,postal_code:checked.postal_code,country_code:checked.country_code,phone:checked.phone,linkedin_url:checked.linkedin_url,interests:checked.interests,email_marketing_status:checked.email_marketing_status,notice_version:checked.notice_version,completed_at:checked.completed_at};
+  if(profileWrite.email_marketing_status!=='unknown'&&(!prior||prior.email_marketing_status!==profileWrite.email_marketing_status||prior.email!==profileWrite.email)){
+    await E.CRMEmailPreference.create({user_id:user.id,email:profileWrite.email,scope:SOURCE,status:profileWrite.email_marketing_status,notice_version:profileWrite.notice_version,recorded_at:profileWrite.completed_at,source:'registration_profile'});
   }
   // Preserve an existing explicit choice if a client accidentally sends the initial unknown state.
-  if(input.email_marketing_status==='unknown'&&prior?.email_marketing_status&&prior.email_marketing_status!=='unknown')input.email_marketing_status=prior.email_marketing_status;
-  const row=prior?await E.CRMRegistrationProfile.update(prior.id,input):await E.CRMRegistrationProfile.create(input);
-  let version=row.updated_date||row.created_date||input.completed_at;if(!/Z$|[+-]\d{2}:\d{2}$/.test(version))version+='Z';
-  const payload=normalize({schema_version:1,source_app:SOURCE,source_app_id:APP_ID,source_entity:'CRMRegistrationProfile',source_record_id:row.id,source_updated_at:version,observation:{...input,local_user_id:user.id,relationship:'Registered account'}});
+  if(profileWrite.email_marketing_status==='unknown'&&prior?.email_marketing_status&&prior.email_marketing_status!=='unknown')profileWrite.email_marketing_status=prior.email_marketing_status;
+  const row=prior?await E.CRMRegistrationProfile.update(prior.id,profileWrite):await E.CRMRegistrationProfile.create(profileWrite);
+  let version=row.updated_date||row.created_date||profileWrite.completed_at;if(!/Z$|[+-]\d{2}:\d{2}$/.test(version))version+='Z';
+  const payload=normalize({schema_version:1,source_app:SOURCE,source_app_id:APP_ID,source_entity:'CRMRegistrationProfile',source_record_id:row.id,source_updated_at:version,observation:{...profileWrite,local_user_id:user.id,relationship:'Registered account'}});
   let sync='pending';
   try{
    const result=MASTER?await receive(E,secrets.get('CRM_DIRECT_CONTROL_ID'),payload):await enqueueObservation(E,payload);

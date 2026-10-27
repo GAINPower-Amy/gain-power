@@ -1,0 +1,17 @@
+import assert from 'node:assert/strict';
+import {readDirectoryLookup,eligibleDirectoryProfile} from '../base44/shared/partnerDirectoryLookup.ts';
+const good={action:'lookup',gain_id:'GAIN-test-123',viewer:{gain_org_id:'org-1'}};
+assert.deepEqual(readDirectoryLookup({...good,role:'admin',email:'private',membership_plan:'premium'}),{selector:'GAIN-test-123',viewerOrgId:'org-1'});
+assert.equal(readDirectoryLookup({action:'search',gain_id:'foo'}),null);
+for(const gain_id of [42,{},{$ne:''},'', 'x'.repeat(129),'id<script>','id/other'])assert.throws(()=>readDirectoryLookup({...good,gain_id}));
+assert.throws(()=>readDirectoryLookup({...good,viewer:{gain_org_id:42}}));
+const p={status:'approved',talent_pool_visibility:'named',talent_pool_blocked_org_ids:['blocked']};
+assert.equal(eligibleDirectoryProfile([p],'blocked'),null);
+assert.equal(eligibleDirectoryProfile([p],''),null);
+assert.equal(eligibleDirectoryProfile([p],'allowed'),p);
+assert.equal(eligibleDirectoryProfile([p,p],'allowed'),null);
+assert.equal(eligibleDirectoryProfile([],'allowed'),null);
+assert.equal(eligibleDirectoryProfile([{...p,status:'pending_approval'}],'allowed'),null);
+assert.equal(eligibleDirectoryProfile([{...p,talent_pool_visibility:'hidden'}],'allowed'),null);
+assert.equal(eligibleDirectoryProfile([{...p,talent_pool_visibility:'anonymous'}],'allowed').talent_pool_visibility,'anonymous');
+console.log('PASS partner selectors, malformed/oversized IDs, duplicate profiles, approval/visibility and missing/blocked viewer protections');

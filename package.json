@@ -12,7 +12,7 @@
     "security": "node scripts/security-sentinel.mjs && node scripts/platform-security-regression.mjs",
     "security:inventory": "node scripts/security-inventory.mjs",
     "security:gate": "node scripts/security-publish-gate.mjs",
-    "security:full": "node scripts/security-sentinel.mjs --full && node scripts/security-regression.mjs && node scripts/platform-security-regression.mjs && node scripts/security-inventory.mjs",
+    "security:full": "node scripts/native-auth-regression.mjs && node scripts/file-ownership-regression.mjs && node scripts/partner-directory-regression.mjs && node scripts/security-sentinel.mjs --full && node scripts/security-regression.mjs && node scripts/platform-security-regression.mjs && node scripts/security-inventory.mjs",
     "test:taxonomy": "node scripts/directory-taxonomy-regression.mjs",
     "verify": "npm run build && npm run security",
     "verify:full": "npm run build && npm run security:full && npm run security:gate",

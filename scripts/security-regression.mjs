@@ -65,8 +65,8 @@ assert('Access application uses explicit input projection', accessApplication.in
 
 const resumeParser = read('base44/functions/parseResume/entry.ts');
 const resumeFeedback = read('base44/functions/analyzeResumeFeedback/entry.ts');
-assert('Resume parser binds URI to member profile', resumeParser.includes('profile.resume_url !== file_uri'), 'parseResume does not verify file ownership');
-assert('Resume feedback binds URI to member profile', resumeFeedback.includes('profile.resume_url !== file_uri'), 'analyzeResumeFeedback does not verify file ownership');
+assert('Resume parser checks uploader ledger before signing', resumeParser.includes('await callerOwnsPrivateFile(base44, user, file_uri)') && resumeParser.includes('if (!owns)') && resumeParser.indexOf('if (!owns)') < resumeParser.indexOf('CreateFileSignedUrl'), 'parseResume must deny foreign files before signing');
+assert('Resume feedback checks uploader ledger before signing', resumeFeedback.includes('await callerOwnsPrivateFile(base44, user, file_uri)') && resumeFeedback.includes('if (!owns)') && resumeFeedback.indexOf('if (!owns)') < resumeFeedback.indexOf('CreateFileSignedUrl'), 'analyzeResumeFeedback must deny foreign files before signing');
 
 const socialShare = read('base44/functions/socialShare/entry.ts');
 assert('Social share renderer escapes HTML', socialShare.includes('function escapeHtml') && socialShare.includes('safeTitle'), 'socialShare may interpolate unescaped record content');

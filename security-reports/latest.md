@@ -1,18 +1,16 @@
 # GAIN Security Sentinel
 
-Generated: 2026-10-27T20:43:01.532Z
+Generated: 2026-10-27T20:47:09.979Z
 
 Mode: full
 
 Scanned files: 814
 
-- CRITICAL: 2
+- CRITICAL: 0
 - HIGH: 1539
 - MEDIUM: 87
 - LOW: 0
 
-- **CRITICAL** `base44/functions/crmRegistration/entry.ts:1` `DIRECT_CALLER_WRITE` — Raw caller-controlled object appears to be written directly. Construct an allowlisted server-owned object instead.
-- **CRITICAL** `base44/functions/gainPartnerProfile/entry.ts:1` `CALLER_PROTECTED_FIELD` — Service-role function reads a protected identity/authorization field directly from caller input.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:80` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:80` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -218,9 +216,9 @@ Scanned files: 814
 - **HIGH** `base44/functions/crmConsoleData/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/crmDirectRetry/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/crmRegistration/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:21` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:25` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:25` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:23` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:27` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:27` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:34` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -272,18 +270,18 @@ Scanned files: 814
 - **HIGH** `base44/functions/gainPartnerJobs/entry.ts:61` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/gainPartnerJobs/entry.ts:169` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/gainPartnerJobs/entry.ts:170` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:114` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:137` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:115` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:138` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:151` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/gainPartnerProfile/entry.ts:155` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:159` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:167` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:167` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:168` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:168` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:174` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:174` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:183` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:271` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:163` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:163` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:164` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:164` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:170` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:170` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:179` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/gainPartnerProfile/entry.ts:267` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/generateCopy/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/generateJobContent/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/generateJobContent/entry.ts:35` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -1566,10 +1564,10 @@ Scanned files: 814
 - **MEDIUM** `base44/functions/createPaymentIntent/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:46` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/crmRegistration/entry.ts:30` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/crmRegistration/entry.ts:32` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/finalizePaidJobOrder/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/gainPartnerJobs/entry.ts:54` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
-- **MEDIUM** `base44/functions/gainPartnerProfile/entry.ts:99` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
+- **MEDIUM** `base44/functions/gainPartnerProfile/entry.ts:100` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getMyAdminTier/entry.ts:18` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeAccountInfo/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/getStripeConfig/entry.ts:11` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.

@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
+import {readDirectoryLookup,eligibleDirectoryProfile} from '../../shared/partnerDirectoryLookup.ts';
 
 // Server-to-server endpoint for the GAIN Power ATS (TalentFlow).
 // Lookup/grant/revoke: consent-gated projection of a single member's public profile.
@@ -130,19 +131,14 @@ export default async function (req: Request) {
 
     // Directory lookup by gain_id — public projection with masking, no consent gate.
     // (The email-based consent lookup below is preserved for the scoped-profile flow.)
-    if (action === 'lookup' && body?.gain_id) {
-      const gainIdLookup = String(body.gain_id);
-      const viewerLookup = body.viewer && typeof body.viewer === 'object' ? body.viewer : null;
-      const viewerOrgLookup = viewerLookup && typeof viewerLookup.gain_org_id === 'string' ? String(viewerLookup.gain_org_id).trim() : '';
-      const profiles = await base44.asServiceRole.entities.MemberProfile.filter({ gain_id: gainIdLookup }, null, 1);
-      const p = profiles[0];
-      if (!p || p.status !== 'approved' || (p.talent_pool_visibility !== 'named' && p.talent_pool_visibility !== 'anonymous')) {
-        return Response.json({ ok: true, found: false });
-      }
-      if (viewerOrgLookup && Array.isArray(p.talent_pool_blocked_org_ids) && p.talent_pool_blocked_org_ids.map(String).includes(viewerOrgLookup)) {
-        return Response.json({ ok: true, found: false });
-      }
-      return Response.json({ ok: true, found: true, member: projectPublicMember(p) });
+    let directoryLookup;
+    try { directoryLookup=readDirectoryLookup(body); }
+    catch { return Response.json({error:'Invalid directory lookup'},{status:400}); }
+    if(directoryLookup){
+      const profiles=await base44.asServiceRole.entities.MemberProfile.filter({gain_id:directoryLookup.selector},null,2);
+      const p=eligibleDirectoryProfile(profiles,directoryLookup.viewerOrgId);
+      if(!p)return Response.json({ok:true,found:false});
+      return Response.json({ok:true,found:true,member:projectPublicMember(p)});
     }
 
     const email = normEmail(body?.email);
