@@ -1,9 +1,8 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.57';
 import { registrationInput, publicProfile } from '../../shared/registrationCore.ts';
-import { SOURCE, APP_ID, MASTER } from '../../shared/crmConsoleConfig.ts';
-import { normalize, receive } from '../../shared/crmDirectCore.ts';
+import { SOURCE, APP_ID } from '../../shared/crmConsoleConfig.ts';
+import { normalize } from '../../shared/crmDirectCore.ts';
 import { enqueueObservation } from '../../shared/crmDirectSend.ts';
-import { secrets } from 'base44:runtime';
 export default async function(req:Request){
  if(req.method!=='POST')return Response.json({error:'method_not_allowed'},{status:405});
  try{
@@ -29,7 +28,7 @@ export default async function(req:Request){
   const payload=normalize({schema_version:1,source_app:SOURCE,source_app_id:APP_ID,source_entity:'CRMRegistrationProfile',source_record_id:row.id,source_updated_at:version,observation:{...profileWrite,local_user_id:user.id,relationship:'Registered account'}});
   let sync='pending';
   try{
-   const result=MASTER?await receive(E,secrets.get('CRM_DIRECT_CONTROL_ID'),payload):await enqueueObservation(E,payload);
+   const result=await enqueueObservation(E,payload);
    sync=result.success?(result.status||'accepted'):'pending';
   }catch{console.warn('Registration saved; CRM delivery pending');}
   return Response.json({profile:publicProfile(row,user),sync});
