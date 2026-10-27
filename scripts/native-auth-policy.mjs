@@ -7,6 +7,8 @@ export function inspectNativeAuth(sources) {
   if(/loginWithProvider\s*\(\s*["']sso["']|handleProvider\s*\(\s*["']sso["']/.test(code))add('AUTH_PROVIDER_POLICY',file,'Auth0/GAIN ID SSO entry conflicts with the approved native-auth policy.');
  }
  const required=[
+  ['src/App.jsx',/path=["']\/forgot-password["']\s+element=\{<ForgotPassword/,'Forgot password route is not directly bound to its component.'],
+  ['src/App.jsx',/path=["']\/reset-password["']\s+element=\{<ResetPassword/,'Password reset route is not directly bound to its component.'],
   ['src/pages/Login.jsx',/\.auth\.loginViaEmailPassword\s*\(/,'Native email login is missing.'],
   ['src/pages/Register.jsx',/\.auth\.register\s*\(/,'Native registration is missing.'],
   ['src/pages/Register.jsx',/\.auth\.verifyOtp\s*\(/,'Signup email verification is missing.'],
