@@ -6,7 +6,7 @@ const email=r=>text(r.email||r.user_email||r.primary_email||r.claimant_email||r.
 const updated=r=>r.updated_date||r.created_date||'';
 export default async function(req:Request){
  try{
-  const client=createClientFromRequest(req);const user=await client.auth.me();
+  const client=createClientFromRequest(req);let user;try{user=await client.auth.me();}catch{return Response.json({error:'unauthorized'},{status:401});}
   if(!user)return Response.json({error:'unauthorized'},{status:401});
   if(!['admin','owner'].includes(user.role))return Response.json({error:'forbidden'},{status:403});
   const E=client.asServiceRole.entities;const warnings=[];

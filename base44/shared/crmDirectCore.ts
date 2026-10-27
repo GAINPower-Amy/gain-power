@@ -129,7 +129,7 @@ export async function receive(entities, controlId, input, dryRun = false) {
     }
     const receipt = await entities.CRMDirectReceipt.create({event_id,payload_hash,source_app:event.source_app,source_entity:event.source_entity,source_record_id:event.source_record_id,source_updated_at:event.source_updated_at,kind:event.kind,observation:event.observation,status:'processing',received_at:new Date().toISOString()});
     const p = await plan(entities,event);
-    if(event.source_entity === 'CRMRegistrationProfile' && p.action !== 'stale' && ['subscribed','unsubscribed'].includes(event.observation.email_marketing_status) && event.observation.email && Number.isFinite(Date.parse(event.observation.preference_recorded_at))) {
+    if(event.source_app !== 'gainiverse' && event.source_entity === 'CRMRegistrationProfile' && p.action !== 'stale' && ['subscribed','unsubscribed'].includes(event.observation.email_marketing_status) && event.observation.email && Number.isFinite(Date.parse(event.observation.preference_recorded_at))) {
       await entities.CRMEmailPreference.create({user_id:event.observation.local_user_id,email:event.observation.email,scope:event.source_app,status:event.observation.email_marketing_status,notice_version:event.observation.notice_version,recorded_at:event.observation.preference_recorded_at,source:event.source_app + ':registration'});
     }
     const finish = async (status, extra = {}) => {

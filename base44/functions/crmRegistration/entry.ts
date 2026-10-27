@@ -7,7 +7,7 @@ import { secrets } from 'base44:runtime';
 export default async function(req:Request){
  if(req.method!=='POST')return Response.json({error:'method_not_allowed'},{status:405});
  try{
-  const client=createClientFromRequest(req);const user=await client.auth.me();
+  const client=createClientFromRequest(req);let user;try{user=await client.auth.me();}catch{return Response.json({error:'unauthorized'},{status:401});}
   if(!user?.id)return Response.json({error:'unauthorized'},{status:401});
   const raw=await req.text();if(raw.length>12000)return Response.json({error:'payload_too_large'},{status:413});const body=JSON.parse(raw||'{}');
   const E=client.asServiceRole.entities;
