@@ -43,7 +43,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const [selectedTactics, setSelectedTactics] = useState([]);
   const [selectedLegalStructures, setSelectedLegalStructures] = useState([]);
   const [selectedIssueFocus, setSelectedIssueFocus] = useState([]);
-  const [sortBy, setSortBy] = useState("featured");
+  const [sortBy, setSortBy] = useState("name");
 
   const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
   const [selectedProgramTacticFocus, setSelectedProgramTacticFocus] = useState([]);
@@ -280,27 +280,27 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
     if (offersGrants) result = result.filter((o) => o.offers_grants);
 
-    // Premium sorting - always prioritize paid members first
-    const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
-    result.sort((a, b) => {
-      const aTier = membershipOrder[a.membership_plan] || 0;
-      const bTier = membershipOrder[b.membership_plan] || 0;
-      if (aTier !== bTier) return bTier - aTier;
+    // Default browse order is plain alphabetical (name), so members can scan
+    // the directory A-Z. Membership-tier priority only applies when a visitor
+    // deliberately picks Featured First or Newest.
+    if (sortBy === "name") {
+      result.sort((a, b) => a.org_name?.localeCompare(b.org_name) || 0);
+    } else {
+      const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
+      result.sort((a, b) => {
+        const aTier = membershipOrder[a.membership_plan] || 0;
+        const bTier = membershipOrder[b.membership_plan] || 0;
+        if (aTier !== bTier) return bTier - aTier;
 
-      // Within the same tier, more complete profiles rank higher than sparse ones
-      const aComplete = orgCompletenessScore(a);
-      const bComplete = orgCompletenessScore(b);
-      if (aComplete !== bComplete) return bComplete - aComplete;
+        // Within the same tier, more complete profiles rank higher than sparse ones
+        const aComplete = orgCompletenessScore(a);
+        const bComplete = orgCompletenessScore(b);
+        if (aComplete !== bComplete) return bComplete - aComplete;
 
-      // Then apply user-selected sort
-      if (sortBy === "featured") {
+        if (sortBy === "newest") return new Date(b.created_date) - new Date(a.created_date);
         return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-      } else if (sortBy === "newest") {
-        return new Date(b.created_date) - new Date(a.created_date);
-      } else {
-        return a.org_name?.localeCompare(b.org_name) || 0;
-      }
-    });
+      });
+    }
     return result;
   }, [orgs, search, selectedOrgTypeFilter, selectedLocations, selectedSpecialties, selectedGeographyScopes, selectedStates, selectedConstituencies, selectedTactics, selectedLegalStructures, selectedIssueFocus, selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions, selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses, selectedBudgetScales, selectedTeamSizes, selectedOrgTypes, endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants, verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy]);
 
