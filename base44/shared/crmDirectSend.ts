@@ -43,7 +43,7 @@ export async function postObservation(payload, dryRun = false) {
   const raw=JSON.stringify({...payload,...(dryRun ? {dry_run:true} : {})});
   const timestamp=String(Date.now());
   const signature=await sign(secret,timestamp,raw);
-  const response=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'application/json','X-CRM-Source':payload.source_app,'X-CRM-Timestamp':timestamp,'X-CRM-Signature':signature},body:raw});
+  const response=await fetch(url,{method:'POST',redirect:'error',signal:AbortSignal.timeout(30000),headers:{'Content-Type':'application/json','X-CRM-Source':payload.source_app,'X-CRM-Timestamp':timestamp,'X-CRM-Signature':signature},body:raw});
   const result=await response.json().catch(()=>({success:false,error:'invalid_receiver_response'}));
   if(!response.ok) return {success:false,error:clean(result.error,100)||'receiver_failed',retryable:response.status>=500 || response.status===429};
   if(result.success !== true) return {success:false,error:'invalid_receiver_acknowledgement',retryable:true};
@@ -51,7 +51,7 @@ export async function postObservation(payload, dryRun = false) {
 }
 export async function sendQueued(entities,row) {
   let result;
-  try {result=await postObservation(row.payload);} catch {result={success:false,error:'connection_failed',retryable:true};}
+  try {result=await postObservation(row.payload);} catch(e) { console.warn('Direct CRM connection failure', clean(e?.name,80), clean(e?.message,200)); result={success:false,error:e?.name==='TimeoutError' ? 'receiver_timeout' : 'connection_failed',retryable:true}; }
   const attempts=(row.attempts||0)+1;
   const status=result.success ? result.status === 'needs_review' ? 'needs_review' : 'delivered' : result.retryable && attempts<10 ? 'retry' : 'blocked';
   await entities.CRMDirectOutbox.update(row.id,{status,attempts,last_error:result.error||'',receipt_id:result.receipt_id||'',canonical_id:result.canonical_id||'',last_attempt_at:new Date().toISOString(),next_attempt_at:new Date(Date.now()+Math.min(3600,300*2**Math.min(attempts-1,4))*1000).toISOString()});
