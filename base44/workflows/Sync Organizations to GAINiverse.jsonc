@@ -1,6 +1,6 @@
 {
   "name": "Sync Organizations to GAINiverse",
-  "description": "Syncs CRM-relevant GAINPower organization identity fields into the canonical GAINiverse Airtable organizations table on create or update.",
+  "description": "Syncs selected identity and relationship fields directly to the GAINiverse Base44 CRM. No Airtable intermediary; uncertain matches wait for review.",
   "trigger": {
     "condition": null,
     "config": {
@@ -26,13 +26,14 @@
           "with": {
             "function_name": "syncOrganizationToGainiverse",
             "args": {
-              "org_id": "${ .trigger.id }", "data_id": "${ .trigger.data.id }"
+              "org_id": "${ .trigger.id }",
+              "data_id": "${ .trigger.data.id }"
             }
           },
           "then": "end",
           "x-base44": {
             "title": "Sync organization to GAINiverse",
-            "description": "Selective CRM sync; GAINPower remains canonical"
+            "description": "Direct Base44 CRM observation; preserves local records and login identity."
           }
         }
       }
