@@ -2,6 +2,7 @@ import {createClientFromRequest} from 'npm:@base44/sdk@0.8.57';
 import {requireAdminAutomation} from '../../shared/automationAuth.ts';
 import {observationFor,enqueueObservation} from '../../shared/crmDirectSend.ts';
 
+// Edge-compatible direct CRM transport; redirects are blocked explicitly.
 export default async function(req: Request) {
   const base44=createClientFromRequest(req);
   if(!(await requireAdminAutomation(base44))) return Response.json({error:'Forbidden'},{status:403});
