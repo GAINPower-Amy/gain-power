@@ -1,6 +1,6 @@
 # GAIN Security Sentinel
 
-Generated: 2026-10-27T20:47:09.979Z
+Generated: 2026-10-27T20:49:09.394Z
 
 Mode: full
 
@@ -8,7 +8,7 @@ Scanned files: 814
 
 - CRITICAL: 0
 - HIGH: 1539
-- MEDIUM: 87
+- MEDIUM: 86
 - LOW: 0
 
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -215,10 +215,10 @@ Scanned files: 814
 - **HIGH** `base44/functions/createStripePortalSession/entry.ts:39` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/crmConsoleData/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/crmDirectRetry/entry.ts:9` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:23` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:27` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `base44/functions/crmRegistration/entry.ts:27` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:12` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:22` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:26` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/crmRegistration/entry.ts:26` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:15` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:34` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/enforceJobPublishCredit/entry.ts:34` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -1564,7 +1564,6 @@ Scanned files: 814
 - **MEDIUM** `base44/functions/createPaymentIntent/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/createStripePortalSession/entry.ts:46` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
-- **MEDIUM** `base44/functions/crmRegistration/entry.ts:32` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/finalizePaidJobOrder/entry.ts:4` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/gainPartnerJobs/entry.ts:54` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/gainPartnerProfile/entry.ts:100` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.

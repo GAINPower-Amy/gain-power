@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-10-27T20:47:09.979Z",
+  "generated_at": "2026-10-27T20:49:09.394Z",
   "mode": "full",
   "scanned_files": 814,
   "counts": {
     "CRITICAL": 0,
     "HIGH": 1539,
-    "MEDIUM": 87,
+    "MEDIUM": 86,
     "LOW": 0
   },
   "findings": [
@@ -1440,28 +1440,28 @@
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 13,
+      "line": 12,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 23,
+      "line": 22,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 27,
+      "line": 26,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
       "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 27,
+      "line": 26,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
@@ -10879,13 +10879,6 @@
       "line": 46,
       "message": "Logging may include secret/payment context. Confirm no credentials are emitted.",
       "rule": "SENSITIVE_LOGGING"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "base44/functions/crmRegistration/entry.ts",
-      "line": 32,
-      "message": "Secret access present. Confirm secret is never returned or logged.",
-      "rule": "SECRET_REVIEW"
     },
     {
       "severity": "MEDIUM",
