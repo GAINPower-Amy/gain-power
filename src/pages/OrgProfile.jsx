@@ -12,7 +12,6 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Badge } from "@/components/ui/badge";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import { getOrganizationSector } from "@/lib/organizationTaxonomy";
 import { Link, useParams } from "react-router-dom";
 import { getMemberUrl } from "../utils/profileUrls";
 import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
