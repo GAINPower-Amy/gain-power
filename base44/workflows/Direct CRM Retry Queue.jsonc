@@ -1,0 +1,41 @@
+{
+  "name": "Direct CRM Retry Queue",
+  "description": "Retry minimal direct Base44 CRM observations every 15 minutes; blocked and uncertain matches remain for admin review.",
+  "trigger": {
+    "condition": null,
+    "config": {
+      "trigger_type": "scheduled",
+      "events": [],
+      "schedule_mode": "recurring",
+      "cron_expression": "*/15 * * * *",
+      "one_time_date": null,
+      "timezone": "UTC",
+      "interval_value": null,
+      "interval_unit": null,
+      "interval_anchor": null,
+      "ends_type": "never",
+      "ends_on_date": null,
+      "ends_after_count": null
+    }
+  },
+  "definition": {
+    "document": {
+      "dsl": "1.0.0",
+      "name": "crm_direct_retry",
+      "version": "1.0.0",
+      "namespace": "base44"
+    },
+    "do": [
+      {
+        "retry": {
+          "call": "invoke_backend_function",
+          "with": {
+            "function_name": "crmDirectRetry",
+            "args": {}
+          },
+          "then": "end"
+        }
+      }
+    ]
+  }
+}
