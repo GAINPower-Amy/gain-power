@@ -16,6 +16,8 @@ import ProtectedRoute from '@/components/ProtectedRoute';
 import DisclaimerBanners from '@/components/shared/DisclaimerBanners';
 import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
+import ForgotPassword from '@/pages/ForgotPassword';
+import ResetPassword from '@/pages/ResetPassword';
 import Register from '@/pages/Register';
 import RegionGate from '@/pages/RegionGate';
 import Landing from '@/pages/Landing';
@@ -338,10 +340,10 @@ const AuthenticatedApp = () => {
       <Route path="/register" element={<Register />} />
       <Route path="/region-gate" element={<RegionGate />} />
       {/* Password reset must be reachable while signed out */}
-      <Route path="/forgot-password" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
-      <Route path="/ForgotPassword" element={Pages.ForgotPassword ? <Pages.ForgotPassword /> : null} />
-      <Route path="/reset-password" element={Pages.ResetPassword ? <Pages.ResetPassword /> : null} />
-      <Route path="/ResetPassword" element={Pages.ResetPassword ? <Pages.ResetPassword /> : null} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/ForgotPassword" element={<ForgotPassword />} />
+      <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/ResetPassword" element={<ResetPassword />} />
 
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
