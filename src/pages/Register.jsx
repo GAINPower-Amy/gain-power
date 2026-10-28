@@ -28,7 +28,7 @@ const persistConsent = ({ phone, marketing, transactional }) => {
 
 // Resolve a same-origin returnTo so each sign-up path lands the member back
 // where they were heading (falls back to the home dashboard).
-const returnTo = safeAuthReturn(new URLSearchParams(window.location.search).get("returnTo"), "/registration");
+const returnTo = safeAuthReturn(new URLSearchParams(window.location.search).get("returnTo"), "/");
 
 export default function Register() {
   const [phone, setPhone] = useState("");

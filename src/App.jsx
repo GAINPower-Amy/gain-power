@@ -1,6 +1,4 @@
 import CRMConsole from '@/components/crm-network/CRMConsole';
-import CRMRegistration from '@/components/crm-network/CRMRegistration';
-import CRMRegistrationGate from '@/components/crm-network/CRMRegistrationGate';
 import { Toaster } from "@/components/ui/toaster"
 import { Toaster as SonnerToaster } from "@/components/ui/sonner"
 import { QueryClientProvider } from '@tanstack/react-query'
@@ -334,7 +332,7 @@ const AuthenticatedApp = () => {
     <>
       {!location.pathname.startsWith('/embed') && <DisclaimerBanners />}
       <Routes>
-      <Route path="/registration" element={<CRMRegistration />} />
+      <Route path="/registration" element={<Navigate to="/Apply" replace />} />
       <Route path="/crm" element={<CRMConsole />} />
         <Route path="/login" element={<Login />} />
       <Route path="/register" element={<Register />} />
@@ -1091,7 +1089,6 @@ function App() {
       <AuthProvider>
         <QueryClientProvider client={queryClientInstance}>
           <Router>
-          <CRMRegistrationGate />
             <NavigationTracker />
             <AuthenticatedApp />
           </Router>
