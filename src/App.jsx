@@ -296,20 +296,17 @@ const isComingSoonAllowed = (pathname) => {
 };
 
 const AuthenticatedApp = () => {
-  const { isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
+  const { user, isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
   const location = useLocation();
 
-  if (COMING_SOON_MODE && !isComingSoonAllowed(location.pathname)) {
-    if (isLoadingAuth) {
-      return (
-        <div className="fixed inset-0 flex items-center justify-center">
-          <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin"></div>
-        </div>
-      );
-    }
-    if (!isAuthenticated) {
-      return <Navigate to={'/landing' + (location.search || '')} replace />;
-    }
+  // Public launch is closed. Every visitor goes to the existing waitlist;
+  // already authenticated admins retain access for site maintenance.
+  if (COMING_SOON_MODE) {
+    if (isLoadingAuth) return <div className="fixed inset-0 flex items-center justify-center">Loading…</div>;
+    const isAdmin = isAuthenticated && user?.role === 'admin';
+    const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+    const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
+    if (signupPath || (!isAdmin && path !== '/waitlist')) return <Navigate to="/waitlist" replace />;
   }
 
   // Old gainpower.org (WordPress) links: send them to the matching new page.
@@ -332,10 +329,10 @@ const AuthenticatedApp = () => {
     <>
       {!location.pathname.startsWith('/embed') && <DisclaimerBanners />}
       <Routes>
-      <Route path="/registration" element={<Navigate to="/Apply" replace />} />
+      <Route path="/registration" element={<Navigate to="/waitlist" replace />} />
       <Route path="/crm" element={<CRMConsole />} />
         <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Register />} />
+      <Route path="/register" element={<Navigate to="/waitlist" replace />} />
       <Route path="/region-gate" element={<RegionGate />} />
       {/* Password reset must be reachable while signed out */}
       <Route path="/forgot-password" element={<ForgotPassword />} />
@@ -346,8 +343,8 @@ const AuthenticatedApp = () => {
       {/* Public routes — accessible without authentication */}
       <Route path="/waitlist" element={<Waitlist />} />
       <Route path="/landing" element={<Landing />} />
-      <Route path="/Apply" element={<Apply />} />
-      <Route path="/Join" element={<Navigate to="/Apply" replace />} />
+      <Route path="/Apply" element={<Navigate to="/waitlist" replace />} />
+      <Route path="/Join" element={<Navigate to="/waitlist" replace />} />
       <Route path="/talent-in-transition" element={<TalentTransition />} />
       <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
       <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
