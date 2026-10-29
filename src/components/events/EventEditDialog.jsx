@@ -89,12 +89,12 @@ export default function EventEditDialog({ event, open, onOpenChange, onSaved, ca
 
   return (
     <Dialog open={open} onOpenChange={onOpenChange}>
-      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto">
+      <DialogContent className="max-w-2xl max-h-[85vh] overflow-y-auto bg-white text-black border-black/10">
         <DialogHeader>
           <DialogTitle>Edit Event</DialogTitle>
         </DialogHeader>
 
-        <div className="space-y-4">
+        <div className="space-y-5">
           <div>
             <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Event Title *</Label>
             <Input value={form.title} onChange={(e) => set("title", e.target.value)} className="mt-1 bg-white text-black" />
@@ -102,7 +102,12 @@ export default function EventEditDialog({ event, open, onOpenChange, onSaved, ca
 
           <div>
             <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Description</Label>
-            <Textarea value={form.description} onChange={(e) => set("description", e.target.value)} rows={4} className="mt-1 bg-white text-black" />
+            <Textarea
+              value={form.description}
+              onChange={(e) => set("description", e.target.value)}
+              rows={4}
+              className="mt-1 block h-32 max-h-48 w-full resize-y overflow-y-auto bg-white text-black"
+            />
           </div>
 
           <ProgramSelect value={form.program} onChange={(v) => set("program", v)} />
