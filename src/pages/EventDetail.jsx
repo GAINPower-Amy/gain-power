@@ -256,7 +256,7 @@ export default function EventDetail() {
           </span>
         )}
         {event.event_type && (
-          <Badge variant="outline" className="border-black/10 text-xs">
+          <Badge variant="outline" className="border-black/10 text-xs text-black">
             {event.event_type === "virtual" ? <Video className="w-3 h-3 mr-1" /> : <MapPin className="w-3 h-3 mr-1" />}
             {event.event_type === "virtual" ? "Virtual" : event.event_type === "hybrid" ? "Hybrid" : "In-Person"}
           </Badge>
