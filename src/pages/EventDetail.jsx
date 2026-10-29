@@ -236,8 +236,12 @@ export default function EventDetail() {
       )}
 
       {event.featured_image && (
-        <div className="rounded-2xl overflow-hidden mb-8 h-64">
-          <img src={event.featured_image} alt={event.title} className="w-full h-full object-cover" />
+        <div className="rounded-2xl overflow-hidden mb-8 bg-black/[0.03] flex justify-center">
+          <img
+            src={event.featured_image}
+            alt={event.title}
+            className="w-auto max-w-full max-h-[340px] object-contain"
+          />
         </div>
       )}
 
