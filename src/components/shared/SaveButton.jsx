@@ -45,7 +45,7 @@ export default function SaveButton({ contentType, contentId, title, image, link,
       className={`p-1.5 rounded-full transition-all ${
         saved
           ? "text-black bg-[#bffa30]"
-          : "text-black/30 hover:text-black hover:bg-black/5"
+          : "text-black border border-black/15 bg-white hover:bg-black/5"
       } ${className}`}
     >
       <Bookmark className={`w-3.5 h-3.5 ${saved ? "fill-current" : ""}`} />

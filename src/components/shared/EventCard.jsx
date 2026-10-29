@@ -129,7 +129,7 @@ export default function EventCard({ event, hostOrg }) {
           {event.registration_url ? (
             <button
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(event.registration_url, "_blank", "noopener,noreferrer"); }}
-              className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white transition-all"
+              className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/40 text-black hover:bg-black hover:text-white bg-white transition-all"
             >
               Register
             </button>
@@ -139,7 +139,7 @@ export default function EventCard({ event, hostOrg }) {
               className={`flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
                 rsvpStatus === "going"
                   ? "bg-green-500 text-white border-green-500"
-                  : "border-black/15 text-black/50 hover:border-black/40 hover:text-black bg-white"
+                  : "border-black/40 text-black hover:bg-black hover:text-white bg-white"
               }`}
             >
               <CheckCircle className="w-3 h-3" />
