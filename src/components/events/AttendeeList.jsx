@@ -51,15 +51,15 @@ export default function AttendeeList({ eventId, user, isOrganizer }) {
   return (
     <div className="mt-10 border border-black/10 rounded-2xl overflow-hidden">
       {/* Header */}
-      <div className="bg-black px-6 py-4 flex items-center justify-between gap-3">
+      <div className="bg-black px-6 py-4 flex flex-wrap items-center justify-between gap-x-3 gap-y-2">
         <div className="flex items-center gap-2">
-          <Users className="w-4 h-4 text-white/60" />
+          <Users className="w-4 h-4 text-white/80" />
           <span className="text-sm font-bold text-white">Attendee List</span>
-          <span className="text-xs text-white/40 ml-1">Organizer View</span>
+          <span className="text-xs text-white/70 ml-1">Organizer View</span>
         </div>
-        <div className="flex items-center gap-3 text-xs text-white/50">
+        <div className="flex items-center gap-3 text-xs text-white/80">
           <span>{going.length} going · {interested.length} interested · {checkedIn.length} checked in</span>
-          <button onClick={exportCSV} className="flex items-center gap-1 hover:text-white transition-colors">
+          <button onClick={exportCSV} className="flex items-center gap-1 font-semibold text-white hover:text-[#12ccf7] transition-colors">
             <Download className="w-3.5 h-3.5" /> Export CSV
           </button>
         </div>
