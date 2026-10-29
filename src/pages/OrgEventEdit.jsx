@@ -183,7 +183,7 @@ export default function OrgEventEdit() {
           <div><Label>Status</Label><Select value={form.status} onValueChange={(v) => setForm({ ...form, status: v })}><SelectTrigger className="mt-1 w-40 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="draft">Draft</SelectItem><SelectItem value="published">Published</SelectItem><SelectItem value="canceled">Canceled</SelectItem></SelectContent></Select></div>
           <div className="flex gap-2">
             <Button onClick={handleSave} className="bg-black text-white hover:bg-black/80 rounded-full"><Save className="w-4 h-4 mr-2" /> {editing ? "Update" : "Create"}</Button>
-            <Button variant="outline" className="rounded-full" onClick={() => { setShowForm(false); setEditing(null); }}>Cancel</Button>
+            <Button variant="outline" className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black" onClick={() => { setShowForm(false); setEditing(null); }}>Cancel</Button>
           </div>
         </div>
       )}
@@ -229,7 +229,7 @@ export default function OrgEventEdit() {
                     </div>
                     <div className="flex gap-2">
                       <Button size="sm" className="h-7 text-xs rounded-full bg-black text-white" onClick={handleSaveTicket}><Save className="w-3 h-3 mr-1" /> Save</Button>
-                      <Button size="sm" variant="outline" className="h-7 text-xs rounded-full" onClick={() => setAddingTicket(false)}>Cancel</Button>
+                      <Button size="sm" variant="outline" className="h-7 text-xs rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black" onClick={() => setAddingTicket(false)}>Cancel</Button>
                     </div>
                   </div>
                 )}
