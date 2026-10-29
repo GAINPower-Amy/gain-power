@@ -196,7 +196,7 @@ export default function Events() {
 
       <SeriesHighlight
         programName="2026 Post-Election Training Series In Partnership with DNC & Arena"
-        blurb="Live trainings from the DNC and Arena, collected in one place."
+        blurb="GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities."
       />
 
       <PromotedEventsSection />
