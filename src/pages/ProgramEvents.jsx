@@ -7,6 +7,12 @@ import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
 import PageMeta from "@/components/shared/PageMeta";
 
+// The 2026 Post-Election series carries its own intro copy on both the events
+// page and its program page.
+const SERIES_SLUG = "2026-post-election-training-series-in-partnership-with-dnc-arena";
+const SERIES_BLURB =
+  "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
+
 export default function ProgramEvents() {
   const { slug } = useParams();
 
@@ -79,6 +85,12 @@ export default function ProgramEvents() {
           </p>
         </div>
       </div>
+
+      {slug === SERIES_SLUG && (
+        <p className="text-sm sm:text-base text-black/70 leading-relaxed mb-8">
+          {SERIES_BLURB}
+        </p>
+      )}
 
       {isLoading ? (
         <div className="space-y-3">
