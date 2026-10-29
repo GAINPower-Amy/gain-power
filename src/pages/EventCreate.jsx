@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowLeft, CalendarPlus } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 import ShareImageTips from "@/components/shared/ShareImageTips";
+import ImageUploadField from "@/components/shared/ImageUploadField";
 import { programSlug } from "@/lib/program";
 
 export default function EventCreate() {
@@ -166,20 +167,28 @@ export default function EventCreate() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
+          <div className="sm:col-span-2">
             <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Registration URL</Label>
             <Input value={form.registration_url} onChange={(e) => handleChange("registration_url", e.target.value)} placeholder="https://..." className="mt-2" />
           </div>
-          <div>
-            <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Featured Image URL</Label>
-            <ShareImageTips variant="cover" />
-            <Input value={form.featured_image} onChange={(e) => handleChange("featured_image", e.target.value)} placeholder="https://..." className="mt-2" />
+          <div className="sm:col-span-2">
+            <ImageUploadField
+              label="Featured Image"
+              value={form.featured_image}
+              onChange={(url) => handleChange("featured_image", url)}
+              previewClassName="w-full h-48 object-cover"
+              emptyClassName="w-full h-48"
+              tips={<ShareImageTips variant="cover" />}
+              helper="Upload from your device, drag an image in, or paste it. You can also paste an image URL below."
+            />
+            <Input
+              value={form.featured_image}
+              onChange={(e) => handleChange("featured_image", e.target.value)}
+              placeholder="or paste an image URL (https://...)"
+              className="mt-2 text-xs"
+            />
           </div>
         </div>
-
-        {form.featured_image && (
-          <img src={form.featured_image} alt="Preview" className="w-full h-48 object-cover rounded-xl border border-black/10" onError={(e) => { e.target.style.display = "none"; }} />
-        )}
 
         {user?.role === "admin" && (
           <label className="flex items-center gap-3 p-4 border border-black/10 rounded-xl bg-[#12ccf7]/5 cursor-pointer">
