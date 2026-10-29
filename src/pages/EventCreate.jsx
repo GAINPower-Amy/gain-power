@@ -207,7 +207,9 @@ export default function EventCreate() {
             {submitting ? "Submitting..." : user?.role === "admin" ? "Publish Event" : "Submit for Approval"}
           </Button>
           <Link to="/Events">
-            <Button type="button" variant="outline">Cancel</Button>
+            <Button type="button" variant="outline" className="bg-white text-black border-black/20 hover:bg-black/5 hover:text-black font-semibold">
+              Cancel
+            </Button>
           </Link>
         </div>
       </form>
