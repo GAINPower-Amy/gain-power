@@ -199,7 +199,7 @@ export default function EventDetail() {
       {user?.role === "admin" && (
         <div className="flex items-center gap-2 mb-6">
           <Link to="/EventCreate">
-            <Button size="sm" variant="outline" className="rounded-full">
+            <Button size="sm" variant="outline" className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black">
               <Plus className="w-3.5 h-3.5 mr-1" /> New Event
             </Button>
           </Link>
@@ -208,7 +208,7 @@ export default function EventDetail() {
             variant="outline"
             onClick={handleDelete}
             disabled={deleting}
-            className="rounded-full border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+            className="rounded-full bg-white border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
           >
             <Trash2 className="w-3.5 h-3.5 mr-1" /> {deleting ? "Deleting…" : "Delete Event"}
           </Button>
@@ -338,14 +338,22 @@ export default function EventDetail() {
           )
         )}
         {!existingRsvp && (
-          <Button variant={rsvpStatus === "interested" ? "default" : "outline"} className="rounded-full" onClick={() => handleRsvp("interested")}>
+          <Button
+            variant={rsvpStatus === "interested" ? "default" : "outline"}
+            className={`rounded-full ${rsvpStatus === "interested" ? "" : "bg-white text-black border-black/20 hover:bg-black/5 hover:text-black"}`}
+            onClick={() => handleRsvp("interested")}
+          >
             Interested {interestedCount > 0 && `(${interestedCount})`}
           </Button>
         )}
-        <Button variant="outline" className="rounded-full" onClick={downloadICS}>
+        <Button variant="outline" className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black" onClick={downloadICS}>
           <Download className="w-4 h-4 mr-1" /> Add to Calendar
         </Button>
-        <ShareButton className="rounded-full" title={event.title} url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`} />
+        <ShareButton
+          className="rounded-full bg-white text-black border border-black/20 hover:bg-black/5 hover:text-black"
+          title={event.title}
+          url={`${window.location.origin}/functions/socialShare?type=event&id=${event.id}`}
+        />
       </div>
 
       <AttendeeList eventId={eventId} user={user} isOrganizer={isOrganizer} />
