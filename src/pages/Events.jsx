@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import EventCard from "../components/shared/EventCard";
 import MobilizeEventsFeed from "@/components/events/MobilizeEventsFeed";
 import PromotedEventsSection from "@/components/events/PromotedEventsSection";
+import SeriesHighlight from "@/components/events/SeriesHighlight";
 import { publicList } from "@/lib/publicContent";
 
 const US_STATES = [
@@ -192,6 +193,11 @@ export default function Events() {
       </div>
 
       {user && <PendingEventsSection />}
+
+      <SeriesHighlight
+        programName="2026 Post-Election Training Series In Partnership with DNC & Arena"
+        blurb="Live trainings from the DNC and Arena, collected in one place."
+      />
 
       <PromotedEventsSection />
 
