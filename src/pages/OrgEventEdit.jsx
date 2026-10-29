@@ -15,6 +15,10 @@ import moment from "moment";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import { programSlug } from "@/lib/program";
 
+const EMPTY_EVENT = { title: "", description: "", start_time: "", end_time: "", event_type: "in_person", location: "", virtual_link: "", registration_url: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", capacity: "", program: "" };
+
+const toLocalInput = (value) => (value ? moment(value).format("YYYY-MM-DDTHH:mm") : "");
+
 export default function OrgEventEdit() {
   const urlParams = new URLSearchParams(window.location.search);
   const orgId = urlParams.get("org_id");
@@ -22,7 +26,7 @@ export default function OrgEventEdit() {
   const [user, setUser] = useState(null);
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", capacity: "", program: "" });
+  const [form, setForm] = useState(EMPTY_EVENT);
   const [editingTicketsForEvent, setEditingTicketsForEvent] = useState(null);
   const [ticketForm, setTicketForm] = useState({ name: "", description: "", price: "0", capacity: "" });
   const [addingTicket, setAddingTicket] = useState(false);
@@ -43,13 +47,15 @@ export default function OrgEventEdit() {
   });
 
   const handleSave = async () => {
-    if (!form.title || !form.start_datetime) { toast.error("Title and start date required"); return; }
+    if (!form.title || !form.start_time) { toast.error("Title and start date required"); return; }
     const slug = form.slug || form.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
     const data = {
       ...form,
       org_id: orgId,
       org_name: org?.org_name,
       slug,
+      start_time: form.start_time ? new Date(form.start_time).toISOString() : undefined,
+      end_time: form.end_time ? new Date(form.end_time).toISOString() : undefined,
       program: form.program?.trim() || undefined,
       program_slug: form.program?.trim() ? programSlug(form.program) : undefined,
     };
@@ -61,7 +67,7 @@ export default function OrgEventEdit() {
       toast.success("Created");
     }
     setShowForm(false); setEditing(null);
-    setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", program: "" });
+    setForm(EMPTY_EVENT);
     queryClient.invalidateQueries({ queryKey: ["org-events-edit", orgId] });
   };
 
@@ -76,7 +82,23 @@ export default function OrgEventEdit() {
 
   const handleEdit = (e) => {
     setEditing(e.id);
-    setForm({ title: e.title, description: e.description || "", start_datetime: e.start_datetime?.slice(0, 16) || "", end_datetime: e.end_datetime?.slice(0, 16) || "", location_type: e.location_type || "virtual", location_text: e.location_text || "", registration_link: e.registration_link || "", featured_image: e.featured_image || "", share_image: e.share_image || "", recording_video_url: e.recording_video_url || "", slug: e.slug || "", status: e.status || "draft", capacity: e.capacity || "", program: e.program || "" });
+    setForm({
+      title: e.title,
+      description: e.description || "",
+      start_time: toLocalInput(e.start_time || e.start_datetime),
+      end_time: toLocalInput(e.end_time || e.end_datetime),
+      event_type: e.event_type || e.location_type || "in_person",
+      location: e.location || e.location_text || "",
+      virtual_link: e.virtual_link || "",
+      registration_url: e.registration_url || e.registration_link || "",
+      featured_image: e.featured_image || "",
+      share_image: e.share_image || "",
+      recording_video_url: e.recording_video_url || "",
+      slug: e.slug || "",
+      status: e.status || "draft",
+      capacity: e.capacity || "",
+      program: e.program || "",
+    });
     setShowForm(true);
   };
 
@@ -111,7 +133,7 @@ export default function OrgEventEdit() {
       <Link to={createPageUrl("OrgDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6"><ArrowLeft className="w-4 h-4" /> Back</Link>
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-2xl font-bold">Manage Events</h1>
-        <Button onClick={() => { setShowForm(true); setEditing(null); setForm({ title: "", description: "", start_datetime: "", end_datetime: "", location_type: "virtual", location_text: "", registration_link: "", featured_image: "", share_image: "", slug: "", status: "draft", program: "" }); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Event</Button>
+        <Button onClick={() => { setShowForm(true); setEditing(null); setForm(EMPTY_EVENT); }} className="bg-black text-white hover:bg-black/80 rounded-full"><Plus className="w-4 h-4 mr-2" /> New Event</Button>
       </div>
 
       {showForm && (
@@ -124,14 +146,17 @@ export default function OrgEventEdit() {
             <p className="text-xs text-black/40 mt-1">Events given the same program name are collected on one page.</p>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div><Label>Start *</Label><Input type="datetime-local" value={form.start_datetime} onChange={(e) => setForm({ ...form, start_datetime: e.target.value })} className="mt-1 rounded-lg" /></div>
-            <div><Label>End</Label><Input type="datetime-local" value={form.end_datetime} onChange={(e) => setForm({ ...form, end_datetime: e.target.value })} className="mt-1 rounded-lg" /></div>
+            <div><Label>Start *</Label><Input type="datetime-local" value={form.start_time} onChange={(e) => setForm({ ...form, start_time: e.target.value })} className="mt-1 rounded-lg bg-white text-black" /></div>
+            <div><Label>End</Label><Input type="datetime-local" value={form.end_time} onChange={(e) => setForm({ ...form, end_time: e.target.value })} className="mt-1 rounded-lg bg-white text-black" /></div>
           </div>
           <div className="grid grid-cols-2 gap-4">
-            <div><Label>Format</Label><Select value={form.location_type} onValueChange={(v) => setForm({ ...form, location_type: v })}><SelectTrigger className="mt-1 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="virtual">Virtual</SelectItem><SelectItem value="in_person">In-Person</SelectItem><SelectItem value="hybrid">Hybrid</SelectItem></SelectContent></Select></div>
-            <div><Label>Location</Label><Input value={form.location_text} onChange={(e) => setForm({ ...form, location_text: e.target.value })} placeholder="e.g. Zoom, 123 Main St" className="mt-1 rounded-lg" /></div>
+            <div><Label>Format</Label><Select value={form.event_type} onValueChange={(v) => setForm({ ...form, event_type: v })}><SelectTrigger className="mt-1 rounded-lg"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="virtual">Virtual</SelectItem><SelectItem value="in_person">In-Person</SelectItem><SelectItem value="hybrid">Hybrid</SelectItem></SelectContent></Select></div>
+            <div><Label>Location (Address)</Label><Input value={form.location} onChange={(e) => setForm({ ...form, location: e.target.value })} placeholder="123 Main St, City, State" className="mt-1 rounded-lg bg-white text-black" /></div>
           </div>
-          <div><Label>Registration Link</Label><Input value={form.registration_link} onChange={(e) => setForm({ ...form, registration_link: e.target.value })} className="mt-1 rounded-lg" /></div>
+          <div className="grid grid-cols-2 gap-4">
+            <div><Label>Virtual Link</Label><Input value={form.virtual_link} onChange={(e) => setForm({ ...form, virtual_link: e.target.value })} placeholder="https://zoom.us/..." className="mt-1 rounded-lg bg-white text-black" /></div>
+            <div><Label>Registration Link</Label><Input value={form.registration_url} onChange={(e) => setForm({ ...form, registration_url: e.target.value })} className="mt-1 rounded-lg bg-white text-black" /></div>
+          </div>
           <div><Label>Post-Event Recording URL</Label><Input value={form.recording_video_url} onChange={(e) => setForm({ ...form, recording_video_url: e.target.value })} placeholder="YouTube, Vimeo, or TikTok URL" className="mt-1 rounded-lg" /></div>
           <div>
             <Label>Custom URL Slug</Label>
@@ -174,7 +199,7 @@ export default function OrgEventEdit() {
                 <p className="font-semibold text-sm">{ev.title}</p>
                 <div className="flex items-center gap-2 mt-1">
                   <Badge className={`text-[10px] ${ev.status === "published" ? "bg-green-50 text-green-700" : "bg-black/5 text-black/50"}`}>{ev.status}</Badge>
-                  {ev.start_datetime && <span className="text-[10px] text-black/30">{moment(ev.start_datetime).format("MMM D, YYYY h:mm A")}</span>}
+                  {(ev.start_time || ev.start_datetime) && <span className="text-[10px] text-black/30">{moment(ev.start_time || ev.start_datetime).format("MMM D, YYYY h:mm A")}</span>}
                   {ev.capacity && <span className="text-[10px] text-black/30">Cap: {ev.capacity}</span>}
                 </div>
               </div>

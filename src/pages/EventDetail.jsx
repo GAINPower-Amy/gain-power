@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import PageMeta from "../components/shared/PageMeta";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download, Trash2, Plus, Layers } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download, Trash2, Plus, Layers, Pencil } from "lucide-react";
 import { programUrl } from "@/lib/program";
 
 import { Button } from "@/components/ui/button";
@@ -14,6 +14,7 @@ import moment from "moment";
 import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
 import AttendeeList from "../components/events/AttendeeList";
+import EventEditDialog from "../components/events/EventEditDialog";
 import { toast } from "sonner";
 import { publicList } from "@/lib/publicContent";
 
@@ -28,6 +29,8 @@ export default function EventDetail() {
   const [rsvpStatus, setRsvpStatus] = useState(null);
   const [existingRsvp, setExistingRsvp] = useState(null);
   const [deleting, setDeleting] = useState(false);
+  const [editing, setEditing] = useState(false);
+  const queryClient = useQueryClient();
 
   useEffect(() => {
     (async () => {
@@ -145,6 +148,8 @@ export default function EventDetail() {
     myOrgs.includes(event.org_id)
   );
 
+  const canEdit = !!user && !!event && (user.role === 'admin' || event.created_by_id === user.id);
+
   const handleDelete = async () => {
     if (!window.confirm(`Delete "${event.title}"? Its RSVPs are removed too and this cannot be undone.`)) return;
     setDeleting(true);
@@ -196,22 +201,36 @@ export default function EventDetail() {
         <ArrowLeft className="w-4 h-4" /> Back to Events
       </Link>
 
-      {user?.role === "admin" && (
-        <div className="flex items-center gap-2 mb-6">
-          <Link to="/EventCreate">
-            <Button size="sm" variant="outline" className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black">
-              <Plus className="w-3.5 h-3.5 mr-1" /> New Event
+      {(canEdit || user?.role === "admin") && (
+        <div className="flex items-center gap-2 mb-6 flex-wrap">
+          {canEdit && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={() => setEditing(true)}
+              className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black"
+            >
+              <Pencil className="w-3.5 h-3.5 mr-1" /> Edit Event
             </Button>
-          </Link>
-          <Button
-            size="sm"
-            variant="outline"
-            onClick={handleDelete}
-            disabled={deleting}
-            className="rounded-full bg-white border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
-          >
-            <Trash2 className="w-3.5 h-3.5 mr-1" /> {deleting ? "Deleting…" : "Delete Event"}
-          </Button>
+          )}
+          {user?.role === "admin" && (
+            <Link to="/EventCreate">
+              <Button size="sm" variant="outline" className="rounded-full bg-white text-black border-black/20 hover:bg-black/5 hover:text-black">
+                <Plus className="w-3.5 h-3.5 mr-1" /> New Event
+              </Button>
+            </Link>
+          )}
+          {user?.role === "admin" && (
+            <Button
+              size="sm"
+              variant="outline"
+              onClick={handleDelete}
+              disabled={deleting}
+              className="rounded-full bg-white border-red-200 text-red-600 hover:bg-red-50 hover:text-red-700"
+            >
+              <Trash2 className="w-3.5 h-3.5 mr-1" /> {deleting ? "Deleting…" : "Delete Event"}
+            </Button>
+          )}
         </div>
       )}
 
@@ -357,6 +376,17 @@ export default function EventDetail() {
       </div>
 
       <AttendeeList eventId={eventId} user={user} isOrganizer={isOrganizer} />
+
+      {canEdit && (
+        <EventEditDialog
+          event={event}
+          open={editing}
+          onOpenChange={setEditing}
+          onSaved={() => queryClient.invalidateQueries({ queryKey: ["event", eventIdParam] })}
+          canManageStatus={user?.role === "admin"}
+          canPromote={user?.role === "admin"}
+        />
+      )}
 
       {event.recording_video_url && (
         <div className="mt-8">
