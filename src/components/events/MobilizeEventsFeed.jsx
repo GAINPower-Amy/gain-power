@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { ExternalLink, Video, MapPin, CalendarDays } from "lucide-react";
 import moment from "moment";
+import { withLocalZone } from "@/lib/timeZone";
 
 // Pulls upcoming partner events (e.g. NDTC trainings) from Mobilize and shows
 // them as an external feed alongside GAIN's own events. Filtrable instances could
@@ -69,7 +70,9 @@ export default function MobilizeEventsFeed({ search = "", locType = "all", state
       </p>
       <div className="space-y-3">
         {events.map((ev) => {
-          const when = ev.start_time ? moment(ev.start_time).format("ddd, MMM D · LT") : "See details";
+          const when = ev.start_time
+            ? withLocalZone(moment(ev.start_time).format("ddd, MMM D · LT"), ev.start_time)
+            : "See details";
           return (
             <a
               key={ev.id}

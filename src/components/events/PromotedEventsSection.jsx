@@ -4,6 +4,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Sparkles, MapPin, Video, CalendarDays, ArrowRight } from "lucide-react";
 import moment from "moment";
+import { withLocalZone } from "@/lib/timeZone";
 
 export default function PromotedEventsSection() {
   const { data: promoted = [], isLoading } = useQuery({
@@ -50,7 +51,7 @@ export default function PromotedEventsSection() {
           const when = ev.start_time
             ? moment(ev.start_time).format("ddd, MMM D")
             : "Date TBA";
-          const time = ev.start_time ? moment(ev.start_time).format("LT") : "";
+          const time = ev.start_time ? withLocalZone(moment(ev.start_time).format("LT"), ev.start_time) : "";
           const isVirtual = ev.event_type === "virtual";
           return (
             <Link

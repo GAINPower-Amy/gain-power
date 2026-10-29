@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { MapPin, Clock, Video, Building2, CheckCircle } from "lucide-react";
 import SaveButton from "./SaveButton";
+import TimeZoneLabel from "./TimeZoneLabel";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
@@ -99,6 +100,7 @@ export default function EventCard({ event, hostOrg }) {
               <span className="flex items-center gap-1 text-[10px] text-black/40">
                 <Clock className="w-3 h-3" />
                 {startDate.format("h:mm A")}
+                <TimeZoneLabel date={startDate.toDate()} />
               </span>
             )}
             {event.event_type && (

@@ -14,6 +14,7 @@ import moment from "moment";
 import ShareButton from "../components/shared/ShareButton";
 import VideoInput from "../components/shared/VideoInput";
 import AttendeeList from "../components/events/AttendeeList";
+import TimeZoneLabel from "../components/shared/TimeZoneLabel";
 import EventEditDialog from "../components/events/EventEditDialog";
 import { toast } from "sonner";
 import { publicList } from "@/lib/publicContent";
@@ -272,6 +273,7 @@ export default function EventDetail() {
         {start && (
           <span className="flex items-center gap-1.5 text-sm text-black/60">
             <Clock className="w-4 h-4" /> {start.format("h:mm A")} {end && `– ${end.format("h:mm A")}`}
+            <TimeZoneLabel date={start.toDate()} className="text-black/50" />
           </span>
         )}
         {event.event_type && (
