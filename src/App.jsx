@@ -176,6 +176,7 @@ import GigCreate from './pages/GigCreate';
 import GigManage from './pages/GigManage';
 import MyGigOrders from './pages/MyGigOrders';
 import EventCreate from './pages/EventCreate';
+import ProgramEvents from './pages/ProgramEvents';
 import CareersHub from './pages/CareersHub';
 
 import CommunityHub from './pages/CommunityHub';
@@ -374,6 +375,7 @@ const AuthenticatedApp = () => {
       <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
       <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
+      <Route path="/program/:slug" element={<LayoutWrapper currentPageName="ProgramEvents"><ProgramEvents /></LayoutWrapper>} />
       <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
       <Route path="/profile/:slug" element={<LayoutWrapper currentPageName="MemberProfileView">{Pages.MemberProfileView ? <Pages.MemberProfileView /> : null}</LayoutWrapper>} />

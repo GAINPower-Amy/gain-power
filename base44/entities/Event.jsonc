@@ -30,6 +30,14 @@
         "other"
       ]
     },
+    "program": {
+      "type": "string",
+      "description": "Name of the program or series this event belongs to (e.g. RootsCamp, Arena Training Series). Events sharing this name are collected on one program page."
+    },
+    "program_slug": {
+      "type": "string",
+      "description": "URL slug derived from the program name. Used by the program page to list every event in the program."
+    },
     "start_time": {
       "type": "string",
       "format": "date-time"

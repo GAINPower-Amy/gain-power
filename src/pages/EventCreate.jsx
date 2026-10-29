@@ -11,6 +11,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { ArrowLeft, CalendarPlus } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 import ShareImageTips from "@/components/shared/ShareImageTips";
+import { programSlug } from "@/lib/program";
 
 export default function EventCreate() {
   const navigate = useNavigate();
@@ -27,6 +28,7 @@ export default function EventCreate() {
     virtual_link: "",
     registration_url: "",
     featured_image: "",
+    program: "",
     promoted: false,
   });
 
@@ -55,6 +57,8 @@ export default function EventCreate() {
         virtual_link: form.virtual_link.trim() || undefined,
         registration_url: form.registration_url.trim() || undefined,
         featured_image: form.featured_image.trim() || undefined,
+        program: form.program.trim() || undefined,
+        program_slug: form.program.trim() ? programSlug(form.program) : undefined,
         slug: generateSlug(form.title),
         timezone: "America/New_York",
         status: isAdmin ? "published" : "pending_approval",
@@ -103,6 +107,12 @@ export default function EventCreate() {
         <div>
           <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Description</Label>
           <Textarea value={form.description} onChange={(e) => handleChange("description", e.target.value)} placeholder="Tell people what this event is about..." rows={4} className="mt-2" />
+        </div>
+
+        <div>
+          <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Program / Series</Label>
+          <Input value={form.program} onChange={(e) => handleChange("program", e.target.value)} placeholder="e.g. RootsCamp" className="mt-2" />
+          <p className="text-xs text-black/50 mt-1">Optional. Events given the same program name are collected on one page.</p>
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

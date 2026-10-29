@@ -4,7 +4,8 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download, Trash2, Plus } from "lucide-react";
+import { MapPin, Clock, Calendar, Video, ExternalLink, ArrowLeft, Ticket, CheckCircle2, Download, Trash2, Plus, Layers } from "lucide-react";
+import { programUrl } from "@/lib/program";
 
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -231,6 +232,16 @@ export default function EventDetail() {
           )}
           Hosted by {hostOrg.org_name}
         </Link>
+      )}
+      {event.program && (
+        <div className="mt-2">
+          <Link
+            to={programUrl(event.program_slug || event.program.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, ""))}
+            className="inline-flex items-center gap-1.5 text-xs font-semibold bg-black/5 hover:bg-[#12ccf7] text-black rounded-full px-3 py-1 transition-colors"
+          >
+            <Layers className="w-3 h-3" /> Part of {event.program} series
+          </Link>
+        </div>
       )}
 
       <div className="flex items-center gap-4 mt-4 flex-wrap">
