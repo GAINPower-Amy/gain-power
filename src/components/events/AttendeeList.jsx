@@ -73,7 +73,7 @@ export default function AttendeeList({ eventId, user, isOrganizer }) {
             value={search}
             onChange={e => setSearch(e.target.value)}
             placeholder="Search by name, email, or confirmation code..."
-            className="w-full pl-8 pr-4 py-2 text-sm border border-black/10 rounded-lg focus:outline-none focus:border-black/30"
+            className="w-full pl-8 pr-4 py-2 text-sm text-black bg-white placeholder:text-black/40 border border-black/10 rounded-lg focus:outline-none focus:border-black/30"
           />
         </div>
       </div>
