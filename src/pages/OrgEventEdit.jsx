@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import moment from "moment";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import { programSlug } from "@/lib/program";
+import ProgramSelect from "@/components/events/ProgramSelect";
 
 const EMPTY_EVENT = { title: "", description: "", start_time: "", end_time: "", event_type: "in_person", location: "", virtual_link: "", registration_url: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", capacity: "", program: "" };
 
@@ -140,11 +141,7 @@ export default function OrgEventEdit() {
         <div className="border border-black/10 rounded-xl p-5 mb-8 space-y-4">
           <div><Label>Title *</Label><Input value={form.title} onChange={(e) => setForm({ ...form, title: e.target.value })} className="mt-1 rounded-lg" /></div>
           <div><Label>Description</Label><Textarea value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} rows={4} className="mt-1 rounded-lg" /></div>
-          <div>
-            <Label>Program / Series <span className="text-black/30 font-normal">(optional)</span></Label>
-            <Input value={form.program} onChange={(e) => setForm({ ...form, program: e.target.value })} placeholder="e.g. RootsCamp" className="mt-1 rounded-lg" />
-            <p className="text-xs text-black/40 mt-1">Events given the same program name are collected on one page.</p>
-          </div>
+          <ProgramSelect value={form.program} onChange={(v) => setForm({ ...form, program: v })} label="Program / Series (optional)" />
           <div className="grid grid-cols-2 gap-4">
             <div><Label>Start *</Label><Input type="datetime-local" value={form.start_time} onChange={(e) => setForm({ ...form, start_time: e.target.value })} className="mt-1 rounded-lg bg-white text-black" /></div>
             <div><Label>End</Label><Input type="datetime-local" value={form.end_time} onChange={(e) => setForm({ ...form, end_time: e.target.value })} className="mt-1 rounded-lg bg-white text-black" /></div>

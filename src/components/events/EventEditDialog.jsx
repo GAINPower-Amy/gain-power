@@ -11,6 +11,7 @@ import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/u
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import ImageUploadField from "@/components/shared/ImageUploadField";
+import ProgramSelect from "@/components/events/ProgramSelect";
 import { programSlug } from "@/lib/program";
 
 const toLocalInput = (value) => (value ? moment(value).format("YYYY-MM-DDTHH:mm") : "");
@@ -104,10 +105,7 @@ export default function EventEditDialog({ event, open, onOpenChange, onSaved, ca
             <Textarea value={form.description} onChange={(e) => set("description", e.target.value)} rows={4} className="mt-1 bg-white text-black" />
           </div>
 
-          <div>
-            <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Program / Series</Label>
-            <Input value={form.program} onChange={(e) => set("program", e.target.value)} placeholder="e.g. RootsCamp" className="mt-1 bg-white text-black" />
-          </div>
+          <ProgramSelect value={form.program} onChange={(v) => set("program", v)} />
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>

@@ -12,6 +12,7 @@ import { ArrowLeft, CalendarPlus } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import ImageUploadField from "@/components/shared/ImageUploadField";
+import ProgramSelect from "@/components/events/ProgramSelect";
 import { programSlug } from "@/lib/program";
 
 export default function EventCreate() {
@@ -110,11 +111,7 @@ export default function EventCreate() {
           <Textarea value={form.description} onChange={(e) => handleChange("description", e.target.value)} placeholder="Tell people what this event is about..." rows={4} className="mt-2" />
         </div>
 
-        <div>
-          <Label className="text-xs font-semibold uppercase tracking-wider text-black/50">Program / Series</Label>
-          <Input value={form.program} onChange={(e) => handleChange("program", e.target.value)} placeholder="e.g. RootsCamp" className="mt-2" />
-          <p className="text-xs text-black/50 mt-1">Optional. Events given the same program name are collected on one page.</p>
-        </div>
+        <ProgramSelect value={form.program} onChange={(v) => handleChange("program", v)} />
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div>
