@@ -98,7 +98,7 @@ export default function PromotedEventsSection() {
                     )
                   )}
                 </div>
-                <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-black group-hover:text-[#144fd9] transition-colors">
+                <div className="mt-3 inline-flex items-center gap-1 text-xs font-semibold text-white bg-black px-3 py-1.5 rounded-full group-hover:bg-[#144fd9] transition-colors">
                   View details <ArrowRight className="w-3 h-3" />
                 </div>
               </div>
