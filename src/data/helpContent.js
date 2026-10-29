@@ -431,11 +431,6 @@ export const HELP_TOPICS = [
         a: "Use the 'Submit Resource' link (found in your dashboard or via direct URL /SubmitResource). Fill in the details about the resource — title, description, URL, format, and category. Submissions are reviewed by admins.",
       },
       {
-        id: "idea-awards",
-        q: "What are the Powerful IDEA Awards?",
-        a: "The IDEA Awards are GAIN Power's monthly recognition program celebrating outstanding people and organizations across five categories: Creative Communications, Inspirational Orgs, Powerful Programs, Transformational Talent, and Transformative Technology. Members can nominate and vote.",
-      },
-      {
         id: "rootscamp",
         q: "What is RootsCamp?",
         a: "RootsCamp is GAIN Power's signature unconference — an open-space event where participants lead their own sessions on organizing, technology, campaigns, and movement building. Check the Programs section for the next event.",

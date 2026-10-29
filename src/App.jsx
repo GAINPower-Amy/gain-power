@@ -42,11 +42,6 @@ import SubmitArticle from './pages/SubmitArticle';
 import AdminThoughtLeadership from './pages/AdminThoughtLeadership';
 import AdminDirectoryRequests from './pages/AdminDirectoryRequests';
 import AdminPolls from './pages/AdminPolls';
-import Awards from './pages/Awards';
-import AwardNominate from './pages/AwardNominate';
-import AwardVote from './pages/AwardVote';
-import AwardWinners from './pages/AwardWinners';
-import AdminAwards from './pages/AdminAwards';
 import Help from './pages/Help';
 import HelpTopic from './pages/HelpTopic';
 import AdminFeedback from './pages/AdminFeedback';
@@ -390,7 +385,7 @@ const AuthenticatedApp = () => {
       <Route path="/ThoughtLeadership" element={<Navigate to="/thought-leadership" replace />} />
       <Route path="/Home" element={<Navigate to="/" replace />} />
       <Route path="/ConsultantsHub" element={<Navigate to="/democracydirectory/marketplace" replace />} />
-      <Route path="/ProgramIdea" element={<Navigate to="/Awards" replace />} />
+      <Route path="/ProgramIdea" element={<Navigate to="/" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
@@ -457,8 +452,7 @@ const AuthenticatedApp = () => {
         <Route path="/DirectoryBusinesses" element={<DirectoryRedirect to="/democracydirectory/marketplace" />} />
         <Route path="/DirectoryPolitical" element={<DirectoryRedirect to="/democracydirectory/political" />} />
         <Route path="/DirectoryGovernment" element={<DirectoryRedirect to="/democracydirectory" />} />
-        <Route path="/Awards" element={<LayoutWrapper currentPageName="Awards"><Awards /></LayoutWrapper>} />
-        <Route path="/AwardWinners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
+
         <Route path="/Help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
         <Route path="/help" element={<LayoutWrapper currentPageName="Help"><Help /></LayoutWrapper>} />
         <Route path="/Help/:topicId" element={<LayoutWrapper currentPageName="Help"><HelpTopic /></LayoutWrapper>} />
@@ -470,7 +464,7 @@ const AuthenticatedApp = () => {
         <Route path="/careers-explorer" element={<LayoutWrapper currentPageName="CareerExplorer"><CareerExplorer /></LayoutWrapper>} />
         <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
         <Route path="/directory/nonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
-        <Route path="/award-winners" element={<LayoutWrapper currentPageName="AwardWinners"><AwardWinners /></LayoutWrapper>} />
+
         <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
         <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
         <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
@@ -555,21 +549,7 @@ const AuthenticatedApp = () => {
             <AdminOnly><AdminPolls /></AdminOnly>
           </LayoutWrapper>
         } />
-        <Route path="/AwardNominate" element={
-          <LayoutWrapper currentPageName="AwardNominate">
-            <AwardNominate />
-          </LayoutWrapper>
-        } />
-        <Route path="/AwardVote" element={
-          <LayoutWrapper currentPageName="AwardVote">
-            <AwardVote />
-          </LayoutWrapper>
-        } />
-        <Route path="/AdminAwards" element={
-          <LayoutWrapper currentPageName="AdminAwards">
-            <AdminOnly><AdminAwards /></AdminOnly>
-          </LayoutWrapper>
-        } />
+
         <Route path="/MyTickets" element={<Navigate to="/events" replace />} />
         <Route path="/AdminFeedback" element={
           <LayoutWrapper currentPageName="AdminFeedback">
@@ -758,7 +738,7 @@ const AuthenticatedApp = () => {
             <SubmitTestimonial />
           </LayoutWrapper>
         } />
-        <Route path="/WinnersGallery" element={<Navigate to="/award-winners" replace />} />
+
         <Route path="/EventCheckoutSuccess" element={<EventCheckoutSuccess />} />
         <Route path="/OrgEventTickets" element={
           <LayoutWrapper currentPageName="OrgEventTickets">
