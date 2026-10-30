@@ -305,6 +305,14 @@ const AuthenticatedApp = () => {
   const { user, isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
   const location = useLocation();
 
+  // campaignprofessionals.org must never show the GAIN Power home page: its root and
+  // every membership page land on the post-election microsite instead. This holds in
+  // both launch modes, for signed-in visitors included.
+  const micrositePath = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (isMicrositeHost() && MICROSITE_HANDOFF_PATHS.has(micrositePath)) {
+    return <Navigate to={MICROSITE_HOME} replace />;
+  }
+
   // Public launch is closed. Every visitor goes to the existing waitlist;
   // already authenticated admins retain access for site maintenance.
   if (COMING_SOON_MODE) {
@@ -314,8 +322,6 @@ const AuthenticatedApp = () => {
     const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
     // Open without an account: the Talent in Transition section and its program pages.
     const openPath = path === '/talent-in-transition' || path.startsWith('/talent-in-transition/') || path.startsWith('/program/');
-    // On the microsite domain the waitlist does not exist — membership lives on gainpower.org.
-    if (isMicrositeHost() && MICROSITE_HANDOFF_PATHS.has(path)) return <Navigate to={MICROSITE_HOME} replace />;
     const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
     if (signupPath || (!isAdmin && !openPath && path !== '/waitlist')) return <Navigate to={landing} replace />;
   }
