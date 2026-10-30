@@ -157,6 +157,7 @@ import OrgCompare from './pages/OrgCompare';
 import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import Resources from './pages/Resources';
 import Waitlist from './pages/Waitlist';
+import WaitlistDomainGuard from '@/components/waitlist/WaitlistDomainGuard';
 import AdminOrgCompleteness from './pages/AdminOrgCompleteness';
 import AdminCRM from './pages/AdminCRM';
 import Pricing from './pages/Pricing';
@@ -292,12 +293,11 @@ const isComingSoonAllowed = (pathname) => {
     || p.startsWith('/embed');
 };
 
-// campaignprofessionals.org is connected only to serve the post-election microsite.
-// Membership pages (the waitlist above all) belong to gainpower.org, so on that host
-// they hand off to the microsite's own program page.
+// campaignprofessionals.org serves the post-election microsite at its root.
+// Waitlist visits are handled separately by WaitlistDomainGuard and go to gainpower.org.
 const MICROSITE_HOSTS = ['campaignprofessionals.org', 'www.campaignprofessionals.org'];
 const MICROSITE_HOME = '/program/2026-post-election-training-series-in-partnership-with-dnc-arena';
-const MICROSITE_HANDOFF_PATHS = new Set(['/', '/waitlist', '/landing', '/apply', '/join', '/register', '/registration']);
+const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing', '/apply', '/join', '/register', '/registration']);
 const isMicrositeHost = () =>
   typeof window !== 'undefined' && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
@@ -1093,7 +1093,9 @@ function App() {
         <QueryClientProvider client={queryClientInstance}>
           <Router>
             <NavigationTracker />
-            <AuthenticatedApp />
+            <WaitlistDomainGuard>
+              <AuthenticatedApp />
+            </WaitlistDomainGuard>
           </Router>
           <Toaster />
           <SonnerToaster position="top-right" richColors closeButton />
