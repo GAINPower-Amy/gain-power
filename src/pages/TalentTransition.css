@@ -24,6 +24,11 @@
 .tt-header-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 .tt-back-secondary{background:transparent;border:1px solid var(--tt-lime);color:var(--tt-lime)}
 .tt-back-secondary:hover{background:var(--tt-lime);color:#000;border-color:var(--tt-lime)}
+.tt-partner{max-width:1200px;margin:0 auto;padding:0 24px 16px;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap}
+.tt-partner-label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--tt-cyan);white-space:nowrap}
+.tt-partner p{margin:0;font-size:13px;line-height:1.5;color:#c9c9c9}
+.tt-partner a{color:var(--tt-lime);font-weight:700;text-decoration:underline;text-underline-offset:2px}
+.tt-partner a:hover{color:var(--tt-cyan)}
 
 /* Nav */
 .tt-nav{display:flex;background:#111;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--tt-line)}
@@ -217,8 +222,12 @@
 @media(max-width:700px){
  .tt-main{padding:0 20px 40px}
  .tt-header-inner{padding:14px 20px}
- .tt-brand strong{font-size:18px}
- .tt-nav a{padding:13px 4px;font-size:11px}
+ .tt-header-inner{flex-wrap:wrap;gap:12px}
+ .tt-brand{width:100%}
+ .tt-brand strong{font-size:19px}
+ .tt-partner{padding:0 20px 14px}
+ .tt-nav{overflow-x:auto;-webkit-overflow-scrolling:touch}
+ .tt-nav a{flex:0 0 auto;white-space:nowrap;padding:13px 12px;font-size:11px}
  .tt-ticker{gap:12px;font-size:11px}
  .tt-hero{grid-template-columns:1fr;padding:48px 0;gap:36px;min-height:auto}
  .tt-hero h1{font-size:44px}
