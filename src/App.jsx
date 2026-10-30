@@ -373,6 +373,9 @@ const AuthenticatedApp = () => {
       <Route path="/post/:id" element={<LayoutWrapper currentPageName="PostDetail"><PostDetail /></LayoutWrapper>} />
       <Route path="/events" element={<LayoutWrapper currentPageName="Events"><Pages.Events /></LayoutWrapper>} />
       <Route path="/event/:id" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
+      {/* The post-election series lives inside the Talent in Transition experience,
+          which brings its own header, section nav, and footer. */}
+      <Route path="/program/2026-post-election-training-series-in-partnership-with-dnc-arena" element={<ProgramEvents />} />
       <Route path="/program/:slug" element={<LayoutWrapper currentPageName="ProgramEvents"><ProgramEvents /></LayoutWrapper>} />
       <Route path="/:orgSlug/events/:dateStr/:slug" element={<LayoutWrapper currentPageName="EventDetail">{Pages.EventDetail ? <Pages.EventDetail /> : null}</LayoutWrapper>} />
       <Route path="/org/:slug" element={<LayoutWrapper currentPageName="OrgProfile"><Pages.OrgProfile /></LayoutWrapper>} />
