@@ -12,6 +12,8 @@ import PageMeta from "@/components/shared/PageMeta";
 const SERIES_SLUG = "2026-post-election-training-series-in-partnership-with-dnc-arena";
 const SERIES_BLURB =
   "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
+const SERIES_PARTNER_BANNER =
+  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
 
 export default function ProgramEvents() {
   const { slug } = useParams();
@@ -87,9 +89,16 @@ export default function ProgramEvents() {
       </div>
 
       {slug === SERIES_SLUG && (
-        <p className="text-sm sm:text-base text-black/70 leading-relaxed mb-8">
-          {SERIES_BLURB}
-        </p>
+        <>
+          <img
+            src={SERIES_PARTNER_BANNER}
+            alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
+            className="w-full rounded-xl border border-black/10 mb-6"
+          />
+          <p className="text-sm sm:text-base text-black/70 leading-relaxed mb-8">
+            {SERIES_BLURB}
+          </p>
+        </>
       )}
 
       {isLoading ? (
