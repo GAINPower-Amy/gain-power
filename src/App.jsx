@@ -245,6 +245,7 @@ const isPublicRoute = (pathname) => {
   return PUBLIC_PATHS.has(path)
     || path === '/talent-in-transition'
     || path.startsWith('/talent-in-transition/')
+    || path.startsWith('/program/')
     || path.startsWith('/org/')
     || path.startsWith('/profile/')
     || path.startsWith('/user/')
@@ -302,7 +303,9 @@ const AuthenticatedApp = () => {
     const isAdmin = isAuthenticated && user?.role === 'admin';
     const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
-    if (signupPath || (!isAdmin && path !== '/waitlist')) return <Navigate to="/waitlist" replace />;
+    // Open without an account: the Talent in Transition section and its program pages.
+    const openPath = path === '/talent-in-transition' || path.startsWith('/talent-in-transition/') || path.startsWith('/program/');
+    if (signupPath || (!isAdmin && !openPath && path !== '/waitlist')) return <Navigate to="/waitlist" replace />;
   }
 
   // Old gainpower.org (WordPress) links: send them to the matching new page.

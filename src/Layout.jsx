@@ -97,7 +97,7 @@ export default function Layout({ children, currentPageName }) {
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
-    "GetInvolved",
+    "GetInvolved", "ProgramEvents",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).
     "PrivacyPolicy", "TermsOfService", "CookiePolicy", "RecommendationGuidelines"
   ];
