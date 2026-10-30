@@ -6,7 +6,9 @@ import { publicList } from "@/lib/publicContent";
 import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
 import PageMeta from "@/components/shared/PageMeta";
-import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
+import TalentTransitionShell, {
+  PROGRAM_URL,
+} from "@/components/talent/TalentTransitionShell";
 
 // The 2026 Post-Election series carries its own intro copy on both the events
 // page and its program page.
@@ -187,7 +189,19 @@ export default function ProgramEvents() {
   );
 
   if (inSeries) {
-    return <TalentTransitionShell activeSection="events">{body}</TalentTransitionShell>;
+    // Inside gainpower.org, but framed for campaign professionals rather than
+    // as the Talent in Transition resource center.
+    return (
+      <TalentTransitionShell
+        activeSection="events"
+        title="Post-Election Programs"
+        tagline="for Campaign Professionals"
+        homeTo={PROGRAM_URL}
+        footerTitle="Post-Election Programs"
+      >
+        {body}
+      </TalentTransitionShell>
+    );
   }
 
   return <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">{body}</div>;

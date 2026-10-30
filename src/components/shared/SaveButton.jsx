@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { Bookmark } from "lucide-react";
 import { base44 } from "@/api/base44Client";
+import { currentUser, dedupe } from "@/lib/viewerLookup";
 
 export default function SaveButton({ contentType, contentId, title, image, link, meta, className = "" }) {
   const [saved, setSaved] = useState(false);
@@ -8,11 +9,18 @@ export default function SaveButton({ contentType, contentId, title, image, link,
   const [user, setUser] = useState(null);
 
   useEffect(() => {
-    base44.auth.me().then(async (me) => {
+    let active = true;
+    currentUser().then(async (me) => {
+      if (!active || !me) return;
       setUser(me);
-      const existing = await base44.entities.Bookmark.filter({ user_email: me.email, content_id: contentId });
-      if (existing[0]) { setSaved(true); setBookmarkId(existing[0].id); }
+      const existing = await dedupe(`${me.email}:bookmark:${contentId}`, () =>
+        base44.entities.Bookmark.filter({ user_email: me.email, content_id: contentId })
+      );
+      if (!active || !existing[0]) return;
+      setSaved(true);
+      setBookmarkId(existing[0].id);
     }).catch(() => {});
+    return () => { active = false; };
   }, [contentId]);
 
   const toggle = async (e) => {

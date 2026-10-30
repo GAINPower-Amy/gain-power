@@ -20,8 +20,17 @@ const NAV = [
 const join = (section = "") => TT_ROOT + (section ? "/" + section : "");
 
 // Shared chrome (header, section nav, progress bar, footer) for Talent in Transition
-// and the pages that live inside that experience.
-export default function TalentTransitionShell({ children, activeSection }) {
+// and the pages that live inside that experience. The branding props let a page in
+// this set present under its own name (e.g. Post-Election Programs) without
+// duplicating the chrome.
+export default function TalentTransitionShell({
+  children,
+  activeSection,
+  title = "A GAIN Power Resource Center",
+  tagline = "for Talent in Transition",
+  homeTo = TT_ROOT,
+  footerTitle = "Talent in Transition",
+}) {
   return (
     <div className="tt-site">
       <a className="tt-skip" href="#tt-main">
@@ -29,13 +38,13 @@ export default function TalentTransitionShell({ children, activeSection }) {
       </a>
       <header className="tt-header">
         <div className="tt-header-inner">
-          <Link to={TT_ROOT} className="tt-brand">
+          <Link to={homeTo} className="tt-brand">
             <span className="tt-brand-symbol">
               <Sparkles size={22} />
             </span>
             <span>
-              <strong>A GAIN Power Resource Center</strong>
-              <small>for Talent in Transition</small>
+              <strong>{title}</strong>
+              <small>{tagline}</small>
             </span>
           </Link>
           <div className="tt-header-actions">
@@ -88,7 +97,7 @@ export default function TalentTransitionShell({ children, activeSection }) {
       <footer className="tt-footer">
         <div className="tt-footer-inner">
           <div>
-            <strong>Talent in Transition</strong>
+            <strong>{footerTitle}</strong>
             <p>
               Supporting the people who power democracy.
               <br />

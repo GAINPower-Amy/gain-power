@@ -6,6 +6,7 @@ import TimeZoneLabel from "./TimeZoneLabel";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
+import { currentUser, dedupe } from "@/lib/viewerLookup";
 
 // Default host shown for events with no linked Organization.
 const GAIN_POWER_HOST = {
@@ -38,11 +39,18 @@ export default function EventCard({ event, hostOrg }) {
   const eventLink = `/event/${event.slug || event.id}`;
 
   useEffect(() => {
-    base44.auth.me().then(async (me) => {
+    let active = true;
+    currentUser().then(async (me) => {
+      if (!active || !me) return;
       setUser(me);
-      const r = await base44.entities.EventRSVP.filter({ event_id: event.id, user_email: me.email });
-      if (r[0]) { setRsvpStatus(r[0].rsvp_status); setExistingRsvp(r[0]); }
+      const r = await dedupe(`${me.email}:event-rsvp:${event.id}`, () =>
+        base44.entities.EventRSVP.filter({ event_id: event.id, user_email: me.email })
+      );
+      if (!active || !r[0]) return;
+      setRsvpStatus(r[0].rsvp_status);
+      setExistingRsvp(r[0]);
     }).catch(() => {});
+    return () => { active = false; };
   }, [event.id]);
 
   const handleRsvp = async (e) => {
