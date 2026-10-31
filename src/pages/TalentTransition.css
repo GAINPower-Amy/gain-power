@@ -147,6 +147,15 @@
 .tt-photo-strip-img{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(1) contrast(1.12)}
 .tt-photo-strip:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
 
+/* Post-election series: partner logos precede one compact title. */
+.tt-series-header{padding-top:20px;margin-bottom:24px}
+.tt-series-logos{display:block;width:100%;max-width:540px;height:auto;margin:0 auto 20px}
+.tt-series-header .tt-photo-band{margin-bottom:0;padding:0}
+.tt-series-header .tt-photo-band-inner{padding:24px}
+.tt-series-header h1{font-size:clamp(24px,3vw,34px);line-height:1.15}
+.tt-series-header h1 span{display:block}
+.tt-series-header .tt-series-partnership{margin:12px 0 0;color:inherit;font-size:15px;font-weight:600}
+
 /* Intro */
 .tt-intro{padding:60px 0 30px;max-width:830px}
 .tt-lead{font-size:17px;line-height:1.6;margin-top:16px!important;color:#ccc!important}

@@ -9,15 +9,13 @@ import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell, {
   PROGRAM_URL,
 } from "@/components/talent/TalentTransitionShell";
+import PostElectionProgramHeader from "@/components/talent/PostElectionProgramHeader";
 
 // The 2026 Post-Election series carries its own intro copy on both the events
 // page and its program page.
 const SERIES_SLUG = "2026-post-election-training-series-in-partnership-with-dnc-arena";
 const SERIES_BLURB =
   "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
-// Co-branded lockup for the series partners.
-const SERIES_PARTNER_BANNER =
-  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
 // Real campaign photography, screened back behind the series page text.
 // Add more photos here: the first fills the header band, the rest become the strip below.
 const CAMPAIGN_PHOTOS = [
@@ -128,33 +126,15 @@ export default function ProgramEvents() {
   const body = (
     <>
       <PageMeta
-        title={programName}
+        title={inSeries ? "2026 Post-Election Programs for Campaign Professionals" : programName}
         description={`All events in the ${programName} program.`}
       />
-      {inSeries ? (
-        <div className="tt-photo-band">
-          <span
-            className="tt-photo-band-img"
-            style={{ backgroundImage: `url(${CAMPAIGN_PHOTOS[0]})` }}
-            aria-hidden="true"
-          />
-          <div className="tt-photo-band-inner">{intro}</div>
-        </div>
-      ) : (
-        intro
-      )}
+      {inSeries ? <PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]} /> : intro}
 
       {inSeries && (
-        <>
-          <img
-            src={SERIES_PARTNER_BANNER}
-            alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
-            className="w-full rounded-xl border border-white/15 mb-6"
-          />
-          <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
-            {SERIES_BLURB}
-          </p>
-        </>
+        <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
+          {SERIES_BLURB}
+        </p>
       )}
 
       {inSeries && CAMPAIGN_PHOTOS.length > 1 && (
