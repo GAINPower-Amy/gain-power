@@ -1,6 +1,5 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, CalendarDays } from "lucide-react";
 import "@/pages/TalentTransition.css";
 
 export const TT_ROOT = "/talent-in-transition";
@@ -34,14 +33,6 @@ export default function TalentTransitionShell({
         Skip to content
       </a>
       <header className="tt-header">
-        <div className="tt-header-inner">
-          <Link to="/" className="tt-back-quiet">
-            GAIN Power home <ArrowUpRight size={14} />
-          </Link>
-          <Link to="/events" className="tt-back">
-            All GAIN events <CalendarDays size={15} />
-          </Link>
-        </div>
         <nav aria-label="Talent in Transition" className="tt-nav">
           {NAV.map(([slug, label]) => (
             <NavLink
