@@ -14,7 +14,7 @@
 
 /* Header */
 .tt-header{background:#000;border-bottom:1px solid #2a2a2a;position:sticky;top:0;z-index:50}
-.tt-header-inner{max-width:1200px;margin:auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.tt-header-inner{max-width:1200px;margin:auto;padding:10px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .tt-brand{display:flex;gap:14px;align-items:center;color:#fff}
 .tt-brand-logo{display:block;height:30px;width:auto}
 .tt-brand-wordmark{display:block;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:20px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap}

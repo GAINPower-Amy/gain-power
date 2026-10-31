@@ -219,8 +219,6 @@ export default function ProgramEvents() {
     return (
       <TalentTransitionShell
         activeSection="events"
-        title="Post-Election Programs"
-        tagline="In partnership with the DNC & Arena"
         footerTitle="Post-Election Programs"
       >
         {body}

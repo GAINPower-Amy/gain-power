@@ -20,20 +20,13 @@ const NAV = [
 
 const join = (section = "") => TT_ROOT + (section ? "/" + section : "");
 
-// Shared chrome (header, section nav, progress bar, footer) for Talent in Transition
-// and the pages that live inside that experience. The branding props let a page in
-// this set present under its own name (e.g. Post-Election Programs) without
-// duplicating the chrome.
+// Shared chrome (header, section nav, footer) for Talent in Transition and the
+// pages that live inside that experience. The header is a single slim bar so the
+// section nav and the page content carry the page.
 export default function TalentTransitionShell({
   children,
   activeSection,
-  title = "A GAIN Power Resource Center",
-  tagline = "for Talent in Transition",
-  homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
-  showPartnerStrip = true,
-  partnerLogos,
-  partnerLogosAlt = "Program partner logos",
 }) {
   return (
     <div className="tt-site">
@@ -42,47 +35,13 @@ export default function TalentTransitionShell({
       </a>
       <header className="tt-header">
         <div className="tt-header-inner">
-          <Link to={homeTo} className="tt-brand">
-            {partnerLogos ? (
-              <img
-                src={partnerLogos}
-                alt={partnerLogosAlt}
-                className="tt-brand-lockup"
-              />
-            ) : (
-              <span className="tt-brand-wordmark">GAIN POWER</span>
-            )}
-            <span className="tt-brand-text">
-              <strong>{title}</strong>
-              <small>{tagline}</small>
-            </span>
+          <Link to="/" className="tt-back-quiet">
+            GAIN Power home <ArrowUpRight size={14} />
           </Link>
-          <div className="tt-header-actions">
-            <Link to="/" className="tt-back-quiet">
-              GAIN Power home <ArrowUpRight size={14} />
-            </Link>
-            <Link to="/events" className="tt-back">
-              All GAIN events <CalendarDays size={15} />
-            </Link>
-          </div>
+          <Link to="/events" className="tt-back">
+            All GAIN events <CalendarDays size={15} />
+          </Link>
         </div>
-        {showPartnerStrip && (
-          <div className="tt-partner">
-            <span className="tt-partner-label">Now running</span>
-            <p>
-              Our <Link to={PROGRAM_URL}>Post-Election Training Series</Link> in
-              partnership with the{" "}
-              <a href="https://democrats.org" target="_blank" rel="noopener noreferrer">
-                DNC
-              </a>{" "}
-              (democrats.org) and{" "}
-              <a href="https://arena.run" target="_blank" rel="noopener noreferrer">
-                Arena
-              </a>{" "}
-              (arena.run)
-            </p>
-          </div>
-        )}
         <nav aria-label="Talent in Transition" className="tt-nav">
           {NAV.map(([slug, label]) => (
             <NavLink
