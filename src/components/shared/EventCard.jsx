@@ -89,6 +89,11 @@ export default function EventCard({ event, hostOrg }) {
           <h3 className="font-semibold text-sm group-hover:text-[#144fd9] transition-colors line-clamp-1">
             {event.title}
           </h3>
+          {event.description && (
+            <p className="text-xs text-black/55 leading-relaxed line-clamp-2 mt-1">
+              {event.description}
+            </p>
+          )}
           <div className="flex items-center gap-1.5 mt-0.5">
             <img
               src={host.logo || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png"}
