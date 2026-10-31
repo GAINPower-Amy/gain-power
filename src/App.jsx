@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import CRMConsole from '@/components/crm-network/CRMConsole';
 import { Toaster } from "@/components/ui/toaster"
 import { Toaster as SonnerToaster } from "@/components/ui/sonner"
@@ -301,6 +302,14 @@ const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing', '/apply', '/join', '/r
 const isMicrositeHost = () =>
   typeof window !== 'undefined' && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
+// The microsite is not a second address for the platform: a platform page asked
+// for there (jobs, résumé review, advisors, events…) continues on gainpower.org,
+// where that page's own access rules apply.
+const PlatformHandoff = ({ to }) => {
+  useEffect(() => { window.location.replace('https://gainpower.org' + to); }, [to]);
+  return <div className="fixed inset-0 flex items-center justify-center">Loading…</div>;
+};
+
 const AuthenticatedApp = () => {
   const { user, isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
   const location = useLocation();
@@ -323,6 +332,9 @@ const AuthenticatedApp = () => {
     // Open without an account: the Talent in Transition section and its program pages.
     const openPath = path === '/talent-in-transition' || path.startsWith('/talent-in-transition/') || path.startsWith('/program/');
     const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
+    if (isMicrositeHost() && !isAdmin && !openPath && path !== '/waitlist') {
+      return <PlatformHandoff to={location.pathname + (location.search || '')} />;
+    }
     if (signupPath || (!isAdmin && !openPath && path !== '/waitlist')) return <Navigate to={landing} replace />;
   }
 
