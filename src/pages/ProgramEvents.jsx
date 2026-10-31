@@ -237,7 +237,7 @@ export default function ProgramEvents() {
         tagline="for Campaign Professionals"
         homeTo={PROGRAM_URL}
         footerTitle="Post-Election Programs"
-        showPartnerStrip={false}
+        navigationOnly
       >
         {body}
       </TalentTransitionShell>

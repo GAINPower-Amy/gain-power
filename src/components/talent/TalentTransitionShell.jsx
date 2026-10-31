@@ -32,6 +32,7 @@ export default function TalentTransitionShell({
   homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
   showPartnerStrip = true,
+  navigationOnly = false,
 }) {
   return (
     <div className="tt-site">
@@ -39,7 +40,7 @@ export default function TalentTransitionShell({
         Skip to content
       </a>
       <header className="tt-header">
-        <div className="tt-header-inner">
+        {!navigationOnly && <div className="tt-header-inner">
           <Link to={homeTo} className="tt-brand">
             <span className="tt-brand-symbol">
               <Sparkles size={22} />
@@ -57,8 +58,8 @@ export default function TalentTransitionShell({
               GAIN Power home <ArrowUpRight size={15} />
             </Link>
           </div>
-        </div>
-        {showPartnerStrip && (
+        </div>}
+        {showPartnerStrip && !navigationOnly && (
           <div className="tt-partner">
             <span className="tt-partner-label">Now running</span>
             <p>
@@ -90,6 +91,9 @@ export default function TalentTransitionShell({
               {label}
             </NavLink>
           ))}
+          {navigationOnly && (
+            <Link to="/">GAIN Power home</Link>
+          )}
         </nav>
       </header>
       <div className="tt-progress" aria-hidden="true">
