@@ -65,7 +65,7 @@
 .tt-hero{position:relative;display:grid;grid-template-columns:1.3fr 1fr;gap:40px;align-items:center;padding:80px 0;min-height:600px}
 .tt-hero-bg{position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;filter:grayscale(1) contrast(1.15)}
 .tt-hero-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.88))}
-.tt-hero-photo .tt-hero-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/7351db4d7_generated_7a414773.jpg')}
+.tt-hero-photo .tt-hero-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/b38ba2ddb_image.png');background-position:center 40%}
 .tt-hero-copy{position:relative;z-index:1}
 .tt-hero h1{font-size:clamp(40px,7vw,92px);color:#fff;animation:tt-up .8s cubic-bezier(.2,.8,.2,1) both}
 .tt-hero h1 span{color:var(--tt-lime);display:block}
@@ -132,8 +132,8 @@
 .tt-callout{position:relative;padding:80px 0;margin:48px 0}
 .tt-callout-bg{position:absolute;inset:0;z-index:0;background-position:center;background-size:cover;filter:grayscale(1) contrast(1.15)}
 .tt-callout-bg:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.82)}
-.tt-callout-photo-1 .tt-callout-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/a499a3209_generated_81fa4213.jpg')}
-.tt-callout-photo-2 .tt-callout-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/455eb4eee_generated_042382d9.jpg')}
+.tt-callout-photo-1 .tt-callout-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/c33f88f59_image.png')}
+.tt-callout-photo-2 .tt-callout-bg{background-image:url('https://media.base44.com/images/public/698df6f8e4033c78a98bc691/b38ba2ddb_image.png');background-position:center 62%}
 .tt-callout>div,.tt-callout>.tt-button{position:relative;z-index:1}
 .tt-callout>div{max-width:680px}
 .tt-callout p{font-size:18px;max-width:560px;color:#ddd;line-height:1.5}
