@@ -20,7 +20,6 @@ export default function PostElectionProgramHeader({ photo }) {
           <h1 id="post-election-title">
             2026 Post-Election Programs <span>for Campaign Professionals</span>
           </h1>
-          <p className="tt-series-partnership">In partnership with the DNC &amp; Arena</p>
         </div>
       </div>
     </section>
