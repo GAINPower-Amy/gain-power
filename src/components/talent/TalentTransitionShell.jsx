@@ -27,8 +27,8 @@ const join = (section = "") => TT_ROOT + (section ? "/" + section : "");
 export default function TalentTransitionShell({
   children,
   activeSection,
-  title = "Talent in Transition",
-  tagline = "A GAIN Power Resource Center",
+  title = "A GAIN Power Resource Center",
+  tagline = "for Talent in Transition",
   homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
   showPartnerStrip = true,
@@ -70,14 +70,16 @@ export default function TalentTransitionShell({
           <div className="tt-partner">
             <span className="tt-partner-label">Now running</span>
             <p>
-              <Link to={PROGRAM_URL}>Post-Election Training Series</Link> with the{" "}
+              Our <Link to={PROGRAM_URL}>Post-Election Training Series</Link> in
+              partnership with the{" "}
               <a href="https://democrats.org" target="_blank" rel="noopener noreferrer">
                 DNC
               </a>{" "}
-              and{" "}
+              (democrats.org) and{" "}
               <a href="https://arena.run" target="_blank" rel="noopener noreferrer">
                 Arena
-              </a>
+              </a>{" "}
+              (arena.run)
             </p>
           </div>
         )}
