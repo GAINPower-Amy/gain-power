@@ -211,6 +211,8 @@ export default function ProgramEvents() {
     return (
       <TalentTransitionShell
         activeSection="events"
+        title="Post-Election Programs"
+        tagline="In partnership with the DNC & Arena"
         footerTitle="Post-Election Programs"
         partnerLogos={PARTNER_LOGOS}
         partnerLogosAlt="DNC, Arena, and GAIN Power logos"

@@ -19,7 +19,7 @@
 .tt-brand-logo{display:block;height:30px;width:auto}
 .tt-brand-wordmark{display:block;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:20px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .tt-brand-lockup{display:block;height:38px;width:auto;background:#fff;padding:4px 10px}
-.tt-brand-text{border-left:1px solid #333;padding-left:14px}
+.tt-brand-text{display:flex;flex-direction:column;justify-content:center}
 .tt-brand strong{display:block;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:20px;line-height:1;text-transform:uppercase;letter-spacing:.02em}
 .tt-brand small{display:block;margin-top:4px;font-size:10px;color:var(--tt-lime);text-transform:uppercase;letter-spacing:.14em}
 .tt-back{display:inline-flex;gap:6px;align-items:center;background:var(--tt-lime);color:#000;padding:9px 16px;font-weight:700;font-size:12px;text-transform:uppercase;letter-spacing:.06em;white-space:nowrap;transition:background .2s}

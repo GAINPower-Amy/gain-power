@@ -62,7 +62,7 @@ export default function TalentTransitionShell({
               GAIN Power home <ArrowUpRight size={14} />
             </Link>
             <Link to="/events" className="tt-back">
-              Events <CalendarDays size={15} />
+              All GAIN events <CalendarDays size={15} />
             </Link>
           </div>
         </div>
