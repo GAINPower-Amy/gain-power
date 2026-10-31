@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-10-28T02:50:17.337Z",
+  "generated_at": "2026-10-31T16:44:07.461Z",
   "mode": "changed",
-  "scanned_files": 2,
+  "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
-    "MEDIUM": 2,
+    "HIGH": 2,
+    "MEDIUM": 0,
     "LOW": 0
   },
   "findings": [
     {
-      "severity": "MEDIUM",
-      "file": "src/pages/Register.jsx",
-      "line": 52,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
+      "severity": "HIGH",
+      "file": "src/components/crm-network/CRMConsole.jsx",
+      "line": 51,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
     },
     {
-      "severity": "MEDIUM",
-      "file": "src/pages/Register.jsx",
-      "line": 138,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
+      "severity": "HIGH",
+      "file": "src/components/crm-network/CRMConsole.jsx",
+      "line": 80,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
     }
   ]
 }
