@@ -27,8 +27,8 @@ const join = (section = "") => TT_ROOT + (section ? "/" + section : "");
 export default function TalentTransitionShell({
   children,
   activeSection,
-  title = "A GAIN Power Resource Center",
-  tagline = "for Talent in Transition",
+  title = "Talent in Transition",
+  tagline = "A GAIN Power Resource Center",
   homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
   showPartnerStrip = true,
@@ -52,17 +52,17 @@ export default function TalentTransitionShell({
             ) : (
               <span className="tt-brand-wordmark">GAIN POWER</span>
             )}
-            <span>
+            <span className="tt-brand-text">
               <strong>{title}</strong>
               <small>{tagline}</small>
             </span>
           </Link>
           <div className="tt-header-actions">
+            <Link to="/" className="tt-back-quiet">
+              GAIN Power home <ArrowUpRight size={14} />
+            </Link>
             <Link to="/events" className="tt-back">
               Events <CalendarDays size={15} />
-            </Link>
-            <Link to="/" className="tt-back tt-back-secondary">
-              GAIN Power home <ArrowUpRight size={15} />
             </Link>
           </div>
         </div>
@@ -70,16 +70,14 @@ export default function TalentTransitionShell({
           <div className="tt-partner">
             <span className="tt-partner-label">Now running</span>
             <p>
-              Our <Link to={PROGRAM_URL}>Post-Election Training Series</Link> in
-              partnership with the{" "}
+              <Link to={PROGRAM_URL}>Post-Election Training Series</Link> with the{" "}
               <a href="https://democrats.org" target="_blank" rel="noopener noreferrer">
                 DNC
               </a>{" "}
-              (democrats.org) and{" "}
+              and{" "}
               <a href="https://arena.run" target="_blank" rel="noopener noreferrer">
                 Arena
-              </a>{" "}
-              (arena.run)
+              </a>
             </p>
           </div>
         )}
@@ -100,9 +98,6 @@ export default function TalentTransitionShell({
           ))}
         </nav>
       </header>
-      <div className="tt-progress" aria-hidden="true">
-        <span />
-      </div>
       <main id="tt-main" className="tt-main">
         {children}
       </main>
