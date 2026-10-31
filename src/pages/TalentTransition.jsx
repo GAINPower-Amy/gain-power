@@ -13,7 +13,13 @@ import "./TalentTransition.css";
 const ROOT = "/talent-in-transition";
 // Free, public 14-part training series — open to everyone, no login required.
 const PROGRAM_URL = "/program/2026-post-election-training-series-in-partnership-with-dnc-arena";
-const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", community: "You belong in this community", "task-force": "Help the people who power democracy", resources: "Explore the resource library", plan: "A plan for the transition" };
+const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", partners: "Partner programs", community: "You belong in this community", "task-force": "Help the people who power democracy", resources: "Explore the resource library", plan: "A plan for the transition" };
+// Partner-run programs. Each card sends the visitor to the partner's own site.
+const PARTNERS = [
+  ["Mind the Movement", "https://mindthemovement.org/", HeartPulse, "Free and low-cost mental health care, peer support groups, and resources for campaign staff, organizers, and other democracy workers."],
+  ["Arena · Job Search Accelerator", "https://arena.run/job-search", Briefcase, "Career support after the midterms: networking events, résumé workshops, coaching, job search tools, and a virtual careers fair."],
+  ["DNC · Post-Election Training", "https://platform.winnable.app/events/2026-post-election-training-i0c8fg70", CalendarDays, "Register for the DNC's free post-election training sessions, offered in partnership with Arena and GAIN Power."],
+];
 const NEEDS = ["Health coverage", "Unemployment / practical support", "Résumé / interviews", "Job opportunities", "Career fairs", "Networking / mentorship", "Professional development", "Rest / wellbeing"];
 const CONTRIBUTIONS = ["Resource review", "Career coaching / mentoring", "Employer / recruiter", "State / community connector", "Session hosting", "Participant perspective"];
 const join = (section = "") => ROOT + (section ? "/" + section : "");
@@ -108,6 +114,11 @@ function Sessions() {
  <section className="tt-section"><p className="tt-eyebrow">Program priorities · dates to be announced</p><div className="tt-grid tt-grid-three">{plans.map(([title,description])=><section className="tt-card" key={title}><h3>{title}</h3><p>{description}</p><span className="tt-tag">In planning</span></section>)}</div></section>
  <section className="tt-section"><h2>Recordings & takeaways</h2>{recordings.length?<div className="tt-grid tt-grid-three">{recordings.map(e=><ResourceCard key={e.id} title={e.title} provider="Event recording" description="Watch the published recording at your own pace." url={e.recording_video_url}/>)}</div>:<p>Recordings and written resources will appear here when available.</p>}<div className="tt-actions"><Action to="/events" secondary>All GAIN Power events</Action><Action to="/ProgramCareerFairs" secondary>Career fair information</Action></div></section></>;
 }
+function Partners() {
+ return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
+ <div className="tt-grid tt-grid-three">{PARTNERS.map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
+ </>;
+}
 function InterestForm({ helping = false }) {
  const { user, isAuthenticated, isLoadingAuth, gainAccount } = useAuth();
  const profile = gainAccount?.profile;
@@ -153,7 +164,7 @@ function Plan() {return <><Intro title={SECTION_TITLES.plan}>A proposed support 
 export default function TalentTransition() {
  const { section }=useParams();const location=useLocation();
  useEffect(()=>{window.scrollTo(0,0);},[location.pathname]);
- const pages={essentials:Essentials,states:StateResources,careers:Careers,events:Sessions,community:Community,"task-force":TaskForce,resources:Library,plan:Plan};
+ const pages={essentials:Essentials,states:StateResources,careers:Careers,events:Sessions,partners:Partners,community:Community,"task-force":TaskForce,resources:Library,plan:Plan};
  const Page=section?pages[section]:Home;
  return <>
   <PageMeta title={section?SECTION_TITLES[section]||"Talent in Transition":"Talent in Transition"} description="Post-election resources, state benefits guidance, career opportunities, professional networking, and support for the people who power democracy."/>
