@@ -130,6 +130,14 @@ export default function ProgramEvents() {
       {inSeries ? <PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]} /> : intro}
 
       {inSeries && (
+        <img
+          src={PARTNER_LOGOS}
+          alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
+          className="w-full rounded-xl border border-white/15 mb-6"
+        />
+      )}
+
+      {inSeries && (
         <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
           {SERIES_BLURB}
         </p>
@@ -214,8 +222,6 @@ export default function ProgramEvents() {
         title="Post-Election Programs"
         tagline="In partnership with the DNC & Arena"
         footerTitle="Post-Election Programs"
-        partnerLogos={PARTNER_LOGOS}
-        partnerLogosAlt="DNC, Arena, and GAIN Power logos"
       >
         {body}
       </TalentTransitionShell>
