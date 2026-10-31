@@ -12,7 +12,7 @@ const NAV = [
   ["essentials", "Practical help"],
   ["states", "State resources"],
   ["careers", "Careers"],
-  ["events", "Sessions & fairs"],
+  ["events", "Events"],
   ["partners", "Partner programs"],
   ["community", "Community"],
   ["task-force", "Help others"],
