@@ -82,6 +82,8 @@
 .tt-panel-card h2{font-size:32px;line-height:1.05;margin-bottom:12px}
 .tt-panel-card p{margin:0 0 14px;font-size:15px;line-height:1.5;font-weight:600;color:#000}
 .tt-panel-signature{display:block;border-top:2px solid #000;padding-top:10px;margin-top:6px;font-style:normal;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:.14em;color:#000}
+.tt-panel-graphic-link{display:block;width:100%;max-width:360px;animation:tt-up .9s .5s cubic-bezier(.2,.8,.2,1) both}
+.tt-panel-graphic{display:block;width:100%;height:auto;box-shadow:10px 10px 0 var(--tt-lime)}
 
 /* Sections */
 .tt-section{margin:64px 0}
