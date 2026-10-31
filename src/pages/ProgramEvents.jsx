@@ -6,9 +6,7 @@ import { publicList } from "@/lib/publicContent";
 import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
 import PageMeta from "@/components/shared/PageMeta";
-import TalentTransitionShell, {
-  PROGRAM_URL,
-} from "@/components/talent/TalentTransitionShell";
+import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import PostElectionProgramHeader from "@/components/talent/PostElectionProgramHeader";
 
 // The 2026 Post-Election series carries its own intro copy on both the events
@@ -213,11 +211,7 @@ export default function ProgramEvents() {
     return (
       <TalentTransitionShell
         activeSection="events"
-        title="Post-Election Programs"
-        tagline="for Campaign Professionals"
-        homeTo={PROGRAM_URL}
         footerTitle="Post-Election Programs"
-        navigationOnly
       >
         {body}
       </TalentTransitionShell>
