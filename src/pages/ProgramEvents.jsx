@@ -101,16 +101,12 @@ export default function ProgramEvents() {
         <ArrowLeft className="w-4 h-4" /> All events
       </Link>
 
-      <div className="flex items-start gap-3 mb-8">
-        <div className="w-11 h-11 rounded-xl bg-[#12ccf7] border-2 border-black flex items-center justify-center shrink-0">
-          <Layers className="w-5 h-5 text-black" />
-        </div>
+      {/* The series page sits under the Post-Election Programs header, so it only
+          needs a compact title instead of a second giant program headline. */}
+      {inSeries ? (
         <div>
-          <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${tone.faint}`}>
-            Program
-          </p>
-          <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight ${tone.heading}`}>
-            {programName}
+          <h1 className={`text-lg sm:text-xl font-bold tracking-tight ${tone.heading}`}>
+            Events
           </h1>
           <p className={`text-sm mt-1 ${tone.muted}`}>
             {isLoading
@@ -118,7 +114,26 @@ export default function ProgramEvents() {
               : `${events.length} event${events.length === 1 ? "" : "s"} in this program`}
           </p>
         </div>
-      </div>
+      ) : (
+        <div className="flex items-start gap-3 mb-8">
+          <div className="w-11 h-11 rounded-xl bg-[#12ccf7] border-2 border-black flex items-center justify-center shrink-0">
+            <Layers className="w-5 h-5 text-black" />
+          </div>
+          <div>
+            <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${tone.faint}`}>
+              Program
+            </p>
+            <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight ${tone.heading}`}>
+              {programName}
+            </h1>
+            <p className={`text-sm mt-1 ${tone.muted}`}>
+              {isLoading
+                ? "Loading events…"
+                : `${events.length} event${events.length === 1 ? "" : "s"} in this program`}
+            </p>
+          </div>
+        </div>
+      )}
     </>
   );
 
@@ -154,13 +169,17 @@ export default function ProgramEvents() {
         </>
       )}
 
-      {inSeries && CAMPAIGN_PHOTOS[1] && (
-        <div className="tt-photo-strip">
-          <span
-            className="tt-photo-strip-img"
-            style={{ backgroundImage: `url(${CAMPAIGN_PHOTOS[1]})` }}
-            aria-hidden="true"
-          />
+      {inSeries && CAMPAIGN_PHOTOS.length > 1 && (
+        <div className="tt-photo-strips">
+          {CAMPAIGN_PHOTOS.slice(1).map((photo) => (
+            <div className="tt-photo-strip" key={photo}>
+              <span
+                className="tt-photo-strip-img"
+                style={{ backgroundImage: `url(${photo})` }}
+                aria-hidden="true"
+              />
+            </div>
+          ))}
         </div>
       )}
 
