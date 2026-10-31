@@ -3,9 +3,6 @@ import { Link, NavLink } from "react-router-dom";
 import { ArrowUpRight, CalendarDays } from "lucide-react";
 import "@/pages/TalentTransition.css";
 
-const GAIN_LOGO =
-  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png";
-
 export const TT_ROOT = "/talent-in-transition";
 export const PROGRAM_URL =
   "/program/2026-post-election-training-series-in-partnership-with-dnc-arena";
@@ -53,7 +50,7 @@ export default function TalentTransitionShell({
                 className="tt-brand-lockup"
               />
             ) : (
-              <img src={GAIN_LOGO} alt="GAIN Power" className="tt-brand-logo" />
+              <span className="tt-brand-wordmark">GAIN POWER</span>
             )}
             <span>
               <strong>{title}</strong>

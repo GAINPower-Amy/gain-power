@@ -17,6 +17,7 @@
 .tt-header-inner{max-width:1200px;margin:auto;padding:18px 24px;display:flex;align-items:center;justify-content:space-between;gap:20px}
 .tt-brand{display:flex;gap:12px;align-items:center;color:#fff}
 .tt-brand-logo{display:block;height:30px;width:auto}
+.tt-brand-wordmark{display:block;font-family:Anton,Impact,"Arial Narrow",sans-serif;font-size:26px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:#fff;white-space:nowrap}
 .tt-brand-lockup{display:block;height:44px;width:auto;background:#fff;padding:5px 12px}
 .tt-brand strong{display:block;font-size:24px;line-height:1.1}
 .tt-brand small{font-size:11px;color:var(--tt-lime);text-transform:uppercase;letter-spacing:.14em}
