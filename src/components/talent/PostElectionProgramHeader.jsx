@@ -16,10 +16,12 @@ export default function PostElectionProgramHeader({ photo }) {
           alt="DNC, Arena, and GAIN Power logos"
           className="tt-series-logos"
         />
-        <h1 id="post-election-title">
-          2026 Post-Election Programs <span>for Campaign Professionals</span>
-        </h1>
-        <p className="tt-series-partnership">In partnership with the DNC &amp; Arena</p>
+        <div className="tt-series-hero-copy">
+          <h1 id="post-election-title">
+            2026 Post-Election Programs <span>for Campaign Professionals</span>
+          </h1>
+          <p className="tt-series-partnership">In partnership with the DNC &amp; Arena</p>
+        </div>
       </div>
     </section>
   );
