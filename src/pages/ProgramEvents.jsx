@@ -17,6 +17,11 @@ const SERIES_BLURB =
   "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
 const SERIES_PARTNER_BANNER =
   "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
+// Campaign photography, screened back behind the series page text.
+const CAMPAIGN_PHOTO_FIELD =
+  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/c489cc718_generated_image.png";
+const CAMPAIGN_PHOTO_OFFICE =
+  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/8b0815236_generated_image.png";
 
 export default function ProgramEvents() {
   const { slug: slugParam } = useParams();
@@ -87,12 +92,8 @@ export default function ProgramEvents() {
     };
   }, [events, slug]);
 
-  const body = (
+  const intro = (
     <>
-      <PageMeta
-        title={programName}
-        description={`All events in the ${programName} program.`}
-      />
       <Link
         to="/events"
         className={`inline-flex items-center gap-1.5 text-sm mb-6 ${tone.back}`}
@@ -118,6 +119,25 @@ export default function ProgramEvents() {
           </p>
         </div>
       </div>
+    </>
+  );
+
+  const body = (
+    <>
+      <PageMeta
+        title={programName}
+        description={`All events in the ${programName} program.`}
+      />
+      {inSeries ? (
+        <div
+          className="tt-photo-band"
+          style={{ backgroundImage: `url(${CAMPAIGN_PHOTO_FIELD})` }}
+        >
+          {intro}
+        </div>
+      ) : (
+        intro
+      )}
 
       {inSeries && (
         <>
@@ -130,6 +150,14 @@ export default function ProgramEvents() {
             {SERIES_BLURB}
           </p>
         </>
+      )}
+
+      {inSeries && (
+        <div
+          className="tt-photo-strip"
+          style={{ backgroundImage: `url(${CAMPAIGN_PHOTO_OFFICE})` }}
+          aria-hidden="true"
+        />
       )}
 
       {isLoading ? (

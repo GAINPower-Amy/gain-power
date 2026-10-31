@@ -136,6 +136,13 @@
 .tt-callout p{font-size:18px;max-width:560px;color:#ddd;line-height:1.5}
 .tt-callout .tt-button{background:var(--tt-lime);color:#000!important;border-color:var(--tt-lime)}
 
+/* Screened-back campaign photography */
+.tt-photo-band{position:relative;overflow:hidden;background-color:#000;background-size:cover;background-position:center;border:2px solid var(--tt-line);padding:30px;margin-bottom:24px}
+.tt-photo-band:before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.74),rgba(0,0,0,.9))}
+.tt-photo-band>*{position:relative;z-index:1}
+.tt-photo-strip{position:relative;overflow:hidden;height:200px;background-color:#000;background-size:cover;background-position:center;border:2px solid var(--tt-line);margin:0 0 32px}
+.tt-photo-strip:before{content:"";position:absolute;inset:0;background:rgba(0,0,0,.6)}
+
 /* Intro */
 .tt-intro{padding:60px 0 30px;max-width:830px}
 .tt-lead{font-size:17px;line-height:1.6;margin-top:16px!important;color:#ccc!important}
@@ -242,6 +249,8 @@
  .tt-intro{padding:36px 0 24px}
  .tt-library-filters{flex-direction:column;gap:12px}
  .tt-library-filters>select{max-width:none}
+ .tt-photo-band{padding:20px}
+ .tt-photo-strip{height:150px}
  .tt-footer{padding:28px 20px}
  .tt-footer-inner{flex-direction:column;gap:18px}
 }
