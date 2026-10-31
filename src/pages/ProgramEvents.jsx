@@ -15,8 +15,6 @@ import TalentTransitionShell, {
 const SERIES_SLUG = "2026-post-election-training-series-in-partnership-with-dnc-arena";
 const SERIES_BLURB =
   "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
-const SERIES_PARTNER_BANNER =
-  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
 // Real campaign photography, screened back behind the series page text.
 // Add more photos here: the first fills the header band, the second becomes the strip below.
 const CAMPAIGN_PHOTOS = [
@@ -157,16 +155,9 @@ export default function ProgramEvents() {
       )}
 
       {inSeries && (
-        <>
-          <img
-            src={SERIES_PARTNER_BANNER}
-            alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
-            className="w-full rounded-xl border border-white/15 mb-6"
-          />
-          <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
-            {SERIES_BLURB}
-          </p>
-        </>
+        <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
+          {SERIES_BLURB}
+        </p>
       )}
 
       {inSeries && CAMPAIGN_PHOTOS.length > 1 && (
