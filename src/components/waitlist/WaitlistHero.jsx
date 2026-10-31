@@ -208,11 +208,11 @@ export default function WaitlistHero() {
             <div className="flex items-center justify-between text-[11px] mb-1">
               <span className="text-white/40 font-medium">Fields marked <span className="text-[#12ccf7]">*</span> are required</span>
             </div>
-            <div className="rounded-lg border border-[#eb00b0]/40 bg-[#eb00b0]/10 px-3 py-2.5 mb-1">
-              <p className="text-[#eb00b0] text-xs font-semibold leading-relaxed">
+            <div className="rounded-lg border border-[#bffa30]/40 bg-[#bffa30]/10 px-3 py-2.5 mb-1">
+              <p className="text-[#bffa30] text-xs font-semibold leading-relaxed">
                 This site is in Beta and under confidential NDA.
               </p>
-              <p className="text-[#eb00b0]/70 text-[11px] leading-relaxed mt-0.5">
+              <p className="text-[#bffa30]/70 text-[11px] leading-relaxed mt-0.5">
                 Some content is AI-generated and may contain mistakes. Do not share or republish anything you see here.
               </p>
             </div>

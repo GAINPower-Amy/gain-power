@@ -369,6 +369,7 @@ const AuthenticatedApp = () => {
       {!location.pathname.startsWith('/embed')
         && !location.pathname.startsWith('/talent-in-transition')
         && !location.pathname.startsWith('/program/')
+        && !location.pathname.startsWith('/waitlist')
         && <DisclaimerBanners />}
       <Routes>
       <Route path="/registration" element={<Navigate to="/waitlist" replace />} />
