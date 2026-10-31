@@ -325,17 +325,27 @@ const AuthenticatedApp = () => {
   // Public launch is closed. Every visitor goes to the existing waitlist;
   // already authenticated admins retain access for site maintenance.
   if (COMING_SOON_MODE) {
-    if (isLoadingAuth) return <div className="fixed inset-0 flex items-center justify-center">Loading…</div>;
-    const isAdmin = isAuthenticated && user?.role === 'admin';
     const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
     // Open without an account: the Talent in Transition section and its program pages.
+    // These render immediately and never wait on the session lookup — a visitor must
+    // never meet a blank screen because an auth check is slow or there is no account.
     const openPath = path === '/talent-in-transition' || path.startsWith('/talent-in-transition/') || path.startsWith('/program/');
-    const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
-    if (isMicrositeHost() && !isAdmin && !openPath && path !== '/waitlist') {
-      return <PlatformHandoff to={location.pathname + (location.search || '')} />;
+    if (!openPath) {
+      if (isLoadingAuth) {
+        return (
+          <div className="fixed inset-0 flex items-center justify-center">
+            <div className="w-8 h-8 border-4 border-slate-200 border-t-slate-800 rounded-full animate-spin" />
+          </div>
+        );
+      }
+      const isAdmin = isAuthenticated && user?.role === 'admin';
+      const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
+      if (isMicrositeHost() && !isAdmin && path !== '/waitlist') {
+        return <PlatformHandoff to={location.pathname + (location.search || '')} />;
+      }
+      if (signupPath || (!isAdmin && path !== '/waitlist')) return <Navigate to={landing} replace />;
     }
-    if (signupPath || (!isAdmin && !openPath && path !== '/waitlist')) return <Navigate to={landing} replace />;
   }
 
   // Old gainpower.org (WordPress) links: send them to the matching new page.
