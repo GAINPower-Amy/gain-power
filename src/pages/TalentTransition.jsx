@@ -7,6 +7,9 @@ import { useAuth } from "@/lib/AuthContext";
 import { publicList } from "@/lib/publicContent";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
+import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
+import EventCard from "@/components/shared/EventCard";
+import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_SLUG } from "@/lib/postElectionSeries";
 import { CHECKLIST, OFFICIAL, PROGRAM_PLAN, RESOURCES, SOURCE_REVIEW_DATE, STATES, TASK_FORCE_ROLES } from "@/data/talentTransition";
 import "./TalentTransition.css";
 
@@ -103,14 +106,26 @@ function Careers() {
  <section className="tt-callout tt-callout-photo-2"><div className="tt-callout-bg" aria-hidden="true"/><div><h2>Your next role needs to work for you, too.</h2><p>Consider pay, benefits, stability, geography, caregiving, accessibility, and workplace culture. Temporary work or a pause can be part of a sustainable career.</p></div><Action to={join("community") + "?intent=support"}>Tell us what would help</Action></section></>;
 }
 function Sessions() {
- const { data: events = [], isLoading, isError } = useQuery({queryKey:["talent-transition-events"],queryFn:()=>publicList("Event", {}, "start_time", 100),staleTime:60000});
- const relevant=useMemo(()=>events.filter(e=>/talent in transition|talent transition|career fair|résumé|resume|career clinic|career coaching|post.election|professional networking|interview prep/i.test(e.title || "")).sort((a,b)=>new Date(a.start_time)-new Date(b.start_time)),[events]);
- const upcoming=relevant.filter(e=>new Date(e.end_time || e.start_time).getTime()>=Date.now());
- const recordings=relevant.filter(e=>new Date(e.end_time || e.start_time).getTime()<Date.now() && safeExternal(e.recording_video_url));
+ const { data: events = [], isLoading, isError } = useQuery({queryKey:["talent-transition-series-events",SERIES_SLUG],queryFn:()=>publicList("Event", {program_slug:SERIES_SLUG}, "start_time", 100),staleTime:60000});
+ const { upcoming, past, recordings } = useMemo(() => {
+  const now = Date.now();
+  const sorted = [...events].sort((a,b)=>new Date(a.start_time)-new Date(b.start_time));
+  const finished = sorted.filter(e=>new Date(e.end_time || e.start_time).getTime()<now);
+  return {
+   upcoming: sorted.filter(e=>new Date(e.end_time || e.start_time).getTime()>=now),
+   past: [...finished].reverse(),
+   recordings: finished.filter(e=>safeExternal(e.recording_video_url)),
+  };
+ }, [events]);
  const plans=[["Benefits navigation","Practical sessions on unemployment, health coverage, and where to get qualified help."],["Career clinics","Résumé reviews, interview preparation, career planning, and translating campaign experience."],["Career fairs and networking","Employer conversations, professional connections, and next-step opportunities."]];
- return <><Intro title={SECTION_TITLES.events}>Career fairs, practical sessions, and professional networking belong together. Published dates and registration links appear here as they are confirmed.</Intro>
- <section className="tt-state-banner"><div><CalendarDays size={28}/><div><h2>2026 Post-Election Training Series</h2><p>Free 14-part series with the DNC and Arena. Open to all, no login needed.</p></div></div><Action to={PROGRAM_URL}>View the series</Action></section>
- <section className="tt-section"><h2>Upcoming sessions & fairs</h2>{isLoading?<p role="status">Loading published events…</p>:isError?<div className="tt-empty"><p>We could not load the event list. You can still browse the main events calendar.</p><Action to="/events" secondary>Open the calendar</Action></div>:upcoming.length?<div className="tt-grid tt-grid-three">{upcoming.slice(0,9).map(e=><article className="tt-card" key={e.id}><span className="tt-tag">{e.event_type?.replace("_"," ") || "Event"}</span><h3>{e.title}</h3><p>{new Date(e.start_time).toLocaleString("en-US",{dateStyle:"medium",timeStyle:"short",timeZone:e.timezone || "America/New_York"})} · {e.timezone || "America/New_York"}</p><p>{e.location || "See event details for location"}</p><Action to={"/event/"+e.id} secondary>Event details</Action></article>)}</div>:<div className="tt-empty"><CalendarDays size={36}/><h3>Dates are being organized.</h3><p>No upcoming transition sessions are published yet. Share your interests below so we can shape the program around what you need.</p><Action to={join("community") + "?intent=updates"}>Register interest</Action></div>}</section>
+ return <><PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]}/>
+ <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="tt-logo-band"/>
+ <p className="tt-series-blurb">{SERIES_BLURB}</p>
+ {CAMPAIGN_PHOTOS.length>1&&<div className="tt-photo-strips">{CAMPAIGN_PHOTOS.slice(1).map(photo=><div className="tt-photo-strip" key={photo}><span className="tt-photo-strip-img" style={{backgroundImage:`url(${photo})`}} aria-hidden="true"/></div>)}</div>}
+ {isLoading?<div className="tt-event-loading">{[0,1,2].map(i=><div className="tt-skeleton" key={i}/>)}</div>:isError?<div className="tt-empty"><p>We could not load the event list. You can still browse the main events calendar.</p><Action to="/events" secondary>Open the calendar</Action></div>:!events.length?<div className="tt-empty"><CalendarDays size={36}/><h3>Dates are being organized.</h3><p>No sessions in the series are published yet. Share your interests below so we can shape the program around what you need.</p><Action to={join("community") + "?intent=updates"}>Register interest</Action></div>:<>
+  {!!upcoming.length&&<section className="tt-section"><h2>Upcoming · {upcoming.length}</h2><div className="tt-event-list">{upcoming.map(e=><EventCard key={e.id} event={e}/>)}</div></section>}
+  {!!past.length&&<section className="tt-section"><h2>Past · {past.length}</h2><div className="tt-event-list tt-event-list-past">{past.map(e=><EventCard key={e.id} event={e}/>)}</div></section>}
+ </>}
  <section className="tt-section"><p className="tt-eyebrow">Program priorities · dates to be announced</p><div className="tt-grid tt-grid-three">{plans.map(([title,description])=><section className="tt-card" key={title}><h3>{title}</h3><p>{description}</p><span className="tt-tag">In planning</span></section>)}</div></section>
  <section className="tt-section"><h2>Recordings & takeaways</h2>{recordings.length?<div className="tt-grid tt-grid-three">{recordings.map(e=><ResourceCard key={e.id} title={e.title} provider="Event recording" description="Watch the published recording at your own pace." url={e.recording_video_url}/>)}</div>:<p>Recordings and written resources will appear here when available.</p>}<div className="tt-actions"><Action to="/events" secondary>All GAIN Power events</Action><Action to="/ProgramCareerFairs" secondary>Career fair information</Action></div></section></>;
 }
