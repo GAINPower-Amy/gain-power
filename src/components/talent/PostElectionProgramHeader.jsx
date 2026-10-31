@@ -1,6 +1,9 @@
 import React from "react";
 
-const PARTNER_LOGOS = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
+// The DNC · Arena · GAIN Power lockup. It sits in the page header (above the
+// program title and the event list), never stretched across the hero.
+export const PARTNER_LOGOS =
+  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
 
 export default function PostElectionProgramHeader({ photo }) {
   return (
@@ -11,12 +14,10 @@ export default function PostElectionProgramHeader({ photo }) {
         aria-hidden="true"
       />
       <div className="tt-series-hero-inner">
-        <img
-          src={PARTNER_LOGOS}
-          alt="DNC, Arena, and GAIN Power logos"
-          className="tt-series-logos"
-        />
         <div className="tt-series-hero-copy">
+          <p className="tt-series-partners">
+            In partnership with the DNC &amp; Arena
+          </p>
           <h1 id="post-election-title">
             2026 Post-Election Programs <span>for Campaign Professionals</span>
           </h1>

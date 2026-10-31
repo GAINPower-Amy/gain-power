@@ -7,7 +7,7 @@ import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
-import PostElectionProgramHeader from "@/components/talent/PostElectionProgramHeader";
+import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 
 // The 2026 Post-Election series carries its own intro copy on both the events
 // page and its program page.
@@ -212,6 +212,8 @@ export default function ProgramEvents() {
       <TalentTransitionShell
         activeSection="events"
         footerTitle="Post-Election Programs"
+        partnerLogos={PARTNER_LOGOS}
+        partnerLogosAlt="DNC, Arena, and GAIN Power logos"
       >
         {body}
       </TalentTransitionShell>

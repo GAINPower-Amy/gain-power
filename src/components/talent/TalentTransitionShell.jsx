@@ -1,7 +1,10 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
-import { ArrowUpRight, CalendarDays, Sparkles } from "lucide-react";
+import { ArrowUpRight, CalendarDays } from "lucide-react";
 import "@/pages/TalentTransition.css";
+
+const GAIN_LOGO =
+  "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/c0540f4fb_WhiteOfficial2023GAINPowerLogowide2500x500px.png";
 
 export const TT_ROOT = "/talent-in-transition";
 export const PROGRAM_URL =
@@ -32,6 +35,8 @@ export default function TalentTransitionShell({
   homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
   showPartnerStrip = true,
+  partnerLogos,
+  partnerLogosAlt = "Program partner logos",
 }) {
   return (
     <div className="tt-site">
@@ -41,9 +46,15 @@ export default function TalentTransitionShell({
       <header className="tt-header">
         <div className="tt-header-inner">
           <Link to={homeTo} className="tt-brand">
-            <span className="tt-brand-symbol">
-              <Sparkles size={22} />
-            </span>
+            {partnerLogos ? (
+              <img
+                src={partnerLogos}
+                alt={partnerLogosAlt}
+                className="tt-brand-lockup"
+              />
+            ) : (
+              <img src={GAIN_LOGO} alt="GAIN Power" className="tt-brand-logo" />
+            )}
             <span>
               <strong>{title}</strong>
               <small>{tagline}</small>
