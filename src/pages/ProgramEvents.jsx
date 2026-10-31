@@ -15,8 +15,11 @@ import TalentTransitionShell, {
 const SERIES_SLUG = "2026-post-election-training-series-in-partnership-with-dnc-arena";
 const SERIES_BLURB =
   "GAIN Power, Arena, and the DNC are excited to offer a free 14-part Post-Election training series that aims to connect 2026 campaign staff with new career opportunities. This includes skill-building workshops, job search support, and networking opportunities.";
+// Co-branded lockup for the series partners.
+const SERIES_PARTNER_BANNER =
+  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/44c50ef06_image.png";
 // Real campaign photography, screened back behind the series page text.
-// Add more photos here: the first fills the header band, the second becomes the strip below.
+// Add more photos here: the first fills the header band, the rest become the strip below.
 const CAMPAIGN_PHOTOS = [
   "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/e0fa330a4_image.png",
   "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/c9d307ed1_image.png",
@@ -101,12 +104,16 @@ export default function ProgramEvents() {
         <ArrowLeft className="w-4 h-4" /> All events
       </Link>
 
-      {/* The series page sits under the Post-Election Programs header, so it only
-          needs a compact title instead of a second giant program headline. */}
-      {inSeries ? (
+      <div className="flex items-start gap-3 mb-8">
+        <div className="w-11 h-11 rounded-xl bg-[#12ccf7] border-2 border-black flex items-center justify-center shrink-0">
+          <Layers className="w-5 h-5 text-black" />
+        </div>
         <div>
-          <h1 className={`text-lg sm:text-xl font-bold tracking-tight ${tone.heading}`}>
-            Events
+          <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${tone.faint}`}>
+            Program
+          </p>
+          <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight ${tone.heading}`}>
+            {programName}
           </h1>
           <p className={`text-sm mt-1 ${tone.muted}`}>
             {isLoading
@@ -114,26 +121,7 @@ export default function ProgramEvents() {
               : `${events.length} event${events.length === 1 ? "" : "s"} in this program`}
           </p>
         </div>
-      ) : (
-        <div className="flex items-start gap-3 mb-8">
-          <div className="w-11 h-11 rounded-xl bg-[#12ccf7] border-2 border-black flex items-center justify-center shrink-0">
-            <Layers className="w-5 h-5 text-black" />
-          </div>
-          <div>
-            <p className={`text-[11px] font-bold uppercase tracking-[0.18em] ${tone.faint}`}>
-              Program
-            </p>
-            <h1 className={`text-2xl sm:text-3xl font-bold tracking-tight ${tone.heading}`}>
-              {programName}
-            </h1>
-            <p className={`text-sm mt-1 ${tone.muted}`}>
-              {isLoading
-                ? "Loading events…"
-                : `${events.length} event${events.length === 1 ? "" : "s"} in this program`}
-            </p>
-          </div>
-        </div>
-      )}
+      </div>
     </>
   );
 
@@ -157,9 +145,16 @@ export default function ProgramEvents() {
       )}
 
       {inSeries && (
-        <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
-          {SERIES_BLURB}
-        </p>
+        <>
+          <img
+            src={SERIES_PARTNER_BANNER}
+            alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
+            className="w-full rounded-xl border border-white/15 mb-6"
+          />
+          <p className={`text-sm sm:text-base leading-relaxed mb-8 ${tone.body}`}>
+            {SERIES_BLURB}
+          </p>
+        </>
       )}
 
       {inSeries && CAMPAIGN_PHOTOS.length > 1 && (
@@ -242,6 +237,7 @@ export default function ProgramEvents() {
         tagline="for Campaign Professionals"
         homeTo={PROGRAM_URL}
         footerTitle="Post-Election Programs"
+        showPartnerStrip={false}
       >
         {body}
       </TalentTransitionShell>

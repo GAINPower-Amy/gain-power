@@ -356,7 +356,10 @@ const AuthenticatedApp = () => {
 
   return (
     <>
-      {!location.pathname.startsWith('/embed') && <DisclaimerBanners />}
+      {!location.pathname.startsWith('/embed')
+        && !location.pathname.startsWith('/talent-in-transition')
+        && !location.pathname.startsWith('/program/')
+        && <DisclaimerBanners />}
       <Routes>
       <Route path="/registration" element={<Navigate to="/waitlist" replace />} />
       <Route path="/crm" element={<CRMConsole />} />

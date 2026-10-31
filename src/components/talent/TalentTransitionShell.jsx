@@ -31,6 +31,7 @@ export default function TalentTransitionShell({
   tagline = "for Talent in Transition",
   homeTo = TT_ROOT,
   footerTitle = "Talent in Transition",
+  showPartnerStrip = true,
 }) {
   return (
     <div className="tt-site">
@@ -57,21 +58,23 @@ export default function TalentTransitionShell({
             </Link>
           </div>
         </div>
-        <div className="tt-partner">
-          <span className="tt-partner-label">Now running</span>
-          <p>
-            Our <Link to={PROGRAM_URL}>Post-Election Training Series</Link> in
-            partnership with the{" "}
-            <a href="https://democrats.org" target="_blank" rel="noopener noreferrer">
-              DNC
-            </a>{" "}
-            (democrats.org) and{" "}
-            <a href="https://arena.run" target="_blank" rel="noopener noreferrer">
-              Arena
-            </a>{" "}
-            (arena.run)
-          </p>
-        </div>
+        {showPartnerStrip && (
+          <div className="tt-partner">
+            <span className="tt-partner-label">Now running</span>
+            <p>
+              Our <Link to={PROGRAM_URL}>Post-Election Training Series</Link> in
+              partnership with the{" "}
+              <a href="https://democrats.org" target="_blank" rel="noopener noreferrer">
+                DNC
+              </a>{" "}
+              (democrats.org) and{" "}
+              <a href="https://arena.run" target="_blank" rel="noopener noreferrer">
+                Arena
+              </a>{" "}
+              (arena.run)
+            </p>
+          </div>
+        )}
         <nav aria-label="Talent in Transition" className="tt-nav">
           {NAV.map(([slug, label]) => (
             <NavLink
