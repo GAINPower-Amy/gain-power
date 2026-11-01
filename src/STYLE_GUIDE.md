@@ -85,7 +85,7 @@ On `bg-black` sections:
 - Body text → `text-white/80`
 - Secondary text → `text-white/70`
 - Muted text → `text-white/50`
-- Accents keep their hex values (cyan, lime, pink stay vibrant)
+- Accents keep their hex values. Pink is rare: one element per screen, never buttons, tags, tabs, or gradients (see Site color rules in the design system README)
 - Borders → `border-white/10`
 
 ---
@@ -239,7 +239,7 @@ shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]
 </button>
 ```
 
-#### Pink Accent (Donations, Community)
+#### Pink Accent (rare: one element per screen)
 ```jsx
 <button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs">
   Donate / Join
