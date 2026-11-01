@@ -7,6 +7,7 @@ import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
 import { currentUser, dedupe } from "@/lib/viewerLookup";
+import { eventImage } from "@/lib/eventImage";
 
 // Default host shown for events with no linked Organization.
 const GAIN_POWER_HOST = {
@@ -71,7 +72,7 @@ export default function EventCard({ event, hostOrg }) {
       <Link to={eventLink} className="flex flex-col sm:flex-row">
         <div className="w-full sm:w-48 h-32 sm:h-auto shrink-0 bg-black/5">
           <img 
-            src={event.featured_image || event.share_image || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80&auto=format&fit=crop"} 
+            src={eventImage(event) || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80&auto=format&fit=crop"} 
             alt={event.title} 
             className="w-full h-full object-cover" 
           />

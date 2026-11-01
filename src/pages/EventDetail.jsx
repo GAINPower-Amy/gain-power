@@ -18,6 +18,7 @@ import TimeZoneLabel from "../components/shared/TimeZoneLabel";
 import EventEditDialog from "../components/events/EventEditDialog";
 import { toast } from "sonner";
 import { publicList } from "@/lib/publicContent";
+import { eventImage } from "@/lib/eventImage";
 
 export default function EventDetail() {
   const { id: paramId, slug: paramSlug } = useParams();
@@ -235,10 +236,10 @@ export default function EventDetail() {
         </div>
       )}
 
-      {event.featured_image && (
+      {eventImage(event) && (
         <div className="rounded-2xl overflow-hidden mb-8 bg-black/[0.03] flex justify-center">
           <img
-            src={event.featured_image}
+            src={eventImage(event)}
             alt={event.title}
             className="w-auto max-w-full max-h-[340px] object-contain"
           />

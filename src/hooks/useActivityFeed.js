@@ -1,6 +1,7 @@
 import { useState, useEffect, useMemo, useRef } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { eventImage } from "@/lib/eventImage";
 import { toast } from "sonner";
 
 export const FILTERS = [
@@ -117,10 +118,10 @@ export function useActivityFeed(user) {
       _title: e.title, _body: stripHtml(e.description)?.slice(0, 200),
       // Events keep their photo in featured_image (or the share image); the old
       // cover_image lookup never matched, so real event photos never showed.
-      _org: e.org_name, _avatar: e.featured_image || e.share_image,
+      _org: e.org_name, _avatar: eventImage(e),
       _link: `/event/${e.id}`,
       _priority: followedOrgIds.has(e.org_id) ? 3 : 2,
-      _rich: !!(e.featured_image || e.share_image),
+      _rich: !!eventImage(e),
     }));
 
     // One entry per author, newest first. A member posting twice produced two
