@@ -13,7 +13,7 @@ const WORLD_COLORS = {
   "world-government-and-official-offices": { bar: "bg-[#144FD9]", dot: "bg-[#144FD9]", text: "text-[#144FD9]" },
   "world-the-movement": { bar: "bg-[#22B370]", dot: "bg-[#22B370]", text: "text-[#22B370]" },
   "world-media-and-content": { bar: "bg-[#A755F6]", dot: "bg-[#A755F6]", text: "text-[#A755F6]" },
-  "world-firms-and-agencies": { bar: "bg-[#F720BB]", dot: "bg-[#F720BB]", text: "text-[#F720BB]" },
+  "world-firms-and-agencies": { bar: "bg-[#144fd9]", dot: "bg-[#144fd9]", text: "text-[#144fd9]" },
 };
 
 export default function FindYourLane() {
@@ -129,7 +129,7 @@ export default function FindYourLane() {
               </div>
             </div>
             <div>
-              <h2 className="font-black uppercase text-2xl mb-5" style={{ fontFamily: "Anton, Helvetica, Arial, sans-serif" }}>The <span className="text-[#F720BB]">rhythm</span></h2>
+              <h2 className="font-black uppercase text-2xl mb-5" style={{ fontFamily: "Anton, Helvetica, Arial, sans-serif" }}>The <span className="text-[#144fd9]">rhythm</span></h2>
               <p className="text-sm text-neutral-500 mb-4">Political work keeps political time. Every posting tells you which clock it runs on.</p>
               <div className="space-y-2.5">
                 {fam.employment_rhythm.map(r => (

@@ -277,7 +277,7 @@ export default function MarketplaceCompare() {
   if (comparisonContext.service) backParams.set("service", comparisonContext.service);
 
   return (
-    <div className="min-h-screen bg-[#f7f4ef]">
+    <div className="min-h-screen bg-[#fafafa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <Link to={`/democracydirectory/marketplace?${backParams.toString()}`} className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4" /> Back to Marketplace</Link>
         <div className="mt-5 flex flex-col md:flex-row md:items-end md:justify-between gap-4">
@@ -295,7 +295,7 @@ export default function MarketplaceCompare() {
           <div className="mt-2 flex flex-wrap gap-2">{lenses.map((criterion) => <span key={criterion.label} className="rounded-full bg-white border border-[#d8e3ff] px-3 py-1.5 text-xs font-semibold text-[#123b9f]">{criterion.label}</span>)}</div>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#ded8cf] bg-white shadow-sm">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-black/10 bg-white shadow-sm">
           <table className="w-full min-w-[900px] border-collapse">
             <thead>
               <tr>
@@ -319,7 +319,7 @@ export default function MarketplaceCompare() {
                 })}
               </tr>
             </thead>
-            <tbody>{rows.map(([label, render]) => <tr key={label}><th className="p-4 text-left align-top text-sm font-semibold text-black/55 bg-[#fbf8f3] border-r border-b border-black/5">{label}</th>{items.map(item => <td key={item.id} className="p-4 align-top text-sm text-black/70 border-r last:border-r-0 border-b border-black/5">{render(item)}</td>)}</tr>)}</tbody>
+            <tbody>{rows.map(([label, render]) => <tr key={label}><th className="p-4 text-left align-top text-sm font-semibold text-black/55 bg-[#fafafa] border-r border-b border-black/5">{label}</th>{items.map(item => <td key={item.id} className="p-4 align-top text-sm text-black/70 border-r last:border-r-0 border-b border-black/5">{render(item)}</td>)}</tr>)}</tbody>
           </table>
         </div>
       </div>

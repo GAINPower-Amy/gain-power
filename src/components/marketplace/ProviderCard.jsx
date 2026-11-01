@@ -103,7 +103,7 @@ export default function ProviderCard({
 
   if (compact) {
     return (
-      <article className="bg-white border border-[#ded8cf] rounded-2xl overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
+      <article className="bg-white border border-black/10 rounded-2xl overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
         <div className="h-14 relative overflow-hidden">
           {mode === "organization" && entry.provider.cover_image ? (
             <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />
@@ -121,7 +121,7 @@ export default function ProviderCard({
             <div className="w-11 h-11 rounded-xl bg-white border-2 border-white shadow overflow-hidden flex items-center justify-center shrink-0">
               {meta.image && !logoError ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" onError={() => setLogoError(true)} /> : <span className="text-lg font-black text-slate-400 uppercase">{meta.name?.[0]}</span>}
             </div>
-            {accepting ? <span className="text-[10px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2 py-0.5">Accepting Clients</span> : !confirmed ? <span className="text-[10px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2 py-0.5">GAIN Basic Listing</span> : null}
+            {accepting ? <span className="text-[10px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2 py-0.5">Accepting Clients</span> : !confirmed ? <span className="text-[10px] font-semibold rounded-full bg-[#fafafa] text-black/55 border border-black/10 px-2 py-0.5">GAIN Basic Listing</span> : null}
           </div>
 
           <div className="mt-2.5">
@@ -177,7 +177,7 @@ export default function ProviderCard({
   }
 
   return (
-    <article className="bg-white border border-[#ded8cf] rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
+    <article className="bg-white border border-black/10 rounded-[22px] overflow-hidden flex flex-col hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] transition-all">
       <div className="h-24 relative overflow-hidden">
         {mode === "organization" && entry.provider.cover_image ? (
           <img src={entry.provider.cover_image} alt="" className="w-full h-full object-cover" />
@@ -195,7 +195,7 @@ export default function ProviderCard({
           <div className="w-16 h-16 rounded-2xl bg-white border-[3px] border-white shadow-md overflow-hidden flex items-center justify-center">
             {meta.image && !logoError ? <img src={meta.image} alt={meta.name} className="w-full h-full object-cover" onError={() => setLogoError(true)} /> : <span className="text-2xl font-black text-slate-400 uppercase">{meta.name?.[0]}</span>}
           </div>
-          {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#f4f1eb] text-black/55 border border-[#ded8cf] px-2.5 py-1">GAIN Basic Listing</span> : null}
+          {accepting ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#eef7d5] text-[#35520b] border border-[#dcecb2] px-2.5 py-1">Accepting Clients</span> : !confirmed ? <span className="mb-1 text-[11px] font-semibold rounded-full bg-[#fafafa] text-black/55 border border-black/10 px-2.5 py-1">GAIN Basic Listing</span> : null}
         </div>
 
         <div className="mt-4">
@@ -230,7 +230,7 @@ export default function ProviderCard({
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-black/35 mb-2">Services for hire</p>
           <div className="space-y-3">
             {visibleServices.map((service) => (
-              <div key={service.id} className="border border-black/[0.07] rounded-xl p-3.5 bg-[#fcfbf8]">
+              <div key={service.id} className="border border-black/[0.07] rounded-xl p-3.5 bg-[#fafafa]">
                 <div className="flex items-start justify-between gap-3">
                   <div>
                     <h3 className="text-sm font-semibold">{service.title}</h3>

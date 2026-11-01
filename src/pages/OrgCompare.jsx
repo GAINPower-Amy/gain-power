@@ -201,7 +201,7 @@ export default function OrgCompare() {
   const rows = rowDefs;
 
   return (
-    <div className="min-h-screen bg-[#f7f4ef]">
+    <div className="min-h-screen bg-[#fafafa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <Link to="/democracydirectory/nonprofits" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black">
           <ArrowLeft className="w-4 h-4" /> Back to Directory
@@ -219,7 +219,7 @@ export default function OrgCompare() {
           </p>
         </div>
 
-        <div className="mt-6 overflow-x-auto rounded-2xl border border-[#ded8cf] bg-white shadow-sm">
+        <div className="mt-6 overflow-x-auto rounded-2xl border border-black/10 bg-white shadow-sm">
           <table className="w-full min-w-[900px] border-collapse">
             <thead>
               <tr>
@@ -261,7 +261,7 @@ export default function OrgCompare() {
             <tbody>
               {rows.map((row) => (
                 <tr key={row.label}>
-                  <th className="p-4 text-left align-top text-sm font-semibold text-black/55 bg-[#fbf8f3] border-r border-b border-black/5">
+                  <th className="p-4 text-left align-top text-sm font-semibold text-black/55 bg-[#fafafa] border-r border-b border-black/5">
                     {row.label}
                   </th>
                   {orgs.map((org) => (

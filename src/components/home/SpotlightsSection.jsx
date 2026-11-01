@@ -9,7 +9,7 @@ const TYPE_LABELS = {
   won_a_campaign: { label: "Won a Campaign", color: "#bffa30" },
   used_a_resource: { label: "Used a Resource", color: "#48f1d0" },
   used_a_training: { label: "Used a Training", color: "#000000" },
-  other: { label: "Success Story", color: "#ffaffc" },
+  other: { label: "Success Story", color: "#000000" },
 };
 
 export default function SpotlightsSection() {

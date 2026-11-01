@@ -145,7 +145,7 @@ export default function GettingStarted() {
             <ActionCard icon={Users} title="Meet people" description="Build your professional network and find collaborators, mentors, and peers." to="/People" color="#12ccf7" />
             <ActionCard icon={Briefcase} title="Find jobs" description="Explore opportunities across campaigns, advocacy organizations, firms, and the broader democracy ecosystem." to="/Jobs" color="#bffa30" />
             <ActionCard icon={BookOpen} title="Learn & train" description="Build skills with trainings, resources, thought leadership, and Democracy University content." to="/LearningDashboard" color="#48f1d0" />
-            <ActionCard icon={Calendar} title="Join events" description="Find community events, convenings, trainings, and networking opportunities." to="/Events" color="#ffaffc" />
+            <ActionCard icon={Calendar} title="Join events" description="Find community events, convenings, trainings, and networking opportunities." to="/Events" color="#000000" />
           </div>
 
           <h3 className="font-black mb-4 flex items-center gap-2"><Building2 className="w-5 h-5" /> If you represent an organization</h3>
@@ -153,7 +153,7 @@ export default function GettingStarted() {
             <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#000000" />
             <ActionCard icon={UserPlus} title="Build your team" description="Connect team members and manage organization permissions separately from public staff roles." to="/OrgDashboard" color="#12ccf7" />
             <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="https://careercenter.gainpower.org/" color="#bffa30" />
-            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/democracydirectory/marketplace" color="#ffaffc" />
+            <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/democracydirectory/marketplace" color="#000000" />
           </div>
         </section>
 

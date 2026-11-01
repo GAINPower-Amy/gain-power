@@ -23,9 +23,9 @@ function ShortlistSection({ title, mode, ids, items, onRemove }) {
           const image = item.logo;
           const detailUrl = isOrg ? `/org/${item.slug || item.id}` : `/TechnologyProductDetail?id=${item.id}`;
           return (
-            <article key={item.id} className="rounded-2xl border border-[#ded8cf] bg-white p-5 flex flex-col">
+            <article key={item.id} className="rounded-2xl border border-black/10 bg-white p-5 flex flex-col">
               <div className="flex items-start gap-3">
-                <div className="w-12 h-12 rounded-xl border bg-[#fcfbf8] overflow-hidden flex items-center justify-center shrink-0">{image ? <img src={image} alt="" className="w-full h-full object-cover" /> : isOrg ? <Building2 className="w-5 h-5 text-black/20" /> : <Monitor className="w-5 h-5 text-black/20" />}</div>
+                <div className="w-12 h-12 rounded-xl border bg-[#fafafa] overflow-hidden flex items-center justify-center shrink-0">{image ? <img src={image} alt="" className="w-full h-full object-cover" /> : isOrg ? <Building2 className="w-5 h-5 text-black/20" /> : <Monitor className="w-5 h-5 text-black/20" />}</div>
                 <div className="min-w-0"><h3 className="font-semibold text-lg leading-snug">{name}</h3><p className="mt-1 text-sm text-black/45 line-clamp-2">{isOrg ? item.tagline : item.tagline || item.description}</p></div>
               </div>
               <div className="mt-5 pt-4 border-t border-black/[0.06] flex gap-2">
@@ -82,14 +82,14 @@ export default function MarketplaceShortlist() {
   };
 
   return (
-    <div className="min-h-screen bg-[#f7f4ef]">
+    <div className="min-h-screen bg-[#fafafa]">
       <main className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <Link to="/marketplace" className="inline-flex items-center gap-2 text-sm text-black/45 hover:text-black"><ArrowLeft className="w-4 h-4" /> Marketplace</Link>
         <div className="mt-5 rounded-[28px] bg-slate-950 text-white p-7 md:p-10">
           <div className="flex items-start gap-4"><div className="w-12 h-12 rounded-2xl bg-white/10 flex items-center justify-center"><Bookmark className="w-5 h-5 text-[#bffa30]" /></div><div><p className="text-xs uppercase tracking-[0.16em] text-white/45 font-semibold">Saved for decision-making</p><h1 className="mt-2 text-3xl md:text-5xl font-black tracking-tight">My Marketplace Shortlist</h1><p className="mt-3 text-white/60 max-w-2xl">Save firms and products while you research. Compare the options you select when you are ready.</p></div></div>
         </div>
 
-        {total === 0 ? <div className="mt-8 rounded-2xl border border-[#ded8cf] bg-white py-16 px-6 text-center"><Bookmark className="w-9 h-9 text-black/15 mx-auto" /><h2 className="mt-4 text-xl font-semibold">Your shortlist is empty.</h2><p className="mt-2 text-sm text-black/45">Browse the marketplace and save providers or products you want to evaluate later.</p><Link to="/marketplace"><Button className="mt-5 rounded-full bg-black text-white">Browse Marketplace</Button></Link></div> : <>
+        {total === 0 ? <div className="mt-8 rounded-2xl border border-black/10 bg-white py-16 px-6 text-center"><Bookmark className="w-9 h-9 text-black/15 mx-auto" /><h2 className="mt-4 text-xl font-semibold">Your shortlist is empty.</h2><p className="mt-2 text-sm text-black/45">Browse the marketplace and save providers or products you want to evaluate later.</p><Link to="/marketplace"><Button className="mt-5 rounded-full bg-black text-white">Browse Marketplace</Button></Link></div> : <>
           <ShortlistSection title="Consultants & Firms" mode="organization" ids={orgIds} items={organizations} onRemove={remove} />
           <ShortlistSection title="Technology & Tools" mode="technology_product" ids={techIds} items={products} onRemove={remove} />
         </>}

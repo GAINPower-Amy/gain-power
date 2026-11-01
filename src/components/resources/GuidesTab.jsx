@@ -24,7 +24,7 @@ const CATEGORY_COLORS = {
   fundraising: "bg-[#48f1d0]/10 text-[#1a9a88]",
   field: "bg-orange-50 text-orange-700",
   research: "bg-purple-50 text-purple-700",
-  consulting: "bg-[#ffaffc]/20 text-[#8a008a]",
+  consulting: "bg-[#000000]/20 text-[#8a008a]",
 };
 
 export default function GuidesTab({ guides, isLoading, search }) {

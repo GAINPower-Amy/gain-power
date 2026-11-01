@@ -204,7 +204,7 @@ export default function People() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f7f4ef]">
+    <div className="min-h-screen bg-[#fafafa]">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
         <div className="flex items-start justify-between mb-8 flex-wrap gap-4">
           <div>
@@ -328,13 +328,13 @@ export default function People() {
       {isLoading ? (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {[...Array(6)].map((_, i) => (
-            <div key={i} className="border border-[#ded8cf] rounded-[22px] h-[360px] animate-pulse bg-white" />
+            <div key={i} className="border border-black/10 rounded-[22px] h-[360px] animate-pulse bg-white" />
           ))}
         </div>
       ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-black/30 bg-white rounded-[22px] border border-[#ded8cf]">No members found.</div>
+        <div className="text-center py-20 text-black/30 bg-white rounded-[22px] border border-black/10">No members found.</div>
       ) : viewMode === "map" ? (
-        <div className="bg-white border border-[#ded8cf] rounded-[22px] p-3"><PeopleMap members={filtered} /></div>
+        <div className="bg-white border border-black/10 rounded-[22px] p-3"><PeopleMap members={filtered} /></div>
       ) : (
         <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
           {filtered.map((member) => {
@@ -351,13 +351,13 @@ export default function People() {
             const isAdvisor = member.is_advisor === true && member.advisor_status === "approved";
             return (
               <Link key={member.id} to={getMemberUrl(member)} className="group">
-                <article className="bg-white border border-[#ded8cf] rounded-[22px] p-6 hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] hover:-translate-y-0.5 transition-all duration-200 h-full flex flex-col">
+                <article className="bg-white border border-black/10 rounded-[22px] p-6 hover:shadow-[0_10px_28px_rgba(30,25,20,0.10)] hover:-translate-y-0.5 transition-all duration-200 h-full flex flex-col">
                   <div className="flex items-start gap-4">
                     <div className="relative shrink-0">
                       <div className={`w-20 h-20 rounded-2xl bg-[#eee9e1] overflow-hidden flex items-center justify-center border ${isFounder ? "border-[#bffa30]" : "border-[#e4dfd7]"}`}>
                         {member.headshot ? <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" /> : <span className="text-2xl font-bold text-black/15">{member.full_name?.[0]}</span>}
                       </div>
-                      {isMe && completion !== null && <span className="absolute -bottom-2 -right-2 bg-white border border-[#ded8cf] rounded-full text-[10px] font-semibold px-2 py-1 shadow-sm">{completion}%</span>}
+                      {isMe && completion !== null && <span className="absolute -bottom-2 -right-2 bg-white border border-black/10 rounded-full text-[10px] font-semibold px-2 py-1 shadow-sm">{completion}%</span>}
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 flex-wrap">
@@ -393,8 +393,8 @@ export default function People() {
 
                   <div className="flex flex-wrap gap-2 mt-5">
                     {member.industry && <span className="text-[11px] font-medium bg-[#edf3ff] text-[#144fd9] px-2.5 py-1 rounded-lg">{INDUSTRY_LABELS[member.industry] || member.industry}</span>}
-                    {(member.expertise_tags || []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#f0ede8] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
-                    {(!member.expertise_tags?.length ? member.skills || [] : []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#f0ede8] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
+                    {(member.expertise_tags || []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#fafafa] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
+                    {(!member.expertise_tags?.length ? member.skills || [] : []).slice(0, 3).map((tag) => <span key={tag} className="text-[11px] bg-[#fafafa] text-[#545b61] px-2.5 py-1 rounded-lg">{tag}</span>)}
                   </div>
 
                   <div className="mt-auto pt-5 border-t border-black/[0.06] mt-6 flex items-center justify-between text-xs text-slate-400">

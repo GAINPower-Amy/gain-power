@@ -582,7 +582,7 @@ export default function MemberProfileEdit() {
   if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
 
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 bg-[#f3f2ef] min-h-screen">
+    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 bg-[#fafafa] min-h-screen">
       <Link to={createPageUrl("UserDashboard")} className="inline-flex items-center gap-1.5 text-sm text-black/40 hover:text-black mb-6">
         <ArrowLeft className="w-4 h-4" /> Back
       </Link>

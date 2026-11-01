@@ -215,7 +215,7 @@ export default function Layout({ children, currentPageName }) {
           --accent-pink: #000000;
           --accent-mint: #48f1d0;
           --accent-blue: #144fd9;
-          --accent-lilac: #ffaffc;
+          --accent-lilac: #000000;
           --accent-green: #00bf63;
         }
         body { font-family: 'Poppins', sans-serif; }

@@ -40,11 +40,11 @@ export default function TechnologyProductDetail() {
   if (!product) return <div className="max-w-3xl mx-auto px-4 py-16 text-center"><h1 className="text-2xl font-bold">Product not found.</h1><Link to="/democracydirectory/marketplace?mode=technology_product"><Button className="mt-5 rounded-full">Back to Marketplace</Button></Link></div>;
 
   return (
-    <div className="min-h-screen bg-[#f7f4ef]">
+    <div className="min-h-screen bg-[#fafafa]">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
         <Link to="/democracydirectory/marketplace?mode=technology_product" className="inline-flex items-center gap-2 text-sm text-black/50 hover:text-black"><ArrowLeft className="w-4 h-4"/> Back to Technology</Link>
 
-        <div className="mt-6 bg-white rounded-3xl border border-[#ded8cf] overflow-hidden shadow-sm">
+        <div className="mt-6 bg-white rounded-3xl border border-black/10 overflow-hidden shadow-sm">
           <div className="h-44 bg-slate-900 relative overflow-hidden">
             {product.cover_image ? <img src={product.cover_image} alt="" className="w-full h-full object-cover opacity-70"/> : <div className="w-full h-full bg-gradient-to-br from-slate-900 to-[#144fd9]"/>}
           </div>
@@ -72,7 +72,7 @@ export default function TechnologyProductDetail() {
               </div>
 
               <aside className="space-y-4">
-                <div className="rounded-2xl border border-[#ded8cf] bg-[#fbf8f3] p-5">
+                <div className="rounded-2xl border border-black/10 bg-[#fafafa] p-5">
                   <h3 className="font-bold mb-4">Product details</h3>
                   <dl className="space-y-3 text-sm">
                     <div><dt className="text-black/40">Deployment</dt><dd className="font-medium">{DEPLOYMENT_LABELS[product.deployment_type] || "Not specified"}</dd></div>

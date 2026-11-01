@@ -49,7 +49,7 @@ const HERE_TO_CONFIG = {
   networking: { label: "Network", color: "#bffa30" },
   mentorship: { label: "Career Advice", color: "#48f1d0" },
   learning_training: { label: "Learn & Grow", color: "#144fd9" },
-  local_organizing: { label: "Organize Locally", color: "#ffaffc" },
+  local_organizing: { label: "Organize Locally", color: "#000000" },
   issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
 };
 
@@ -59,7 +59,7 @@ const OPEN_TO_META = {
   collaboration: { label: "Open to collaboration", color: "#144fd9" },
   speaking: { label: "Open to speaking engagements", color: "#000000" },
   training_workshops: { label: "Open to training / workshops", color: "#48f1d0" },
-  career_advice: { label: "Open to sharing career advice", color: "#ffaffc" },
+  career_advice: { label: "Open to sharing career advice", color: "#000000" },
   media_commentary: { label: "Available for media commentary / interviews", color: "#00bf63" },
 };
 
@@ -284,7 +284,7 @@ export default function MemberProfileView() {
   }
 
   return (
-    <div className="min-h-screen bg-[#f3f2ef] pt-8 pb-20 font-sans text-slate-900">
+    <div className="min-h-screen bg-[#fafafa] pt-8 pb-20 font-sans text-slate-900">
       <PageMeta
         title={profile.full_name}
         description={profile.bio ? profile.bio.replace(/[#*>\-`]/g, "").slice(0, 200) : `View ${profile.full_name}'s profile on GAIN Power.`}

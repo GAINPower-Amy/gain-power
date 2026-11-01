@@ -13,7 +13,7 @@ const WORLDS = [
   { slug: "world-government-and-official-offices", name: "Government", color: "#144FD9" },
   { slug: "world-the-movement", name: "Movement", color: "#22B370" },
   { slug: "world-media-and-content", name: "Media & Content", color: "#A755F6" },
-  { slug: "world-firms-and-agencies", name: "Firms & Agencies", color: "#F720BB" },
+  { slug: "world-firms-and-agencies", name: "Firms & Agencies", color: "#144fd9" },
 ];
 
 export default function CareerExplorer() {

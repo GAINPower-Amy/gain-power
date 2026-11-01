@@ -48,7 +48,7 @@ const CHAPTERS = [
   }
 ];
 
-const ACCENTS = ['#12ccf7', '#bffa30', '#000000', '#144fd9', '#48f1d0', '#ffaffc'];
+const ACCENTS = ['#12ccf7', '#bffa30', '#000000', '#144fd9', '#48f1d0', '#000000'];
 
 function Chapter({ chapter, index }) {
   const ref = useRef(null);

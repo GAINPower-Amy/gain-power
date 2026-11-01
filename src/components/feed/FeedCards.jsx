@@ -19,7 +19,7 @@ export const TYPE_META = {
   event: { label: "EVENT", accent: "#000000" },
   post: { label: "COMMUNITY", accent: "#bffa30" },
   org_post: { label: "DISPATCH", accent: "#48f1d0" },
-  member: { label: "NEW VOICE", accent: "#ffaffc" },
+  member: { label: "NEW VOICE", accent: "#000000" },
 };
 
 export function timeAgo(date) {
