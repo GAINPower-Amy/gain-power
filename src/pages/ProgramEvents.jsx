@@ -17,18 +17,18 @@ export default function ProgramEvents() {
   const slug = slugParam || pathname.replace(/^\/program\//, "").split("/")[0];
   const inSeries = slug === SERIES_SLUG;
 
-  // The series lives inside the Talent in Transition experience, which uses its
-  // own dark theme instead of the light site chrome.
+  // The series lives inside the Talent in Transition experience, which brings its
+  // own typography and light palette.
   const tone = inSeries
     ? {
-        faint: "text-white/50",
-        muted: "text-white/60",
-        body: "text-white/75",
-        back: "text-white/50 hover:text-white",
-        dash: "border-white/25",
-        icon: "text-white/25",
-        skeleton: "bg-white/10",
-        heading: "text-white",
+        faint: "text-black/40",
+        muted: "text-black/55",
+        body: "text-black/75",
+        back: "text-black/45 hover:text-black",
+        dash: "border-black/15",
+        icon: "text-black/15",
+        skeleton: "bg-black/5",
+        heading: "text-black",
       }
     : {
         faint: "text-black/40",
@@ -121,7 +121,7 @@ export default function ProgramEvents() {
         <img
           src={PARTNER_LOGOS}
           alt="In partnership: the Democratic National Committee, Arena, and GAIN Power"
-          className="w-full rounded-xl border border-white/15 mb-6"
+          className="w-full rounded-xl border border-black/10 mb-6"
         />
       )}
 
