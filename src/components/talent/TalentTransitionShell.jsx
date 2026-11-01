@@ -33,6 +33,15 @@ export default function TalentTransitionShell({
         Skip to content
       </a>
       <header className="tt-header">
+        <div className="tt-brandbar">
+          <Link to={join("")} className="tt-brandbar-link">
+            <strong className="tt-brandbar-title">Talent in Transition</strong>
+            <span className="tt-brandbar-tagline">
+              Supporting the campaign professionals who power democracy.
+            </span>
+          </Link>
+          <span className="tt-brandbar-program">A program of GAIN Power</span>
+        </div>
         <nav aria-label="Talent in Transition" className="tt-nav">
           {NAV.map(([slug, label]) => (
             <NavLink
@@ -58,7 +67,7 @@ export default function TalentTransitionShell({
           <div>
             <strong>{footerTitle}</strong>
             <p>
-              Supporting the people who power democracy.
+              Supporting the campaign professionals who power democracy.
               <br />
               A program of GAIN Power.
             </p>
