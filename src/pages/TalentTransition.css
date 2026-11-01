@@ -1,5 +1,5 @@
 /* ===== Talent in Transition — Bold activist energy (light theme) ===== */
-.tt-site{--tt-text:#0a0a0a;--tt-cyan:#12ccf7;--tt-lime:#bffa30;--tt-card:#ffffff;--tt-panel:#f6f6f6;--tt-line:#e2e2e2;--tt-mute:#3d3d3d;--tt-mute2:#6b6b6b;--tt-light:#144fd9;--tt-lime-text:#4a6b00;color:var(--tt-text);background:#fff;min-height:100vh;font-family:Poppins,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color-scheme:light}
+.tt-site{--tt-text:#0a0a0a;--tt-cyan:#12ccf7;--tt-lime:#bffa30;--tt-card:#ffffff;--tt-panel:#f6f6f6;--tt-line:#e2e2e2;--tt-mute:#3d3d3d;--tt-mute2:#6b6b6b;--tt-light:#144fd9;--tt-lime-text:#144fd9;color:var(--tt-text);background:#fff;min-height:100vh;font-family:Poppins,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color-scheme:light}
 .tt-site *{box-sizing:border-box}
 .tt-site a{text-decoration:none}
 .tt-site h1,.tt-site h2,.tt-site h3{font-family:'Anton',Impact,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0;color:var(--tt-text)}
@@ -183,7 +183,7 @@
 .tt-step-label>span{background:var(--tt-lime);color:#000;font-weight:800;padding:4px 10px;font-size:14px}
 .tt-checklist-items{display:grid;gap:0}
 .tt-checklist-items label{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #ececec;font-size:15px;line-height:1.4;cursor:pointer;color:#1a1a1a}
-.tt-site input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#8fd400;margin-top:1px}
+.tt-site input[type=checkbox]{width:18px;height:18px;flex-shrink:0;accent-color:#bffa30;margin-top:1px}
 .tt-checked span{text-decoration:line-through;color:#8a8a8a}
 .tt-text-button{display:inline-flex;align-items:center;gap:7px;color:var(--tt-light);font-weight:800;font-size:13px;background:transparent;border:0;padding:6px 0;text-transform:uppercase;letter-spacing:.05em}
 
