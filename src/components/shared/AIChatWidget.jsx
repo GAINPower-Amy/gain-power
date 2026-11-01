@@ -35,7 +35,7 @@ export default function AIChatWidget() {
     setMessages([
       {
         role: "assistant",
-        content: `Hi${user?.full_name ? ` ${user.full_name.split(" ")[0]}` : ""}! 👋 I'm the GAIN Power AI Assistant.\n\nI can help you:\n- **Build your member profile** with compelling copy\n- **Set up your organization listing**\n- **Navigate the platform** — jobs, RFPs, events, directory\n- **Answer any questions** about how GAIN Power works\n\nWhat can I help you with today?`,
+        content: `Hi${user?.full_name ? ` ${user.full_name.split(" ")[0]}` : ""}! 👋 I'm the GAIN Power Assistant.\n\nI can help you:\n- **Build your member profile** with compelling copy\n- **Set up your organization listing**\n- **Navigate the platform** — jobs, RFPs, events, directory\n- **Answer any questions** about how GAIN Power works\n\nWhat can I help you with today?`,
       },
     ]);
 
@@ -70,7 +70,7 @@ export default function AIChatWidget() {
         className={`fixed top-[152px] right-6 z-50 flex items-center gap-2 bg-black text-white px-4 py-3 rounded-full shadow-2xl hover:bg-black/80 transition-all duration-300 ${open ? "opacity-0 pointer-events-none scale-90" : "opacity-100 scale-100"}`}
       >
         <Sparkles className="w-4 h-4 text-[#12ccf7]" />
-        <span className="text-sm font-medium">AI Assistant</span>
+        <span className="text-sm font-medium">GAIN Power Assistant</span>
       </button>
 
       {/* Chat panel */}
