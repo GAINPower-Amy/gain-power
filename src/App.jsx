@@ -280,7 +280,8 @@ const PluralDirectoryRedirect = () => {
 // COMING SOON MODE: visitors who are not signed in only see the waitlist page
 // (plus login/registration and legal pages). Signed-in members and admins see the full site.
 // Set to false at launch.
-const COMING_SOON_MODE = true;
+// TEMP: gate lifted so the public site can be reviewed. Set back to true to close it again.
+const COMING_SOON_MODE = false;
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
