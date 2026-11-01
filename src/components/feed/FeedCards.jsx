@@ -4,15 +4,9 @@ import { MapPin, Clock, ArrowRight } from "lucide-react";
 import { createPageUrl } from "@/utils";
 import MemberAvatar from "@/components/feed/MemberAvatar";
 
-// Default thematic photos when a feed record has no image of its own.
-// Members are not in this list on purpose: a person card shows that person's
-// own icon, never a stock photo of unrelated people.
-export const DEFAULT_PHOTOS = {
-  job: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70",
-  event: "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70",
-  post: "https://images.unsplash.com/photo-1494172961521-33799ddd43a5?auto=format&fit=crop&w=1200&q=70",
-  org_post: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70",
-};
+// Cards carry only a photo that belongs to the record itself. There is no
+// stock or generated photo fallback: a record without its own image gets a
+// solid black plate, so the same borrowed picture never repeats down the feed.
 
 export const TYPE_META = {
   job: { label: "HIRING", accent: "#12ccf7" },
@@ -128,11 +122,11 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
       {item._type === "member" ? (
         <MemberAvatar name={item.full_name} headshot={item._avatar} accent={meta.accent} />
       ) : (
-        (item._avatar || DEFAULT_PHOTOS[item._type]) && (
-          <div className="w-full aspect-[16/10] rounded-xl mb-3 overflow-hidden bg-black/5">
-            <img src={item._avatar || DEFAULT_PHOTOS[item._type]} alt="" className="w-full h-full object-cover object-center" />
-          </div>
-        )
+        <div className="w-full aspect-[16/10] rounded-xl mb-3 overflow-hidden bg-black">
+          {item._avatar && (
+            <img src={item._avatar} alt="" className="w-full h-full object-cover object-center" />
+          )}
+        </div>
       )}
 
       <p className="font-bold text-sm leading-snug mb-1.5 flex-1">{item._title}</p>
