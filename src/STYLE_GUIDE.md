@@ -39,7 +39,7 @@ Both modes use the same color palette, typography, and spacing system — they d
 ```css
 --accent-cyan:   #12ccf7;   /* Primary: links, CTAs, networking */
 --accent-lime:   #bffa30;   /* Learning, growth, career content */
---accent-pink:   #000000;   /* Donations, community, emotional CTAs */
+--accent-pink:   #eb00b0;   /* RARE highlight only: one element per screen, never buttons, labels, or gradients */
 --accent-mint:   #48f1d0;   /* Support, secondary highlights */
 --accent-blue:   #144fd9;   /* Trust, professional services */
 --accent-lilac:  #ffaffc;   /* Soft decoration */
@@ -74,10 +74,10 @@ Both modes use the same color palette, typography, and spacing system — they d
 |---|---|---|
 | Networking & People | `#12ccf7` (Cyan) | Open, approachable |
 | Jobs & Hiring | `#bffa30` (Lime) | Growth, opportunity |
-| Organizations & Services | `#000000` (Pink) | Bold, distinctive |
+| Organizations & Services | `#12ccf7` (Cyan) | Primary, bold, distinctive |
 | Learning & Training | `#00bf63` (Green) | Growth, progress |
 | Trust & Professional | `#144fd9` (Blue) | Authority, reliability |
-| Donations & Community | `#000000` (Pink) | Emotional connection |
+| Donations & Community | `#12ccf7` (Cyan) for CTAs, black for labels | Emotional connection without a loud accent |
 
 ### Dark Section Overrides
 

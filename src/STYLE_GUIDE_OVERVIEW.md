@@ -18,7 +18,7 @@ This document outlines the core styling and design system tokens used throughout
 The platform uses a vibrant set of accent colors to highlight features, programs, and interactive elements:
 - **Cyan:** `#12ccf7`
 - **Lime:** `#bffa30`
-- **Pink:** `#000000`
+- **Pink:** `#eb00b0`
 - **Mint:** `#48f1d0`
 - **Blue:** `#144fd9`
 - **Lilac:** `#ffaffc`
