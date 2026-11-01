@@ -89,7 +89,7 @@ export default function SwipeableJobCard({ job, onSwipe, index, isTop }) {
            )}
            {job.compensation_range && (
              <div className="flex items-center">
-               <span className="px-4 py-2 bg-white text-[#00bf63] rounded-full text-xs font-bold flex items-center gap-2 shadow-sm w-max">
+               <span className="px-4 py-2 bg-white text-[#22b370] rounded-full text-xs font-bold flex items-center gap-2 shadow-sm w-max">
                  <DollarSign className="w-3.5 h-3.5" />
                  <span className="tracking-wide">{job.compensation_range}</span>
                </span>
@@ -111,7 +111,7 @@ export default function SwipeableJobCard({ job, onSwipe, index, isTop }) {
           </button>
           <button 
             onClick={() => handleAction('right')}
-            className="w-16 h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-slate-100 flex items-center justify-center text-[#00bf63] hover:bg-green-50 hover:scale-105 transition-all active:scale-95 z-30"
+            className="w-16 h-16 bg-white rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.12)] border border-slate-100 flex items-center justify-center text-[#22b370] hover:bg-green-50 hover:scale-105 transition-all active:scale-95 z-30"
           >
             <Heart className="w-7 h-7 fill-current" strokeWidth={1} />
           </button>

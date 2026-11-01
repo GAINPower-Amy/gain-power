@@ -21,7 +21,7 @@ const PUBLICATIONS = [
   },
   {
     key: "democracyuniversity", type: "substack", name: "Democracy University",
-    url: "https://democracyuniversity.substack.com", accent: "#00bf63",
+    url: "https://democracyuniversity.substack.com", accent: "#22b370",
     description: "Training, education, and practical know-how for organizers, candidates, and movement builders.",
   },
   {
@@ -139,13 +139,13 @@ export default function Writing() {
     <div className="bg-white min-h-screen">
       <PageMeta title="Writing | GAIN Power" />
       {/* Green top divider */}
-      <div className="h-1 w-full bg-[#00bf63]" />
+      <div className="h-1 w-full bg-[#22b370]" />
 
       <section className="px-6 md:px-20 py-14 md:py-24">
         <div className="max-w-[1600px] mx-auto">
           {/* Hero */}
           <div className="mb-10 md:mb-16">
-            <p className="text-3xl mb-2" style={{ fontFamily: CURSIVE, color: "#00bf63" }}>Writing</p>
+            <p className="text-3xl mb-2" style={{ fontFamily: CURSIVE, color: "#22b370" }}>Writing</p>
             <h1
               className="font-black uppercase text-black leading-[0.95] tracking-tight text-5xl md:text-6xl mb-5"
               style={{ fontFamily: HEADLINE_FONT }}

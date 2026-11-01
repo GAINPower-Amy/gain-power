@@ -50,17 +50,17 @@ const HERE_TO_CONFIG = {
   mentorship: { label: "Career Advice", color: "#48f1d0" },
   learning_training: { label: "Learn & Grow", color: "#144fd9" },
   local_organizing: { label: "Organize Locally", color: "#000000" },
-  issue_collaboration: { label: "Issue Collaboration", color: "#00bf63" },
+  issue_collaboration: { label: "Issue Collaboration", color: "#22b370" },
 };
 
 const OPEN_TO_META = {
-  employment: { label: "Open to employment", color: "#00bf63" },
+  employment: { label: "Open to employment", color: "#22b370" },
   freelance: { label: "Open to freelance work", color: "#12ccf7" },
   collaboration: { label: "Open to collaboration", color: "#144fd9" },
   speaking: { label: "Open to speaking engagements", color: "#000000" },
   training_workshops: { label: "Open to training / workshops", color: "#48f1d0" },
   career_advice: { label: "Open to sharing career advice", color: "#000000" },
-  media_commentary: { label: "Available for media commentary / interviews", color: "#00bf63" },
+  media_commentary: { label: "Available for media commentary / interviews", color: "#22b370" },
 };
 
 export default function MemberProfileView() {
@@ -317,7 +317,7 @@ export default function MemberProfileView() {
                     const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
                     
                     if (isWork) return (
-                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Open to Work</div>
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#22b370] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Open to Work</div>
                     );
                     if (isHiring) return (
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-black text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Hiring</div>
@@ -470,7 +470,7 @@ export default function MemberProfileView() {
 
                 {profile.gained_from_gain_power && (
                   <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm md:col-span-2">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#00bf63] mb-2 flex items-center gap-1.5">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-[#22b370] mb-2 flex items-center gap-1.5">
                       <Zap className="w-3 h-3" /> What I've GAINed here
                     </p>
                     <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gained_from_gain_power}</p>

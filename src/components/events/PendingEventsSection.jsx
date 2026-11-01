@@ -73,7 +73,7 @@ export default function PendingEventsSection() {
               </div>
               {isAdmin && (
                 <div className="flex gap-2 shrink-0">
-                  <Button size="sm" onClick={() => handleApprove(ev.id)} disabled={actionLoading === ev.id} className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white">
+                  <Button size="sm" onClick={() => handleApprove(ev.id)} disabled={actionLoading === ev.id} className="bg-[#22b370] hover:bg-[#22b370]/90 text-white">
                     <Check className="w-4 h-4" /> Approve
                   </Button>
                   <Button size="sm" variant="outline" onClick={() => handleDeny(ev.id)} disabled={actionLoading === ev.id}>

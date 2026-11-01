@@ -75,7 +75,7 @@ const VALUES_LABELS = {
 const isPaidOrg = (org) => org?.membership_plan && org.membership_plan !== "none";
 
 const AVAILABILITY_CONFIG = {
-  accepting_clients: { label: "✦ Accepting New Clients", color: "bg-[#00bf63] text-white" },
+  accepting_clients: { label: "✦ Accepting New Clients", color: "bg-[#22b370] text-white" },
   limited_availability: { label: "◐ Limited Availability", color: "bg-amber-400 text-black" },
   at_capacity: { label: "✕ At Capacity", color: "bg-red-500 text-white" },
 };
@@ -504,7 +504,7 @@ export default function OrgProfile() {
                     </span>
                   )}
                   {org.remote_only && (
-                    <span className="text-xs text-[#00bf63] font-medium">Remote</span>
+                    <span className="text-xs text-[#22b370] font-medium">Remote</span>
                   )}
                 </div>
                 <div className="mt-3">
@@ -653,7 +653,7 @@ export default function OrgProfile() {
             <div className="space-y-8">
               {(recommendations.length > 0 || verifiedRelationships.length > 0) && (
                 <div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8 text-center">
-                  <div className="flex items-center justify-center gap-3 mb-3"><div className="w-16 h-16 rounded-full bg-[#00bf63] text-white flex items-center justify-center"><ThumbsUp className="w-8 h-8" /></div></div>
+                  <div className="flex items-center justify-center gap-3 mb-3"><div className="w-16 h-16 rounded-full bg-[#22b370] text-white flex items-center justify-center"><ThumbsUp className="w-8 h-8" /></div></div>
                   <div className="flex flex-wrap justify-center gap-x-8 gap-y-3">
                     <div><p className="text-3xl font-bold">{recommendations.length}</p><p className="text-sm text-black/55">Member recommendation{recommendations.length !== 1 ? "s" : ""}</p></div>
                     <div><p className="text-3xl font-bold">{verifiedRelationships.length}</p><p className="text-sm text-black/55">Verified engagement{verifiedRelationships.length !== 1 ? "s" : ""}</p></div>
@@ -723,7 +723,7 @@ export default function OrgProfile() {
                     <h3 className="text-base font-semibold mb-3 text-black">Values Alignment</h3>
                     <div className="flex flex-wrap gap-2">
                       {values.map(([key, label]) => (
-                        <Badge key={key} className="bg-[#00bf63]/10 text-[#00bf63] border border-[#00bf63]/20 font-medium text-xs px-3 py-1.5">
+                        <Badge key={key} className="bg-[#22b370]/10 text-[#22b370] border border-[#22b370]/20 font-medium text-xs px-3 py-1.5">
                           {label}
                         </Badge>
                       ))}

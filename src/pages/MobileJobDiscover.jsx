@@ -83,8 +83,8 @@ export default function MobileJobDiscover() {
                <p className="text-[13px] text-[#144fd9] font-black leading-snug">Find what's meant for you.</p>
              </div>
              <div className="flex flex-col items-center">
-               <span className="text-[#00bf63] font-black tracking-widest text-xs mb-1">LIKE</span>
-               <ArrowRight className="w-6 h-6 text-[#00bf63] opacity-50" strokeWidth={3} />
+               <span className="text-[#22b370] font-black tracking-widest text-xs mb-1">LIKE</span>
+               <ArrowRight className="w-6 h-6 text-[#22b370] opacity-50" strokeWidth={3} />
              </div>
           </div>
         )}

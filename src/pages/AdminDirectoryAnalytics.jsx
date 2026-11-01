@@ -253,7 +253,7 @@ export default function AdminDirectoryAnalytics() {
                           style={{
                             width: `${org.completeness}%`,
                             background:
-                              org.completeness >= 70 ? "#00bf63" : org.completeness >= 40 ? "#bffa30" : "#000000",
+                              org.completeness >= 70 ? "#22b370" : org.completeness >= 40 ? "#bffa30" : "#000000",
                           }}
                         />
                       </div>
@@ -282,8 +282,8 @@ export default function AdminDirectoryAnalytics() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
               <div className="md:col-span-1 space-y-3">
-                <div className="rounded-lg bg-[#00bf63]/10 p-4">
-                  <p className="text-2xl font-black text-[#00bf63]">{Math.round(correlation.highAvgViews)}</p>
+                <div className="rounded-lg bg-[#22b370]/10 p-4">
+                  <p className="text-2xl font-black text-[#22b370]">{Math.round(correlation.highAvgViews)}</p>
                   <p className="text-xs text-black/50">Avg views · high completeness (≥50%) · {correlation.highCount} orgs</p>
                 </div>
                 <div className="rounded-lg bg-black/5 p-4">
@@ -331,7 +331,7 @@ export default function AdminDirectoryAnalytics() {
                       />
                       <Scatter data={correlation.points} fill="#144fd9">
                         {correlation.points.map((p, i) => (
-                          <Cell key={i} fill={p.completeness >= 50 ? "#00bf63" : "#000000"} />
+                          <Cell key={i} fill={p.completeness >= 50 ? "#22b370" : "#000000"} />
                         ))}
                       </Scatter>
                     </ScatterChart>

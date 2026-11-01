@@ -1323,7 +1323,7 @@ export default function MemberProfileEdit() {
                   </div>
 
                   <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
-                    <Label className="text-sm font-semibold text-black">What have you <span className="font-black text-[#00bf63] tracking-tight">GAINed</span> from GAIN Power? <span className="text-black/40 font-normal ml-1">(Connections, jobs, insights, skills)</span></Label>
+                    <Label className="text-sm font-semibold text-black">What have you <span className="font-black text-[#22b370] tracking-tight">GAINed</span> from GAIN Power? <span className="text-black/40 font-normal ml-1">(Connections, jobs, insights, skills)</span></Label>
                     <Textarea
                       value={profile.gained_from_gain_power}
                       onChange={(e) => setProfile({ ...profile, gained_from_gain_power: e.target.value })}

@@ -27,7 +27,7 @@ export default function DirectoryOrgCard({ org }) {
           <span className="px-2 py-0.5 bg-black/5 rounded-full">{org.primary_location}</span>
         )}
         {org.is_verified && (
-          <span className="px-2 py-0.5 bg-[#00bf63]/10 text-[#00bf63] rounded-full font-semibold flex items-center gap-1">
+          <span className="px-2 py-0.5 bg-[#22b370]/10 text-[#22b370] rounded-full font-semibold flex items-center gap-1">
             <CheckCircle2 className="w-3 h-3" />Verified
           </span>
         )}

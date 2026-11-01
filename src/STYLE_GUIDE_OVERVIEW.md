@@ -22,7 +22,7 @@ The platform uses a vibrant set of accent colors to highlight features, programs
 - **Mint:** `#48f1d0`
 - **Blue:** `#144fd9`
 - **Lilac:** `#ffaffc`
-- **Green:** `#00bf63`
+- **Green:** `#22b370`
 
 ## Component Styling Conventions
 - **Rounded Corners:** Extensive use of rounded corners (`rounded-xl`, `rounded-2xl`, `rounded-full`) for cards, buttons, and badges.

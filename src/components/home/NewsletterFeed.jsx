@@ -7,7 +7,7 @@ import { format } from "date-fns";
 const NEWSLETTER_META = {
   gainpower: { accent: "#144fd9", label: "GAIN Power" },
   jobs: { accent: "#12ccf7", label: "Jobs That Are Left" },
-  democracyuniversity: { accent: "#00bf63", label: "Democracy University" },
+  democracyuniversity: { accent: "#22b370", label: "Democracy University" },
   consultantclass: { accent: "#000000", label: "Consultant Class" },
   rootscamp: { accent: "#bffa30", label: "RootsCamp" },
 };

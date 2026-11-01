@@ -231,10 +231,10 @@ export default function AdminOrgEnricher() {
                     </p>
                 </div>
 
-                <Card className="border-[#00bf63]/40 shadow-md">
-                    <CardHeader className="bg-[#00bf63]/5 border-b border-[#00bf63]/20">
+                <Card className="border-[#22b370]/40 shadow-md">
+                    <CardHeader className="bg-[#22b370]/5 border-b border-[#22b370]/20">
                         <CardTitle className="text-xl flex items-center gap-2">
-                            <span className="w-8 h-8 bg-[#00bf63] text-white rounded-full flex items-center justify-center text-sm">✓</span>
+                            <span className="w-8 h-8 bg-[#22b370] text-white rounded-full flex items-center justify-center text-sm">✓</span>
                             Organization Created
                         </CardTitle>
                         <CardDescription>{createdOrg.org_name} is now live in the directory.</CardDescription>
@@ -261,7 +261,7 @@ export default function AdminOrgEnricher() {
                                     <div className="space-y-2">
                                         <Label className="text-amber-900">Logo</Label>
                                         {createdOrg.logo ? (
-                                            <div className="flex items-center gap-2 text-[#00bf63] text-sm font-medium">
+                                            <div className="flex items-center gap-2 text-[#22b370] text-sm font-medium">
                                                 <CheckCircle2 className="w-4 h-4" /> Logo uploaded
                                             </div>
                                         ) : (
@@ -281,7 +281,7 @@ export default function AdminOrgEnricher() {
                                     <div className="space-y-2">
                                         <Label className="text-amber-900">Cover Image</Label>
                                         {createdOrg.cover_image ? (
-                                            <div className="flex items-center gap-2 text-[#00bf63] text-sm font-medium">
+                                            <div className="flex items-center gap-2 text-[#22b370] text-sm font-medium">
                                                 <CheckCircle2 className="w-4 h-4" /> Cover uploaded
                                             </div>
                                         ) : (
@@ -309,8 +309,8 @@ export default function AdminOrgEnricher() {
                                     Send an email to <strong>{createdOrg.contact_email}</strong> letting them know GAIN Power created their profile and inviting them to claim and manage it.
                                 </p>
                                 {inviteSent ? (
-                                    <div className="flex items-center gap-2 text-[#00bf63] font-medium text-sm">
-                                        <span className="w-5 h-5 bg-[#00bf63] text-white rounded-full flex items-center justify-center text-xs">✓</span>
+                                    <div className="flex items-center gap-2 text-[#22b370] font-medium text-sm">
+                                        <span className="w-5 h-5 bg-[#22b370] text-white rounded-full flex items-center justify-center text-xs">✓</span>
                                         Invite sent successfully!
                                     </div>
                                 ) : (

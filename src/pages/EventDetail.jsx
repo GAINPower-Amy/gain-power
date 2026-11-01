@@ -322,7 +322,7 @@ export default function EventDetail() {
                       {tt.capacity && <p className="text-xs text-black/30">{isFull ? "Sold out" : `${tt.capacity - sold} spots left`}</p>}
                     </div>
                   </div>
-                  <span className={`text-sm font-semibold ${tt.price === 0 ? "text-[#00bf63]" : "text-[#144fd9]"}`}>
+                  <span className={`text-sm font-semibold ${tt.price === 0 ? "text-[#22b370]" : "text-[#144fd9]"}`}>
                     {tt.price === 0 ? "Free" : `$${tt.price}`}
                   </span>
                 </label>
@@ -333,12 +333,12 @@ export default function EventDetail() {
       )}
 
       {existingRsvp && (
-        <div className="mt-6 flex items-center gap-2 text-sm text-[#00bf63] bg-green-50 rounded-xl px-4 py-3 border border-green-100">
+        <div className="mt-6 flex items-center gap-2 text-sm text-[#22b370] bg-green-50 rounded-xl px-4 py-3 border border-green-100">
           <CheckCircle2 className="w-4 h-4" />
           You're {rsvpStatus === "going" ? "attending" : "interested in"} this event.
           {existingRsvp.ticket_type_name && <span className="text-black/50 ml-1">· {existingRsvp.ticket_type_name}</span>}
           {existingRsvp.confirmation_code && <span className="font-mono text-xs bg-black/5 px-2 py-0.5 rounded ml-1">{existingRsvp.confirmation_code}</span>}
-          <button onClick={downloadICS} className="ml-auto flex items-center gap-1 text-xs text-[#00bf63] hover:text-green-700 font-semibold">
+          <button onClick={downloadICS} className="ml-auto flex items-center gap-1 text-xs text-[#22b370] hover:text-green-700 font-semibold">
             <Download className="w-3.5 h-3.5" /> Add to Calendar
           </button>
         </div>

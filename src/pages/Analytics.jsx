@@ -112,7 +112,7 @@ export default function Analytics() {
                   cursor={{ fill: '#f3f4f6' }}
                   contentStyle={{ borderRadius: '12px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
                 />
-                <Bar dataKey="count" name="RSVPs" fill="#00bf63" radius={[4, 4, 0, 0]} maxBarSize={50} />
+                <Bar dataKey="count" name="RSVPs" fill="#22b370" radius={[4, 4, 0, 0]} maxBarSize={50} />
               </BarChart>
             </ResponsiveContainer>
           </div>

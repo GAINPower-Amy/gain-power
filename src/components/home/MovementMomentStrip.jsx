@@ -30,7 +30,7 @@ const SLIDES = [
   {
     title: "Browse Organizations",
     cta: { label: "Browse Directory", to: "/democracydirectory" },
-    accent: "#00bf63",
+    accent: "#22b370",
     img: "https://images.unsplash.com/photo-1521737604893-d14cc237f11d?auto=format&fit=crop&w=1200&q=70",
   },
 ];

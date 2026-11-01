@@ -36,7 +36,7 @@ export default function TrendingSection() {
   };
 
   const AVAILABILITY_CONFIG = {
-    accepting_clients: { label: "Accepting Clients", color: "bg-[#00bf63]/10 text-[#00bf63] border-[#00bf63]/20" },
+    accepting_clients: { label: "Accepting Clients", color: "bg-[#22b370]/10 text-[#22b370] border-[#22b370]/20" },
     limited_availability: { label: "Limited Availability", color: "bg-amber-50 text-amber-700 border-amber-200" },
     at_capacity: { label: "At Capacity", color: "bg-red-50 text-red-600 border-red-200" },
   };

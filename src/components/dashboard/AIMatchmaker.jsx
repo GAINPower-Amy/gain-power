@@ -285,7 +285,7 @@ Rules:
           {matches.connections?.length > 0 && (
             <div>
               <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-                <Users className="w-5 h-5 text-[#00bf63]" />
+                <Users className="w-5 h-5 text-[#22b370]" />
                 Potential Collaborators
               </h3>
               <div className="space-y-3">
@@ -293,7 +293,7 @@ Rules:
                   <Link
                     key={member.id}
                     to={getMemberUrl(member)}
-                    className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#00bf63]/30 hover:shadow-md transition-all bg-white"
+                    className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#22b370]/30 hover:shadow-md transition-all bg-white"
                   >
                     <div className="w-12 h-12 rounded-full bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                       {member.headshot ? (
@@ -304,9 +304,9 @@ Rules:
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between mb-1">
-                        <h4 className="font-semibold text-sm group-hover:text-[#00bf63] transition-colors">{member.full_name}</h4>
+                        <h4 className="font-semibold text-sm group-hover:text-[#22b370] transition-colors">{member.full_name}</h4>
                         {matchScore > 0 && (
-                          <Badge className="bg-[#00bf63]/10 text-[#00bf63] hover:bg-[#00bf63]/20 border-0 text-[10px]">
+                          <Badge className="bg-[#22b370]/10 text-[#22b370] hover:bg-[#22b370]/20 border-0 text-[10px]">
                             {matchScore}% Match
                           </Badge>
                         )}
@@ -324,9 +324,9 @@ Rules:
                           </div>
                         )}
                       </div>
-                      <p className="text-xs text-[#00bf63] font-medium leading-relaxed">✦ {reason}</p>
+                      <p className="text-xs text-[#22b370] font-medium leading-relaxed">✦ {reason}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#00bf63] shrink-0 mt-1 transition-colors" />
+                    <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#22b370] shrink-0 mt-1 transition-colors" />
                   </Link>
                 ))}
               </div>

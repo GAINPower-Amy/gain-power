@@ -782,7 +782,7 @@ export default function VendorDashboard() {
                 <CardContent>
                   <div className="flex flex-wrap gap-3">
                     {[
-                      { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#00bf63] text-[#00bf63] bg-[#00bf63]/5" },
+                      { value: "accepting_clients", label: "✦ Accepting New Clients", cls: "border-[#22b370] text-[#22b370] bg-[#22b370]/5" },
                       { value: "limited_availability", label: "◐ Limited Availability", cls: "border-amber-400 text-amber-700 bg-amber-50" },
                       { value: "at_capacity", label: "✕ At Capacity", cls: "border-red-400 text-red-600 bg-red-50" },
                     ].map((opt) => (

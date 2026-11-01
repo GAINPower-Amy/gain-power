@@ -190,7 +190,7 @@ export const HELP_TOPICS = [
     slug: "profiles",
     group: "connect",
     icon: "user",
-    color: "#00bf63",
+    color: "#22b370",
     label: "Profiles & connections",
     summary: "Set up your profile, endorse skills, connect, and message other members.",
     questions: [

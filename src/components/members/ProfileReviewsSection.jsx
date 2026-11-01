@@ -210,7 +210,7 @@ export default function ProfileReviewsSection({ profile, currentUser, currentUse
                   </div>
                 )}
                 <div className="flex gap-2">
-                  <Button size="sm" onClick={() => handleApproveReview(req.id)} className="bg-[#00bf63] hover:bg-[#00bf63]/90 text-white">Approve &amp; Publish</Button>
+                  <Button size="sm" onClick={() => handleApproveReview(req.id)} className="bg-[#22b370] hover:bg-[#22b370]/90 text-white">Approve &amp; Publish</Button>
                   <Button size="sm" variant="outline" onClick={() => handleDeclineReview(req.id)}>Decline</Button>
                 </div>
               </div>

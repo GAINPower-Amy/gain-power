@@ -157,7 +157,7 @@ export default function Join() {
             <ul className="space-y-3">
               {INDIVIDUAL_FEATURES.map((f) => (
                 <li key={f} className="flex items-center gap-2 text-sm">
-                  <Check className="w-4 h-4 text-[#00bf63] shrink-0" /> {f}
+                  <Check className="w-4 h-4 text-[#22b370] shrink-0" /> {f}
                 </li>
               ))}
             </ul>
@@ -169,7 +169,7 @@ export default function Join() {
                 {appliedCoupon && (appliedCoupon.applies_to === "all" || appliedCoupon.applies_to === "individual_monthly") ? (
                   <div>
                     <p className="text-lg font-bold text-black/40 line-through">$10</p>
-                    <p className="text-2xl font-bold text-[#00bf63]">
+                    <p className="text-2xl font-bold text-[#22b370]">
                       ${calculatePrice(10, "individual_monthly").toFixed(2)}
                       <span className="text-sm font-normal text-black/40">/month</span>
                     </p>
@@ -184,11 +184,11 @@ export default function Join() {
             </div>
             <div className="border border-black/8 rounded-xl p-5 flex justify-between items-center">
               <div>
-                <p className="font-semibold">Annual <span className="text-xs text-[#00bf63] ml-1">Save 17%</span></p>
+                <p className="font-semibold">Annual <span className="text-xs text-[#22b370] ml-1">Save 17%</span></p>
                 {appliedCoupon && (appliedCoupon.applies_to === "all" || appliedCoupon.applies_to === "individual_annual") ? (
                   <div>
                     <p className="text-lg font-bold text-black/40 line-through">$99</p>
-                    <p className="text-2xl font-bold text-[#00bf63]">
+                    <p className="text-2xl font-bold text-[#22b370]">
                       ${calculatePrice(99, "individual_annual").toFixed(2)}
                       <span className="text-sm font-normal text-black/40">/year</span>
                     </p>

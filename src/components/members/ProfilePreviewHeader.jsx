@@ -18,7 +18,7 @@ export default function ProfilePreviewHeader({ profile = {} }) {
   const isNetworking = cats.includes("networking") || profile.here_to?.includes("networking");
 
   let badge = null;
-  if (isWork) badge = { label: "Open to Work", color: "#00bf63" };
+  if (isWork) badge = { label: "Open to Work", color: "#22b370" };
   else if (isHiring) badge = { label: "Hiring", color: "#000000" };
   else if (isNetworking) badge = { label: "Networking", color: "#12ccf7" };
 

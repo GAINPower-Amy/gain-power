@@ -160,7 +160,7 @@ export default function AdvisorDetail() {
               {advisor.advisor_expertise_areas?.length > 0 && (
                 <section>
                   <h3 className="text-lg font-bold text-slate-900 mb-4 flex items-center gap-2">
-                    <CheckCircle2 className="w-5 h-5 text-[#00bf63]" /> Areas of Expertise
+                    <CheckCircle2 className="w-5 h-5 text-[#22b370]" /> Areas of Expertise
                   </h3>
                   <div className="flex flex-wrap gap-2">
                     {advisor.advisor_expertise_areas.map(area => (

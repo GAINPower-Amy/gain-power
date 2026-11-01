@@ -199,28 +199,28 @@ export default function OnboardingWizard({ user, memberProfile, onComplete, allo
           {/* Step 4: Done */}
           {step === 4 && (
             <div className="space-y-4">
-              <div className="bg-[#00bf63]/10 border border-[#00bf63]/20 rounded-2xl p-5">
+              <div className="bg-[#22b370]/10 border border-[#22b370]/20 rounded-2xl p-5">
                 <p className="text-sm font-semibold text-black mb-2">
                   🎉 Your profile is set up! Here's what's ready for you:
                 </p>
                 <ul className="space-y-2 text-sm text-black/70">
                   {hereTo.includes('job_opportunities') && (
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#00bf63]" /> Jobs matching your skills
+                      <Check className="w-4 h-4 text-[#22b370]" /> Jobs matching your skills
                     </li>
                   )}
                   {hereTo.includes('networking') && (
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#00bf63]" /> People in your network to connect with
+                      <Check className="w-4 h-4 text-[#22b370]" /> People in your network to connect with
                     </li>
                   )}
                   {hereTo.includes('learning_training') && (
                     <li className="flex items-center gap-2">
-                      <Check className="w-4 h-4 text-[#00bf63]" /> Trainings tailored to your level
+                      <Check className="w-4 h-4 text-[#22b370]" /> Trainings tailored to your level
                     </li>
                   )}
                   <li className="flex items-center gap-2">
-                    <Check className="w-4 h-4 text-[#00bf63]" /> A complete professional profile
+                    <Check className="w-4 h-4 text-[#22b370]" /> A complete professional profile
                   </li>
                 </ul>
               </div>

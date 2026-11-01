@@ -7,7 +7,7 @@ const STATUS_CONFIG = {
   reviewing: { label: 'Reviewing', className: 'bg-[#12ccf7]/20 text-[#0e9fc7]' },
   planned: { label: 'Planned', className: 'bg-[#bffa30]/30 text-[#7ba000]' },
   in_progress: { label: 'In Progress', className: 'bg-black/5 text-[#b8008c]' },
-  shipped: { label: 'Shipped', className: 'bg-[#00bf63]/20 text-[#008c47]' },
+  shipped: { label: 'Shipped', className: 'bg-[#22b370]/20 text-[#008c47]' },
   declined: { label: 'Declined', className: 'bg-red-100 text-red-600' }
 };
 

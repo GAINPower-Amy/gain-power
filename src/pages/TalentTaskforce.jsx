@@ -31,7 +31,7 @@ const CATEGORIES = [
   { key: "career_advice", label: "Career Advisors", icon: HeartHandshake, color: "#12ccf7", desc: "Vetted operatives and coaches for one-on-one career guidance." },
   { key: "training_workshops", label: "Trainers", icon: GraduationCap, color: "#bffa30", desc: "Members who lead trainings, workshops, and skill-building sessions." },
   { key: "speaking", label: "Public Speakers", icon: Mic, color: "#000000", desc: "Speakers and panelists for events, panels, and keynotes." },
-  { key: "media_commentary", label: "Media Commentary", icon: Camera, color: "#00bf63", desc: "Press-ready members available for interviews and on-camera commentary." }
+  { key: "media_commentary", label: "Media Commentary", icon: Camera, color: "#22b370", desc: "Press-ready members available for interviews and on-camera commentary." }
 ];
 
 const catKey = (c) => c.key;

@@ -237,7 +237,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
                 </span>
               )}
               {org.remote_only && (
-                <span className="text-[10px] text-[#00bf63] font-medium">Remote</span>
+                <span className="text-[10px] text-[#22b370] font-medium">Remote</span>
               )}
             </div>
 

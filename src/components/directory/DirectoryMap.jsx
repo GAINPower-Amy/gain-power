@@ -88,7 +88,7 @@ function getCoordinates(locationStr, index) {
 
 const CATEGORIES = {
   CONSULTANTS: { id: 'consultants', label: 'Consultants & Firms', color: '#144fd9' }, 
-  C3: { id: 'c3', label: 'C3s / Voter Ed', color: '#00bf63' }, 
+  C3: { id: 'c3', label: 'C3s / Voter Ed', color: '#22b370' }, 
   ADVOCACY: { id: 'advocacy', label: 'Advocacy Orgs (C4s)', color: '#000000' }, 
   PARTY: { id: 'party', label: 'Party Committees', color: '#f97316' }, 
   CAMPAIGNS: { id: 'campaigns', label: 'Candidate Campaigns', color: '#ef4444' }, 

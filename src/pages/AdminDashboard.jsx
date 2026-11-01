@@ -534,7 +534,7 @@ export default function AdminDashboard() {
                 <Tooltip cursor={{ fill: '#f3f4f6' }} contentStyle={{ borderRadius: '8px', border: 'none', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }} />
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '20px' }} />
                 <Bar dataKey="applications" name="Access Applications" fill="#144fd9" radius={[4, 4, 0, 0]} maxBarSize={40} />
-                <Bar dataKey="rsvps" name="Event RSVPs" fill="#00bf63" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="rsvps" name="Event RSVPs" fill="#22b370" radius={[4, 4, 0, 0]} maxBarSize={40} />
                 <Bar dataKey="jobApps" name="Job Applications" fill="#000000" radius={[4, 4, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
@@ -1001,12 +1001,12 @@ export default function AdminDashboard() {
             </div>
             <div className="border border-black/8 rounded-xl p-6 bg-white shadow-sm">
               <h3 className="text-lg font-bold mb-6 flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-[#00bf63]" /> 
+                <Briefcase className="w-5 h-5 text-[#22b370]" /> 
                 Job Board Engagement
               </h3>
               <div className="space-y-6">
                 <div>
-                  <p className="text-4xl font-black text-[#00bf63]">{engagementStats.uniqueJobUsers}</p>
+                  <p className="text-4xl font-black text-[#22b370]">{engagementStats.uniqueJobUsers}</p>
                   <p className="text-sm font-semibold text-black/60 uppercase tracking-wider mt-1">Unique Members Viewing Jobs</p>
                 </div>
                 <div>

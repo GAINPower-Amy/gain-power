@@ -43,7 +43,7 @@ Both modes use the same color palette, typography, and spacing system — they d
 --accent-mint:   #48f1d0;   /* Support, secondary highlights */
 --accent-blue:   #144fd9;   /* Trust, professional services */
 --accent-lilac:  #ffaffc;   /* Soft decoration */
---accent-green:  #00bf63;   /* Success, verification, positive states */
+--accent-green:  #22b370;   /* Success, verification, positive states */
 ```
 
 ### Neutrals
@@ -75,7 +75,7 @@ Both modes use the same color palette, typography, and spacing system — they d
 | Networking & People | `#12ccf7` (Cyan) | Open, approachable |
 | Jobs & Hiring | `#bffa30` (Lime) | Growth, opportunity |
 | Organizations & Services | `#12ccf7` (Cyan) | Primary, bold, distinctive |
-| Learning & Training | `#00bf63` (Green) | Growth, progress |
+| Learning & Training | `#22b370` (Green) | Growth, progress |
 | Trust & Professional | `#144fd9` (Blue) | Authority, reliability |
 | Donations & Community | `#12ccf7` (Cyan) for CTAs, black for labels | Emotional connection without a loud accent |
 

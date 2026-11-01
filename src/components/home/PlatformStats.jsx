@@ -46,7 +46,7 @@ export default function PlatformStats() {
     { icon: Users, label: 'Members', count: memberCount, href: '/People', color: 'bg-[#12ccf7]' },
     { icon: Building2, label: 'Organizations', count: orgCount, href: '/democracydirectory', color: 'bg-black' },
     { icon: Briefcase, label: 'Open Jobs', count: jobCount, href: '/Jobs', color: 'bg-[#bffa30]' },
-    { icon: Calendar, label: 'Upcoming Events', count: eventCount, href: '/Events', color: 'bg-[#00bf63]' },
+    { icon: Calendar, label: 'Upcoming Events', count: eventCount, href: '/Events', color: 'bg-[#22b370]' },
   ];
 
   return (
