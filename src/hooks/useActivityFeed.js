@@ -115,10 +115,12 @@ export function useActivityFeed(user) {
     events.filter((e) => new Date(e.start_time) > now).forEach((e) => items.push({
       ...e, _type: "event", _date: e.created_date,
       _title: e.title, _body: stripHtml(e.description)?.slice(0, 200),
-      _org: e.org_name, _avatar: e.cover_image,
+      // Events keep their photo in featured_image (or the share image); the old
+      // cover_image lookup never matched, so real event photos never showed.
+      _org: e.org_name, _avatar: e.featured_image || e.share_image,
       _link: `/event/${e.id}`,
       _priority: followedOrgIds.has(e.org_id) ? 3 : 2,
-      _rich: !!e.cover_image,
+      _rich: !!(e.featured_image || e.share_image),
     }));
 
     // One entry per author, newest first. A member posting twice produced two
