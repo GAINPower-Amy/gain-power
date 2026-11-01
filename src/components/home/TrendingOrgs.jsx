@@ -20,7 +20,7 @@ export default function TrendingOrgs() {
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div className="flex items-center gap-3 mb-6">
-        <div className="w-8 h-8 rounded-lg bg-[#eb00b0] flex items-center justify-center">
+        <div className="w-8 h-8 rounded-lg bg-black flex items-center justify-center">
           <TrendingUp className="w-4 h-4 text-white" />
         </div>
         <h2 className="text-2xl font-black uppercase tracking-tight">Trending Now</h2>
@@ -42,7 +42,7 @@ export default function TrendingOrgs() {
                 <Building2 className="w-6 h-6 text-black/20" />
               )}
             </div>
-            <p className="text-xs font-semibold text-black line-clamp-2 leading-tight group-hover:text-[#eb00b0] transition-colors">
+            <p className="text-xs font-semibold text-black line-clamp-2 leading-tight group-hover:text-black transition-colors">
               {org.org_name}
             </p>
             <div className="flex items-center justify-center gap-1 mt-2 text-[10px] text-black/40">

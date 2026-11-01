@@ -337,7 +337,7 @@ Rules:
           {matches.jobs.length > 0 && (
             <div>
               <h3 className="font-bold text-lg mb-4 flex items-center gap-2">
-                <Briefcase className="w-5 h-5 text-[#eb00b0]" />
+                <Briefcase className="w-5 h-5 text-black" />
                 Recommended Jobs
               </h3>
               <div className="space-y-3">
@@ -345,7 +345,7 @@ Rules:
                   <Link
                     key={job.id}
                     to={`/job/${job.slug || job.id}`}
-                    className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-[#eb00b0]/30 hover:shadow-md transition-all bg-white"
+                    className="group flex items-start gap-4 p-5 border border-black/8 rounded-2xl hover:border-black/10 hover:shadow-md transition-all bg-white"
                   >
                     <div className="w-12 h-12 rounded-xl bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                       {job.org_logo ? (
@@ -355,7 +355,7 @@ Rules:
                       )}
                     </div>
                     <div className="flex-1 min-w-0">
-                      <h4 className="font-semibold text-sm group-hover:text-[#eb00b0] transition-colors mb-1">{job.title}</h4>
+                      <h4 className="font-semibold text-sm group-hover:text-black transition-colors mb-1">{job.title}</h4>
                       <div className="flex items-center gap-2 mb-2 flex-wrap">
                         {job.org_name && <span className="text-[10px] text-black/50">{job.org_name}</span>}
                         {job.location_type && (
@@ -369,9 +369,9 @@ Rules:
                           </Badge>
                         )}
                       </div>
-                      <p className="text-xs text-[#eb00b0] font-medium leading-relaxed">✦ {reason}</p>
+                      <p className="text-xs text-black font-medium leading-relaxed">✦ {reason}</p>
                     </div>
-                    <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-[#eb00b0] shrink-0 mt-1 transition-colors" />
+                    <ArrowRight className="w-4 h-4 text-black/20 group-hover:text-black shrink-0 mt-1 transition-colors" />
                   </Link>
                 ))}
               </div>

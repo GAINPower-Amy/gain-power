@@ -39,7 +39,7 @@ Both modes use the same color palette, typography, and spacing system — they d
 ```css
 --accent-cyan:   #12ccf7;   /* Primary: links, CTAs, networking */
 --accent-lime:   #bffa30;   /* Learning, growth, career content */
---accent-pink:   #eb00b0;   /* Donations, community, emotional CTAs */
+--accent-pink:   #000000;   /* Donations, community, emotional CTAs */
 --accent-mint:   #48f1d0;   /* Support, secondary highlights */
 --accent-blue:   #144fd9;   /* Trust, professional services */
 --accent-lilac:  #ffaffc;   /* Soft decoration */
@@ -74,10 +74,10 @@ Both modes use the same color palette, typography, and spacing system — they d
 |---|---|---|
 | Networking & People | `#12ccf7` (Cyan) | Open, approachable |
 | Jobs & Hiring | `#bffa30` (Lime) | Growth, opportunity |
-| Organizations & Services | `#eb00b0` (Pink) | Bold, distinctive |
+| Organizations & Services | `#000000` (Pink) | Bold, distinctive |
 | Learning & Training | `#00bf63` (Green) | Growth, progress |
 | Trust & Professional | `#144fd9` (Blue) | Authority, reliability |
-| Donations & Community | `#eb00b0` (Pink) | Emotional connection |
+| Donations & Community | `#000000` (Pink) | Emotional connection |
 
 ### Dark Section Overrides
 
@@ -241,7 +241,7 @@ shadow-[2px_2px_0px_0px_rgba(0,0,0,1)]
 
 #### Pink Accent (Donations, Community)
 ```jsx
-<button className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs">
+<button className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs">
   Donate / Join
 </button>
 ```

@@ -85,7 +85,7 @@ export default function MemberSpotlightCarousel() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#eb00b0]" />
+          <Sparkles className="w-5 h-5 text-black" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Active Members</p>
             <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Member Spotlight</h2>
@@ -117,13 +117,13 @@ export default function MemberSpotlightCarousel() {
       <div className="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
         <div className="grid md:grid-cols-5">
           {/* Left: Profile Card */}
-          <div className="md:col-span-2 bg-gradient-to-br from-[#12ccf7] via-[#bffa30] to-[#eb00b0] p-0.5">
+          <div className="md:col-span-2 bg-gradient-to-br from-[#12ccf7] via-[#bffa30] to-black p-0.5">
             <div className="bg-white rounded-l-2xl md:rounded-r-none h-full p-6 sm:p-8 flex flex-col">
               <Link
                 to={`/member/${member.user_email}`}
                 className="flex flex-col items-center text-center flex-1"
               >
-                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] p-0.5 mb-4">
+                <div className="w-24 h-24 rounded-full bg-gradient-to-br from-[#12ccf7] to-black p-0.5 mb-4">
                   <div className="w-full h-full rounded-full bg-white overflow-hidden">
                     {member.headshot ? (
                       <img src={member.headshot} alt={member.full_name} className="w-full h-full object-cover" />
@@ -195,12 +195,12 @@ export default function MemberSpotlightCarousel() {
             {/* Interest Tags */}
             {member.interest_tags?.length > 0 && (
               <div className="mb-6">
-                <h4 className="text-[10px] font-black uppercase tracking-widest text-[#eb00b0] mb-3">Interests & Advocacy</h4>
+                <h4 className="text-[10px] font-black uppercase tracking-widest text-black mb-3">Interests & Advocacy</h4>
                 <div className="flex flex-wrap gap-1.5">
                   {member.interest_tags.map(tag => (
                     <span
                       key={tag}
-                      className="inline-block bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-semibold px-3 py-1 rounded-full"
+                      className="inline-block bg-black/5 text-black border border-black/10 text-xs font-semibold px-3 py-1 rounded-full"
                     >
                       {tag}
                     </span>

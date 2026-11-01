@@ -16,7 +16,7 @@ const POLITICAL_SKILLS = [
 const SKILL_COLORS = [
   "bg-[#12ccf7]/10 text-[#0a8fb0] border-[#12ccf7]/30",
   "bg-[#bffa30]/10 text-[#6a8a00] border-[#bffa30]/40",
-  "bg-[#eb00b0]/10 text-[#a0007a] border-[#eb00b0]/30",
+  "bg-black/5 text-[#a0007a] border-black/10",
   "bg-[#48f1d0]/10 text-[#1a9a87] border-[#48f1d0]/30",
   "bg-[#144fd9]/10 text-[#144fd9] border-[#144fd9]/30",
 ];
@@ -138,7 +138,7 @@ export default function SkillMarketplace() {
       {/* Header */}
       <div className="mb-8">
         <div className="flex items-center gap-2 mb-2">
-          <Sparkles className="w-5 h-5 text-[#eb00b0]" />
+          <Sparkles className="w-5 h-5 text-black" />
           <span className="text-[10px] font-black tracking-[0.25em] text-black/40">SKILL MARKETPLACE</span>
         </div>
         <h1 className="text-3xl font-bold tracking-tight">Find Your People</h1>
@@ -196,7 +196,7 @@ export default function SkillMarketplace() {
           {user && members.find(m => m.user_email === user.email)?.political_skills?.length > 0 && (
             <button
               onClick={() => setSelectedSkills(members.find(m => m.user_email === user.email).political_skills)}
-              className="w-full border border-[#eb00b0]/30 bg-[#eb00b0]/5 rounded-2xl p-4 text-left hover:bg-[#eb00b0]/10 transition-colors"
+              className="w-full border border-black/10 bg-black/5 rounded-2xl p-4 text-left hover:bg-[#12ccf7]/10 transition-colors"
             >
               <p className="text-xs font-black tracking-widest text-[#a0007a]">MY SKILLS</p>
               <p className="text-sm text-black/60 mt-1">Find people who share your skills</p>

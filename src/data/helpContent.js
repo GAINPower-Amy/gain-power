@@ -130,7 +130,7 @@ export const HELP_TOPICS = [
     slug: "membership",
     group: "start",
     icon: "heart",
-    color: "#eb00b0",
+    color: "#000000",
     label: "Membership & billing",
     summary: "Paid membership benefits, upgrades, discounts, and cancellation.",
     questions: [
@@ -315,7 +315,7 @@ export const HELP_TOPICS = [
     slug: "organizations",
     group: "marketplace",
     icon: "building",
-    color: "#eb00b0",
+    color: "#000000",
     label: "Organizations & directory",
     summary: "Add or claim an organization, manage it, and understand recommendations.",
     questions: [

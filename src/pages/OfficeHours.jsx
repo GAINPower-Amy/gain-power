@@ -107,7 +107,7 @@ export default function OfficeHours() {
               onClick={() => { setGoalFilter("manager director leadership"); document.getElementById('advisors-grid').scrollIntoView({behavior: 'smooth'}) }}
               className={`p-5 rounded-2xl border text-left transition-all ${goalFilter === "manager director leadership" ? "bg-[#144fd9]/5 border-[#144fd9] ring-1 ring-[#144fd9]" : "bg-slate-50 border-slate-200 hover:border-[#144fd9]/50 hover:bg-white"}`}
             >
-              <div className="bg-[#eb00b0]/20 w-10 h-10 rounded-full flex items-center justify-center mb-4 text-[#eb00b0]">
+              <div className="bg-black/5 w-10 h-10 rounded-full flex items-center justify-center mb-4 text-black">
                 <Briefcase className="w-5 h-5" />
               </div>
               <h3 className="font-bold text-slate-900 mb-1">Stepping into Leadership</h3>

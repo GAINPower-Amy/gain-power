@@ -28,7 +28,7 @@ const createCustomIcon = (color) => {
 };
 
 const icons = {
-  org: createCustomIcon('#eb00b0'), // pink
+  org: createCustomIcon('#000000'), // pink
   job: createCustomIcon('#bffa30'), // lime
   event: createCustomIcon('#12ccf7'), // cyan
 };
@@ -185,7 +185,7 @@ export default function EcosystemMap() {
         
         <div className="flex flex-wrap items-center gap-3">
           <button 
-            className={`flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wider rounded-full transition-colors ${filter.orgs ? 'bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20' : 'text-slate-500 border border-slate-200 hover:bg-slate-100'}`}
+            className={`flex items-center gap-2 px-4 py-2 text-sm font-bold uppercase tracking-wider rounded-full transition-colors ${filter.orgs ? 'bg-black/5 text-black border border-black/10' : 'text-slate-500 border border-slate-200 hover:bg-slate-100'}`}
             onClick={() => setFilter(f => ({ ...f, orgs: !f.orgs }))}
           >
             <Building2 className="w-4 h-4" /> Organizations
@@ -239,7 +239,7 @@ export default function EcosystemMap() {
                 <div className="p-1 min-w-[200px]">
                   <div className="flex items-center gap-2 mb-2">
                     <span className={`text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
-                      marker.type === 'org' ? 'bg-[#eb00b0]/10 text-[#eb00b0]' :
+                      marker.type === 'org' ? 'bg-black/5 text-black' :
                       marker.type === 'job' ? 'bg-[#bffa30]/30 text-black' :
                       'bg-[#12ccf7]/10 text-[#12ccf7]'
                     }`}>
@@ -263,7 +263,7 @@ export default function EcosystemMap() {
                         `/EventDetail?id=${marker.data.id}`
                       }
                       className={`flex items-center justify-center gap-2 w-full py-2 rounded-lg text-xs font-bold uppercase tracking-wider transition-colors ${
-                        marker.type === 'org' ? 'bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90' :
+                        marker.type === 'org' ? 'bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90' :
                         marker.type === 'job' ? 'bg-[#bffa30] text-black hover:bg-[#bffa30]/80' :
                         'bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90'
                       }`}

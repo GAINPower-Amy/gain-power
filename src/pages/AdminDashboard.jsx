@@ -496,9 +496,9 @@ export default function AdminDashboard() {
           <p className="text-4xl font-black text-black">{recentJobApps.toLocaleString()}</p>
           <p className="text-xs text-black/40 mt-1">{jobApplications.length} all time · last 30 days</p>
         </div>
-        <div className="border-2 border-black rounded-xl p-5 bg-[#eb00b0]/5">
+        <div className="border-2 border-black rounded-xl p-5 bg-black/5">
           <div className="flex items-center gap-2 mb-1">
-            <Calendar className="w-5 h-5 text-[#eb00b0]" />
+            <Calendar className="w-5 h-5 text-black" />
             <p className="text-xs font-bold uppercase tracking-wider text-black/40">Event Registrations</p>
           </div>
           <p className="text-4xl font-black text-black">{recentEventRsvps.toLocaleString()}</p>
@@ -535,7 +535,7 @@ export default function AdminDashboard() {
                 <Legend iconType="circle" wrapperStyle={{ fontSize: '12px', paddingTop: '20px' }} />
                 <Bar dataKey="applications" name="Access Applications" fill="#144fd9" radius={[4, 4, 0, 0]} maxBarSize={40} />
                 <Bar dataKey="rsvps" name="Event RSVPs" fill="#00bf63" radius={[4, 4, 0, 0]} maxBarSize={40} />
-                <Bar dataKey="jobApps" name="Job Applications" fill="#eb00b0" radius={[4, 4, 0, 0]} maxBarSize={40} />
+                <Bar dataKey="jobApps" name="Job Applications" fill="#000000" radius={[4, 4, 0, 0]} maxBarSize={40} />
               </BarChart>
             </ResponsiveContainer>
           </div>

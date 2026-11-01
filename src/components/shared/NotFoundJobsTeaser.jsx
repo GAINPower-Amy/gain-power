@@ -47,7 +47,7 @@ export default function NotFoundJobsTeaser() {
 
   return (
     <section className="w-full max-w-lg text-left">
-      <p className="text-[10px] font-black uppercase tracking-[0.25em] text-[#eb00b0]">
+      <p className="text-[10px] font-black uppercase tracking-[0.25em] text-black">
         While you're here
       </p>
       <h3 className="text-xl sm:text-2xl font-black mt-1">

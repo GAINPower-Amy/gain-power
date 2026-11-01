@@ -5,7 +5,7 @@ import { Briefcase, Users, Building2, MessageCircle, GraduationCap, Newspaper, A
 const FEATURES = [
   { icon: Briefcase, color: "#12ccf7", title: "Find Jobs", desc: "Progressive jobs from campaigns, nonprofits, PACs, and party committees — filtered by values alignment." },
   { icon: Building2, color: "#12ccf7", title: "Organizational Directories", desc: "Browse directories of campaigns, nonprofits, PACs, party committees, and consultants — all in one place." },
-  { icon: Users, color: "#eb00b0", title: "Consultant Marketplace", desc: "Hire vetted vendors and service providers across every discipline — with real reviews." },
+  { icon: Users, color: "#000000", title: "Consultant Marketplace", desc: "Hire vetted vendors and service providers across every discipline — with real reviews." },
   { icon: MessageCircle, color: "#48f1d0", title: "Build Community", desc: "Connect with peers, mentors, and collaborators. Direct messaging, groups, and events." },
   { icon: GraduationCap, color: "#144fd9", title: "Learn & Grow", desc: "Trainings, certifications, thought leadership, and masterclasses from movement leaders." },
   { icon: Newspaper, color: "#ffaffc", title: "Stay Informed", desc: "Curated newsletters, daily briefs, and the stories that matter to the progressive ecosystem." },

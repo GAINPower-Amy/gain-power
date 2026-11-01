@@ -7,13 +7,13 @@ export default function ShareStoryCTA() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <Link
         to="/shareyourstory"
-        className="group block relative bg-gradient-to-r from-[#eb00b0] via-[#144fd9] to-[#12ccf7] rounded-2xl p-8 sm:p-10 overflow-hidden hover:shadow-xl transition-shadow"
+        className="group block relative bg-gradient-to-r from-black via-[#144fd9] to-[#12ccf7] rounded-2xl p-8 sm:p-10 overflow-hidden hover:shadow-xl transition-shadow"
       >
         <div className="absolute inset-0 bg-black/10" />
         <div className="relative flex flex-col sm:flex-row items-center justify-between gap-6 text-center sm:text-left">
           <div className="flex items-center gap-4">
             <div className="w-12 h-12 bg-white rounded-xl flex items-center justify-center shrink-0">
-              <Star className="w-6 h-6 text-[#eb00b0] fill-[#eb00b0]" />
+              <Star className="w-6 h-6 text-black fill-black" />
             </div>
             <div>
               <h3 className="text-white font-black uppercase tracking-tight text-xl sm:text-2xl">

@@ -213,7 +213,7 @@ export default function Home() {
                 <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Post a Job
                 </a>
-                <Link to="/Apply?intent=org" className="bg-[#eb00b0] text-white px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#eb00b0]/90 transition-colors">
+                <Link to="/Apply?intent=org" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Create Organization Page
                 </Link>
                 <a href="https://gainpower.substack.com" target="_blank" rel="noopener noreferrer" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-white/90 transition-colors">
@@ -283,17 +283,17 @@ export default function Home() {
               <div id="tour-consultants" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
                   <img src="https://images.unsplash.com/photo-1551836022-d5d88e9218df?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#eb00b0]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
-                <div className="w-12 h-12 rounded-xl bg-[#eb00b0] border-2 border-black text-white flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-xl bg-black border-2 border-black text-white flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
                 <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Political Marketplace</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Consultants, products and services, tools, technology, vendors.
                 </p>
-                <Link to="/democracydirectory/marketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#eb00b0] hover:text-white transition-colors">
+                <Link to="/democracydirectory/marketplace" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] hover:text-white transition-colors">
                   Browse Services
                 </Link>
                 </div>
@@ -422,7 +422,7 @@ export default function Home() {
               {events.map(event => (
                 <Link key={event.id} to={`/event/${event.slug || event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#bffa30]/20 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
                   <div className="w-14 h-14 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
-                    <span className="text-[10px] font-bold uppercase text-black bg-[#eb00b0] border-b-2 border-black w-full py-0.5">
+                    <span className="text-[10px] font-bold uppercase text-black bg-black border-b-2 border-black w-full py-0.5">
                       {moment(event.start_datetime).format('MMM')}
                     </span>
                     <span className="text-lg font-black text-slate-900 mt-0.5">
@@ -504,7 +504,7 @@ export default function Home() {
 
       {/* OUR STORY TEASER */}
       <section className="relative bg-black text-white py-24 overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#144fd9]/10 to-[#eb00b0]/20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#144fd9]/10 to-black" />
         <div className="relative max-w-4xl mx-auto px-4 sm:px-6 text-center">
           <p className="text-[#12ccf7] text-xs font-bold tracking-[0.3em] uppercase mb-6">Why GAIN Power Exists</p>
           <h2 className="text-4xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-6">

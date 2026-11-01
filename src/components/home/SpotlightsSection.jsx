@@ -8,7 +8,7 @@ const TYPE_LABELS = {
   found_a_job: { label: "Found a Job", color: "#12ccf7" },
   won_a_campaign: { label: "Won a Campaign", color: "#bffa30" },
   used_a_resource: { label: "Used a Resource", color: "#48f1d0" },
-  used_a_training: { label: "Used a Training", color: "#eb00b0" },
+  used_a_training: { label: "Used a Training", color: "#000000" },
   other: { label: "Success Story", color: "#ffaffc" },
 };
 
@@ -116,7 +116,7 @@ export default function SpotlightsSection() {
           ))}
 
           {/* CTA */}
-          <Link to="/shareyourstory" className="flex items-center justify-center gap-2 border-2 border-dashed border-black/15 rounded-xl p-4 text-xs font-bold uppercase tracking-wider text-black/30 hover:border-[#eb00b0]/40 hover:text-[#eb00b0] transition-colors">
+          <Link to="/shareyourstory" className="flex items-center justify-center gap-2 border-2 border-dashed border-black/15 rounded-xl p-4 text-xs font-bold uppercase tracking-wider text-black/30 hover:border-black/10 hover:text-black transition-colors">
             <Star className="w-4 h-4" /> Share Your Story
           </Link>
         </div>

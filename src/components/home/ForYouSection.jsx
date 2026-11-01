@@ -94,7 +94,7 @@ export default function ForYouSection() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
       <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-1 flex items-center gap-1">
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black mb-1 flex items-center gap-1">
             <Sparkles className="w-3 h-3" /> Personalized For You
           </p>
           <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Recommended</h2>

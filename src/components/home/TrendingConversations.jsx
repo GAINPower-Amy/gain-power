@@ -56,7 +56,7 @@ export default function TrendingConversations() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
       <div className="flex items-end justify-between mb-6 border-b-4 border-black pb-4">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-5 h-5 text-[#eb00b0]" />
+          <Sparkles className="w-5 h-5 text-black" />
           <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Community Voices</h2>
         </div>
         <Link

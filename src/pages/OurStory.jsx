@@ -48,7 +48,7 @@ const CHAPTERS = [
   }
 ];
 
-const ACCENTS = ['#12ccf7', '#bffa30', '#eb00b0', '#144fd9', '#48f1d0', '#ffaffc'];
+const ACCENTS = ['#12ccf7', '#bffa30', '#000000', '#144fd9', '#48f1d0', '#ffaffc'];
 
 function Chapter({ chapter, index }) {
   const ref = useRef(null);
@@ -168,7 +168,7 @@ export default function OurStory() {
 
       {/* CLOSING CTA */}
       <section className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7] via-[#144fd9] to-[#eb00b0] opacity-20" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7] via-[#144fd9] to-black opacity-20" />
         <div className="absolute inset-0 bg-black/40" />
         <div className="relative text-center px-4 max-w-3xl">
           <motion.h2

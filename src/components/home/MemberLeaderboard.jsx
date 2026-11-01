@@ -84,7 +84,7 @@ export default function MemberLeaderboard() {
               className={`${style.bg} border-2 rounded-2xl p-4 sm:p-5 hover:shadow-lg transition-shadow group text-center flex flex-col items-center`}
             >
               <span className="text-2xl mb-2">{style.emoji}</span>
-              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#eb00b0] p-0.5 mb-3">
+              <div className="w-14 h-14 rounded-full bg-gradient-to-br from-[#12ccf7] to-black p-0.5 mb-3">
                 <div className="w-full h-full rounded-full bg-white overflow-hidden">
                   {m.headshot ? (
                     <img src={m.headshot} alt={m.full_name} className="w-full h-full object-cover" />

@@ -16,7 +16,7 @@ export const DEFAULT_PHOTOS = {
 
 export const TYPE_META = {
   job: { label: "HIRING", accent: "#12ccf7" },
-  event: { label: "EVENT", accent: "#eb00b0" },
+  event: { label: "EVENT", accent: "#000000" },
   post: { label: "COMMUNITY", accent: "#bffa30" },
   org_post: { label: "DISPATCH", accent: "#48f1d0" },
   member: { label: "NEW VOICE", accent: "#ffaffc" },

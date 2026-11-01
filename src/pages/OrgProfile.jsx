@@ -552,7 +552,7 @@ export default function OrgProfile() {
                   </a>
                 )}
                 {['political_consulting', 'tech_data_vendor', 'creative_media_vendor', 'legal_compliance_accounting', 'fundraising_vendor', 'field_organizing_vendor', 'training_coaching'].includes(org.org_type) && (
-                  <Button onClick={() => setIsIntroOpen(true)} className="bg-[#eb00b0] text-white hover:bg-[#eb00b0]/90 rounded-full" size="sm">
+                  <Button onClick={() => setIsIntroOpen(true)} className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full" size="sm">
                     <MessageSquare className="w-4 h-4 mr-1.5" /> Request Intro
                   </Button>
                 )}
@@ -586,7 +586,7 @@ export default function OrgProfile() {
                 <ClaimOrgButton org={org} user={user} />
                 
                 <Button variant="outline" size="sm" className="rounded-full" onClick={handleFollow}>
-                  <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-[#eb00b0] text-[#eb00b0]" : ""}`} />
+                  <Heart className={`w-4 h-4 mr-1.5 ${isFollowed ? "fill-black text-black" : ""}`} />
                   {isFollowed ? "Following" : "Follow"}
                 </Button>
                 <Button variant="outline" size="icon" className="rounded-full w-9 h-9" onClick={handleBookmark}>
@@ -784,7 +784,7 @@ export default function OrgProfile() {
                         </Badge>
                       )}
                       {org.women_owned && (
-                        <Badge className="bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-medium px-3 py-1.5 w-fit">
+                        <Badge className="bg-black/5 text-black border border-black/10 text-xs font-medium px-3 py-1.5 w-fit">
                           🏅 Women-Owned
                         </Badge>
                       )}

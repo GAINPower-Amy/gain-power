@@ -28,8 +28,8 @@ const PRESETS = [
   {
     name: "Dark / Hot Pink",
     desc: "Bold dark surface with magenta accents. Hides the default header subline.",
-    params: { accent: "#eb00b0", bg: "#002b45", text: "#ffffff", title: "Partner Network", columns: "1" },
-    accent: "#eb00b0"
+    params: { accent: "#000000", bg: "#002b45", text: "#ffffff", title: "Partner Network", columns: "1" },
+    accent: "#000000"
   },
   {
     name: "Forest / Lime",

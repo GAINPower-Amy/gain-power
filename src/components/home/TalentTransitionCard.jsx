@@ -9,7 +9,7 @@ import { ArrowRight, HeartHandshake } from "lucide-react";
 export default function TalentTransitionCard() {
   return (
     <div className="rounded-2xl border border-black/10 bg-white overflow-hidden">
-      <div className="bg-gradient-to-r from-[#eb00b0] to-[#144fd9] px-4 py-3 flex items-center gap-2">
+      <div className="bg-gradient-to-r from-black to-[#144fd9] px-4 py-3 flex items-center gap-2">
         <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/20">
           <HeartHandshake className="w-3 h-3 text-white" />
         </span>
@@ -25,7 +25,7 @@ export default function TalentTransitionCard() {
         <ul className="space-y-1.5 mb-3">
           {["Health coverage & unemployment guidance", "Transition checklist & state resources", "Jobs, résumé help & career fairs"].map((b) => (
             <li key={b} className="flex items-start gap-1.5 text-[11px] text-black/65">
-              <span className="w-1 h-1 rounded-full bg-[#eb00b0] mt-1.5 shrink-0" />
+              <span className="w-1 h-1 rounded-full bg-black mt-1.5 shrink-0" />
               {b}
             </li>
           ))}

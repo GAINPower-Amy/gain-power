@@ -19,7 +19,7 @@ export default function ProfilePreviewHeader({ profile = {} }) {
 
   let badge = null;
   if (isWork) badge = { label: "Open to Work", color: "#00bf63" };
-  else if (isHiring) badge = { label: "Hiring", color: "#eb00b0" };
+  else if (isHiring) badge = { label: "Hiring", color: "#000000" };
   else if (isNetworking) badge = { label: "Networking", color: "#12ccf7" };
 
   const skillsPreview = [

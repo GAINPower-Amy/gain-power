@@ -106,7 +106,7 @@ export default function GettingStarted() {
               </div>
 
               <div className={`p-5 sm:p-6 flex gap-4 items-start ${!profileReady ? "opacity-55" : ""}`}>
-                <div className="mt-0.5">{orgReady ? <Check className="w-6 h-6 text-green-600" /> : <Building2 className="w-6 h-6 text-[#eb00b0]" />}</div>
+                <div className="mt-0.5">{orgReady ? <Check className="w-6 h-6 text-green-600" /> : <Building2 className="w-6 h-6 text-black" />}</div>
                 <div className="flex-1">
                   <div className="flex flex-wrap gap-2 items-center">
                     <span className="font-black">3. If you represent an organization, create or claim it</span>
@@ -117,7 +117,7 @@ export default function GettingStarted() {
                   {profileReady && (
                     <div className="flex flex-wrap gap-2 mt-4">
                       <Link to="/democracydirectory"><Button variant="outline" className="rounded-full border-black"><Search className="w-4 h-4 mr-2" /> Search for my organization</Button></Link>
-                      <Link to="/OrgEdit"><Button className="rounded-full bg-[#eb00b0] hover:bg-[#eb00b0]/90 text-white">Create a new organization</Button></Link>
+                      <Link to="/OrgEdit"><Button className="rounded-full bg-black hover:bg-[#12ccf7]/90 text-white">Create a new organization</Button></Link>
                       {orgReady && <Link to="/OrgDashboard"><Button variant="outline" className="rounded-full border-black">Manage my organizations</Button></Link>}
                     </div>
                   )}
@@ -136,7 +136,7 @@ export default function GettingStarted() {
         </section>
 
         <section>
-          <p className="text-[10px] uppercase tracking-[0.25em] font-black text-[#eb00b0]">Then choose your path</p>
+          <p className="text-[10px] uppercase tracking-[0.25em] font-black text-black">Then choose your path</p>
           <h2 className="text-2xl font-black mt-1 mb-2">What can I do on GAIN?</h2>
           <p className="text-sm text-black/55 mb-6 max-w-3xl">You do not need to do everything. Once your personal setup is complete, use the parts of GAIN that fit your work.</p>
 
@@ -150,7 +150,7 @@ export default function GettingStarted() {
 
           <h3 className="font-black mb-4 flex items-center gap-2"><Building2 className="w-5 h-5" /> If you represent an organization</h3>
           <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#eb00b0" />
+            <ActionCard icon={Building2} title="Manage your page" description="Update your organization’s canonical GAIN presence and add authorized managers." to="/OrgDashboard" color="#000000" />
             <ActionCard icon={UserPlus} title="Build your team" description="Connect team members and manage organization permissions separately from public staff roles." to="/OrgDashboard" color="#12ccf7" />
             <ActionCard icon={Briefcase} title="Hire & post jobs" description="Post openings, manage applicants, and use GAIN’s recruiting tools." to="https://careercenter.gainpower.org/" color="#bffa30" />
             <ActionCard icon={Store} title="Sell services" description="If your firm sells consulting, technology, products, or services, add those separately to the Marketplace." to="/democracydirectory/marketplace" color="#ffaffc" />

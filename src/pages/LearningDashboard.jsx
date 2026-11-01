@@ -122,7 +122,7 @@ export default function LearningDashboard() {
 
             <div className="bg-black/5 rounded-lg p-6 border border-black/10">
               <div className="flex items-center gap-3 mb-2">
-                <Award className="w-5 h-5 text-[#eb00b0]" />
+                <Award className="w-5 h-5 text-black" />
                 <p className="text-xs font-bold uppercase text-black/50">Badges Earned</p>
               </div>
               <p className="text-3xl font-black text-black">{totalBadges}</p>
@@ -204,7 +204,7 @@ export default function LearningDashboard() {
           {badges.length > 0 && (
             <section className="mb-16">
               <h2 className="text-2xl font-bold text-black mb-6 flex items-center gap-2">
-                <Award className="w-6 h-6 text-[#eb00b0]" />
+                <Award className="w-6 h-6 text-black" />
                 Badges & Achievements
               </h2>
               <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">

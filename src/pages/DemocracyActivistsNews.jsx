@@ -40,7 +40,7 @@ export default function DemocracyActivistsNews() {
               {/* Official Newsletters */}
               <section>
                 <div className="flex items-center gap-3 mb-8 border-b border-black/10 pb-4">
-                  <Star className="w-6 h-6 text-[#eb00b0]" />
+                  <Star className="w-6 h-6 text-black" />
                   <h2 className="text-2xl font-bold uppercase tracking-tight">Official GAIN Power Newsletters</h2>
                 </div>
                 {internalNewsletters.length === 0 ? (

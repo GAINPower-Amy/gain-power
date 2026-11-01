@@ -131,7 +131,7 @@ export default function Analytics() {
                 cursor={{ fill: '#f3f4f6' }}
                 contentStyle={{ borderRadius: '12px', border: '1px solid #e5e7eb', boxShadow: '0 4px 6px -1px rgb(0 0 0 / 0.1)' }}
               />
-              <Bar dataKey="views" name="Profile Views" fill="#eb00b0" radius={[0, 4, 4, 0]} maxBarSize={30} />
+              <Bar dataKey="views" name="Profile Views" fill="#000000" radius={[0, 4, 4, 0]} maxBarSize={30} />
             </BarChart>
           </ResponsiveContainer>
         </div>

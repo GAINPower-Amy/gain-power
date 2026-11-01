@@ -19,7 +19,7 @@ export default function CommunityHub() {
   const communityTools = [
     { icon: Users, title: 'Find People', desc: 'Search and connect with progressive professionals', path: '/People', color: 'text-[#144fd9] bg-[#144fd9]/10' },
     { icon: Calendar, title: 'Events', desc: 'Discover networking, training, and campaign events', path: '/Events', color: 'text-[#12ccf7] bg-[#12ccf7]/10' },
-    { icon: MessageSquare, title: 'Activity Feed', desc: 'See what your network is talking about', path: '/ActivityFeed', color: 'text-[#eb00b0] bg-[#eb00b0]/10' },
+    { icon: MessageSquare, title: 'Activity Feed', desc: 'See what your network is talking about', path: '/ActivityFeed', color: 'text-black bg-black/5' },
     { icon: Sparkles, title: 'Ecosystem Map', desc: 'Visualize the progressive ecosystem', path: '/EcosystemMap', color: 'text-[#8ec800] bg-[#bffa30]/20' },
   ];
 

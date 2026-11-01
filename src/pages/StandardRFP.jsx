@@ -42,7 +42,7 @@ export default function StandardRFP() {
             </Link>
           </div>
           <div className="bg-white rounded-3xl border-2 border-black p-7 sm:p-8 shadow-[5px_5px_0_#000]">
-            <BadgeCheck className="w-7 h-7 text-[#eb00b0] mb-4" />
+            <BadgeCheck className="w-7 h-7 text-black mb-4" />
             <h3 className="font-black text-lg">Post a standard RFP</h3>
             <p className="text-black/60 text-sm mt-2">Start a solicitation from a GAIN standard and tailor its scope, questions, and rubric to your project.</p>
             <Link to="/RFPCreate" className="mt-5 inline-flex items-center gap-2 font-bold text-sm">

@@ -135,7 +135,7 @@ export default function Diversity() {
 
       <section className="bg-black text-white py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#eb00b0] mb-3">MARKETPLACE & PROCUREMENT</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black mb-3">MARKETPLACE & PROCUREMENT</p>
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight border-b-4 border-white pb-4 mb-6 max-w-4xl">Who Gets the Contract Matters.</h2>
           <p className="text-white/70 leading-relaxed max-w-4xl mb-10">Political and civic organizations spend enormous resources on consultants, technology, communications, research, media, printing, organizing, events, training, data, and professional services. Where that money goes shapes who gets to build businesses, employ people, develop expertise, and accumulate influence.</p>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">

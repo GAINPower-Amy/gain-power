@@ -266,7 +266,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
             target="_blank"
             rel="noopener noreferrer"
             onClick={(e) => e.stopPropagation()}
-            className="flex items-center justify-center gap-1.5 w-full py-2 rounded-full bg-[#eb00b0] text-white text-xs font-bold uppercase tracking-wider hover:bg-[#eb00b0]/90 transition-colors"
+            className="flex items-center justify-center gap-1.5 w-full py-2 rounded-full bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wider hover:bg-[#12ccf7]/90 transition-colors"
           >
             <Heart className="w-3 h-3" /> Donate
           </a>
@@ -315,7 +315,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
           ].includes(org.org_type) ? (
             <button
               onClick={(e) => { e.stopPropagation(); e.preventDefault(); setIsIntroOpen(true); }}
-              className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-[#eb00b0]/10 text-[#eb00b0] text-xs font-bold uppercase tracking-wider hover:bg-[#eb00b0]/20 transition-colors shadow-sm"
+              className="flex-1 flex items-center justify-center gap-1.5 py-2 rounded-full bg-black/5 text-black text-xs font-bold uppercase tracking-wider hover:bg-[#12ccf7]/20 transition-colors shadow-sm"
             >
               Request Intro
             </button>

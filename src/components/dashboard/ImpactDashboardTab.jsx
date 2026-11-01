@@ -68,7 +68,7 @@ export default function ImpactDashboardTab({ user }) {
 
   return (
     <div className="space-y-6">
-      <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-pink-600 rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
+      <div className="bg-gradient-to-br from-indigo-600 via-purple-600 to-black rounded-2xl p-8 text-white shadow-lg relative overflow-hidden">
         <div className="absolute top-0 right-0 opacity-10">
           <Target className="w-64 h-64 -mt-10 -mr-10" />
         </div>

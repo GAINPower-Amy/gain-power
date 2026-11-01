@@ -45,7 +45,7 @@ const VALUES_LABELS = {
 const HERE_TO_CONFIG = {
   job_opportunities: { label: "Find Jobs", color: "#12ccf7" },
   hiring_talent: { label: "Hire Talent", color: "#22b370" },
-  new_clients: { label: "Find Clients", color: "#eb00b0" },
+  new_clients: { label: "Find Clients", color: "#000000" },
   networking: { label: "Network", color: "#bffa30" },
   mentorship: { label: "Career Advice", color: "#48f1d0" },
   learning_training: { label: "Learn & Grow", color: "#144fd9" },
@@ -57,7 +57,7 @@ const OPEN_TO_META = {
   employment: { label: "Open to employment", color: "#00bf63" },
   freelance: { label: "Open to freelance work", color: "#12ccf7" },
   collaboration: { label: "Open to collaboration", color: "#144fd9" },
-  speaking: { label: "Open to speaking engagements", color: "#eb00b0" },
+  speaking: { label: "Open to speaking engagements", color: "#000000" },
   training_workshops: { label: "Open to training / workshops", color: "#48f1d0" },
   career_advice: { label: "Open to sharing career advice", color: "#ffaffc" },
   media_commentary: { label: "Available for media commentary / interviews", color: "#00bf63" },
@@ -320,7 +320,7 @@ export default function MemberProfileView() {
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#00bf63] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Open to Work</div>
                     );
                     if (isHiring) return (
-                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#eb00b0] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Hiring</div>
+                      <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-black text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Hiring</div>
                     );
                     if (isNetworking) return (
                       <div className="absolute -bottom-2 left-1/2 -translate-x-1/2 z-20 bg-[#12ccf7] text-white text-xs sm:text-sm font-bold uppercase tracking-wider px-3 py-1 rounded-full shadow-md border-2 border-white whitespace-nowrap">Networking</div>
@@ -443,8 +443,8 @@ export default function MemberProfileView() {
 
           {/* The GAIN Exchange - Unique GAIN Section */}
           {(profile.gain_looking_for || profile.gain_offering || profile.gained_from_gain_power) && (
-            <div className="bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 rounded-xl border border-[#12ccf7]/30 p-6 relative overflow-hidden">
-              <div className="absolute top-0 right-0 w-32 h-32 bg-[#eb00b0]/5 rounded-full blur-3xl"></div>
+            <div className="bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-black rounded-xl border border-[#12ccf7]/30 p-6 relative overflow-hidden">
+              <div className="absolute top-0 right-0 w-32 h-32 bg-black/5 rounded-full blur-3xl"></div>
               <h2 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-6 flex items-center gap-2">
                 <Zap className="w-5 h-5 text-[#144fd9]" /> The GAIN Exchange
               </h2>
@@ -461,7 +461,7 @@ export default function MemberProfileView() {
                 
                 {profile.gain_offering && (
                   <div className="bg-white/60 backdrop-blur-sm rounded-xl p-4 border border-white shadow-sm">
-                    <p className="text-[10px] font-black uppercase tracking-widest text-[#eb00b0] mb-2 flex items-center gap-1.5">
+                    <p className="text-[10px] font-black uppercase tracking-widest text-black mb-2 flex items-center gap-1.5">
                       <Heart className="w-3 h-3" /> Paying it forward
                     </p>
                     <p className="text-sm text-slate-800 leading-relaxed font-medium">{profile.gain_offering}</p>
@@ -507,7 +507,7 @@ export default function MemberProfileView() {
 
           {/* Values Highlight Card */}
           {values.length > 0 && (
-            <div className="bg-gradient-to-r from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 rounded-xl border border-[#12ccf7]/20 p-6">
+            <div className="bg-gradient-to-r from-[#12ccf7]/10 via-[#bffa30]/10 to-black rounded-xl border border-[#12ccf7]/20 p-6">
               <h2 className="text-xl font-bold mb-4 text-[#1a1a1a] flex items-center gap-2">
                 <span className="w-2 h-2 rounded-full bg-[#12ccf7]"></span> My Core Values
               </h2>
@@ -540,10 +540,10 @@ export default function MemberProfileView() {
                 )}
                 {profile.interest_tags?.length > 0 && (
                   <div>
-                    <h3 className="text-xs font-bold uppercase tracking-wider text-[#eb00b0] mb-3">Areas of Interest &amp; Advocacy</h3>
+                    <h3 className="text-xs font-bold uppercase tracking-wider text-black mb-3">Areas of Interest &amp; Advocacy</h3>
                     <div className="flex flex-wrap gap-1.5">
                       {profile.interest_tags.map(tag => (
-                        <Badge key={tag} className="bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20 text-xs font-semibold px-2.5 py-1 rounded-full">
+                        <Badge key={tag} className="bg-black/5 text-black border border-black/10 text-xs font-semibold px-2.5 py-1 rounded-full">
                           {tag}
                         </Badge>
                       ))}
@@ -557,7 +557,7 @@ export default function MemberProfileView() {
           {/* Involvement Card */}
           {profile.democracy_involvement && (
             <div className="bg-white rounded-xl border border-slate-200 p-6 relative overflow-hidden">
-              <div className="absolute top-0 left-0 w-1 h-full bg-[#eb00b0]"></div>
+              <div className="absolute top-0 left-0 w-1 h-full bg-black"></div>
               <h2 className="text-xl font-bold mb-4 text-[#1a1a1a]">Involvement in Democracy &amp; Advocacy</h2>
               <p className="text-sm text-slate-800 leading-relaxed whitespace-pre-wrap"><TextWithMentions text={profile.democracy_involvement} /></p>
             </div>
@@ -683,8 +683,8 @@ export default function MemberProfileView() {
                 </a>
               )}
               {safeUrl(profile.instagram_url) && (
-                <a href={safeUrl(profile.instagram_url)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-[#eb00b0] group">
-                  <Instagram className="w-5 h-5 text-slate-400 group-hover:text-[#eb00b0]" /> Instagram
+                <a href={safeUrl(profile.instagram_url)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-3 text-sm text-slate-600 hover:text-black group">
+                  <Instagram className="w-5 h-5 text-slate-400 group-hover:text-black" /> Instagram
                 </a>
               )}
               {safeUrl(profile.bluesky_url) && (

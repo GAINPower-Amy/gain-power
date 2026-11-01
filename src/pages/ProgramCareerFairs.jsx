@@ -7,8 +7,8 @@ export default function ProgramCareerFairs() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <PageMeta title="Virtual Career Fairs" description="Connecting progressive organizations with talented professionals through virtual career events." />
-      <div className="border border-black/8 rounded-2xl p-8 md:p-12 mb-8 bg-gradient-to-br from-[#eb00b0]/5 to-transparent">
-        <Monitor className="w-12 h-12 text-[#eb00b0]" />
+      <div className="border border-black/8 rounded-2xl p-8 md:p-12 mb-8 bg-gradient-to-br from-black to-transparent">
+        <Monitor className="w-12 h-12 text-black" />
         <h1 className="text-3xl md:text-4xl font-bold tracking-tight mt-4">Virtual Career Fairs</h1>
         <p className="text-black/50 mt-3 max-w-2xl leading-relaxed">
           Connecting progressive organizations with talented professionals through virtual career events.

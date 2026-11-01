@@ -79,19 +79,19 @@ function EventCard({ event }) {
           className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
-        <div className="absolute inset-0 bg-gradient-to-br from-[#eb00b0]/30 to-black" />
+        <div className="absolute inset-0 bg-gradient-to-br from-black to-black" />
       )}
       <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-black/10" />
       <div className="relative p-6 flex flex-col justify-end h-full" style={{ minHeight: 220 }}>
-        <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-3 w-fit bg-[#eb00b0]/20 text-[#eb00b0]">
+        <span className="inline-block text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full mb-3 w-fit bg-black/5 text-black">
           <Calendar className="w-2.5 h-2.5 inline mr-1" />
           Event
         </span>
-        <p className="text-[#eb00b0] text-xs font-semibold mb-1">
+        <p className="text-black text-xs font-semibold mb-1">
           {moment(event.start_datetime).format("MMM D, YYYY")}
         </p>
         <h3 className="text-white font-bold text-base leading-snug mb-3 line-clamp-2">{event.title}</h3>
-        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#eb00b0]">
+        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black">
           Learn More <ArrowRight className="w-3 h-3" />
         </span>
       </div>

@@ -227,7 +227,7 @@ export default function AdvisorDetail() {
                   </div>
                   {advisor.advisor_offers_trainings && (
                     <div className="pt-4 border-t border-slate-100 flex items-start gap-3">
-                      <Award className="w-5 h-5 text-[#eb00b0] shrink-0" />
+                      <Award className="w-5 h-5 text-black shrink-0" />
                       <p className="text-slate-600 text-xs">This advisor is also available for panels, webinars, and group trainings.</p>
                     </div>
                   )}

@@ -105,7 +105,7 @@ export default function DirectoryOnboardingWizard({ profile, completionData, onC
     <div className="max-w-2xl mx-auto px-4 py-16">
       <div className="bg-white border border-slate-200 shadow-lg rounded-2xl overflow-hidden">
         <div className="bg-slate-900 text-white p-8 relative overflow-hidden">
-          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#12ccf7] via-[#eb00b0] to-transparent opacity-20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
+          <div className="absolute top-0 right-0 w-64 h-64 bg-gradient-to-bl from-[#12ccf7] via-black to-transparent opacity-20 rounded-full blur-3xl transform translate-x-1/2 -translate-y-1/2"></div>
           <div className="relative z-10">
             <h2 className="text-2xl font-black mb-2 flex items-center gap-2">
               <Zap className="w-6 h-6 text-[#bffa30]" /> Directory Access

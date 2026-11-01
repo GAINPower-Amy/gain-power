@@ -148,7 +148,7 @@ export default function BecomeAdvisor() {
 
       {/* Hero */}
       <div className="relative bg-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#eb00b0]/10 to-[#bffa30]/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-black to-[#bffa30]/10" />
         <div className="relative max-w-5xl mx-auto px-4 sm:px-6 py-14">
           <Link to="/talent-taskforce" className="inline-flex items-center gap-1.5 text-slate-300 hover:text-white text-sm mb-5">
             <ArrowLeft className="w-4 h-4" /> Back to Talent Taskforce
@@ -268,7 +268,7 @@ export default function BecomeAdvisor() {
                     const active = profile.advisor_session_themes.includes(theme);
                     return (
                       <button key={theme} type="button" onClick={() => toggleArray(theme, "advisor_session_themes")}
-                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"}`}>
+                        className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#12ccf7] text-black border-black" : "bg-white text-black/70 border-black/10 hover:border-black/10"}`}>
                         {theme}
                       </button>
                     );

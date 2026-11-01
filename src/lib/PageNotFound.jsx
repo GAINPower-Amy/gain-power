@@ -61,8 +61,8 @@ export default function PageNotFound({}) {
                 {isFetched && authData.isAuthenticated && authData.user?.role === 'admin' && (
                     <div className="mt-12 w-full max-w-lg text-left p-4 bg-black/5 rounded-xl border border-black/10">
                         <div className="flex items-start gap-3">
-                            <div className="w-4 h-4 rounded-full bg-[#eb00b0]/20 flex items-center justify-center mt-1 shrink-0">
-                                <div className="w-1.5 h-1.5 rounded-full bg-[#eb00b0]" />
+                            <div className="w-4 h-4 rounded-full bg-black/5 flex items-center justify-center mt-1 shrink-0">
+                                <div className="w-1.5 h-1.5 rounded-full bg-black" />
                             </div>
                             <div className="space-y-1">
                                 <p className="text-sm font-black">Admin note</p>

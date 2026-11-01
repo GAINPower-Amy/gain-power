@@ -617,7 +617,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
               {sector === "business" && (
                 <Button
                   variant="outline"
-                  className="rounded-full border-[#eb00b0]/30 text-[#eb00b0] hover:bg-[#eb00b0]/10"
+                  className="rounded-full border-black/10 text-black hover:bg-[#12ccf7]/10"
                   onClick={() => setRfpDialogOpen(true)}
                 >
                   <Send className="w-4 h-4 mr-1.5" /> Request Proposals

@@ -30,7 +30,7 @@ const SESSION_THEMES = [
 const CATEGORIES = [
   { key: "career_advice", label: "Career Advisors", icon: HeartHandshake, color: "#12ccf7", desc: "Vetted operatives and coaches for one-on-one career guidance." },
   { key: "training_workshops", label: "Trainers", icon: GraduationCap, color: "#bffa30", desc: "Members who lead trainings, workshops, and skill-building sessions." },
-  { key: "speaking", label: "Public Speakers", icon: Mic, color: "#eb00b0", desc: "Speakers and panelists for events, panels, and keynotes." },
+  { key: "speaking", label: "Public Speakers", icon: Mic, color: "#000000", desc: "Speakers and panelists for events, panels, and keynotes." },
   { key: "media_commentary", label: "Media Commentary", icon: Camera, color: "#00bf63", desc: "Press-ready members available for interviews and on-camera commentary." }
 ];
 
@@ -127,7 +127,7 @@ export default function TalentTaskforce() {
 
       {/* Hero */}
       <div className="relative bg-slate-900 text-white overflow-hidden">
-        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-[#eb00b0]/10 to-[#bffa30]/10" />
+        <div className="absolute inset-0 bg-gradient-to-br from-[#12ccf7]/20 via-black to-[#bffa30]/10" />
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-[#12ccf7]/20 rounded-full blur-3xl" />
         <div className="relative max-w-7xl mx-auto px-4 sm:px-6 py-20">
           <div className="max-w-3xl">
@@ -218,7 +218,7 @@ export default function TalentTaskforce() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {[
               { kw: "transitioning into politics", label: "Transitioning into Politics", desc: "Moving from another field into democracy work.", icon: Target, tone: "text-[#144fd9]" },
-              { kw: "manager director leadership firm", label: "Stepping into Leadership", desc: "Becoming a director, manager, or starting a firm.", icon: Briefcase, tone: "text-[#eb00b0]" },
+              { kw: "manager director leadership firm", label: "Stepping into Leadership", desc: "Becoming a director, manager, or starting a firm.", icon: Briefcase, tone: "text-black" },
               { kw: "resume portfolio skills interview", label: "Resume & Portfolio Review", desc: "Tactical feedback on materials before you apply.", icon: BookOpen, tone: "text-slate-800" },
             ].map(({ kw, label, desc, icon: Icon, tone }) => (
               <button key={kw}
@@ -379,7 +379,7 @@ export default function TalentTaskforce() {
 
       {/* Become an advisor CTA */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 mt-16">
-        <div className="bg-gradient-to-br from-[#12ccf7]/15 via-[#eb00b0]/10 to-[#bffa30]/15 border border-[#12ccf7]/30 rounded-3xl p-8 md:p-12 text-center">
+        <div className="bg-gradient-to-br from-[#12ccf7]/15 via-black to-[#bffa30]/15 border border-[#12ccf7]/30 rounded-3xl p-8 md:p-12 text-center">
           <h2 className="text-2xl md:text-3xl font-black text-slate-900 mb-3">Have wisdom to share? Add yourself to the Taskforce.</h2>
           <p className="text-slate-600 max-w-2xl mx-auto mb-6">Whether you advise, train, speak, or take press calls, opt in so the right people can find you.</p>
           <Link to="/BecomeAdvisor">

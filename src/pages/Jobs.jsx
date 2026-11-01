@@ -64,7 +64,7 @@ function JobCard({ job }) {
         {(job.featured || isPromoted) && (
           <div className="flex flex-col items-end gap-1 shrink-0" aria-label="Job placement labels">
             {isPromoted && (
-              <span className="text-[9px] font-bold text-fuchsia-700 bg-fuchsia-50 border border-fuchsia-200 px-2 py-0.5 rounded-full uppercase tracking-wide">
+              <span className="text-[9px] font-bold text-black bg-black/5 border border-black/10 px-2 py-0.5 rounded-full uppercase tracking-wide">
                 Promoted
               </span>
             )}
@@ -326,7 +326,7 @@ export default function Jobs() {
       <div className="relative bg-black rounded-3xl overflow-hidden mb-10 border border-black/10">
         {/* Abstract Background Gradient */}
         <div className="absolute inset-0 bg-gradient-to-br from-black via-black to-[#12ccf7]/30 pointer-events-none"></div>
-        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-[#eb00b0]/20 pointer-events-none"></div>
+        <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-transparent to-black pointer-events-none"></div>
 
         <div className="relative z-10 px-6 py-16 md:py-24 max-w-4xl mx-auto flex flex-col items-center text-center">
           <h1 className="text-4xl md:text-6xl font-black text-white uppercase tracking-tight mb-4">
@@ -457,7 +457,7 @@ export default function Jobs() {
               <p className="text-xs text-slate-500 mt-1">Find top progressive consultants, agencies, and tech vendors.</p>
             </div>
             <Link to="/democracydirectory/marketplace" className="shrink-0">
-              <Button variant="outline" className="border-[#eb00b0]/20 text-[#eb00b0] hover:bg-[#eb00b0]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
+              <Button variant="outline" className="border-black/10 text-black hover:bg-[#12ccf7]/5 rounded-full text-xs font-bold uppercase tracking-wider px-5 shadow-sm">
                 Browse Services
               </Button>
             </Link>

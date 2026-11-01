@@ -5,7 +5,7 @@ import { ThumbsUp, Heart, Sparkles } from "lucide-react";
 
 const REACTIONS = [
   { type: "like", icon: ThumbsUp, label: "Like", activeClass: "bg-blue-50 text-blue-600 border-blue-200" },
-  { type: "heart", icon: Heart, label: "Heart", activeClass: "bg-pink-50 text-pink-600 border-pink-200" },
+  { type: "heart", icon: Heart, label: "Heart", activeClass: "bg-black/5 text-black border-black/10" },
   { type: "support", icon: Sparkles, label: "Support", activeClass: "bg-cyan-50 text-[#12ccf7] border-cyan-200" },
 ];
 

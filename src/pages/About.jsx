@@ -116,7 +116,7 @@ export default function About() {
               <p className="text-sm text-black/60">We create spaces where diverse perspectives are welcomed, honoring the lived experiences of our members.</p>
             </div>
             <div className="border border-black/10 p-6 rounded-xl text-center">
-              <div className="w-12 h-12 bg-[#eb00b0]/10 text-[#eb00b0] rounded-full flex items-center justify-center mx-auto mb-4">
+              <div className="w-12 h-12 bg-black/5 text-black rounded-full flex items-center justify-center mx-auto mb-4">
                 <Shield className="w-6 h-6" />
               </div>
               <h4 className="font-bold mb-2">Collective Strength</h4>
@@ -220,7 +220,7 @@ export default function About() {
       {/* Follow GAIN Power */}
       <section className="mt-16 mb-16">
         <div className="flex items-center gap-2 mb-2">
-          <Heart className="w-6 h-6 text-[#eb00b0]" />
+          <Heart className="w-6 h-6 text-black" />
           <h2 className="text-3xl font-bold">Follow GAIN Power</h2>
         </div>
         <div className="flex flex-wrap gap-3 mt-4">

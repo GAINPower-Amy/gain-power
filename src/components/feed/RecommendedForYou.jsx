@@ -69,7 +69,7 @@ export default function RecommendedForYou({ user }) {
           const isEvent = item._type === "event";
           const link = isJob ? `/JobDetail?id=${item.id}` : `/EventDetail?id=${item.id}`;
           const Icon = isJob ? Briefcase : Calendar;
-          const accentColor = isJob ? "#12ccf7" : "#eb00b0";
+          const accentColor = isJob ? "#12ccf7" : "#000000";
 
           return (
             <div key={item.id} className="px-6 py-4 hover:bg-black/[0.01] transition-colors group">

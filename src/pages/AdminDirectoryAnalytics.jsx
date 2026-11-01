@@ -202,7 +202,7 @@ export default function AdminDirectoryAnalytics() {
               label="Completeness vs Views"
               value={`${Math.round(correlation.r * 100)}%`}
               sub={`${correlationLabel} correlation`}
-              accent="#eb00b0"
+              accent="#000000"
             />
           </div>
 
@@ -253,7 +253,7 @@ export default function AdminDirectoryAnalytics() {
                           style={{
                             width: `${org.completeness}%`,
                             background:
-                              org.completeness >= 70 ? "#00bf63" : org.completeness >= 40 ? "#bffa30" : "#eb00b0",
+                              org.completeness >= 70 ? "#00bf63" : org.completeness >= 40 ? "#bffa30" : "#000000",
                           }}
                         />
                       </div>
@@ -286,8 +286,8 @@ export default function AdminDirectoryAnalytics() {
                   <p className="text-2xl font-black text-[#00bf63]">{Math.round(correlation.highAvgViews)}</p>
                   <p className="text-xs text-black/50">Avg views · high completeness (≥50%) · {correlation.highCount} orgs</p>
                 </div>
-                <div className="rounded-lg bg-[#eb00b0]/10 p-4">
-                  <p className="text-2xl font-black text-[#eb00b0]">{Math.round(correlation.lowAvgViews)}</p>
+                <div className="rounded-lg bg-black/5 p-4">
+                  <p className="text-2xl font-black text-black">{Math.round(correlation.lowAvgViews)}</p>
                   <p className="text-xs text-black/50">Avg views · low completeness (&lt;50%) · {correlation.lowCount} orgs</p>
                 </div>
                 <div className="rounded-lg bg-black/5 p-4">
@@ -331,7 +331,7 @@ export default function AdminDirectoryAnalytics() {
                       />
                       <Scatter data={correlation.points} fill="#144fd9">
                         {correlation.points.map((p, i) => (
-                          <Cell key={i} fill={p.completeness >= 50 ? "#00bf63" : "#eb00b0"} />
+                          <Cell key={i} fill={p.completeness >= 50 ? "#00bf63" : "#000000"} />
                         ))}
                       </Scatter>
                     </ScatterChart>

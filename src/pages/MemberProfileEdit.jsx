@@ -1117,7 +1117,7 @@ export default function MemberProfileEdit() {
                           setProfile({ ...profile, interest_tags: updated });
                         }}
                         className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${
-                          active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"
+                          active ? "bg-[#12ccf7] text-black border-black" : "bg-white text-black/70 border-black/10 hover:border-black/10"
                         }`}
                       >
                         {tag}
@@ -1291,7 +1291,7 @@ export default function MemberProfileEdit() {
                 ))}
               </div>
 
-              <div className="space-y-4 bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-[#eb00b0]/10 p-6 rounded-xl border border-[#12ccf7]/20">
+              <div className="space-y-4 bg-gradient-to-br from-[#12ccf7]/10 via-[#bffa30]/10 to-black p-6 rounded-xl border border-[#12ccf7]/20">
                 <div>
                   <h2 className="text-lg font-bold text-black mb-1">The GAIN Exchange</h2>
                   <p className="text-sm text-black/60 leading-relaxed">
@@ -1312,7 +1312,7 @@ export default function MemberProfileEdit() {
                   </div>
 
                   <div className="bg-white p-4 rounded-lg shadow-sm border border-white">
-                    <Label className="text-sm font-semibold text-black">How do you want to be of service? <span className="font-black text-[#eb00b0] tracking-tight">PAY IT FORWARD</span> <span className="text-black/40 font-normal ml-1">(What are you offering to teach, lead, or share?)</span></Label>
+                    <Label className="text-sm font-semibold text-black">How do you want to be of service? <span className="font-black text-black tracking-tight">PAY IT FORWARD</span> <span className="text-black/40 font-normal ml-1">(What are you offering to teach, lead, or share?)</span></Label>
                     <Textarea
                       value={profile.gain_offering}
                       onChange={(e) => setProfile({ ...profile, gain_offering: e.target.value })}
@@ -1403,7 +1403,7 @@ export default function MemberProfileEdit() {
                             <button key={theme} type="button" onClick={() => {
                               const updated = active ? profile.advisor_session_themes.filter(t => t !== theme) : [...(profile.advisor_session_themes || []), theme];
                               setProfile({ ...profile, advisor_session_themes: updated });
-                            }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#eb00b0] text-white border-[#eb00b0]" : "bg-white text-[#eb00b0]/70 border-[#eb00b0]/30 hover:border-[#eb00b0]/60"}`}>{theme}</button>
+                            }} className={`text-[11px] font-semibold px-2.5 py-1 rounded-full border transition-all ${active ? "bg-[#12ccf7] text-black border-black" : "bg-white text-black/70 border-black/10 hover:border-black/10"}`}>{theme}</button>
                           );
                         })}
                       </div>

@@ -42,7 +42,7 @@ export default function WaitlistPreview() {
                 {[
                   { org: "Senate Campaign", logo: "#12ccf7", title: "Digital Director", loc: "Remote", salary: "$85k–$110k", type: "Full-Time" },
                   { org: "Voting Rights Org", logo: "#12ccf7", title: "Field Organizer", loc: "Atlanta, GA", salary: "$48k–$55k", type: "Full-Time" },
-                  { org: "State Party", logo: "#eb00b0", title: "Data & Analytics Lead", loc: "Phoenix, AZ", salary: "$70k–$90k", type: "Contract" },
+                  { org: "State Party", logo: "#000000", title: "Data & Analytics Lead", loc: "Phoenix, AZ", salary: "$70k–$90k", type: "Contract" },
                 ].map((job, i) => (
                   <div key={i} className="flex items-center gap-4 p-3 rounded-lg bg-white/[0.03] border border-white/5">
                     <div className="w-10 h-10 rounded-lg flex items-center justify-center shrink-0" style={{ backgroundColor: `${job.logo}20` }}>
@@ -110,7 +110,7 @@ export default function WaitlistPreview() {
               <div className="p-5 bg-slate-950">
                 <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#eb00b0] to-[#12ccf7]" />
+                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-black to-[#12ccf7]" />
                     <div>
                       <p className="text-white text-sm font-semibold">Maria Rodriguez <span className="text-white/30 font-normal">· 2h</span></p>
                       <p className="text-white/40 text-xs">Field Director · Texas Democratic Party</p>

@@ -20,7 +20,7 @@ const CATEGORY_COLORS = {
   hiring: "bg-[#12ccf7]/10 text-[#0a8fb0]",
   strategy: "bg-[#bffa30]/10 text-[#6a8a00]",
   tech: "bg-[#144fd9]/10 text-[#144fd9]",
-  creative: "bg-[#eb00b0]/10 text-[#eb00b0]",
+  creative: "bg-black/5 text-black",
   fundraising: "bg-[#48f1d0]/10 text-[#1a9a88]",
   field: "bg-orange-50 text-orange-700",
   research: "bg-purple-50 text-purple-700",

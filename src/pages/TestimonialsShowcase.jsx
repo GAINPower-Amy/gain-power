@@ -33,7 +33,7 @@ export default function TestimonialsShowcase() {
     <div className="min-h-screen bg-white">
       {/* Hero */}
       <div className="bg-black text-white py-16 md:py-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #12ccf7 0%, transparent 40%), radial-gradient(circle at 80% 70%, #eb00b0 0%, transparent 40%)" }} />
+        <div className="absolute inset-0 opacity-10" style={{ backgroundImage: "radial-gradient(circle at 20% 30%, #12ccf7 0%, transparent 40%), radial-gradient(circle at 80% 70%, #000000 0%, transparent 40%)" }} />
         <div className="max-w-4xl mx-auto px-4 sm:px-6 relative text-center">
           <Quote className="w-12 h-12 text-[#12ccf7] mx-auto mb-6" />
           <h1 className="text-4xl md:text-5xl font-black uppercase tracking-tight mb-4">
@@ -114,7 +114,7 @@ export default function TestimonialsShowcase() {
             )}
 
             {/* CTA */}
-            <div className="mt-16 bg-gradient-to-r from-[#12ccf7]/10 to-[#eb00b0]/10 border border-black/10 rounded-2xl p-8 md:p-12 text-center">
+            <div className="mt-16 bg-gradient-to-r from-[#12ccf7]/10 to-black border border-black/10 rounded-2xl p-8 md:p-12 text-center">
               <h3 className="text-2xl md:text-3xl font-black uppercase tracking-tight mb-3">Your Story Matters</h3>
               <p className="text-black/60 mb-6 max-w-xl mx-auto">
                 Every testimonial helps another organizer discover how GAIN Power can support their work.

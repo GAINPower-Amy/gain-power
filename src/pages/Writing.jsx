@@ -26,7 +26,7 @@ const PUBLICATIONS = [
   },
   {
     key: "consultantclass", type: "substack", name: "Consultant Class",
-    url: "https://consultantclass.substack.com", accent: "#eb00b0",
+    url: "https://consultantclass.substack.com", accent: "#000000",
     description: "For and about political consultants — the craft, the business, and the life behind the campaigns.",
   },
   {

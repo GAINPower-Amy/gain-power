@@ -227,7 +227,7 @@ export default function PersonalizedFeed() {
                     )}
                     <div>
                       <div className="flex items-center gap-2 mb-2">
-                        <span className="text-xs font-bold uppercase tracking-wider text-[#eb00b0] bg-[#eb00b0]/10 px-2 py-0.5 rounded-full">
+                        <span className="text-xs font-bold uppercase tracking-wider text-black bg-black/5 px-2 py-0.5 rounded-full">
                           Article
                         </span>
                         <span className="text-xs text-black/40 flex items-center gap-1">
@@ -235,7 +235,7 @@ export default function PersonalizedFeed() {
                           {feedItem.item.published_at || feedItem.item.created_date ? format(new Date(feedItem.item.published_at || feedItem.item.created_date), 'MMM d, yyyy') : ''}
                         </span>
                       </div>
-                      <Link to={`/ThoughtLeadershipDetail?id=${feedItem.item.id}`} className="text-xl font-bold hover:text-[#eb00b0] transition-colors line-clamp-2 mb-2">
+                      <Link to={`/ThoughtLeadershipDetail?id=${feedItem.item.id}`} className="text-xl font-bold hover:text-black transition-colors line-clamp-2 mb-2">
                         {feedItem.item.title}
                       </Link>
                       <p className="text-sm text-black/60 line-clamp-2 mb-3">{feedItem.item.excerpt}</p>

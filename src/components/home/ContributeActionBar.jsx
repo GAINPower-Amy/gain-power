@@ -7,7 +7,7 @@ export default function ContributeActionBar() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 -mt-6 mb-4 relative z-10">
       <div className="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] p-5 sm:p-6">
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-2 h-2 rounded-full bg-[#eb00b0] animate-pulse" />
+          <div className="w-2 h-2 rounded-full bg-black animate-pulse" />
           <h2 className="text-sm font-black uppercase tracking-widest text-black/50">Contribute to our Democracy Professionals Community</h2>
         </div>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

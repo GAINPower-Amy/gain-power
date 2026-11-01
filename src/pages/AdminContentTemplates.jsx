@@ -42,7 +42,7 @@ const TRAINING_TEMPLATES = [
     id: "certification",
     name: "Certification Program",
     icon: Award,
-    color: "bg-[#eb00b0]",
+    color: "bg-black",
     description: "Rigorous program culminating in a credential or certificate.",
     fields: {
       format: "certification",
@@ -116,7 +116,7 @@ const RESOURCE_TEMPLATES = [
     id: "toolkit_template",
     name: "Toolkit / Template",
     icon: Wrench,
-    color: "bg-[#eb00b0]",
+    color: "bg-black",
     description: "A downloadable toolkit, checklist, or reusable template.",
     fields: {
       type: "toolkit_template",

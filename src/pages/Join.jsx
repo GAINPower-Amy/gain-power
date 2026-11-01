@@ -232,7 +232,7 @@ export default function Join() {
 
       {/* Donate */}
       <div className="bg-black rounded-2xl p-8 md:p-10 text-white text-center">
-        <Heart className="w-8 h-8 mx-auto text-[#eb00b0]" />
+        <Heart className="w-8 h-8 mx-auto text-black" />
         <h2 className="text-xl font-bold mt-4">Support Our Mission</h2>
         <p className="text-white/50 text-sm mt-2 max-w-md mx-auto">
           GAIN Power is not a nonprofit, but you can still support our work. Your donation helps us strengthen democratic infrastructure and connect the pro-democracy movement.

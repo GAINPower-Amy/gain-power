@@ -212,7 +212,7 @@ export default function Layout({ children, currentPageName }) {
         :root {
           --accent-cyan: #12ccf7;
           --accent-lime: #bffa30;
-          --accent-pink: #eb00b0;
+          --accent-pink: #000000;
           --accent-mint: #48f1d0;
           --accent-blue: #144fd9;
           --accent-lilac: #ffaffc;
@@ -363,11 +363,11 @@ export default function Layout({ children, currentPageName }) {
                           </Link>
                           
                           <Link to="/MyDigitalProducts" className="flex items-start gap-3 group">
-                            <div className="p-2 bg-pink-50 text-pink-600 rounded-lg group-hover:bg-pink-100 transition-colors">
+                            <div className="p-2 bg-black/5 text-black rounded-lg group-hover:bg-black/5 transition-colors">
                               <BookOpen className="w-4 h-4" />
                             </div>
                             <div>
-                              <h4 className="text-sm font-semibold text-black group-hover:text-pink-600 transition-colors">Tools &amp; Resources</h4>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-black transition-colors">Tools &amp; Resources</h4>
                               <p className="text-xs text-black/50">Your digital products</p>
                             </div>
                           </Link>

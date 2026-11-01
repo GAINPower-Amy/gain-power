@@ -5,7 +5,7 @@ import { Quote } from "lucide-react";
 const TESTIMONIALS = [
   { quote: "I've spent years bouncing between five different tools to find jobs, vendors, and community. GAIN Power puts it all in one place — finally.", name: "Jamie Chen", role: "Campaign Manager", initials: "JC", color: "#bffa30" },
   { quote: "As a vendor, the directory alone is worth it. But the community? That's where the real value is. I've already made three connections that turned into contracts.", name: "Marcus Johnson", role: "Digital Strategist", initials: "MJ", color: "#12ccf7" },
-  { quote: "The waitlist was worth it. Getting early access let me build my network before the rush. If you're on the fence — get on the list now.", name: "Sarah Patel", role: "Organizing Director", initials: "SP", color: "#eb00b0" },
+  { quote: "The waitlist was worth it. Getting early access let me build my network before the rush. If you're on the fence — get on the list now.", name: "Sarah Patel", role: "Organizing Director", initials: "SP", color: "#000000" },
 ];
 
 export default function WaitlistSocialProof() {

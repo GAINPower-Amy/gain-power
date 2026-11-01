@@ -9,7 +9,7 @@ const TYPE_CONFIG = {
   members: { label: 'People', icon: Users, color: 'text-blue-600 bg-blue-50' },
   orgs: { label: 'Organizations', icon: Building2, color: 'text-purple-600 bg-purple-50' },
   jobs: { label: 'Jobs', icon: Briefcase, color: 'text-green-600 bg-green-50' },
-  events: { label: 'Events', icon: Calendar, color: 'text-pink-600 bg-pink-50' },
+  events: { label: 'Events', icon: Calendar, color: 'text-black bg-black/5' },
   posts: { label: 'Posts', icon: FileText, color: 'text-amber-600 bg-amber-50' },
   trainings: { label: 'Trainings', icon: BookOpen, color: 'text-teal-600 bg-teal-50' },
   resources: { label: 'Resources', icon: Package, color: 'text-rose-600 bg-rose-50' },

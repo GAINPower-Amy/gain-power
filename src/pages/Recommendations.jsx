@@ -16,7 +16,7 @@ const EXPERIENCE_LABELS = {
 const SKILL_COLORS = [
   "bg-[#12ccf7]/10 text-[#0a8fb0] border-[#12ccf7]/30",
   "bg-[#bffa30]/10 text-[#6a8a00] border-[#bffa30]/40",
-  "bg-[#eb00b0]/10 text-[#a0007a] border-[#eb00b0]/30",
+  "bg-black/5 text-[#a0007a] border-black/10",
   "bg-[#48f1d0]/10 text-[#1a9a87] border-[#48f1d0]/30",
   "bg-[#144fd9]/10 text-[#144fd9] border-[#144fd9]/30",
 ];
@@ -68,7 +68,7 @@ function MemberCard({ member, reason }) {
 
       {reason && (
         <div className="flex items-start gap-1.5 mt-2.5">
-          <Sparkles className="w-3 h-3 text-[#eb00b0] shrink-0 mt-0.5" />
+          <Sparkles className="w-3 h-3 text-black shrink-0 mt-0.5" />
           <p className="text-[11px] italic text-[#a0007a]">{reason}</p>
         </div>
       )}
@@ -199,7 +199,7 @@ export default function Recommendations() {
       <div className="flex items-start justify-between gap-4 mb-8">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <Sparkles className="w-5 h-5 text-[#eb00b0]" />
+            <Sparkles className="w-5 h-5 text-black" />
             <span className="text-[10px] font-black tracking-[0.25em] text-black/40">PERSONALIZED FOR YOU</span>
           </div>
           <h1 className="text-3xl font-bold">Recommendations</h1>

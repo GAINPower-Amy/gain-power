@@ -813,7 +813,7 @@ export default function VendorDashboard() {
                 </CardHeader>
                 <CardContent className="flex flex-wrap gap-3">
                   {selectedOrg.women_owned && (
-                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-[#eb00b0]/10 text-[#eb00b0] border border-[#eb00b0]/20">
+                    <span className="inline-flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium bg-black/5 text-black border border-black/10">
                       🏅 Women-Owned
                     </span>
                   )}

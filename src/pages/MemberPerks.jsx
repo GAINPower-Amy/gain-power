@@ -129,7 +129,7 @@ export default function MemberPerks() {
         {/* Header */}
         <div className="mb-8">
           <div className="flex items-center gap-3 mb-2">
-            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-pink-500 flex items-center justify-center">
+            <div className="w-12 h-12 rounded-xl bg-gradient-to-br from-purple-500 to-black flex items-center justify-center">
               <Crown className="w-6 h-6 text-white" />
             </div>
             <div>
@@ -141,7 +141,7 @@ export default function MemberPerks() {
 
         {/* Status Card */}
         <Card className="mb-8 border-2 border-black/5 shadow-lg">
-          <CardHeader className="bg-gradient-to-r from-purple-50 to-pink-50">
+          <CardHeader className="bg-gradient-to-r from-purple-50 to-black">
             <div className="flex items-center justify-between">
               <div>
                 <CardTitle className="flex items-center gap-2">
@@ -170,7 +170,7 @@ export default function MemberPerks() {
                 <div className="text-sm text-black/60 mt-1">Organizations</div>
               </div>
               <div className="text-center">
-                <div className="text-3xl font-bold text-pink-600">{perks.filter(p => p.available).length}</div>
+                <div className="text-3xl font-bold text-black">{perks.filter(p => p.available).length}</div>
                 <div className="text-sm text-black/60 mt-1">Unlocked Perks</div>
               </div>
               <div className="text-center">
@@ -183,11 +183,11 @@ export default function MemberPerks() {
 
         {/* Premium Perk - ATS Discount */}
         {isActive && atsDiscountCode && (
-          <Card className="mb-8 border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-pink-50 shadow-xl">
+          <Card className="mb-8 border-2 border-purple-200 bg-gradient-to-br from-purple-50 to-black shadow-xl">
             <CardHeader>
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-600 to-pink-600 flex items-center justify-center">
+                  <div className="w-12 h-12 rounded-lg bg-gradient-to-br from-purple-600 to-black flex items-center justify-center">
                     <Zap className="w-6 h-6 text-white" />
                   </div>
                   <div>
@@ -265,7 +265,7 @@ export default function MemberPerks() {
                     <div className="flex items-start gap-4">
                       <div className={`w-12 h-12 rounded-lg flex items-center justify-center ${
                         perk.premium 
-                          ? 'bg-gradient-to-br from-purple-100 to-pink-100' 
+                          ? 'bg-gradient-to-br from-purple-100 to-black' 
                           : 'bg-black/5'
                       }`}>
                         <Icon className={`w-6 h-6 ${
@@ -318,7 +318,7 @@ export default function MemberPerks() {
 
         {/* CTA Section */}
         {!isActive && (
-          <Card className="mt-8 bg-gradient-to-r from-purple-600 to-pink-600 text-white border-0">
+          <Card className="mt-8 bg-gradient-to-r from-purple-600 to-black text-white border-0">
             <CardContent className="pt-6">
               <div className="text-center">
                 <Gift className="w-12 h-12 mx-auto mb-4 opacity-90" />
