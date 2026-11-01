@@ -17,7 +17,8 @@
     "verify": "npm run build && npm run security",
     "verify:full": "npm run build && npm run security:full && npm run security:gate",
     "release:check": "npm run verify:full",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "check:colors": "node scripts/check-site-colors.mjs"
   },
   "dependencies": {
     "@base44/sdk": "^0.8.57",
