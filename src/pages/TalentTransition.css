@@ -1,5 +1,5 @@
 /* ===== Talent in Transition — Bold activist energy (light theme) ===== */
-.tt-site{--tt-text:#0a0a0a;--tt-cyan:#12ccf7;--tt-lime:#bffa30;--tt-card:#ffffff;--tt-panel:#f6f6f6;--tt-line:#e2e2e2;--tt-mute:#3d3d3d;--tt-mute2:#6b6b6b;--tt-light:#0a7fa0;--tt-lime-text:#4a6b00;color:var(--tt-text);background:#fff;min-height:100vh;font-family:Poppins,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color-scheme:light}
+.tt-site{--tt-text:#0a0a0a;--tt-cyan:#12ccf7;--tt-lime:#bffa30;--tt-card:#ffffff;--tt-panel:#f6f6f6;--tt-line:#e2e2e2;--tt-mute:#3d3d3d;--tt-mute2:#6b6b6b;--tt-light:#144fd9;--tt-lime-text:#4a6b00;color:var(--tt-text);background:#fff;min-height:100vh;font-family:Poppins,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.6;color-scheme:light}
 .tt-site *{box-sizing:border-box}
 .tt-site a{text-decoration:none}
 .tt-site h1,.tt-site h2,.tt-site h3{font-family:'Anton',Impact,'Arial Narrow Bold','Franklin Gothic Condensed',sans-serif;text-transform:uppercase;font-weight:400;letter-spacing:.01em;line-height:1.05;margin:0;color:var(--tt-text)}
