@@ -833,38 +833,7 @@
           "created_by_id": "{{user.id}}"
         },
         {
-          "data.org_id": {
-            "$in": {
-              "$query": {
-                "collection": "OrgMembership",
-                "filter": {
-                  "$or": [
-                    {
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      },
-                      "data.auth_user_ids": "{{user.id}}"
-                    },
-                    {
-                      "data.org_role": {
-                        "$in": [
-                          "primary_admin",
-                          "owner",
-                          "admin"
-                        ]
-                      },
-                      "data.user_email": "{{user.email}}"
-                    }
-                  ]
-                },
-                "field": "data.org_id"
-              }
-            }
-          }
+          "data.candidate_email": "{{user.email}}"
         },
         {
           "user_condition": {
