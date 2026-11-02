@@ -10,6 +10,14 @@ const NEWSLETTER_META = {
   democracyuniversity: { accent: "#22b370", label: "Democracy University" },
   consultantclass: { accent: "#000000", label: "Consultant Class" },
   rootscamp: { accent: "#bffa30", label: "RootsCamp" },
+  amypritchard: { accent: "#8b5cf6", label: "Amy Pritchard" },
+};
+
+// Display order on the homepage. The personal newsletter sits last.
+const FEED_ORDER = ["gainpower", "jobs", "rootscamp", "consultantclass", "democracyuniversity", "amypritchard"];
+const feedRank = (key) => {
+  const index = FEED_ORDER.indexOf(key);
+  return index === -1 ? FEED_ORDER.length : index;
 };
 
 function NewsletterPostCard({ item, accent, sourceName }) {
@@ -98,7 +106,7 @@ export default function NewsletterFeed() {
       </div>
 
       <div className="space-y-10">
-        {data.feeds.map((feed) => {
+        {[...data.feeds].sort((a, b) => feedRank(a.key) - feedRank(b.key)).map((feed) => {
           const meta = NEWSLETTER_META[feed.key] || { accent: "#12ccf7", label: feed.name };
           if (!feed.items?.length) return null;
 
