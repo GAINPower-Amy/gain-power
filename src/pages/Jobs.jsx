@@ -106,11 +106,19 @@ function JobCard({ job }) {
             : "Posted on GAIN Power"}
         </span>
         {applyUrl ? (
-          <a href={applyUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1 text-[11px] font-bold text-white bg-black hover:bg-black/85 px-3 py-1.5 rounded-full transition-colors">
+          <button
+            type="button"
+            onClick={(e) => {
+              e.stopPropagation();
+              // Applying requires a signed-in account: visitors are sent to sign in first.
+              requireAuth(() => window.open(applyUrl, "_blank", "noopener,noreferrer"));
+            }}
+            className="flex items-center gap-1 text-[11px] font-bold text-white bg-black hover:bg-black/85 px-3 py-1.5 rounded-full transition-colors"
+          >
             Apply <ExternalLink className="w-3 h-3" />
-          </a>
+          </button>
         ) : (
-          <Link to={jobLink} className="flex items-center gap-1 text-[11px] font-bold text-white bg-[#144fd9] hover:bg-[#144fd9]/85 px-3 py-1.5 rounded-full transition-colors">
+          <Link to={jobLink} onClick={(e) => e.stopPropagation()} className="flex items-center gap-1 text-[11px] font-bold text-white bg-[#144fd9] hover:bg-[#144fd9]/85 px-3 py-1.5 rounded-full transition-colors">
             Apply <ExternalLink className="w-3 h-3" />
           </Link>
         )}
