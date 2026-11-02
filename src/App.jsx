@@ -280,10 +280,8 @@ const PluralDirectoryRedirect = () => {
 // COMING SOON MODE: visitors who are not signed in only see the waitlist page
 // (plus login/registration and legal pages). Signed-in members and admins see the full site.
 // Set to false at launch.
-// TEMP: the gate is lifted for a review window and closes itself again at the time below
-// (1:00 PM Eastern, Sunday 2026-11-01). No second switch needed.
-const COMING_SOON_LIFT_UNTIL = new Date('2026-11-01T13:00:00-05:00');
-const isComingSoonClosed = () => Date.now() >= COMING_SOON_LIFT_UNTIL.getTime();
+// GATE CLOSED: the review window ended 1:00 PM Eastern, Sunday 2026-11-01.
+const COMING_SOON_MODE = true;
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
@@ -327,7 +325,7 @@ const AuthenticatedApp = () => {
 
   // Public launch is closed. Every visitor goes to the existing waitlist;
   // already authenticated admins retain access for site maintenance.
-  if (isComingSoonClosed()) {
+  if (COMING_SOON_MODE) {
     const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
     // Open without an account: the Talent in Transition section and its program pages.
