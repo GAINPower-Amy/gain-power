@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
-import { Activity, ArrowDown, ArrowUp, ArrowUpRight, Building2, ChevronDown, ChevronLeft, ChevronRight, Command, Contact, LayoutDashboard, ListChecks, Mail, Menu, Moon, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, Sun, Users, X } from 'lucide-react';
+import { Activity, ArrowDown, ArrowUp, ArrowUpRight, Building2, ChevronDown, ChevronLeft, ChevronRight, Command, Contact, LayoutDashboard, ListChecks, Mail, Menu, Moon, MousePointerClick, PanelLeftClose, PanelLeftOpen, RefreshCw, Search, Sun, Users, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
 import { useAuth } from '@/lib/AuthContext';
 import { CRM_SITE } from './crmSite';
 import './CRMWorkspace.css';
 
-const SECTIONS = { dashboard: ['Dashboard', LayoutDashboard], people: ['People', Users], organizations: ['Organizations', Building2], activity: ['Activity', Activity], preferences: ['Email Preferences', Mail], sync: ['Sync Status', RefreshCw] };
+const SECTIONS = { dashboard: ['Dashboard', LayoutDashboard], people: ['People', Users], organizations: ['Organizations', Building2], activity: ['Activity', Activity], apply_clicks: ['Apply Clicks', MousePointerClick], preferences: ['Email Preferences', Mail], sync: ['Sync Status', RefreshCw] };
 const COLUMNS = {
+  apply_clicks: [['name', 'Who'], ['email', 'Email'], ['job', 'Job clicked'], ['organization', 'Organization'], ['updated', 'Clicked']],
   people: [['name', 'Name'], ['email', 'Email'], ['organization', 'Organization'], ['relationship', 'Relationship'], ['source', 'Source'], ['updated', 'Updated']],
   organizations: [['name', 'Organization'], ['website', 'Website'], ['location', 'Location'], ['source', 'Source'], ['updated', 'Updated']],
   activity: [['name', 'Activity'], ['email', 'Email / record'], ['source', 'Source'], ['status', 'Status'], ['updated', 'Updated']],
@@ -75,7 +76,7 @@ export default function CRMConsole() {
       <nav className="cw-navigation">
         {navigation('dashboard')}
         <div className="cw-nav-group"><div className="cw-group-title"><Contact size={18} /><span>Contacts</span><ChevronDown size={15} /></div><div className="cw-children">{navigation('organizations', true)}{navigation('people', true)}</div></div>
-        <div className="cw-section-label">Operations</div>{navigation('activity')}{navigation('preferences')}{navigation('sync')}
+        <div className="cw-section-label">Operations</div>{navigation('activity')}{navigation('apply_clicks')}{navigation('preferences')}{navigation('sync')}
       </nav>
       <footer className="cw-sidebar-footer"><div className="cw-user"><span className="cw-avatar">{(user.full_name || user.email || 'A').slice(0, 1).toUpperCase()}</span><div><strong>{user.full_name || user.email}</strong><small>Administrator</small></div></div><Link to="/"><ArrowUpRight size={17} /><span>Back to {CRM_SITE.name}</span></Link><p>Part of the GAINiverse</p></footer>
     </aside>

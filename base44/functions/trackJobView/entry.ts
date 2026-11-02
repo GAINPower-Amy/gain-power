@@ -12,20 +12,19 @@ Deno.serve(async (req) => {
     }
     const normalizedEventType = event_type === 'job_apply_click' ? 'job_apply_click' : 'job_view';
     const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
-    const identifier = `${job.id}:${normalizedEventType}`;
-    const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: 'job_view', ip_address: ip });
-    const duplicate = prior.some((row) => row.identifier === identifier && new Date(row.created_date) > new Date(Date.now() - 10 * 60 * 1000));
-    if (duplicate) return Response.json({ success: true, deduped: true });
-    await base44.asServiceRole.entities.PublicRequestLog.create({ request_type: 'job_view', ip_address: ip, identifier, blocked: false });
-
-    // Capture user email if authenticated (logged-out views still count)
+    // Capture the person first so each member's click is attributed (several members on one network each count).
     let user_email = null;
     try {
       const user = await base44.auth.me();
       user_email = user?.email;
     } catch {
-      // Not authenticated — record anonymous view
+      // Not authenticated — record an anonymous click
     }
+    const identifier = `${job.id}:${normalizedEventType}${user_email ? ':' + user_email : ''}`;
+    const prior = await base44.asServiceRole.entities.PublicRequestLog.filter({ request_type: 'job_view', ip_address: ip });
+    const duplicate = prior.some((row) => row.identifier === identifier && new Date(row.created_date) > new Date(Date.now() - 10 * 60 * 1000));
+    if (duplicate) return Response.json({ success: true, deduped: true });
+    await base44.asServiceRole.entities.PublicRequestLog.create({ request_type: 'job_view', ip_address: ip, identifier, blocked: false });
 
     await base44.asServiceRole.entities.OrgAnalyticsEvent.create({
       org_id: job.org_id,

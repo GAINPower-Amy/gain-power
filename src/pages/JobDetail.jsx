@@ -355,6 +355,7 @@ export default function JobDetail() {
               <Button 
                 className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-6 font-bold shadow-sm"
                 onClick={async () => {
+                  base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id, event_type: 'job_apply_click' }).catch(() => {});
                   try {
                     await base44.entities.JobApplication.create({
                       job_id: job.id,
@@ -381,6 +382,7 @@ export default function JobDetail() {
               className={user && memberProfile?.resume_url ? "bg-black text-white hover:bg-black/80 rounded-full px-6" : "bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-6"}
               onClick={() => {
                 if (!user) return base44.auth.redirectToLogin();
+                base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id, event_type: 'job_apply_click' }).catch(() => {});
                 setShowApplyModal(true);
               }}
             >

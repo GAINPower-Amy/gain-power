@@ -9,6 +9,7 @@ import CRMDashboard from "@/components/crm/CRMDashboard";
 import PipelineBoard from "@/components/crm/PipelineBoard";
 import CRMListView from "@/components/crm/CRMListView";
 import RecordDrawer from "@/components/crm/RecordDrawer";
+import ApplyClicksTable from "@/components/crm/ApplyClicksTable";
 
 export default function AdminCRM() {
   const queryClient = useQueryClient();
@@ -26,6 +27,11 @@ export default function AdminCRM() {
   const { data: applications = [] } = useQuery({
     queryKey: ["admin-applications-pending"],
     queryFn: () => base44.entities.AccessApplication.filter({ status: "pending" }),
+  });
+  // Apply-button clicks, attributed to the person who clicked.
+  const { data: applyClicks = [] } = useQuery({
+    queryKey: ["crm-apply-clicks"],
+    queryFn: async () => (await base44.functions.invoke("crmConsoleData", {}))?.data?.apply_clicks || [],
   });
 
   const records = useMemo(() => {
@@ -66,6 +72,7 @@ export default function AdminCRM() {
     people: members.length,
     orgs: orgs.length,
     applications: applications.length,
+    apply_clicks: applyClicks.length,
   };
 
   const updateMember = useMutation({
@@ -145,6 +152,11 @@ export default function AdminCRM() {
           )}
           {activeTab === "orgs" && (
             <CRMListView records={records} kind="org" onSelect={setSelected} />
+          )}
+          {activeTab === "apply_clicks" && (
+            <div className="h-full">
+              <ApplyClicksTable clicks={applyClicks} />
+            </div>
           )}
           {activeTab === "applications" && (
             <div className="bg-white border border-black/8 rounded-xl p-8 text-center">
