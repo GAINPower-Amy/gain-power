@@ -297,5 +297,21 @@
  .tt-footer{padding:28px 20px}
  .tt-footer-inner{flex-direction:column;gap:18px}
 }
+/* Floating registration card (2026 Post-Election Training Series) */
+.tt-regpop{position:fixed;right:24px;bottom:24px;z-index:60;width:300px;border:2px solid #5fe6ff;border-radius:14px;background:radial-gradient(circle at 18% 8%,#1b5ae2 0,rgba(27,90,226,0) 58%),radial-gradient(circle at 88% 92%,#0b45b4 0,rgba(11,69,180,0) 60%),#003399;box-shadow:10px 10px 0 #ccff00,0 14px 34px rgba(0,0,0,.22);color:#fff;overflow:hidden}
+.tt-regpop::before{content:"";position:absolute;inset:0;background-image:radial-gradient(circle,rgba(255,255,255,.18) 1px,transparent 1.4px);background-size:16px 16px;opacity:.5;pointer-events:none}
+.tt-regpop-inner{position:relative;padding:14px 16px 18px}
+.tt-regpop-close{position:absolute;top:4px;right:6px;z-index:2;background:none;border:0;padding:4px;font-size:15px;line-height:1;color:rgba(255,255,255,.7)}
+.tt-regpop-close:hover{color:#fff}
+.tt-regpop-logos{display:block;width:100%;height:auto}
+.tt-regpop-title{margin:0;font-family:Anton,Impact,"Arial Narrow",sans-serif;text-transform:uppercase;font-size:19px;line-height:1.1;letter-spacing:.01em;color:#fff}
+.tt-regpop-date{margin:8px 0 0;font-size:12.5px;line-height:1.45;color:rgba(255,255,255,.85)}
+.tt-regpop-date strong{display:block;color:#fff;font-weight:700}
+.tt-regpop-cta{display:block;margin-top:12px;padding:9px 11px;border:2px solid #fff;border-radius:8px;text-align:center;color:#fff;transition:background .18s,color .18s}
+.tt-regpop-cta-label{display:block;font-size:11px;font-weight:700;letter-spacing:.1em;text-transform:uppercase}
+.tt-regpop-cta-url{display:block;margin-top:3px;font-size:11px;line-height:1.35;word-break:break-word}
+.tt-regpop-cta:hover{background:#fff;color:#003399}
+.tt-regpop-cta:hover .tt-regpop-cta-label,.tt-regpop-cta:hover .tt-regpop-cta-url{color:#003399}
+@media(max-width:700px){.tt-regpop{left:12px;right:12px;bottom:12px;width:auto;box-shadow:8px 8px 0 #ccff00}.tt-regpop-inner{padding:13px 14px 15px}.tt-regpop-title{font-size:17px}}
 @media(prefers-reduced-motion:reduce){.tt-site *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
-@media print{.tt-header,.tt-footer,.tt-actions,.tt-button,.tt-skip,.tt-checklist-toolbar button,.tt-ticker,.tt-progress,.tt-hero-bg,.tt-callout-bg{display:none!important}.tt-main{max-width:none;padding:0}.tt-site{background:#fff;color:#000}.tt-card,.tt-notice{break-inside:avoid;border-color:#aaa;background:#fff;color:#000}.tt-section{margin:20px 0}.tt-intro{padding:0 0 20px}.tt-grid{display:block}.tt-grid>.tt-card{margin-bottom:15px}.tt-callout{position:static}}
+@media print{.tt-regpop{display:none!important}.tt-header,.tt-footer,.tt-actions,.tt-button,.tt-skip,.tt-checklist-toolbar button,.tt-ticker,.tt-progress,.tt-hero-bg,.tt-callout-bg{display:none!important}.tt-main{max-width:none;padding:0}.tt-site{background:#fff;color:#000}.tt-card,.tt-notice{break-inside:avoid;border-color:#aaa;background:#fff;color:#000}.tt-section{margin:20px 0}.tt-intro{padding:0 0 20px}.tt-grid{display:block}.tt-grid>.tt-card{margin-bottom:15px}.tt-callout{position:static}}

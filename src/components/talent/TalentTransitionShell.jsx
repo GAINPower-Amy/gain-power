@@ -1,5 +1,6 @@
 import React from "react";
 import { Link, NavLink } from "react-router-dom";
+import RegistrationPopup from "@/components/talent/RegistrationPopup";
 import "@/pages/TalentTransition.css";
 
 export const TT_ROOT = "/talent-in-transition";
@@ -62,6 +63,7 @@ export default function TalentTransitionShell({
       <main id="tt-main" className="tt-main">
         {children}
       </main>
+      <RegistrationPopup />
       <footer className="tt-footer">
         <div className="tt-footer-inner">
           <div>
