@@ -137,7 +137,7 @@ export default function Home() {
   // Signed-in members land on the activity-feed dashboard.
   if (isAuth) {
     return (
-      <div className="bg-[#f4f2ee] min-h-screen">
+      <div className="bg-[#e9e7e7] min-h-screen">
         <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
         {showOnboarding && (
           <OnboardingWizard
@@ -152,7 +152,7 @@ export default function Home() {
   }
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-[#e9e7e7] min-h-screen">
       <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />
       <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
 
