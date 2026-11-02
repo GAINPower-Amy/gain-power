@@ -80,11 +80,6 @@ export default function TalentTransitionShell({
             <Link to="/privacy">Privacy</Link>
           </div>
         </div>
-        <div className="tt-footer-note">
-          Resources are for information and connection. Official agencies
-          determine benefits eligibility and deadlines. ©{" "}
-          {new Date().getFullYear()} GAIN Power.
-        </div>
       </footer>
     </div>
   );
