@@ -14,7 +14,6 @@ const NAV = [
   ["careers", "Careers"],
   ["events", "Events"],
   ["partners", "Partner programs"],
-  ["community", "Community"],
   ["task-force", "Help others"],
 ];
 
