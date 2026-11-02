@@ -1,9 +1,9 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
 import { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 
-// Registration on our own site: the GAIN Power sign-up intake.
-const REGISTER_PATH = "/waitlist";
+// Real account creation on the platform, not the waitlist. Absolute so it also
+// works from campaignprofessionals.org, and returns people to this experience.
+const REGISTER_PATH = "https://gainpower.org/register?returnTo=/talent-in-transition";
 
 // Floating registration card for the 2026 Post-Election Training Series.
 // Shown across the Talent in Transition experience (which is also what
@@ -36,10 +36,10 @@ export default function RegistrationPopup() {
           First training starts on
           <strong>Tuesday, 11.10.26</strong>
         </div>
-        <Link className="tt-regpop-cta" to={REGISTER_PATH}>
+        <a className="tt-regpop-cta" href={REGISTER_PATH}>
           <span className="tt-regpop-cta-label">Register here:</span>
           <span className="tt-regpop-cta-url">gainpower.org</span>
-        </Link>
+        </a>
       </div>
     </aside>
   );

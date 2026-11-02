@@ -333,7 +333,10 @@ const AuthenticatedApp = () => {
   // ?preview=public shows the public site as a logged-out visitor would see it.
   if (COMING_SOON_MODE && !isPublicPreview()) {
     const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
-    const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
+    const signupPath = ['/registration', '/apply', '/join'].includes(path);
+    // Creating an account stays open while the rest of the site is gated: the
+    // microsite's registration popup sends people here to register, not to the waitlist.
+    const accountPath = path === '/register' || path === '/region-gate';
     // Open without an account: the Talent in Transition section and its program pages.
     // These render immediately and never wait on the session lookup — a visitor must
     // never meet a blank screen because an auth check is slow or there is no account.
@@ -351,7 +354,7 @@ const AuthenticatedApp = () => {
       if (isMicrositeHost() && !isAdmin && path !== '/waitlist') {
         return <PlatformHandoff to={location.pathname + (location.search || '')} />;
       }
-      if (signupPath || (!isAdmin && path !== '/waitlist')) return <Navigate to={landing} replace />;
+      if (signupPath || (!accountPath && !isAdmin && path !== '/waitlist')) return <Navigate to={landing} replace />;
     }
   }
 
@@ -382,7 +385,7 @@ const AuthenticatedApp = () => {
       <Route path="/registration" element={<Navigate to="/waitlist" replace />} />
       <Route path="/crm" element={<CRMConsole />} />
         <Route path="/login" element={<Login />} />
-      <Route path="/register" element={<Navigate to="/waitlist" replace />} />
+      <Route path="/register" element={<Register />} />
       <Route path="/region-gate" element={<RegionGate />} />
       {/* Password reset must be reachable while signed out */}
       <Route path="/forgot-password" element={<ForgotPassword />} />
