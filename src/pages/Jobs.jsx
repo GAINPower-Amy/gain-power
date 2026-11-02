@@ -22,6 +22,7 @@ const LOCATION_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site"
 
 function JobCard({ job }) {
   const navigate = useNavigate();
+  const requireAuth = useAuthAction();
   const applyUrl = job.external_url || job.how_to_apply;
   const jobLink = `/job/${job.slug || job.id}`;
   const isPromoted = Boolean(job.boosted_until && new Date(job.boosted_until) > new Date());
