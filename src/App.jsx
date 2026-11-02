@@ -279,9 +279,13 @@ const PluralDirectoryRedirect = () => {
 
 // COMING SOON MODE: visitors who are not signed in only see the waitlist page
 // (plus login/registration and legal pages). Signed-in members and admins see the full site.
-// Set to false at launch.
-// GATE CLOSED: the review window ended 1:00 PM Eastern, Sunday 2026-11-01.
-const COMING_SOON_MODE = true;
+// TEMPORARY WINDOW: while COMING_SOON_LIFT_UNTIL is a future moment, the gate is open to
+// everyone and closes itself again the instant that moment passes. Set it to '' to keep
+// the gate shut. Set COMING_SOON_MODE to false permanently at launch.
+// Current window: opened 10:40 PM Eastern, Sunday 2026-11-01, for four hours.
+const COMING_SOON_LIFT_UNTIL = '2026-11-02T02:40:00-05:00';
+const COMING_SOON_LIFT_MS = COMING_SOON_LIFT_UNTIL ? new Date(COMING_SOON_LIFT_UNTIL).getTime() : 0;
+const COMING_SOON_MODE = Date.now() >= COMING_SOON_LIFT_MS;
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
