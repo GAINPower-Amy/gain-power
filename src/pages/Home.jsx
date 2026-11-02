@@ -327,24 +327,6 @@ export default function Home() {
         </div>
       </section>
 
-      {/* DIVERSITY & ANTI-RACISM COMMITMENT */}
-      <section className="bg-[#bffa30] py-14 md:py-16 border-y-4 border-black">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 mb-3">OUR COMMITMENT</p>
-          <div className="grid grid-cols-1 lg:grid-cols-[1.5fr_0.5fr] gap-8 items-end">
-            <div>
-              <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight leading-tight mb-4">We Are Doubling Down on Diversity, Equity, Inclusion, Accessibility & Anti-Racism.</h2>
-              <p className="text-black/70 leading-relaxed max-w-4xl">At a moment when DEI and efforts to confront inequality are facing political attacks and institutional retreat, GAIN Power is choosing the opposite direction. We are committed to expanding who gets access, opportunity, visibility, work, contracts, leadership, and power across the democracy workforce.</p>
-            </div>
-            <div className="lg:text-right">
-              <Link to="/diversity" className="inline-flex items-center gap-2 bg-black text-white rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-[#144fd9] transition-colors">
-                Read Our Commitment <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          </div>
-        </div>
-      </section>
-
       {/* CONTRIBUTE ACTION BAR (logged-in users only) */}
       {isAuth && !forcePublicView && <ContributeActionBar />}
 
@@ -502,6 +484,24 @@ export default function Home() {
             <Link to="/WhyListYourOrg" className="bg-white text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-sm hover:bg-white/90 transition-colors">
               Learn More
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* DIVERSITY & ANTI-RACISM COMMITMENT — kept low on the page, compact */}
+      <section className="bg-[#bffa30] py-7 border-y-4 border-black">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6">
+          <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_0.4fr] gap-5 items-center">
+            <div>
+              <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 mb-1.5">OUR COMMITMENT</p>
+              <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight leading-tight mb-2">We Are Doubling Down on Diversity, Equity, Inclusion, Accessibility & Anti-Racism.</h2>
+              <p className="text-black/70 text-sm leading-relaxed">At a moment when DEI and efforts to confront inequality are facing political attacks and institutional retreat, GAIN Power is choosing the opposite direction. We are committed to expanding who gets access, opportunity, visibility, work, contracts, leadership, and power across the democracy workforce.</p>
+            </div>
+            <div className="lg:text-right">
+              <Link to="/diversity" className="inline-flex items-center gap-2 bg-black text-white rounded-full px-5 py-2.5 font-bold uppercase tracking-wider text-[11px] hover:bg-[#144fd9] transition-colors">
+                Read Our Commitment <ArrowRight className="w-3.5 h-3.5" />
+              </Link>
+            </div>
           </div>
         </div>
       </section>
