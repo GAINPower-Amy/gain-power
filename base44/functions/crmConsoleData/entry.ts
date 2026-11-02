@@ -19,17 +19,22 @@ export default async function(req:Request){
   if(MASTER)activity=(await read('Engagement')).map(r=>({id:r.id,name:text(r.title||r.engagement_type||r.type||r.summary),email:text(r.individual_id||r.organization_id),source:text(r.source_app||r.source),status:text(r.status),updated:r.engagement_date||updated(r)}));
   const events=await read('CRMEmailPreference');const preferences=events.map(r=>({id:r.id,email:text(r.email),scope:text(r.scope),status:text(r.status),updated:r.recorded_at||updated(r)}));
   if(MASTER)for(const r of await read('ContactEmail'))preferences.push({id:'legacy:'+r.id,email:text(r.email),scope:'Legacy master preference',status:r.opted_out===true?'unsubscribed':text(r.email_status)||'unknown',updated:updated(r)});
-  let clickRows=[];try{clickRows=await E.OrgAnalyticsEvent.filter({event_type:'job_apply_click'},'-created_date',200);}catch{warnings.push('OrgAnalyticsEvent');}
   const queryMany=async(entity,query)=>{try{return await E[entity].filter(query);}catch{return [];}};
   const validId=value=>/^[a-f0-9]{24}$/i.test(String(value||''));
-  const jobIds=[...new Set(clickRows.map(r=>r.target_id).filter(validId))];
-  const orgIds=[...new Set(clickRows.map(r=>r.org_id).filter(validId))];
-  const clickEmails=[...new Set(clickRows.map(r=>r.user_email).filter(Boolean))];
-  const clickJobs=jobIds.length?await queryMany('Job',{id:{$in:jobIds}}):[];
-  const clickOrgs=orgIds.length?await queryMany('Organization',{id:{$in:orgIds}}):[];
-  const clickProfiles=clickEmails.length?await queryMany('MemberProfile',{user_email:{$in:clickEmails}}):[];
-  const jobById=new Map(clickJobs.map(r=>[r.id,r])),orgById=new Map(clickOrgs.map(r=>[r.id,r])),profileByEmail=new Map(clickProfiles.map(r=>[r.user_email,r]));
-  const apply_clicks=clickRows.map(r=>({id:r.id,name:text(profileByEmail.get(r.user_email)?.full_name)||'Name not on file',email:text(r.user_email),job:text(jobById.get(r.target_id)?.title)||text(r.target_id),organization:text(orgById.get(r.org_id)?.org_name),job_id:text(r.target_id),source:SOURCE,updated:r.created_date}));
-  return Response.json({people,organizations,activity,preferences,sync,apply_clicks,warnings,loaded_at:new Date().toISOString()});
+  // Job views and apply clicks both land in OrgAnalyticsEvent — enrich either type the same way.
+  const loadJobEvents=async(eventType)=>{
+    let rows=[];try{rows=await E.OrgAnalyticsEvent.filter({event_type:eventType},'-created_date',200);}catch{warnings.push('OrgAnalyticsEvent');}
+    const jobIds=[...new Set(rows.map(r=>r.target_id).filter(validId))];
+    const orgIds=[...new Set(rows.map(r=>r.org_id).filter(validId))];
+    const emails=[...new Set(rows.map(r=>r.user_email).filter(Boolean))];
+    const jobs=jobIds.length?await queryMany('Job',{id:{$in:jobIds}}):[];
+    const orgs=orgIds.length?await queryMany('Organization',{id:{$in:orgIds}}):[];
+    const profiles=emails.length?await queryMany('MemberProfile',{user_email:{$in:emails}}):[];
+    const jobById=new Map(jobs.map(r=>[r.id,r])),orgById=new Map(orgs.map(r=>[r.id,r])),profileByEmail=new Map(profiles.map(r=>[r.user_email,r]));
+    return rows.map(r=>({id:r.id,name:text(profileByEmail.get(r.user_email)?.full_name)||(r.user_email?'Name not on file':'Anonymous visitor'),email:text(r.user_email),job:text(jobById.get(r.target_id)?.title)||text(r.target_id),organization:text(orgById.get(r.org_id)?.org_name),job_id:text(r.target_id),source:SOURCE,updated:r.created_date}));
+  };
+  const apply_clicks=await loadJobEvents('job_apply_click');
+  const job_views=await loadJobEvents('job_view');
+  return Response.json({people,organizations,activity,preferences,sync,apply_clicks,job_views,warnings,loaded_at:new Date().toISOString()});
  }catch{return Response.json({error:'crm_unavailable'},{status:500});}
 }

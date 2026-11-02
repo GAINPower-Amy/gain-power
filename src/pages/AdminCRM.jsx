@@ -2,14 +2,14 @@ import React, { useState, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
-import { Plus, ClipboardList, ArrowRight } from "lucide-react";
+import { Plus, ClipboardList, ArrowRight, Eye, MousePointerClick } from "lucide-react";
 import { Link } from "react-router-dom";
 import CRMSidebar from "@/components/crm/CRMSidebar";
 import CRMDashboard from "@/components/crm/CRMDashboard";
 import PipelineBoard from "@/components/crm/PipelineBoard";
 import CRMListView from "@/components/crm/CRMListView";
 import RecordDrawer from "@/components/crm/RecordDrawer";
-import ApplyClicksTable from "@/components/crm/ApplyClicksTable";
+import TrackingEventsTable from "@/components/crm/TrackingEventsTable";
 
 export default function AdminCRM() {
   const queryClient = useQueryClient();
@@ -28,11 +28,16 @@ export default function AdminCRM() {
     queryKey: ["admin-applications-pending"],
     queryFn: () => base44.entities.AccessApplication.filter({ status: "pending" }),
   });
-  // Apply-button clicks, attributed to the person who clicked.
-  const { data: applyClicks = [] } = useQuery({
-    queryKey: ["crm-apply-clicks"],
-    queryFn: async () => (await base44.functions.invoke("crmConsoleData", {}))?.data?.apply_clicks || [],
+  // Job views and apply-button clicks, each attributed to the person who took the action.
+  const { data: tracking = { apply_clicks: [], job_views: [] } } = useQuery({
+    queryKey: ["crm-job-tracking"],
+    queryFn: async () => {
+      const data = (await base44.functions.invoke("crmConsoleData", {}))?.data || {};
+      return { apply_clicks: data.apply_clicks || [], job_views: data.job_views || [] };
+    },
   });
+  const applyClicks = tracking.apply_clicks;
+  const jobViews = tracking.job_views;
 
   const records = useMemo(() => {
     const people = members.map((m) => ({
@@ -73,6 +78,7 @@ export default function AdminCRM() {
     orgs: orgs.length,
     applications: applications.length,
     apply_clicks: applyClicks.length,
+    job_views: jobViews.length,
   };
 
   const updateMember = useMutation({
@@ -153,9 +159,30 @@ export default function AdminCRM() {
           {activeTab === "orgs" && (
             <CRMListView records={records} kind="org" onSelect={setSelected} />
           )}
+          {activeTab === "job_views" && (
+            <div className="h-full">
+              <TrackingEventsTable
+                rows={jobViews}
+                title="Who viewed a job"
+                subtitle="Logged when a member opens a published job posting."
+                emptyTitle="No job views recorded yet"
+                emptyText="Every view of a published job is logged here with the member's name."
+                timeLabel="Viewed"
+                icon={Eye}
+              />
+            </div>
+          )}
           {activeTab === "apply_clicks" && (
             <div className="h-full">
-              <ApplyClicksTable clicks={applyClicks} />
+              <TrackingEventsTable
+                rows={applyClicks}
+                title="Who clicked Apply"
+                subtitle="Logged the moment someone clicks apply on a job — before the application is completed."
+                emptyTitle="No apply clicks recorded yet"
+                emptyText="Every click on a job's apply button is logged here with the member's name."
+                timeLabel="Clicked"
+                icon={MousePointerClick}
+              />
             </div>
           )}
           {activeTab === "applications" && (

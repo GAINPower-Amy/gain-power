@@ -1,5 +1,5 @@
 import React from "react";
-import { LayoutDashboard, Users, Building2, KanbanSquare, ClipboardList, MousePointerClick } from "lucide-react";
+import { LayoutDashboard, Users, Building2, KanbanSquare, ClipboardList, MousePointerClick, Eye } from "lucide-react";
 
 const NAV = [
   { key: "dashboard", label: "Dashboard", icon: LayoutDashboard },
@@ -7,6 +7,7 @@ const NAV = [
   { key: "people", label: "People", icon: Users },
   { key: "orgs", label: "Organizations", icon: Building2 },
   { key: "applications", label: "Applications", icon: ClipboardList },
+  { key: "job_views", label: "Job Views", icon: Eye },
   { key: "apply_clicks", label: "Apply Clicks", icon: MousePointerClick },
 ];
 
