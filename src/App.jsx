@@ -9,6 +9,7 @@ import { pagesConfig } from './pages.config'
 import { BrowserRouter as Router, Route, Routes, Navigate, useLocation, useParams } from 'react-router-dom';
 import PageNotFound from './lib/PageNotFound';
 import { resolveLegacyPath } from './lib/legacyRedirects';
+import { isPublicPreview } from '@/lib/publicPreview';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -329,7 +330,8 @@ const AuthenticatedApp = () => {
 
   // Public launch is closed. Every visitor goes to the existing waitlist;
   // already authenticated admins retain access for site maintenance.
-  if (COMING_SOON_MODE) {
+  // ?preview=public shows the public site as a logged-out visitor would see it.
+  if (COMING_SOON_MODE && !isPublicPreview()) {
     const path = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
     const signupPath = ['/register', '/registration', '/apply', '/join'].includes(path);
     // Open without an account: the Talent in Transition section and its program pages.

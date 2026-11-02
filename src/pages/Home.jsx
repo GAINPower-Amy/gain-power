@@ -20,6 +20,7 @@ import PlatformStats from '@/components/home/PlatformStats';
 import ContributeActionBar from '@/components/home/ContributeActionBar';
 import MarketplaceTeaser from '@/components/home/MarketplaceTeaser';
 import HomeDashboard from '@/pages/HomeDashboard';
+import { isPublicPreview } from '@/lib/publicPreview';
 
 export default function Home() {
   const homeTourSteps = [
@@ -55,6 +56,8 @@ export default function Home() {
   const [onboardingUser, setOnboardingUser] = useState(null);
   const [onboardingProfile, setOnboardingProfile] = useState(null);
   const [isAuth, setIsAuth] = useState(false);
+  // ?preview=public renders the public page even for a signed-in admin.
+  const forcePublicView = isPublicPreview();
 
   // Initialize with a random video on load
   useEffect(() => {
@@ -90,6 +93,7 @@ export default function Home() {
   // Check if onboarding should show for authenticated users
   useEffect(() => {
     (async () => {
+      if (forcePublicView) return;
       const authCheck = await base44.auth.isAuthenticated();
       if (!authCheck) return;
 
@@ -135,7 +139,7 @@ export default function Home() {
   };
 
   // Signed-in members land on the activity-feed dashboard.
-  if (isAuth) {
+  if (isAuth && !forcePublicView) {
     return (
       <div className="bg-[#e9e7e7] min-h-screen">
         <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
@@ -342,7 +346,7 @@ export default function Home() {
       </section>
 
       {/* CONTRIBUTE ACTION BAR (logged-in users only) */}
-      {isAuth && <ContributeActionBar />}
+      {isAuth && !forcePublicView && <ContributeActionBar />}
 
       {/* PLATFORM STATS */}
       <PlatformStats />
