@@ -8,6 +8,7 @@ import MessageNotificationBell from "@/components/messages/MessageNotificationBe
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import AdBanner from "@/components/shared/AdBanner";
 import AIChatWidget from "@/components/shared/AIChatWidget";
+import AdvisorWidget from "@/components/shared/AdvisorWidget";
 import WelcomeVideoModal from "@/components/shared/WelcomeVideoModal";
 import NotificationBell from "@/components/shared/NotificationBell";
 
@@ -656,6 +657,7 @@ export default function Layout({ children, currentPageName }) {
       {/* The AI assistant stays off the signed-in home dashboard, where the
           feed itself is the focus. It is still available on every other page. */}
       {!(isAuth && currentPageName === "Home") && <AIChatWidget />}
+      <AdvisorWidget />
       <WelcomeVideoModal />
       <MobileBottomNav />
 
