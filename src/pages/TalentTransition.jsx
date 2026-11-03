@@ -7,6 +7,7 @@ import { useAuth } from "@/lib/AuthContext";
 import { publicList } from "@/lib/publicContent";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
+import RegisterTakeover from "@/components/talent/RegisterTakeover";
 import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 import EventCard from "@/components/shared/EventCard";
 import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_SLUG } from "@/lib/postElectionSeries";
@@ -185,6 +186,7 @@ export default function TalentTransition() {
   <PageMeta title={section?SECTION_TITLES[section]||"Talent in Transition":"Talent in Transition"} description="Post-election resources, state benefits guidance, career opportunities, professional networking, and support for the people who power democracy."/>
   <TalentTransitionShell activeSection={section}>
    {Page?<Page/>:<><Intro title="Let's find what you need.">This section is not available. Use the navigation above to explore Talent in Transition.</Intro><Action to={ROOT}>Back to the resource center</Action></>}
-  </TalentTransitionShell>
+   <RegisterTakeover/>
+   </TalentTransitionShell>
  </>;
 }

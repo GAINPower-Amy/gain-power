@@ -320,5 +320,18 @@
 .tt-regpop-cta:hover{background:#fff;color:#003399}
 .tt-regpop-cta:hover .tt-regpop-cta-label,.tt-regpop-cta:hover .tt-regpop-cta-url{color:#003399}
 @media(max-width:700px){.tt-regpop{left:12px;right:12px;bottom:12px;width:auto;box-shadow:8px 8px 0 #ccff00}.tt-regpop-inner{padding:13px 14px 15px}.tt-regpop-title{font-size:17px}}
+
+/* Register takeover: full-screen invitation to create an account */
+.tt-takeover{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(10,10,10,.72);animation:tt-fade .25s ease-out both}
+.tt-takeover-card{position:relative;width:100%;max-width:540px;background:#fff;border:2px solid #0a0a0a;box-shadow:12px 12px 0 var(--tt-lime);padding:40px 36px 32px;animation:tt-up .35s cubic-bezier(.2,.8,.2,1) both}
+.tt-takeover-card h2{font-size:clamp(26px,3.4vw,38px);margin:0 0 14px}
+.tt-takeover-card p{font-size:16px;line-height:1.55;color:var(--tt-mute);margin:0}
+.tt-takeover-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0 16px}
+.tt-takeover-skip{background:none;border:0;padding:4px 0;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.08em;color:#6b6b6b;text-decoration:underline;text-underline-offset:3px}
+.tt-takeover-skip:hover{color:#0a0a0a}
+.tt-takeover-close{position:absolute;top:10px;right:10px;background:none;border:0;padding:6px;color:#5a5a5a;line-height:0}
+.tt-takeover-close:hover{color:#0a0a0a}
+@keyframes tt-fade{from{opacity:0}to{opacity:1}}
+@media(max-width:700px){.tt-takeover{padding:16px}.tt-takeover-card{padding:32px 22px 24px;box-shadow:8px 8px 0 var(--tt-lime)}.tt-takeover-actions .tt-button{width:100%}}
 @media(prefers-reduced-motion:reduce){.tt-site *{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 @media print{.tt-regpop{display:none!important}.tt-header,.tt-footer,.tt-actions,.tt-button,.tt-skip,.tt-checklist-toolbar button,.tt-ticker,.tt-progress,.tt-hero-bg,.tt-callout-bg{display:none!important}.tt-main{max-width:none;padding:0}.tt-site{background:#fff;color:#000}.tt-card,.tt-notice{break-inside:avoid;border-color:#aaa;background:#fff;color:#000}.tt-section{margin:20px 0}.tt-intro{padding:0 0 20px}.tt-grid{display:block}.tt-grid>.tt-card{margin-bottom:15px}.tt-callout{position:static}}
