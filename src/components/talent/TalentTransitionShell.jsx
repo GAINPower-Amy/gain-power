@@ -88,7 +88,6 @@ export default function TalentTransitionShell({
           <div className="tt-footer-links">
             <Link to={join("resources")}>Resource library</Link>
             <Link to={join("plan")}>Support plan</Link>
-            <Link to={join("task-force")}>Talent Task Force</Link>
             <Link to="/contact">Contact GAIN Power</Link>
             <Link to="/privacy">Privacy</Link>
           </div>
