@@ -6,6 +6,10 @@ export const TT_ROOT = "/talent-in-transition";
 export const PROGRAM_URL =
   "/program/2026-post-election-training-series-in-partnership-with-dnc-arena";
 
+// The Careers tab now opens the GAIN Power Career Center. The in-site careers
+// page is kept (still reachable at /talent-in-transition/careers) for cleanup later.
+export const CAREER_CENTER_URL = "https://careercenter.gainpower.org/";
+
 const NAV = [
   ["", "Start here"],
   ["essentials", "Practical help"],
@@ -41,20 +45,31 @@ export default function TalentTransitionShell({
           <span className="tt-brandbar-program">A program of GAIN Power</span>
         </div>
         <nav aria-label="Talent in Transition" className="tt-nav">
-          {NAV.map(([slug, label]) => (
-            <NavLink
-              key={slug}
-              to={join(slug)}
-              end={slug === ""}
-              className={({ isActive }) =>
-                isActive || (activeSection && activeSection === slug)
-                  ? "tt-nav-active"
-                  : ""
-              }
-            >
-              {label}
-            </NavLink>
-          ))}
+          {NAV.map(([slug, label]) =>
+            slug === "careers" ? (
+              <a
+                key={slug}
+                href={CAREER_CENTER_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                {label}
+              </a>
+            ) : (
+              <NavLink
+                key={slug}
+                to={join(slug)}
+                end={slug === ""}
+                className={({ isActive }) =>
+                  isActive || (activeSection && activeSection === slug)
+                    ? "tt-nav-active"
+                    : ""
+                }
+              >
+                {label}
+              </NavLink>
+            )
+          )}
         </nav>
       </header>
       <main id="tt-main" className="tt-main">
