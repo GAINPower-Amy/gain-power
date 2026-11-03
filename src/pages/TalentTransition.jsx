@@ -105,7 +105,7 @@ function Careers() {
 }
 function Sessions() {
  const { data: events = [], isLoading, isError } = useQuery({queryKey:["talent-transition-series-events",SERIES_SLUG],queryFn:()=>publicList("Event", {program_slug:SERIES_SLUG}, "start_time", 100),staleTime:60000});
- const { upcoming, past, recordings } = useMemo(() => {
+ const { upcoming, past } = useMemo(() => {
   const now = Date.now();
   const sorted = [...events].sort((a,b)=>new Date(a.start_time)-new Date(b.start_time));
   const finished = sorted.filter(e=>new Date(e.end_time || e.start_time).getTime()<now);
