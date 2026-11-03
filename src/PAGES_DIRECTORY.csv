@@ -230,6 +230,3 @@ Redirect: /ProcurementProjectDetail,https://gainpower.org/ProcurementProjectDeta
 Talent in Transition Registration,https://gainpower.org/talent-in-transition/register,"Account creation for the Talent in Transition microsite, inside that site's own shell so visitors never leave it",RegistrationPopup
 Program / Series Page,https://gainpower.org/program/<program-slug>,"Every event in one program or series (for example /program/2026-post-election-training-series-in-partnership-with-dnc-arena), split into upcoming and past",TalentTransition; TalentTransitionShell; shared: program
 Recruiter Jobs Feed,https://gainpower.org/RecruiterDashboard,Recruiter job feed view (admin only),Header admin menu; AdminDashboard
-Talent in Transition Registration,https://gainpower.org/talent-in-transition/register,"Account creation for the Talent in Transition microsite, inside that site's own shell so visitors never leave it",RegistrationPopup
-Program / Series Page,https://gainpower.org/program/<program-slug>,"Every event in one program or series (for example /program/2026-post-election-training-series-in-partnership-with-dnc-arena), split into upcoming and past",TalentTransition; TalentTransitionShell; shared: program
-Recruiter Jobs Feed,https://gainpower.org/RecruiterDashboard,Recruiter job feed view (admin only),Header admin menu; AdminDashboard
