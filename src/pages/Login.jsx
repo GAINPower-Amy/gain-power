@@ -75,7 +75,7 @@ export default function Login() {
           </div>
           <div className="max-w-[480px] border-l-[5px] border-[#bffa30] pl-6 animate-[fade_1s_ease-out_0.9s_both]">
             <p className="text-white text-lg font-semibold leading-[1.35] lg:text-[26px]">
-              Approved members can log in to GAINPower.app.
+              Approved members can sign in at gainpower.org.
             </p>
           </div>
         </div>
@@ -83,7 +83,7 @@ export default function Login() {
 
       {/* Right panel — auth column */}
       <main className="relative z-[4] flex-1 flex justify-center bg-white shadow-[-18px_0_40px_rgba(0,0,0,0.25)]">
-        <div className="w-full max-w-[400px] px-6 py-16 lg:px-[52px] lg:pt-[200px] lg:pb-20">
+        <div className="w-full max-w-[400px] px-6 py-16 lg:px-[52px] lg:pt-[104px] lg:pb-20">
           <div className="mb-[34px]">
             <ShieldCheck
               className="w-14 h-14 text-[#12ccf7] mb-[22px] animate-[rise_0.8s_cubic-bezier(0.2,0.8,0.2,1)_0.1s_both]"
@@ -177,10 +177,10 @@ export default function Login() {
           <p className="mt-[34px] text-sm text-black/60">
             Not a member yet?{" "}
             <Link
-              to="/Apply"
+              to="/register"
               className="text-[#0a9cc0] font-bold no-underline border-b-[3px] border-[#bffa30] pb-[1px] transition-[background,color] duration-200 hover:bg-[#bffa30] hover:text-black"
             >
-              Apply to join
+              Create an account
             </Link>
           </p>
         </div>
