@@ -70,11 +70,11 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
   return (
     <div className="group bg-white border border-black/8 rounded-xl overflow-hidden hover:border-black/20 hover:shadow-md transition-all duration-300">
       <Link to={eventLink} className="flex flex-col sm:flex-row">
-        <div className="w-full sm:w-48 h-32 sm:h-auto shrink-0 bg-black/5">
+        <div className="w-full sm:w-48 h-32 sm:h-auto sm:self-stretch shrink-0 bg-black/[0.03] flex items-center justify-center">
           <img 
             src={eventImage(event) || "https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=400&q=80&auto=format&fit=crop"} 
             alt={event.title} 
-            className="w-full h-full object-cover" 
+            className="w-full h-full object-contain" 
           />
         </div>
         <div className="flex flex-1 min-w-0 flex-col sm:flex-row">
