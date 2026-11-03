@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
-import { assertPublicUrl, hostOf } from '../../shared/security.ts';
+import { assertPublicUrlResolvable, assertPublicUrl, hostOf } from '../../shared/security.ts';
 
 const FETCH_TIMEOUT_MS = 8000;
 const MAX_REDIRECTS = 5;
@@ -10,10 +10,11 @@ const BROWSER_HEADERS = {
 };
 
 // Fetch a URL while refusing to follow redirects onto private/loopback hosts.
-// Each hop is re-validated so a public redirector cannot bounce us onto an
-// internal target (169.254.169.254, 10.x, localhost, etc.).
+// Each hop is re-validated with the authoritative guard (hostname rules plus a
+// fail-closed DNS lookup), so a hostname whose DNS resolves to 169.254.169.254
+// or an RFC1918 address cannot be reached via rebinding.
 async function safeFetch(target) {
-  let current = assertPublicUrl(target);
+  let current = await assertPublicUrlResolvable(target);
   if (!current) throw new Error('URL must point at a public host');
   for (let i = 0; i <= MAX_REDIRECTS; i++) {
     const res = await fetch(current, {
@@ -25,8 +26,9 @@ async function safeFetch(target) {
       const loc = res.headers.get('location');
       if (!loc) throw new Error('Redirect without Location header');
       const next = (() => { try { return new URL(loc, current).toString(); } catch { return null; } })();
-      if (!next || !assertPublicUrl(next)) throw new Error('Redirect target is not a public host');
-      current = next;
+      const safeNext = next ? await assertPublicUrlResolvable(next) : null;
+      if (!safeNext) throw new Error('Redirect target is not a public host');
+      current = safeNext;
       continue;
     }
     return { res, finalUrl: current };

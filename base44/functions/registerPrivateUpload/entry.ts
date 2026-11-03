@@ -17,7 +17,12 @@ export default async function (req: Request): Promise<Response> {
       return Response.json({ error: 'A private file URI is required' }, { status: 400 });
     }
 
-    await registerPrivateFile(base44, user, file_uri);
+    const outcome = await registerPrivateFile(base44, user, file_uri);
+    // A URI that already belongs to someone else was not uploaded by this caller:
+    // refuse rather than claiming (or sharing) ownership of another member's file.
+    if (outcome === "conflict") {
+      return Response.json({ error: "This file is not available for registration" }, { status: 409 });
+    }
     return Response.json({ success: true });
   } catch (error) {
     return Response.json({ error: error?.message || 'Unable to register upload' }, { status: 500 });

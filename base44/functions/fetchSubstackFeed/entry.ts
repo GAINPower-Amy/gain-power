@@ -1,3 +1,5 @@
+import { assertPublicUrlResolvable } from '../../shared/security.ts';
+
 const FEEDS = [
   {
     key: "amypritchard",
@@ -43,10 +45,37 @@ const FEEDS = [
   },
 ];
 
+const MAX_REDIRECTS = 3;
+
+// Fetch a feed while refusing to follow redirects onto private/loopback hosts.
+// Every hop (initial URL included) is validated with the authoritative SSRF
+// guard, which also resolves DNS and fails closed — closing the DNS-rebinding
+// bypass that a plain hostname-string check leaves open.
+async function safeFetch(startUrl) {
+  let current = await assertPublicUrlResolvable(startUrl);
+  if (!current) throw new Error("blocked");
+  for (let hop = 0; hop <= MAX_REDIRECTS; hop++) {
+    const res = await fetch(current, {
+      headers: { "User-Agent": "Mozilla/5.0 (compatible; RSS reader)" },
+      redirect: "manual",
+    });
+    if (res.status >= 300 && res.status < 400) {
+      const loc = res.headers.get("location");
+      if (!loc) throw new Error("blocked");
+      let next = null;
+      try { next = new URL(loc, current).toString(); } catch { next = null; }
+      const safeNext = next ? await assertPublicUrlResolvable(next) : null;
+      if (!safeNext) throw new Error("blocked");
+      current = safeNext;
+      continue;
+    }
+    return res;
+  }
+  throw new Error("blocked");
+}
+
 async function parseFeed(feed, limit = 3) {
-  const res = await fetch(feed.url, {
-    headers: { "User-Agent": "Mozilla/5.0 (compatible; RSS reader)" },
-  });
+  const res = await safeFetch(feed.url);
   const xml = await res.text();
 
   // Parse items with regex
@@ -104,7 +133,8 @@ Deno.serve(async (req) => {
 
     let feedsToFetch;
     if (rawUrl) {
-      if (!/^https?:\/\//i.test(rawUrl)) {
+      // Only public http(s) hosts may be fetched server-side.
+      if (!(await assertPublicUrlResolvable(rawUrl))) {
         return Response.json({ error: "Invalid feed URL" }, { status: 400 });
       }
       const url = rawUrl.endsWith("/feed") ? rawUrl : `${rawUrl.replace(/\/$/, "")}/feed`;
@@ -126,6 +156,8 @@ Deno.serve(async (req) => {
 
     return Response.json({ feeds: results });
   } catch (error) {
-    return Response.json({ error: error.message }, { status: 500 });
+    // Never echo fetch errors (they expose internal host/port probing results).
+    console.error("fetchSubstackFeed error:", error?.message || error);
+    return Response.json({ error: "Unable to load feed" }, { status: 502 });
   }
 });

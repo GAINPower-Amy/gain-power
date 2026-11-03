@@ -47,23 +47,37 @@ export async function callerOwnsPrivateFile(
 }
 
 /**
- * Record (idempotently) that the current user uploaded fileUri. Called from
- * backend functions that handle private uploads on behalf of an authenticated
- * user (registerPrivateUpload, updateMyMemberProfile resume_url).
+ * Record that the current user uploaded fileUri. Called from backend functions
+ * that handle private uploads on behalf of an authenticated user
+ * (registerPrivateUpload, updateMyMemberProfile resume_url).
+ *
+ * Ownership is first-claim-wins: a URI that already has a *different* owner is
+ * never re-assigned, so naming someone else's private URI cannot transfer or
+ * duplicate access. Returns 'recorded' | 'already_owned' | 'conflict'.
  */
 export async function registerPrivateFile(
   base44: Base44Client,
   user: { id: string; email: string },
   fileUri: string
-): Promise<void> {
+): Promise<"recorded" | "already_owned" | "conflict"> {
   const uri = String(fileUri || "").trim();
-  if (!isPrivateUri(uri)) return; // only private uploads need ownership records
+  if (!isPrivateUri(uri)) return "recorded"; // only private uploads need ownership records
   const { identity } = await resolveCallerProfile(base44, user);
+  const email = String(user.email || "").toLowerCase();
   const existing = await base44.asServiceRole.entities.PrivateFileOwner.filter({ file_uri: uri });
-  if (existing && existing.length) return;
+  if (existing && existing.length) {
+    const alreadyMine = existing.some((o: any) =>
+      String(o.owner_email || "").toLowerCase() === email ||
+      (identity?.gain_id && o.gain_id === identity.gain_id)
+    );
+    if (alreadyMine) return "already_owned";
+    console.warn("registerPrivateFile: ownership conflict", { file_uri: uri, claimant: email });
+    return "conflict";
+  }
   await base44.asServiceRole.entities.PrivateFileOwner.create({
     file_uri: uri,
-    owner_email: String(user.email || "").toLowerCase(),
+    owner_email: email,
     gain_id: identity?.gain_id || "",
   });
+  return "recorded";
 }

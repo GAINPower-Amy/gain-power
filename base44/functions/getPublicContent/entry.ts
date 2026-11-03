@@ -44,6 +44,37 @@ const PUBLIC_ENTITIES = {
   Resource: { statusField: "status", publicValue: "published" }
 };
 
+// Strip private/internal keys out of a caller-supplied filter, including nested
+// $and / $or branches. Otherwise a filter on a stripped field (e.g.
+// submitter_email) still works as an existence oracle on data the response
+// deliberately hides.
+function sanitizeFilter(entity, filter) {
+  const blocked = new Set([...(PRIVATE_FIELDS[entity] || []), ...STRIP_ALWAYS]);
+  // For organizations the public projection is an allowlist, so only fields that
+  // are actually exposed may be filtered on (otherwise a private field such as
+  // contact_email or ein works as an existence oracle).
+  const allow = entity === "Organization" ? PUBLIC_ORG_FIELDS : null;
+  const cleanValue = (value) => {
+    if (Array.isArray(value)) return value.map(cleanValue);
+    if (!value || typeof value !== "object") return value;
+    const out = {};
+    for (const [key, inner] of Object.entries(value)) {
+      if (key.startsWith("$")) {
+        out[key] = cleanValue(inner);
+      } else if (allow ? allow.has(key) : !blocked.has(key)) {
+        out[key] = cleanValue(inner);
+      }
+    }
+    return out;
+  };
+  const source = filter && typeof filter === "object" ? filter : {};
+  const clean = cleanValue(source);
+  // Lifecycle fields are always forced by this function, never taken from the caller.
+  delete clean.status;
+  delete clean.listing_status;
+  return clean;
+}
+
 function sanitizeRecord(entity, record) {
   if (!record || typeof record !== "object") return record;
   if (entity === 'Organization') {
@@ -99,10 +130,9 @@ export default async function(req) {
       return Response.json({ result: sanitizeRecord(entity, record) }, { headers: PUBLIC_DATA_HEADERS });
     }
 
-    // list mode — force public visibility regardless of caller-supplied lifecycle fields.
-    const safeFilter = { ...(filter || {}) };
-    delete safeFilter.status;
-    delete safeFilter.listing_status;
+    // list mode — force public visibility regardless of caller-supplied lifecycle
+    // fields, and drop any filter key that names a private/internal field.
+    const safeFilter = sanitizeFilter(entity, filter);
 
     if (entity === "Organization") {
       const results = await svc.filter({

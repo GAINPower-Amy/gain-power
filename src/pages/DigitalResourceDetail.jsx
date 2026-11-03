@@ -92,18 +92,14 @@ export default function DigitalResourceDetail() {
     }
     
     if (resource.price === 0) {
-      // Free resource, just create purchase record and download
+      // Free resource: the entitlement is recorded server-side, never here.
       setLoading(true);
-      await base44.entities.DigitalResourcePurchase.create({
-        resource_id: resource.id,
-        resource_title: resource.title,
-        buyer_email: user.email,
-        buyer_name: user.full_name,
-        creator_email: resource.creator_email,
-        amount_paid: 0,
-        status: "completed"
-      });
-      await refetchPurchases();
+      try {
+        await base44.functions.invoke("claimFreeResource", { resource_id: resource.id });
+        await refetchPurchases();
+      } catch (e) {
+        console.error(e);
+      }
       setLoading(false);
       return;
     }

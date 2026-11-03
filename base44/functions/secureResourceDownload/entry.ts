@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import Stripe from 'npm:stripe@17.4.0';
 
 Deno.serve(async (req) => {
   try {
@@ -21,8 +22,9 @@ Deno.serve(async (req) => {
     const isCreator = resource.creator_email === user.email;
 
     let hasPurchased = false;
+    let purchases: any[] = [];
     if (!isCreator) {
-        const purchases = await base44.asServiceRole.entities.DigitalResourcePurchase.filter({
+        purchases = await base44.asServiceRole.entities.DigitalResourcePurchase.filter({
             resource_id: resource_id,
             buyer_email: user.email,
             status: "completed"
@@ -32,6 +34,31 @@ Deno.serve(async (req) => {
 
     if (!isCreator && !hasPurchased) {
         return Response.json({ error: 'Forbidden: You have not purchased this resource' }, { status: 403 });
+    }
+
+    // A purchase row is user-creatable, so its existence proves nothing for a paid
+    // resource. Only a Stripe-verified session (recorded by the webhook) entitles
+    // the buyer; the session must be paid and belong to this resource + buyer.
+    if (!isCreator && Number(resource.price) > 0) {
+        const sessionId = purchases.map((p) => p.stripe_session_id).find(Boolean);
+        if (!sessionId) {
+            return Response.json({ error: 'Forbidden: payment could not be verified' }, { status: 403 });
+        }
+        try {
+            const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
+            const session = await stripe.checkout.sessions.retrieve(sessionId);
+            const sessionBuyer = String(session.customer_details?.email || session.metadata?.buyer_email || '').toLowerCase();
+            const verified =
+                session.payment_status === 'paid' &&
+                String(session.metadata?.resource_id || '') === String(resource_id) &&
+                (!sessionBuyer || sessionBuyer === String(user.email || '').toLowerCase());
+            if (!verified) {
+                return Response.json({ error: 'Forbidden: payment could not be verified' }, { status: 403 });
+            }
+        } catch (verifyError) {
+            console.error('secureResourceDownload verify error:', verifyError?.message || verifyError);
+            return Response.json({ error: 'Forbidden: payment could not be verified' }, { status: 403 });
+        }
     }
 
     if (!resource.file_url) {

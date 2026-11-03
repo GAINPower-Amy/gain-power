@@ -102,7 +102,8 @@ Deno.serve(async (req) => {
           description = item.bio ? item.bio.replace(/[#*>\-`\n]/g, " ").slice(0, 200).trim() : `View ${item.full_name}'s profile on GAIN Power.`;
           image = item.headshot || DEFAULT_IMAGE;
           imageAlt = item.full_name;
-          redirectUrl = `${redirectOrigin}/member/${item.user_email}`;
+          // Canonical public profile URL — never the member's email address.
+          redirectUrl = `${redirectOrigin}/profile/${encodeURIComponent(item.slug || item.id)}`;
         }
       }
     }

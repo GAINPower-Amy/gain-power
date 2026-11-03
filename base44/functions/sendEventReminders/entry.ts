@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -49,15 +50,20 @@ Deno.serve(async (req) => {
                 const location = encodeURIComponent(event.location_text || event.location_type || 'Virtual');
                 const gCalLink = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${text}&dates=${dates}&details=${details}&location=${location}`;
 
+                // Member-controlled event fields are escaped before entering HTML.
+                const safeTitle = escapeHtml(event.title);
+                const safeAttendee = escapeHtml(rsvp.attendee_name || rsvp.user_email);
+                const safeWhere = escapeHtml(event.location_text || event.location_type || 'Virtual');
+                const safeEventUrl = escapeHtml(eventUrl);
                 const emailBody = `
                     <div style="font-family: sans-serif; max-width: 600px; margin: 0 auto;">
-                        <h2 style="color: #144fd9;">Reminder: ${event.title} is starting tomorrow!</h2>
-                        <p>Hi ${rsvp.attendee_name || rsvp.user_email},</p>
-                        <p>This is a quick reminder that <strong>${event.title}</strong> is starting in 24 hours.</p>
+                        <h2 style="color: #144fd9;">Reminder: ${safeTitle} is starting tomorrow!</h2>
+                        <p>Hi ${safeAttendee},</p>
+                        <p>This is a quick reminder that <strong>${safeTitle}</strong> is starting in 24 hours.</p>
                         <p><strong>When:</strong> ${startDate.toLocaleString()}</p>
-                        <p><strong>Where:</strong> ${event.location_text || event.location_type || 'Virtual'}</p>
+                        <p><strong>Where:</strong> ${safeWhere}</p>
                         <br/>
-                        <p><a href="${eventUrl}" style="background:#12ccf7;color:black;padding:10px 20px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;">View Event Details</a></p>
+                        <p><a href="${safeEventUrl}" style="background:#12ccf7;color:black;padding:10px 20px;text-decoration:none;border-radius:5px;font-weight:bold;display:inline-block;">View Event Details</a></p>
                         <br/>
                         <p>Add to your calendar:</p>
                         <ul>

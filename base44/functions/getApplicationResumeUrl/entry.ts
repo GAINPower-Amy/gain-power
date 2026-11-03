@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { callerOwnsPrivateFile } from '../../shared/fileOwnership.ts';
 
 async function canManageOrg(base44: any, user: any, orgId: string) {
   if (user.role === 'admin') return true;
@@ -33,11 +34,19 @@ Deno.serve(async (req) => {
     if (!application) return Response.json({ error: 'Application not found' }, { status: 404 });
 
     const isCandidate = application.candidate_email?.toLowerCase() === user.email?.toLowerCase();
-    const authorized = isCandidate || await canManageOrg(base44, user, application.org_id);
-    if (!authorized) return Response.json({ error: 'Forbidden' }, { status: 403 });
+    const managesOrg = await canManageOrg(base44, user, application.org_id);
+    if (!isCandidate && !managesOrg) return Response.json({ error: 'Forbidden' }, { status: 403 });
 
     if (!application.resume_url || !application.resume_url.startsWith('private/')) {
       return Response.json({ error: 'No secure resume is available for this application' }, { status: 404 });
+    }
+
+    // resume_url is client-editable at apply time, so being the candidate is not
+    // proof of ownership: the file must appear in the upload ledger under their
+    // identity. Hiring-side org managers are authorized by their org role instead.
+    if (!managesOrg) {
+      const owns = await callerOwnsPrivateFile(base44, user, application.resume_url);
+      if (!owns) return Response.json({ error: 'Forbidden' }, { status: 403 });
     }
 
     const { signed_url } = await base44.asServiceRole.integrations.Core.CreateFileSignedUrl({
