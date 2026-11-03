@@ -112,10 +112,10 @@
 .tt-card a.tt-card-link:hover{text-decoration:underline}
 .tt-path-card{color:var(--tt-text);display:flex;flex-direction:column}
 .tt-path-card .tt-icon{width:46px;height:46px;display:grid;place-items:center;background:var(--tt-cyan);color:#000;margin-bottom:8px}
-.tt-accent-mint .tt-icon{background:var(--tt-cyan)}
-.tt-accent-blue .tt-icon{background:var(--tt-lime)}
-.tt-accent-pink .tt-icon{background:#ededed;color:#000}
-.tt-accent-lime .tt-icon{background:var(--tt-lime)}
+.tt-accent-mint .tt-icon,
+.tt-accent-blue .tt-icon,
+.tt-accent-pink .tt-icon,
+.tt-accent-lime .tt-icon{background:var(--tt-cyan);color:#000}
 .tt-tag{align-self:flex-start;background:var(--tt-lime);color:#000;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:4px 8px}
 
 /* Resource card */
