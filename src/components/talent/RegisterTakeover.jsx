@@ -5,10 +5,9 @@ import { useAuth } from "@/lib/AuthContext";
 
 // Once-per-session dismissal so the takeover never nags a visitor.
 const SEEN_KEY = "tt_register_takeover_seen";
-// Sign-up runs on the platform host; the returnTo sends people back to the
-// Campaign Professionals microsite once they finish.
-const MICROSITE_URL = "https://campaignprofessionals.org";
-const REGISTER_URL = "https://gainpower.org/register?returnTo=" + encodeURIComponent(MICROSITE_URL);
+// Registration lives on the microsite itself, so visitors never leave the site
+// and never meet the waitlist.
+const REGISTER_PATH = "/talent-in-transition/register";
 
 // Full-screen invitation to create a GAIN Power account, shown to signed-out
 // visitors on the Campaign Professionals microsite after a short pause.
@@ -51,7 +50,7 @@ export default function RegisterTakeover() {
         <h2 id="tt-takeover-title">Register and join GAIN Power</h2>
         <p>Create your free account to connect with the people, jobs, programs, and training that keep campaign talent in democracy work.</p>
         <div className="tt-takeover-actions">
-          <a className="tt-button" href={REGISTER_URL}>Create my account<ArrowRight size={16} /></a>
+          <Link className="tt-button" to={REGISTER_PATH}>Create my account<ArrowRight size={16} /></Link>
           <Link className="tt-button tt-button-secondary" to="/login">I already have an account</Link>
         </div>
         <button type="button" className="tt-takeover-skip" onClick={dismiss}>

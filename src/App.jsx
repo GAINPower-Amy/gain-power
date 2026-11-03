@@ -306,7 +306,11 @@ const isComingSoonAllowed = (pathname) => {
 // Waitlist visits are handled separately by WaitlistDomainGuard and go to gainpower.org.
 const MICROSITE_HOSTS = ['campaignprofessionals.org', 'www.campaignprofessionals.org'];
 const MICROSITE_HOME = '/program/2026-post-election-training-series-in-partnership-with-dnc-arena';
-const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing', '/apply', '/join', '/register', '/registration']);
+const MICROSITE_REGISTER = '/talent-in-transition/register';
+// Sign-up entry points on the microsite go to its own registration page. The
+// waitlist is never shown there.
+const MICROSITE_SIGNUP_PATHS = new Set(['/apply', '/join', '/register', '/registration', '/waitlist']);
+const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing']);
 const isMicrositeHost = () =>
   typeof window !== 'undefined' && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
@@ -326,6 +330,9 @@ const AuthenticatedApp = () => {
   // every membership page land on the post-election microsite instead. This holds in
   // both launch modes, for signed-in visitors included.
   const micrositePath = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
+  if (isMicrositeHost() && MICROSITE_SIGNUP_PATHS.has(micrositePath)) {
+    return <Navigate to={MICROSITE_REGISTER} replace />;
+  }
   if (isMicrositeHost() && MICROSITE_HANDOFF_PATHS.has(micrositePath)) {
     return <Navigate to={MICROSITE_HOME} replace />;
   }

@@ -2,18 +2,26 @@ import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 
 const WAITLIST_URL = "https://gainpower.org/waitlist";
+// The Campaign Professionals microsite never shows the waitlist: a waitlist
+// visit there goes to the microsite's own registration page instead.
+const MICROSITE_HOSTS = ["campaignprofessionals.org", "www.campaignprofessionals.org"];
+const MICROSITE_REGISTER_URL = "https://campaignprofessionals.org/talent-in-transition/register";
+
+const onMicrosite = () =>
+  typeof window !== "undefined" && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
 export default function WaitlistDomainGuard({ children }) {
   const { pathname } = useLocation();
   const isWaitlist = pathname.toLowerCase().replace(/\/+$/, "") === "/waitlist";
+  const microsite = isWaitlist && !import.meta.env.DEV && onMicrosite();
   // Keep the editor usable; published waitlist visits belong to gainpower.org only.
   const redirect = isWaitlist && !import.meta.env.DEV &&
-    (window.location.hostname.toLowerCase() !== "gainpower.org" ||
+    (microsite || window.location.hostname.toLowerCase() !== "gainpower.org" ||
       window.location.protocol !== "https:" || pathname !== "/waitlist");
 
   useEffect(() => {
-    if (redirect) window.location.replace(WAITLIST_URL);
-  }, [redirect]);
+    if (redirect) window.location.replace(microsite ? MICROSITE_REGISTER_URL : WAITLIST_URL);
+  }, [redirect, microsite]);
 
   useEffect(() => {
     if (!isWaitlist || redirect) return;
