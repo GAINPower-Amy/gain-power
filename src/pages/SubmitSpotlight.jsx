@@ -10,6 +10,7 @@ const STORY_TYPES = [
   { value: "won_a_campaign", label: "🏆 Won a campaign" },
   { value: "used_a_resource", label: "📚 Used a resource" },
   { value: "used_a_training", label: "🎓 Took a training" },
+  { value: "election_day_joy", label: "🗳️ Election Day Joy" },
   { value: "other", label: "✨ Something else" },
 ];
 

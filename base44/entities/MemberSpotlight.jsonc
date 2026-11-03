@@ -49,6 +49,7 @@
         "won_a_campaign",
         "used_a_resource",
         "used_a_training",
+        "election_day_joy",
         "other"
       ],
       "description": "What kind of success story this is"
