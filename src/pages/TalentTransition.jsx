@@ -115,7 +115,6 @@ function Sessions() {
    recordings: finished.filter(e=>safeExternal(e.recording_video_url)),
   };
  }, [events]);
- const plans=[["Benefits navigation","Practical sessions on unemployment, health coverage, and where to get qualified help."],["Career clinics","Résumé reviews, interview preparation, career planning, and translating campaign experience."],["Career fairs and networking","Employer conversations, professional connections, and next-step opportunities."]];
  return <><PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]}/>
  <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="tt-logo-band"/>
  <p className="tt-series-blurb">{SERIES_BLURB}</p>
@@ -124,7 +123,7 @@ function Sessions() {
   {!!upcoming.length&&<section className="tt-section"><h2>Upcoming · {upcoming.length}</h2><div className="tt-event-list">{upcoming.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
   {!!past.length&&<section className="tt-section"><h2>Past · {past.length}</h2><div className="tt-event-list tt-event-list-past">{past.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
  </>}
- <section className="tt-section"><p className="tt-eyebrow">Program priorities · dates to be announced</p><div className="tt-grid tt-grid-three">{plans.map(([title,description])=><section className="tt-card" key={title}><h3>{title}</h3><p>{description}</p><span className="tt-tag">In planning</span></section>)}</div></section>
+
  <section className="tt-section"><h2>Recordings & takeaways</h2>{recordings.length?<div className="tt-grid tt-grid-three">{recordings.map(e=><ResourceCard key={e.id} title={e.title} provider="Event recording" description="Watch the published recording at your own pace." url={e.recording_video_url}/>)}</div>:<p>Recordings and written resources will appear here when available.</p>}<div className="tt-actions"><Action to="/events" secondary>All GAIN Power events</Action><Action to="/ProgramCareerFairs" secondary>Career fair information</Action></div></section></>;
 }
 function Partners() {
