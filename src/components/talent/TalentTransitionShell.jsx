@@ -13,7 +13,6 @@ const NAV = [
   ["careers", "Careers"],
   ["events", "Events"],
   ["partners", "Partner programs"],
-  ["task-force", "Help others"],
 ];
 
 const join = (section = "") => TT_ROOT + (section ? "/" + section : "");
