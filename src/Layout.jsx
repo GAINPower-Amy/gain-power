@@ -3,6 +3,7 @@ import { Link, useNavigate } from "react-router-dom";
 
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
+import { isLaunchWindowOpen } from "@/lib/launchWindow";
 import MessageNotificationBell from "@/components/messages/MessageNotificationBell";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import AdBanner from "@/components/shared/AdBanner";
@@ -105,9 +106,10 @@ export default function Layout({ children, currentPageName }) {
   useEffect(() => {
     if (isLoadingAuth) return;
 
-    // Not authenticated — redirect to waitlist
+    // Not authenticated — redirect to waitlist, except while the temporary
+    // open-house window is running, when the page is shown instead.
     if (!isAuth || !user) {
-      if (!isAuth && !PUBLIC_PAGES.includes(currentPageName)) {
+      if (!isAuth && !PUBLIC_PAGES.includes(currentPageName) && !isLaunchWindowOpen()) {
         window.location.href = '/Apply';
         return;
       }

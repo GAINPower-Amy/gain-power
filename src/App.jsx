@@ -10,6 +10,8 @@ import { BrowserRouter as Router, Route, Routes, Navigate, useLocation, useParam
 import PageNotFound from './lib/PageNotFound';
 import { resolveLegacyPath } from './lib/legacyRedirects';
 import { isPublicPreview } from '@/lib/publicPreview';
+import { isLaunchWindowOpen } from '@/lib/launchWindow';
+import LaunchWindowOutlet from '@/components/LaunchWindowOutlet';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
@@ -285,9 +287,8 @@ const PluralDirectoryRedirect = () => {
 // everyone and closes itself again the instant that moment passes. Set it to '' to keep
 // the gate shut. Set COMING_SOON_MODE to false permanently at launch.
 // Current window: opened 7:25 AM Eastern, Tuesday 2026-11-03, for three hours.
-const COMING_SOON_LIFT_UNTIL = '2026-11-03T10:25:00-05:00';
-const COMING_SOON_LIFT_MS = COMING_SOON_LIFT_UNTIL ? new Date(COMING_SOON_LIFT_UNTIL).getTime() : 0;
-const COMING_SOON_MODE = Date.now() >= COMING_SOON_LIFT_MS;
+// The window itself is defined in src/lib/launchWindow.js.
+const COMING_SOON_MODE = !isLaunchWindowOpen();
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
   '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
@@ -472,7 +473,7 @@ const AuthenticatedApp = () => {
       <Route path="/cookie-policy" element={<LayoutWrapper currentPageName="CookiePolicy"><CookiePolicy /></LayoutWrapper>} />
 
       {/* Protected workflows — authentication required */}
-      <Route element={<ProtectedRoute unauthenticatedElement={<Navigate to="/Apply" replace />} />}>
+      <Route element={<ProtectedRoute unauthenticatedElement={<LaunchWindowOutlet />} />}>
         {Object.entries(Pages).filter(([path]) => !PUBLIC_PAGE_KEYS.has(path) && !path.startsWith("Admin")).map(([path, Page]) => (
           <Route
             key={path}
