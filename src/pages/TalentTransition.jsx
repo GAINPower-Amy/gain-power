@@ -21,8 +21,6 @@ const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Fin
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
   ["Mind the Movement", "https://mindthemovement.org/", HeartPulse, "Free and low-cost mental health care, peer support groups, and resources for campaign staff, organizers, and other democracy workers."],
-  ["Arena · Job Search Accelerator", "https://arena.run/job-search", Briefcase, "Career support after the midterms: networking events, résumé workshops, coaching, job search tools, and a virtual careers fair."],
-  ["DNC · Post-Election Training", "https://platform.winnable.app/events/2026-post-election-training-i0c8fg70", CalendarDays, "Register for the DNC's free post-election training sessions, offered in partnership with Arena and GAIN Power."],
 ];
 const NEEDS = ["Health coverage", "Unemployment / practical support", "Résumé / interviews", "Job opportunities", "Career fairs", "Networking / mentorship", "Professional development", "Rest / wellbeing"];
 const CONTRIBUTIONS = ["Resource review", "Career coaching / mentoring", "Employer / recruiter", "State / community connector", "Session hosting", "Participant perspective"];
@@ -132,6 +130,7 @@ function Sessions() {
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
  <div className="tt-grid tt-grid-three">{PARTNERS.map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
+ <section className="tt-card tt-partner-series mt-6"><CalendarDays className="tt-blue" size={23}/><h3>Post-Election Training Series · DNC, Arena, and GAIN Power</h3><p>Our own 14-part program with the DNC and Arena: skill-building workshops, résumé reviews, LinkedIn sessions, and panels on what comes next. Free, no login needed.</p><Action to={PROGRAM_URL}>See all 14 events</Action></section>
  </>;
 }
 function InterestForm({ helping = false }) {
