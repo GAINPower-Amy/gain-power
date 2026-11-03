@@ -19,6 +19,29 @@
     "submitter_headshot": {
       "type": "string"
     },
+    "media": {
+      "type": "array",
+      "description": "Photos and videos attached to the story: uploaded files or pasted media links",
+      "items": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "image",
+              "video",
+              "link"
+            ]
+          },
+          "name": {
+            "type": "string"
+          }
+        }
+      }
+    },
     "story_type": {
       "type": "string",
       "enum": [
