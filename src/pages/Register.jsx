@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { safeAuthReturn } from "@/lib/authReturn";
+import { safeAuthReturn, safeSignupReturn } from "@/lib/authReturn";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -29,6 +29,9 @@ const persistConsent = ({ phone, marketing, transactional }) => {
 // Resolve a same-origin returnTo so each sign-up path lands the member back
 // where they were heading (falls back to the home dashboard).
 const returnTo = safeAuthReturn(new URLSearchParams(window.location.search).get("returnTo"), "/");
+// Sign-ups that start on the Campaign Professionals microsite return there once
+// the emailed code is verified.
+const afterSignup = safeSignupReturn(new URLSearchParams(window.location.search).get("returnTo"), returnTo);
 
 export default function Register() {
   const [phone, setPhone] = useState("");
@@ -135,7 +138,7 @@ export default function Register() {
       const token = res?.access_token;
       if (!token) throw new Error("Verification did not complete. Please try again.");
       await base44.auth.setToken(token);
-      window.location.href = returnTo; // hard redirect — auth provider re-initializes
+      window.location.href = afterSignup; // hard redirect — auth provider re-initializes
     } catch (err) {
       setError(err?.response?.data?.error || err?.message || "That code didn't work. Try again.");
       setLoading(false);
