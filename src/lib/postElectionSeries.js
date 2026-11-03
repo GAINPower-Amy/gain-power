@@ -14,6 +14,4 @@ export const SERIES_BLURB =
 // The first photo fills the header band; the rest become the strip below.
 export const CAMPAIGN_PHOTOS = [
   "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/e0fa330a4_image.png",
-  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/c9d307ed1_image.png",
-  "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/1e771e608_7D533C9B-B80E-4272-8C74-59D29790D64A_1_105_c.jpeg",
 ];
