@@ -242,7 +242,7 @@ const PUBLIC_PATHS = new Set([
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations',
-  '/code-of-conduct', '/nda', '/getinvolved',
+  '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
 ]);
 
@@ -291,7 +291,7 @@ const PluralDirectoryRedirect = () => {
 const COMING_SOON_MODE = !isLaunchWindowOpen();
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
-  '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
+  '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda', '/shareyourstory',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
 ]);
 const isComingSoonAllowed = (pathname) => {
@@ -409,6 +409,9 @@ const AuthenticatedApp = () => {
       <Route path="/embed/consultants" element={<ConsultantDirectoryEmbed />} />
       <Route path="/embed" element={<EmbedPartnerKit />} />
       <Route path="/embed/partner-kit" element={<EmbedPartnerKit />} />
+      {/* Share Your Story is open to everyone, signed in or not — people arrive from a
+          posted or emailed link. Submissions go through the submitSpotlight function. */}
+      <Route path="/shareyourstory" element={<LayoutWrapper currentPageName="SubmitSpotlight"><SubmitSpotlight /></LayoutWrapper>} />
 
       {/* Public discovery routes — approved/published records only.
           "/" is public: signed-out visitors see the marketing hero page; signed-in members
@@ -601,11 +604,6 @@ const AuthenticatedApp = () => {
         <Route path="/SubmitArticle" element={
           <LayoutWrapper currentPageName="SubmitArticle">
             <SubmitArticle />
-          </LayoutWrapper>
-        } />
-        <Route path="/shareyourstory" element={
-          <LayoutWrapper currentPageName="SubmitSpotlight">
-            <SubmitSpotlight />
           </LayoutWrapper>
         } />
         <Route path="/AdminPolls" element={

@@ -44,13 +44,15 @@ export default function SubmitSpotlight() {
     }
     setSubmitting(true);
     try {
-      const firstImage = media.find((m) => m.type === "image");
-      await base44.entities.MemberSpotlight.create({
+      const res = await base44.functions.invoke("submitSpotlight", {
         ...form,
         media: media.map(({ url, type, name }) => ({ url, type, name })),
         media_release_agreed: releaseAccepted,
-        submitter_headshot: firstImage?.url || "",
       });
+      if (res.data?.error) {
+        setError(res.data.error);
+        return;
+      }
       setSubmitted(true);
     } catch {
       setError("Something went wrong sending your story. Please try again.");
