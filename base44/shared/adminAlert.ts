@@ -1,4 +1,4 @@
-// Staff alert fan-out: in-app notification for every platform admin on gainpower.app
+// Staff alert fan-out: in-app notification for every platform admin on gainpower.org
 // PLUS a best-effort push to the GAINiverse CRM. Never throws; never blocks the caller.
 // Staff-facing events only. Never member DMs, comments or other private content.
 import { pushToCrm } from './crmPush.ts';
@@ -7,7 +7,7 @@ export interface AdminAlert {
   kind: string;
   title: string;
   body?: string;
-  path?: string;          // in-app route for gainpower.app admins, e.g. "/AdminApplications"
+  path?: string;          // in-app route for gainpower.org admins, e.g. "/AdminApplications"
   external_id?: string;   // dedupes webhook retries
   metadata?: Record<string, unknown>;
 }

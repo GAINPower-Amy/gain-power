@@ -384,7 +384,7 @@ export default function Register() {
           <div className="bg-[#f4f4f4] border border-black/5 rounded-xl p-4 text-xs text-black/70 leading-relaxed">
             <p><span className="font-semibold">Msg &amp; data rates may apply.</span> Message frequency varies by message type. Text messages are optional and are not required to create an account.</p>
             <p className="mt-2">We do not sell or share your mobile number or opt-in consent with third parties for their marketing.</p>
-            <p className="mt-2">Reply <span className="font-semibold">STOP</span> to opt out of any or all messages at any time. Reply <span className="font-semibold">HELP</span> for help or contact us at support@gainpower.app.</p>
+            <p className="mt-2">Reply <span className="font-semibold">STOP</span> to opt out of any or all messages at any time. Reply <span className="font-semibold">HELP</span> for help or contact us at support@gainpower.org.</p>
             <p className="mt-2">For more information, see our{" "}
               <a href="/terms" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-medium hover:underline">Terms of Use</a>{" "}
               and{" "}

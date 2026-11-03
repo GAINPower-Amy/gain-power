@@ -2,7 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 
 // Read-only public job feed for GAIN Power board apps (e.g. Democracy.media).
 //
-// gainpower.app owns the one canonical job pool. A board app is a filtered view of it:
+// gainpower.org owns the one canonical job pool. A board app is a filtered view of it:
 // it asks this endpoint for the jobs of the types it is allowed to show, and links
 // applicants back to the hub. Nothing here writes data.
 //
