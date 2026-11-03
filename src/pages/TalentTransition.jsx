@@ -112,7 +112,6 @@ function Sessions() {
   return {
    upcoming: sorted.filter(e=>new Date(e.end_time || e.start_time).getTime()>=now),
    past: [...finished].reverse(),
-   recordings: finished.filter(e=>safeExternal(e.recording_video_url)),
   };
  }, [events]);
  return <><PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]}/>
@@ -123,8 +122,7 @@ function Sessions() {
   {!!upcoming.length&&<section className="tt-section"><h2 className="tt-event-heading">Upcoming · {upcoming.length}</h2><div className="tt-event-list">{upcoming.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
   {!!past.length&&<section className="tt-section"><h2>Past · {past.length}</h2><div className="tt-event-list tt-event-list-past">{past.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
  </>}
-
- <section className="tt-section"><h2>Recordings & takeaways</h2>{recordings.length?<div className="tt-grid tt-grid-three">{recordings.map(e=><ResourceCard key={e.id} title={e.title} provider="Event recording" description="Watch the published recording at your own pace." url={e.recording_video_url}/>)}</div>:<p>Recordings and written resources will appear here when available.</p>}<div className="tt-actions"><Action to="/events" secondary>All GAIN Power events</Action><Action to="/ProgramCareerFairs" secondary>Career fair information</Action></div></section></>;
+ </>;
 }
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
