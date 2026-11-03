@@ -13,6 +13,10 @@
     "submitter_email": {
       "type": "string"
     },
+    "submitter_phone": {
+      "type": "string",
+      "description": "Submitter's phone number, collected with the story submission"
+    },
     "submitter_title": {
       "type": "string"
     },
@@ -41,6 +45,11 @@
           }
         }
       }
+    },
+    "media_release_agreed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Submitter accepted the photo and video release for the media they shared (rights to share, permission to use with credit)"
     },
     "story_type": {
       "type": "string",

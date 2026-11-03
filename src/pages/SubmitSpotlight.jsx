@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { Link } from "react-router-dom";
 import { Star, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
 import MediaUploader from "@/components/spotlights/MediaUploader";
 
 const STORY_TYPES = [
@@ -14,11 +15,12 @@ const STORY_TYPES = [
   { value: "other", label: "✨ Something else" },
 ];
 
-const EMPTY = { submitter_name: "", submitter_email: "", story_type: "", headline: "", story: "" };
+const EMPTY = { submitter_name: "", submitter_email: "", submitter_phone: "", story_type: "", headline: "", story: "" };
 
 export default function SubmitSpotlight() {
   const [form, setForm] = useState(EMPTY);
   const [media, setMedia] = useState([]);
+  const [releaseAccepted, setReleaseAccepted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -36,12 +38,17 @@ export default function SubmitSpotlight() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    if (media.length > 0 && !releaseAccepted) {
+      setError("Please accept the photo and video release so we're able to share what you send.");
+      return;
+    }
     setSubmitting(true);
     try {
       const firstImage = media.find((m) => m.type === "image");
       await base44.entities.MemberSpotlight.create({
         ...form,
         media: media.map(({ url, type, name }) => ({ url, type, name })),
+        media_release_agreed: releaseAccepted,
         submitter_headshot: firstImage?.url || "",
       });
       setSubmitted(true);
@@ -106,7 +113,7 @@ export default function SubmitSpotlight() {
           </div>
         </div>
 
-        <div className="grid sm:grid-cols-2 gap-4">
+        <div className="grid sm:grid-cols-3 gap-4">
           <div>
             <label className="block text-xs text-black/50 mb-1">Name *</label>
             <input
@@ -123,6 +130,17 @@ export default function SubmitSpotlight() {
               type="email"
               value={form.submitter_email}
               onChange={(e) => set("submitter_email", e.target.value)}
+              className="w-full border border-black/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-black/40"
+            />
+          </div>
+          <div>
+            <label className="block text-xs text-black/50 mb-1">Phone *</label>
+            <input
+              required
+              type="tel"
+              value={form.submitter_phone}
+              onChange={(e) => set("submitter_phone", e.target.value)}
+              placeholder="(555) 555-5555"
               className="w-full border border-black/15 rounded-xl px-4 py-2.5 text-sm focus:outline-none focus:border-black/40"
             />
           </div>
@@ -152,6 +170,24 @@ export default function SubmitSpotlight() {
         </div>
 
         <MediaUploader value={media} onChange={setMedia} />
+
+        <div className="rounded-2xl border border-black/15 bg-black/[0.02] p-4">
+          <div className="flex items-start gap-3">
+            <Checkbox
+              id="media-release"
+              checked={releaseAccepted}
+              onCheckedChange={(v) => setReleaseAccepted(v === true)}
+              className="mt-0.5 border-black/40 data-[state=checked]:bg-black data-[state=checked]:border-black"
+            />
+            <label htmlFor="media-release" className="text-xs text-black/70 leading-relaxed cursor-pointer">
+              <span className="font-semibold text-black">Photo &amp; video release</span>
+              {media.length > 0 && <span className="text-red-600"> *</span>} — I took the photos and videos I'm
+              sharing, or I have permission from the people who did and from anyone shown in them. I give GAIN
+              Power permission to use them on its website, in emails, and on social media alongside my name, and I
+              understand I can ask for them to be taken down at any time.
+            </label>
+          </div>
+        </div>
 
         {error && <p className="text-sm text-red-600">{error}</p>}
 
