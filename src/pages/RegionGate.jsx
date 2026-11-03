@@ -4,6 +4,9 @@ import { base44 } from "@/api/base44Client";
 import { Globe, KeyRound, ArrowRight, Loader2 } from "lucide-react";
 
 const BYPASS_KEY = "gainpower_region_bypass";
+// This gate guards account creation, so everyone who passes it lands on the
+// registration form — never the sign-in page.
+const REGISTER_PATH = "/register";
 
 export default function RegionGate() {
   const navigate = useNavigate();
@@ -13,26 +16,27 @@ export default function RegionGate() {
   const [verifying, setVerifying] = useState(false);
   const [error, setError] = useState("");
 
-  // Detect the visitor's region on mount. US/RW visitors skip straight to login;
-  // already-bypassed visitors (valid code entered this session) also continue.
+  // Detect the visitor's region on mount. US/RW visitors skip straight to
+  // registration; already-bypassed visitors (valid code entered this session)
+  // also continue there.
   useEffect(() => {
     (async () => {
       const bypass = sessionStorage.getItem(BYPASS_KEY);
       if (bypass) {
-        navigate("/login", { replace: true });
+        navigate(REGISTER_PATH, { replace: true });
         return;
       }
       try {
         const res = await base44.functions.invoke("detectRegion", {});
         const data = res?.data || {};
         if (data.allowed) {
-          navigate("/login", { replace: true });
+          navigate(REGISTER_PATH, { replace: true });
           return;
         }
         setRegion(data);
       } catch {
-        // If detection fails, do not block — send them to login rather than trap them.
-        navigate("/login", { replace: true });
+        // If detection fails, do not block — let them register rather than trap them.
+        navigate(REGISTER_PATH, { replace: true });
       } finally {
         setChecking(false);
       }
@@ -50,7 +54,7 @@ export default function RegionGate() {
       const res = await base44.functions.invoke("validateAccessCode", { code: trimmed });
       if (res?.data?.valid) {
         try { sessionStorage.setItem(BYPASS_KEY, "1"); } catch {}
-        navigate("/login", { replace: true });
+        navigate(REGISTER_PATH, { replace: true });
       } else {
         setError(res?.data?.error || "That code is not valid.");
       }
