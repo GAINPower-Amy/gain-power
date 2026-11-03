@@ -17,7 +17,7 @@ Consultant Directory Embed,https://gainpower.org/embed/consultants,Embeddable co
 Embed Partner Kit,https://gainpower.org/embed,Partner embed toolkit,Partner sites that paste the embed URL
 Embed Partner Kit (alias),https://gainpower.org/embed/partner-kit,Partner embed toolkit (alias),Partner sites that paste the embed URL
 Jobs,https://gainpower.org/jobs,Public job board with search and filters,Footer; Mobile menu › Individuals; shared: legacyRedirects x4; CareerExplorer x2; FindYourLane x2; +18 more
-Job Detail,https://gainpower.org/job/<job-slug>,Full job posting page (also reachable at /<org-slug>/<date>/<job-slug>) · Also reachable as /JobDetail?id=<id>,EcosystemMap; TrackingEventsTable
+Job Detail,https://gainpower.org/job/<job-slug>,Full job posting page (also reachable at /<org-slug>/<date>/<job-slug>) · Also reachable as /JobDetail?id=<id>,EcosystemMap x2; TrackingEventsTable x2; AIMatchmaker; AdminJobs; FeedRightSidebar; +5 more
 Democracy Directory,https://gainpower.org/democracydirectory,Directory home: search all organizations and browse sectors,Footer; Header nav; Router (redirect/alias) x5; shared: legacyRedirects x2; FeaturedOrganizationsCarousel; +12 more
 Nonprofit Directory,https://gainpower.org/democracydirectory/nonprofits,Nonprofit and advocacy organization listings,Header nav; DirectorySectorGrid x4; OrgCompare x3; Directory x2; Router (redirect/alias) x2; +2 more
 Political Directory,https://gainpower.org/democracydirectory/political,Parties candidates committees campaigns and PACs,Header nav; DirectorySectorGrid x3; DirectoryHero; Router (redirect/alias); shared: organizationTaxonomy
@@ -25,25 +25,25 @@ Consultants & Services Directory,https://gainpower.org/democracydirectory/market
 Media Directory,https://gainpower.org/DirectoryMedia,News outlets publishers and independent media listings,DirectorySectorGrid x4; DirectoryHero; shared: organizationTaxonomy
 Campaign Directory,https://gainpower.org/DirectoryCampaigns,Candidate campaigns and ballot measures directory,DirectorySectorGrid
 People,https://gainpower.org/people,Member directory with advisors tab,Header nav x2; Footer; CommunityHub x4; TalentTransition x2; Diversity; +10 more
-Member Profile,https://gainpower.org/profile/<member-slug>,Public member profile page,AdminProfileCompleteness x2; shared: profileUrls x2; AdminCRM; HonoraryCouncil; MemberProfileCard; +3 more
-Organization Profile,https://gainpower.org/org/<org-slug>,Public organization profile page · Also reachable as /OrgProfile?slug=<slug>,OrgCard x2; shared: profileUrls x2; AdminCRM; AdminOrgEnricher; EcosystemMap; +4 more
+Member Profile,https://gainpower.org/profile/<member-slug>,Public member profile page,AdminProfileCompleteness x4; shared: profileUrls x4; AdminCRM x2; HonoraryCouncil x2; MemberProfileCard x2; +6 more
+Organization Profile,https://gainpower.org/org/<org-slug>,Public organization profile page · Also reachable as /OrgProfile?slug=<slug>,OrgCard x5; AdminOrgEnricher x4; shared: profileUrls x4; AdminCRM x2; AdminOrgCompleteness x2; +25 more
 Events,https://gainpower.org/events,Community events calendar with RSVP,Footer; Header nav; shared: legacyRedirects x8; CommunityHub x3; EventCreate x3; +13 more
-Event Detail,https://gainpower.org/event/<event-id>,Event page with details and tickets (also /<org-slug>/events/<date>/<slug>) · Also reachable as /EventDetail?id=<id>,CommunityHub; shared: useActivityFeed
+Event Detail,https://gainpower.org/event/<event-id>,Event page with details and tickets (also /<org-slug>/events/<date>/<slug>) · Also reachable as /EventDetail?id=<id>,CommunityHub x2; shared: useActivityFeed x2; CalendarView; EventCard; Home; +1 more
 Posts,https://gainpower.org/posts,Community posts feed,Footer; shared: legacyRedirects x3; PostDetail x2; OrgCard
-Post Detail,https://gainpower.org/post/<post-id>,Single post with comments and reactions · Also reachable as /PostDetail?id=<id>,shared: useActivityFeed x2
+Post Detail,https://gainpower.org/post/<post-id>,Single post with comments and reactions · Also reachable as /PostDetail?id=<id>,shared: useActivityFeed x4; PostCard
 Thought Leadership,https://gainpower.org/thought-leadership,Articles and essays from members,shared: legacyRedirects x5; Router (redirect/alias)
-Article Detail,https://gainpower.org/article/<article-id>,Single thought leadership article · Also reachable as /ThoughtLeadershipDetail?id=<id>,No links found in code (direct URL only)
+Article Detail,https://gainpower.org/article/<article-id>,Single thought leadership article · Also reachable as /ThoughtLeadershipDetail?id=<id>,ThoughtLeadershipFeed
 Writing,https://gainpower.org/writing,Member writing feed,No links found in code (direct URL only)
 Resources,https://gainpower.org/resources,Guides tools trainings Q&A and tips hub,Header nav; RequestTraining x2; SubmitArticle x2; SubmitResource x2; shared: legacyRedirects x2; +6 more
-Guide Detail,https://gainpower.org/guide/<guide-id>,Single guide page · Also reachable as /GuideDetail?id=<id>,No links found in code (direct URL only)
-Advisor Detail,https://gainpower.org/advisor/<advisor-id>,Advisor profile with booking,OfficeHours; TalentTaskforce
+Guide Detail,https://gainpower.org/guide/<guide-id>,Single guide page · Also reachable as /GuideDetail?id=<id>,GuidesTab x2
+Advisor Detail,https://gainpower.org/advisor/<advisor-id>,Advisor profile with booking,OfficeHours x2; TalentTaskforce x2
 Help Center,https://gainpower.org/help,Help documentation (also /Help),Footer; Header nav; HelpTopic x3; shared: legacyRedirects x2; Directory
 Help Topic,https://gainpower.org/help/<topic-id>,Single help topic,HelpTopic
 About,https://gainpower.org/about,About GAIN Power,Footer; Header nav; shared: legacyRedirects x8; Directory
 Our Story,https://gainpower.org/our-story,Origin story and mission,Home; shared: legacyRedirects
 Diversity,https://gainpower.org/diversity,Diversity and anti-racism statement,Footer; Footer (GAINiverse list); Header nav; About; Home
 Contact,https://gainpower.org/contact,Contact form,Footer; Header nav; Diversity x2; CodeOfConduct; Help; +6 more
-Pricing,https://gainpower.org/pricing,Membership plans and pricing,Footer; Header nav; Header nav; OrgJobDashboard x2; OrgJobEdit x2; +6 more
+Pricing,https://gainpower.org/pricing,Membership plans and pricing,Header nav x2; Footer; OrgJobDashboard x2; OrgJobEdit x2; Join; +5 more
 Why List Your Org,https://gainpower.org/why-list-your-org,Benefits of listing an organization in the directory,Router (redirect/alias); shared: sitePagesIndex
 Testimonials,https://gainpower.org/testimonials,Member testimonials gallery,No links found in code (direct URL)
 Submit a Testimonial,https://gainpower.org/testimonial,Testimonial submission form · Also reachable as /SubmitTestimonial,TestimonialsShowcase x3
@@ -98,7 +98,7 @@ Add To Home Screen,https://gainpower.org/AddToHomeScreen,Install app instruction
 Job Applications,https://gainpower.org/JobApplications,Your job applications (login required),OrgJobDashboard x2; InterviewScheduler
 My Digital Products,https://gainpower.org/MyDigitalProducts,Purchased digital resources (login required),Header account menu; Mobile menu › My Account
 Digital Marketplace,https://gainpower.org/DigitalMarketplace,Digital resources store (login required),GuideDetail x2; SubmitDigitalResource x2; DigitalResourceDetail; OrgNextStepsWidget
-Digital Resource Detail,https://gainpower.org/resource/<resource-id>,Single digital resource page (login required) · Also reachable as /DigitalResourceDetail?id=<id>,DigitalMarketplace
+Digital Resource Detail,https://gainpower.org/resource/<resource-id>,Single digital resource page (login required) · Also reachable as /DigitalResourceDetail?id=<id>,DigitalMarketplace x2
 Submit Digital Resource,https://gainpower.org/SubmitDigitalResource,Publish a digital resource (login required),ContributeActionBar; DigitalMarketplace
 Submit Article,https://gainpower.org/SubmitArticle,Submit a thought leadership article (login required),AdminThoughtLeadership; Resources; shared: legacyRedirects
 Submit Spotlight,https://gainpower.org/SubmitSpotlight,Share your story form (also /shareyourstory; login required),shared: legacyRedirects x2
@@ -131,7 +131,7 @@ RFP Detail,https://gainpower.org/RFPDetail,RFP detail page (login required),RFPP
 Submit Proposal,https://gainpower.org/SubmitProposal,Respond to an RFP with a proposal (login required),No links found in code (direct URL only)
 Project Dashboard,https://gainpower.org/ProjectDashboard,Procurement project dashboard (login required),No links found in code (direct URL only)
 Technology Product Detail,https://gainpower.org/TechnologyProductDetail,Tech product detail page (login required),MarketplaceCompare; MarketplaceShortlist
-Gig Detail,https://gainpower.org/gig/<gig-slug>,Gig detail page (admin only),No links found in code (direct URL only)
+Gig Detail,https://gainpower.org/gig/<gig-slug>,Gig detail page (admin only),GigManage x2; GigCard; MyGigOrders
 Gig Create,https://gainpower.org/GigCreate,Create a gig listing (admin only),GigManage x3; OrgGigsTab x2; GigDetail
 Gig Manage,https://gainpower.org/GigManage,Manage gigs (admin only),GigCreate x2
 My Gig Orders,https://gainpower.org/MyGigOrders,Gig purchase orders (admin only),No links found in code (direct URL only)
@@ -193,12 +193,12 @@ Democracy Activists News,https://gainpower.org/DemocracyActivistsNews,Admin news
 Interview Scheduler,https://gainpower.org/InterviewScheduler,Interview scheduling (admin only),No links found in code (direct URL only)
 Interview Feedback,https://gainpower.org/InterviewFeedback,Interview feedback review (admin only),No links found in code (direct URL only)
 Procurement Projects,https://gainpower.org/ProcurementProjects,Procurement projects list (admin only),ProcurementProjectDetail; Router (redirect/alias)
-Procurement Project Detail,https://gainpower.org/project/<project-id>,Single procurement project (admin only),ProcurementProjects
+Procurement Project Detail,https://gainpower.org/project/<project-id>,Single procurement project (admin only),ProcurementProjects x2
 Redirect: /directory,https://gainpower.org/directory,Redirects to /democracydirectory,Router (redirect/alias) x2
 Redirect: /directories,https://gainpower.org/directories,Redirects to /democracydirectory,Router (redirect/alias)
 Redirect: /democracydirectories,https://gainpower.org/democracydirectories,Redirects to /democracydirectory,Router (redirect/alias)
 Redirect: /user/<slug>,https://gainpower.org/user/<member-slug>,Redirects to /profile/<slug>,No links found in code (direct URL only)
-Redirect: /member/<slug>,https://gainpower.org/member/<member-slug>,Redirects to /profile/<slug>,MemberLeaderboard x2; MemberSpotlightCarousel x2; MyConnections x2; MentionTag; NextStepsWidget; +2 more
+Redirect: /member/<slug>,https://gainpower.org/member/<member-slug>,Redirects to /profile/<slug>,MemberLeaderboard x4; MemberSpotlightCarousel x4; MyConnections x4; AdminBadges x2; MentionTag x2; +7 more
 Redirect: /Home,https://gainpower.org/Home,Redirects to /,Router (redirect/alias); SubmitFeedback
 Redirect: /Join,https://gainpower.org/Join,Redirects to /waitlist,VendorDashboard x2; Router (redirect/alias)
 Redirect: /ThoughtLeadership,https://gainpower.org/ThoughtLeadership,Redirects to /thought-leadership,ThoughtLeadershipDetail x2; Resources; Router (redirect/alias); ThoughtLeadershipFeed
@@ -227,7 +227,9 @@ Redirect: /networking-guide,https://gainpower.org/networking-guide,Shows the Peo
 Redirect: /Admincontrol,https://gainpower.org/Admincontrol,Redirects to /AdminAccessCodes,Router (redirect/alias)
 Redirect: /orgCRM,https://gainpower.org/orgCRM,Redirects to /AdminOrgs,No links found in code (direct URL only)
 Redirect: /ProcurementProjectDetail,https://gainpower.org/ProcurementProjectDetail,Redirects to /ProcurementProjects,Router (redirect/alias)
-Redirect: /MyGigOrders legacy path /GigMarketplace,https://gainpower.org/GigMarketplace,Redirects to /democracydirectory/marketplace,GigDetail x2; MyGigOrders; Router (redirect/alias)
+Talent in Transition Registration,https://gainpower.org/talent-in-transition/register,"Account creation for the Talent in Transition microsite, inside that site's own shell so visitors never leave it",RegistrationPopup
+Program / Series Page,https://gainpower.org/program/<program-slug>,"Every event in one program or series (for example /program/2026-post-election-training-series-in-partnership-with-dnc-arena), split into upcoming and past",TalentTransition; TalentTransitionShell; shared: program
+Recruiter Jobs Feed,https://gainpower.org/RecruiterDashboard,Recruiter job feed view (admin only),Header admin menu; AdminDashboard
 Talent in Transition Registration,https://gainpower.org/talent-in-transition/register,"Account creation for the Talent in Transition microsite, inside that site's own shell so visitors never leave it",RegistrationPopup
 Program / Series Page,https://gainpower.org/program/<program-slug>,"Every event in one program or series (for example /program/2026-post-election-training-series-in-partnership-with-dnc-arena), split into upcoming and past",TalentTransition; TalentTransitionShell; shared: program
 Recruiter Jobs Feed,https://gainpower.org/RecruiterDashboard,Recruiter job feed view (admin only),Header admin menu; AdminDashboard
