@@ -22,7 +22,7 @@ const LOCATION_ICONS = {
   hybrid: Building2,
 };
 
-export default function EventCard({ event, hostOrg }) {
+export default function EventCard({ event, hostOrg, showHost = true }) {
   const navigate = useNavigate();
   const LocationIcon = LOCATION_ICONS[event.event_type] || MapPin;
   const startDate = event.start_time ? moment(event.start_time) : null;
@@ -95,20 +95,22 @@ export default function EventCard({ event, hostOrg }) {
               {event.description}
             </p>
           )}
-          <div className="flex items-center gap-1.5 mt-0.5">
-            <img
-              src={host.logo || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png"}
-              alt={host.org_name}
-              className="w-4 h-4 rounded object-contain bg-black/[0.03] shrink-0"
-            />
-            <button
-              type="button"
-              onClick={goHost}
-              className={`text-xs text-black/50 hover:text-black hover:underline underline-offset-2 truncate ${host.slug ? "cursor-pointer" : "cursor-default"}`}
-            >
-              Hosted by {host.org_name}
-            </button>
-          </div>
+          {showHost && (
+            <div className="flex items-center gap-1.5 mt-0.5">
+              <img
+                src={host.logo || "https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png"}
+                alt={host.org_name}
+                className="w-4 h-4 rounded object-contain bg-black/[0.03] shrink-0"
+              />
+              <button
+                type="button"
+                onClick={goHost}
+                className={`text-xs text-black/50 hover:text-black hover:underline underline-offset-2 truncate ${host.slug ? "cursor-pointer" : "cursor-default"}`}
+              >
+                Hosted by {host.org_name}
+              </button>
+            </div>
+          )}
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {startDate && (
               <span className="flex items-center gap-1 text-[10px] text-black/40">
