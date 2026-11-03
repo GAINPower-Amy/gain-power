@@ -163,6 +163,7 @@
 .tt-logo-band{display:block;width:100%;margin:0 0 22px;border:2px solid var(--tt-line)}
 .tt-series-blurb{margin:0 0 26px!important;font-size:16px;line-height:1.6;color:var(--tt-mute)!important;max-width:900px}
 .tt-event-list{display:flex;flex-direction:column;gap:12px}
+.tt-event-heading{margin-bottom:20px}
 .tt-event-list-past{opacity:.8}
 .tt-event-loading{display:flex;flex-direction:column;gap:12px;margin-bottom:32px}
 .tt-skeleton{height:120px;background:#f2f2f2;border:2px solid var(--tt-line);animation:tt-pulse 1.6s ease-in-out infinite}

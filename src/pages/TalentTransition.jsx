@@ -120,7 +120,7 @@ function Sessions() {
  <p className="tt-series-blurb">{SERIES_BLURB}</p>
  {CAMPAIGN_PHOTOS.length>1&&<div className="tt-photo-strips">{CAMPAIGN_PHOTOS.slice(1).map(photo=><div className="tt-photo-strip" key={photo}><span className="tt-photo-strip-img" style={{backgroundImage:`url(${photo})`}} aria-hidden="true"/></div>)}</div>}
  {isLoading?<div className="tt-event-loading">{[0,1,2].map(i=><div className="tt-skeleton" key={i}/>)}</div>:isError?<div className="tt-empty"><p>We could not load the event list. You can still browse the main events calendar.</p><Action to="/events" secondary>Open the calendar</Action></div>:!events.length?<div className="tt-empty"><CalendarDays size={36}/><h3>Dates are being organized.</h3><p>No sessions in the series are published yet. Share your interests below so we can shape the program around what you need.</p><Action to={join("community") + "?intent=updates"}>Register interest</Action></div>:<>
-  {!!upcoming.length&&<section className="tt-section"><h2>Upcoming · {upcoming.length}</h2><div className="tt-event-list">{upcoming.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
+  {!!upcoming.length&&<section className="tt-section"><h2 className="tt-event-heading">Upcoming · {upcoming.length}</h2><div className="tt-event-list">{upcoming.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
   {!!past.length&&<section className="tt-section"><h2>Past · {past.length}</h2><div className="tt-event-list tt-event-list-past">{past.map(e=><EventCard key={e.id} event={e} showHost={false}/>)}</div></section>}
  </>}
 
