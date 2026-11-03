@@ -266,7 +266,7 @@ export default function Home() {
               {/* Find Jobs Card */}
               <div id="tour-jobs" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
-                  <img src="https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70" alt="" className="w-full h-full object-cover" />
+                  <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/4a4f39eea_gainpower-find-jobs.png" alt="Job seekers meeting an employer at a GAIN Power career fair" className="w-full h-full object-cover object-center" />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#bffa30]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
