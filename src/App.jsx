@@ -346,10 +346,21 @@ const AuthenticatedApp = () => {
     // Creating an account stays open while the rest of the site is gated: the
     // microsite's registration popup sends people here to register, not to the waitlist.
     const accountPath = path === '/register' || path === '/region-gate';
-    // Open without an account: the Talent in Transition section and its program pages.
-    // These render immediately and never wait on the session lookup — a visitor must
-    // never meet a blank screen because an auth check is slow or there is no account.
-    const openPath = path === '/talent-in-transition' || path.startsWith('/talent-in-transition/') || path.startsWith('/program/');
+    // Open without an account: the Talent in Transition section, its program pages,
+    // and every event link they point to (the events calendar, a single event, and an
+    // org-hosted event). These render immediately and never wait on the session
+    // lookup — a visitor must never meet a blank screen or a sign-in wall because an
+    // auth check is slow or there is no account.
+    // Event links are open on gainpower.org. On the campaignprofessionals.org
+    // microsite they keep handing off to gainpower.org, so they never render inside
+    // the platform's own header there.
+    const isEventPath = path === '/events'
+      || path.startsWith('/event/')
+      || /^\/[^/]+\/events\/[^/]+\/[^/]+$/.test(path);
+    const openPath = path === '/talent-in-transition'
+      || path.startsWith('/talent-in-transition/')
+      || path.startsWith('/program/')
+      || (isEventPath && !isMicrositeHost());
     if (!openPath) {
       if (isLoadingAuth) {
         return (
