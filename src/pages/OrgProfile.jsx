@@ -1,6 +1,7 @@
 import { ORG_TYPE_LABELS, SECTOR_LABELS, getOrganizationSector } from "@/lib/organizationTaxonomy";
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useQuery } from "@tanstack/react-query";
 import {
   CheckCircle2, MapPin, Globe, Linkedin, Bookmark, Heart, Building2, Users, FileText, Calendar, Briefcase,
@@ -557,7 +558,7 @@ export default function OrgProfile() {
                   </Button>
                 )}
                 {org.website && (
-                  <a href={org.website} target="_blank" rel="noopener noreferrer" onClick={() => {
+                  <a href={safeUrl(org.website)} target="_blank" rel="noopener noreferrer" onClick={() => {
                     base44.functions.invoke("trackOrgEvent", { org_id: org.id, event_type: "website_click" }).catch(() => {});
                   }}>
                     <Button variant="outline" size="sm" className="rounded-full">

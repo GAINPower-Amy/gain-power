@@ -29,7 +29,15 @@ export function escapeHtml(value: unknown): string {
  * payload pass a naive check and still execute when clicked.
  */
 export function sanitizeWebUrl(value: unknown, maxLength = 1000): string {
-  const raw = String(value ?? "").replace(/[\u0000-\u0020\u007f]+/g, "").slice(0, maxLength);
+  let raw = String(value ?? "").replace(/[\u0000-\u0020\u007f]+/g, "").slice(0, maxLength);
+  if (!raw) return "";
+  // A scheme-less entry like "linkedin.com/in/name" is a link the member meant to
+  // share, not a payload: normalize it to https rather than discard it. Anything
+  // that already carries a scheme is judged on that scheme alone.
+  if (!/^[a-z][a-z0-9+.-]*:/i.test(raw) && !raw.startsWith("//")) {
+    if (/^[a-z0-9-]+(\.[a-z0-9-]+)+([/?#].*)?$/i.test(raw)) raw = `https://${raw}`;
+    else return "";
+  }
   if (!/^https?:\/\//i.test(raw)) return "";
   try {
     const parsed = new URL(raw);

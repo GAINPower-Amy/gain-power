@@ -1,5 +1,6 @@
 import React, { useEffect, useState, useCallback } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { Link } from "react-router-dom";
 import { Building2, Search, Check, Loader2, ExternalLink, Flag, Filter, Eye, EyeOff } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -238,7 +239,7 @@ export default function AdminTaxonomyReview() {
                             {org.primary_location || "No location"}
                             {org.website ? (
                               <a
-                                href={org.website}
+                                href={safeUrl(org.website)}
                                 target="_blank"
                                 rel="noreferrer"
                                 className="ml-2 inline-flex items-center gap-0.5 text-black/50 hover:text-black"

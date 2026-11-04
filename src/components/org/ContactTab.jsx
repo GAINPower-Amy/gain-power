@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Mail, Globe, Linkedin, Twitter, Instagram, Youtube, Link2, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 
 export default function ContactTab({ org, user }) {
   const [form, setForm] = useState({ name: user?.full_name || "", email: user?.email || "", message: "" });
@@ -82,7 +83,7 @@ export default function ContactTab({ org, user }) {
         {org.website && (
           <div>
             <p className="text-[10px] font-bold uppercase tracking-wider text-black/30 mb-2">Website</p>
-            <a href={org.website} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[#144fd9] hover:underline">
+            <a href={safeUrl(org.website)} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-sm text-[#144fd9] hover:underline">
               <Globe className="w-4 h-4" /> {org.website}
             </a>
           </div>

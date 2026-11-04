@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { alertAdmins } from '../../shared/adminAlert.ts';
 import { escapeHtml } from '../../shared/security.ts';
+import { getClientIp } from '../../shared/abuseGuard.ts';
 
 async function verifyTurnstile(token: string, ip: string) {
     const secret = Deno.env.get('TURNSTILE_SECRET_KEY');
@@ -30,7 +31,8 @@ Deno.serve(async (req) => {
         const message = String(input?.message || '').trim().slice(0, 5000);
         const videoUrl = String(input?.videoUrl || '').trim().slice(0, 2000);
         const videoFileUrl = String(input?.videoFileUrl || '').trim().slice(0, 2000);
-        const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
+        // Shared guard: the per-IP rate limit must not be keyed on client input.
+        const ip = getClientIp(req);
         const adminEmail = Deno.env.get("ADMIN_EMAIL");
 
         if (!name || !email || !message || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) {
