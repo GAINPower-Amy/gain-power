@@ -128,6 +128,22 @@ function Sessions() {
 }
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
+ <section className="tt-card tt-partner-series mb-6">
+ <p className="tt-eyebrow">Featured partner program</p>
+ <h3>Progressive Talent Pipeline</h3>
+ <p>Progressive Talent Pipeline (PTP) identifies, trains, and endorses candidates interested in applying for roles in Congress and government agencies. PTP does not make hiring decisions and has no role in the hiring process.</p>
+ <p>Too often there is no clear entry point for aspiring staffers who don't already have insider connections or a background in how the federal government works. PTP bridges that gap through ongoing trainings, job search support, career development, and networking events, and it provides a community for people dedicated to progressive priorities. More than 275 PTPers have secured employment in Congress, the executive branch, and government agencies. For current students, PTP will consider individuals graduating Spring 2027 or sooner this cycle.</p>
+ <p>PTP is a great opportunity for anyone interested in advancing progressive priorities in government, and it is open to all experience levels: whether you are just starting out, transitioning from another profession, a mid- or senior-level policy or communications professional, or a current government employee looking to take the next step.</p>
+ <div className="tt-notice">
+  <CheckCircle2 size={22}/>
+  <div>
+   <h3>Second deadline: Sunday, November 15, 2026</h3>
+   <p>In response to demand, PTP has reopened the application. Apply for the Progressive Talent Pipeline endorsement by Sunday, November 15, 2026. If you have already applied, thank you; applications submitted by the October 25 deadline will receive first consideration from the PTP team.</p>
+  </div>
+ </div>
+ <Action to="https://progressivetalentpipeline.org" external>Learn more and apply</Action>
+ <p className="tt-small">Progressive Talent Pipeline is a project of Demand Progress Education Fund / Demand Progress Action. This is part of PTP's nonpartisan charitable policy activity.</p>
+ </section>
  <div className="tt-grid tt-grid-three">{PARTNERS.map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
  <section className="tt-card tt-partner-series mt-6"><CalendarDays className="tt-blue" size={23}/><h3>Post-Election Training Series · DNC, Arena, and GAIN Power</h3><p>A 14-part program with GAIN Power, the DNC, and Arena: skill-building workshops, résumé reviews, LinkedIn sessions, and panels on what comes next. Free.</p><Action to={PROGRAM_URL}>See all 14 events</Action></section>
  </>;
