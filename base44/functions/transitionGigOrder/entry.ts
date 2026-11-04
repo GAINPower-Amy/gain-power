@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { sanitizeWebUrl } from '../../shared/security.ts';
 
 const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 
@@ -28,7 +29,12 @@ Deno.serve(async (req) => {
     if (action === 'deliver') {
       if (!isSeller && !isAdmin) return Response.json({ error: 'Only the seller can deliver this order' }, { status: 403 });
       if (!['in_progress', 'revision_requested'].includes(order.status)) return Response.json({ error: 'Order is not deliverable in its current state' }, { status: 409 });
-      const files = Array.isArray(body.delivery_files) ? body.delivery_files.filter((v: unknown) => typeof v === 'string').slice(0, 20) : [];
+      // Delivery links are rendered as anchors in the buyer's order view, so each
+      // one must be an http(s) URL: anything else (javascript:, data:, junk) is
+      // dropped rather than stored for a buyer to click.
+      const files = Array.isArray(body.delivery_files)
+        ? body.delivery_files.map((v: unknown) => sanitizeWebUrl(v, 1000)).filter(Boolean).slice(0, 20)
+        : [];
       const message = String(body.delivery_message || '').slice(0, 10000);
       patch = { status: 'delivered', delivery_message: message, delivery_files: files, delivered_at: now };
     } else if (action === 'request_revision') {

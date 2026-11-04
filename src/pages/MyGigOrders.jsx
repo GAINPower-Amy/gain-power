@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Star, Check, Clock, RotateCcw, MessageSquare } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { safeUrl } from '@/lib/safeUrl';
 import { useAuth } from '@/lib/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -139,8 +140,8 @@ export default function MyGigOrders() {
                   <p className="text-black/70">{order.delivery_message}</p>
                   {order.delivery_files?.length > 0 && (
                     <div className="flex gap-3 mt-2">
-                      {order.delivery_files.map((f, i) => (
-                        <a key={i} href={f} target="_blank" className="text-xs text-[#144fd9] underline flex items-center gap-1">
+                      {order.delivery_files.map((f, i) => safeUrl(f) && (
+                        <a key={i} href={safeUrl(f)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] underline flex items-center gap-1">
                           <Check className="w-3 h-3" /> File {i+1}
                         </a>
                       ))}

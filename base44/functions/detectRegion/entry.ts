@@ -1,5 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
-import { enforcePublicAccess, PUBLIC_DATA_HEADERS } from '../../shared/abuseGuard.ts';
+import { enforcePublicAccess, getClientIp, PUBLIC_DATA_HEADERS } from '../../shared/abuseGuard.ts';
 
 // Public region detection for the login/register geo gate. Returns the
 // visitor's country (ISO-2), friendly country name, and whether it is in the
@@ -20,7 +20,8 @@ export default async function (req: Request): Promise<Response> {
       return Response.json({ allowed: false, country: '', country_name: '', reason: 'Too many requests. Please try again later.' }, { status: guard.status, headers: PUBLIC_DATA_HEADERS });
     }
 
-    const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
+    // Shared guard: the geo decision must not be steerable by a forged header.
+    const ip = getClientIp(req);
 
     let country = '';
     let country_name = '';

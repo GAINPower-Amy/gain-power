@@ -1,6 +1,7 @@
 import { SECTOR_LABELS, ORG_TYPE_LABELS, getOrganizationSector, needsTaxonomyReview } from "@/lib/organizationTaxonomy";
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Link, useSearchParams } from "react-router-dom";
@@ -500,7 +501,7 @@ export default function AdminOrgs() {
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Location</strong> {selectedOrg.primary_location || 'N/A'}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Team Size</strong> {selectedOrg.team_size || 'N/A'}</div>
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Budget Scale</strong> {selectedOrg.budget_scale || 'N/A'}</div>
-                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Website</strong> {selectedOrg.website ? <a href={selectedOrg.website} target="_blank" rel="noreferrer" className="text-blue-600 underline">Link</a> : 'N/A'}</div>
+                  <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Website</strong> {safeUrl(selectedOrg.website) ? <a href={safeUrl(selectedOrg.website)} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">Link</a> : 'N/A'}</div>
                   <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Issue Focus</strong> {(selectedOrg.issue_focus || []).join(', ') || 'N/A'}</div>
                   <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">About</strong> <p className="line-clamp-3">{selectedOrg.about || 'N/A'}</p></div>
                 </div>

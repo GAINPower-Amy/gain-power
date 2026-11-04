@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { getClientIp } from '../../shared/abuseGuard.ts';
 
 // Organization profile engagement is recorded here instead of from the page.
 // OrgAnalyticsEvent accepts no client writes, so every view and click is counted
@@ -32,7 +33,8 @@ export default async function (req) {
 
     // One event per visitor per org action every five minutes, so a re-render or
     // double click cannot inflate the numbers.
-    const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
+    // Shared guard: the dedup window must not reset on a forged header value.
+    const ip = getClientIp(req);
     const identifier = `${org.id}:${eventType}`;
     const recent = await base44.asServiceRole.entities.PublicRequestLog.filter({
       request_type: 'public_data',

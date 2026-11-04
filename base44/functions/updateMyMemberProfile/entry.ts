@@ -1,5 +1,12 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { registerPrivateFile } from '../../shared/fileOwnership.ts';
+import { sanitizeWebUrl } from '../../shared/security.ts';
+
+// Free-text URL fields a member controls. All are rendered as links elsewhere.
+const URL_FIELDS = [
+  'linkedin_url','facebook_url','twitter_url','instagram_url','bluesky_url','tiktok_url','youtube_url',
+  'medium_url','substack_url','website_url','calendar_link','video_pitch_url',
+];
 
 const ALLOWED_FIELDS = new Set([
   'full_name','pronouns','headshot','cover_image','bio','video_pitch_url','democracy_involvement','location','congressional_district',
@@ -35,6 +42,21 @@ Deno.serve(async (req) => {
 
     // Identity/security/membership fields are intentionally not user-writable here.
     // Additional emails must go through the verification flow, never a free-text profile field.
+
+    // Profile links are rendered as anchors on the public profile and in admin
+    // panels, so each one is stored only when it is a real http(s) URL. A
+    // javascript:/data: value is dropped instead of being saved for someone to click.
+    for (const key of URL_FIELDS) {
+      if (typeof patch[key] === 'string') {
+        patch[key] = sanitizeWebUrl(patch[key], 1000);
+      }
+    }
+    if (Array.isArray(patch.website_links)) {
+      patch.website_links = (patch.website_links as any[])
+        .map((link) => ({ ...link, url: sanitizeWebUrl(link?.url, 1000) }))
+        .filter((link) => link.url)
+        .slice(0, 20);
+    }
 
     // Derive a first-last slug from the member's name. Used as the default when no
     // slug is set yet, so profiles never end up with an empty/email slug (PII leak).

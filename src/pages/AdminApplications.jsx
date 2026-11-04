@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Check, X, FileText, ClipboardCheck, AlertTriangle, Globe } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -189,8 +190,8 @@ export default function AdminApplications() {
                       <p className="text-slate-600 line-clamp-3" title={app.why_join}>
                         {app.why_join || "-"}
                       </p>
-                      {app.linkedin_url && (
-                        <a href={app.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] underline mt-1 inline-block">Verify identity ↗</a>
+                      {safeUrl(app.linkedin_url) && (
+                        <a href={safeUrl(app.linkedin_url)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] underline mt-1 inline-block">Verify identity ↗</a>
                       )}
                     </td>
                     <td className="px-6 py-4 align-top">

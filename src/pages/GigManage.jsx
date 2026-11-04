@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus, Edit, Trash2, Pause, Play, Rocket, Star, Check, Upload, X } from 'lucide-react';
 import { base44 } from '@/api/base44Client';
+import { safeUrl } from '@/lib/safeUrl';
 import { useAuth } from '@/lib/AuthContext';
 import { Button } from '@/components/ui/button';
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogFooter } from '@/components/ui/dialog';
@@ -200,7 +201,7 @@ export default function GigManage() {
                   <p className="text-black/70">{order.delivery_message}</p>
                   {order.delivery_files?.length > 0 && (
                     <div className="flex gap-2 mt-2">
-                      {order.delivery_files.map((f, i) => <a key={i} href={f} target="_blank" className="text-xs text-[#144fd9] underline">File {i+1}</a>)}
+                      {order.delivery_files.map((f, i) => safeUrl(f) && <a key={i} href={safeUrl(f)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] underline">File {i+1}</a>)}
                     </div>
                   )}
                 </div>

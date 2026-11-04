@@ -13,6 +13,7 @@ import ShareImageTips from "@/components/shared/ShareImageTips";
 import ImageUploadField from "@/components/shared/ImageUploadField";
 import ProgramSelect from "@/components/events/ProgramSelect";
 import { programSlug } from "@/lib/program";
+import { safeUrl } from "@/lib/safeUrl";
 
 const toLocalInput = (value) => (value ? moment(value).format("YYYY-MM-DDTHH:mm") : "");
 const toIso = (value) => (value ? new Date(value).toISOString() : undefined);
@@ -67,8 +68,9 @@ export default function EventEditDialog({ event, open, onOpenChange, onSaved, ca
         start_time: toIso(form.start_time),
         end_time: toIso(form.end_time),
         location: form.location.trim() || undefined,
-        virtual_link: form.virtual_link.trim() || undefined,
-        registration_url: form.registration_url.trim() || undefined,
+        // Stored only when it is a link that can't carry script (http(s) or a path).
+        virtual_link: safeUrl(form.virtual_link) || undefined,
+        registration_url: safeUrl(form.registration_url) || undefined,
         featured_image: form.featured_image.trim() || undefined,
       };
       if (canManageStatus) data.status = form.status;

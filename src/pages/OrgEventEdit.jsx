@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import moment from "moment";
 import ShareImageTips from "@/components/shared/ShareImageTips";
 import { programSlug } from "@/lib/program";
+import { safeUrl } from "@/lib/safeUrl";
 import ProgramSelect from "@/components/events/ProgramSelect";
 
 const EMPTY_EVENT = { title: "", description: "", start_time: "", end_time: "", event_type: "in_person", location: "", virtual_link: "", registration_url: "", featured_image: "", share_image: "", recording_video_url: "", slug: "", status: "draft", capacity: "", program: "" };
@@ -59,6 +60,9 @@ export default function OrgEventEdit() {
       end_time: form.end_time ? new Date(form.end_time).toISOString() : undefined,
       program: form.program?.trim() || undefined,
       program_slug: form.program?.trim() ? programSlug(form.program) : undefined,
+      // Stored only when it is a link that can't carry script (http(s) or a path).
+      virtual_link: safeUrl(form.virtual_link) || undefined,
+      registration_url: safeUrl(form.registration_url) || undefined,
     };
     if (editing) {
       await base44.entities.Event.update(editing, data);

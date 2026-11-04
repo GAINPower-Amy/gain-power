@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import PageMeta from "../components/shared/PageMeta";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useParams, useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -345,8 +346,8 @@ export default function EventDetail() {
       )}
 
       <div className="flex gap-3 mt-4 flex-wrap">
-        {event.registration_url ? (
-          <a href={event.registration_url} target="_blank" rel="noopener noreferrer">
+        {safeUrl(event.registration_url) ? (
+          <a href={safeUrl(event.registration_url)} target="_blank" rel="noopener noreferrer">
             <Button className="bg-black text-white hover:bg-black/80 rounded-full px-6">
               <ExternalLink className="w-4 h-4 mr-2" /> Register on partner site
             </Button>

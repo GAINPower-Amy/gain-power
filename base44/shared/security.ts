@@ -15,6 +15,32 @@ export function escapeHtml(value: unknown): string {
     .replace(/'/g, "&#39;");
 }
 
+/**
+ * Normalize a user- or applicant-supplied web URL before it is STORED.
+ *
+ * Stored URL fields are rendered as anchors in admin panels and on public pages
+ * long after submission, so the scheme has to be validated at the write boundary
+ * rather than trusted at render time. Only absolute http(s) URLs are kept; a
+ * javascript:, data:, vbscript: or bare-junk value becomes an empty string, so a
+ * stored record can never later become a script-bearing href.
+ *
+ * Whitespace and control characters are stripped first: browsers ignore them
+ * inside a scheme ("java\tscript:alert(1)"), so leaving them in would let a
+ * payload pass a naive check and still execute when clicked.
+ */
+export function sanitizeWebUrl(value: unknown, maxLength = 1000): string {
+  const raw = String(value ?? "").replace(/[\u0000-\u0020\u007f]+/g, "").slice(0, maxLength);
+  if (!/^https?:\/\//i.test(raw)) return "";
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol !== "http:" && parsed.protocol !== "https:") return "";
+    if (!parsed.hostname) return "";
+    return parsed.toString();
+  } catch {
+    return "";
+  }
+}
+
 // Hostnames / host patterns that must never be fetched server-side: loopback,
 // private RFC1918 ranges, link-local (incl. cloud metadata 169.254.169.254),
 // and local-only suffixes. Used as a fast pre-filter; assertPublicUrlResolvable

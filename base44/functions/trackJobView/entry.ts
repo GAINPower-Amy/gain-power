@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { getClientIp } from '../../shared/abuseGuard.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -11,7 +12,8 @@ Deno.serve(async (req) => {
       return Response.json({ success: true, skipped: 'job_not_public' });
     }
     const normalizedEventType = event_type === 'job_apply_click' ? 'job_apply_click' : 'job_view';
-    const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
+    // Shared guard: the dedup window must not reset on a forged header value.
+    const ip = getClientIp(req);
     // Capture the person first so each member's click is attributed (several members on one network each count).
     let user_email = null;
     try {

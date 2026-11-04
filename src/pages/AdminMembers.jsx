@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useAdminTier, isSuperAdmin } from "@/lib/adminTier";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { Users, Activity, DollarSign, TrendingUp, Search, Filter, Edit, Save, X, ShieldCheck, AlertCircle, Award, Ban, ShieldOff } from "lucide-react";
@@ -471,7 +472,7 @@ export default function AdminMembers() {
                   <div><strong className="block text-blue-900/60 text-xs uppercase mb-1">Experience Level</strong> {selectedMember.experience_level || 'N/A'}</div>
                   <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Skills</strong> {(selectedMember.skills || []).join(', ') || 'N/A'}</div>
                   <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">Bio</strong> <p className="line-clamp-3">{selectedMember.bio || 'N/A'}</p></div>
-                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">LinkedIn</strong> {selectedMember.linkedin_url ? <a href={selectedMember.linkedin_url} target="_blank" rel="noreferrer" className="text-blue-600 underline">View Profile</a> : 'N/A'}</div>
+                  <div className="col-span-2"><strong className="block text-blue-900/60 text-xs uppercase mb-1">LinkedIn</strong> {safeUrl(selectedMember.linkedin_url) ? <a href={safeUrl(selectedMember.linkedin_url)} target="_blank" rel="noopener noreferrer" className="text-blue-600 underline">View Profile</a> : 'N/A'}</div>
                 </div>
               </div>
             </div>

@@ -1,5 +1,6 @@
 import { createClientFromRequest } from "npm:@base44/sdk";
 import { alertAdmins } from "../../shared/adminAlert.ts";
+import { sanitizeWebUrl } from "../../shared/security.ts";
 
 const normalize = (value) => String(value || "").trim().toLowerCase();
 function domain(value) {
@@ -58,7 +59,15 @@ Deno.serve(async (req) => {
     const emailDomain = claimEmail.split("@")[1] || "";
     const domainMatch = !!orgDomain && emailDomain === orgDomain;
 
-    if (!domainMatch && (!String(body.relationship || "").trim() || !String(body.domain_difference_reason || "").trim() || !String(body.supporting_url || "").trim())) {
+    // Supporting evidence is rendered as a link for the reviewing admin, so it must
+    // be a real http(s) URL. A javascript:/data: value is refused, not stored.
+    const rawSupportingUrl = String(body.supporting_url || "").trim();
+    const supportingUrl = sanitizeWebUrl(rawSupportingUrl, 1000);
+    if (rawSupportingUrl && !supportingUrl) {
+      return Response.json({ error: "Supporting evidence must be a full link starting with https://" }, { status: 400 });
+    }
+
+    if (!domainMatch && (!String(body.relationship || "").trim() || !String(body.domain_difference_reason || "").trim() || !supportingUrl)) {
       return Response.json({ error: "When your email domain does not match, describe your relationship, explain the difference, and provide supporting evidence" }, { status: 400 });
     }
 
@@ -76,7 +85,7 @@ Deno.serve(async (req) => {
       role_title: String(body.role_title || "").trim(),
       relationship: String(body.relationship || "").trim(),
       domain_difference_reason: String(body.domain_difference_reason || "").trim(),
-      supporting_url: String(body.supporting_url || "").trim(),
+      supporting_url: supportingUrl,
       note: String(body.note || "").trim(),
       status: "pending"
     });

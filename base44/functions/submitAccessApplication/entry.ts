@@ -1,4 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { sanitizeWebUrl } from '../../shared/security.ts';
+import { getClientIp } from '../../shared/abuseGuard.ts';
 
 const DISPOSABLE_DOMAINS = new Set([
     'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org','guerrillamail.biz','guerrillamail.de',
@@ -52,7 +54,9 @@ Deno.serve(async (req) => {
         }
         
         const { form: rawForm = {}, honeypot, started_at, turnstile_token } = await req.json();
-        const ip = (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown").split(',')[0].trim();
+        // Trusted hop from the shared guard, never the client-supplied first entry:
+        // the 3-per-24h cap, SpamLog and the geo flag are all keyed on this value.
+        const ip = getClientIp(req);
 
         const VALID_ROLES = ['consultant','freelancer_independent','party_staff','nonprofit_staff','advocacy_staff','union_staff','union_leadership','campaign_staff','government_staff','donor','activist_volunteer','trainer','student_aspiring','journalist_press','other'];
         const roles = Array.isArray(rawForm.roles)
@@ -80,9 +84,11 @@ Deno.serve(async (req) => {
             utm_source: String(rawForm.utm_source || '').trim().slice(0, 200),
             utm_medium: String(rawForm.utm_medium || '').trim().slice(0, 200),
             utm_campaign: String(rawForm.utm_campaign || '').trim().slice(0, 200),
-            referrer_url: String(rawForm.referrer_url || '').trim().slice(0, 500),
+            // Both are rendered as clickable links in the admin review queue, so they
+            // are stored only when they are real http(s) URLs.
+            referrer_url: sanitizeWebUrl(rawForm.referrer_url, 500),
             referred_by: String(rawForm.referred_by || '').trim().slice(0, 100),
-            linkedin_url: String(rawForm.linkedin_url || '').trim().slice(0, 1000),
+            linkedin_url: sanitizeWebUrl(rawForm.linkedin_url, 1000),
             gain_looking_for: String(rawForm.gain_looking_for || '').trim().slice(0, 2000),
             gain_offering: String(rawForm.gain_offering || '').trim().slice(0, 2000),
             experience_level: ['entry','mid','senior','director','executive'].includes(rawForm.experience_level) ? rawForm.experience_level : undefined,

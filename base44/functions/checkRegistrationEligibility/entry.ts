@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { getClientIp } from '../../shared/abuseGuard.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -9,7 +10,8 @@ Deno.serve(async (req) => {
         const { email, access_code } = await req.json();
         const base44 = createClientFromRequest(req);
         const normalizedEmail = String(email || '').trim().toLowerCase();
-        const ip = (req.headers.get('x-forwarded-for') || req.headers.get('x-real-ip') || 'unknown').split(',')[0].trim();
+        // Shared guard: reads the trusted last forwarded hop, never the spoofable first.
+        const ip = getClientIp(req);
 
         if (!normalizedEmail || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(normalizedEmail)) {
             return Response.json({ eligible: false, reason: "Registration is by approval only." });

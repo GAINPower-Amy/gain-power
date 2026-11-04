@@ -14,6 +14,7 @@ import ShareImageTips from "@/components/shared/ShareImageTips";
 import ImageUploadField from "@/components/shared/ImageUploadField";
 import ProgramSelect from "@/components/events/ProgramSelect";
 import { programSlug } from "@/lib/program";
+import { safeUrl } from "@/lib/safeUrl";
 
 export default function EventCreate() {
   const navigate = useNavigate();
@@ -56,8 +57,9 @@ export default function EventCreate() {
         start_time: new Date(form.start_time).toISOString(),
         end_time: form.end_time ? new Date(form.end_time).toISOString() : undefined,
         location: form.location.trim() || undefined,
-        virtual_link: form.virtual_link.trim() || undefined,
-        registration_url: form.registration_url.trim() || undefined,
+        // Stored only when it is a link that can't carry script (http(s) or a path).
+        virtual_link: safeUrl(form.virtual_link) || undefined,
+        registration_url: safeUrl(form.registration_url) || undefined,
         featured_image: form.featured_image.trim() || undefined,
         program: form.program.trim() || undefined,
         program_slug: form.program.trim() ? programSlug(form.program) : undefined,

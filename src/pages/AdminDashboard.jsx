@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -712,8 +713,8 @@ export default function AdminDashboard() {
                           <p className="text-black/70">{member.screening_background}</p>
                         </div>
                       )}
-                      {member.linkedin_url && (
-                        <a href={member.linkedin_url} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] hover:underline block">
+                      {safeUrl(member.linkedin_url) && (
+                        <a href={safeUrl(member.linkedin_url)} target="_blank" rel="noopener noreferrer" className="text-xs text-[#144fd9] hover:underline block">
                           LinkedIn: {member.linkedin_url}
                         </a>
                       )}
@@ -947,7 +948,7 @@ export default function AdminDashboard() {
                       {claim.relationship && <p className="text-xs text-black/50 mt-1"><strong>Relationship:</strong> {claim.relationship}</p>}
                       {claim.domain_difference_reason && <p className="text-xs text-black/50 mt-1"><strong>Different domain:</strong> {claim.domain_difference_reason}</p>}
                       {claim.note && <p className="text-xs text-black/50 mt-1"><strong>Note:</strong> {claim.note}</p>}
-                      {claim.supporting_url && <a className="text-xs text-[#144fd9] underline mt-1 inline-block" href={claim.supporting_url} target="_blank" rel="noopener noreferrer">View supporting evidence</a>}
+                      {safeUrl(claim.supporting_url) && <a className="text-xs text-[#144fd9] underline mt-1 inline-block" href={safeUrl(claim.supporting_url)} target="_blank" rel="noopener noreferrer">View supporting evidence</a>}
                     </div>
                     <div className="flex gap-2 shrink-0">
                       <Link to={createPageUrl("OrgProfile") + `?id=${claim.org_id}`}><Button variant="ghost" size="icon"><Eye className="w-4 h-4" /></Button></Link>

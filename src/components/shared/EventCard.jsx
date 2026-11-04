@@ -6,6 +6,7 @@ import TimeZoneLabel from "./TimeZoneLabel";
 import { Badge } from "@/components/ui/badge";
 import moment from "moment";
 import { base44 } from "@/api/base44Client";
+import { safeUrl } from "@/lib/safeUrl";
 import { currentUser, dedupe } from "@/lib/viewerLookup";
 import { eventImage } from "@/lib/eventImage";
 
@@ -146,7 +147,7 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
           )}
           {event.registration_url ? (
             <button
-              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(event.registration_url, "_blank", "noopener,noreferrer"); }}
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); const dest = safeUrl(event.registration_url); if (dest) window.open(dest, "_blank", "noopener,noreferrer"); }}
               className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/40 text-black hover:bg-black hover:text-white bg-white transition-all"
             >
               Register

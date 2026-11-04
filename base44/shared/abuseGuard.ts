@@ -35,11 +35,37 @@ export const PUBLIC_DATA_HEADERS = {
   "X-Robots-Tag": "noindex, nofollow, noarchive, noai, noimageai",
 };
 
+// Accept only an IPv4/IPv6 literal. Anything else (hostnames, ports, arbitrary
+// text, "unknown") is rejected so a crafted header can't widen a limiter bucket
+// or poison the geo lookup.
+function ipOnly(value: string): string | null {
+  const v = String(value || "").trim().replace(/^\[|\]$/g, "");
+  if (!v) return null;
+  const isV4 = /^\d{1,3}(\.\d{1,3}){3}$/.test(v) && v.split(".").every((part) => Number(part) <= 255);
+  const isV6 = v.includes(":") && /^[0-9a-fA-F:.]+$/.test(v);
+  if (!isV4 && !isV6) return null;
+  return v.slice(0, 60);
+}
+
+/**
+ * The caller's IP address, taken from the trust boundary rather than from input.
+ *
+ * A client may put ANY value in X-Forwarded-For, and the platform edge (when it
+ * forwards rather than replaces) APPENDS the address it actually saw, so the
+ * FIRST entry is the one the attacker controls. Every rate limit, geo flag and
+ * analytics dedup window keyed on it was therefore bypassable by rotating a
+ * forged header. This reads the last hop instead — the entry added closest to us
+ * — and prefers a single-value edge header when present. Values must be real IP
+ * literals; when nothing trustworthy is present we return "unknown", which
+ * collapses callers into one shared bucket (fails closed, never open).
+ */
 export function getClientIp(req: Request): string {
-  return (req.headers.get("x-forwarded-for") || req.headers.get("x-real-ip") || "unknown")
-    .split(",")[0]
-    .trim()
-    .slice(0, 60);
+  const hops = String(req.headers.get("x-forwarded-for") || "").split(",");
+  for (let i = hops.length - 1; i >= 0; i -= 1) {
+    const candidate = ipOnly(hops[i]);
+    if (candidate) return candidate;
+  }
+  return ipOnly(req.headers.get("x-real-ip") || "") || "unknown";
 }
 
 // Hard-block reason, or null when the caller may proceed.
