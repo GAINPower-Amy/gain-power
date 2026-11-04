@@ -10,11 +10,15 @@ export const PROGRAM_URL =
 // page is kept (still reachable at /talent-in-transition/careers) for cleanup later.
 export const CAREER_CENTER_URL = "https://careercenter.gainpower.org/";
 
+export const ROOTSCAMP_URL = "https://rootscamp.app/";
+
+// A third entry marks a link that leaves the site.
 const NAV = [
   ["", "Start here"],
   ["essentials", "Practical help"],
   ["states", "State resources"],
-  ["careers", "Careers"],
+  ["careers", "Careers", CAREER_CENTER_URL],
+  ["rootscamp", "RootsCamp", ROOTSCAMP_URL],
   ["events", "Events"],
   ["partners", "Partner programs"],
 ];
@@ -45,11 +49,11 @@ export default function TalentTransitionShell({
           <span className="tt-brandbar-program">A program of GAIN Power</span>
         </div>
         <nav aria-label="Talent in Transition" className="tt-nav">
-          {NAV.map(([slug, label]) =>
-            slug === "careers" ? (
+          {NAV.map(([slug, label, externalUrl]) =>
+            externalUrl ? (
               <a
                 key={slug}
-                href={CAREER_CENTER_URL}
+                href={externalUrl}
                 target="_blank"
                 rel="noopener noreferrer"
               >
