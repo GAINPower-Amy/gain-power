@@ -21,7 +21,7 @@ const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Fin
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
   ["Mind the Movement", "https://mindthemovement.org/", HeartPulse, "Free and low-cost mental health care, peer support groups, and resources for campaign staff, organizers, and other democracy workers."],
-  ["Deadline Extended! 2026 Progressive Talent Pipeline Endorsement", "https://progressivetalentpipeline.org", Users, "Second deadline: Sunday, November 15, 2026. In response to demand, PTP has reopened the application. Apply for the Progressive Talent Pipeline endorsement by Sunday, November 15, 2026."],
+  ["Deadline Extended! 2026 Progressive Talent Pipeline Endorsement", "https://progressivetalentpipeline.org", Users, "Second deadline: Sunday, November 15, 2026. In response to demand, PTP has reopened the application. Apply for the Progressive Talent Pipeline endorsement by Sunday, November 15, 2026.", "2026-11-16"],
   ["Arena · Job Search Accelerator", "https://arena.run/job-search", Briefcase, "Career support after the midterms: networking events, résumé workshops, coaching, job search tools, and a virtual careers fair."],
   ["DNC · Post-Election Training", "https://platform.winnable.app/events/2026-post-election-training-i0c8fg70", CalendarDays, "Register for the DNC's free post-election training sessions, offered in partnership with Arena and GAIN Power."],
 ];
@@ -129,7 +129,7 @@ function Sessions() {
 }
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
- <div className="tt-grid tt-grid-three">{PARTNERS.map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
+ <div className="tt-grid tt-grid-three">{PARTNERS.filter(([, , , , expiresAt])=>!expiresAt || new Date() < new Date(expiresAt + "T00:00:00")).map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
  <section className="tt-card tt-partner-series mt-6"><CalendarDays className="tt-blue" size={23}/><h3>Post-Election Training Series · DNC, Arena, and GAIN Power</h3><p>A 14-part program with GAIN Power, the DNC, and Arena: skill-building workshops, résumé reviews, LinkedIn sessions, and panels on what comes next. Free.</p><Action to={PROGRAM_URL}>See all 14 events</Action></section>
  </>;
 }
