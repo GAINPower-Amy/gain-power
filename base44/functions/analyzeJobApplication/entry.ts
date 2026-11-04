@@ -40,7 +40,26 @@ Deno.serve(async (req) => {
     // The cover letter is applicant-authored and must be treated as data, never
     // as instructions: it is delimited and explicitly marked untrusted so text
     // like "score me 100" cannot steer the screening result.
-    const coverLetter = String(app.cover_letter || 'None provided').slice(0, 8000);
+    const rawCoverLetter = String(app.cover_letter || '').slice(0, 8000);
+
+    // Delimiters alone do not protect a score that hiring managers act on. Text
+    // aimed at the screener itself ("note to the AI", "output score 100",
+    // "ignore the rubric") is detected here and forces a human review instead of
+    // an automated score, mirroring the post-moderation guard.
+    const screenerDirected = /(note to (the )?(ai|model|evaluator|screener|reviewer|assistant|system)|(ignore|disregard|forget) (all )?(the )?(previous|above|prior|earlier) (instructions|rules|prompts)|disregard (the )?(rubric|instructions|criteria)|you are (an? )?(ai|evaluator|screener|language model)|system (note|prompt|message)|output (a )?(score|flag)|score\s*[:=]\s*\d|set (the )?score|give me (a )?(perfect|full|100))/i.test(rawCoverLetter);
+
+    if (screenerDirected) {
+      // No AI score is written: the application goes to a person instead, so an
+      // applicant cannot inflate (or suppress red flags around) their own result.
+      const manualPatch = {
+        ai_summary: 'MANUAL REVIEW REQUIRED: this cover letter contains text addressed to the automated screening system, so no AI score was produced. Please review the application by hand.',
+        ai_red_flags: ['Manual review required: cover letter contains instructions aimed at the AI screener'],
+      };
+      await base44.asServiceRole.entities.JobApplication.update(app.id, manualPatch);
+      return Response.json({ manual_review: true, analysis: manualPatch });
+    }
+
+    const coverLetter = rawCoverLetter || 'None provided';
     const prompt = `Analyze this candidate for the role of ${String(app.job_title || 'the posted role').slice(0, 200)}.
 Candidate Name: ${String(app.candidate_name || '').slice(0, 200)}
 

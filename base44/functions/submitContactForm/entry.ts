@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { alertAdmins } from '../../shared/adminAlert.ts';
+import { escapeHtml } from '../../shared/security.ts';
 
 async function verifyTurnstile(token: string, ip: string) {
     const secret = Deno.env.get('TURNSTILE_SECRET_KEY');
@@ -64,24 +65,26 @@ Deno.serve(async (req) => {
             throw new Error("Admin email not configured.");
         }
 
+        // This endpoint is publicly reachable, so the submission is attacker-controlled
+        // data: escape every value before it lands in an HTML email to the admins.
         const body = `
 New Contact Form Submission:
 
-Name: ${name}
-Email: ${email}
+Name: ${escapeHtml(name)}
+Email: ${escapeHtml(email)}
 
 Message:
-${message}
+${escapeHtml(message)}
 
 ---
 Video Attachments:
-Embed/Link: ${videoUrl || 'None provided'}
-Uploaded/Recorded Video: ${videoFileUrl || 'None provided'}
+Embed/Link: ${escapeHtml(videoUrl || 'None provided')}
+Uploaded/Recorded Video: ${escapeHtml(videoFileUrl || 'None provided')}
         `;
 
         await base44.asServiceRole.integrations.Core.SendEmail({
             to: adminEmail,
-            subject: `New Contact Form Submission from ${name}`,
+            subject: `New Contact Form Submission from ${name.replace(/[\r\n]+/g, ' ').slice(0, 120)}`,
             body: body,
             from_name: "GAINPower Contact Form"
         });

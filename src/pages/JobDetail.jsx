@@ -19,6 +19,7 @@ import ContentSocialShare from "../components/shared/ContentSocialShare";
 import VideoInput from "../components/shared/VideoInput";
 import { publicList } from "@/lib/publicContent";
 import { sanitizeHtml } from "@/lib/sanitizeHtml";
+import { jobApplyLink } from "@/lib/jobApplyLink";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -209,8 +210,10 @@ export default function JobDetail() {
   if (isLoading) return <div className="max-w-3xl mx-auto px-4 py-20"><div className="animate-pulse space-y-4"><div className="h-8 bg-black/5 rounded w-1/2" /><div className="h-4 bg-black/5 rounded w-1/3" /><div className="h-64 bg-black/5 rounded" /></div></div>;
   if (!job) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><Briefcase className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Job not found.</p></div>;
 
-  // Only use external_url as the apply button link, not how_to_apply text
-  const applyUrl = job.external_url;
+  // Only use external_url as the apply button link, not how_to_apply text.
+  // jobApplyLink drops anything that isn't http(s), a safe relative path, or a
+  // valid mailto address, so a javascript:/data: value can never be opened.
+  const applyUrl = jobApplyLink(job.external_url);
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
@@ -343,8 +346,7 @@ export default function JobDetail() {
             onClick={() => {
               if (!user) return base44.auth.redirectToLogin(window.location.href);
               base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id, event_type: 'job_apply_click' }).catch(() => {});
-              const dest = applyUrl.includes("@") ? `mailto:${applyUrl}` : applyUrl;
-              window.open(dest, "_blank", "noopener,noreferrer");
+              window.open(applyUrl, "_blank", "noopener,noreferrer");
             }}
           >
             <ExternalLink className="w-4 h-4 mr-2" /> Apply Now

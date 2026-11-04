@@ -7,6 +7,7 @@ import { useNavigate, Link } from "react-router-dom";
 import { useAuthAction } from "@/hooks/useAuthAction";
 import { createPageUrl } from "../utils";
 import { publicList } from "@/lib/publicContent";
+import { jobApplyLink } from "@/lib/jobApplyLink";
 
 import JobAlertModal from "../components/jobs/JobAlertModal";
 import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
@@ -23,7 +24,9 @@ const LOCATION_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site"
 function JobCard({ job }) {
   const navigate = useNavigate();
   const requireAuth = useAuthAction();
-  const applyUrl = job.external_url || job.how_to_apply;
+  // Sanitized: only http(s), safe relative paths, or a valid mailto address survive,
+  // so a stored javascript:/data: value can never reach window.open().
+  const applyUrl = jobApplyLink(job.external_url || job.how_to_apply);
   const jobLink = `/job/${job.slug || job.id}`;
   const isPromoted = Boolean(job.boosted_until && new Date(job.boosted_until) > new Date());
   const isHighlight = Boolean(job.featured || isPromoted);

@@ -1,0 +1,52 @@
+{
+  "name": "WelcomeEmailLog",
+  "type": "object",
+  "properties": {
+    "profile_id": {
+      "type": "string",
+      "description": "MemberProfile id the welcome email was sent for \u2014 the one-per-member marker"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Address the welcome email was delivered to"
+    },
+    "sent_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the welcome email was sent"
+    },
+    "message_id": {
+      "type": "string",
+      "description": "Provider message id of the delivered welcome email"
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 1000
+    }
+  },
+  "required": [
+    "profile_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

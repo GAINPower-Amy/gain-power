@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { escapeHtml } from '../../shared/security.ts';
 
 // Sends a contact inquiry from a member to an organization's listed contact email.
 export default async function (req) {
@@ -26,10 +27,16 @@ export default async function (req) {
     const senderName = String(user.full_name || user.email).trim();
     const senderEmail = String(user.email).trim();
 
+    // SendEmail bodies are rendered as HTML, so every interpolated value is
+    // escaped: an inquiry must never be able to place markup or phishing links
+    // inside a message that appears to come from GAIN Power.
+    const safeMessage = escapeHtml(message.slice(0, 5000)).replace(/\n/g, '<br />');
+    const subjectName = senderName.replace(/[\r\n]+/g, ' ').slice(0, 120);
+
     await base44.asServiceRole.integrations.Core.SendEmail({
       to: org.contact_email,
-      subject: `New inquiry from ${senderName} via GAINPower`,
-      body: `Name: ${senderName}\nEmail: ${senderEmail}\n\nMessage:\n${message}`,
+      subject: `New inquiry from ${subjectName} via GAINPower`,
+      body: `Name: ${escapeHtml(senderName)}<br />Email: ${escapeHtml(senderEmail)}<br /><br />Message:<br />${safeMessage}`,
       reply_to: senderEmail,
     });
 

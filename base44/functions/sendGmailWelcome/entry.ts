@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.52';
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 
 // Gmail SHARED connector: the app builder's Gmail account sends on behalf of the app.
 const BRAND = 'GAIN Power';
@@ -110,6 +111,12 @@ function buildRawMime(to, subject, html, text) {
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    // This function sends mail from the app owner's own Gmail account, so only the
+    // admin automation that owns the approval workflow may invoke it. Without this
+    // gate anyone could mail-bomb approved members from GAIN Power's identity.
+    if (!(await requireAdminAutomation(base44))) {
+      return Response.json({ error: 'Forbidden' }, { status: 403 });
+    }
     const body = await req.json().catch(() => ({}));
 
     // Dry-run mode: return the composed message without connecting to Gmail.
@@ -134,6 +141,11 @@ export default async function(req) {
     const profile = await base44.asServiceRole.entities.MemberProfile.get(entity_id).catch(() => null);
     if (!profile) return Response.json({ ok: true, skipped: true, reason: 'profile_not_found' });
     if (profile.status !== 'approved') return Response.json({ ok: true, skipped: true, reason: 'not_approved' });
+    // One welcome per member: a recorded send marker makes replays no-ops.
+    const prior = await base44.asServiceRole.entities.WelcomeEmailLog
+      .filter({ profile_id: entity_id }, null, 1)
+      .catch(() => []);
+    if (prior.length) return Response.json({ ok: true, skipped: true, reason: 'already_sent' });
 
     const to = profile.user_email;
     if (!to) return Response.json({ ok: true, skipped: true, reason: 'no_email' });
@@ -158,6 +170,9 @@ export default async function(req) {
       return Response.json({ error: 'gmail_send_failed', status: res.status, details }, { status: 502 });
     }
     const data = await res.json();
+    await base44.asServiceRole.entities.WelcomeEmailLog
+      .create({ profile_id: entity_id, user_email: to, sent_at: new Date().toISOString(), message_id: data.id })
+      .catch(() => {});
     return Response.json({ ok: true, sent: true, message_id: data.id, to });
   } catch (error) {
     return Response.json({ error: error.message }, { status: 500 });
