@@ -21,7 +21,7 @@ const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Fin
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
   ["Mind the Movement", "https://mindthemovement.org/", HeartPulse, "Free and low-cost mental health care, peer support groups, and resources for campaign staff, organizers, and other democracy workers."],
-  ["Progressive Talent Pipeline", "https://progressivetalentpipeline.org", Users, "Second deadline: Sunday, November 15, 2026. In response to demand, PTP has reopened the application. Apply for the Progressive Talent Pipeline endorsement by Sunday, November 15, 2026. If you have already applied, thank you; applications submitted by the October 25 deadline will receive first consideration from the PTP team."],
+  ["Deadline Extended! 2026 Progressive Talent Pipeline Endorsement", "https://progressivetalentpipeline.org", Users, "Second deadline: Sunday, November 15, 2026. In response to demand, PTP has reopened the application. Apply for the Progressive Talent Pipeline endorsement by Sunday, November 15, 2026."],
   ["Arena · Job Search Accelerator", "https://arena.run/job-search", Briefcase, "Career support after the midterms: networking events, résumé workshops, coaching, job search tools, and a virtual careers fair."],
   ["DNC · Post-Election Training", "https://platform.winnable.app/events/2026-post-election-training-i0c8fg70", CalendarDays, "Register for the DNC's free post-election training sessions, offered in partnership with Arena and GAIN Power."],
 ];
