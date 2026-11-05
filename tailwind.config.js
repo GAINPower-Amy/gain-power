@@ -5,7 +5,8 @@ module.exports = {
   theme: {
   	extend: {
   		fontFamily: {
-  			display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif']
+  			display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
+  			body: ['"Work Sans"', 'system-ui', 'sans-serif']
   		},
   		borderRadius: {
   			lg: 'var(--radius)',

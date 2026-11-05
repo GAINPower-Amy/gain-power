@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
+import WaitlistForm from "@/components/waitlist/WaitlistForm";
+import WhatsPlanned from "@/components/waitlist/WhatsPlanned";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
 
@@ -36,6 +38,19 @@ export default function Waitlist() {
       </div>
 
       <WaitlistHero />
+
+      {/* Two columns below the hero: the waitlist form on the left, what's planned on the right */}
+      <section className="bg-black px-4 sm:px-6 pb-16 sm:pb-20">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-10 items-start">
+          <div>
+            <WaitlistForm />
+          </div>
+          <div>
+            <WhatsPlanned />
+          </div>
+        </div>
+      </section>
+
       <WaitlistFeatures />
       <WaitlistPreview />
 
