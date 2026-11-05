@@ -84,17 +84,30 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const toggleTeamSize = (val) => setSelectedTeamSizes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
 
-  const { data: orgs = [], isLoading, isError } = useQuery({
+  const { data: orgs = [], isLoading, isError, refetch } = useQuery({
     queryKey: ["organizations-directory", sector],
+    // The directory is read in 100-record pages, so one hiccup on a later page
+    // used to blank the whole page. Keep what has loaded and retry transient
+    // failures instead, and reuse the result while the visitor moves around.
     queryFn: async () => {
       const rows = [];
-      for (let skip = 0; ; skip += 100) {
-        const batch = await publicList("Organization", sectorQuery(sector), "id", 100, skip);
+      for (let skip = 0; skip < 2000; skip += 100) {
+        let batch;
+        try {
+          batch = await publicList("Organization", sectorQuery(sector), "id", 100, skip);
+        } catch (err) {
+          if (rows.length === 0) throw err;
+          break;
+        }
+        if (!Array.isArray(batch) || batch.length === 0) break;
         rows.push(...batch);
         if (batch.length < 100) break;
       }
       return rows.filter(org => getOrganizationSector(org) === sector);
     },
+    staleTime: 5 * 60 * 1000,
+    retry: 3,
+    retryDelay: (attempt) => Math.min(1000 * attempt, 3000),
   });
 
   const selectedVendors = useMemo(
@@ -581,7 +594,12 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
               <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-              <p className="mt-4 text-black/40">{isError ? "Unable to load this directory. Please try again." : "No organizations found matching your criteria."}</p>
+              <p className="mt-4 text-black/40">{isError ? "Unable to load this directory right now." : "No organizations found matching your criteria."}</p>
+              {isError && (
+                <Button variant="outline" className="mt-4 rounded-full border-black/15" onClick={() => refetch()}>
+                  Try again
+                </Button>
+              )}
             </div>
           ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">

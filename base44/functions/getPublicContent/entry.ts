@@ -150,6 +150,8 @@ export default async function(req) {
     const results = await svc.filter(safeFilter, sort, safeLimit);
     return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
   } catch (error) {
+    // Keep the reason in the function log so a failed directory load is diagnosable.
+    console.error("getPublicContent failed:", error?.message || error);
     return Response.json({ error: error.message }, { status: 500 });
   }
 }
