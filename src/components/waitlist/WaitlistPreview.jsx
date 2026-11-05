@@ -1,6 +1,6 @@
 import React from "react";
 import { motion } from "framer-motion";
-import { MapPin, Briefcase, Star, Building2, Heart, MessageCircle } from "lucide-react";
+import { MapPin, Briefcase, Star, Building2 } from "lucide-react";
 
 function BrowserFrame({ children, label }) {
   return (
@@ -99,34 +99,6 @@ export default function WaitlistPreview() {
             </BrowserFrame>
           </motion.div>
 
-          {/* Community Feed Mockup */}
-          <motion.div
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            <BrowserFrame label="gainpower.org / community">
-              <div className="p-5 bg-slate-950">
-                <div className="p-4 rounded-xl bg-white/[0.03] border border-white/5">
-                  <div className="flex items-center gap-3 mb-3">
-                    <div className="w-9 h-9 rounded-full bg-gradient-to-br from-black to-[#12ccf7]" />
-                    <div>
-                      <p className="text-white text-sm font-semibold">Maria Rodriguez <span className="text-white/30 font-normal">· 2h</span></p>
-                      <p className="text-white/40 text-xs">Field Director · Texas Democratic Party</p>
-                    </div>
-                  </div>
-                  <p className="text-white/70 text-sm leading-relaxed mb-4">
-                    Just wrapped a 40-county voter registration drive. The data tools on this platform saved us 20+ hours a week. If you're organizing in the Southwest, let's connect. 🤝
-                  </p>
-                  <div className="flex items-center gap-5 text-white/30 text-xs">
-                    <span className="flex items-center gap-1.5"><Heart className="w-3.5 h-3.5" /> 47</span>
-                    <span className="flex items-center gap-1.5"><MessageCircle className="w-3.5 h-3.5" /> 12</span>
-                  </div>
-                </div>
-              </div>
-            </BrowserFrame>
-          </motion.div>
         </div>
       </div>
     </section>

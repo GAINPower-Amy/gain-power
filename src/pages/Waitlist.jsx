@@ -1,7 +1,5 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { motion } from "framer-motion";
-import { ArrowRight } from "lucide-react";
 import WaitlistHero from "@/components/waitlist/WaitlistHero";
 import WaitlistForm from "@/components/waitlist/WaitlistForm";
 import WhatsPlanned from "@/components/waitlist/WhatsPlanned";
@@ -53,33 +51,6 @@ export default function Waitlist() {
 
       <WaitlistFeatures />
       <WaitlistPreview />
-
-      {/* Final CTA */}
-      <section className="bg-black py-24 px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="max-w-2xl mx-auto text-center"
-        >
-          <div className="relative">
-            <div className="absolute inset-0 bg-[#bffa30]/5 blur-[100px] rounded-full" />
-            <div className="relative">
-              <h2 className="text-3xl sm:text-5xl font-black text-white mb-6">Your move.</h2>
-              <p className="text-white/50 text-lg leading-relaxed mb-10 max-w-md mx-auto">
-                The movement is building. Don't watch from the sidelines — get on the list and be part of it.
-              </p>
-              <a
-                href="#top"
-                onClick={(e) => { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); }}
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-[#bffa30] text-black font-bold text-sm hover:bg-[#bffa30]/90 transition-colors"
-              >
-                Join the waitlist <ArrowRight className="w-4 h-4" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
-      </section>
 
       {/* Footer */}
       <footer className="bg-black border-t border-white/5 py-10 px-4">
