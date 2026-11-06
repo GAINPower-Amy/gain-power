@@ -345,7 +345,14 @@ const AuthenticatedApp = () => {
     const signupPath = ['/registration', '/apply', '/join'].includes(path);
     // Creating an account stays open while the rest of the site is gated: the
     // microsite's registration popup sends people here to register, not to the waitlist.
-    const accountPath = path === '/register' || path === '/region-gate';
+    // Approved members must be able to sign in (and reset a password) during the
+    // gated period, so the whole sign-in flow is open too.
+    const accountPath = path === '/register'
+      || path === '/region-gate'
+      || path === '/login'
+      || path === '/forgot-password'
+      || path === '/reset-password'
+      || path === '/mfa';
     // Open without an account: the Talent in Transition section, its program pages,
     // and every event link they point to (the events calendar, a single event, and an
     // org-hosted event). These render immediately and never wait on the session
