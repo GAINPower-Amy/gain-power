@@ -286,7 +286,7 @@ const PluralDirectoryRedirect = () => {
 // TEMPORARY WINDOW: while COMING_SOON_LIFT_UNTIL is a future moment, the gate is open to
 // everyone and closes itself again the instant that moment passes. Set it to '' to keep
 // the gate shut. Set COMING_SOON_MODE to false permanently at launch.
-// Current window: open until 5:45 PM Eastern, Tuesday 2026-11-03.
+// Current window: open until 12:00 PM Eastern, Friday 2026-11-06.
 // The window itself is defined in src/lib/launchWindow.js.
 const COMING_SOON_MODE = !isLaunchWindowOpen();
 const COMING_SOON_ALLOWED = new Set([
