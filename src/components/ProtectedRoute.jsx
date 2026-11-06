@@ -7,7 +7,8 @@ import BannedScreen from '@/pages/BannedScreen';
 // (/waitlist, /login, /register, /forgot-password, /reset-password) render
 // without authentication — everything ProtectedRoute wraps now requires an
 // authenticated, approved member.
-const PUBLIC_PATHS = new Set([]);
+// Employer Services is a public sales page: it always renders, signed in or not.
+const PUBLIC_PATHS = new Set(['/employer-services', '/programmpx']);
 
 const DefaultFallback = () => (
   <div className="fixed inset-0 flex items-center justify-center">

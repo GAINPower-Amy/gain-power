@@ -241,7 +241,7 @@ const PUBLIC_PATHS = new Set([
   '/jobs', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
-  '/standard-solicitations',
+  '/standard-solicitations', '/employer-services', '/programmpx',
   '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
 ]);
@@ -367,6 +367,9 @@ const AuthenticatedApp = () => {
     const openPath = path === '/talent-in-transition'
       || path.startsWith('/talent-in-transition/')
       || path.startsWith('/program/')
+      // Employer Services is a public sales page: always open, never behind the gate.
+      || path === '/employer-services'
+      || path === '/programmpx'
       || (isEventPath && !isMicrositeHost());
     if (!openPath) {
       if (isLoadingAuth) {
