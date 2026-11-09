@@ -48,6 +48,21 @@ export default function SponsorTheSeries() {
       </div>
 
       <section className="tt-section">
+        {SPONSOR_EMBED_HTML ? (
+          <PastedEmbed html={SPONSOR_EMBED_HTML} />
+        ) : (
+          <p>
+            <a
+              className="tt-button"
+              href={`mailto:${SPONSOR_EMAIL}?subject=Sponsoring%20the%202026%20Post-Election%20Series`}
+            >
+              Start a sponsorship conversation
+            </a>
+          </p>
+        )}
+      </section>
+
+      <section className="tt-section">
         <div className="tt-section-heading">
           <h2>Why sponsor</h2>
         </div>
@@ -84,21 +99,6 @@ export default function SponsorTheSeries() {
             </p>
           </div>
         </div>
-      </section>
-
-      <section className="tt-section">
-        {SPONSOR_EMBED_HTML ? (
-          <PastedEmbed html={SPONSOR_EMBED_HTML} />
-        ) : (
-          <p>
-            <a
-              className="tt-button"
-              href={`mailto:${SPONSOR_EMAIL}?subject=Sponsoring%20the%202026%20Post-Election%20Series`}
-            >
-              Start a sponsorship conversation
-            </a>
-          </p>
-        )}
       </section>
     </TalentTransitionShell>
   );

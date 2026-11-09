@@ -47,20 +47,6 @@ export default function DonateToTheSeries() {
       </div>
 
       <section className="tt-section">
-        <div className="tt-section-heading">
-          <h2>Where your gift goes</h2>
-        </div>
-        <div className="tt-grid tt-grid-three">
-          {WHERE_IT_GOES.map((item) => (
-            <article className="tt-card" key={item.title}>
-              <h3>{item.title}</h3>
-              <p>{item.body}</p>
-            </article>
-          ))}
-        </div>
-      </section>
-
-      <section className="tt-section">
         <div className="tt-notice">
           <div>
             <p>
@@ -91,6 +77,20 @@ export default function DonateToTheSeries() {
           Contributions are not tax-deductible and charitable expenses, but may
           be treated as business expenses. Please check with your accountant.
         </p>
+      </section>
+
+      <section className="tt-section">
+        <div className="tt-section-heading">
+          <h2>Where your gift goes</h2>
+        </div>
+        <div className="tt-grid tt-grid-three">
+          {WHERE_IT_GOES.map((item) => (
+            <article className="tt-card" key={item.title}>
+              <h3>{item.title}</h3>
+              <p>{item.body}</p>
+            </article>
+          ))}
+        </div>
       </section>
     </TalentTransitionShell>
   );
