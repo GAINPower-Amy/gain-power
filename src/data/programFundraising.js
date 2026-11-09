@@ -34,4 +34,6 @@ export const DONATE_EMBED_HTML = `
 
 // Fallbacks used until an embed is pasted in.
 export const SPONSOR_EMAIL = "amy@gainpower.org";
+export const SPONSOR_FALLBACK_URL =
+  "https://secure.actblue.com/donate/sponsorpostelectionsupport";
 export const DONATE_FALLBACK_URL = "https://secure.actblue.com/donate/politicalpower";
