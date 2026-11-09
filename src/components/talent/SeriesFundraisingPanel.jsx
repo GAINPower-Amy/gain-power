@@ -14,17 +14,16 @@ export default function SeriesFundraisingPanel({
   return (
     <section className="tt-fund">
       <div className="tt-fund-inner">
-        <div className="tt-fund-head">
-          <img
-            className="tt-fund-lockup"
-            src={PARTNER_LOGOS}
-            alt="Arena, GAIN Power, and the DNC"
-          />
-          <p className="tt-fund-series">2026 Post-Election Series</p>
-        </div>
-
         <div className="tt-fund-card">
           <div className="tt-fund-copy">
+            <div className="tt-fund-head">
+              <img
+                className="tt-fund-lockup"
+                src={PARTNER_LOGOS}
+                alt="Arena, GAIN Power, and the DNC"
+              />
+              <p className="tt-fund-series">2026 Post-Election Series</p>
+            </div>
             <h1>{title}</h1>
             {paragraphs.map((text, i) => (
               <p key={i}>{text}</p>
