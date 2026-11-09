@@ -9,7 +9,18 @@ export const SERIES_BANNER_URL =
 
 export const SPONSOR_EMBED_HTML = "";
 
-export const DONATE_EMBED_HTML = "";
+// ActBlue "Support the 2026 Post-Election Series" form.
+export const DONATE_EMBED_HTML = `
+<script>function abConfigure(c) {window.actblueConfig = c}</script>
+<script src="https://secure.actblue.com/cf/assets/actblue.js" async data-ab-source="snippet-20261109"></script>
+<div data-ab-form
+ data-ab-token="DtBGHui5dnAdJAQa9RhF4Ppz"
+ data-ab-height="600px"
+ data-ab-refcode="site"
+>
+  <a href="https://secure.actblue.com/donate/campaignprofessionals">Donate</a>
+</div>
+`;
 
 // Fallbacks used until an embed is pasted in.
 export const SPONSOR_EMAIL = "amy@gainpower.org";
