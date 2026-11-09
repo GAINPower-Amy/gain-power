@@ -20,7 +20,7 @@ async function resolveAccess(base44: any, user: any, orgId: string) {
   const identity = identities.find((item: any) => item?.gain_id && item?.status !== 'inactive' && item?.status !== 'archived') || identities[0];
   if (!identity?.gain_id) return { ok: false };
   const verifiedEmails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' }, null, 50);
-  const emails = Array.from(new Set([identity.user_email, user.email, ...verifiedEmails.map((v: any) => v.email)].map(normalize).filter(Boolean)));
+  const emails = Array.from(new Set(verifiedEmails.map((v: any) => v.email).map(normalize).filter(Boolean)));
   const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id }, null, 20);
   const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id }, null, 20);
   const byEmail = (await Promise.all(emails.map((email) => base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: email }, null, 20)))).flat();
