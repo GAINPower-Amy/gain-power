@@ -1,5 +1,6 @@
 import React from "react";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
+import SeriesFundraisingPanel from "@/components/talent/SeriesFundraisingPanel";
 import PastedEmbed from "@/components/talent/PastedEmbed";
 import {
   SPONSOR_EMBED_HTML,
@@ -40,18 +41,15 @@ const LEVELS = [
 export default function SponsorTheSeries() {
   return (
     <TalentTransitionShell activeSection="sponsor" footerTitle="Sponsor the 2026 Post-Election Series">
-      <div className="tt-intro" style={{ paddingTop: 40 }}>
-        <p className="tt-eyebrow">2026 Post-Election Training Series</p>
-        <h1>Sponsor the series</h1>
-        <p className="tt-lead">
-          Thousands of campaign professionals are out of work within weeks of Election
-          Day. GAIN Power, Arena, and the DNC are keeping them in the movement with a
-          free 14-part series of workshops, job-search support, advisors, and
-          networking. Sponsorship is how it stays free.
-        </p>
-      </div>
-
-      <section className="tt-section">
+      <SeriesFundraisingPanel
+        title="Sponsor the series"
+        paragraphs={[
+          "Thousands of campaign professionals are out of work within weeks of Election Day.",
+          "GAIN Power, Arena, and the DNC are keeping them in the movement with a free 14-part series of workshops, job-search support, advisors, and networking. Sponsorship is how it stays free.",
+        ]}
+        linkLabel="Event details and more support at CampaignProfessionals.org"
+        linkHref="https://campaignprofessionals.org"
+      >
         {SPONSOR_EMBED_HTML ? (
           <PastedEmbed html={SPONSOR_EMBED_HTML} />
         ) : (
@@ -66,7 +64,7 @@ export default function SponsorTheSeries() {
             </a>
           </p>
         )}
-      </section>
+      </SeriesFundraisingPanel>
 
       <section className="tt-section">
         <div className="tt-section-heading">
