@@ -1,6 +1,6 @@
 import React from "react";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
-import ActBlueEmbed from "@/components/talent/ActBlueEmbed";
+import PastedEmbed from "@/components/talent/PastedEmbed";
 import {
   SPONSOR_EMBED_HTML,
   SPONSOR_EMAIL,
@@ -53,12 +53,7 @@ export default function SponsorTheSeries() {
 
       <section className="tt-section">
         {SPONSOR_EMBED_HTML ? (
-          <ActBlueEmbed
-            html={SPONSOR_EMBED_HTML}
-            fallbackUrl={SPONSOR_FALLBACK_URL}
-            fallbackLabel="Sponsor the series"
-            fallbackNote="The secure ActBlue form loads on gainpower.org and campaignprofessionals.org."
-          />
+          <PastedEmbed html={SPONSOR_EMBED_HTML} />
         ) : (
           <p>
             <a
