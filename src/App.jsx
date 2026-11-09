@@ -120,6 +120,8 @@ import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
 import GettingStarted from './pages/GettingStarted';
 import TalentTransition from "./pages/TalentTransition";
 import TalentTransitionRegister from "./pages/TalentTransitionRegister";
+import SponsorTheSeries from "./pages/SponsorTheSeries";
+import DonateToTheSeries from "./pages/DonateToTheSeries";
 import AdminTalentTransition from "./pages/AdminTalentTransition";
 import Writing from './pages/Writing';
 
@@ -431,6 +433,8 @@ const AuthenticatedApp = () => {
       <Route path="/talent-in-transition" element={<TalentTransition />} />
       {/* Registration on the microsite itself, so campaignprofessionals.org visitors never leave the site. */}
       <Route path="/talent-in-transition/register" element={<TalentTransitionRegister />} />
+      <Route path="/talent-in-transition/sponsor" element={<SponsorTheSeries />} />
+      <Route path="/talent-in-transition/donate" element={<DonateToTheSeries />} />
       <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
       <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
       <Route path="/AdminTalentTransition" element={<AdminOnly><LayoutWrapper currentPageName="AdminTalentTransition"><AdminTalentTransition /></LayoutWrapper></AdminOnly>} />

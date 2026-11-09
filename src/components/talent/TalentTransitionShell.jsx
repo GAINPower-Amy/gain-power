@@ -15,6 +15,10 @@ export const ROOTSCAMP_URL = "https://rootscamp.app/";
 // The same ActBlue page the main GAIN Power header's Donate button uses.
 export const DONATE_URL = "https://secure.actblue.com/donate/politicalpower";
 
+// Fundraising pages for the series, with their own header buttons.
+export const SPONSOR_PAGE = TT_ROOT + "/sponsor";
+export const DONATE_PAGE = TT_ROOT + "/donate";
+
 // A third entry marks a link that leaves the site.
 const NAV = [
   ["", "Start here"],
@@ -52,20 +56,12 @@ export default function TalentTransitionShell({
           <div className="tt-brandbar-end">
             <span className="tt-brandbar-program">A program of GAIN Power</span>
             <div className="tt-brandbar-ctas">
-              <a
-                className="tt-cta tt-cta--sponsor"
-                href="mailto:amy@gainpower.org?subject=Sponsoring%20the%202026%20Post-Election%20Series"
-              >
+              <Link className="tt-cta tt-cta--sponsor" to={SPONSOR_PAGE}>
                 Sponsor
-              </a>
-              <a
-                className="tt-cta tt-cta--donate"
-                href={DONATE_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+              </Link>
+              <Link className="tt-cta tt-cta--donate" to={DONATE_PAGE}>
                 Donate
-              </a>
+              </Link>
             </div>
           </div>
         </div>
