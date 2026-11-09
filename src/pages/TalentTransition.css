@@ -34,11 +34,18 @@
 .tt-partner a:hover{color:var(--tt-light)}
 
 /* Brand lockup: program name, tagline, and parent brand */
-.tt-brandbar{max-width:1200px;margin:auto;padding:14px 24px 12px;display:flex;align-items:baseline;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.tt-brandbar{max-width:1200px;margin:auto;padding:14px 24px 12px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
 .tt-brandbar-link{display:block;color:var(--tt-text)}
 .tt-brandbar-title{display:block;font-family:'Anton',Impact,'Arial Narrow',sans-serif;font-size:23px;line-height:1;letter-spacing:.02em;text-transform:uppercase;color:var(--tt-text)}
 .tt-brandbar-tagline{display:block;margin-top:6px;font-size:13px;line-height:1.4;color:#3d3d3d}
 .tt-brandbar-program{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--tt-lime-text);white-space:nowrap}
+.tt-brandbar-end{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.tt-brandbar-ctas{display:flex;align-items:center;gap:8px}
+.tt-cta{display:inline-flex;align-items:center;justify-content:center;padding:9px 16px;border-radius:999px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.1em;line-height:1;white-space:nowrap;border:2px solid #000;transition:background .2s,color .2s}
+.tt-cta--sponsor{background:var(--tt-cyan);color:#000}
+.tt-cta--sponsor:hover{background:#0bb4dc}
+.tt-cta--donate{background:#000;color:var(--tt-lime)}
+.tt-cta--donate:hover{background:#222;color:#fff}
 
 /* Nav */
 .tt-nav{display:flex;background:#f6f6f6;position:sticky;top:0;z-index:40;border-bottom:1px solid var(--tt-line)}
@@ -274,7 +281,9 @@
  .tt-main{padding:0 20px 40px}
  .tt-brandbar{padding:12px 20px 10px;gap:8px}
  .tt-brandbar-title{font-size:19px}
- .tt-brandbar-program{font-size:9px}
+ .tt-brandbar-program{display:none}
+ .tt-brandbar-ctas{width:100%}
+ .tt-cta{flex:1;padding:11px 12px;font-size:11px}
  .tt-header-inner{padding:14px 20px}
  .tt-header-inner{flex-wrap:wrap;gap:12px}
  .tt-brand{width:100%}
