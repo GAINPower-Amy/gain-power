@@ -41,7 +41,11 @@ export default function ActBlueEmbed({ html, fallbackUrl, fallbackLabel, fallbac
             {fallbackLabel}
           </a>
         </p>
-        <p className="tt-small">{fallbackNote}</p>
+        <p className="tt-small">
+          {fallbackNote} This page's address is{" "}
+          <code>{window.location.origin}</code> — add it to the form's allowed
+          domains in ActBlue to show the form here.
+        </p>
       </div>
     );
   }
