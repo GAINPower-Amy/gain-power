@@ -1,10 +1,11 @@
 import React from "react";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import SeriesFundraisingPanel from "@/components/talent/SeriesFundraisingPanel";
-import PastedEmbed from "@/components/talent/PastedEmbed";
+import ActBlueFormFrame from "@/components/talent/ActBlueFormFrame";
 import {
-  DONATE_EMBED_HTML,
   DONATE_FALLBACK_URL,
+  DONATE_FORM_TOKEN,
+  DONATE_FORM_TITLE,
 } from "@/data/programFundraising";
 
 const WHERE_IT_GOES = [
@@ -35,20 +36,11 @@ export default function DonateToTheSeries() {
         linkLabel="Event details and more support at CampaignProfessionals.org"
         linkHref="https://campaignprofessionals.org"
       >
-        {DONATE_EMBED_HTML ? (
-          <PastedEmbed html={DONATE_EMBED_HTML} />
-        ) : (
-          <p>
-            <a
-              className="tt-button"
-              href={DONATE_FALLBACK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Give now
-            </a>
-          </p>
-        )}
+        <ActBlueFormFrame
+          token={DONATE_FORM_TOKEN}
+          title={DONATE_FORM_TITLE}
+          fallbackUrl={DONATE_FALLBACK_URL}
+        />
       </SeriesFundraisingPanel>
 
       <section className="tt-section">

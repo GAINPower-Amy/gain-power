@@ -356,6 +356,8 @@
 .tt-site .tt-fund-link{align-self:flex-start;margin-top:12px;font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--tt-lime);border-bottom:2px solid var(--tt-lime);padding-bottom:3px}
 .tt-site .tt-fund-link:hover{color:#fff;border-color:#fff}
 .tt-fund-form{background:#fff;padding:34px 34px 40px;display:flex;flex-direction:column;justify-content:center}
+.tt-ab-frame{display:block;width:100%;height:1020px;border:0;background:#fff}
+.tt-ab-fallback{margin:12px 0 0!important;text-align:center}
 @media(max-width:900px){
  .tt-fund{padding:32px 16px 44px}
  .tt-fund-card{grid-template-columns:1fr}

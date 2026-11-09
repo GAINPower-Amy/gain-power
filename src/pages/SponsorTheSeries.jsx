@@ -1,11 +1,12 @@
 import React from "react";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import SeriesFundraisingPanel from "@/components/talent/SeriesFundraisingPanel";
-import PastedEmbed from "@/components/talent/PastedEmbed";
+import ActBlueFormFrame from "@/components/talent/ActBlueFormFrame";
 import {
-  SPONSOR_EMBED_HTML,
   SPONSOR_EMAIL,
   SPONSOR_FALLBACK_URL,
+  SPONSOR_FORM_TOKEN,
+  SPONSOR_FORM_TITLE,
 } from "@/data/programFundraising";
 
 const WHY_SPONSOR = [
@@ -50,20 +51,11 @@ export default function SponsorTheSeries() {
         linkLabel="Event details and more support at CampaignProfessionals.org"
         linkHref="https://campaignprofessionals.org"
       >
-        {SPONSOR_EMBED_HTML ? (
-          <PastedEmbed html={SPONSOR_EMBED_HTML} />
-        ) : (
-          <p>
-            <a
-              className="tt-button"
-              href={SPONSOR_FALLBACK_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              Sponsor the series
-            </a>
-          </p>
-        )}
+        <ActBlueFormFrame
+          token={SPONSOR_FORM_TOKEN}
+          title={SPONSOR_FORM_TITLE}
+          fallbackUrl={SPONSOR_FALLBACK_URL}
+        />
       </SeriesFundraisingPanel>
 
       <section className="tt-section">
