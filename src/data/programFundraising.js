@@ -7,7 +7,17 @@
 export const SERIES_BANNER_URL =
   "https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/d9a5651bc_2026-post-election-series-email-header.png";
 
-export const SPONSOR_EMBED_HTML = "";
+// ActBlue sponsorship form.
+export const SPONSOR_EMBED_HTML = `
+<script>function abConfigure(c) {window.actblueConfig = c}</script>
+<script src="https://secure.actblue.com/cf/assets/actblue.js" async data-ab-source="snippet-20261109"></script>
+<div data-ab-form
+ data-ab-token="cgm1WcsLFALZdYRyM88DzLFr"
+ data-ab-height="auto"
+>
+  <a href="https://secure.actblue.com/donate/sponsorpostelectionsupport">Donate</a>
+</div>
+`;
 
 // ActBlue "Support the 2026 Post-Election Series" form.
 export const DONATE_EMBED_HTML = `
