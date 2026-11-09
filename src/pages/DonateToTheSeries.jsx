@@ -87,8 +87,9 @@ export default function DonateToTheSeries() {
         )}
 
         <p className="tt-small" style={{ marginTop: 24 }}>
-          GAIN Power is a project of GAIN Power, LLC and is not a 501(c)(3).
-          Contributions are not tax-deductible.
+          GAIN Power is a project of GAIN Power, LLC, and is not a 501(c)(3).
+          Contributions are not tax-deductible and charitable expenses, but may
+          be treated as business expenses. Please check with your accountant.
         </p>
       </section>
     </TalentTransitionShell>
