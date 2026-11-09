@@ -1,6 +1,6 @@
 import React from "react";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
-import PastedEmbed from "@/components/talent/PastedEmbed";
+import ActBlueEmbed from "@/components/talent/ActBlueEmbed";
 import {
   DONATE_EMBED_HTML,
   DONATE_FALLBACK_URL,
@@ -58,7 +58,12 @@ export default function DonateToTheSeries() {
         </div>
 
         {DONATE_EMBED_HTML ? (
-          <PastedEmbed html={DONATE_EMBED_HTML} />
+          <ActBlueEmbed
+            html={DONATE_EMBED_HTML}
+            fallbackUrl={DONATE_FALLBACK_URL}
+            fallbackLabel="Give now"
+            fallbackNote="The secure ActBlue form loads on gainpower.org and campaignprofessionals.org."
+          />
         ) : (
           <p>
             <a
