@@ -14,6 +14,8 @@ Deno.serve(async (req) => {
 
     const { orgId, tier, billing_cycle } = await req.json();
     if (!orgId || !tier) return Response.json({ error: 'Missing params' }, { status: 400 });
+    // Paid organization memberships paused until the GAIN Power build is finished.
+    return Response.json({ error: 'Paid organization memberships are paused while GAIN Power is being finished.' }, { status: 503 });
     // Annual only — reject any monthly request explicitly.
     if (billing_cycle && billing_cycle !== 'annual') {
       return Response.json({ error: 'Only annual billing is available for organization memberships.' }, { status: 400 });
