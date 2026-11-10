@@ -1,0 +1,99 @@
+{
+  "name": "PartnerSubmission",
+  "type": "object",
+  "properties": {
+    "submitter_name": {
+      "type": "string",
+      "description": "Name of the person submitting"
+    },
+    "submitter_email": {
+      "type": "string",
+      "format": "email"
+    },
+    "submitter_org": {
+      "type": "string",
+      "description": "The submitter's own organization, if any"
+    },
+    "submission_type": {
+      "type": "string",
+      "enum": [
+        "partner_organization",
+        "resource",
+        "event"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple"
+      ],
+      "required": true
+    },
+    "title": {
+      "type": "string",
+      "description": "Name of the organization, resource, or event"
+    },
+    "url": {
+      "type": "string",
+      "description": "Public link to the organization, resource, or event page"
+    },
+    "description": {
+      "type": "string",
+      "description": "What it is and why it helps campaign professionals in transition"
+    },
+    "event_date": {
+      "type": "string",
+      "description": "Event date and time as supplied by the submitter"
+    },
+    "event_location": {
+      "type": "string",
+      "description": "Event location or virtual platform"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewing",
+        "approved",
+        "declined"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "pending"
+    },
+    "admin_notes": {
+      "type": "string"
+    },
+    "source_page": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "submitter_name",
+    "submitter_email",
+    "submission_type",
+    "title",
+    "description"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
