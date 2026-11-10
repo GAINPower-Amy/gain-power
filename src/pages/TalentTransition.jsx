@@ -21,6 +21,7 @@ const TOMMANATOS_EVENT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfmod6xn
 const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", partners: "Partner programs", community: "You belong in this community", resources: "Explore the resource library", plan: "A plan for the transition" };
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
+  ["Tom Manatos Jobs", "https://www.tommanatosjobs.com/", Briefcase, "Daily job listings across Capitol Hill, campaigns, nonprofits, and the private sector, plus career advice, a newsletter, and a free post-election job panel for people in transition."],
   ["Mind the Movement", "https://mindthemovement.org/", HeartPulse, "Free and low-cost mental health care, peer support groups, and resources for campaign staff, organizers, and other democracy workers."],
   ["Deadline Extended! 2026 Progressive Talent Pipeline Endorsement", "https://progressivetalentpipeline.org", Users, "Progressive Talent Pipeline is a program that identifies, trains, and endorses candidates interested in applying for roles in Congress and government agencies. Deadline has been extended to November 15, 2026.", "2026-11-16"],
   ["Arena · Job Search Accelerator", "https://arena.run/job-search", Briefcase, "Career support after the midterms: networking events, résumé workshops, coaching, job search tools, and a virtual careers fair."],
