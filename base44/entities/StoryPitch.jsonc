@@ -19,6 +19,7 @@
         "consultantclass",
         "rootscamp",
         "democracyikigai",
+        "jobsthatareleft",
         "not_sure"
       ],
       "enumColors": [
@@ -28,7 +29,8 @@
         "gray",
         "pink",
         "yellow",
-        "blue"
+        "blue",
+        "gray"
       ],
       "description": "Which GAIN Power publication the pitch is for",
       "default": "not_sure"

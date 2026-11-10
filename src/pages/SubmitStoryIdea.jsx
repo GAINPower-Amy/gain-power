@@ -6,11 +6,10 @@ import { Button } from "@/components/ui/button";
 
 const PUBLICATIONS = [
   { value: "gainpower", label: "GAIN Power" },
-  { value: "amypritchard", label: "Amy Pritchard" },
   { value: "democracyuniversity", label: "Democracy University" },
   { value: "consultantclass", label: "Consultant Class" },
   { value: "rootscamp", label: "RootsCamp" },
-  { value: "democracyikigai", label: "Democracy Ikigai (LinkedIn)" },
+  { value: "jobsthatareleft", label: "Jobs That Are Left" },
   { value: "not_sure", label: "Not sure — help me place it" },
 ];
 
