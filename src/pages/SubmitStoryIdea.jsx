@@ -65,17 +65,20 @@ export default function SubmitStoryIdea() {
     }
     setSubmitting(true);
     try {
-      await base44.entities.StoryPitch.create({
-        ...form,
+      const response = await base44.functions.invoke("submitStoryPitch", {
         name: form.name.trim(),
         email: form.email.trim(),
+        publication: form.publication,
         headline: form.headline.trim(),
         pitch: form.pitch.trim(),
         why_now: form.why_now.trim(),
+        format: form.format,
         writing_links: form.writing_links.trim(),
         bio: form.bio.trim(),
-        status: "pending",
+        company: form.company || "",
       });
+      const data = response?.data || response;
+      if (!data?.success) throw new Error(data?.error || "Something went wrong. Please try again.");
       setSubmitted(true);
     } catch (err) {
       setError(err?.message || "Something went wrong. Please try again.");

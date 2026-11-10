@@ -246,7 +246,7 @@ const PUBLIC_PATHS = new Set([
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations', '/employer-services', '/programmpx',
-  '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory',
+  '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory', '/submit-story-idea',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
 ]);
 
@@ -371,6 +371,8 @@ const AuthenticatedApp = () => {
     const openPath = path === '/talent-in-transition'
       || path.startsWith('/talent-in-transition/')
       || path.startsWith('/program/')
+      // The story pitch form is shared as a plain public link: no account, no waitlist.
+      || path === '/submit-story-idea'
       // Employer Services is a public sales page: always open, never behind the gate.
       || path === '/employer-services'
       || path === '/programmpx'
