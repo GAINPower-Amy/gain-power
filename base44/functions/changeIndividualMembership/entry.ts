@@ -32,6 +32,11 @@ export default async function (req: Request): Promise<Response> {
       return Response.json({ error: 'Invalid plan' }, { status: 400 });
     }
 
+    // Paid memberships paused until the GAIN Power build is finished. Free downgrades still work.
+    if (planId !== 'free') {
+      return Response.json({ error: 'Paid memberships are paused while GAIN Power is being finished.' }, { status: 503 });
+    }
+
     const { identity, profile } = await resolveCallerProfile(base44, user);
     if (!profile) return Response.json({ error: 'Member profile not found' }, { status: 404 });
 
