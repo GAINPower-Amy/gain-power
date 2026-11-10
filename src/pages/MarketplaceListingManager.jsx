@@ -175,7 +175,7 @@ export default function MarketplaceListingManager() {
     <div className="flex items-start justify-between gap-4 flex-wrap">
       <div>
         <Link to="/OrgDashboard" className="text-sm text-black/45 hover:text-black inline-flex items-center gap-1 mb-3"><ArrowLeft className="w-4 h-4" /> My Organizations</Link>
-        <h1 className="text-3xl font-bold tracking-tight">Manage Marketplace Listing</h1>
+        <h1 className="text-3xl font-bold tracking-tight">Manage Business & Consultant Listing</h1>
         <p className="text-black/50 mt-1">{org.org_name}</p>
       </div>
       <div className="flex gap-2 flex-wrap">
