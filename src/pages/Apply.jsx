@@ -415,7 +415,7 @@ export default function Apply() {
                         <Label className="text-white/50 text-xs mb-1.5 block">Where are you listing? *</Label>
                         <div className="grid grid-cols-2 gap-2 mb-4">
                           <button type="button" onClick={() => { setOrgIntent("marketplace"); setOrgForm({...orgForm, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "marketplace" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-white/15 hover:border-white/30"}`}>
-                            <p className="font-bold text-sm text-white">Marketplace</p>
+                            <p className="font-bold text-sm text-white">Business & Consultants</p>
                             <p className="text-white/40 text-xs mt-0.5">I sell services to clients — consultants, vendors, firms</p>
                           </button>
                           <button type="button" onClick={() => { setOrgIntent("directory"); setOrgForm({...orgForm, org_type: ""}); }} className={`rounded-xl border p-3 text-left transition-colors ${orgIntent === "directory" ? "border-[#12ccf7] bg-[#12ccf7]/10" : "border-white/15 hover:border-white/30"}`}>
