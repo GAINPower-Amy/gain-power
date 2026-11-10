@@ -17,6 +17,7 @@ import "./TalentTransition.css";
 const ROOT = "/talent-in-transition";
 // Free, public 14-part training series — open to everyone, no login required.
 const PROGRAM_URL = "/program/2026-post-election-training-series-in-partnership-with-dnc-arena";
+const TOMMANATOS_EVENT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfmod6xnsWwRb_aQSKtWkNUdrZ8ACVXRUCLr9eYRb1TfB1Ouw/viewform";
 const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", partners: "Partner programs", community: "You belong in this community", resources: "Explore the resource library", plan: "A plan for the transition" };
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
@@ -130,6 +131,7 @@ function Sessions() {
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
  <div className="tt-grid tt-grid-three">{PARTNERS.filter(([, , , , expiresAt])=>!expiresAt || new Date() < new Date(expiresAt + "T00:00:00")).map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
+ <section className="tt-card tt-partner-series mt-6"><Briefcase className="tt-blue" size={23}/><span className="tt-tag">Partner event · Washington, DC</span><h3>Tom Manatos Jobs · Finding a Job in DC During Transition</h3><p>Tom Manatos Jobs hosts a post-election job panel on <strong>Tuesday, November 17 at 6:30 pm</strong> at Paul Hastings LLP, 2050 M Street NW, Washington, DC. A bipartisan lineup of experts with experience on Capitol Hill, presidential and congressional campaigns, nonprofits, and the private sector shares tips on landing your next position, with time for your questions.</p><p className="tt-small">Free to attend. Registration runs through Tom Manatos Jobs and requires a Google account.</p><Action to={TOMMANATOS_EVENT_FORM} external>Reserve your spot</Action></section>
  <section className="tt-card tt-partner-series mt-6"><CalendarDays className="tt-blue" size={23}/><h3>Post-Election Training Series · DNC, Arena, and GAIN Power</h3><p>A 14-part program with GAIN Power, the DNC, and Arena: skill-building workshops, résumé reviews, LinkedIn sessions, and panels on what comes next. Free.</p><Action to={PROGRAM_URL}>See all 14 events</Action></section>
  </>;
 }
