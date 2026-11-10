@@ -1,0 +1,156 @@
+{
+  "name": "StoryPitch",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the person pitching"
+    },
+    "email": {
+      "type": "string",
+      "format": "email"
+    },
+    "publication": {
+      "type": "string",
+      "enum": [
+        "gainpower",
+        "amypritchard",
+        "democracyuniversity",
+        "consultantclass",
+        "rootscamp",
+        "democracyikigai",
+        "not_sure"
+      ],
+      "enumColors": [
+        "green",
+        "blue",
+        "purple",
+        "gray",
+        "pink",
+        "yellow",
+        "blue"
+      ],
+      "description": "Which GAIN Power publication the pitch is for",
+      "default": "not_sure"
+    },
+    "headline": {
+      "type": "string",
+      "description": "Working headline for the piece"
+    },
+    "pitch": {
+      "type": "string",
+      "description": "The pitch itself: what the piece argues or reveals"
+    },
+    "why_now": {
+      "type": "string",
+      "description": "Why this is timely and why this writer"
+    },
+    "format": {
+      "type": "string",
+      "enum": [
+        "essay",
+        "reported",
+        "interview",
+        "q_and_a",
+        "listicle",
+        "series",
+        "other"
+      ],
+      "enumColors": [
+        "blue",
+        "green",
+        "purple",
+        "yellow",
+        "pink",
+        "gray",
+        "gray"
+      ],
+      "default": "essay"
+    },
+    "writing_links": {
+      "type": "string",
+      "description": "Links to previous writing samples"
+    },
+    "bio": {
+      "type": "string",
+      "description": "Short bio and relevant credentials"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "reviewing",
+        "accepted",
+        "declined"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green",
+        "gray"
+      ],
+      "default": "pending",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "admin_notes": {
+      "type": "string",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    }
+  },
+  "required": [
+    "name",
+    "email",
+    "pitch"
+  ],
+  "rls": {
+    "create": {
+      "created_by_id": "{{user.id}}"
+    },
+    "read": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "update": {
+      "$or": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -124,6 +124,7 @@ import SponsorTheSeries from "./pages/SponsorTheSeries";
 import DonateToTheSeries from "./pages/DonateToTheSeries";
 import AdminTalentTransition from "./pages/AdminTalentTransition";
 import Writing from './pages/Writing';
+import SubmitStoryIdea from './pages/SubmitStoryIdea';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
@@ -444,6 +445,8 @@ const AuthenticatedApp = () => {
       {/* Share Your Story is open to everyone, signed in or not — people arrive from a
           posted or emailed link. Submissions go through the submitSpotlight function. */}
       <Route path="/shareyourstory" element={<LayoutWrapper currentPageName="SubmitSpotlight"><SubmitSpotlight /></LayoutWrapper>} />
+      {/* Story pitches for the GAIN Power newsletters. */}
+      <Route path="/submit-story-idea" element={<LayoutWrapper currentPageName="SubmitStoryIdea"><SubmitStoryIdea /></LayoutWrapper>} />
 
       {/* Public discovery routes — approved/published records only.
           "/" is public: signed-out visitors see the marketing hero page; signed-in members

@@ -1,7 +1,8 @@
 import React from "react";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
-import { ExternalLink } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ExternalLink, ArrowRight } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 import WritingPostCard from "@/components/writing/WritingPostCard";
 
@@ -156,6 +157,12 @@ export default function Writing() {
               Six Substacks and a LinkedIn newsletter — progressive politics, global democracy, consultant life,
               organizing, and more. Each feed below pulls the latest posts straight from the source.
             </p>
+            <Link
+              to="/submit-story-idea"
+              className="inline-flex items-center gap-2 mt-7 px-6 py-3 rounded-sm bg-black text-white font-mono text-[11px] uppercase tracking-widest font-bold hover:bg-black/80 transition-colors"
+            >
+              Pitch a story idea <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
           </div>
 
           {/* Feed blocks */}
