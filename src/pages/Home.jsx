@@ -293,7 +293,7 @@ export default function Home() {
                 <div className="w-12 h-12 rounded-xl bg-black border-2 border-black text-white flex items-center justify-center mb-4">
                   <Building2 className="w-6 h-6" />
                 </div>
-                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Political Marketplace</h3>
+                <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Browse Business & Consultants</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Consultants, products and services, tools, technology, vendors.
                 </p>
