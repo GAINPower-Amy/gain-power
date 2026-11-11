@@ -33,6 +33,17 @@ const GEPFORD_WORKSHOP_REGISTER = "https://us06web.zoom.us/meeting/register/tLlq
 const GEPFORD_WORKSHOP_IMAGE = "https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/6aabec675_gepford-what-actually-mattered.png";
 // The card comes down once the workshop day has passed (Central time).
 const isGepfordWorkshopUpcoming = () => new Date() < new Date("2026-11-12T00:00:00-06:00");
+function GepfordWorkshopCard() {
+ return <section className="tt-card tt-partner-series mb-6">
+  <img className="tt-partner-media" src={GEPFORD_WORKSHOP_IMAGE} alt="What Actually Mattered This Cycle? A thinking blue donkey in red sneakers."/>
+  <CalendarDays className="tt-blue" size={23}/>
+  <span className="tt-tag">Partner event · Free workshop</span>
+  <h3>Lauren Gepford · What Actually Mattered This Cycle?</h3>
+  <p>A free, 90-minute personal strategy workshop for Democratic operatives on <strong>Wednesday, November 11 at 6:30 pm CT</strong> on Zoom. Using a simple Life Blueprint framework, you will map what matters to you now, why you do this work, and how to shape your days and weeks around it through the end of the year.</p>
+  <p className="tt-small">Free to attend. Registration runs through Zoom. The Bridge, Lauren's 8-week group coaching cohort for operatives, is detailed on the same page.</p>
+  <Action to={GEPFORD_WORKSHOP_REGISTER} external>Register for the workshop</Action>
+ </section>;
+}
 const NEEDS = ["Health coverage", "Unemployment / practical support", "Résumé / interviews", "Job opportunities", "Career fairs", "Networking / mentorship", "Professional development", "Rest / wellbeing"];
 const CONTRIBUTIONS = ["Resource review", "Career coaching / mentoring", "Employer / recruiter", "State / community connector", "Session hosting", "Participant perspective"];
 const join = (section = "") => ROOT + (section ? "/" + section : "");
@@ -137,8 +148,8 @@ function Sessions() {
 }
 function Partners() {
  return <><Intro title={SECTION_TITLES.partners}>These organizations run their own programs for the people who power democracy. Each link takes you to the partner's site.</Intro>
+ {isGepfordWorkshopUpcoming() && <GepfordWorkshopCard/>}
  <div className="tt-grid tt-grid-three">{PARTNERS.filter(([, , , , expiresAt])=>!expiresAt || new Date() < new Date(expiresAt + "T00:00:00")).map(([title, url, Icon, description])=><section className="tt-card" key={url}><Icon className="tt-blue" size={23}/><h3>{title}</h3><p>{description}</p><Action to={url} external secondary>Visit program</Action></section>)}</div>
- {isGepfordWorkshopUpcoming() && <section className="tt-card tt-partner-series mt-6"><img className="tt-partner-media" src={GEPFORD_WORKSHOP_IMAGE} alt="What Actually Mattered This Cycle? A thinking blue donkey in red sneakers." /><CalendarDays className="tt-blue" size={23}/><span className="tt-tag">Partner event · Free workshop</span><h3>Lauren Gepford · What Actually Mattered This Cycle?</h3><p>A free, 90-minute personal strategy workshop for Democratic operatives on <strong>Wednesday, November 11 at 6:30 pm CT</strong> on Zoom. Using a simple Life Blueprint framework, you will map what matters to you now, why you do this work, and how to shape your days and weeks around it through the end of the year.</p><p className="tt-small">Free to attend. Registration runs through Zoom. The Bridge, Lauren's 8-week group coaching cohort for operatives, is detailed on the same page.</p><Action to={GEPFORD_WORKSHOP_REGISTER} external>Register for the workshop</Action></section>}
  <section className="tt-card tt-partner-series mt-6"><Briefcase className="tt-blue" size={23}/><span className="tt-tag">Partner event · Washington, DC</span><h3>Tom Manatos Jobs · Finding a Job in DC During Transition</h3><p>Tom Manatos Jobs hosts a post-election job panel on <strong>Tuesday, November 17 at 6:30 pm</strong> at Paul Hastings LLP, 2050 M Street NW, Washington, DC. A bipartisan lineup of experts with experience on Capitol Hill, presidential and congressional campaigns, nonprofits, and the private sector shares tips on landing your next position, with time for your questions.</p><p className="tt-small">Free to attend. Registration runs through Tom Manatos Jobs and requires a Google account.</p><Action to={TOMMANATOS_EVENT_FORM} external>Reserve your spot</Action></section>
  <section className="tt-card tt-partner-series mt-6"><CalendarDays className="tt-blue" size={23}/><h3>Post-Election Training Series · DNC, Arena, and GAIN Power</h3><p>A 14-part program with GAIN Power, the DNC, and Arena: skill-building workshops, résumé reviews, LinkedIn sessions, and panels on what comes next. Free.</p><Action to={PROGRAM_URL}>See all 14 events</Action></section>
  <div className="tt-actions"><Action to={join("submit")} secondary>Submit a partner organization, resource, or event</Action></div>
