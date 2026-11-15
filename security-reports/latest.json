@@ -1,28 +1,14 @@
 {
-  "generated_at": "2026-11-15T13:08:28.856Z",
+  "generated_at": "2026-11-15T13:10:53.147Z",
   "mode": "full",
   "scanned_files": 851,
   "counts": {
-    "CRITICAL": 2,
+    "CRITICAL": 0,
     "HIGH": 1546,
     "MEDIUM": 89,
     "LOW": 0
   },
   "findings": [
-    {
-      "severity": "CRITICAL",
-      "file": "src/data/programFundraising.js",
-      "line": 5,
-      "message": "A secret-like variable is assigned a long literal value. Move the value to the platform secret store and rotate it if it was committed.",
-      "rule": "HARDCODED_SECRET_LITERAL"
-    },
-    {
-      "severity": "CRITICAL",
-      "file": "src/data/programFundraising.js",
-      "line": 11,
-      "message": "A secret-like variable is assigned a long literal value. Move the value to the platform secret store and rotate it if it was committed.",
-      "rule": "HARDCODED_SECRET_LITERAL"
-    },
     {
       "severity": "HIGH",
       "file": "base44/functions/agentIntakeWebhook/entry.ts",

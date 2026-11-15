@@ -1,18 +1,16 @@
 # GAIN Security Sentinel
 
-Generated: 2026-11-15T13:08:28.856Z
+Generated: 2026-11-15T13:10:53.147Z
 
 Mode: full
 
 Scanned files: 851
 
-- CRITICAL: 2
+- CRITICAL: 0
 - HIGH: 1546
 - MEDIUM: 89
 - LOW: 0
 
-- **CRITICAL** `src/data/programFundraising.js:5` `HARDCODED_SECRET_LITERAL` — A secret-like variable is assigned a long literal value. Move the value to the platform secret store and rotate it if it was committed.
-- **CRITICAL** `src/data/programFundraising.js:11` `HARDCODED_SECRET_LITERAL` — A secret-like variable is assigned a long literal value. Move the value to the platform secret store and rotate it if it was committed.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:66` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:80` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/agentIntakeWebhook/entry.ts:80` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
