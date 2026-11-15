@@ -340,8 +340,8 @@ export default function Layout({ children, currentPageName }) {
                               <Bookmark className="w-4 h-4" />
                             </div>
                             <div>
-                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Bookmarks</h4>
-                              <p className="text-xs text-black/50">Manage your saved items</p>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-green-600 transition-colors">Saved Jobs &amp; Endorsements</h4>
+                              <p className="text-xs text-black/50">Saved jobs and advisor endorsements</p>
                             </div>
                           </Link>
 
@@ -390,7 +390,7 @@ export default function Layout({ children, currentPageName }) {
                               <Building2 className="w-4 h-4" />
                             </div>
                             <div>
-                              <h4 className="text-sm font-semibold text-black group-hover:text-cyan-600 transition-colors">Your Organization(s)</h4>
+                              <h4 className="text-sm font-semibold text-black group-hover:text-cyan-600 transition-colors">My Organizations</h4>
                               <p className="text-xs text-black/50">Manage your org profiles, jobs, and team</p>
                             </div>
                           </Link>
@@ -592,7 +592,7 @@ export default function Layout({ children, currentPageName }) {
                 <>
                   <div className="pt-3 border-t border-black/5">
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Individuals</p>
-                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Update Profile</Link>
+                    <Link to="/MemberProfileEdit" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Edit Profile</Link>
                     <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Allies</Link>
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Coaching</Link>
                     <Link to="/Jobs" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find a Campaign</Link>
@@ -603,7 +603,7 @@ export default function Layout({ children, currentPageName }) {
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
                     <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Consultants</Link>
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
-                    <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Manage Organization</Link>
+                    <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Organizations</Link>
                     <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>
                     <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Post a Job</a>
                     <Link to="/RateSheet" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Pricing &amp; Plans</Link>
@@ -618,7 +618,7 @@ export default function Layout({ children, currentPageName }) {
                     )}
                     <Link to="/UserDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Dashboard</Link>
                     <Link to="/MemberProfileEdit" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Edit Profile</Link>
-                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Bookmarks</Link>
+                    <Link to="/CandidateProfile" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Saved Jobs &amp; Endorsements</Link>
                     <Link to="/MyConnections" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Network</Link>
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Sessions &amp; Advising</Link>
                     <Link to="/MyDigitalProducts" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Tools &amp; Resources</Link>
