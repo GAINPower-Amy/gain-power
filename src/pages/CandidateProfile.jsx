@@ -2,14 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { useQuery } from '@tanstack/react-query';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
-import { Textarea } from '@/components/ui/textarea';
-import { Label } from '@/components/ui/label';
 import { toast } from 'sonner';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import JobCard from '@/components/shared/JobCard';
 import { Briefcase, User as UserIcon, Sparkles, CheckCircle2, ShieldCheck } from 'lucide-react';
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Link } from "react-router-dom";
 import { Badge } from "@/components/ui/badge";
 import Walkthrough from '@/components/shared/Walkthrough';
 
@@ -17,21 +14,6 @@ export default function CandidateProfile() {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
   const [loading, setLoading] = useState(true);
-  const [saving, setSaving] = useState(false);
-
-  const [formData, setFormData] = useState({
-    full_name: '',
-    phone_number: '',
-    bio: '',
-    video_pitch_url: '',
-    location: '',
-    current_title: '',
-    alternate_emails: '',
-    experience_level: '',
-    open_to_work: false,
-    open_to_hiring: false,
-  });
-
   useEffect(() => {
     loadData();
   }, []);
@@ -47,23 +29,7 @@ export default function CandidateProfile() {
       
       const mine = await base44.functions.invoke('getMyMemberProfile', {});
       const p = (mine?.data || mine)?.profile;
-      if (p) {
-        setProfile(p);
-        setFormData({
-          full_name: p.full_name || me.full_name || '',
-          phone_number: p.phone_number || '',
-          bio: p.bio || '',
-          video_pitch_url: p.video_pitch_url || '',
-          location: p.location || '',
-          current_title: p.current_title || '',
-          alternate_emails: (p.alternate_emails || []).join(', '),
-          experience_level: p.experience_level || '',
-          open_to_work: p.open_to_work || false,
-          open_to_hiring: p.open_to_hiring || false,
-        });
-      } else {
-        setFormData(prev => ({ ...prev, full_name: me.full_name || '' }));
-      }
+      setProfile(p || null);
     } catch (error) {
       toast.error('Failed to load profile');
     } finally {
@@ -103,28 +69,6 @@ export default function CandidateProfile() {
     }
   };
 
-  const handleSave = async (e) => {
-    e.preventDefault();
-    setSaving(true);
-    try {
-      const { alternate_emails, ...dataToSave } = formData;
-      const updated = await base44.functions.invoke('updateMyMemberProfile', dataToSave);
-      const updatedProfile = (updated?.data || updated)?.profile;
-      if (updatedProfile) setProfile(updatedProfile);
-      
-      // Also update user's full name if it changed
-      if (formData.full_name !== user.full_name) {
-        await base44.auth.updateMe({ full_name: formData.full_name });
-      }
-      
-      toast.success('Profile updated successfully');
-    } catch (error) {
-      toast.error('Failed to update profile');
-    } finally {
-      setSaving(false);
-    }
-  };
-
   if (loading) {
     return (
       <div className="p-8 text-center flex items-center justify-center min-h-[50vh]">
@@ -136,8 +80,8 @@ export default function CandidateProfile() {
   return (
     <div className="max-w-6xl mx-auto p-4 sm:p-6 space-y-8">
       <div>
-        <h1 className="text-3xl font-bold">My Profile &amp; Bookmarks</h1>
-        <p className="text-slate-500 mt-2">Update your profile information and view your saved jobs.</p>
+        <h1 className="text-3xl font-bold">Saved Jobs &amp; Endorsements</h1>
+        <p className="text-slate-500 mt-2">Find your saved jobs and choose which advisor endorsements appear on your profile.</p>
         
         {(!profile || !profile.bio || !profile.current_title) && (
           <div className="mt-4 bg-[#12ccf7]/10 border border-[#12ccf7]/30 rounded-xl p-4 flex items-start gap-3">
@@ -152,98 +96,22 @@ export default function CandidateProfile() {
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
         <div className="lg:col-span-1 space-y-6">
-          <form onSubmit={handleSave}>
-            <Card id="profile-form-section">
-              <CardHeader>
-                <CardTitle className="flex items-center gap-2"><UserIcon className="w-5 h-5" /> Profile Info</CardTitle>
-                <CardDescription>Your details for networking and applying</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div className="space-y-2">
-                  <Label>Full Name</Label>
-                  <Input 
-                    value={formData.full_name} 
-                    onChange={e => setFormData({...formData, full_name: e.target.value})} 
-                    required 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Phone Number</Label>
-                  <Input 
-                    value={formData.phone_number} 
-                    onChange={e => setFormData({...formData, phone_number: e.target.value})} 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Alternate Emails <span className="text-black/30 font-normal">(comma-separated)</span></Label>
-                  <Input value={formData.alternate_emails} disabled className="bg-slate-50" />
-                  <p className="text-xs text-black/40 mt-1">Manage and verify additional login/contact emails in Settings. Unverified emails cannot be attached to your identity.</p>
-                </div>
-                <div className="space-y-2">
-                  <Label>Current Title</Label>
-                  <Input 
-                    value={formData.current_title} 
-                    onChange={e => setFormData({...formData, current_title: e.target.value})} 
-                    placeholder="e.g. Field Organizer" 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Location</Label>
-                  <Input 
-                    value={formData.location} 
-                    onChange={e => setFormData({...formData, location: e.target.value})} 
-                    placeholder="City, State" 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Bio</Label>
-                  <Textarea 
-                    value={formData.bio} 
-                    onChange={e => setFormData({...formData, bio: e.target.value})} 
-                    rows={5} 
-                    placeholder="Tell us about yourself and your experience..." 
-                  />
-                </div>
-                <div className="space-y-2">
-                  <Label>Elevator Pitch Video Link <span className="text-black/30 font-normal">(optional)</span></Label>
-                  <Input 
-                    value={formData.video_pitch_url} 
-                    onChange={e => setFormData({...formData, video_pitch_url: e.target.value})} 
-                    placeholder="https://youtube.com/watch?v=... or TikTok/Vimeo link" 
-                  />
-                  <p className="text-xs text-black/40">Add a short intro video to stand out to recruiters and connections.</p>
-                </div>
-                <div className="space-y-2">
-                  <Label>Experience Level</Label>
-                  <Select value={formData.experience_level} onValueChange={v => setFormData({...formData, experience_level: v})}>
-                    <SelectTrigger>
-                      <SelectValue placeholder="Select experience level..." />
-                    </SelectTrigger>
-                    <SelectContent>
-                      <SelectItem value="entry">Entry Level</SelectItem>
-                      <SelectItem value="mid">Mid Level</SelectItem>
-                      <SelectItem value="senior">Senior Level</SelectItem>
-                      <SelectItem value="director">Director</SelectItem>
-                      <SelectItem value="executive">Executive</SelectItem>
-                    </SelectContent>
-                  </Select>
-                </div>
-                <div id="open-to-work-section" className="flex gap-6 mt-4 mb-2">
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" checked={formData.open_to_work} onChange={e => setFormData({...formData, open_to_work: e.target.checked})} className="rounded border-slate-300" />
-                    Open to Work
-                  </label>
-                  <label className="flex items-center gap-2 text-sm">
-                    <input type="checkbox" checked={formData.open_to_hiring} onChange={e => setFormData({...formData, open_to_hiring: e.target.checked})} className="rounded border-slate-300" />
-                    Hiring for my team
-                  </label>
-                </div>
-                <Button type="submit" disabled={saving} className="w-full">
-                  {saving ? 'Saving...' : 'Save Profile'}
+          <Card id="profile-editor-link">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2"><UserIcon className="w-5 h-5" /> Your Personal Profile</CardTitle>
+              <CardDescription>Manage your bio, experience, availability, and privacy in one place.</CardDescription>
+            </CardHeader>
+            <CardContent>
+              <Button asChild className="w-full">
+                <Link to="/MemberProfileEdit">Edit Profile</Link>
+              </Button>
+              {profile && (
+                <Button asChild variant="outline" className="w-full mt-2">
+                  <Link to={profile.slug ? `/profile/${encodeURIComponent(profile.slug)}` : `/MemberProfileView?id=${encodeURIComponent(profile.id)}`}>View Profile</Link>
                 </Button>
-              </CardContent>
-            </Card>
-          </form>
+              )}
+            </CardContent>
+          </Card>
 
           {/* Validations Section */}
           <Card id="validations-section" className="border-green-200">
@@ -313,14 +181,9 @@ export default function CandidateProfile() {
         tourId="candidate_profile_setup"
         steps={[
           {
-            target: '#profile-form-section',
-            title: 'Complete Your Profile',
-            content: 'Fill out your core details like Title, Location, and Bio to stand out to employers and connections.'
-          },
-          {
-            target: '#open-to-work-section',
-            title: 'Set Your Availability',
-            content: 'Let recruiters know if you are open to new opportunities, or if you are hiring for your team.'
+            target: '#profile-editor-link',
+            title: 'Your Personal Profile',
+            content: 'Use Edit Profile to manage all your details, availability, and privacy in one place.'
           },
           {
             target: '#validations-section',
