@@ -105,7 +105,7 @@ export default function CandidateProfile() {
               <Button asChild className="w-full">
                 <Link to="/MemberProfileEdit">Edit Profile</Link>
               </Button>
-              {profile && (
+              {profile?.status === 'approved' && (
                 <Button asChild variant="outline" className="w-full mt-2">
                   <Link to={profile.slug ? `/profile/${encodeURIComponent(profile.slug)}` : `/MemberProfileView?id=${encodeURIComponent(profile.id)}`}>View Profile</Link>
                 </Button>
