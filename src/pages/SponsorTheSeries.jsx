@@ -5,7 +5,7 @@ import ActBlueFormFrame from "@/components/talent/ActBlueFormFrame";
 import {
   SPONSOR_EMAIL,
   SPONSOR_FALLBACK_URL,
-  SPONSOR_FORM_TOKEN,
+  SPONSOR_FORM_EMBED_ID,
   SPONSOR_FORM_TITLE,
 } from "@/data/programFundraising";
 
@@ -52,7 +52,7 @@ export default function SponsorTheSeries() {
         linkHref="https://campaignprofessionals.org"
       >
         <ActBlueFormFrame
-          token={SPONSOR_FORM_TOKEN}
+          token={SPONSOR_FORM_EMBED_ID}
           title={SPONSOR_FORM_TITLE}
           fallbackUrl={SPONSOR_FALLBACK_URL}
         />
