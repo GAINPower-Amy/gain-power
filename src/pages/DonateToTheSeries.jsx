@@ -4,7 +4,7 @@ import SeriesFundraisingPanel from "@/components/talent/SeriesFundraisingPanel";
 import ActBlueFormFrame from "@/components/talent/ActBlueFormFrame";
 import {
   DONATE_FALLBACK_URL,
-  DONATE_FORM_TOKEN,
+  DONATE_FORM_EMBED_ID,
   DONATE_FORM_TITLE,
 } from "@/data/programFundraising";
 
@@ -37,7 +37,7 @@ export default function DonateToTheSeries() {
         linkHref="https://campaignprofessionals.org"
       >
         <ActBlueFormFrame
-          token={DONATE_FORM_TOKEN}
+          token={DONATE_FORM_EMBED_ID}
           title={DONATE_FORM_TITLE}
           fallbackUrl={DONATE_FALLBACK_URL}
         />
