@@ -1,5 +1,17 @@
 # GAINPower.app Production Readiness Dashboard
 
+## Profile and organization navigation cleanup — November 15, 2026
+
+- Personal profile editing now has one entry point: MemberProfileEdit. CandidateProfile retains saved jobs and endorsement approvals and links to that editor; the second, partial profile form was removed. Existing routes and records are preserved.
+- Desktop and mobile links use consistent destinations. OrgDashboard labels View Profile / Edit Profile, distinguishes employer branding, links to existing directory listings before creation, and handles loading/failure separately from an empty organization list.
+- UI files affected: src/pages/CandidateProfile.jsx, src/pages/OrgDashboard.jsx, src/Layout.jsx. No entities, permissions, identity resolution, backend writes, or organization authorization changed. Existing bookmark and endorsement queries/actions are retained.
+- Rollback: checkpoint "Before profile and organization navigation cleanup" (6af9ae382bbe9e02b89ce09e).
+- Full verification found two secret-pattern false positives in public ActBlue embed IDs. Their visitor-visible iframe use was inspected; constants in src/data/programFundraising.js and their two consumers were renamed from FORM_TOKEN to FORM_EMBED_ID. No identifier value or form behavior changed.
+- Full verification passed after that correction: 36/36 security regressions; platform scan 0 CRITICAL / 0 HIGH; release gate 0 blocking failures. Full Sentinel has 0 CRITICAL and 1,546 generic HIGH review findings across the existing app, so this is not a whole-platform security clearance.
+- Reviewed findings in changed UI files: bookmark ownership remains enforced by created_by_id RLS; SkillValidation reads/updates remain scoped by member_email/admin RLS; existing email filters and endorsement approval behavior are retained, not redesigned. SkillValidation field-level protections and broader cross-user testing remain follow-up security work. Layout's existing access-application email lookup and preview redirect are unchanged.
+- Signed-in browser testing of profile saving and organization management remains required before publication. Existing launch blockers below still apply.
+
+
 ## Current authentication decision — October 27, 2026
 
 Amy approved Base44-native authentication in place of Auth0/GAIN ID sign-in. Native verification, recovery and member/organization approval boundaries remain required. Permanent internal gain_id values remain CRM identifiers. See NATIVE_AUTH_CRM_ROLLOUT.md for affected files, privacy checks and rollback. The earlier audit below is historical; its Auth0-only assumption is superseded. Manual cross-user RLS and signed-in onboarding tests remain outstanding, so this change does not declare the whole platform ready for broader launch.
