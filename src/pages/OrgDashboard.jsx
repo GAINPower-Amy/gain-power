@@ -22,21 +22,26 @@ const STATUS_COLORS = {
 
 export default function OrgDashboard() {
   const [user, setUser] = useState(null);
+  const [authError, setAuthError] = useState(false);
   const [confirmingOrgId, setConfirmingOrgId] = useState(null);
 
   useEffect(() => {
     (async () => {
-      const auth = await base44.auth.isAuthenticated();
-      if (!auth) return base44.auth.redirectToLogin();
-      setUser(await base44.auth.me());
+      try {
+        const auth = await base44.auth.isAuthenticated();
+        if (!auth) return base44.auth.redirectToLogin();
+        setUser(await base44.auth.me());
+      } catch {
+        setAuthError(true);
+      }
     })();
   }, []);
 
-  const { data: managed = [], refetch: refetchManaged } = useQuery({
+  const { data: managed = [], isPending: organizationsLoading, isError: organizationsError, refetch: refetchManaged } = useQuery({
     queryKey: ["my-managed-organizations", user?.id],
     queryFn: async () => {
       const response = await base44.functions.invoke("getMyOrganizations", {});
-      return response?.data?.organizations || [];
+      return (response?.data || response)?.organizations || [];
     },
     enabled: !!user,
   });
@@ -65,14 +70,18 @@ export default function OrgDashboard() {
     }
   };
 
-  if (!user) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+  if (authError) return <div role="alert" className="max-w-xl mx-auto p-8 text-center space-y-4"><p>We couldn't load your account. Please try again.</p><Button onClick={() => window.location.reload()}>Try Again</Button></div>;
+
+  if (!user || organizationsLoading) return <div className="flex items-center justify-center min-h-[50vh]"><div className="w-6 h-6 border-2 border-black/20 border-t-black rounded-full animate-spin" /></div>;
+
+  if (organizationsError) return <div role="alert" className="max-w-xl mx-auto p-8 text-center space-y-4"><h1 className="text-2xl font-bold">My Organizations</h1><p>We couldn't load your organizations. Please try again before creating a new one.</p><Button onClick={() => refetchManaged()}>Try Again</Button></div>;
 
   return (
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex items-center justify-between mb-8">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
         <div>
           <h1 className="text-2xl md:text-3xl font-bold tracking-tight">My Organizations</h1>
-          <p className="text-black/50 text-sm mt-1">Manage your company profile, team, hiring, jobs and organization presence</p>
+          <p className="text-black/50 text-sm mt-1">Manage each organization’s profile, team, jobs, and events from one place.</p>
         </div>
         <Link to={createPageUrl("OrgEdit")}>
           <Button className="bg-black text-white hover:bg-black/80 rounded-full">
@@ -81,12 +90,18 @@ export default function OrgDashboard() {
         </Link>
       </div>
 
+      <div className="mb-6 rounded-xl border border-black/10 bg-black/[0.02] p-4 text-sm">
+        <p className="font-medium">Already listed in the directory?</p>
+        <p className="mt-1 text-black/60">Find the existing organization and request management access from its page before creating another listing.</p>
+        <Link to="/democracydirectory" className="inline-block mt-2 font-semibold text-[#144fd9] hover:underline">Find Your Organization</Link>
+      </div>
+
       <OrgNextStepsWidget myOrgs={myOrgs} allOrgs={allOrgs} allMembers={allMembers} />
 
       {myOrgs.length === 0 ? (
         <div className="text-center py-20 border border-black/8 rounded-2xl">
           <Building2 className="w-12 h-12 text-black/10 mx-auto" />
-          <p className="mt-4 text-black/40">You haven't created any organizations yet.</p>
+          <p className="mt-4 text-black/40">You don’t manage any organizations yet.</p>
           <Link to={createPageUrl("OrgEdit")}>
             <Button className="mt-4 bg-black text-white hover:bg-black/80 rounded-full">
               <Plus className="w-4 h-4 mr-2" /> Create Your First Organization
@@ -111,7 +126,7 @@ export default function OrgDashboard() {
                     </div>
                   </div>
                 </div>
-                <div className="flex items-center gap-4">
+                <div className="flex flex-wrap items-center gap-4">
                   <div className="w-14 h-14 rounded-xl bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                     {org.logo ? <img src={org.logo} className="w-full h-full object-cover" /> : <span className="text-xl font-bold text-black/15">{org.org_name?.[0]}</span>}
                   </div>
@@ -130,10 +145,10 @@ export default function OrgDashboard() {
                   </div>
                   <div className="flex items-center gap-2 shrink-0">
                     <Link to={createPageUrl("OrgProfile") + `?id=${org.id}`}>
-                      <Button variant="ghost" size="icon" className="rounded-full"><Eye className="w-4 h-4" /></Button>
+                      <Button variant="outline" size="sm" className="rounded-full"><Eye className="w-4 h-4 mr-2" /> View Profile</Button>
                     </Link>
                     <Link to={createPageUrl("OrgEdit") + `?id=${org.id}`}>
-                      <Button variant="ghost" size="icon" className="rounded-full"><Edit className="w-4 h-4" /></Button>
+                      <Button variant="outline" size="sm" className="rounded-full"><Edit className="w-4 h-4 mr-2" /> Edit Profile</Button>
                     </Link>
                   </div>
                 </div>
@@ -149,7 +164,7 @@ export default function OrgDashboard() {
                     { label: "Invoices", page: "OrgInvoices", icon: FileText },
                     { label: "Team", page: "OrgTeamEdit", icon: Users },
                     { label: "Verify Team", page: "OrgRelationshipReview", icon: ShieldCheck },
-                    { label: "Employer Profile", page: "EmployerBrandEdit", icon: HeartHandshake },
+                    { label: "Employer Branding", page: "EmployerBrandEdit", icon: HeartHandshake },
                     { label: "Posts", page: "OrgPostEdit", icon: FileText },
                     { label: "Events", page: "OrgEventEdit", icon: Calendar },
                     { label: "Check-In", page: "OrgEventTickets", icon: Ticket },
