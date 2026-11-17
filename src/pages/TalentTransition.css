@@ -179,8 +179,8 @@
 
 /* Post-election series hero: partner logos above a centered title. */
 .tt-series-hero{position:relative;overflow:hidden;background:#f4f4f4;border:2px solid var(--tt-line);margin:24px 0}
-.tt-series-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 32%;filter:grayscale(1) contrast(1.02) brightness(1.12)}
-.tt-series-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.88),rgba(255,255,255,.96))}
+.tt-series-hero-bg{position:absolute;inset:0;background-size:cover;background-position:center 38%;filter:grayscale(1) contrast(1.04) brightness(1.04)}
+.tt-series-hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,255,255,.66),rgba(255,255,255,.86))}
 .tt-series-hero-inner{position:relative;z-index:1}
 .tt-series-partners{margin:0 0 14px!important;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:var(--tt-lime-text)!important}
 .tt-series-hero-copy{display:flex;flex-direction:column;align-items:center;text-align:center;padding:44px 32px 52px}

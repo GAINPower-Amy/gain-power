@@ -10,7 +10,7 @@ import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import RegisterTakeover from "@/components/talent/RegisterTakeover";
 import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 import EventCard from "@/components/shared/EventCard";
-import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_SLUG } from "@/lib/postElectionSeries";
+import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_HERO_PHOTO, SERIES_SLUG } from "@/lib/postElectionSeries";
 import { CHECKLIST, OFFICIAL, PROGRAM_PLAN, RESOURCES, SOURCE_REVIEW_DATE, STATES, TASK_FORCE_ROLES } from "@/data/talentTransition";
 import "./TalentTransition.css";
 
@@ -136,7 +136,7 @@ function Sessions() {
    past: [...finished].reverse(),
   };
  }, [events]);
- return <><PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]}/>
+ return <><PostElectionProgramHeader photo={SERIES_HERO_PHOTO}/>
  <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="tt-logo-band"/>
  <p className="tt-series-blurb">{SERIES_BLURB}</p>
  {CAMPAIGN_PHOTOS.length>1&&<div className="tt-photo-strips">{CAMPAIGN_PHOTOS.slice(1).map(photo=><div className="tt-photo-strip" key={photo}><span className="tt-photo-strip-img" style={{backgroundImage:`url(${photo})`}} aria-hidden="true"/></div>)}</div>}
