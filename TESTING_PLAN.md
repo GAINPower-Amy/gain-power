@@ -288,7 +288,56 @@ After every publish, a short manual pass. No writes, no sends, no charges.
 
 ---
 
-## 6. Sequencing
+## 6. Definition of done
+
+"Done" is defined at three scopes. A later scope cannot be claimed while an earlier one is unmet.
+
+### 6.1 Done for a single change (a fix, a test, a feature)
+
+- The thing it was meant to do **has been run and observed working** — not inferred from reading the diff.
+- No previously passing test broke.
+- If it touched a backend function: at least one contract test covers its **rejection** path (wrong role, missing consent, oversized body, replayed request).
+- If it touched an entity or a field: that field's RLS is set **in the same change**.
+- `npm run build` and `npm run lint` are green.
+- If a stale test caught the change, that test is **updated in the same change**. A test is never deleted or weakened to make a suite pass — that converts a known failure into an unknown one.
+
+### 6.2 Done for the test suite (L0 + L1 complete)
+
+- `npm run verify:full` exits 0.
+- Lint: **0 errors.** Typecheck: **0 errors**, and wired into CI (advisory first, then blocking).
+- Every script in `scripts/` is either reachable from an npm script **and** run in CI, or documented as manual with the reason it cannot be automated. No orphan scripts.
+- No test asserts on HTTP status alone. Every test that expects success also asserts on the **record written, the field stripped, or the content rendered**.
+- Every function that writes a record or moves money has at least one rejection-path test.
+- CI runs on every push and blocks merge on failure.
+- A failing test names the file, the field, and the expected value — a failure that requires reading the test source to understand is not done.
+
+### 6.3 Done for "safe to test production" — the gate
+
+This is the gate for the L2 and L3 layers. Every line must be true before an automated run is pointed at a real backend:
+
+- [ ] The intake policy decision (§3.7) is made, and **both** the code and the test reflect it.
+- [ ] The **1,546 HIGH** review findings in `latest.json` are triaged: each closed, dismissed with a recorded reason, or ticketed with an owner.
+- [ ] The platform security scan has been **re-run against current code** (it is currently stale), and the **169 public-callable functions** have each been individually confirmed to enforce their own auth or to be intentionally public.
+- [ ] The 4 `CLIENT_PRIVILEGED_WRITE` sites are reviewed and confirmed gated by RLS, not by route-hiding.
+- [ ] `tenant-isolation-live.mjs` has been run with a second account, proving one member cannot read another's records.
+- [ ] The L2 target exists: a Base44 app clone, **empty database**, with Gmail, Slack, and Stripe **deliberately not connected**.
+- [ ] A named owner exists for each layer, and a written answer to *"who is watching while L3 runs?"*
+- [ ] A rollback path is written down: if a production test writes a bad record, who finds it, how, and who deletes it.
+- [ ] The read-only L4 checklist (§4.6) is signed off after the most recent publish.
+
+### 6.4 Explicitly not done
+
+Commonly mistaken for finished. None of these is evidence:
+
+- **"The build passes."** A build proves it compiles, not that it behaves.
+- **"Zero CRITICAL findings."** 1,546 HIGH flags remain unread. Zero CRITICAL measures the scan's threshold, not the app's safety.
+- **"The tests are green."** If they ran against an empty database or a mocked backend, they proved plumbing, not product.
+- **"The harness runs end to end."** If it never authenticated, the waitlist gate means it tested the waitlist repeatedly and reported success.
+- **"The regression suite is clean."** If a test was deleted or loosened to achieve that, the coverage went down while the report went up.
+
+---
+
+## 7. Sequencing
 
 **Now (no dependencies):** items 2–5, 10–13 — clears every red light in L0 and makes `verify:full` meaningful.
 
@@ -302,7 +351,7 @@ After every publish, a short manual pass. No writes, no sends, no charges.
 
 ---
 
-## 7. Standing rules
+## 8. Standing rules
 
 1. **Never run an unattended automated loop against production.** No fuzzing, no persona sweeps, no repeated submissions.
 2. **Never point a harness at production while Stripe is live and email is connected** unless the run is read-only by construction.
