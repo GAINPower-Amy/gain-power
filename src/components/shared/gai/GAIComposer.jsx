@@ -1,0 +1,51 @@
+import React from "react";
+import { ArrowUp } from "lucide-react";
+
+export default function GAIComposer({ value, onChange, onSend, busy, signedIn, onSignIn }) {
+  if (!signedIn) {
+    return (
+      <div className="relative z-10 px-3 pb-3">
+        <p className="rounded-full border border-black/10 bg-white px-4 py-3 text-center text-xs text-black/50">
+          <button type="button" onClick={onSignIn} className="font-semibold text-[#144fd9] underline">
+            Sign in
+          </button>{" "}
+          to chat with GAI
+        </p>
+      </div>
+    );
+  }
+
+  const handleKeyDown = (event) => {
+    if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+      event.preventDefault();
+      onSend();
+    }
+  };
+
+  return (
+    <div className="relative z-10 flex items-end gap-2 px-3 pb-3">
+      <label className="sr-only" htmlFor="gai-input">
+        Message GAI
+      </label>
+      <textarea
+        id="gai-input"
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+        onKeyDown={handleKeyDown}
+        placeholder="Ask GAI anything…"
+        rows={1}
+        maxLength={500}
+        className="max-h-24 min-h-11 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-3.5 py-3 text-sm text-black placeholder:text-black/40 focus:border-black/40 focus:outline-none"
+      />
+      <button
+        type="button"
+        onClick={onSend}
+        disabled={busy || !value.trim()}
+        aria-label="Send message"
+        className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-black text-white transition-colors hover:bg-black/80 disabled:bg-black/10 disabled:text-black/30"
+      >
+        <ArrowUp className="h-5 w-5" />
+      </button>
+    </div>
+  );
+}
