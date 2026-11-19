@@ -127,13 +127,22 @@ export async function enforcePublicAccess(
   // Only served pulls consume the budget — refused attempts are already turned away
   // and must not eat into a legitimate caller's allowance. The cap is always well
   // below this limit, so a full page still means "at or over budget".
-  const recent = await base44.asServiceRole.entities.PublicRequestLog.filter({
-    request_type: requestType,
-    ip_address: ip,
-    created_date: { $gte: sinceIso },
-    blocked: { $ne: true },
-  }, "-created_date", 300);
-  if (recent.length >= cap) {
+  // A failure to READ the history must not take down the endpoint it protects:
+  // the limiter is a throttle, not an authorization check. Detection above has
+  // already run, so an unreadable history just means "cannot count right now".
+  let recentCount = 0;
+  try {
+    const recent = await base44.asServiceRole.entities.PublicRequestLog.filter({
+      request_type: requestType,
+      ip_address: ip,
+      created_date: { $gte: sinceIso },
+      blocked: { $ne: true },
+    }, "-created_date", 300);
+    recentCount = recent.length;
+  } catch {
+    recentCount = 0;
+  }
+  if (recentCount >= cap) {
     const identifier = restricted ? `rate-limited:${restricted}` : "rate-limited";
     await logAttempt(base44, { request_type: requestType, ip_address: ip, identifier, blocked: true });
     return { allowed: false, status: 429, reason: identifier, ip };

@@ -84,17 +84,30 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const toggleTeamSize = (val) => setSelectedTeamSizes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
   const toggleOrgType = (val) => setSelectedOrgTypes((prev) => prev.includes(val) ? prev.filter((v) => v !== val) : [...prev, val]);
 
-  const { data: orgs = [], isLoading, isError, refetch } = useQuery({
+  const { data: orgs = [], isLoading, isError, error, refetch } = useQuery({
     queryKey: ["organizations-directory", sector],
-    // The directory is read in 100-record pages, so one hiccup on a later page
-    // used to blank the whole page. Keep what has loaded and retry transient
-    // failures instead, and reuse the result while the visitor moves around.
+    // The directory is read in 100-record pages. A single failed page must never
+    // blank the whole directory: each page is attempted twice before giving up,
+    // and anything already loaded is kept.
     queryFn: async () => {
+      const readPage = async (skip) => {
+        let lastError;
+        for (let attempt = 0; attempt < 2; attempt += 1) {
+          try {
+            return await publicList("Organization", sectorQuery(sector), "id", 100, skip);
+          } catch (err) {
+            lastError = err;
+            if (attempt === 0) await new Promise((r) => setTimeout(r, 400));
+          }
+        }
+        throw lastError;
+      };
+
       const rows = [];
       for (let skip = 0; skip < 2000; skip += 100) {
         let batch;
         try {
-          batch = await publicList("Organization", sectorQuery(sector), "id", 100, skip);
+          batch = await readPage(skip);
         } catch (err) {
           if (rows.length === 0) throw err;
           break;
@@ -596,9 +609,14 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
               <Building2 className="w-12 h-12 text-black/10 mx-auto" />
               <p className="mt-4 text-black/40">{isError ? "Unable to load this directory right now." : "No organizations found matching your criteria."}</p>
               {isError && (
-                <Button variant="outline" className="mt-4 rounded-full border-black/15" onClick={() => refetch()}>
-                  Try again
-                </Button>
+                <>
+                  {error?.message && (
+                    <p className="mt-2 text-xs text-black/30 break-words max-w-md mx-auto">{error.message}</p>
+                  )}
+                  <Button variant="outline" className="mt-4 rounded-full border-black/15" onClick={() => refetch()}>
+                    Try again
+                  </Button>
+                </>
               )}
             </div>
           ) : (

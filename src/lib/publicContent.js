@@ -22,7 +22,11 @@ export async function publicList(entity, filter, sort, limit, skip = 0) {
     limit,
     skip,
   });
-  return res.data.results;
+  const results = res?.data?.results ?? res?.results;
+  if (!Array.isArray(results)) {
+    throw new Error("Unexpected response from getPublicContent");
+  }
+  return results;
 }
 
 /**
