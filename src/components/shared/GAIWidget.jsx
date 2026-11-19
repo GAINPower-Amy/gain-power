@@ -40,7 +40,7 @@ export default function GAIWidget() {
     const conv = await base44.agents.createConversation({
       agent_name: GAI_AGENT,
       metadata: {
-        name: "GAI chat",
+        name: "G'AI chat",
         page_path: window.location.pathname,
         member_name: user?.full_name || "",
         today: now.toLocaleDateString("en-CA", { timeZone: GAI_TZ }),
@@ -84,7 +84,7 @@ export default function GAIWidget() {
       <div
         ref={windowRef}
         role="dialog"
-        aria-label="GAI, the GAIN-AI assistant"
+        aria-label="G'AI, the GAIN Power AI assistant"
         className={`gai-window fixed bottom-40 right-4 z-[60] flex w-[calc(100vw-2rem)] max-w-[360px] flex-col overflow-hidden rounded-2xl border border-black/10 shadow-2xl lg:bottom-24 lg:right-6 ${
           open ? "gai-open" : ""
         }`}
@@ -97,7 +97,7 @@ export default function GAIWidget() {
             <Bot className="h-5 w-5" />
           </span>
           <div className="min-w-0 flex-1">
-            <h3 className="font-display text-lg uppercase leading-none tracking-wide text-white">GAI</h3>
+            <h3 className="font-display text-lg uppercase leading-none tracking-wide text-white">G'AI</h3>
             <p className="mt-1 flex items-center gap-1.5 text-[11px] text-white/60">
               <span className="h-1.5 w-1.5 rounded-full bg-[#bffa30]" />
               GAIN-AI · Online
@@ -106,7 +106,7 @@ export default function GAIWidget() {
           <button
             type="button"
             onClick={() => setOpen(false)}
-            aria-label="Close GAI"
+            aria-label="Close G'AI"
             className="rounded-full p-2 text-white transition-colors hover:bg-white/15"
           >
             <X className="h-5 w-5" />
@@ -138,7 +138,7 @@ export default function GAIWidget() {
       <button
         type="button"
         onClick={() => (open ? setOpen(false) : handleOpen())}
-        aria-label={open ? "Close GAI" : "Open GAI, the GAIN-AI assistant"}
+        aria-label={open ? "Close G'AI" : "Open G'AI, the GAIN Power AI assistant"}
         aria-expanded={open}
         className={`gai-launcher fixed bottom-20 right-4 z-[60] grid h-14 w-14 place-items-center rounded-full bg-black text-white shadow-xl transition-transform hover:-translate-y-0.5 hover:bg-black/85 lg:bottom-6 lg:right-6 ${
           open ? "gai-open" : ""

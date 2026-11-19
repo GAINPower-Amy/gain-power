@@ -9,7 +9,7 @@ export default function GAIComposer({ value, onChange, onSend, busy, signedIn, o
           <button type="button" onClick={onSignIn} className="font-semibold text-[#144fd9] underline">
             Sign in
           </button>{" "}
-          to chat with GAI
+          to chat with G'AI
         </p>
       </div>
     );
@@ -25,14 +25,14 @@ export default function GAIComposer({ value, onChange, onSend, busy, signedIn, o
   return (
     <div className="relative z-10 flex items-end gap-2 px-3 pb-3">
       <label className="sr-only" htmlFor="gai-input">
-        Message GAI
+        Message G'AI
       </label>
       <textarea
         id="gai-input"
         value={value}
         onChange={(event) => onChange(event.target.value)}
         onKeyDown={handleKeyDown}
-        placeholder="Ask GAI anything…"
+        placeholder="Ask G'AI anything…"
         rows={1}
         maxLength={500}
         className="max-h-24 min-h-11 flex-1 resize-none rounded-2xl border border-black/15 bg-white px-3.5 py-3 text-sm text-black placeholder:text-black/40 focus:border-black/40 focus:outline-none"

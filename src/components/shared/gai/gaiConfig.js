@@ -5,7 +5,7 @@ export const GAI_AGENT = "gai";
 export const GAI_TZ = "America/New_York";
 
 export function gaiGreeting(firstName) {
-  return `Hi${firstName ? ` ${firstName}` : ""}, I'm GAI (say it "gay"), your GAIN-AI assistant. I can help you find your way around GAIN Power, look up your own saved jobs, applications, sessions and RSVPs, or pass a bug report to our team. What do you need?`;
+  return `Hi${firstName ? ` ${firstName}` : ""}, I'm G'AI, say it "gay". I'm the GAIN Power AI assistant: I can help you find your way around the site, look up your own saved jobs, applications, sessions and RSVPs, or pass a problem straight to our team. What do you need?`;
 }
 
 // Chips that name a page or an action carry `to` and open that page.
