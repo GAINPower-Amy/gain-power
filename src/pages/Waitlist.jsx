@@ -5,12 +5,15 @@ import WaitlistForm from "@/components/waitlist/WaitlistForm";
 import WhatsPlanned from "@/components/waitlist/WhatsPlanned";
 import WaitlistFeatures from "@/components/waitlist/WaitlistFeatures";
 import WaitlistPreview from "@/components/waitlist/WaitlistPreview";
+import DisclaimerBanners from "@/components/shared/DisclaimerBanners";
 
 export default function Waitlist() {
   return (
     <div className="min-h-screen bg-black">
+      <DisclaimerBanners />
+
       {/* Employer + member entry — fixed top right */}
-      <div className="fixed top-4 right-4 z-50 flex flex-wrap justify-end items-center gap-2 max-w-[calc(100vw-2rem)]">
+      <div className="fixed top-14 right-4 z-50 flex flex-wrap justify-end items-center gap-2 max-w-[calc(100vw-2rem)]">
         <a
           href="https://careercenter.gainpower.org/"
           target="_blank"
