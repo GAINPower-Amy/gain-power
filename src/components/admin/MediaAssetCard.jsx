@@ -6,6 +6,7 @@ const KIND_LABEL = { logo: "Logo", icon: "Icon", photo: "Photo", other: "Other" 
 
 export default function MediaAssetCard({ asset, onDelete }) {
   const [copied, setCopied] = useState(false);
+  const isIcon = asset.kind === "icon";
 
   const copy = async () => {
     try {
@@ -22,8 +23,14 @@ export default function MediaAssetCard({ asset, onDelete }) {
     <div className="flex flex-col overflow-hidden rounded-2xl border-2 border-[#131a4a] bg-white">
       <div className="h-6 w-full bg-[#12ccf7]" />
       <div className="flex flex-1 flex-col p-4">
-        <div className="mb-3 grid h-32 place-items-center rounded-lg bg-black/[0.04] p-3">
-          <img src={asset.url} alt={asset.name} className="max-h-28 max-w-full object-contain" loading="lazy" />
+        <div
+          className={
+            isIcon
+              ? "mb-3 grid h-32 place-items-center rounded-lg bg-black p-3"
+              : "mb-3 grid h-32 place-items-center rounded-lg bg-black/[0.04] p-3"
+          }
+        >
+          <img src={asset.url} alt={asset.name} className="max-h-full max-w-full object-contain" loading="lazy" />
         </div>
 
         <div className="flex items-start justify-between gap-2">
