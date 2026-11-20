@@ -140,6 +140,7 @@ import AdminSpamLog from './pages/AdminSpamLog';
 import AdminOrgStatus from './pages/AdminOrgStatus';
 import AdminHubSync from './pages/AdminHubSync';
 import AdminShareImages from './pages/AdminShareImages';
+import AdminMediaLibrary from './pages/AdminMediaLibrary';
 import ConsultantDirectoryEmbed from './pages/ConsultantDirectoryEmbed';
 import EmbedPartnerKit from './pages/EmbedPartnerKit';
 import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
@@ -993,6 +994,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminShareImages" element={
           <LayoutWrapper currentPageName="AdminShareImages">
             <AdminOnly><AdminShareImages /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminMediaLibrary" element={
+          <LayoutWrapper currentPageName="AdminMediaLibrary">
+            <AdminOnly><AdminMediaLibrary /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminEcosystemGaps" element={
