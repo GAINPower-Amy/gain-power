@@ -8,12 +8,17 @@ import DirectorySectorGrid from '@/components/directory/DirectorySectorGrid';
 import DirectoryOrgCard from '@/components/directory/DirectoryOrgCard';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Plus, Search } from 'lucide-react';
+import { ORG_TYPE_LABELS } from '@/lib/organizationTaxonomy';
+
+const BROWSE_PAGE_SIZE = 24;
+const BROWSE_MAX_PAGE = Math.floor(100000 / BROWSE_PAGE_SIZE) + 1;
 
 function matchesQuery(org, q) {
   const haystack = [
     org.org_name,
     org.tagline,
     org.org_type,
+    ORG_TYPE_LABELS[org.org_type],
     org.primary_location,
     ...(Array.isArray(org.categories) ? org.categories : []),
     ...(Array.isArray(org.tags) ? org.tags : []),
@@ -27,7 +32,20 @@ function matchesQuery(org, q) {
 // Democracy Directory microsite landing — the destination for democracydirectory.org.
 export default function Directory() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const q = (searchParams.get('q') || '').trim().toLowerCase();
+  const q = (searchParams.get('q') || '').trim();
+  const browseAll = !q && searchParams.get('browse') === 'all';
+  const requestedPage = Number(searchParams.get('page'));
+  const page = Number.isInteger(requestedPage) && requestedPage > 0
+    ? Math.min(requestedPage, BROWSE_MAX_PAGE)
+    : 1;
+
+  const { data: browsePage = [], isLoading: isBrowsing, isError: browseFailed, refetch: retryBrowse } = useQuery({
+    queryKey: ['directoryBrowsePage', page],
+    queryFn: () => publicList('Organization', {}, 'id', BROWSE_PAGE_SIZE + 1, (page - 1) * BROWSE_PAGE_SIZE),
+    enabled: browseAll,
+  });
+
+  const browseLink = (nextPage) => `/democracydirectory?browse=all&page=${nextPage}`;
 
   const { data: featuredOrgs = [], isLoading } = useQuery({
     queryKey: ['directoryFeatured'],
@@ -36,7 +54,7 @@ export default function Directory() {
 
   // The public content service caps each fetch at 100 records, so page
   // through the directory alphabetically until the search covers it all.
-  const { data: allOrgs = [], isLoading: isSearching } = useQuery({
+  const { data: allOrgs = [], isLoading: isSearching, isError: searchFailed, refetch: retrySearch } = useQuery({
     queryKey: ['directoryHubOrgs'],
     queryFn: async () => {
       const PAGE_SIZE = 100;
@@ -52,7 +70,10 @@ export default function Directory() {
     enabled: !!q,
   });
 
-  const results = q ? allOrgs.filter((org) => matchesQuery(org, q)).slice(0, 24) : [];
+  const matches = q ? allOrgs.filter((org) => matchesQuery(org, q.toLowerCase())) : [];
+  const results = browseAll ? browsePage.slice(0, BROWSE_PAGE_SIZE) : matches.slice(0, BROWSE_PAGE_SIZE);
+  const loadingResults = browseAll ? isBrowsing : isSearching;
+  const resultsFailed = browseAll ? browseFailed : searchFailed;
 
   return (
     <div className="min-h-screen bg-white text-black">
@@ -66,38 +87,43 @@ export default function Directory() {
         onSearch={(query) => setSearchParams(query ? { q: query } : {})}
       />
 
-      {/* Search results — shown when the URL carries ?q= */}
-      {q && (
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-black/10">
-          <h2 className="font-display text-3xl sm:text-4xl uppercase text-black">
-            Results for “{q}”
+      {(q || browseAll) && (
+        <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-black/10" aria-labelledby="directory-results">
+          <h2 id="directory-results" className="font-display text-3xl sm:text-4xl uppercase text-black">
+            {browseAll ? 'All Organizations' : `Results for “${q}”`}
           </h2>
-          <p className="text-sm text-black/50 mt-2">
-            {isSearching ? 'Searching…' : `${results.length} organization${results.length === 1 ? '' : 's'} found`}
+          <p role="status" className="text-sm text-black/60 mt-2">
+            {loadingResults ? 'Loading organizations…' : resultsFailed ? 'Could not load organizations.' :
+              browseAll ? `Page ${page}` : `Showing ${results.length} of ${matches.length} matches`}
           </p>
-          {isSearching ? (
-            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-              {[...Array(6)].map((_, i) => (
-                <div key={i} className="h-36 bg-black/5 rounded-2xl animate-pulse" />
+          {loadingResults ? (
+            <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8" aria-hidden="true">
+              {Array.from({ length: 6 }, (_, index) => (
+                <div key={index} className="h-36 bg-black/5 rounded-2xl animate-pulse" />
               ))}
             </div>
+          ) : resultsFailed ? (
+            <Button variant="outline" className="mt-5" onClick={() => browseAll ? retryBrowse() : retrySearch()}>
+              Try again
+            </Button>
           ) : results.length > 0 ? (
             <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 mt-8">
-              {results.map((org) => (
-                <DirectoryOrgCard key={org.id} org={org} />
-              ))}
+              {results.map((org) => <DirectoryOrgCard key={org.id} org={org} />)}
             </div>
           ) : (
-            <div className="text-center py-14 text-black/40">
-              <Search className="w-12 h-12 mx-auto mb-3 opacity-30" />
-              <p>
-                No organizations matched “{q}”. Try a different term or{' '}
-                <Link to="/democracydirectory/marketplace" className="text-black font-semibold underline">
-                  browse the full directory
-                </Link>
-                .
-              </p>
+            <div className="text-black/60 py-8">
+              <Search className="w-8 h-8 mb-3 opacity-40" aria-hidden="true" />
+              <p>{browseAll ? 'No organizations on this page.' : 'No matching organizations.'}</p>
+              {!browseAll && <Link to="/democracydirectory?browse=all" className="text-black font-semibold underline">Browse all organizations</Link>}
             </div>
+          )}
+          {browseAll && !loadingResults && !resultsFailed && (
+            <nav className="flex gap-4 mt-8 text-sm font-semibold" aria-label="Organization pages">
+              {page > 1 && <Link to={browseLink(page - 1)} className="underline">Previous page</Link>}
+              {page < BROWSE_MAX_PAGE && browsePage.length > BROWSE_PAGE_SIZE && (
+                <Link to={browseLink(page + 1)} className="underline">Next page</Link>
+              )}
+            </nav>
           )}
         </section>
       )}
@@ -117,9 +143,9 @@ export default function Directory() {
                 Featured Organizations
               </h2>
             </div>
-            <Link to="/democracydirectory/nonprofits">
+            <Link to="/democracydirectory?browse=all">
               <Button variant="outline" className="!rounded-full">
-                View All <ArrowRight className="w-4 h-4" />
+                Browse All Organizations <ArrowRight className="w-4 h-4" />
               </Button>
             </Link>
           </div>
@@ -139,7 +165,7 @@ export default function Directory() {
             <div className="text-center py-12 text-black/40">
               <p>
                 No featured organizations right now.{' '}
-                <Link to="/democracydirectory/nonprofits" className="text-black font-semibold underline">
+                <Link to="/democracydirectory?browse=all" className="text-black font-semibold underline">
                   Browse all →
                 </Link>
               </p>

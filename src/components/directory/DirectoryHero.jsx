@@ -2,13 +2,6 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 
-const QUICK_LINKS = [
-  { label: "Nonprofits", path: "/democracydirectory/nonprofits" },
-  { label: "Political", path: "/democracydirectory/political" },
-  { label: "Businesses & Consultants", path: "/democracydirectory/marketplace" },
-  { label: "Media", path: "/DirectoryMedia" },
-];
-
 // Full-bleed hero for the Democracy Directory microsite landing.
 export default function DirectoryHero({ initialQuery = "", onSearch }) {
   const [query, setQuery] = useState(initialQuery);
@@ -43,11 +36,11 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
         </h1>
 
         <p className="mt-8 text-base sm:text-xl text-white/70 max-w-2xl leading-relaxed">
-          Pro-Democracy Organizations and allies working together to build a stronger future.
+          Explore employers across the pro-democracy community, from nonprofits and campaigns to consulting firms, service providers, and media organizations.
         </p>
 
         <form onSubmit={submit} className="mt-10 flex flex-col sm:flex-row gap-3 max-w-2xl">
-          <label htmlFor="directory-search" className="sr-only">Search organizations</label>
+          <label htmlFor="directory-search" className="sr-only">Search all organizations</label>
           <div className="relative flex-1">
             <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-5 h-5 text-black/40" aria-hidden="true" />
             <input
@@ -55,7 +48,7 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
-              placeholder="Search by name, focus, or location…"
+              placeholder="Search all organizations by name, type, or location…"
               className="w-full h-14 pl-14 pr-5 rounded-full bg-white text-black placeholder:text-black/40 text-base font-medium outline-none focus:ring-4 focus:ring-[#12ccf7]/50"
             />
           </div>
@@ -67,18 +60,12 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
           </button>
         </form>
 
-        <div className="mt-8 flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-bold uppercase tracking-widest text-white/40 mr-1">Browse</span>
-          {QUICK_LINKS.map((link) => (
-            <Link
-              key={link.label}
-              to={link.path}
-              className="px-3 py-1.5 rounded-full bg-white/10 hover:bg-[#bffa30] hover:text-black transition-colors text-sm font-medium"
-            >
-              {link.label}
-            </Link>
-          ))}
-        </div>
+        <Link
+          to="/democracydirectory?browse=all"
+          className="mt-5 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-[#12ccf7]"
+        >
+          Browse all organizations
+        </Link>
       </div>
     </section>
   );
