@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
 import { publicList } from '@/lib/publicContent';
@@ -45,7 +45,16 @@ export default function Directory() {
     enabled: browseAll,
   });
 
-  const browseLink = (nextPage) => `/democracydirectory?browse=all&page=${nextPage}`;
+  const resultsHeading = useRef(null);
+  useEffect(() => {
+    if (q || browseAll) resultsHeading.current?.focus();
+  }, [q, browseAll, page]);
+
+  const resultsLink = (nextPage) => {
+    const params = new URLSearchParams(browseAll ? { browse: 'all' } : { q });
+    params.set('page', String(nextPage));
+    return `/democracydirectory?${params}`;
+  };
 
   const { data: featuredOrgs = [], isLoading } = useQuery({
     queryKey: ['directoryFeatured'],
@@ -71,7 +80,12 @@ export default function Directory() {
   });
 
   const matches = q ? allOrgs.filter((org) => matchesQuery(org, q.toLowerCase())) : [];
-  const results = browseAll ? browsePage.slice(0, BROWSE_PAGE_SIZE) : matches.slice(0, BROWSE_PAGE_SIZE);
+  const results = browseAll
+    ? browsePage.slice(0, BROWSE_PAGE_SIZE)
+    : matches.slice((page - 1) * BROWSE_PAGE_SIZE, page * BROWSE_PAGE_SIZE);
+  const hasNextPage = browseAll
+    ? page < BROWSE_MAX_PAGE && browsePage.length > BROWSE_PAGE_SIZE
+    : page * BROWSE_PAGE_SIZE < matches.length;
   const loadingResults = browseAll ? isBrowsing : isSearching;
   const resultsFailed = browseAll ? browseFailed : searchFailed;
 
@@ -79,17 +93,18 @@ export default function Directory() {
     <div className="min-h-screen bg-white text-black">
       <PageMeta
         title="Democracy Directory"
-        description="The Democracy Directory from GAIN Power — browse campaigns, nonprofits, consultants, and media across the pro-democracy ecosystem."
+        description="Explore employers across the pro-democracy community, including nonprofits, political organizations, companies, and service providers."
       />
 
       <DirectoryHero
+        key={q}
         initialQuery={q}
         onSearch={(query) => setSearchParams(query ? { q: query } : {})}
       />
 
       {(q || browseAll) && (
         <section className="max-w-7xl mx-auto px-4 sm:px-6 py-10 border-b border-black/10" aria-labelledby="directory-results">
-          <h2 id="directory-results" className="font-display text-3xl sm:text-4xl uppercase text-black">
+          <h2 id="directory-results" ref={resultsHeading} tabIndex={-1} className="font-display text-3xl sm:text-4xl uppercase text-black">
             {browseAll ? 'All Organizations' : `Results for “${q}”`}
           </h2>
           <p role="status" className="text-sm text-black/60 mt-2">
@@ -113,15 +128,15 @@ export default function Directory() {
           ) : (
             <div className="text-black/60 py-8">
               <Search className="w-8 h-8 mb-3 opacity-40" aria-hidden="true" />
-              <p>{browseAll ? 'No organizations on this page.' : 'No matching organizations.'}</p>
+              <p>{browseAll || page > 1 ? 'No organizations on this page.' : 'No matching organizations.'}</p>
               {!browseAll && <Link to="/democracydirectory?browse=all" className="text-black font-semibold underline">Browse all organizations</Link>}
             </div>
           )}
-          {browseAll && !loadingResults && !resultsFailed && (
+          {!loadingResults && !resultsFailed && (page > 1 || hasNextPage) && (
             <nav className="flex gap-4 mt-8 text-sm font-semibold" aria-label="Organization pages">
-              {page > 1 && <Link to={browseLink(page - 1)} className="underline">Previous page</Link>}
-              {page < BROWSE_MAX_PAGE && browsePage.length > BROWSE_PAGE_SIZE && (
-                <Link to={browseLink(page + 1)} className="underline">Next page</Link>
+              {page > 1 && <Link to={resultsLink(page - 1)} className="underline">Previous page</Link>}
+              {hasNextPage && (
+                <Link to={resultsLink(page + 1)} className="underline">Next page</Link>
               )}
             </nav>
           )}
@@ -133,7 +148,7 @@ export default function Directory() {
       {/* Featured Organizations */}
       <section className="bg-black/[0.03] py-16">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between mb-10">
+          <div className="flex flex-wrap items-center justify-between gap-4 mb-10">
             <div>
               <div className="flex items-center gap-3 mb-3">
                 <span className="w-2.5 h-2.5 bg-[#12ccf7]" aria-hidden="true" />
