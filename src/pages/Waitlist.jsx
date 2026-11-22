@@ -23,6 +23,14 @@ export default function Waitlist() {
           Employers: Post a Job
         </a>
         <a
+          href="https://careercenter.gainpower.org/jobs/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="px-4 py-2 rounded-full bg-[#12ccf7] text-black text-xs font-bold hover:bg-[#12ccf7]/90 transition-colors"
+        >
+          Search Jobs
+        </a>
+        <a
           href="https://rootscamp.app/"
           target="_blank"
           rel="noopener noreferrer"
