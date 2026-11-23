@@ -294,9 +294,18 @@ const PluralDirectoryRedirect = () => {
 // Current window: open until 12:00 PM Eastern, Friday 2026-11-06.
 // The window itself is defined in src/lib/launchWindow.js.
 const COMING_SOON_MODE = !isLaunchWindowOpen();
+// Legal pages are never gated: visitors, SMS carriers, app reviewers and anyone
+// following a posted link must read them without an account, on any domain, in
+// every launch mode. Privacy and Terms are the ones that must always resolve.
+const LEGAL_PATHS = new Set([
+  '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda',
+  '/recommendation-guidelines',
+  // Old WordPress addresses that forward to the pages above.
+  '/privacy-policy', '/terms-of-service', '/terms-and-conditions',
+]);
 const COMING_SOON_ALLOWED = new Set([
   '/landing', '/waitlist', '/apply', '/join', '/login', '/register', '/pendingapproval', '/region-gate',
-  '/privacy', '/terms', '/cookie-policy', '/code-of-conduct', '/nda', '/shareyourstory',
+  ...LEGAL_PATHS, '/shareyourstory',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
 ]);
 const isComingSoonAllowed = (pathname) => {
@@ -304,6 +313,7 @@ const isComingSoonAllowed = (pathname) => {
   // Every content page now requires a login. Only the sign-in/registration and
   // legal pages stay reachable without an account, plus partner embeds.
   return COMING_SOON_ALLOWED.has(p)
+    || LEGAL_PATHS.has(p)
     || p.startsWith('/embed');
 };
 
@@ -377,6 +387,8 @@ const AuthenticatedApp = () => {
       // Employer Services is a public sales page: always open, never behind the gate.
       || path === '/employer-services'
       || path === '/programmpx'
+      // Legal pages always render, on every host, signed in or not.
+      || LEGAL_PATHS.has(path)
       || (isEventPath && !isMicrositeHost());
     if (!openPath) {
       if (isLoadingAuth) {
