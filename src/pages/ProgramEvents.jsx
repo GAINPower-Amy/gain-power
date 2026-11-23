@@ -8,7 +8,7 @@ import EventCard from "@/components/shared/EventCard";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
-import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_SLUG, SERIES_TITLE } from "@/lib/postElectionSeries";
+import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_HERO_PHOTO, SERIES_SLUG, SERIES_TITLE } from "@/lib/postElectionSeries";
 
 export default function ProgramEvents() {
   const { slug: slugParam } = useParams();
@@ -115,7 +115,7 @@ export default function ProgramEvents() {
         title={inSeries ? SERIES_TITLE : programName}
         description={`All events in the ${programName} program.`}
       />
-      {inSeries ? <PostElectionProgramHeader photo={CAMPAIGN_PHOTOS[0]} /> : intro}
+      {inSeries ? <PostElectionProgramHeader photo={SERIES_HERO_PHOTO} /> : intro}
 
       {inSeries && (
         <img
