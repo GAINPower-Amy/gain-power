@@ -449,6 +449,7 @@ export default function Layout({ children, currentPageName }) {
                                       <DropdownMenuItem asChild><Link to="/AdminOrgStatus" className="cursor-pointer">Org Status Dashboard</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminApplicationStatus" className="cursor-pointer">Application Status</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminApplications" className="cursor-pointer">Applications</Link></DropdownMenuItem>
+                                      <DropdownMenuItem asChild><Link to="/AdminSignups" className="cursor-pointer">Signup Roster</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminWaitlist" className="cursor-pointer">Waitlist Signups</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/AdminAdvisors" className="cursor-pointer">Advisors &amp; Moderation</Link></DropdownMenuItem>
                                       <DropdownMenuItem asChild><Link to="/RecruiterDashboard" className="cursor-pointer">Recruiter Jobs Feed</Link></DropdownMenuItem>
@@ -631,6 +632,7 @@ export default function Layout({ children, currentPageName }) {
                     {isAdmin && (
                       <>
                         <Link to="/AdminDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-blue-600 font-semibold hover:bg-black/5 rounded-lg pl-6">Admin Dashboard</Link>
+                        <Link to="/AdminSignups" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Signup Roster</Link>
                       </>
                     )}
                     <button onClick={() => base44.auth.logout()} className="block w-full text-left px-3 py-2 text-sm text-red-500 font-semibold hover:bg-black/5 rounded-lg pl-6">Sign Out</button>

@@ -111,6 +111,7 @@ import SubmitFeedback from './pages/SubmitFeedback';
 import ProjectDashboard from './pages/ProjectDashboard';
 import AdminApplications from './pages/AdminApplications';
 import AdminWaitlist from './pages/AdminWaitlist';
+import AdminSignups from './pages/AdminSignups';
 import AdminApplicationStatus from './pages/AdminApplicationStatus';
 import OrgInvoices from './pages/OrgInvoices';
 import SubmitProposal from './pages/SubmitProposal';
@@ -931,6 +932,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminWaitlist" element={
           <LayoutWrapper currentPageName="AdminWaitlist">
             <AdminOnly><AdminWaitlist /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminSignups" element={
+          <LayoutWrapper currentPageName="AdminSignups">
+            <AdminOnly><AdminSignups /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminApplicationStatus" element={
