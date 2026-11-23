@@ -246,7 +246,7 @@ const PUBLIC_PATHS = new Set([
   '/embed/consultants',
   '/jobs', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
-  '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
+  '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/testimonial', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations', '/employer-services', '/programmpx',
   '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory', '/submit-story-idea',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
@@ -385,6 +385,8 @@ const AuthenticatedApp = () => {
       || path.startsWith('/program/')
       // The story pitch form is shared as a plain public link: no account, no waitlist.
       || path === '/submit-story-idea'
+      // Testimonials are collected from a shared link, so the form itself is never gated.
+      || path === '/testimonial'
       // Employer Services is a public sales page: always open, never behind the gate.
       || path === '/employer-services'
       || path === '/programmpx'
