@@ -125,13 +125,16 @@ export default function SubmitTestimonial() {
       <div className="bg-white border border-black/10 rounded-2xl p-6 md:p-8 shadow-sm">
         <div className="space-y-6">
           <div>
-            <label className="block text-sm font-semibold text-black/80 mb-2">Your Testimonial Quote <span className="text-red-500">*</span></label>
+            <label className="block text-sm font-semibold text-black/80 mb-1">Your Testimonial Quote <span className="text-red-500">*</span></label>
+            <p className="text-sm text-black/60 mb-2">
+              What has been your experience using GAIN Power, Jobs That Are Left, or any of our marquee programs like RootsCamp or Powerful IDEA Awards?
+            </p>
             <textarea 
               value={form.quote} 
               onChange={e => setForm({ ...form, quote: e.target.value })} 
               rows={4} 
               className="w-full border border-black/10 rounded-xl px-4 py-3 focus:outline-none focus:border-black/30 focus:ring-1 focus:ring-black/30 resize-none" 
-              placeholder="What has been your experience using GAIN Power? How has it helped you?" 
+              placeholder="Share your experience in a few sentences." 
             />
           </div>
 
