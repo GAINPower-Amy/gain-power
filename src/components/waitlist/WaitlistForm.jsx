@@ -264,6 +264,12 @@ export default function WaitlistForm() {
             Yes — text me updates about my application and access. (Optional. Message frequency varies. Reply STOP to opt out.)
           </span>
         </label>
+        <p className="text-white/40 text-[11px] leading-relaxed -mt-1">
+          By opting in you agree to our{" "}
+          <Link to="/privacy" className="text-[#12ccf7] underline">Privacy Policy</Link> and{" "}
+          <Link to="/terms" className="text-[#12ccf7] underline">Terms of Use</Link>, including the SMS terms.
+          Message and data rates may apply. Reply HELP for help.
+        </p>
         <input
           value={form.organization}
           onChange={(e) => setField("organization", e.target.value)}
