@@ -8,17 +8,16 @@ import VideoInput from "@/components/shared/VideoInput";
 import { toast } from "sonner";
 
 export default function SubmitTestimonial() {
-  const [user, setUser] = useState(null);
   const [submitted, setSubmitted] = useState(false);
   const navigate = useNavigate();
 
+  // No account is needed to send a testimonial. Signed-in members simply get
+  // their name filled in for them.
   useEffect(() => {
     (async () => {
       const auth = await base44.auth.isAuthenticated();
-      if (!auth) { setUser(null); return; }
+      if (!auth) return;
       const me = await base44.auth.me();
-      setUser(me);
-      // Pre-fill name if available
       setForm(prev => ({ ...prev, author_name: me.full_name || "" }));
     })();
   }, []);
@@ -71,7 +70,8 @@ export default function SubmitTestimonial() {
       }
 
       const payload = { ...form, video_file_url, author_headshot, featured_image };
-      return base44.entities.SiteTestimonial.create(payload);
+      const res = await base44.functions.invoke("submitTestimonial", payload);
+      return res.data;
     },
     onSuccess: () => { 
       setSubmitted(true);
@@ -98,14 +98,6 @@ export default function SubmitTestimonial() {
     }
   };
 
-  const requireAuthThenSubmit = () => {
-    if (!user) {
-      base44.auth.redirectToLogin(window.location.href);
-      return;
-    }
-    submitM.mutate();
-  };
-
   if (submitted) {
     return (
       <div className="max-w-2xl mx-auto px-4 py-20 text-center">
@@ -127,7 +119,7 @@ export default function SubmitTestimonial() {
         <h1 className="text-3xl md:text-4xl font-black uppercase tracking-tight flex items-center gap-3">
           <Quote className="w-8 h-8 text-[#12ccf7]" /> Share Your Story
         </h1>
-        <p className="text-black/60 mt-2 text-lg">Tell us how GAIN Power has helped you or your organization.</p>
+        <p className="text-black/60 mt-2 text-lg">Tell us how GAIN Power has helped you or your organization. No account needed.</p>
       </div>
 
       <div className="bg-white border border-black/10 rounded-2xl p-6 md:p-8 shadow-sm">
@@ -232,7 +224,7 @@ export default function SubmitTestimonial() {
 
           <div className="pt-8 border-t border-black/10 flex justify-end">
             <Button 
-              onClick={requireAuthThenSubmit}
+              onClick={() => submitM.mutate()}
               disabled={!form.quote || !form.author_name || submitM.isPending}
               className="bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full px-8 py-6 text-sm font-bold uppercase tracking-wider flex items-center gap-2"
             >
