@@ -102,7 +102,8 @@ export default function Layout({ children, currentPageName }) {
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
     "GetInvolved", "ProgramEvents", "SubmitSpotlight", "ProgramMPX", "SubmitStoryIdea",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).
-    "PrivacyPolicy", "TermsOfService", "CookiePolicy", "RecommendationGuidelines"
+    "PrivacyPolicy", "TermsOfService", "CookiePolicy", "RecommendationGuidelines",
+    "CodeOfConduct", "NDA"
   ];
 
   useEffect(() => {

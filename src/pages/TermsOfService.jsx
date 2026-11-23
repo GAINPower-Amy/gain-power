@@ -5,7 +5,8 @@ import { termsOfUse, TERMS_EFFECTIVE_DATE } from "../content/legal/termsOfUse";
 export default function TermsOfService() {
   return (
     <LegalDocument
-      title="Terms of Use"
+      title="Terms and Conditions"
+      subtitle="Also referred to as our Terms of Use."
       effectiveDate={TERMS_EFFECTIVE_DATE}
       markdown={termsOfUse}
       related={[

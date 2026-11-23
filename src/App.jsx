@@ -522,8 +522,12 @@ const AuthenticatedApp = () => {
       <Route path="/GetInvolved" element={<Navigate to="/getinvolved" replace />} />
       <Route path="/testimonials" element={<LayoutWrapper currentPageName="TestimonialsShowcase"><TestimonialsShowcase /></LayoutWrapper>} />
       <Route path="/testimonial" element={<SubmitTestimonial />} />
-      <Route path="/privacy" element={<LayoutWrapper currentPageName="PrivacyPolicy"><PrivacyPolicy /></LayoutWrapper>} />
-      <Route path="/terms" element={<LayoutWrapper currentPageName="TermsOfService"><TermsOfService /></LayoutWrapper>} />
+      {/* Policy documents render as standalone documents: no marketing header, ads or
+          promo chrome, so readers and reviewers get the policy itself. */}
+      <Route path="/privacy" element={<PrivacyPolicy />} />
+      <Route path="/terms" element={<TermsOfService />} />
+      <Route path="/terms-and-conditions" element={<TermsOfService />} />
+      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
       <Route path="/recommendation-guidelines" element={<LayoutWrapper currentPageName="RecommendationGuidelines"><RecommendationGuidelines /></LayoutWrapper>} />
       <Route path="/code-of-conduct" element={<LayoutWrapper currentPageName="CodeOfConduct"><CodeOfConduct /></LayoutWrapper>} />
 
