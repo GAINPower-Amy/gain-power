@@ -63,6 +63,8 @@ When you use an AI feature, your inputs are sent to our AI service providers to 
 
 You can unsubscribe from marketing email using the link in any message. You can stop text messages by replying STOP, or get help by replying HELP. Message frequency varies, and message and data rates may apply. Mobile carriers are not liable for delayed or undelivered messages. We keep a record of your consent and opt-out.
 
+**Mobile numbers and SMS consent.** We collect your mobile number on our signup form at [gainpower.org/waitlist](https://gainpower.org/waitlist) when you enter it and check the optional SMS consent box, which is unchecked by default; consenting is not required to join or apply for access. We use your number only to send the text messages you asked for. We do not sell, rent or share your mobile number, your text-message opt-in or your consent data with any third party or affiliate for their marketing or promotional purposes, and we share it with our SMS service provider only to deliver those messages. Reply STOP to opt out or HELP for help at any time.
+
 ## 7. Cookies and analytics
 
 We use cookies, pixels and similar tools to keep you logged in, remember preferences, understand site traffic (for example, with Google Analytics), and measure the reach of our outreach. You can accept or reject non-essential cookies in our banner, change browser settings, or install the [Google Analytics opt-out add-on](https://tools.google.com/dlpage/gaoptout). We honor Global Privacy Control signals as an opt-out of non-essential tracking where required by law.

@@ -429,6 +429,8 @@ const AuthenticatedApp = () => {
         && !location.pathname.startsWith('/talent-in-transition')
         && !location.pathname.startsWith('/program/')
         && !location.pathname.startsWith('/waitlist')
+        // Policy documents must read as policy, not as a promo page.
+        && !LEGAL_PATHS.has(location.pathname.toLowerCase().replace(/\/+$/, ''))
         && <DisclaimerBanners />}
       <Routes>
       <Route path="/registration" element={<Navigate to="/waitlist" replace />} />

@@ -60,9 +60,11 @@ Payments are processed by third-party processors subject to their own terms. Pri
 - Donations are generally non-refundable. For paid trainings, events or memberships, the refund terms shown at purchase apply; otherwise contact us within 14 days and we will consider requests in good faith.
 - Recurring payments continue until you cancel through your account or by contacting us.
 
-## 10. Communications
+## 10. Communications and SMS program terms
 
 By giving us your email address or phone number, you agree that we may contact you about the Services and, if you opt in, about news, events, opportunities and appeals. You can unsubscribe from marketing email at any time, and reply STOP to end text messages. We may still send transactional messages such as receipts and account notices.
+
+**GAIN Power text message program.** You opt in on our signup form at [gainpower.org/waitlist](https://gainpower.org/waitlist) by entering your mobile number and checking the SMS consent box, which is unchecked by default; consent is never required to join, apply for access or buy anything. We text you about your application and access and, if you choose, about news, trainings, events and opportunities. Message frequency varies, typically up to 4 messages per month. Message and data rates may apply. Reply STOP to any message to unsubscribe, or HELP for help. Carriers are not liable for delayed or undelivered messages. Consent to receive text messages is not a condition of any purchase. We do not sell, rent or share your mobile number or your SMS consent with any third party or affiliate for their marketing or promotional purposes. See our [Privacy Policy](https://gainpower.org/privacy#sms) for how we handle your mobile number.
 
 ## 11. Third-party links and services
 

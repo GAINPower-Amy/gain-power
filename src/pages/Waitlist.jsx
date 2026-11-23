@@ -70,6 +70,10 @@ export default function Waitlist() {
             <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/b1266a233_WhiteSquarebackgroundFisticonforbase55.png" alt="" className="w-7 h-7 rounded-lg" />
             <span className="text-white/40 text-sm font-semibold">GAIN Power</span>
           </div>
+          <div className="flex items-center gap-4">
+            <Link to="/privacy" className="text-white/50 hover:text-white text-xs underline">Privacy Policy</Link>
+            <Link to="/terms" className="text-white/50 hover:text-white text-xs underline">Terms and Conditions</Link>
+          </div>
           <p className="text-white/20 text-xs">© 2026 GAIN Power. Private beta. All rights reserved.</p>
         </div>
       </footer>
