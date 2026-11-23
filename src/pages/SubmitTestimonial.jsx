@@ -170,7 +170,7 @@ export default function SubmitTestimonial() {
 
           <div>
             <label className="block text-sm font-semibold text-black/80 mb-1">Profile Photo (Headshot)</label>
-            <p className="text-xs text-black/50 mb-3">Recommended size: 400x400px. Your photo will be cropped into a circle.</p>
+            <p className="text-xs text-black/50 mb-3">Recommended size minimum: 400x400px. Your photo will be cropped into a circle.</p>
             <div className="flex items-center gap-5">
               {(headshotPreview) ? (
                 <img src={headshotPreview} alt="Preview" className="w-16 h-16 rounded-full object-cover border border-black/10" />
