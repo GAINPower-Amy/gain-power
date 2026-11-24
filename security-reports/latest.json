@@ -1,10 +1,10 @@
 {
-  "generated_at": "2026-11-18T18:15:08.474Z",
+  "generated_at": "2026-11-24T01:40:41.970Z",
   "mode": "full",
-  "scanned_files": 851,
+  "scanned_files": 867,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1546,
+    "HIGH": 1555,
     "MEDIUM": 89,
     "LOW": 0
   },
@@ -6710,6 +6710,27 @@
     },
     {
       "severity": "HIGH",
+      "file": "base44/functions/submitTestimonial/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitTestimonial/entry.ts",
+      "line": 38,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/submitTestimonial/entry.ts",
+      "line": 38,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "base44/functions/syncCareerCenterJobs/entry.ts",
       "line": 45,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
@@ -7424,6 +7445,13 @@
     },
     {
       "severity": "HIGH",
+      "file": "src/components/admin/signups/useSignupRoster.js",
+      "line": 58,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "src/components/crm-network/CRMConsole.jsx",
       "line": 52,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
@@ -7872,6 +7900,13 @@
     },
     {
       "severity": "HIGH",
+      "file": "src/components/membership/IndividualMembershipPanel.jsx",
+      "line": 81,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "src/components/messages/MessageNotificationBell.jsx",
       "line": 21,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
@@ -8243,6 +8278,13 @@
     },
     {
       "severity": "HIGH",
+      "file": "src/components/shared/gai/GAIDots.jsx",
+      "line": 55,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
       "file": "src/components/shared/ImageUploadField.jsx",
       "line": 103,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
@@ -8377,7 +8419,7 @@
     {
       "severity": "HIGH",
       "file": "src/Layout.jsx",
-      "line": 174,
+      "line": 176,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
@@ -8870,6 +8912,20 @@
       "line": 41,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMediaLibrary.jsx",
+      "line": 43,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMediaLibrary.jsx",
+      "line": 65,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -9707,9 +9763,23 @@
     {
       "severity": "HIGH",
       "file": "src/pages/MembershipManagement.jsx",
-      "line": 90,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "line": 23,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MembershipManagement.jsx",
+      "line": 24,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/MembershipManagement.jsx",
+      "line": 25,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
     },
     {
       "severity": "HIGH",
@@ -10553,13 +10623,6 @@
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/SubmitTestimonial.jsx",
-      "line": 74,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
       "file": "src/pages/TalentTransition.jsx",
       "line": 107,
       "message": "Delete operation: verify authorization and canonical-record deletion policy.",
@@ -11162,6 +11225,27 @@
     },
     {
       "severity": "MEDIUM",
+      "file": "src/components/membership/IndividualMembershipPanel.jsx",
+      "line": 93,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/components/membership/OrgMembershipPanel.jsx",
+      "line": 112,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/components/membership/OrgMembershipPanel.jsx",
+      "line": 125,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
       "file": "src/components/messages/MessageNotificationBell.jsx",
       "line": 19,
       "message": "Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.",
@@ -11177,7 +11261,7 @@
     {
       "severity": "MEDIUM",
       "file": "src/Layout.jsx",
-      "line": 114,
+      "line": 116,
       "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
       "rule": "REDIRECT_REVIEW"
     },
@@ -11344,13 +11428,6 @@
     },
     {
       "severity": "MEDIUM",
-      "file": "src/pages/MembershipManagement.jsx",
-      "line": 104,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
       "file": "src/pages/Messages.jsx",
       "line": 43,
       "message": "Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.",
@@ -11388,20 +11465,6 @@
       "severity": "MEDIUM",
       "file": "src/pages/OrgJobDashboard.jsx",
       "line": 99,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "src/pages/OrgMembershipUpgrade.jsx",
-      "line": 129,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "src/pages/OrgMembershipUpgrade.jsx",
-      "line": 142,
       "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
       "rule": "REDIRECT_REVIEW"
     },

@@ -1,13 +1,13 @@
 # GAIN Security Sentinel
 
-Generated: 2026-11-18T18:15:08.474Z
+Generated: 2026-11-24T01:40:41.970Z
 
 Mode: full
 
-Scanned files: 851
+Scanned files: 867
 
 - CRITICAL: 0
-- HIGH: 1546
+- HIGH: 1555
 - MEDIUM: 89
 - LOW: 0
 
@@ -968,6 +968,9 @@ Scanned files: 851
 - **HIGH** `base44/functions/submitTalentTransitionInterest/entry.ts:67` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitTalentTransitionInterest/entry.ts:75` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/submitTalentTransitionInterest/entry.ts:75` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/submitTestimonial/entry.ts:1` `SERVICE_ROLE_NO_TRUST_GATE` — Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.
+- **HIGH** `base44/functions/submitTestimonial/entry.ts:38` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/submitTestimonial/entry.ts:38` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:45` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:51` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/syncCareerCenterJobs/entry.ts:54` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
@@ -1070,6 +1073,7 @@ Scanned files: 851
 - **HIGH** `base44/functions/weeklyDigest/entry.ts:28` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/weeklyDigest/entry.ts:57` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
 - **HIGH** `base44/functions/weeklyDigest/entry.ts:233` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `src/components/admin/signups/useSignupRoster.js:58` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/crm-network/CRMConsole.jsx:52` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/crm-network/CRMConsole.jsx:81` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/crm-network/CRMRegistration.jsx:19` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
@@ -1134,6 +1138,7 @@ Scanned files: 851
 - **HIGH** `src/components/members/WorkHistoryEditor.jsx:129` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/members/WorkHistoryEditor.jsx:139` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/members/WorkHistoryEditor.jsx:140` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/components/membership/IndividualMembershipPanel.jsx:81` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/messages/MessageNotificationBell.jsx:21` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/messages/MessageNotificationBell.jsx:31` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/onboarding/PersonalProfileRequired.jsx:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
@@ -1187,6 +1192,7 @@ Scanned files: 851
 - **HIGH** `src/components/shared/EventCard.jsx:66` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/components/shared/EventCard.jsx:66` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/shared/FeedbackWidget.jsx:51` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/components/shared/gai/GAIDots.jsx:55` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/shared/ImageUploadField.jsx:103` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/components/shared/NotificationBell.jsx:36` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/components/shared/NotificationBell.jsx:52` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
@@ -1206,7 +1212,7 @@ Scanned files: 851
 - **HIGH** `src/hooks/useActivityFeed.js:92` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/hooks/useActivityFeed.js:189` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/hooks/useActivityFeed.js:189` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/Layout.jsx:174` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/Layout.jsx:176` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/lib/app-params.js:17` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/lib/authMfaFlow.js:86` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/lib/authReturnTo.js:25` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
@@ -1277,6 +1283,8 @@ Scanned files: 851
 - **HIGH** `src/pages/AdminJobProducts.jsx:42` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminJobs.jsx:31` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminJobs.jsx:41` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
+- **HIGH** `src/pages/AdminMediaLibrary.jsx:43` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `src/pages/AdminMediaLibrary.jsx:65` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/AdminMembers.jsx:46` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminMembers.jsx:62` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/AdminMembers.jsx:79` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
@@ -1396,7 +1404,9 @@ Scanned files: 851
 - **HIGH** `src/pages/MemberProfileView.jsx:230` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/MemberProfileView.jsx:233` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/MemberProfileView.jsx:236` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/MembershipManagement.jsx:90` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
+- **HIGH** `src/pages/MembershipManagement.jsx:23` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
+- **HIGH** `src/pages/MembershipManagement.jsx:24` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
+- **HIGH** `src/pages/MembershipManagement.jsx:25` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/Messages.jsx:97` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/Messages.jsx:100` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
 - **HIGH** `src/pages/Messages.jsx:101` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
@@ -1517,7 +1527,6 @@ Scanned files: 851
 - **HIGH** `src/pages/SubmitProposal.jsx:68` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/SubmitResource.jsx:48` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/SubmitStoryIdea.jsx:51` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/SubmitTestimonial.jsx:74` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
 - **HIGH** `src/pages/TalentTransition.jsx:107` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
 - **HIGH** `src/pages/ThoughtLeadership.jsx:45` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
 - **HIGH** `src/pages/ThoughtLeadership.jsx:68` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
@@ -1604,9 +1613,12 @@ Scanned files: 851
 - **MEDIUM** `base44/functions/syncCareerCenterJobs/entry.ts:22` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:19` `SECRET_REVIEW` — Secret access present. Confirm secret is never returned or logged.
 - **MEDIUM** `base44/functions/verifyGAINIDAccess/entry.ts:22` `SENSITIVE_LOGGING` — Logging may include secret/payment context. Confirm no credentials are emitted.
+- **MEDIUM** `src/components/membership/IndividualMembershipPanel.jsx:93` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/components/membership/OrgMembershipPanel.jsx:112` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/components/membership/OrgMembershipPanel.jsx:125` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/components/messages/MessageNotificationBell.jsx:19` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/components/MfaManage.jsx:70` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/Layout.jsx:114` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
+- **MEDIUM** `src/Layout.jsx:116` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/lib/authMfaFlow.js:145` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/lib/PageNotFound.jsx:44` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/AdminAds.jsx:44` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
@@ -1630,15 +1642,12 @@ Scanned files: 851
 - **MEDIUM** `src/pages/EventDetail.jsx:117` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/GigDetail.jsx:55` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/MemberProfileView.jsx:210` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
-- **MEDIUM** `src/pages/MembershipManagement.jsx:104` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/Messages.jsx:43` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/MyCredits.jsx:54` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/MySessions.jsx:193` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OAuthConsent.jsx:123` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgInvoices.jsx:46` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/OrgJobDashboard.jsx:99` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:129` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
-- **MEDIUM** `src/pages/OrgMembershipUpgrade.jsx:142` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/Pricing.jsx:54` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
 - **MEDIUM** `src/pages/ProjectDashboard.jsx:17` `UNRESTRICTED_FILTER` — Unrestricted entity query. Confirm RLS/public allowlisting prevents enumeration.
 - **MEDIUM** `src/pages/Register.jsx:55` `REDIRECT_REVIEW` — Redirect assignment. Confirm destination cannot be attacker-controlled.
