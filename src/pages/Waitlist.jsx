@@ -71,8 +71,8 @@ export default function Waitlist() {
             <span className="text-white/40 text-sm font-semibold">GAIN Power</span>
           </div>
           <div className="flex items-center gap-4">
-            <Link to="/privacy" className="text-white/50 hover:text-white text-xs underline">Privacy Policy</Link>
-            <Link to="/terms" className="text-white/50 hover:text-white text-xs underline">Terms and Conditions</Link>
+            <a href="/sms-privacy.html" className="text-white/50 hover:text-white text-xs underline">Privacy Policy</a>
+            <a href="/sms-terms.html" className="text-white/50 hover:text-white text-xs underline">Terms and Conditions</a>
           </div>
           <p className="text-white/20 text-xs">© 2026 GAIN Power. Private beta. All rights reserved.</p>
         </div>
