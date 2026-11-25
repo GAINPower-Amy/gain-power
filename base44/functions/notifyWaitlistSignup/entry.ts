@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import { secrets } from 'base44:runtime';
 import { alertAdmins } from '../../shared/adminAlert.ts';
+import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 
 
 // Escape user-controlled text before interpolating into HTML email body.
@@ -25,6 +26,9 @@ function safeUrl(url) {
 export default async function(req) {
   try {
     const base44 = createClientFromRequest(req);
+    // Only the signup automation may trigger these notifications; an anonymous
+    // caller could otherwise replay any application id and flood the admin inbox.
+    if (!(await requireAdminAutomation(base44))) return Response.json({ error: 'Forbidden' }, { status: 403 });
     const body = await req.json();
 
     // Trust boundary: re-read the AccessApplication from the database by id

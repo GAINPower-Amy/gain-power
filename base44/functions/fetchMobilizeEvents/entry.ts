@@ -3,6 +3,9 @@
 // consumable by the Events page. No auth required — the Mobilize API is public
 // for an organization's own events, and this function only proxies reads.
 
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
+
 const MOBILIZE_API = "https://api.mobilize.us/v1";
 
 // Default partner feeds. NDTC = https://www.mobilize.us/ndtc/ (org 4074).
@@ -71,6 +74,15 @@ function normalizeEvent(ev: any, orgName: string) {
 
 export default async function (req: Request): Promise<Response> {
   try {
+    // Public page feed: throttled per caller so it cannot be used to hammer the upstream API.
+    const guard = await enforcePublicAccess(createClientFromRequest(req), {
+      req, requestType: "mobilize_events", maxRequests: 60, windowMs: 10 * 60 * 1000,
+      restrictedMaxRequests: 10, allowSearchCrawlers: true,
+    });
+    if (!guard.allowed) {
+      return Response.json({ ok: false, error: "Too many requests", events: [], sources: [] }, { status: guard.status });
+    }
+
     const body = await req.json().catch(() => ({} as any));
     const requested = Array.isArray(body?.organization_ids) ? body.organization_ids : [];
     const orgs = requested.length

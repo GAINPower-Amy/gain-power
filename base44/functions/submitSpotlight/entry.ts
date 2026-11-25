@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
 
 // Story submissions arrive from a page anyone can reach, signed in or not,
 // so the record is created server-side after the input is validated.
@@ -19,6 +20,20 @@ const str = (v: unknown, max: number) =>
 
 export default async function (req: Request): Promise<Response> {
   try {
+    const base44 = createClientFromRequest(req);
+
+    // Open to anyone, so the endpoint is throttled per caller instead of requiring a login.
+    const guard = await enforcePublicAccess(base44, {
+      req, requestType: "spotlight_submit", maxRequests: 5, windowMs: 10 * 60 * 1000,
+      restrictedMaxRequests: 2,
+    });
+    if (!guard.allowed) {
+      return Response.json(
+        { error: "Too many submissions from this connection. Please try again later." },
+        { status: guard.status }
+      );
+    }
+
     const body = await req.json().catch(() => null);
     if (!body || typeof body !== "object") {
       return Response.json({ error: "Invalid request" }, { status: 400 });
@@ -63,7 +78,6 @@ export default async function (req: Request): Promise<Response> {
 
     const firstImage = media.find((m: any) => m.type === "image");
 
-    const base44 = createClientFromRequest(req);
     const record = await base44.asServiceRole.entities.MemberSpotlight.create({
       ...data,
       media,

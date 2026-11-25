@@ -1,4 +1,6 @@
 import { assertPublicUrlResolvable } from '../../shared/security.ts';
+import { createClientFromRequest } from 'npm:@base44/sdk@0.8.54';
+import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
 
 const FEEDS = [
   {
@@ -126,6 +128,15 @@ async function parseFeed(feed, limit = 3) {
 
 Deno.serve(async (req) => {
   try {
+    // Public page feed: throttled per caller so it cannot be used as an open fetch proxy.
+    const guard = await enforcePublicAccess(createClientFromRequest(req), {
+      req, requestType: "substack_feed", maxRequests: 90, windowMs: 10 * 60 * 1000,
+      restrictedMaxRequests: 15, allowSearchCrawlers: true,
+    });
+    if (!guard.allowed) {
+      return Response.json({ feeds: [] }, { status: guard.status });
+    }
+
     const body = await req.json().catch(() => ({}));
     const limit = body.limit || 3;
     const feedKey = body.feed || null; // optional: fetch just one feed
