@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -56,7 +57,7 @@ Deno.serve(async (req) => {
   <div class="container">
     <h2>Job Posting Expiring Soon</h2>
     
-    <p>Hi ${org.org_name},</p>
+    <p>Hi ${escapeHtml(org.org_name)},</p>
     
     <div class="alert">
       <strong>⚠️ Your job posting expires in 3 days</strong>

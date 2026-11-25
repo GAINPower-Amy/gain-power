@@ -78,30 +78,13 @@ export default function Referral() {
     setRedeeming(true);
     
     try {
-      // Update profile
-      await base44.entities.MemberProfile.update(profile.id, {
-        referral_points: points - option.points,
-        boost_credits: (profile.boost_credits || 0) + option.boost_credits
-      });
-
-      // Record redemption
-      await base44.entities.ReferralRedemption.create({
-        referrer_email: user.email,
-        points_spent: option.points,
-        discount_code: `BOOST-${option.boost_credits}`,
-        discount_value: `${option.boost_credits} Boost Credits`,
-        status: "used",
-        notes: "Redeemed for boost credits"
-      });
-
-      // Record credit transaction
-      await base44.entities.CreditTransaction.create({
-        user_email: user.email,
-        amount: option.boost_credits,
-        transaction_type: "adjustment",
-        description: `Redeemed ${option.points} referral points`
-      });
-      
+      // Balances and ledger rows are written server-side (redeemReferralCredits).
+      const res = await base44.functions.invoke("redeemReferralCredits", { points: option.points });
+      const out = res.data || {};
+      if (!out.ok) {
+        toast.error(out.reason === "not_enough_points" ? "Not enough points yet." : "Failed to redeem points");
+        return;
+      }
       qc.invalidateQueries({ queryKey: ["my-redemptions"] });
       qc.invalidateQueries({ queryKey: ["my-referrals"] });
       await loadProfile(user);

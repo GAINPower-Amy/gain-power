@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -42,7 +43,7 @@ Deno.serve(async (req) => {
       });
 
       const recapBody = `<p>Hi there,</p>
-        <p>Here's your monthly recap for <strong>${org.org_name}</strong> on GAIN Power:</p>
+        <p>Here's your monthly recap for <strong>${escapeHtml(org.org_name)}</strong> on GAIN Power:</p>
         <div style="background:#f5f5f5;padding:16px;border-radius:8px;margin:16px 0;">
           <p><strong>📊 Profile Views:</strong> ${totalViews} views in the last 30 days</p>
           <p><strong>🔗 Website Clicks:</strong> ${websiteClicks} clicks to your website</p>

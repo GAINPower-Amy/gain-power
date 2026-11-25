@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -59,10 +60,10 @@ Deno.serve(async (req) => {
     });
 
     const meetingInfo = interview.meeting_link
-      ? `\n\nMeeting Link: ${interview.meeting_link}`
+      ? `\n\nMeeting Link: ${escapeHtml(interview.meeting_link)}`
       : '';
 
-    const emailBody = `Hi ${interview.candidate_name || 'there'},
+    const emailBody = `Hi ${escapeHtml(interview.candidate_name || 'there')},
 
 We're excited to invite you to an interview for the position!
 

@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { escapeHtml } from '../../shared/security.ts';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -56,14 +57,14 @@ Deno.serve(async (req) => {
     </div>
     
     <div class="content">
-      <p>Hi ${org.org_name},</p>
+      <p>Hi ${escapeHtml(org.org_name)},</p>
       
       <p>Thank you for your payment! Your job posting is now live on GAIN Power.</p>
       
       <div style="background: #f5f5f5; padding: 20px; border-radius: 6px; margin: 20px 0;">
         <div class="receipt-item">
           <span><strong>Package:</strong></span>
-          <span>${jobOrder.product_title}</span>
+          <span>${escapeHtml(jobOrder.product_title)}</span>
         </div>
         <div class="receipt-item">
           <span><strong>Amount Paid:</strong></span>

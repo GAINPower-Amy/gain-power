@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -38,7 +39,7 @@ Deno.serve(async (req) => {
       subject: `${org.org_name} has been added to GAIN Power — claim your profile`,
       body: `Hi there,
 
-GAIN Power has added **${org.org_name}** to our network of progressive organizations and vendors. Your directory profile is now live and visible to thousands of campaigns, nonprofits, and advocacy professionals.
+GAIN Power has added **${escapeHtml(org.org_name)}** to our network of progressive organizations and vendors. Your directory profile is now live and visible to thousands of campaigns, nonprofits, and advocacy professionals.
 
 View your page: ${orgUrl}
 

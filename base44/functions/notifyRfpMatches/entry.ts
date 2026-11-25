@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { escapeHtml } from '../../shared/security.ts';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -92,7 +93,7 @@ Deno.serve(async (req) => {
         await base44.asServiceRole.integrations.Core.SendEmail({
           to: email,
           subject: `New RFP Match: ${rfp.title}`,
-          body: `Hello,\n\nA new RFP has been posted that matches your organization's services:\n\n**${rfp.title}**\nBudget: ${rfp.budget_range || 'Unspecified'}\nDeadline: ${rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Unspecified'}\n\nReview the full details and submit a proposal on your dashboard.\n\nBest,\nThe Team`
+          body: `Hello,\n\nA new RFP has been posted that matches your organization's services:\n\n**${escapeHtml(rfp.title)}**\nBudget: ${escapeHtml(rfp.budget_range || 'Unspecified')}\nDeadline: ${rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Unspecified'}\n\nReview the full details and submit a proposal on your dashboard.\n\nBest,\nThe Team`
         });
       }
       totalNotified++;

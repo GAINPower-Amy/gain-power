@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { escapeHtml } from '../../shared/security.ts';
 
 // Notifies the vendors invited to an RFP by email with a link to submit a
 // scored proposal. Recipient emails are sourced from trusted Organization
@@ -57,22 +58,22 @@ export default async function (req) {
       const to = String(vendor.contact_email || '').trim();
       if (!to || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(to)) continue;
 
-      const body_text = `Hello ${vendor.org_name || 'there'} team,
+      const body_text = `Hello ${escapeHtml(vendor.org_name || 'there')} team,
 
-You've been invited to submit a proposal for a project from ${requester_name}${requester_org ? ` at ${requester_org}` : ''}.
+You've been invited to submit a proposal for a project from ${escapeHtml(requester_name)}${requester_org ? ` at ${escapeHtml(requester_org)}` : ''}.
 
-**Project:** ${project_title}
+**Project:** ${escapeHtml(project_title)}
 
 **Description:**
-${project_description}
+${escapeHtml(project_description)}
 
-**Budget Range:** ${budget_range}
-**Timeline:** ${timeline}
-**Proposal Deadline:** ${deadline}
+**Budget Range:** ${escapeHtml(budget_range)}
+**Timeline:** ${escapeHtml(timeline)}
+**Proposal Deadline:** ${escapeHtml(deadline)}
 
 **Contact Information:**
-${requester_name}
-${requester_email}
+${escapeHtml(requester_name)}
+${escapeHtml(requester_email)}
 
 Submit your proposal and review the scoring rubric on GAIN:
 ${proposal_url}

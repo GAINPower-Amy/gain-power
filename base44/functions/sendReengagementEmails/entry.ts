@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -35,7 +36,7 @@ Deno.serve(async (req) => {
         ? Math.floor((Date.now() - new Date(member.last_active_date).getTime()) / (1000 * 60 * 60 * 24))
         : 'a while';
 
-      const body = `<p>Hi ${firstName},</p>
+      const body = `<p>Hi ${escapeHtml(firstName)},</p>
         <p>We've missed you on <strong>GAIN Power</strong>! It's been about ${daysInactive} days since you last visited.</p>
         <p>A lot has happened since then — here's what you might have missed:</p>
         <ul>

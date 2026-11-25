@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -25,7 +26,7 @@ Deno.serve(async (req) => {
       const wantsNetwork = member.here_to?.includes('networking') || member.here_to?.includes('mentorship');
       const wantsLearn = member.here_to?.includes('learning_training');
 
-      let body = `<p>Hi ${firstName},</p>
+      let body = `<p>Hi ${escapeHtml(firstName)},</p>
         <p>Welcome to <strong>GAIN Power</strong> — the largest network of progressive professionals. Your profile has been approved and you're officially in!</p>
         <p>Here's how to get the most out of your membership:</p>
         <ul>

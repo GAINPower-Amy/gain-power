@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { escapeHtml } from '../../shared/security.ts';
 
 const APP_URL = 'https://gainpower.org';
 
@@ -89,8 +90,8 @@ export default async function (req) {
         await base44.asServiceRole.integrations.Core.SendEmail({
         to: email,
         subject: `${rfp.standard_solicitation_name}: ${rfp.title}`,
-        body: `Hello,\n\nA new ${rfp.standard_solicitation_name} solicitation is open.\n\n${rfp.title}${
-          rfp.organization_name ? `\nPosted by: ${rfp.organization_name}` : ''
+        body: `Hello,\n\nA new ${escapeHtml(rfp.standard_solicitation_name)} solicitation is open.\n\n${escapeHtml(rfp.title)}${
+          rfp.organization_name ? `\nPosted by: ${escapeHtml(rfp.organization_name)}` : ''
         }\nDeadline: ${
           rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Not specified'
         }\n\nYour answer library already covers ${keys.size} of ${

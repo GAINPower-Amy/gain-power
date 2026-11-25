@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { escapeHtml } from '../../shared/security.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -70,26 +71,26 @@ Deno.serve(async (req) => {
         .replace(/{{org_name}}/g, () => org_name);
       
       body = template.body
-        .replace(/{{candidate_name}}/g, () => candidate_name)
-        .replace(/{{job_title}}/g, () => job_title)
-        .replace(/{{org_name}}/g, () => org_name);
+        .replace(/{{candidate_name}}/g, () => escapeHtml(candidate_name))
+        .replace(/{{job_title}}/g, () => escapeHtml(job_title))
+        .replace(/{{org_name}}/g, () => escapeHtml(org_name));
     } else if (email_type === 'acknowledgement') {
       subject = `Application Received: ${job_title} at ${org_name}`;
-      body = `Hi ${candidate_name},
+      body = `Hi ${escapeHtml(candidate_name)},
 
-Thank you for applying for the ${job_title} position at ${org_name}. 
+Thank you for applying for the ${escapeHtml(job_title)} position at ${escapeHtml(org_name)}. 
 
 We have received your application and our team is currently reviewing your qualifications. If your profile is a strong match for the role, we will reach out to schedule an interview.
 
 Thanks again for your interest in joining our team!
 
 Best regards,
-The Team at ${org_name}`;
+The Team at ${escapeHtml(org_name)}`;
     } else if (email_type === 'interview') {
       subject = `Interview Invitation: ${job_title} at ${org_name}`;
-      body = `Hi ${candidate_name},
+      body = `Hi ${escapeHtml(candidate_name)},
 
-Thank you for applying for the ${job_title} position at ${org_name}. 
+Thank you for applying for the ${escapeHtml(job_title)} position at ${escapeHtml(org_name)}. 
 
 We were very impressed by your background and would love to invite you to an interview to discuss your experience and how it aligns with our needs.
 
@@ -98,19 +99,19 @@ Please let us know your availability over the next few days, or if you have a sc
 We look forward to speaking with you soon!
 
 Best regards,
-The Team at ${org_name}`;
+The Team at ${escapeHtml(org_name)}`;
     } else if (email_type === 'rejection') {
       subject = `Update regarding your application for ${job_title} at ${org_name}`;
-      body = `Hi ${candidate_name},
+      body = `Hi ${escapeHtml(candidate_name)},
 
-Thank you for taking the time to apply for the ${job_title} position at ${org_name} and for sharing your background with us.
+Thank you for taking the time to apply for the ${escapeHtml(job_title)} position at ${escapeHtml(org_name)} and for sharing your background with us.
 
 While we were impressed by your experience, we have decided to move forward with other candidates whose qualifications more closely align with our current needs for this particular role. 
 
 We appreciate your interest in our organization and wish you the best of luck in your job search.
 
 Best regards,
-The Team at ${org_name}`;
+The Team at ${escapeHtml(org_name)}`;
     } else {
       return Response.json({ error: 'Invalid email type' }, { status: 400 });
     }
