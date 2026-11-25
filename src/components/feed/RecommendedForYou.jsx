@@ -24,8 +24,9 @@ export default function RecommendedForYou({ user }) {
 
   const handleRsvp = async (e, event) => {
     e.preventDefault();
-    await base44.entities.EventRSVP.create({ event_id: event.id, user_email: user.email, rsvp_status: "going" });
-    setRsvpedIds(prev => new Set([...prev, event.id]));
+    // RSVPs are created server-side; events with ticket types need one chosen on the event page.
+    const res = await base44.functions.invoke("rsvpEvent", { event_id: event.id, status: "going" });
+    if (res.data?.ok) setRsvpedIds(prev => new Set([...prev, event.id]));
   };
 
   if (loading) {

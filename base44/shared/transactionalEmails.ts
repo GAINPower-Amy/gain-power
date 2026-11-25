@@ -1,13 +1,18 @@
+import { escapeHtml } from "./security.ts";
+
 // Shared helpers for transactional automated emails.
 // Backend functions call sendTransactionalEmail() with a template_key. The subject/body
 // come from the TransactionalEmail catalog (admin-editable on the Transactional Emails page),
 // falling back to the caller-provided default only when the catalog row is missing.
 
+// Every substituted value is HTML-escaped: these bodies render as HTML, and the values
+// include member-supplied text (message previews, names, org names) that must never
+// become markup inside a platform-branded email.
 export function renderTemplate(text, vars = {}) {
   if (text === null || text === undefined) return "";
   return String(text).replace(/\{\{\s*([a-zA-Z_]+)\s*\}\}/g, (match, key) =>
     Object.prototype.hasOwnProperty.call(vars, key) && vars[key] !== undefined && vars[key] !== null
-      ? String(vars[key])
+      ? escapeHtml(vars[key])
       : match
   );
 }

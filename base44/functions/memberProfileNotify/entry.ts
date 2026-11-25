@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.20';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { escapeHtml } from '../../shared/security.ts';
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -18,13 +19,19 @@ Deno.serve(async (req) => {
 
         const userEmail = profile.user_email;
         const userName = profile.full_name || 'Member';
+        // Member-supplied values are escaped before they reach an HTML email body.
+        const safeName = escapeHtml(userName);
+        const safeEmail = escapeHtml(userEmail);
+        const safeTitle = escapeHtml(profile.current_title || 'Not provided');
+        const safeEmployer = escapeHtml(profile.current_employer || 'Not provided');
+        const safeLocation = escapeHtml(profile.location || 'Not provided');
 
         // 1. Email to the user confirming submission
         await base44.asServiceRole.integrations.Core.SendEmail({
             to: userEmail,
             subject: "Your GAIN Power profile has been submitted!",
             body: `
-Hi ${userName},
+Hi ${safeName},
 
 Thank you for submitting your GAIN Power member profile! 
 
@@ -44,11 +51,11 @@ The GAIN Power Team
             body: `
 A new member profile has been submitted and is pending approval.
 
-Name: ${userName}
-Email: ${userEmail}
-Current Title: ${profile.current_title || 'Not provided'}
-Current Employer: ${profile.current_employer || 'Not provided'}
-Location: ${profile.location || 'Not provided'}
+Name: ${safeName}
+Email: ${safeEmail}
+Current Title: ${safeTitle}
+Current Employer: ${safeEmployer}
+Location: ${safeLocation}
 
 Please log in to the admin panel to review and approve or deny this profile.
             `.trim()

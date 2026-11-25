@@ -20,19 +20,48 @@
         "interested",
         "not_going"
       ],
-      "default": "interested"
+      "default": "interested",
+      "description": "Server-only: 'going' is confirmed by rsvpEvent, which enforces the ticket rule.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "ticket_type_id": {
       "type": "string",
-      "description": "ID of the ticket type selected"
+      "description": "ID of the ticket type selected. Server-only: issued by rsvpEvent (free) or the Stripe webhook (paid).",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "ticket_type_name": {
       "type": "string",
-      "description": "Name of the ticket type (denormalized)"
+      "description": "Name of the ticket type (denormalized). Server-only.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "ticket_price": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "quantity": {
       "type": "number",
@@ -42,7 +71,14 @@
       "type": "string"
     },
     "confirmation_code": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "checked_in": {
       "type": "boolean",
@@ -55,10 +91,25 @@
         "pending",
         "paid"
       ],
-      "default": "free"
+      "default": "free",
+      "description": "Server-only: set by rsvpEvent for free RSVPs and by the Stripe webhook for paid ones.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "stripe_session_id": {
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -66,9 +117,7 @@
     "user_email"
   ],
   "rls": {
-    "create": {
-      "data.user_email": "{{user.email}}"
-    },
+    "create": false,
     "read": {
       "$or": [
         {

@@ -59,13 +59,17 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
     e.preventDefault();
     if (!user) return base44.auth.redirectToLogin();
     const newStatus = rsvpStatus === "going" ? null : "going";
-    if (existingRsvp) {
-      if (newStatus) { await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: newStatus }); setRsvpStatus(newStatus); }
-      else { await base44.entities.EventRSVP.delete(existingRsvp.id); setRsvpStatus(null); setExistingRsvp(null); }
-    } else if (newStatus) {
-      const created = await base44.entities.EventRSVP.create({ event_id: event.id, user_email: user.email, rsvp_status: newStatus });
-      setExistingRsvp(created); setRsvpStatus(newStatus);
+    if (existingRsvp && !newStatus) {
+      await base44.entities.EventRSVP.delete(existingRsvp.id);
+      setRsvpStatus(null); setExistingRsvp(null);
+      return;
     }
+    // RSVPs are written server-side; events with tickets need a ticket chosen on the event page.
+    const res = await base44.functions.invoke("rsvpEvent", { event_id: event.id, status: "going" });
+    const out = res.data || {};
+    if (out.reason === "ticket_required" || out.reason === "payment_required") { navigate(eventLink); return; }
+    if (!out.ok) return;
+    setExistingRsvp(out.rsvp); setRsvpStatus("going");
   };
 
   return (

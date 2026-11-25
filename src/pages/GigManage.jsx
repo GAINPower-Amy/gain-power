@@ -57,20 +57,23 @@ export default function GigManage() {
 
   const boostGig = async (gig) => {
     try {
-      const profiles = await base44.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
-      const profile = profiles[0];
-      if (!profile || (profile.boost_credits || 0) < 1) {
-        setMsg('You need boost credits. Buy some at My Credits.');
-        setTimeout(() => setMsg(''), 4000);
+      // Credits are checked and consumed server-side (boostGig), never in the browser.
+      const res = await base44.functions.invoke('boostGig', { gig_id: gig.id });
+      const out = res.data || {};
+      if (out.ok) {
+        setMsg('Gig boosted for 7 days!');
+        setTimeout(() => setMsg(''), 3000);
+        loadAll();
         return;
       }
-      await base44.entities.MemberProfile.update(profile.id, { boost_credits: profile.boost_credits - 1 });
-      const until = new Date(Date.now() + 7 * 86400000).toISOString();
-      await base44.entities.Gig.update(gig.id, { boosted_until: until });
-      setMsg('Gig boosted for 7 days!');
-      setTimeout(() => setMsg(''), 3000);
-      loadAll();
-    } catch(e) { setMsg('Boost failed'); }
+      setMsg(out.reason === 'no_credits'
+        ? 'You need boost credits. Buy some at My Credits.'
+        : out.reason === 'not_live' ? 'Publish the gig before boosting it.' : 'Boost failed');
+      setTimeout(() => setMsg(''), 4000);
+    } catch(e) {
+      setMsg('Boost failed');
+      setTimeout(() => setMsg(''), 4000);
+    }
   };
 
   const handleFileUpload = async (e) => {

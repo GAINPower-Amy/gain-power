@@ -3,7 +3,15 @@
   "properties": {
     "boosted_until": {
       "format": "date-time",
-      "type": "string"
+      "type": "string",
+      "description": "Server-only: written by the boostGig function after boost credits are consumed.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "category": {
       "description": "Canonical ServiceCategory slug. Uses the same marketplace taxonomy as firms and technology products.",

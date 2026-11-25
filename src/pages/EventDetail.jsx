@@ -123,27 +123,24 @@ export default function EventDetail() {
       }
     }
 
-    const confCode = `GAIN-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-    const rsvpData = {
-      event_id: eventId,
-      user_email: user.email,
-      rsvp_status: status,
-      ticket_type_id: selectedTicket?.id || null,
-      ticket_type_name: selectedTicket?.name || null,
-      ticket_price: selectedTicket?.price || 0,
-      attendee_name: user.full_name,
-      confirmation_code: confCode,
-      payment_status: 'free'
-    };
-    if (existingRsvp) {
-      await base44.entities.EventRSVP.update(existingRsvp.id, { rsvp_status: status, ticket_type_id: rsvpData.ticket_type_id, ticket_type_name: rsvpData.ticket_type_name, ticket_price: rsvpData.ticket_price });
-    } else {
-      await base44.entities.EventRSVP.create(rsvpData);
-      if (selectedTicket) {
-        await base44.entities.EventTicketType.update(selectedTicket.id, { tickets_sold: (selectedTicket.tickets_sold || 0) + 1 });
-      }
+    // Free RSVPs and their ticket are issued server-side (rsvpEvent); paid tickets go
+    // through Stripe checkout above, and the webhook confirms them.
+    try {
+      const res = await base44.functions.invoke("rsvpEvent", {
+        event_id: eventId,
+        status,
+        ticket_type_id: selectedTicket?.id || null,
+      });
+      const out = res.data || {};
+      if (out.reason === "ticket_required") { toast.error("Choose a ticket type first"); return; }
+      if (out.reason === "payment_required") { toast.error("Paid tickets require checkout"); return; }
+      if (out.reason === "sold_out") { toast.error("That ticket type is sold out"); return; }
+      if (!out.ok) { toast.error("Could not save your RSVP"); return; }
+      if (out.rsvp) setExistingRsvp(out.rsvp);
+      setRsvpStatus(status);
+    } catch (err) {
+      toast.error("Could not save your RSVP");
     }
-    setRsvpStatus(status);
   };
 
   const isOrganizer = user && event && (
