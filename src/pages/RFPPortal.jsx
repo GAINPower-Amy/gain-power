@@ -53,7 +53,7 @@ export default function RFPPortal() {
     queryKey: ["available-rfps"],
     queryFn: async () => {
       const rfps = await base44.entities.RFP.filter({ status: "active" }, "-created_date");
-      return rfps.filter((rfp) => rfp.created_by !== user?.email);
+      return rfps.filter((rfp) => rfp.created_by_id !== user?.id);
     },
     enabled: !!user,
   });

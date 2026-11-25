@@ -24,8 +24,9 @@ export default async function (req) {
     const rfp = rfps[0];
     if (!rfp) return Response.json({ error: 'RFP not found' }, { status: 404 });
 
-    const ownerEmail = proposal.rfp_owner_email || rfp.created_by || rfp.contact_email || '';
-    const isOwner = Boolean(ownerEmail) && ownerEmail === user.email;
+    const ownerEmail = proposal.rfp_owner_email || rfp.contact_email || '';
+    // Ownership is anchored on the creator id; the stored contact address is only a fallback.
+    const isOwner = rfp.created_by_id === user.id || (Boolean(ownerEmail) && ownerEmail === user.email);
     const isAdmin = user.role === 'admin';
     if (!isOwner && !isAdmin) {
       return Response.json({ error: 'Only the organization that posted this RFP can review its proposals.' }, { status: 403 });
@@ -73,7 +74,7 @@ export default async function (req) {
       rfp_id: proposal.rfp_id,
       evaluator_email: user.email,
       evaluator_name: user.full_name || user.email,
-      rfp_owner_email: ownerEmail,
+      rfp_owner_email: ownerEmail || user.email,
       vendor_email: proposal.vendor_email || '',
       criterion_scores: graded.scored,
       total_points: graded.total_points,

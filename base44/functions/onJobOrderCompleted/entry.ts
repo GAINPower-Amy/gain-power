@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { creatorEmail } from '../../shared/creatorContact.ts';
 Deno.serve(async (req) => {
     try {
         const base44 = createClientFromRequest(req);
@@ -48,7 +49,7 @@ Deno.serve(async (req) => {
                 await base44.asServiceRole.entities.JobOrder.update(order.id, { coupon_code: code });
 
                 // Try to find the org owner's email
-                const emailToNotify = org.created_by || org.contact_email;
+                const emailToNotify = (await creatorEmail(base44, org)) || org.contact_email;
                 if (emailToNotify) {
                     await base44.asServiceRole.entities.Notification.create({
                         user_email: emailToNotify,

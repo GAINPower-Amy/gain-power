@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.21';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
+import { creatorEmail } from '../../shared/creatorContact.ts';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -28,7 +29,7 @@ Deno.serve(async (req) => {
     } else if (comment.post_type === 'org_post') {
       const posts = await base44.asServiceRole.entities.Post.filter({ id: comment.post_id });
       if (posts[0]) {
-        postAuthorEmail = posts[0].author_email || posts[0].created_by;
+        postAuthorEmail = posts[0].author_email || (await creatorEmail(base44, posts[0]));
         postTitle = posts[0].title || 'your post';
       }
     }

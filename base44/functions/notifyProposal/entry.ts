@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { sendTransactionalEmail } from '../../shared/transactionalEmails.ts';
+import { creatorEmail } from '../../shared/creatorContact.ts';
 
 Deno.serve(async (req) => {
   try {
@@ -31,10 +32,11 @@ Deno.serve(async (req) => {
       proposal_count: canonicalProposals.length
     });
 
-    // Notify RFP creator
-    if (rfp.created_by) {
+    // Notify RFP creator — the address is resolved from created_by_id, server-side.
+    const creatorAddress = await creatorEmail(base44, rfp);
+    if (creatorAddress) {
       await base44.asServiceRole.entities.Notification.create({
-        user_email: rfp.created_by,
+        user_email: creatorAddress,
         type: 'rfp_match',
         title: 'New Proposal Received',
         message: `Your RFP "${rfp.title}" received a new proposal from ${proposal.vendor_org_name}.`,
@@ -44,7 +46,7 @@ Deno.serve(async (req) => {
       });
 
       await sendTransactionalEmail(base44, 'rfp_proposal_received', {
-        to: rfp.created_by,
+        to: creatorAddress,
         vars: { rfp_title: rfp.title, vendor_org_name: proposal.vendor_org_name },
         fallbackSubject: 'New Proposal for RFP: {{rfp_title}}',
         fallbackBody: 'Hello,\n\nYou have received a new proposal for your RFP "{{rfp_title}}" from {{vendor_org_name}}.\n\nLog in to your dashboard to review it.\n\nBest,\nThe Team',

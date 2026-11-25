@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { escapeHtml } from '../../shared/security.ts';
+import { creatorEmail } from '../../shared/creatorContact.ts';
 
 const APP_URL = 'https://gainpower.org';
 
@@ -55,7 +56,9 @@ export default async function (req) {
       coverage.get(email).add(key);
     });
 
-    const ownerEmail = String(rfp.created_by || rfp.contact_email || '').toLowerCase().trim();
+    // The poster's own address is resolved server-side so they are not alerted about their own solicitation.
+    const ownerEmail =
+      (await creatorEmail(base44, rfp)) || String(rfp.contact_email || '').toLowerCase().trim();
     const minimum = Math.ceil(questionKeys.length / 2);
     const ready = [...coverage.entries()]
       .filter(([email, keys]) => email !== ownerEmail && keys.size >= minimum)

@@ -26,7 +26,7 @@ export default async function (req) {
     // Ownership: only the RFP's author (or an admin) may broadcast vendor
     // invitations in its name, so no user can impersonate another org's RFP
     // owner and spam the vendor directory. Mirrors reviewProposal's check.
-    const isOwner = rfp.created_by_id === user.id || rfp.created_by === user.email;
+    const isOwner = rfp.created_by_id === user.id;
     if (!isOwner && user.role !== 'admin') {
       return Response.json({ error: 'You do not have permission to send invitations for this RFP' }, { status: 403 });
     }

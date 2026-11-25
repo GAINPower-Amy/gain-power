@@ -63,14 +63,14 @@ export default function RFPDetail() {
   const { data: proposals = [] } = useQuery({
     queryKey: ["proposals", rfpId],
     queryFn: () => base44.entities.Proposal.filter({ rfp_id: rfpId }, "-created_date"),
-    enabled: !!rfpId && !!user && rfp?.created_by === user?.email,
+    enabled: !!rfpId && !!user && rfp?.created_by_id === user?.id,
   });
 
   // Reviewers' scores for this RFP, so the posting organization sees the running result.
   const { data: scores = [] } = useQuery({
     queryKey: ["proposal-scores", rfpId],
     queryFn: () => base44.entities.ProposalScore.filter({ rfp_id: rfpId }),
-    enabled: !!rfpId && !!user && rfp?.created_by === user?.email,
+    enabled: !!rfpId && !!user && rfp?.created_by_id === user?.id,
   });
 
   const scoresFor = (proposalId) => scores.filter((s) => s.proposal_id === proposalId);
@@ -129,7 +129,7 @@ export default function RFPDetail() {
   const rfpRequest = rfp ? {
     id: rfp.id,
     project_title: rfp.title,
-    requester_email: rfp.created_by || rfp.contact_email,
+    requester_email: rfp.contact_email,
     requester_name: rfp.contact_name,
     requester_org: rfp.organization_name,
   } : null;
@@ -140,7 +140,7 @@ export default function RFPDetail() {
       const response = await base44.functions.invoke("getMyOrganizations", {});
       return (response?.data?.organizations || []).map(item => item.organization).filter(org => org?.status === "approved");
     },
-    enabled: !!user && rfp?.created_by !== user?.email,
+    enabled: !!user && rfp?.created_by_id !== user?.id,
   });
 
   const { data: myProposal } = useQuery({
@@ -149,7 +149,7 @@ export default function RFPDetail() {
       const props = await base44.entities.Proposal.filter({ rfp_id: rfpId, vendor_email: user?.email });
       return props[0];
     },
-    enabled: !!rfpId && !!user && rfp?.created_by !== user?.email,
+    enabled: !!rfpId && !!user && rfp?.created_by_id !== user?.id,
   });
 
   const submitProposal = useMutation({
@@ -161,7 +161,7 @@ export default function RFPDetail() {
       const selectedOrg = myOrgs.find((o) => o.id === proposalData.vendor_org_id);
       await base44.entities.Proposal.create({
         rfp_id: rfpId,
-        rfp_owner_email: rfp?.created_by || rfp?.contact_email || "",
+        rfp_owner_email: rfp?.contact_email || "",
         vendor_org_id: proposalData.vendor_org_id,
         question_answers: questions.map((q) => ({ question: q.question, answer: answerFor(q.key) })),
         vendor_org_name: selectedOrg?.org_name || "",
@@ -188,7 +188,7 @@ export default function RFPDetail() {
 
   if (!rfp || !user) return null;
 
-  const isOwner = rfp.created_by === user.email;
+  const isOwner = rfp.created_by_id === user.id;
   const canSubmit = !isOwner && rfp.status === "active" && !myProposal;
 
   return (

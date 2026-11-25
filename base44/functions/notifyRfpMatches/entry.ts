@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { escapeHtml } from '../../shared/security.ts';
+import { creatorEmail } from '../../shared/creatorContact.ts';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -73,7 +74,9 @@ Deno.serve(async (req) => {
       if (admins.length > 0) {
         admins.forEach(a => { if (a.user_email) emailsToNotify.add(a.user_email); });
       } else {
-        if (org.created_by) emailsToNotify.add(org.created_by);
+        // The org's creator is reached through created_by_id, resolved server-side.
+        const orgOwner = await creatorEmail(base44, org);
+        if (orgOwner) emailsToNotify.add(orgOwner);
         if (org.contact_email) emailsToNotify.add(org.contact_email);
       }
 
