@@ -1,0 +1,70 @@
+{
+  "name": "SignupSource",
+  "type": "object",
+  "properties": {
+    "email": {
+      "type": "string",
+      "description": "Lowercased email of the person who signed up. One record per email and signup type."
+    },
+    "signup_type": {
+      "type": "string",
+      "enum": [
+        "member_account",
+        "waitlist",
+        "organization",
+        "talent_transition"
+      ],
+      "enumColors": [
+        "blue",
+        "purple",
+        "green",
+        "yellow"
+      ],
+      "default": "member_account",
+      "description": "Which signup this arrival produced."
+    },
+    "source_domain": {
+      "type": "string",
+      "description": "The site the person arrived from (e.g. linkedin.com), the campaign source when it names a site, or 'direct' when there was no outside referrer. Computed server-side, never trusted from the browser."
+    },
+    "referrer_url": {
+      "type": "string",
+      "description": "Full referring URL, stored only when it is a real http(s) URL."
+    },
+    "utm_source": {
+      "type": "string"
+    },
+    "utm_medium": {
+      "type": "string"
+    },
+    "utm_campaign": {
+      "type": "string"
+    },
+    "landing_path": {
+      "type": "string",
+      "description": "Page on the site where the person first arrived."
+    }
+  },
+  "required": [
+    "email",
+    "source_domain"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

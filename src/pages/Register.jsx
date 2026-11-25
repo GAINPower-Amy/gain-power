@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
 import { safeAuthReturn, safeSignupReturn } from "@/lib/authReturn";
+import { getSignupSource } from "@/lib/signupSource";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -138,6 +139,12 @@ export default function Register() {
       const token = res?.access_token;
       if (!token) throw new Error("Verification did not complete. Please try again.");
       await base44.auth.setToken(token);
+      // Record where this member arrived from before the redirect clears the page.
+      try {
+        await base44.functions.invoke("recordSignupSource", { ...getSignupSource(), email });
+      } catch {
+        // Attribution is best-effort — never block a verified sign-up.
+      }
       window.location.href = afterSignup; // hard redirect — auth provider re-initializes
     } catch (err) {
       setError(err?.response?.data?.error || err?.message || "That code didn't work. Try again.");

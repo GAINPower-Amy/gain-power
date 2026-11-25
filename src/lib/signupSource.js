@@ -25,6 +25,8 @@ export function captureSignupSource() {
     // Our own pages aren't a source — only outside sites count.
     const isInternal = referrer.startsWith(window.location.origin);
     source.referrer_url = isInternal ? "" : referrer;
+    // Where on the site they landed, so the source can be read in context.
+    source.landing_path = clip(window.location.pathname + window.location.search, 300);
 
     if (!hasUtm && !source.referrer_url && localStorage.getItem(KEY)) return;
 

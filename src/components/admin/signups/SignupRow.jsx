@@ -12,7 +12,7 @@ const fmtDate = (value) =>
     : "—";
 
 export default function SignupRow({ person }) {
-  const { name, email, account, application, inquiries, source, first, last } = person;
+  const { name, email, account, application, inquiries, source, sourceDetail, first, last } = person;
 
   return (
     <tr className="border-b border-black/5 last:border-0 hover:bg-black/[0.015]">
@@ -43,7 +43,16 @@ export default function SignupRow({ person }) {
           )}
         </div>
       </td>
-      <td className="px-4 py-3 text-sm text-black/60">{source || "—"}</td>
+      <td className="px-4 py-3 text-sm text-black/60">
+        {source ? (
+          <>
+            <p className="font-medium text-black/70">{source}</p>
+            {sourceDetail && <p className="text-xs text-black/40">{sourceDetail}</p>}
+          </>
+        ) : (
+          "—"
+        )}
+      </td>
       <td className="px-4 py-3 text-sm text-black/50 whitespace-nowrap">{fmtDate(first)}</td>
       <td className="px-4 py-3 text-sm text-black/50 whitespace-nowrap">{fmtDate(last)}</td>
     </tr>

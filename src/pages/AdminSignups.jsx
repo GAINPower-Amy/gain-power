@@ -132,7 +132,7 @@ export default function AdminSignups() {
 
       {!loading && visible.length > 0 && (
         <p className="text-xs text-black/40 mt-3">
-          Showing {visible.length} of {people.length} people. Source is recorded for applications only.
+          Showing {visible.length} of {people.length} people. Source is the site each person arrived from, recorded automatically at signup.
         </p>
       )}
     </div>

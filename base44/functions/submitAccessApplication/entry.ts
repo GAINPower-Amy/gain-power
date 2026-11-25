@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { sanitizeWebUrl } from '../../shared/security.ts';
 import { getClientIp } from '../../shared/abuseGuard.ts';
+import { recordSignupSource } from '../../shared/signupAttribution.ts';
 
 const DISPOSABLE_DOMAINS = new Set([
     'mailinator.com','guerrillamail.com','guerrillamail.net','guerrillamail.org','guerrillamail.biz','guerrillamail.de',
@@ -265,6 +266,21 @@ Deno.serve(async (req) => {
             geo_country,
             geo_flagged
         });
+
+        // Arrival source, recorded once per person so the signup roster can show it.
+        try {
+            await recordSignupSource(base44, {
+                email: form.email,
+                signup_type: 'waitlist',
+                referrer_url: form.referrer_url,
+                utm_source: form.utm_source,
+                utm_medium: form.utm_medium,
+                utm_campaign: form.utm_campaign,
+                landing_path: rawForm.landing_path,
+            });
+        } catch {
+            // Attribution must never fail an application.
+        }
 
         return Response.json({ success: true, status: "pending", tier });
     } catch (error) {

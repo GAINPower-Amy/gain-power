@@ -22,10 +22,11 @@ export default function useSignupRoster() {
     setLoading(true);
     setError("");
     try {
-      const [users, applications, inquiries] = await Promise.all([
+      const [users, applications, inquiries, sources] = await Promise.all([
         base44.entities.User.list("-created_date", 500),
         base44.entities.AccessApplication.list("-created_date", 500),
         base44.entities.SiteFeedback.filter({ source: "form" }, "-created_date", 500),
+        base44.entities.SignupSource.list("-created_date", 500),
       ]);
 
       const map = new Map();
@@ -40,6 +41,7 @@ export default function useSignupRoster() {
             application: null,
             inquiries: 0,
             source: "",
+            sourceDetail: "",
             first: "",
             last: "",
           });
@@ -59,6 +61,16 @@ export default function useSignupRoster() {
         if (!entry) return;
         entry.account = { role: user.role, created: user.created_date };
         stamp(entry, user.created_date);
+      });
+
+      // Recorded at arrival for every signup, so it wins over the application fields.
+      asArray(sources).forEach((record) => {
+        const entry = entryFor(record.email, "");
+        if (!entry) return;
+        if (!entry.source) entry.source = record.source_domain || "";
+        if (!entry.sourceDetail) {
+          entry.sourceDetail = [record.utm_source, record.utm_campaign].filter(Boolean).join(" · ");
+        }
       });
 
       asArray(applications).forEach((app) => {
