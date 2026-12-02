@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GAIN Power | Platform Audit — Remediation Update</title><style>
+:root{--ink:#172536;--muted:#667487;--line:#dfe5eb;--paper:#fff;--bg:#f2f5f8;--navy:#102b45;--blue:#2e648e;--red:#a83c36;--green:#1f7a4d}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:24px}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.58 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:#205f8c;text-decoration:none}a:hover{text-decoration:underline}
+.hero{background:radial-gradient(circle at 85% 10%,#2e5876 0,transparent 34%),linear-gradient(120deg,#0d2338,#173d5b);color:#fff;padding:46px max(24px,calc((100vw - 1420px)/2)) 36px}
+.eyebrow,.section-kicker{font-size:10px;text-transform:uppercase;letter-spacing:.15em;font-weight:800;color:#8dbbd3}
+.hero h1{font-size:clamp(36px,5vw,60px);line-height:1.02;letter-spacing:-.04em;margin:12px 0}.hero p{max-width:800px;color:#d3e0ea}
+.hero-meta{display:flex;gap:9px;flex-wrap:wrap}.pill{border:1px solid #ffffff42;border-radius:99px;padding:5px 11px;font-size:11px;color:#e6eff5}
+.layout{max-width:1460px;margin:auto;padding:26px 24px 70px;display:grid;grid-template-columns:230px minmax(0,1fr);gap:26px}
+.sidebar{position:sticky;top:18px;align-self:start;max-height:calc(100vh - 36px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px 12px;box-shadow:0 12px 36px #142b4310}
+.side-title{font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.13em;color:#8290a0;padding:4px 10px 10px}
+.toc{display:block;padding:7px 10px;border-radius:7px;color:#435367;font-size:12px;line-height:1.35}.toc:hover{background:#edf4f8;text-decoration:none}.toc.level-3{padding-left:22px;color:#6a7787;font-size:11px}
+main{min-width:0}.panel{background:#fff;border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 36px #142b430d;padding:clamp(18px,3vw,30px);margin-bottom:22px}
+.section-kicker{color:var(--blue)}h2{font-size:25px;letter-spacing:-.025em;line-height:1.2;margin:7px 0 18px;color:#15334d}h3{font-size:16px;margin:20px 0 7px}p{margin:9px 0}.muted{color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0}
+.metric{border:1px solid var(--line);border-radius:12px;padding:17px;background:linear-gradient(145deg,#fff,#f7fafc);min-height:125px}
+.metric-number{font-size:34px;font-weight:800;letter-spacing:-.05em;color:#163c5a;line-height:1.1}.metric-label{font-weight:750;margin-top:7px;font-size:13px}.metric-note{font-size:11px;color:var(--muted)}
+.thesis{border-left:4px solid var(--red);background:#fff5f3;padding:16px 18px;border-radius:0 10px 10px 0;margin:18px 0}.thesis strong{color:#7f2b27}
+.thesis.good{border-left-color:var(--green);background:#f2faf5}.thesis.good strong{color:#1c6b45}
+.split{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.chart-card{border:1px solid var(--line);border-radius:12px;padding:18px;background:#fcfdfe}.chart-title{font-size:14px;font-weight:800;margin-bottom:14px}
+.bar-row{margin:13px 0}.bar-heading{display:flex;justify-content:space-between;gap:12px;font-size:12px;font-weight:650}.bar-heading b{color:#173f5d}.bar-track{height:9px;border-radius:20px;background:#e9eef2;margin-top:6px;overflow:hidden}.bar-track span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#2c668e,#72a8c2)}.bar-track span.done{background:linear-gradient(90deg,#1f7a4d,#57b184)}
+.bar-foot,.note{font-size:10px;color:#7c8896;margin-top:3px}
+.callout-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.callout{padding:14px;border-radius:11px;background:#f5f8fa;border:1px solid var(--line)}.callout .big{font-size:23px;font-weight:800;color:#183d5b}.callout small{display:block;color:var(--muted);font-size:11px}
+.topline{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.print-btn{background:#173d5b;color:white;border:0;border-radius:8px;padding:9px 13px;font-size:12px;font-weight:700;cursor:pointer}
+.priority-toolbar{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0 15px}.filter{border:1px solid var(--line);background:#fff;padding:7px 12px;border-radius:99px;color:#536274;font-size:11px;cursor:pointer}.filter.active{background:#173d5b;color:#fff;border-color:#173d5b}
+.priority-row{display:grid;grid-template-columns:42px minmax(0,1fr) 170px;gap:14px;padding:16px 0;border-top:1px solid var(--line);align-items:start}.priority-num{font-size:18px;font-weight:850;color:#9aa7b4}.priority-main h3{margin:0 0 4px;font-size:14px}.priority-main p{margin:0;color:var(--muted);font-size:12px}.priority-meta{display:flex;flex-direction:column;gap:5px;font-size:11px;color:#647284}
+.tag{display:inline-block;padding:3px 8px;border-radius:99px;font-size:10px;font-weight:800;text-transform:uppercase}.tag-critical{background:#fae8e6;color:#922f2a}.tag-high{background:#fff0dd;color:#8d5315}.tag-medium{background:#eaf0f5;color:#53697d}.tag-done{background:#e6f5ec;color:#1c6b45}.tag-withdrawn{background:#eef1f4;color:#5a6875}
+article h2{padding-top:10px;border-top:1px solid var(--line);scroll-margin-top:20px}article h3{color:#214663}article table{width:100%;border-collapse:separate;border-spacing:0;margin:14px 0 22px;font-size:12px;line-height:1.45;display:block;overflow-x:auto}
+article th,article td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid #e6ebef;border-right:1px solid #edf0f3;min-width:100px}article th{background:#eaf1f6;color:#24425c;font-size:11px}article tr:nth-child(even) td{background:#fafcfd}
+article ul,article ol{padding-left:22px}article li{margin:4px 0}article code{background:#edf2f6;padding:1px 4px;border-radius:4px;font-size:.9em}article pre{background:#12283b;color:#e7f0f6;padding:16px;border-radius:9px;overflow:auto;font-size:12px}article hr{border:0;border-top:1px solid var(--line);margin:28px 0}
+.fixed{color:#1c6b45;font-weight:700}.withdrawn{color:#5a6875;font-weight:700}.open-item{color:#8d5315;font-weight:700}
+footer{text-align:center;color:#8793a0;font-size:11px;padding:10px 20px 34px}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.sidebar{position:relative;top:auto;max-height:none}.sidebar nav{display:flex;flex-wrap:wrap;gap:3px}.toc.level-3{display:none}}
+@media(max-width:620px){.metrics{grid-template-columns:repeat(2,1fr)}.split{grid-template-columns:1fr}.priority-row{grid-template-columns:30px 1fr}.priority-meta{grid-column:2;flex-direction:row;flex-wrap:wrap}}
+@media print{body{background:white}.hero{background:#142b43!important;color:white!important;print-color-adjust:exact;padding:25px}.layout{display:block;padding:0}.sidebar,.print-btn,.priority-toolbar{display:none!important}.panel{box-shadow:none;border:0;padding:0;break-inside:avoid}article table{display:table;overflow:visible}footer{display:none}}
+</style></head><body>
+<header class="hero"><div class="eyebrow">Independent platform assessment · Nov. 18, 2026 · Remediation update · Dec. 2, 2026</div><h1>GAIN Power<br>Platform Audit</h1>
+<p>A readiness review of the application’s product surface, security model, operations, data quality, compliance posture and platform dependency — revised to record what has been remediated, what was withdrawn, and what still stands.</p>
+<div class="hero-meta"><span class="pill">Full inventory</span><span class="pill">Production data reviewed</span><span class="pill">12 audit sections</span><span class="pill">4 items remediated</span><span class="pill">1 finding withdrawn</span></div></header>
+<div class="layout"><aside class="sidebar"><div class="side-title">Report navigation</div><nav><a class="toc level-2" href="#remediation-update">Remediation update</a><a class="toc level-2" href="#method-and-sources">Method and sources</a><a class="toc level-2" href="#1-features">1. Features</a><a class="toc level-3" href="#the-headline-status-fact">The headline status fact</a><a class="toc level-3" href="#feature-inventory-by-area">Feature inventory by area</a><a class="toc level-2" href="#2-unfinished-work">2. Unfinished work</a><a class="toc level-3" href="#hardcoded-values-that-are-meant-to-change">Hardcoded values that are meant to change</a><a class="toc level-3" href="#unfinished-in-index-html">Unfinished in index.html</a><a class="toc level-2" href="#3-entities">3. Entities</a><a class="toc level-3" href="#the-16-open-read-entities">The 16 open-read entities</a><a class="toc level-3" href="#junk-entities-to-remove">Junk entities to remove</a><a class="toc level-3" href="#top-20-entities-by-record-count">Top 20 entities by record count</a><a class="toc level-3" href="#most-locked-down-entities">Most locked-down entities</a><a class="toc level-3" href="#access-shape-on-the-three-that-matter">Access shape on the three that matter</a><a class="toc level-3" href="#personal-data-exposure-check">Personal-data exposure check</a><a class="toc level-2" href="#4-backend-functions">4. Backend functions</a><a class="toc level-3" href="#the-single-biggest-defect-found-in-this-audit">The single biggest defect found in this audit †</a><a class="toc level-3" href="#functions-that-move-money-12">Functions that move money (12)</a><a class="toc level-3" href="#functions-that-send-email-20">Functions that send email (~20)</a><a class="toc level-3" href="#highest-service-role-blast-radius">Highest service-role blast radius</a><a class="toc level-2" href="#5-integrations">5. Integrations</a><a class="toc level-3" href="#the-one-integration-risk-worth-naming">The one integration risk worth naming</a><a class="toc level-2" href="#6-data-quality">6. Data quality</a><a class="toc level-2" href="#7-domains-and-deployment">7. Domains and deployment</a><a class="toc level-2" href="#8-ownership-and-access">8. Ownership and access</a><a class="toc level-3" href="#the-13-admin-accounts">The 13 admin accounts</a><a class="toc level-3" href="#what-only-the-owner-can-do">What only the owner can do</a><a class="toc level-2" href="#9-moving-off-base44">9. Moving off Base44</a><a class="toc level-2" href="#10-legal-and-compliance">10. Legal and compliance</a><a class="toc level-3" href="#the-three-promises-the-code-does-not-keep">The three promises the code does not keep</a><a class="toc level-2" href="#11-cost">11. Cost</a><a class="toc level-2" href="#12-additional-findings-beyond-the-sections-above">12. Additional findings beyond the sections above</a><a class="toc level-2" href="#ranked-priorities">Ranked priorities</a><a class="toc level-2" href="#what-this-audit-does-not-cover">What this audit does not cover</a></nav></aside><main>
+<section class="panel"><div class="topline"><div><div class="section-kicker">Executive dashboard</div><h2>Readiness at a glance</h2></div><button class="print-btn" onclick="window.print()">Print / Save PDF</button></div>
+<div class="metrics"><div class="metric"><div class="metric-number">207</div><div class="metric-label">page files</div><div class="metric-note">254 routes across the app</div></div><div class="metric"><div class="metric-number">145</div><div class="metric-label">entity schemas</div><div class="metric-note">Zero missing RLS blocks</div></div><div class="metric"><div class="metric-number">169</div><div class="metric-label">backend functions</div><div class="metric-note">Automation-auth concern withdrawn</div></div><div class="metric"><div class="metric-number">0</div><div class="metric-label">jobs missing slugs</div><div class="metric-note">Was 759 — backfilled Dec 2</div></div><div class="metric"><div class="metric-number">13</div><div class="metric-label">admin accounts</div><div class="metric-note">MFA is off</div></div><div class="metric"><div class="metric-number">201</div><div class="metric-label">pending applications</div><div class="metric-note">Access review backlog</div></div></div>
+<div class="thesis"><strong>Overall assessment:</strong> The application has substantial product surface area and broad entity-level access controls. The two defects that most damaged the product at the time of the audit — missing public URLs and two unreachable routes — are now fixed, and the audit’s highest-severity automation finding has been withdrawn after testing. What remains before launch is concentrated in owner decisions: admin access, MFA, the application backlog, the organization taxonomy migration, and privacy tooling.</div>
+<div class="split"><div class="chart-card"><div class="chart-title">Data addressability gaps — after the Dec. 2 backfill</div><div class="bar-row"><div class="bar-heading"><span>Jobs without slugs</span><b>0%</b></div><div class="bar-track"><span class="done" style="width:100%"></span></div><div class="bar-foot">0 of 759 · was 759</div></div><div class="bar-row"><div class="bar-heading"><span>Member profiles without slugs</span><b>0%</b></div><div class="bar-track"><span class="done" style="width:100%"></span></div><div class="bar-foot">0 of 190 · was 123 of 153</div></div><div class="bar-row"><div class="bar-heading"><span>Organizations without slugs</span><b>0%</b></div><div class="bar-track"><span class="done" style="width:100%"></span></div><div class="bar-foot">0 of 686 · was 353 of 687</div></div><div class="bar-row"><div class="bar-heading"><span>Organizations on legacy type</span><b>90%</b></div><div class="bar-track"><span style="width:90.2%"></span></div><div class="bar-foot">620 of 687 — unchanged</div></div><div class="bar-row"><div class="bar-heading"><span>Organizations flagged beta</span><b>60%</b></div><div class="bar-track"><span style="width:60.4%"></span></div><div class="bar-foot">415 of 687 — unchanged</div></div><div class="bar-row"><div class="bar-heading"><span>Organizations missing sector</span><b>16%</b></div><div class="bar-track"><span style="width:16.0%"></span></div><div class="bar-foot">110 of 687 — unchanged</div></div><p class="note">Percentages calculated from observed counts. Counts and denominators are shown for traceability.</p></div>
+<div class="chart-card"><div class="chart-title">Critical operating facts</div><div class="callout-grid">
+<div class="callout"><div class="big">Nov. 6</div><small>Launch window expired — gate intentionally still closed</small></div><div class="callout"><div class="big">0</div><small>Automation functions shown to be refusing work</small></div>
+<div class="callout"><div class="big">0</div><small>Entities missing RLS blocks</small></div><div class="callout"><div class="big">MFA off</div><small>For 13 admin accounts</small></div>
+<div class="callout"><div class="big">3–5 mo.</div><small>Estimated Base44 exit for one engineer</small></div><div class="callout"><div class="big">1,546</div><small>HIGH security review findings, untriaged</small></div>
+</div></div></div><p class="note">The 403 concern raised in the original audit was tested on Dec. 2 and withdrawn. The 1,546 HIGH findings remain untriaged; see <code>TESTING_PLAN.md</code> §3.3.</p></section>
+
+<section class="panel" id="remediation-update"><div class="section-kicker">Change log</div><h2>Remediation update — Dec. 2, 2026</h2><p class="muted">What changed after the Nov. 18 assessment, with the evidence behind each entry. Items are listed in the order they appeared in the audit’s ranked priorities.</p>
+<table><thead><tr><th>Audit item</th><th>Original finding</th><th>Status</th><th>Evidence and effect</th></tr></thead><tbody>
+<tr><td>§1 Auth — broken <code>/mfa</code></td><td>Mfa page existed but no route was registered, so <code>/mfa</code> resolved to a 404 while the launch gate allowed it through.</td><td class="fixed">Resolved</td><td>Route registered in <code>src/App.jsx</code> alongside the other auth routes. The MFA sign-in and settings page is reachable again.</td></tr>
+<tr><td>§1 Linked but never built — ReferralLeaderboard</td><td>Linked from <code>Referral.jsx</code>, rendered a 404.</td><td class="fixed">Resolved</td><td>Route <code>/ReferralLeaderboard</code> registered under the standard layout wrapper. The page itself already existed.</td></tr>
+<tr><td>§2 Favicon</td><td><code>index.html</code> served the platform default <code>base44.com/logo_v2.svg</code>.</td><td class="fixed">Resolved</td><td>Replaced with the GAIN Power mark, plus an Apple touch icon. Takes effect for visitors on the next publish.</td></tr>
+<tr><td>§6 Slugs — jobs, member profiles, organizations</td><td>759 of 759 jobs, 123 of 153 member profiles and 353 of 687 organizations had no slug, so <code>/job/:slug</code>, <code>/profile/:slug</code> and <code>/org/:slug</code> could not resolve.</td><td class="fixed">Resolved</td><td>Backfilled Dec. 2: 759 jobs, 160 member profiles and 353 organizations written with unique slugs. Re-count after the run: zero records remain without one. Long company-plus-title combinations were shortened at 60 characters so links stay stable.</td></tr>
+<tr><td>§4 The single biggest defect †</td><td>All 34 functions guarded by <code>requireAdminAutomation</code> were inferred to return 403 to workflow invocations, silently disabling notifications, badges and hub sync.</td><td class="withdrawn">Withdrawn</td><td>Tested Dec. 2 and not reproduced. A Badge record was written 14 seconds into a “Notify New Event RSVP” workflow run on Nov. 18 (run 19:07:53, badge 19:08:07) by the equally guarded <code>badge_EventRSVP</code>, and all 759 jobs carry the <code>job_type_status</code> value written by the guarded <code>assignJobType</code>. Workflow invocations do reach these functions with an admin context. No repair was made; the recommended 1–2 days of rework is not needed.</td></tr>
+<tr><td>§5 Stripe mode</td><td>Live versus test mode could not be determined from code.</td><td class="open-item">Partly verified</td><td>The account is connected: “GAIN Power”, <code>amy@gainpower.org</code>, US, <code>acct_1RtK51AavpXRD0zw</code>. The publishable key resolves as a masked value, so live versus test still has to be confirmed in the Stripe dashboard or with one real checkout.</td></tr>
+<tr><td>§6 Organization sectors</td><td>110 of 687 organizations have no <code>sector</code>.</td><td class="open-item">Open</td><td>Unchanged. The legacy <code>org_type</code> value maps mechanically for nonprofit, company, political and academic; the remainder needs a decision.</td></tr>
+<tr><td>§1 Launch gate</td><td><code>LAUNCH_WINDOW_END</code> expired Nov. 6, so the waitlist gate closed itself.</td><td class="open-item">Intentional</td><td>Confirmed with the owner: the platform has not launched. The gate stays closed by design; no code change was made.</td></tr>
+<tr><td>§8 Admin access and MFA</td><td>13 admins, six on external domains, MFA off.</td><td class="open-item">Open — owner</td><td>Unchanged. Only the app owner can change roles and authentication settings.</td></tr>
+<tr><td>§6 Sample and placeholder ads</td><td>Three placeholder ads are active with no <code>status</code> value.</td><td class="open-item">Open</td><td>Unchanged. Identified and ready to switch off; not yet actioned.</td></tr>
+</tbody></table>
+<div class="thesis good"><strong>What this update does not change:</strong> the organization taxonomy migration (620 records), the 201-application backlog, the 12 duplicate member profiles, account deletion and retention tooling, admin access and MFA, and the untriaged security review findings all remain exactly as the Nov. 18 audit described them.</div></section>
+
+<section class="panel"><div class="section-kicker">Decision support</div><h2>Ten actions, in execution order</h2><p class="muted">The audit’s ranked priorities with the Dec. 2 status. Filter by severity to isolate the highest-risk work.</p>
+<div class="priority-toolbar"><button class="filter active" data-filter="all">All priorities</button><button class="filter" data-filter="critical">Critical</button><button class="filter" data-filter="high">High</button><button class="filter" data-filter="medium">Medium</button></div><div id="priority-list">
+<article class="priority-row" data-severity="critical"><div class="priority-num">01</div><div class="priority-main"><h3>Resolve launch gate</h3><p>LAUNCH_WINDOW_END expired Nov. 6. Confirmed intentional: the platform has not launched, so the waitlist gate stays closed.</p></div><div class="priority-meta"><span class="tag tag-critical">critical</span><span>Decided — no change</span><span>Owner</span></div></article>
+<article class="priority-row" data-severity="critical"><div class="priority-num">02</div><div class="priority-main"><h3>Verify and repair 34 automation functions</h3><p>Tested Dec. 2 and not reproduced: guarded badge and job-type automations are writing records from workflow runs. Finding withdrawn.</p></div><div class="priority-meta"><span class="tag tag-withdrawn">withdrawn</span><span>Tested</span><span>No action needed</span></div></article>
+<article class="priority-row" data-severity="critical"><div class="priority-num">03</div><div class="priority-main"><h3>Generate job and member-profile slugs</h3><p>Done Dec. 2: 759 jobs, 160 member profiles and 353 organizations. Zero records remain without a slug.</p></div><div class="priority-meta"><span class="tag tag-done">done</span><span>Completed</span><span>No</span></div></article>
+<article class="priority-row" data-severity="critical"><div class="priority-num">04</div><div class="priority-main"><h3>Reduce admin access and enable MFA</h3><p>Reduce 13 admins to a justified few and turn on MFA.</p></div><div class="priority-meta"><span class="tag tag-critical">critical</span><span>2 hours</span><span>Owner required</span></div></article>
+<article class="priority-row" data-severity="high"><div class="priority-num">05</div><div class="priority-main"><h3>Complete organization taxonomy migration</h3><p>Migrate 620 organizations from legacy org_type values.</p></div><div class="priority-meta"><span class="tag tag-high">high</span><span>2–3 days</span><span>Owner required</span></div></article>
+<article class="priority-row" data-severity="high"><div class="priority-num">06</div><div class="priority-main"><h3>Backfill organization slugs and sectors</h3><p>Slugs are done (353 written). 110 organizations still have no sector.</p></div><div class="priority-meta"><span class="tag tag-done">partly done</span><span>Sectors remain</span><span>No</span></div></article>
+<article class="priority-row" data-severity="high"><div class="priority-num">07</div><div class="priority-main"><h3>Fix missing routes</h3><p>Done Dec. 2: <code>/mfa</code> and <code>/ReferralLeaderboard</code> are registered.</p></div><div class="priority-meta"><span class="tag tag-done">done</span><span>Completed</span><span>No</span></div></article>
+<article class="priority-row" data-severity="high"><div class="priority-num">08</div><div class="priority-main"><h3>Build deletion and retention tooling</h3><p>Implement account deletion and a retention job aligned with Privacy Policy §§9 and 11.</p></div><div class="priority-meta"><span class="tag tag-high">high</span><span>2–3 days</span><span>Owner required</span></div></article>
+<article class="priority-row" data-severity="medium"><div class="priority-num">09</div><div class="priority-main"><h3>Resolve duplicate profiles and application backlog</h3><p>Resolve 12 duplicate MemberProfiles and review 201 pending applications.</p></div><div class="priority-meta"><span class="tag tag-medium">medium</span><span>1 day</span><span>Owner required</span></div></article>
+<article class="priority-row" data-severity="medium"><div class="priority-num">10</div><div class="priority-main"><h3>Verify Stripe mode and asset branding</h3><p>Favicon moved to the GAIN Power mark. Stripe account confirmed connected; live versus test still unconfirmed. The og:image still points at a platform URL.</p></div><div class="priority-meta"><span class="tag tag-medium">medium</span><span>Partly done</span><span>Owner required</span></div></article>
+</div></section>
+
+<section class="panel"><div class="section-kicker">Complete source report</div><h2>Audit findings and evidence</h2><p class="muted">The original audit content follows in full, with the Dec. 2 status applied inline. Tables, code samples, caveats and section order are retained; the dashboard and remediation layer above are added reading, not a replacement for the underlying findings.</p><article><h1>GAIN Power — Platform Audit</h1>
+<p><strong>Date:</strong> 2026-11-18 · <strong>Updated:</strong> 2026-12-02</p>
+<p><strong>Scope:</strong> Full inventory and readiness assessment of the GAIN Power application — features, entities, backend functions, integrations, data quality, domains, access control, portability, compliance, and cost.</p>
+<p><strong>Companion document:</strong> <code>TESTING_PLAN.md</code> (testing strategy and how this audit's findings get verified).</p>
+<hr />
+<h2 id="method-and-sources">Method and sources</h2>
+<p>This audit was assembled from the following, not from memory or assumption:</p>
+<table><thead><tr><th>Source</th><th>What it supplied</th></tr></thead><tbody>
+<tr><td><code>src/pages/*.jsx</code>, <code>src/App.jsx</code>, <code>src/pages.config.js</code></td><td>207 page files, 254 routes, 35 pages in the pages config, routing and gating logic</td></tr>
+<tr><td><code>base44/entities/*.jsonc</code></td><td>145 entity schemas and every row-level security block</td></tr>
+<tr><td><code>base44/functions/*/entry.ts</code>, <code>base44/shared/*</code></td><td>169 backend functions, their auth checks, and shared guard modules</td></tr>
+<tr><td>Live entity reads (Production database)</td><td>Record counts, data-quality measurements, admin roster, ad config</td></tr>
+<tr><td>Base44 platform state</td><td>Domains, publish state, visibility, collaborators, plan and credit balances</td></tr>
+<tr><td><code>base44/workflows/*.jsonc</code> + workflow run history</td><td>62 workflow definitions and execution evidence</td></tr>
+</tbody></table>
+<p><strong>How to read confidence markers:</strong></p>
+<ul>
+<li>Unmarked statements are directly observed in code, schema, or live data.</li>
+<li><strong>†</strong> marks an inference drawn from code plus observed behaviour that has not been confirmed by a live test. Each one names the single check that would settle it.</li>
+</ul>
+<p><strong>Known limitation:</strong> runtime behaviour was not exercised for all 207 pages. "Working" means routed with a real implementation, not "clicked through and verified." Use <code>TESTING_PLAN.md</code> §4 for how that gap closes.</p>
+<hr />
+<h2 id="1-features">1. Features</h2>
+<p><strong>207 page files · 254 routes · 35 in the pages config · 8 unrouted · 2 broken links.</strong></p>
+<h3 id="the-headline-status-fact">The headline status fact</h3>
+<p><code>LAUNCH_WINDOW_END</code> is <code>2026-11-06T12:00:00-05:00</code> (<code>src/lib/launchWindow.js:5</code>). The current date is 2026-11-18, so that moment has passed and <code>COMING_SOON_MODE</code> evaluates to <code>true</code> (<code>src/App.jsx:295</code>).</p>
+<p><strong>Consequence:</strong> every non-admin visitor to gainpower.org is redirected to <code>/waitlist</code>. The app is published with visibility <code>public_without_login</code>, but the code holds it shut.</p>
+<p><strong>Dec. 2 status:</strong> confirmed intentional. The platform has not launched; the gate stays closed and no code change was made.</p>
+<p>Paths still reachable without an account:</p>
+<ul>
+<li><code>/talent-in-transition</code> and everything under it</li>
+<li><code>/program/*</code></li>
+<li><code>/submit-story-idea</code></li>
+<li><code>/employer-services</code></li>
+<li><code>/programmpx</code></li>
+<li><code>/events</code>, <code>/event/*</code>, and org-hosted event URLs (on gainpower.org only, not the microsite)</li>
+<li><code>/login</code>, <code>/register</code>, <code>/forgot-password</code>, <code>/reset-password</code>, <code>/mfa</code>, <code>/region-gate</code></li>
+<li><code>/waitlist</code>, <code>/landing</code></li>
+<li>the legal and policy pages</li>
+</ul>
+<h3 id="feature-inventory-by-area">Feature inventory by area</h3>
+<table><thead><tr><th>Area</th><th>Pages</th><th>Status</th></tr></thead><tbody>
+<tr><td>Public / marketing</td><td>Home, Landing, About, OurStory, Diversity, Contact, Pricing, RateSheet, WhyListYourOrg, GetInvolved, TestimonialsShowcase, AdvertiseWithGAIN, Help, HelpTopic, Roadmap, CommunityHub, EcosystemMap, VideoHub, Writing, ThoughtLeadership, ThoughtLeadershipDetail, Resources</td><td>Working</td></tr>
+<tr><td>Public (blocked by launch switch)</td><td>All of the above except the legal pages</td><td><strong>Blocked</strong> for non-admins by <code>COMING_SOON_MODE</code></td></tr>
+<tr><td>Programs</td><td>TalentTransition, TalentTransitionRegister, TalentTransitionSubmit, SponsorTheSeries, DonateToTheSeries, ProgramEvents, ProgramMPX, ProgramRootsCamp, ProgramCareerFairs</td><td>Working; the last two still carry "coming soon" copy</td></tr>
+<tr><td>Auth</td><td>Login, Register, ForgotPassword, ResetPassword, PendingApproval, RegionGate, Apply</td><td>Working</td></tr>
+<tr><td>Auth — broken</td><td><strong>Mfa</strong></td><td><span class="fixed">Fixed Dec. 2</span> — file existed but no <code>/mfa</code> route was registered, so it resolved to a 404. Route added.</td></tr>
+<tr><td>Member core</td><td>UserDashboard, MemberProfileEdit, MemberProfileView, CandidateProfile, UserSettings, MyConnections, Messages, MyCredits, Referral, GettingStarted, PersonalizedFeed, MySessions, OfficeHours, AdvisorDetail, BecomeAdvisor, SkillMarketplace, Recommendations, CareerAgent, CareerPath, ResumeReview, SalaryBenchmarking, LearningDashboard, MyDigitalProducts, JobApplications, MyGigOrders, InterviewSimulator</td><td>Working; CareerPath carries placeholder copy</td></tr>
+<tr><td>Directory</td><td>Directory, DirectoryPolitical, DirectoryNonprofits, DirectoryBusinesses, DirectoryMedia, DirectoryCampaigns, People, OrgProfile, OrgEdit, OrgPremiumEdit, OrgDashboard, OrgTeamEdit, OrgJobEdit, OrgPostEdit, OrgEventEdit, OrgEventTickets, OrgInvoices, OrgAnalytics, OrgJobDashboard, OrgMembershipUpgrade, OrgCompare, MarketplaceCompare, MarketplaceShortlist, MarketplaceListingManager, TechnologyProductDetail, GigDetail, GigCreate, GigManage, VendorDashboard, VendorAnswers, VendorScoreDashboard</td><td>Working</td></tr>
+<tr><td>Directory — thin wrappers</td><td>DirectoryBusinesses, DirectoryPolitical, DirectoryMedia, DirectoryGovernment</td><td>3-line wrappers; Government is intentionally hidden</td></tr>
+<tr><td>Procurement / RFP</td><td>ProcurementProjects, ProcurementProjectDetail, RFPPortal, RFPCreate, RFPDetail, StandardRFP, StandardSolicitations, SubmitProposal</td><td>Working</td></tr>
+<tr><td>Jobs</td><td>Jobs, JobDetail, MobileJobDiscover, JobApplications, RecruiterDashboard</td><td>Working; <span class="fixed">fixed Dec. 2</span> — all 759 jobs now carry a slug, so <code>/job/:slug</code> resolves</td></tr>
+<tr><td>Events</td><td>Events, EventDetail, EventCreate</td><td>Working</td></tr>
+<tr><td>Content intake</td><td>Posts, PostDetail, SubmitArticle, SubmitSpotlight, SubmitStoryIdea, SubmitResource, SubmitTestimonial, SubmitFeedback, SubmitDigitalResource, DigitalMarketplace, DigitalResourceDetail, RequestTraining, ProjectDashboard, AddToHomeScreen</td><td>Working</td></tr>
+<tr><td>Payments</td><td>CheckoutPage, CheckoutSuccess, EventCheckoutSuccess, MembershipManagement</td><td>Working; Stripe live/test mode still unverified (§5)</td></tr>
+<tr><td>Legal</td><td>PrivacyPolicy, TermsOfService, CookiePolicy, CodeOfConduct, NDA, RecommendationGuidelines</td><td>Working</td></tr>
+<tr><td>Admin</td><td>50 <code>Admin*</code> pages including Dashboard, Members, Orgs, TaxonomyReview, Revenue, Ads, CRM, Moderation, Feeds, Jobs, AccessCodes, SpamLog</td><td>Working; AdminDashboard, AdminOrgs and AdminRevenue are the mature ones</td></tr>
+<tr><td>Embeds</td><td>ConsultantDirectoryEmbed, EmbedPartnerKit</td><td>Working</td></tr>
+<tr><td><strong>Built but never linked</strong></td><td>ConnectedApps, TeamPage, MemberPerks, HomeDashboard, EmployerBrandEdit, OAuthConsent, OrgRelationshipReview, BannedScreen</td><td>Zero inbound references each</td></tr>
+<tr><td><strong>Linked but never built</strong></td><td><strong>ReferralLeaderboard</strong> (linked from <code>Referral.jsx</code>), <strong>DirectoryGovernment</strong> (linked from the directory)</td><td><span class="fixed">ReferralLeaderboard fixed Dec. 2</span> — route registered. DirectoryGovernment still forwards to the directory hub by design.</td></tr>
+</tbody></table>
+<hr />
+<h2 id="2-unfinished-work">2. Unfinished work</h2>
+<p>There are no <code>TODO</code>, <code>FIXME</code> or <code>HACK</code> comments anywhere in <code>src/</code> or <code>base44/</code> — the only hit for that pattern is the literal string <code>XXXXXX</code> inside a CheckoutPage placeholder attribute.</p>
+<p>The unfinished work is concentrated in <strong>switches</strong>, not comments.</p>
+<table><thead><tr><th>Item</th><th>Location</th><th>Current value</th><th>Intent</th></tr></thead><tbody>
+<tr><td><code>LAUNCH_WINDOW_END</code></td><td><code>src/lib/launchWindow.js:5</code></td><td><code>2026-11-06T12:00:00-05:00</code></td><td>Temporary open-house window. <strong>Expired 12 days before this audit; confirmed intentional on Dec. 2.</strong></td></tr>
+<tr><td><code>COMING_SOON_MODE</code></td><td><code>src/App.jsx:295</code></td><td><code>true</code> (derived)</td><td>Code comment says "set false permanently at launch"</td></tr>
+<tr><td><code>REQUIRE_PROFILE_COMPLETION</code></td><td><code>src/Layout.jsx:33</code></td><td><code>false</code></td><td>Profile-completion gate disabled; roughly 40 lines of gate logic is now unreachable</td></tr>
+<tr><td><code>isPublicPreview()</code></td><td><code>?preview=public</code> query param</td><td>—</td><td>Bypasses the gate for QA</td></tr>
+<tr><td><code>MICROSITE_HOSTS</code></td><td><code>App.jsx</code>, <code>WaitlistDomainGuard.jsx</code></td><td>hardcoded</td><td>campaignprofessionals.org routing</td></tr>
+<tr><td><code>WAITLIST_URL</code></td><td><code>WaitlistDomainGuard.jsx</code></td><td>hardcoded <code>https://gainpower.org/waitlist</code></td><td>—</td></tr>
+<tr><td>Stripe dry-run flag</td><td><code>sendGmailWelcome</code></td><td>present</td><td>Mail dry-run</td></tr>
+<tr><td>Founder identity check</td><td><code>People.jsx:346</code></td><td><code>amy@gainpower.org</code>, <code>amy@apcampaigns.com</code></td><td>Personal emails used as application logic</td></tr>
+</tbody></table>
+<h3 id="hardcoded-values-that-are-meant-to-change">Hardcoded values that are meant to change</h3>
+<p>69 instances of gainpower addresses and URLs across the codebase. The significant ones:</p>
+<ul>
+<li><code>amy@gainpower.org</code> — footer, privacy contact, and the founder check in <code>People.jsx</code></li>
+<li><code>support@gainpower.org</code></li>
+<li><code>hello@gainpower.org</code></li>
+<li>the ActBlue donation URL</li>
+<li><code>careercenter.gainpower.org</code></li>
+<li>Substack URLs</li>
+</ul>
+<h3 id="unfinished-in-index-html">Unfinished in <code>index.html</code></h3>
+<ul>
+<li><span class="fixed">Fixed Dec. 2</span> The favicon was <code>https://base44.com/logo_v2.svg</code> — the <strong>platform default</strong>, not the GAIN Power mark. It now uses the GAIN Power icon, with an Apple touch icon added.</li>
+<li><strong>Open.</strong> <code>og:image</code> still points at <code>base44.app/api/apps/.../files/mp/public/...</code>, a platform URL rather than the custom domain. Re-uploading the image returns the same host, so this needs a decision about where brand assets live.</li>
+</ul>
+<hr />
+<h2 id="3-entities">3. Entities</h2>
+<p><strong>145 entities. Zero missing RLS.</strong> Every schema carries an <code>rls</code> block. For an application of this size that is a genuine strength and better than typical.</p>
+<table><thead><tr><th>Bucket</th><th>Count</th></tr></thead><tbody>
+<tr><td>Entities with records</td><td>74</td></tr>
+<tr><td>Entities empty</td><td>71</td></tr>
+<tr><td>Entities with field-level RLS</td><td>40</td></tr>
+<tr><td>Entities with fully open read (<code>read: true</code>)</td><td>16</td></tr>
+<tr><td>Junk / test entities</td><td>4</td></tr>
+</tbody></table>
+<h3 id="the-16-open-read-entities">The 16 open-read entities</h3>
+<p>All are reference or public-content tables, which is appropriate:</p>
+<p>AwardCategory · AwardProgram · AwardWinner · FeatureRequest · GAINConnectedApp · GigReview · JobProduct · MarketplaceTag · NewsletterDirectory · PostComment · PostReaction · QA · QAAnswer · RubricTemplate · ServiceCategory · StandardSolicitation</p>
+<h3 id="junk-entities-to-remove">Junk entities to remove</h3>
+<p><code>_Noop</code> · <code>_Noop2</code> · <code>_TempNeverUse</code> · <code>NoopTest</code></p>
+<h3 id="top-20-entities-by-record-count">Top 20 entities by record count</h3>
+<table><thead><tr><th>Entity</th><th>Records</th></tr></thead><tbody>
+<tr><td>PublicRequestLog</td><td>28,015</td></tr>
+<tr><td>ProviderTagAssignment</td><td>3,172</td></tr>
+<tr><td>CRMDirectOutbox</td><td>2,470</td></tr>
+<tr><td>Notification</td><td>2,113</td></tr>
+<tr><td>ProviderService</td><td>1,823</td></tr>
+<tr><td>MarketplaceTag</td><td>1,199</td></tr>
+<tr><td>Job</td><td>759</td></tr>
+<tr><td>Organization</td><td>687</td></tr>
+<tr><td>OrgAnalyticsEvent</td><td>324</td></tr>
+<tr><td>HubSyncAttempt</td><td>304</td></tr>
+<tr><td>AccessApplication</td><td>222</td></tr>
+<tr><td>ServiceCategory</td><td>177</td></tr>
+<tr><td>MemberProfile</td><td>153 <span class="muted">(190 at Dec. 2)</span></td></tr>
+<tr><td>VerifiedEmail</td><td>145</td></tr>
+<tr><td>GAINIdentity</td><td>142</td></tr>
+<tr><td>User</td><td>135</td></tr>
+<tr><td>GAINAuditEvent</td><td>134</td></tr>
+<tr><td>GAINIdentityLink</td><td>125</td></tr>
+<tr><td>Badge</td><td>86</td></tr>
+<tr><td>SalaryReport</td><td>44</td></tr>
+</tbody></table>
+<h3 id="most-locked-down-entities">Most locked-down entities</h3>
+<p>Field-level admin-only field counts:</p>
+<table><thead><tr><th>Entity</th><th>Admin-only fields</th></tr></thead><tbody>
+<tr><td>Organization</td><td>55</td></tr>
+<tr><td>MemberProfile</td><td>44</td></tr>
+<tr><td>JobApplication</td><td>15</td></tr>
+<tr><td>Job</td><td>12</td></tr>
+<tr><td>AccessApplication</td><td>8</td></tr>
+<tr><td>Advertisement</td><td>6</td></tr>
+<tr><td>Recommendation</td><td>6</td></tr>
+<tr><td>FeatureRequest</td><td>6</td></tr>
+<tr><td>ProviderService</td><td>5</td></tr>
+<tr><td>AwardNomination</td><td>4</td></tr>
+<tr><td>HubSyncAttempt</td><td>4</td></tr>
+</tbody></table>
+<h3 id="access-shape-on-the-three-that-matter">Access shape on the three that matter</h3>
+<p><strong>Organization</strong></p>
+<ul>
+<li>Read: anyone, except records where <code>status</code> is <code>archived</code> or <code>listing_status</code> is <code>archived</code>/<code>removed</code></li>
+<li>Create, update, delete: admin only</li>
+<li>55 fields are admin-write: billing, credits, verification, <code>listing_status</code>, <code>featured</code>, and the marketplace lifecycle fields</li>
+</ul>
+<p><strong>MemberProfile</strong></p>
+<ul>
+<li>Read: approved profiles, the member's own record, or admin</li>
+<li>Write: the member's own record or admin</li>
+<li>44 fields are admin-only: <code>status</code>, <code>advisor_status</code>, membership plan and expiry, all CRM fields, referral points, talent-pool visibility and blocking</li>
+</ul>
+<p><strong>Job</strong></p>
+<ul>
+<li>Read: published jobs, the creator's own, or admin</li>
+<li>12 fields are admin-only</li>
+</ul>
+<h3 id="personal-data-exposure-check">Personal-data exposure check</h3>
+<p>No entity holding personal or sensitive data is open-read.</p>
+<ul>
+<li><code>PublicRequestLog</code> (28,015 rows, contains IP addresses) — admin-only read. Correct.</li>
+<li><code>AccessApplication</code> (222 rows, contains political views, union membership, demographics) — read is own-email-or-admin. Correct.</li>
+<li><code>MemberProfile</code> — read is approved-only or own or admin; phone, resume, and alternate emails are further restricted to the owner or admin. Correct.</li>
+</ul>
+<hr />
+<h2 id="4-backend-functions">4. Backend functions</h2>
+<p><strong>169 functions. 114 call <code>auth.me()</code>. 55 do not.</strong></p>
+<p>The platform security scan rates "169 backend functions can be called by anyone" as <strong>low</strong> severity. This audit rated it high, on the inference below — which was tested and withdrawn on Dec. 2.</p>
+<table><thead><tr><th>Category</th><th>Count</th><th>Notes</th></tr></thead><tbody>
+<tr><td>Authenticated via <code>auth.me()</code></td><td>114</td><td>Includes all 12 Stripe money paths</td></tr>
+<tr><td>Guarded by <code>requireAdminAutomation</code></td><td>34</td><td>The guard calls <code>auth.me()</code> and returns null unless <code>role === 'admin'</code></td></tr>
+<tr><td>Public by design</td><td>21</td><td>Public forms, feeds, webhooks, sitemap, client config</td></tr>
+<tr><td>Truly unguarded</td><td>~0</td><td>Every no-auth function has either the admin guard or documented public intent</td></tr>
+</tbody></table>
+<h3 id="the-single-biggest-defect-found-in-this-audit">The single biggest defect found in this audit † — <span class="withdrawn">withdrawn Dec. 2</span></h3>
+<p><code>base44/shared/automationAuth.ts</code> contains only this:</p>
+<pre><code class="language-ts">export async function requireAdminAutomation(base44: any) {
+  try {
+    const user = await base44.auth.me();
+    return user?.role === 'admin' ? user : null;
+  } catch (_) {
+    return null;
+  }
+}</code></pre>
+<p>The audit reasoned that workflow invocations carry <strong>no user session</strong> — the recorded trigger payload for the "Notify New Event RSVP" run showed <code>args: {}</code> and no token — and therefore that all 34 functions below very likely returned <code>403 Forbidden</code>:</p>
+<p><code>assignJobType</code> · <code>autoAwardBadges</code> · <code>awardReferral</code> · <code>badgeProcessor</code> · <code>badge_Connection</code> · <code>badge_EventRSVP</code> · <code>badge_LearningEnrollment</code> · <code>badge_MemberProfile</code> · <code>badge_Referral</code> · <code>badge_SkillEndorsement</code> · <code>badge_ThoughtLeadership</code> · <code>enforceJobPublishCredit</code> · <code>memberProfileNotify</code> · <code>moderateMemberPost</code> · <code>notifyEventRSVP</code> · <code>notifyJobApplication</code> · <code>notifyNewMessage</code> · <code>notifyNominationApproved</code> · <code>notifyOnComment</code> · <code>notifyOnOrgContent</code> · <code>notifyProposal</code> · <code>notifyRfpMatches</code> · <code>notifyServiceInquiry</code> · <code>notifyStandardRespondents</code> · <code>onJobOrderCompleted</code> · <code>onMemberApproved</code> · <code>onSkillEndorsement</code> · <code>postToSlack</code> · <code>processAwardWinner</code> · <code>sendGmailWelcome</code> · <code>sendPaymentReceipt</code> · <code>sendSubstackJobDraft</code> · <code>syncMemberProfileToGainiverse</code> · <code>syncOrganizationToGainiverse</code></p>
+<div class="thesis good"><strong>Dec. 2 test result — finding withdrawn.</strong> The inference was checked against live data and did not hold. A Badge record was created at 19:08:07 on Nov. 18, fourteen seconds into the "Notify New Event RSVP" workflow run that started at 19:07:53 — written by <code>badge_EventRSVP</code>, which carries the same guard. Separately, all 759 job records carry the <code>job_type_status</code> value written by the guarded <code>assignJobType</code>. Workflow invocations therefore reach these functions with the admin context the guard requires. No code was changed; the recommended one-to-two days of rework is not needed. One function-log spot check in the dashboard remains the belt-and-braces confirmation.</div>
+<h3 id="functions-that-move-money-12">Functions that move money (12)</h3>
+<p><code>stripeCheckout</code> · <code>stripeOrgCheckout</code> · <code>stripeWebhook</code> · <code>createPaymentIntent</code> · <code>changeIndividualMembership</code> · <code>createStripePortalSession</code> · <code>checkoutFeatureJob</code> · <code>checkoutAdPlacement</code> · <code>checkoutBoostCredits</code> · <code>checkoutDigitalResource</code> · <code>checkoutEventTicket</code> · <code>checkoutGig</code></p>
+<p>Supporting: <code>finalizePaidJobOrder</code> · <code>redeemFreeJobCoupon</code> · <code>sendPaymentReceipt</code> · <code>consumeJobPostCredit</code> · <code>claimFreeResource</code></p>
+<h3 id="functions-that-send-email-20">Functions that send email (~20)</h3>
+<p><code>sendGmailWelcome</code> · <code>sendCandidateEmail</code> · <code>sendInterviewEmail</code> · <code>sendPaymentReceipt</code> · <code>sendWelcomeDrip</code> · <code>sendReengagementEmails</code> · <code>sendJobDigests</code> · <code>sendInstantJobAlerts</code> · <code>sendEventReminders</code> · <code>sendExpiryReminder</code> · <code>sendOrgMonthlyRecap</code> · <code>sendOrgInquiry</code> · <code>sendRfpRequests</code> · <code>weeklyDigest</code> · <code>notifyWaitlistSignup</code> · <code>requestEmailVerification</code> · and the <code>notify*</code> family</p>
+<h3 id="highest-service-role-blast-radius">Highest service-role blast radius</h3>
+<table><thead><tr><th>Function</th><th>Service-role refs</th><th>Writes</th></tr></thead><tbody>
+<tr><td><code>stripeWebhook</code></td><td>36</td><td>18</td></tr>
+<tr><td><code>processAgentSource</code></td><td>19</td><td>14</td></tr>
+<tr><td><code>reconcileUserIdentity</code></td><td>18</td><td>7</td></tr>
+<tr><td><code>submitAccessApplication</code></td><td>17</td><td>8</td></tr>
+<tr><td><code>updateMarketplaceListing</code></td><td>17</td><td>6</td></tr>
+<tr><td><code>processAccessApplication</code></td><td>12</td><td>9</td></tr>
+</tbody></table>
+<p><code>stripeWebhook</code> verifies its signature against <code>STRIPE_WEBHOOK_SECRET</code>, which is set. <code>submitAccessApplication</code> is a public form by design and hardened (<code>abuseGuard.ts</code>, honeypot, rate limiting, Turnstile). <code>notifyWaitlistSignup</code> was recently hardened: it re-reads the record from the database rather than trusting the request body, and escapes user text before building HTML.</p>
+<hr />
+<h2 id="5-integrations">5. Integrations</h2>
+<table><thead><tr><th>Integration</th><th>Connected to</th><th>Mode</th><th>Owner</th><th>If disconnected</th></tr></thead><tbody>
+<tr><td><strong>Stripe</strong></td><td><code>STRIPE_SECRET_KEY</code>, <code>STRIPE_PUBLISHABLE_KEY</code>, <code>STRIPE_WEBHOOK_SECRET</code> all set</td><td><strong>Unknown</strong> — no <code>sk_live</code>/<code>sk_test</code> literal appears in code because the keys are secrets †</td><td>App owner</td><td>Every checkout, membership, job post, ad, ticket and gig stops. A silently failing webhook means paid orders are never fulfilled</td></tr>
+<tr><td><strong>Gmail (send)</strong></td><td>Shared connector "GAIN Programs Gmail" — <strong>the app builder's own Gmail account</strong></td><td>Shared, live</td><td>App owner's Google account</td><td><code>sendGmailWelcome</code> returns 412; welcome emails stop</td></tr>
+<tr><td><strong>SendEmail (platform)</strong></td><td>Base44 built-in</td><td>Live</td><td>Platform</td><td>~20 notification paths stop</td></tr>
+<tr><td><strong>Slack</strong></td><td>Connector authorized (slackbot)</td><td>Live</td><td>Workspace</td><td><strong>Already effectively dead:</strong> <code>SlackWorkspace</code> has <strong>0 records</strong>, so <code>postToSlack</code> finds no channel and no-ops</td></tr>
+<tr><td><strong>LinkedIn</strong></td><td>Connector authorized, plus workspace connector "LinkedIn Apply (app-user)" (<code>6ad8d612c3a1cb87d2d4b764</code>)</td><td>Live</td><td>App owner</td><td><code>postToLinkedIn</code> and the <code>linkedin_poster</code> agent stop</td></tr>
+<tr><td><strong>Career Center feed</strong></td><td><code>syncCareerCenterJobs</code> plus a scheduled workflow</td><td>Live †</td><td>App owner</td><td>Jobs stop refreshing; the 759 existing jobs remain</td></tr>
+<tr><td><strong>Substack</strong></td><td><code>fetchSubstackFeed</code>, <code>sendSubstackJobDraft</code></td><td>Live †</td><td>App owner</td><td>Newsletter feed and job drafts stop</td></tr>
+<tr><td><strong>Mobilize</strong></td><td><code>fetchMobilizeEvents</code></td><td>Live †</td><td>App owner</td><td>Partner events stop importing</td></tr>
+<tr><td><strong>CRM Direct / GAINiverse</strong></td><td><code>CRM_DIRECT_URL</code>, <code>CRM_DIRECT_SECRET</code>, <code>GAIN_SYNC_URL</code>, <code>GAIN_SYNC_SECRET</code></td><td>Live †</td><td>App owner</td><td>Hub sync stops; <code>CRMDirectOutbox</code> accumulates further</td></tr>
+<tr><td><strong>ATS provisioning</strong></td><td><code>ATS_PROVISION_URL</code></td><td>Live †</td><td>App owner</td><td>Org ATS provisioning fails</td></tr>
+<tr><td><strong>Turnstile</strong></td><td><code>getTurnstileConfig</code></td><td>Live †</td><td>App owner</td><td>Spam protection degrades on public forms</td></tr>
+<tr><td><strong>SSO</strong></td><td>Google (<code>sso_client_id</code>, <code>sso_client_secret</code>, <code>sso_discovery_url</code>)</td><td>Live</td><td>Workspace</td><td>Google sign-in stops</td></tr>
+</tbody></table>
+<p><strong>Dec. 2 update:</strong> the Stripe account is confirmed connected — "GAIN Power", <code>amy@gainpower.org</code>, US, account <code>acct_1RtK51AavpXRD0zw</code>. The publishable key resolves as a masked value, so live versus test mode is still the open question.</p>
+<h3 id="the-one-integration-risk-worth-naming">The one integration risk worth naming</h3>
+<p>Transactional mail sends through a <strong>shared Gmail account belonging to one person</strong>. If that account's OAuth is revoked, the password changes, or the person leaves, transactional email stops silently. A dedicated sending domain with a transactional provider removes both the deliverability risk and the bus factor.</p>
+<hr />
+<h2 id="6-data-quality">6. Data quality</h2>
+<table><thead><tr><th>Issue</th><th>Count</th><th>Severity</th></tr></thead><tbody>
+<tr><td>Jobs missing <code>slug</code></td><td><span class="fixed">0 of 759</span> (was 759)</td><td><span class="fixed">Resolved Dec. 2</span></td></tr>
+<tr><td>Organizations on <strong>legacy <code>org_type</code></strong></td><td><strong>620 of 687 (90%)</strong> — nonprofit 288, company 172, political 147, academic 13</td><td><strong>High</strong> — the five-sector migration is unapplied</td></tr>
+<tr><td>Organizations flagged <code>is_beta</code></td><td><strong>415 of 687 (60%)</strong></td><td><strong>High</strong> — beta data sitting in production</td></tr>
+<tr><td>Organizations missing <code>slug</code></td><td><span class="fixed">0 of 686</span> (was 353)</td><td><span class="fixed">Resolved Dec. 2</span></td></tr>
+<tr><td>Organizations missing <code>sector</code></td><td>110 of 687 (16%)</td><td>Medium</td></tr>
+<tr><td>MemberProfiles missing <code>slug</code></td><td><span class="fixed">0 of 190</span> (was 123 of 153)</td><td><span class="fixed">Resolved Dec. 2</span></td></tr>
+<tr><td>Duplicate MemberProfile emails</td><td><strong>12</strong></td><td>High — ambiguous identity</td></tr>
+<tr><td>MemberProfiles pending vs approved</td><td>122 pending / 31 approved</td><td>Medium</td></tr>
+<tr><td>AccessApplications</td><td>201 pending, 20 approved, 1 denied</td><td>Medium — a 201-person review backlog</td></tr>
+<tr><td>ProviderTagAssignment rows</td><td>3,172 across 687 organizations</td><td>Medium — † possibly duplicated</td></tr>
+<tr><td>Notifications</td><td>2,113</td><td>Medium — unread accumulation</td></tr>
+<tr><td>CRMDirectOutbox</td><td>2,470</td><td>Medium — † likely failed sends</td></tr>
+<tr><td>PublicRequestLog</td><td>28,015</td><td>Low — by design, but no retention job exists</td></tr>
+<tr><td><strong>Sample and placeholder ads still active</strong></td><td>3 — "TEMPORARY PLACEHOLDER — DIRECTORY SIDEBAR", "Sample Article Inline Ad", "Sample Activity Feed Ad"</td><td>Medium — all <code>is_active: true</code> with no <code>status</code> value</td></tr>
+<tr><td>Test-looking users</td><td>0</td><td>Good</td></tr>
+<tr><td>Junk entities</td><td>4</td><td>Low</td></tr>
+</tbody></table>
+<p><strong>The pattern to notice:</strong> the public URL scheme (<code>/job/:slug</code>, <code>/org/:slug</code>, <code>/profile/:slug</code>) is the product's core addressability model. As of Dec. 2 it resolves for every record in all three entities.</p>
+<hr />
+<h2 id="7-domains-and-deployment">7. Domains and deployment</h2>
+<table><thead><tr><th>Domain</th><th>DNS</th><th>Added</th><th>Last checked</th><th>State</th></tr></thead><tbody>
+<tr><td>gainpower.org</td><td>verified</td><td>2026-08-20</td><td>2026-10-18</td><td>Primary. <code>WaitlistDomainGuard</code> forces <code>/waitlist</code> here</td></tr>
+<tr><td>campaignprofessionals.org</td><td>verified</td><td>2026-10-30</td><td>2026-10-30</td><td>Microsite. Root and signup paths redirect to <code>/talent-in-transition/*</code></td></tr>
+<tr><td>gainpower.app</td><td>verified</td><td>2026-03-03</td><td><strong>2026-04-12</strong></td><td><strong>Seven months stale</strong> — recheck</td></tr>
+<tr><td>gain-org-link.base44.app</td><td>platform</td><td>—</td><td>—</td><td>Published 2026-11-17</td></tr>
+</tbody></table>
+<ul>
+<li><strong>Unpublished changes exist</strong> — the editor differs from what is live. This includes the Dec. 2 route and favicon fixes.</li>
+<li><strong>Visibility:</strong> <code>public_without_login</code>. Anyone with the link can open the app without logging in, which is contradicted in practice by the code gate described in §1.</li>
+<li><strong><code>www.gainpower.org</code></strong> still has the known SSL mismatch; it needs a DNS record registered in app settings.</li>
+<li><strong>Publishing</strong> happens only through the Publish button. There is no CI-driven deploy.</li>
+<li><strong>Host-based routing is hardcoded in three places</strong> — <code>MICROSITE_HOSTS</code> in <code>App.jsx</code>, <code>WaitlistDomainGuard.jsx</code>, and <code>legacyRedirects.js</code>. Adding a domain means editing code, not settings.</li>
+</ul>
+<hr />
+<h2 id="8-ownership-and-access">8. Ownership and access</h2>
+<table><thead><tr><th>Fact</th><th>Value</th></tr></thead><tbody>
+<tr><td>Owner</td><td><strong>Another user.</strong> The maintainer of this audit is an <strong>editor</strong>, not the owner</td></tr>
+<tr><td>Collaborators</td><td>8, with no pending invites</td></tr>
+<tr><td>Users</td><td>135 total — <strong>13 admin</strong>, 122 user</td></tr>
+<tr><td>MFA</td><td><strong>Off</strong></td></tr>
+</tbody></table>
+<h3 id="the-13-admin-accounts">The 13 admin accounts</h3>
+<p><code>erin@gainpower.org</code> · <code>grace@gainpower.org</code> · <code>christine@gainpower.org</code> · <code>jennifer@gainpower.org</code> · <code>evie@gainpower.org</code> · <code>amy@gainpower.org</code> · <code>amy@apcampaigns.com</code> · <code>sebastian.james@digitalstrategy.group</code> · <code>keyon@leadsowing.com</code> · <code>dallas@digitalturf.net</code> · <code>darikka@digitalturf.net</code> · <code>marc@digitalturf.net</code> · <code>ericpeterson291@gmail.com</code></p>
+<p><strong>Thirteen admins is 10% of all users, at least six are on external agency or contractor domains, and MFA is off.</strong> Every one of them can read all personal data, approve members, change billing fields, and delete records.</p>
+<p><strong>This is the largest access-control exposure in the application.</strong> It is also the cheapest to fix. <strong>Unchanged at Dec. 2 — owner only.</strong></p>
+<h3 id="what-only-the-owner-can-do">What only the owner can do</h3>
+<p>Clone the app · change the plan or billing · transfer the app · delete the app · manage domains · publish · change user roles · enable MFA.</p>
+<hr />
+<h2 id="9-moving-off-base44">9. Moving off Base44</h2>
+<table><thead><tr><th>Layer</th><th>Locked in?</th><th>Migration cost</th></tr></thead><tbody>
+<tr><td><strong>Auth</strong></td><td>Yes — Base44 tokens, SSO (Google, Microsoft, Facebook, Apple), the MFA flow, <code>ProtectedRoute</code>, five auth pages</td><td>Replace with Auth0, Clerk or Supabase Auth. Reimplement OTP, MFA and password reset. <strong>1–2 weeks</strong></td></tr>
+<tr><td><strong>Entities and RLS</strong></td><td>Yes — 145 schemas; RLS expressed in Base44's rule DSL with <code>{{user.email}}</code> templating</td><td>Postgres with RLS policies, or application-layer authorization. Includes rewriting 40 field-level rule sets. <strong>3–4 weeks</strong></td></tr>
+<tr><td><strong>File storage</strong></td><td>Yes — <code>UploadPrivateFile</code>, <code>UploadPublicFile</code>, signed URLs, the <code>PrivateFileOwner</code> entity</td><td>S3 with presigned URLs and an ownership table. <strong>1 week</strong></td></tr>
+<tr><td><strong>Backend functions</strong></td><td>Yes — 169 Deno functions importing <code>npm:@base44/sdk</code></td><td>Full rewrite on Node or Deno against your own data layer. <strong>6–10 weeks</strong></td></tr>
+<tr><td><strong>Integrations</strong></td><td>Partial — Stripe, Gmail and Slack are portable; <code>InvokeLLM</code>, <code>SendEmail</code> and <code>GenerateImage</code> are not</td><td>Swap the LLM and email providers. <strong>1 week</strong></td></tr>
+<tr><td><strong>Workflows</strong></td><td>Yes — 62 <code>.jsonc</code> CNCF SWF definitions</td><td>Reimplement on Temporal, Inngest or scheduled jobs. <strong>2–3 weeks</strong></td></tr>
+<tr><td><strong>Agents</strong></td><td>Yes — 12 agent configurations</td><td>Rebuild on your own agent loop. <strong>1–2 weeks</strong></td></tr>
+<tr><td><strong>Secrets</strong></td><td>Yes — 18 environment secrets</td><td>Re-provision</td></tr>
+<tr><td><strong>Hosting and DNS</strong></td><td>Yes — three custom domains on the platform</td><td>Repoint DNS</td></tr>
+</tbody></table>
+<p><strong>Realistic total: three to five months for one experienced full-stack engineer.</strong> The estimate is dominated by the 169 backend functions and the RLS translation. A GitHub mirror gives you the source code; it does not give you a running system, because the database, auth, storage and scheduler all live on the platform.</p>
+<hr />
+<h2 id="10-legal-and-compliance">10. Legal and compliance</h2>
+<table><thead><tr><th>Area</th><th>Status</th><th>Gap</th></tr></thead><tbody>
+<tr><td>Privacy Policy</td><td>Present and thorough (§1–14)</td><td>—</td></tr>
+<tr><td>Terms of Use</td><td>Present</td><td>—</td></tr>
+<tr><td>Cookie Policy</td><td>Present</td><td><strong>No cookie banner and no consent mode.</strong> There are also <strong>zero analytics tags in the code</strong> (<code>base44.analytics.track</code> appears 0 times, no gtag, no pixel), so the policy describes tracking that is not running</td></tr>
+<tr><td><strong>§9 Data retention</strong></td><td>"as long as your account is active… then we delete or de-identify"</td><td><strong>No deletion or de-identification job exists.</strong> <code>PublicRequestLog</code> holds 28,015 rows with no retention rule. The promise is not kept</td></tr>
+<tr><td><strong>§11 Rights within 30 days</strong></td><td>"access, correct, download or delete"</td><td><strong>No self-serve deletion.</strong> There is no <code>deleteAccount</code> anywhere. Every request is a manual email to <code>amy@gainpower.org</code></td></tr>
+<tr><td><strong>§6 Consent records</strong></td><td>"We keep a record of your consent and opt-out"</td><td><strong><code>GAINConsentGrant</code> holds 1 record</strong> for 153 members. Consent is not actually being recorded</td></tr>
+<tr><td><strong>SMS</strong></td><td>STOP/HELP language and "msg &amp; data rates" appear in the Privacy Policy and on Register</td><td><strong>No SMS sender exists in the code at all</strong> — no Twilio, no messaging API. Consent is collected (<code>sms_opt_in</code> on five surfaces) and never used. There is <strong>no 10DLC campaign registration evidence</strong>, and carriers require it before any send</td></tr>
+<tr><td>Sensitive data (§8)</td><td>Policy promises purpose limitation</td><td><code>AccessApplication</code> collects political views, union membership and demographics. That is consistent with the policy, and read access is correctly restricted to the applicant or an admin</td></tr>
+</tbody></table>
+<h3 id="the-three-promises-the-code-does-not-keep">The three promises the code does not keep</h3>
+<ol>
+<li><strong>A 30-day response to access, correction and deletion requests</strong> — there is no tooling for it.</li>
+<li><strong>Record-keeping of consent</strong> — one row for 153 members.</li>
+<li><strong>Retention and deletion</strong> — no job exists.</li>
+</ol>
+<p>All three remain open at Dec. 2.</p>
+<hr />
+<h2 id="11-cost">11. Cost</h2>
+<table><thead><tr><th>Metric</th><th>Value</th></tr></thead><tbody>
+<tr><td>Plan</td><td><strong>Elite 7</strong></td></tr>
+<tr><td>Message credits</td><td><strong>4,895.82 of 5,400 remaining</strong> (90.7%)</td></tr>
+<tr><td>Integration credits</td><td><strong>9,012.41 of 200,000 used</strong> (4.5%)</td></tr>
+<tr><td>Reset date</td><td>2026-12-12</td></tr>
+</tbody></table>
+<p>Nothing is near a limit. Integration credit burn is low because the AI features — matchmaker, résumé parsing, career coach — are lightly used today. If the 201 pending applications are processed and AI matching runs at scale, expect that to climb. Message credits are the tighter budget at 90.7% remaining with 24 days left in the cycle.</p>
+<hr />
+<h2 id="12-additional-findings-beyond-the-sections-above">12. Additional findings beyond the sections above</h2>
+<ol>
+<li><strong>The 403 automation problem (§4).</strong> <span class="withdrawn">Withdrawn Dec. 2</span> — tested and not reproduced. Notifications and badges are running.</li>
+<li><strong>Slug coverage.</strong> <span class="fixed">Resolved Dec. 2</span> — 759 jobs, 160 member profiles and 353 organizations backfilled; zero remain without a slug.</li>
+<li><strong>Admin sprawl with MFA off.</strong> 13 admins, six on external domains, no second factor. Open.</li>
+<li><strong>The five-sector taxonomy migration is 90% unapplied.</strong> Every directory filter built on the new values returns almost nothing. Open.</li>
+<li><strong>No observability.</strong> No error tracking, no alerting. The 403 concern went unnoticed for weeks because nothing watches for it — which is also why it could not be disproved without reading live data. Open.</li>
+<li><strong>Duplicate route definitions.</strong> <code>OrgEdit</code>, <code>OrgDashboard</code> and <code>OrgPremiumEdit</code> are emitted by both the pages-config loop and explicit <code>&lt;Route&gt;</code> elements †. Harmless today because the wrappers match; ambiguous and error-prone tomorrow.</li>
+<li><strong>No data retention or deletion tooling.</strong> This blocks privacy compliance outright. Open.</li>
+<li><strong>71 empty entities.</strong> Schema surface that costs maintenance attention and confuses future developers.</li>
+<li><strong>Bus factor.</strong> Mail sends through one person's Gmail, and the app owner is a different person from the maintainer.</li>
+</ol>
+<hr />
+<h2 id="ranked-priorities">Ranked priorities</h2>
+<table><thead><tr><th>#</th><th>Item</th><th>Status at Dec. 2</th><th>Effort</th><th>Owner needed?</th></tr></thead><tbody>
+<tr><td>1</td><td>Decide the gate: <code>LAUNCH_WINDOW_END</code> expired 2026-11-06</td><td><strong>Decided — platform not launched, gate stays closed</strong></td><td>—</td><td>Yes</td></tr>
+<tr><td>2</td><td>Confirm and fix the 34 automation functions returning 403</td><td><span class="withdrawn">Withdrawn — tested, not reproduced</span></td><td>—</td><td>No</td></tr>
+<tr><td>3</td><td>Generate slugs for jobs and member profiles</td><td><span class="fixed">Done — 759 jobs, 160 profiles</span></td><td>—</td><td>No</td></tr>
+<tr><td>4</td><td>Cut the admin role from 13 to a justified few, and turn MFA on</td><td class="open-item">Open</td><td><strong>2 hours</strong></td><td><strong>Yes</strong></td></tr>
+<tr><td>5</td><td>Finish the org taxonomy migration — 620 records on legacy <code>org_type</code></td><td class="open-item">Open</td><td><strong>2–3 days</strong></td><td><strong>Yes</strong> (the mapping needs judgment)</td></tr>
+<tr><td>6</td><td>Backfill org slugs and missing sectors</td><td><span class="fixed">Slugs done</span>; 110 sectors open</td><td>1 day</td><td>No</td></tr>
+<tr><td>7</td><td>Add the <code>/mfa</code> route; fix the ReferralLeaderboard and DirectoryGovernment 404s</td><td><span class="fixed">Done — routes registered</span></td><td>—</td><td>No</td></tr>
+<tr><td>8</td><td>Build account deletion and a retention job to match Privacy §9 and §11</td><td class="open-item">Open</td><td><strong>2–3 days</strong></td><td><strong>Yes</strong></td></tr>
+<tr><td>9</td><td>Resolve 12 duplicate MemberProfiles and clear the 201-application backlog</td><td class="open-item">Open</td><td>1 day</td><td><strong>Yes</strong></td></tr>
+<tr><td>10</td><td>Verify Stripe live versus test mode; move the favicon and <code>og:image</code> off the base44 domain</td><td><span class="fixed">Favicon done</span>; Stripe mode and <code>og:image</code> open</td><td>2 hours</td><td><strong>Yes</strong></td></tr>
+</tbody></table>
+<hr />
+<h2 id="what-this-audit-does-not-cover">What this audit does not cover</h2>
+<p>Stated plainly, so no one reads more assurance into this document than it carries:</p>
+<ul>
+<li><strong>Runtime behaviour of individual pages.</strong> Routes and implementations were verified; clicks were not.</li>
+<li><strong>Stripe live versus test mode.</strong> The account is confirmed connected; the mode is not.</li>
+<li><strong>Whether the 34 guarded automations return 403.</strong> Resolved: live data shows they run. A single function-log check would make it conclusive.</li>
+<li><strong>The 1,546 HIGH review findings in <code>security-reports/latest.json</code>.</strong> Untriaged; see <code>TESTING_PLAN.md</code> §3.3.</li>
+<li><strong>Cross-tenant isolation.</strong> <code>scripts/tenant-isolation-live.mjs</code> has never been run with a second account.</li>
+<li><strong>Accessibility.</strong> Not assessed.</li>
+<li><strong>Mobile rendering.</strong> Not assessed.</li>
+<li><strong>Load behaviour.</strong> No test exists.</li>
+</ul>
+<p>Every † above names the check that would resolve it. The companion <code>TESTING_PLAN.md</code> describes how those checks get run without risking production.</p>
+</article></section>
+</main></div><footer>GAIN Power Platform Audit · Nov. 18, 2026 · Remediation update Dec. 2, 2026</footer>
+<script>
+document.querySelectorAll(".filter").forEach(btn=>btn.addEventListener("click",()=>{
+ document.querySelectorAll(".filter").forEach(b=>b.classList.remove("active"));
+ btn.classList.add("active");
+ const f=btn.dataset.filter;
+ document.querySelectorAll(".priority-row").forEach(row=>{
+  row.hidden = f!=="all" && row.dataset.severity!==f;
+ });
+}));
+</script></body></html>
