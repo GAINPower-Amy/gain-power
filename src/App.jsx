@@ -21,6 +21,7 @@ import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
 import ForgotPassword from '@/pages/ForgotPassword';
 import ResetPassword from '@/pages/ResetPassword';
+import Mfa from '@/pages/Mfa';
 import Register from '@/pages/Register';
 import RegionGate from '@/pages/RegionGate';
 import Landing from '@/pages/Landing';
@@ -61,6 +62,7 @@ import AdminMembers from './pages/AdminMembers';
 import AdminOrgs from './pages/AdminOrgs';
 import AdminOrgEnricher from './pages/AdminOrgEnricher';
 import Referral from './pages/Referral';
+import ReferralLeaderboard from './pages/ReferralLeaderboard';
 import AdminJobProducts from './pages/AdminJobProducts';
 import CheckoutPage from './pages/CheckoutPage';
 import CheckoutSuccess from './pages/CheckoutSuccess';
@@ -446,6 +448,7 @@ const AuthenticatedApp = () => {
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/ForgotPassword" element={<ForgotPassword />} />
       <Route path="/reset-password" element={<ResetPassword />} />
+      <Route path="/mfa" element={<Mfa />} />
       <Route path="/ResetPassword" element={<ResetPassword />} />
 
       {/* Public routes — accessible without authentication */}
@@ -745,6 +748,11 @@ const AuthenticatedApp = () => {
         <Route path="/Referral" element={
           <LayoutWrapper currentPageName="Referral">
             <Referral />
+          </LayoutWrapper>
+        } />
+        <Route path="/ReferralLeaderboard" element={
+          <LayoutWrapper currentPageName="ReferralLeaderboard">
+            <ReferralLeaderboard />
           </LayoutWrapper>
         } />
         <Route path="/AdminJobProducts" element={
