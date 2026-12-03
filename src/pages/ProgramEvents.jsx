@@ -191,6 +191,7 @@ export default function ProgramEvents() {
                     key={ev.id}
                     event={ev}
                     hostOrg={ev.org_id ? orgById[ev.org_id] : undefined}
+                    hideMeta
                   />
                 ))}
               </div>

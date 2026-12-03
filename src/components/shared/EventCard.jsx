@@ -23,7 +23,7 @@ const LOCATION_ICONS = {
   hybrid: Building2,
 };
 
-export default function EventCard({ event, hostOrg, showHost = true }) {
+export default function EventCard({ event, hostOrg, showHost = true, hideMeta = false }) {
   const navigate = useNavigate();
   const LocationIcon = LOCATION_ICONS[event.event_type] || MapPin;
   const startDate = event.start_time ? moment(event.start_time) : null;
@@ -130,6 +130,7 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
               </button>
             </div>
           )}
+          {!hideMeta && (
           <div className="flex items-center gap-3 mt-2 flex-wrap">
             {startDate && (
               <span className="flex items-center gap-1 text-[10px] text-black/40">
@@ -148,6 +149,7 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
               <span className="text-[10px] text-black/40">{event.location}</span>
             )}
           </div>
+          )}
         </div>
         <div className="flex flex-row sm:flex-col items-center sm:items-end justify-between gap-2 p-3 shrink-0 border-t sm:border-t-0 sm:border-l border-black/5">
           <SaveButton
