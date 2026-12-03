@@ -32,10 +32,21 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
   const [existingRsvp, setExistingRsvp] = useState(null);
 
   const host = hostOrg || (event.org_name ? { org_name: event.org_name } : GAIN_POWER_HOST);
+  // The "Hosted by" link goes to the host's own website. The flagship series
+  // hosts use the short addresses people recognize; other orgs fall back to
+  // the website on their profile, then their internal org page.
+  const hostWebsite = (() => {
+    const name = (host.org_name || "").toLowerCase();
+    if (name.includes("arena")) return "https://arena.run/";
+    if (name.includes("democratic national") || name.includes("dnc")) return "https://dnc.run/";
+    if (name.includes("gain power") || name.includes("gainpower")) return "https://gainpower.org/";
+    return safeUrl(host.website) || null;
+  })();
   const goHost = (e) => {
     e.preventDefault();
     e.stopPropagation();
-    if (host.slug) navigate(`/org/${host.slug}`);
+    if (hostWebsite) window.open(hostWebsite, "_blank", "noopener,noreferrer");
+    else if (host.slug) navigate(`/org/${host.slug}`);
   };
 
   const eventLink = `/event/${event.slug || event.id}`;
@@ -113,7 +124,7 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
               <button
                 type="button"
                 onClick={goHost}
-                className={`text-xs text-black/50 hover:text-black hover:underline underline-offset-2 truncate ${host.slug ? "cursor-pointer" : "cursor-default"}`}
+                className={`text-xs text-black/50 hover:text-black hover:underline underline-offset-2 truncate ${hostWebsite || host.slug ? "cursor-pointer" : "cursor-default"}`}
               >
                 Hosted by {host.org_name}
               </button>
