@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { MapPin, Clock, Video, Building2, CheckCircle } from "lucide-react";
+import { MapPin, Clock, Video, Building2, CheckCircle, Play } from "lucide-react";
 import SaveButton from "./SaveButton";
 import TimeZoneLabel from "./TimeZoneLabel";
 import { Badge } from "@/components/ui/badge";
@@ -39,6 +39,9 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
   };
 
   const eventLink = `/event/${event.slug || event.id}`;
+  // A finished event points at its recording instead of a registration form.
+  const isPast = !!event.start_time && new Date(event.end_time || event.start_time) < new Date();
+  const recordingLink = isPast ? safeUrl(event.recording_video_url) : null;
 
   useEffect(() => {
     let active = true;
@@ -149,7 +152,15 @@ export default function EventCard({ event, hostOrg, showHost = true }) {
               Featured
             </span>
           )}
-          {event.registration_url ? (
+          {recordingLink ? (
+            <button
+              onClick={(e) => { e.preventDefault(); e.stopPropagation(); window.open(recordingLink, "_blank", "noopener,noreferrer"); }}
+              className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black bg-black text-white hover:bg-black/80 transition-all"
+            >
+              <Play className="w-3 h-3" />
+              Watch recording
+            </button>
+          ) : event.registration_url ? (
             <button
               onClick={(e) => { e.preventDefault(); e.stopPropagation(); const dest = safeUrl(event.registration_url); if (dest) window.open(dest, "_blank", "noopener,noreferrer"); }}
               className="flex items-center gap-1 text-[10px] font-semibold px-2.5 py-1 rounded-full border border-black/40 text-black hover:bg-black hover:text-white bg-white transition-all"
