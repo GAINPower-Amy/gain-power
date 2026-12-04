@@ -124,6 +124,7 @@ import DemocracyActivistsNews from './pages/DemocracyActivistsNews';
 import GettingStarted from './pages/GettingStarted';
 import TalentTransition from "./pages/TalentTransition";
 import TalentTransitionRegister from "./pages/TalentTransitionRegister";
+import TalentTransitionCareerFair from "./pages/TalentTransitionCareerFair";
 import SponsorTheSeries from "./pages/SponsorTheSeries";
 import DonateToTheSeries from "./pages/DonateToTheSeries";
 import TalentTransitionSubmit from "./pages/TalentTransitionSubmit";
@@ -463,6 +464,8 @@ const AuthenticatedApp = () => {
       <Route path="/talent-in-transition/donate" element={<DonateToTheSeries />} />
       {/* Public intake for partner organizations, resources, and events. */}
       <Route path="/talent-in-transition/submit" element={<TalentTransitionSubmit />} />
+      {/* Jobs, Advice & Coaching Fair (Dec. 7 & 16, 2026) for employers, coaches, and advisors. */}
+      <Route path="/talent-in-transition/career-fair" element={<TalentTransitionCareerFair />} />
       <Route path="/talent-in-transition/:section" element={<TalentTransition />} />
       <Route path="/TalentTransition" element={<Navigate to="/talent-in-transition" replace />} />
       <Route path="/AdminTalentTransition" element={<AdminOnly><LayoutWrapper currentPageName="AdminTalentTransition"><AdminTalentTransition /></LayoutWrapper></AdminOnly>} />
