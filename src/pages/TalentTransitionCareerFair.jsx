@@ -72,7 +72,14 @@ function RegisterButton({ children, variant = "pink" }) {
 }
 
 export default function TalentTransitionCareerFair() {
-  useEffect(() => { window.scrollTo(0, 0); }, []);
+  // Links from the email land on #register: jump to the form once the page has rendered.
+  useEffect(() => {
+    if (window.location.hash === "#register") {
+      const t = setTimeout(() => document.getElementById("register")?.scrollIntoView({ block: "start" }), 150);
+      return () => clearTimeout(t);
+    }
+    window.scrollTo(0, 0);
+  }, []);
   return (
     <>
       <PageMeta
