@@ -27,6 +27,7 @@ const NAV = [
   ["careers", "Careers", CAREER_CENTER_URL],
   ["rootscamp", "RootsCamp", ROOTSCAMP_URL],
   ["events", "Events"],
+  ["career-fair", "Career fair"],
   ["partners", "Partner programs"],
 ];
 
