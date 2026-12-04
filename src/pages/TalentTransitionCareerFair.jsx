@@ -13,6 +13,7 @@ const REGISTER_URL = "https://airtable.com/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/f
 const REGISTER_EMBED_URL = "https://airtable.com/embed/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
 const POST_JOBS_URL = "https://careercenter.gainpower.org/employer/login/?goto=%2Femployer%2Fpost%2F";
 const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
+const JOB_SEEKER_URL_DEC16 = "https://app.brazenconnect.com/events/QlKmW";
 const SURVEY_URL = "https://survey.gainpower.org/";
 const SPONSOR_SIGNUP_URL = "https://gainplan.org/sponsor";
 const CONTACT_EMAIL = "events@gainpower.org";
@@ -252,7 +253,10 @@ export default function TalentTransitionCareerFair() {
           <section className="cf-box cf-box-lime">
             <h3>Know someone looking?</h3>
             <p>Your midterm staff, interns, and volunteers who are figuring out what's next can join the fair for free. Please send them the job seeker sign-up.</p>
-            <ExternalButton href={JOB_SEEKER_URL} variant="black">Job seekers: sign up here</ExternalButton>
+            <div className="cf-actions" style={{ marginTop: 0 }}>
+              <ExternalButton href={JOB_SEEKER_URL} variant="black">Job seekers: Dec. 7</ExternalButton>
+              <ExternalButton href={JOB_SEEKER_URL_DEC16} variant="black">Job seekers: Dec. 16</ExternalButton>
+            </div>
           </section>
           <section className="cf-box cf-box-dark">
             <p className="cf-kicker cf-c-mint">Two minutes, big help</p>
