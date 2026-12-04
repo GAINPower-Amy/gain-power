@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Monitor, CheckCircle2 } 
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell, { SPONSOR_PAGE, DONATE_PAGE, PROGRAM_URL } from "@/components/talent/TalentTransitionShell";
 import { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
+import { SERIES_BLURB } from "@/lib/postElectionSeries";
 import "./TalentTransitionCareerFair.css";
 
 // Jobs, Advice & Coaching Fair (Dec. 7 and Dec. 16, 2026) for employers, career
@@ -125,12 +126,7 @@ export default function TalentTransitionCareerFair() {
           <p className="tt-eyebrow">In partnership with the DNC &amp; Arena</p>
           <h2>2026 Post-Election Programs for Campaign Professionals</h2>
           <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="cf-partner-logos" />
-          <p>
-            This fair is part of a free, collaborative post-election talent program from GAIN Power, the Democratic
-            National Committee, and Arena. Together we're running a 14-part series of skill-building workshops,
-            job-search support, résumé and LinkedIn sessions, and networking that connects 2026 campaign staff with
-            what comes next. Our first three virtual events each drew 300+ attendees.
-          </p>
+          <p>The Jobs, Advice &amp; Coaching Fair is part of CampaignProfessionals.org. {SERIES_BLURB} Our first three virtual events each drew 300+ attendees.</p>
           <p><strong>For employers, this is the talent pool.</strong> Hire from it at the fair, speak at a session, or sponsor the series.</p>
           <div className="cf-actions">
             <Link className="cf-btn cf-btn-blue" to={PROGRAM_URL}>See the full series <ArrowRight size={16} /></Link>
