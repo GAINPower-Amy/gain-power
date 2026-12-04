@@ -1,12 +1,20 @@
 {
-  "generated_at": "2026-11-24T01:41:46.191Z",
+  "generated_at": "2026-12-04T22:54:05.963Z",
   "mode": "changed",
-  "scanned_files": 0,
+  "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 1,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/pages/TalentTransition.jsx",
+      "line": 107,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    }
+  ]
 }
