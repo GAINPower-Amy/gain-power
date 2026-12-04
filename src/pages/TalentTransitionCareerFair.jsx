@@ -222,7 +222,14 @@ export default function TalentTransitionCareerFair() {
             registration form. Your time helps the next generation find its footing, and it puts your organization in
             front of the people who will staff the next campaigns.
           </p>
-          <div className="cf-actions"><RegisterButton variant="lime">Offer your time</RegisterButton></div>
+          <p>
+            Want to advise year-round, not only at the fair? GAIN Power members can sign up for our advisor directory
+            to take informational interviews, offer coaching, or lead trainings throughout the year.
+          </p>
+          <div className="cf-actions">
+            <RegisterButton variant="lime">Offer your time</RegisterButton>
+            <Link className="cf-btn cf-btn-cyan" to="/BecomeAdvisor">Sign up to be an advisor <ArrowRight size={16} /></Link>
+          </div>
         </section>
 
         <div className="cf-two">
