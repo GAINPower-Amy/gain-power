@@ -8,6 +8,8 @@ import "./TalentTransitionCareerFair.css";
 // Jobs, Advice & Coaching Fair (Dec. 7 and Dec. 16, 2026) for employers, career
 // coaches, and advisors. Lives inside the campaignprofessionals.org microsite.
 const REGISTER_URL = "https://airtable.com/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
+// The same Airtable form, embedded so registrants stay on the microsite.
+const REGISTER_EMBED_URL = "https://airtable.com/embed/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
 const POST_JOBS_URL = "https://careercenter.gainpower.org/employer/login/?goto=%2Femployer%2Fpost%2F";
 const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
 const SURVEY_URL = "https://survey.gainpower.org/";
@@ -55,6 +57,20 @@ function ExternalButton({ href, children, variant = "lime" }) {
   );
 }
 
+// Scrolls to the embedded registration form on this page.
+function RegisterButton({ children, variant = "pink" }) {
+  const go = (e) => {
+    e.preventDefault();
+    document.getElementById("register")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
+  return (
+    <a className={`cf-btn cf-btn-${variant}`} href="#register" onClick={go}>
+      {children}
+      <ArrowRight size={16} />
+    </a>
+  );
+}
+
 export default function TalentTransitionCareerFair() {
   useEffect(() => { window.scrollTo(0, 0); }, []);
   return (
@@ -75,9 +91,9 @@ export default function TalentTransitionCareerFair() {
             </h1>
             <p className="cf-hero-sub">For employers, career coaches, and advisors</p>
             <div className="cf-actions">
-              <ExternalButton href={REGISTER_URL} variant="pink">Reserve a booth</ExternalButton>
+              <RegisterButton variant="pink">Reserve a booth</RegisterButton>
               <ExternalButton href={POST_JOBS_URL} variant="cyan">Post your jobs</ExternalButton>
-              <ExternalButton href={REGISTER_URL} variant="lime">Offer an hour</ExternalButton>
+              <RegisterButton variant="lime">Offer an hour</RegisterButton>
             </div>
           </div>
         </section>
@@ -108,11 +124,32 @@ export default function TalentTransitionCareerFair() {
               <div><dt><Monitor size={18} /> Format</dt><dd>Virtual, so you can take part from your desk and reach candidates across the country</dd></div>
             </dl>
             <div className="cf-actions">
-              <ExternalButton href={REGISTER_URL} variant="pink">Register your organization</ExternalButton>
+              <RegisterButton variant="pink">Register your organization</RegisterButton>
               <ExternalButton href={POST_JOBS_URL} variant="cyan">Post your jobs</ExternalButton>
             </div>
             <p className="cf-fine">Employers, career coaches, and advisors all register through the same form.</p>
           </div>
+        </section>
+
+        <section id="register" className="cf-register">
+          <div className="tt-section-heading"><div><p className="tt-eyebrow">Employers, coaches &amp; advisors</p><h2>Register for the fair</h2></div></div>
+          <p className="cf-register-lead">
+            Choose your date or dates, your booth type, and what you'll do in your booth. Not sure about a date?
+            Pick what you can commit to now and come back to edit later.
+          </p>
+          <div className="cf-register-frame">
+            <iframe
+              src={REGISTER_EMBED_URL}
+              title="Jobs, Advice & Coaching Fair registration form"
+              loading="lazy"
+              frameBorder="0"
+            />
+          </div>
+          <p className="tt-small">
+            Form not loading?{" "}
+            <a href={REGISTER_URL} target="_blank" rel="noopener noreferrer">Open it in a new tab</a>. Questions:{" "}
+            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+          </p>
         </section>
 
         <section className="tt-section">
@@ -135,7 +172,7 @@ export default function TalentTransitionCareerFair() {
             {ACTIVITIES.map((a, i) => <span key={a} className={`cf-chip cf-chip-${i}`}>{a}</span>)}
           </div>
           <div className="cf-actions cf-gap">
-            <ExternalButton href={REGISTER_URL} variant="pink">Choose your booth</ExternalButton>
+            <RegisterButton variant="pink">Choose your booth</RegisterButton>
           </div>
         </section>
 
@@ -178,7 +215,7 @@ export default function TalentTransitionCareerFair() {
             registration form. Your time helps the next generation find its footing, and it puts your organization in
             front of the people who will staff the next campaigns.
           </p>
-          <div className="cf-actions"><ExternalButton href={REGISTER_URL} variant="lime">Offer your time</ExternalButton></div>
+          <div className="cf-actions"><RegisterButton variant="lime">Offer your time</RegisterButton></div>
         </section>
 
         <div className="cf-two">
