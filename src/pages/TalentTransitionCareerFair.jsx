@@ -2,7 +2,8 @@ import React, { useEffect } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Monitor, CheckCircle2 } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
-import TalentTransitionShell, { SPONSOR_PAGE, DONATE_PAGE, TT_ROOT } from "@/components/talent/TalentTransitionShell";
+import TalentTransitionShell, { SPONSOR_PAGE, DONATE_PAGE, PROGRAM_URL } from "@/components/talent/TalentTransitionShell";
+import { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 import "./TalentTransitionCareerFair.css";
 
 // Jobs, Advice & Coaching Fair (Dec. 7 and Dec. 16, 2026) for employers, career
@@ -43,7 +44,6 @@ const STATS = [
 ];
 
 const BEYOND = [
-  ["Talent in Transition", "A free, multi-month program with the DNC and Arena: career workshops, job-search support, and networking. Our first three virtual events each drew 300+ attendees.", TT_ROOT, false],
   ["RootsCamp", "The movement's 20-year unconference, with debriefs that capture this cycle's lessons and build relationships for 2028.", "https://rootscamp.app/", true],
   ["Democracy.University", "Nonpartisan manuals, short lessons, live training, and educational videos through Global GAIN, a 501(c)(3).", "https://democracy.university/", true],
   ["LaborUnions.org", "Our newest project linking our political community with organized labor, starting with union jobs from nationals to locals.", "https://laborunions.org/", true],
@@ -119,6 +119,23 @@ export default function TalentTransitionCareerFair() {
             <strong>Wednesday, December 16</strong>, is where progressive employers, career coaches, and advisors meet
             them, whether you're hiring now, hiring later, or just have advice to share.
           </p>
+        </section>
+
+        <section className="cf-partner">
+          <p className="tt-eyebrow">In partnership with the DNC &amp; Arena</p>
+          <h2>2026 Post-Election Programs for Campaign Professionals</h2>
+          <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="cf-partner-logos" />
+          <p>
+            This fair is part of a free, collaborative post-election talent program from GAIN Power, the Democratic
+            National Committee, and Arena. Together we're running a 14-part series of skill-building workshops,
+            job-search support, résumé and LinkedIn sessions, and networking that connects 2026 campaign staff with
+            what comes next. Our first three virtual events each drew 300+ attendees.
+          </p>
+          <p><strong>For employers, this is the talent pool.</strong> Hire from it at the fair, speak at a session, or sponsor the series.</p>
+          <div className="cf-actions">
+            <Link className="cf-btn cf-btn-blue" to={PROGRAM_URL}>See the full series <ArrowRight size={16} /></Link>
+            <Link className="cf-btn cf-btn-cyan" to={SPONSOR_PAGE}>Sponsor the series <ArrowRight size={16} /></Link>
+          </div>
         </section>
 
         <section className="cf-details">
