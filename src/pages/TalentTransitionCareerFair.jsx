@@ -15,7 +15,7 @@ const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
 const SURVEY_URL = "https://survey.gainpower.org/";
 const SPONSOR_SIGNUP_URL = "https://gainplan.org/sponsor";
 const CONTACT_EMAIL = "events@gainpower.org";
-const SHARE_IMAGE = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/ab5018898a7e0cf2ff8080bf50da618e_generated_image.png";
+const SHARE_IMAGE = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/2a65368e2bc371746d1ce197b4742e47_generated_image.png";
 const HERO_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/e41ab6d95_lu-email-header-bg-v2.jpg";
 const STRIP_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/d363c99b0_lu-email-strip-top.jpg";
 
@@ -87,7 +87,7 @@ export default function TalentTransitionCareerFair() {
         title="Jobs, Advice & Coaching Fair · Dec. 7 & 16"
         description="GAIN Power's virtual Jobs, Advice & Coaching Fair on December 7 and December 16, 2026. Employers, career coaches, and advisors: meet the talent behind the midterms."
         image={SHARE_IMAGE}
-        imageAlt="Jobs, Advice & Coaching Fair, Dec. 7 & Dec. 16: hire the talent behind the midterms"
+        imageAlt="GAIN Power in partnership with Arena and the DNC: Jobs, Advice & Coaching Fair, Dec. 7 & Dec. 16"
       />
       <TalentTransitionShell activeSection="career-fair" footerTitle="Jobs, Advice & Coaching Fair">
         <section className="cf-hero">
