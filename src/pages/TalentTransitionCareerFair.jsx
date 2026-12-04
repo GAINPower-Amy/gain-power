@@ -3,7 +3,6 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowUpRight, CalendarDays, Clock, Monitor, CheckCircle2 } from "lucide-react";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell, { SPONSOR_PAGE, DONATE_PAGE, PROGRAM_URL } from "@/components/talent/TalentTransitionShell";
-import { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 import { SERIES_BLURB } from "@/lib/postElectionSeries";
 import "./TalentTransitionCareerFair.css";
 
@@ -19,6 +18,7 @@ const SPONSOR_SIGNUP_URL = "https://gainplan.org/sponsor";
 const CONTACT_EMAIL = "events@gainpower.org";
 const SHARE_IMAGE = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/2a65368e2bc371746d1ce197b4742e47_generated_image.png";
 const HERO_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/e41ab6d95_lu-email-header-bg-v2.jpg";
+const PARTNER_BANNER = "https://media.base44.com/images/public/698df6f8e4033c78a98bc691/3e460cc05b972ffc3aa72e33c6175af1_gain-power-arena-dnc-partnership.png";
 const STRIP_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/d363c99b0_lu-email-strip-top.jpg";
 
 const BOOTHS = [
@@ -125,7 +125,7 @@ export default function TalentTransitionCareerFair() {
         <section className="cf-partner">
           <p className="tt-eyebrow">In partnership with the DNC &amp; Arena</p>
           <h2>2026 Post-Election Programs for Campaign Professionals</h2>
-          <img src={PARTNER_LOGOS} alt="In partnership: the Democratic National Committee, Arena, and GAIN Power" className="cf-partner-logos" />
+          <img src={PARTNER_BANNER} alt="DNC | Arena | GAIN Power" className="cf-partner-logos" />
           <p>The Jobs, Advice &amp; Coaching Fair is part of CampaignProfessionals.org. {SERIES_BLURB} Our first three virtual events each drew 300+ attendees.</p>
           <p><strong>For employers, this is the talent pool.</strong> Hire from it at the fair, speak at a session, or sponsor the series.</p>
           <div className="cf-actions">
