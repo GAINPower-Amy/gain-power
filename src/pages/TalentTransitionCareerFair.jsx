@@ -12,7 +12,7 @@ const POST_JOBS_URL = "https://careercenter.gainpower.org/employer/login/?goto=%
 const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
 const SURVEY_URL = "https://survey.gainpower.org/";
 const SPONSOR_SIGNUP_URL = "https://gainplan.org/sponsor";
-const CONTACT_EMAIL = "christine@gainpower.org";
+const CONTACT_EMAIL = "events@gainpower.org";
 const HERO_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/e41ab6d95_lu-email-header-bg-v2.jpg";
 const STRIP_PHOTO = "https://media.base44.com/images/public/6ac544b0203510a1e48f79de/d363c99b0_lu-email-strip-top.jpg";
 
