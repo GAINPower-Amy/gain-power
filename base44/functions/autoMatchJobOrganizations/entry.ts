@@ -55,7 +55,9 @@ Deno.serve(async (req) => {
     const updates: any[] = [];
 
     for (const [, group] of groups) {
-      const { org, created } = await findOrCreateOrgByEmployerName(base44, group.employerName, orgsByNormalizedName);
+      // A company is only created when the posting carries its own domain.
+      const employerUrl = group.jobs.map((j) => j.external_url).find(Boolean);
+      const { org, created } = await findOrCreateOrgByEmployerName(base44, group.employerName, orgsByNormalizedName, employerUrl);
       if (!org) { skippedAmbiguous += group.jobs.length; continue; }
       if (created) orgsCreated++;
       const method = created ? 'created_from_employer' : 'exact_auto';

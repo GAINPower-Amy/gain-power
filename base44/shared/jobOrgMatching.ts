@@ -26,12 +26,28 @@ export function buildOrgNameIndex(orgs: any[]): Map<string, any[]> {
   return map;
 }
 
+// Pull the hostname out of a URL; empty when there is none.
+export function domainFromUrl(value: unknown): string {
+  const raw = String(value || '').trim();
+  if (!raw) return '';
+  try {
+    const url = new URL(/^https?:\/\//i.test(raw) ? raw : `https://${raw}`);
+    return url.hostname.replace(/^www\./i, '').toLowerCase();
+  } catch {
+    return '';
+  }
+}
+
 // Returns { org, created }. When 2+ existing orgs share the normalized name,
 // returns { org: null, created: false } so the caller can skip (admin review).
+// A confirmed website domain is REQUIRED to create a company: employer names
+// alone are ambiguous, so a name with no domain is left unlinked for admin
+// review instead of inventing an organization.
 export async function findOrCreateOrgByEmployerName(
   base44: any,
   employerName: string,
-  orgsByNormalizedName: Map<string, any[]>
+  orgsByNormalizedName: Map<string, any[]>,
+  websiteUrl?: string
 ): Promise<{ org: any | null; created: boolean }> {
   const normalized = normalizeOrgName(employerName);
   if (!normalized) throw new Error('employer name is required');
@@ -40,9 +56,13 @@ export async function findOrCreateOrgByEmployerName(
   if (candidates.length === 1) return { org: candidates[0], created: false };
   if (candidates.length > 1) return { org: null, created: false };
 
+  const domain = domainFromUrl(websiteUrl);
+  if (!domain) return { org: null, created: false };
+
   const org = await base44.asServiceRole.entities.Organization.create({
     org_name: employerName,
     org_type: 'other',
+    website: `https://${domain}`,
     status: 'approved',
     listing_status: 'unlisted',
     claim_status: 'unclaimed',

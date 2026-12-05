@@ -144,7 +144,9 @@ Deno.serve(async (req) => {
         // Otherwise find-or-create a canonical org for this employer name so
         // every job links to a real org profile page. Ambiguous (2+) matches
         // are left unlinked for admin review.
-        const { org, created } = await findOrCreateOrgByEmployerName(base44, company, orgsByNormalizedName);
+        // Only the employer's own posting URL can confirm the company; the
+        // Career Center canonical link is never used as its domain.
+        const { org, created } = await findOrCreateOrgByEmployerName(base44, company, orgsByNormalizedName, doc.apply_url || doc.web_url);
         if (org) {
           record.org_id = org.id;
           record.org_match_method = created ? "created_from_employer" : "exact_auto";

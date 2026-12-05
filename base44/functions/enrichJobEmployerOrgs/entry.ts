@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { domainFromUrl } from '../../shared/jobOrgMatching.ts';
 
 // Batch-enriches bare employer stub orgs (created by the job-org backfill) into
 // real profiles: tagline, about, website, location, socials, founding year,
@@ -17,10 +18,13 @@ Deno.serve(async (req) => {
     const body = await req.json().catch(() => ({}));
     const limit = Math.min(Math.max(Number(body.limit) || 25, 1), 50);
 
-    // Bare stubs created by the backfill: flagged is_beta, unverified, no about.
+    // Bare stubs created by the backfill: flagged is_beta, unverified, no about,
+    // and carrying a confirmed website domain. A stub without a domain is never
+    // enriched, because a bare name cannot identify the company.
     const stubs = await base44.asServiceRole.entities.Organization.filter({
       is_beta: true,
       verification_status: 'unverified',
+      website: { $exists: true, $ne: '' },
       $or: [
         { about: { $exists: false } },
         { about: null },
@@ -34,13 +38,14 @@ Deno.serve(async (req) => {
 
     let enriched = 0;
     let failed = 0;
+    let skippedMismatch = 0;
     const errors: string[] = [];
 
     for (const org of stubs) {
       try {
-        const prompt = `Search the internet for the political/advocacy organization, consulting firm, campaign, or employer: "${org.org_name}".
-        Extract information to build a directory profile.
-        HARD RULE: report only facts you can read on a real page you actually found. Never infer, estimate or fill in a plausible value, and never carry a date or figure over from a related subject (a state, a parent body, an industry). If a field is not explicitly stated on a source, leave it empty.
+        const domain = domainFromUrl(org.website);
+        const prompt = `Build a directory profile for the employer "${org.org_name}" by reading its own website: ${org.website} (domain ${domain}).
+        HARD RULE: report only facts you can read on pages of ${domain} itself. Never substitute a different company that happens to share the name "${org.org_name}", never infer or fill in a plausible value, and never carry a date or figure over from a related subject. If ${domain} is not this employer's site, leave every field empty except the name.
         - Exact organization name (correct any minor spelling issues)
         - A short tagline (max 120 chars)
         - A detailed description (about section, 2-3 paragraphs)
@@ -79,10 +84,19 @@ Deno.serve(async (req) => {
           }
         });
 
+        // The profile must come from the employer's own confirmed domain. A
+        // different domain means the model found another company, so nothing
+        // is written.
+        if (domainFromUrl(response.website) !== domain) {
+          skippedMismatch++;
+          errors.push(`${org.org_name}: source did not match ${domain}`);
+          continue;
+        }
+
         const update: any = {
           tagline: response.tagline || '',
           about: response.about || '',
-          website: response.website || '',
+          website: org.website,
           primary_location: response.primary_location || '',
           social_linkedin: response.social_linkedin || '',
           social_twitter: response.social_twitter || '',
@@ -107,6 +121,7 @@ Deno.serve(async (req) => {
       scanned: stubs.length,
       enriched,
       failed,
+      skipped_mismatch: skippedMismatch,
       errors: errors.slice(0, 10)
     });
   } catch (error) {

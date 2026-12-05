@@ -27,7 +27,7 @@ Deno.serve(async (req) => {
         const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
         const orgsByNormalizedName = buildOrgNameIndex(organizations);
         const dncEmployer = "Democratic National Committee";
-        const { org: dncOrg } = await findOrCreateOrgByEmployerName(base44, dncEmployer, orgsByNormalizedName);
+        const { org: dncOrg } = await findOrCreateOrgByEmployerName(base44, dncEmployer, orgsByNormalizedName, 'https://www.democrats.org/');
         
         const jobsToInsert = [];
         const seen = new Set();
