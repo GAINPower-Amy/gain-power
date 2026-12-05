@@ -11,14 +11,14 @@ import RegisterTakeover from "@/components/talent/RegisterTakeover";
 import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
 import EventCard from "@/components/shared/EventCard";
 import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_HERO_PHOTO, SERIES_SLUG } from "@/lib/postElectionSeries";
-import { CHECKLIST, OFFICIAL, PROGRAM_PLAN, RESOURCES, SOURCE_REVIEW_DATE, STATES, TASK_FORCE_ROLES } from "@/data/talentTransition";
+import { CHECKLIST, OFFICIAL, RESOURCES, SOURCE_REVIEW_DATE, STATES, TASK_FORCE_ROLES } from "@/data/talentTransition";
 import "./TalentTransition.css";
 
 const ROOT = "/talent-in-transition";
 // Free, public 14-part training series — open to everyone, no login required.
 const PROGRAM_URL = "/program/2026-post-election-training-series-in-partnership-with-dnc-arena";
 const TOMMANATOS_EVENT_FORM = "https://docs.google.com/forms/d/e/1FAIpQLSfmod6xnsWwRb_aQSKtWkNUdrZ8ACVXRUCLr9eYRb1TfB1Ouw/viewform";
-const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", partners: "Partner programs", community: "You belong in this community", resources: "Explore the resource library", plan: "A plan for the transition" };
+const SECTION_TITLES = { essentials: "Take care of the essentials", states: "Find support where you are", careers: "Your next chapter starts here", events: "Learn, meet people, and move forward", partners: "Partner programs", community: "You belong in this community", resources: "Explore the resource library" };
 // Partner-run programs. Each card sends the visitor to the partner's own site.
 const PARTNERS = [
   ["Tom Manatos Jobs", "https://www.tommanatosjobs.com/", Briefcase, "Daily job listings across Capitol Hill, campaigns, nonprofits, and the private sector, plus career advice, a newsletter, and a free post-election job panel for people in transition."],
@@ -189,18 +189,17 @@ function Community() {
 function TaskForce() {
  return <><Intro title={SECTION_TITLES["task-force"]}>The Talent Task Force brings people together to support campaign workers through transition, expand opportunity, and keep experience in the democracy community.</Intro>
  <div className="tt-grid tt-grid-three">{TASK_FORCE_ROLES.map(([title,description])=><section className="tt-card" key={title}><HeartHandshake size={23} className="tt-blue"/><h3>{title}</h3><p>{description}</p></section>)}</div>
- <section className="tt-section tt-form-layout"><div><p className="tt-eyebrow">Bring what you can</p><h2>Small contributions can matter.</h2><p>Offer a résumé review, verify a state resource, introduce an employer, host a conversation, or tell us what the program is missing.</p><p>We will use interest submissions to organize follow-up. No automatic commitment, public profile, or employer sharing is created by this form.</p><Action to={join("plan")} secondary>See the support plan</Action></div><InterestForm helping/></section></>;
+ <section className="tt-section tt-form-layout"><div><p className="tt-eyebrow">Bring what you can</p><h2>Small contributions can matter.</h2><p>Offer a résumé review, verify a state resource, introduce an employer, host a conversation, or tell us what the program is missing.</p><p>We will use interest submissions to organize follow-up. No automatic commitment, public profile, or employer sharing is created by this form.</p></div><InterestForm helping/></section></>;
 }
 function Library() {
  const [search,setSearch]=useState("");const [category,setCategory]=useState("All");
  const results=RESOURCES.filter(r=>(category==="All"||r.category===category)&&[r.title,r.description,r.provider].join(" ").toLowerCase().includes(search.toLowerCase()));
  return <><Intro title={SECTION_TITLES.resources}>A focused starting library for practical support, jobs, learning, and connection. We link to original providers and official guidance.</Intro><div className="tt-library-filters"><label className="tt-search"><Search size={19}/><input aria-label="Search resources" placeholder="Search resources…" value={search} onChange={e=>setSearch(e.target.value)}/></label><select aria-label="Resource category" value={category} onChange={e=>setCategory(e.target.value)}>{["All","Essentials","Jobs","Learning","Community"].map(c=><option key={c}>{c}</option>)}</select></div><p className="tt-small" role="status">{results.length} resources</p><div className="tt-grid tt-grid-three">{results.map(r=><ResourceCard key={r.title} {...r}/>)}</div>{!results.length&&<div className="tt-empty"><h3>No matching resources.</h3><p>Try another word or category.</p><button className="tt-text-button" onClick={()=>{setSearch("");setCategory("All");}}>Clear filters</button></div>}<div className="tt-actions"><Action to="/resources" secondary>More GAIN Power resources</Action><Action to={join("community")+"?intent=resource"} secondary>Suggest a resource</Action></div></>;
 }
-function Plan() {return <><Intro title={SECTION_TITLES.plan}>A proposed support schedule from campaign closeout through the next chapter. Specific sessions and dates will appear in the events section as they are confirmed.</Intro><div className="tt-grid tt-grid-three">{PROGRAM_PLAN.map(([when,title,description],i)=><section className="tt-card" key={title}><span className="tt-tag">Stage {i+1} · {when}</span><h2>{title}</h2><p>{description}</p></section>)}</div><section className="tt-section"><h2>What success should look like.</h2><p>Useful help with immediate needs. Stronger professional connections. Interviews and new opportunities. Sustainable next steps in democracy work.</p><p>We aim to learn from voluntary follow-up at 30, 60, and 90 days, including what support was useful and what remains missing. Event attendance alone does not tell the whole story.</p><Action to={join("community")} secondary>Help shape the program</Action></section></>;}
 export default function TalentTransition() {
  const { section }=useParams();const location=useLocation();
  useEffect(()=>{window.scrollTo(0,0);},[location.pathname]);
- const pages={essentials:Essentials,states:StateResources,careers:Careers,events:Sessions,partners:Partners,community:Community,resources:Library,plan:Plan};
+ const pages={essentials:Essentials,states:StateResources,careers:Careers,events:Sessions,partners:Partners,community:Community,resources:Library};
  const Page=section?pages[section]:Home;
  return <>
   <PageMeta title={section?SECTION_TITLES[section]||"Talent in Transition":"Talent in Transition"} description="Post-election resources, state benefits guidance, career opportunities, professional networking, and support for the people who power democracy."/>
