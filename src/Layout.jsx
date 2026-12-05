@@ -232,9 +232,8 @@ export default function Layout({ children, currentPageName }) {
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
-            <Link to="/" className="flex items-center gap-2 shrink-0">
-              <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/71164d9b0_BlackSquarebackgroundFisticonforbase55.png" alt="GAIN Power icon" className="w-9 h-9 rounded-lg object-cover" />
-              <img src="https://qtrypzzcjebvfcihiynt.supabase.co/storage/v1/object/public/base44-prod/public/698df6f8e4033c78a98bc691/9e6021ce4_BlackOfficial2023GAINPowerLogowide2500x500px.png" alt="GAIN Power" className="h-7 w-auto hidden sm:block" />
+            <Link to="/" aria-label="GAIN Power home" className="flex items-center shrink-0">
+              <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/99569205d5f035452da809c97bedcdf3_gainpower-pill-logo.png" alt="GAIN Power" className="h-9 w-auto" />
             </Link>
 
             {/* Desktop Nav */}
