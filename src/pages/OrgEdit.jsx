@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 // useQuery removed — using direct useEffect fetch instead
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
-import { ArrowLeft, Save } from "lucide-react";
+import { ArrowLeft, Save, Sparkles, Loader2 } from "lucide-react";
 import AIWritingHelper from "../components/shared/AIWritingHelper";
 import MarkdownToolbar from "@/components/shared/MarkdownToolbar";
 import ShareImageTips from "@/components/shared/ShareImageTips";
@@ -86,6 +86,61 @@ export default function OrgEdit() {
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
     women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, indigenous_owned: false, unionized_workforce: "not_answered", provider_market_position: "", progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
   });
+  const [enriching, setEnriching] = useState(false);
+  // Enrichment reads the organization's own site, so it needs a real web address.
+  const websiteIsValid = /^https?:\/\/[^\s/]+\.[^\s]+$/i.test(String(form.website || "").trim());
+
+  // Fills only the fields still left blank, using facts read from the
+  // organization's own website. Nothing already written is overwritten.
+  const handleEnrich = async () => {
+    if (!websiteIsValid || enriching) return;
+    setEnriching(true);
+    try {
+      const res = await base44.functions.invoke("enrichOrgData", {
+        query: form.org_name,
+        website: form.website,
+        org_id: orgId || undefined,
+      });
+      const data = res?.data?.data || res?.data || {};
+      // Images must come from the organization's own site; a profile picture
+      // found elsewhere is often a namesake or a dead link.
+      const domain = (() => {
+        try { return new URL(form.website).hostname.replace(/^www\./i, "").toLowerCase(); } catch { return ""; }
+      })();
+      const onOwnSite = (url) => {
+        try {
+          const host = new URL(url).hostname.replace(/^www\./i, "").toLowerCase();
+          return !!domain && (host === domain || host.endsWith(`.${domain}`));
+        } catch {
+          return false;
+        }
+      };
+      const found = {
+        tagline: data.tagline,
+        about: data.about,
+        primary_location: data.primary_location,
+        social_linkedin: data.social_linkedin,
+        social_twitter: data.social_twitter,
+        logo: onOwnSite(data.logo_url) ? data.logo_url : "",
+        cover_image: onOwnSite(data.cover_image_url) ? data.cover_image_url : "",
+      };
+      const next = { ...form };
+      let filled = 0;
+      Object.entries(found).forEach(([field, value]) => {
+        if (value && !String(next[field] || "").trim()) {
+          next[field] = value;
+          filled += 1;
+        }
+      });
+      setForm(next);
+      toast.success(filled ? `Filled ${filled} field${filled === 1 ? "" : "s"} from the website` : "Nothing new found on that site");
+    } catch (error) {
+      toast.error(error?.response?.data?.error || "Could not read that website");
+    } finally {
+      setEnriching(false);
+    }
+  };
+
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
@@ -430,6 +485,18 @@ export default function OrgEdit() {
         <div className="space-y-4">
           <h2 className="font-semibold border-b border-black/10 pb-2">Location &amp; Contact</h2>
           <Input placeholder="Website URL" value={form.website} onChange={(e) => updateField("website", e.target.value)} className="rounded-lg" />
+          {websiteIsValid && (
+            <Button
+              type="button"
+              variant="outline"
+              onClick={handleEnrich}
+              disabled={enriching}
+              className="w-full rounded-lg border-black/15 text-xs font-bold uppercase tracking-wider"
+            >
+              {enriching ? <Loader2 className="w-4 h-4 mr-2 animate-spin" /> : <Sparkles className="w-4 h-4 mr-2" />}
+              {enriching ? "Reading their site..." : "Enrich from website"}
+            </Button>
+          )}
           <Input placeholder="Donation Page URL (Premium only)" value={form.donate_url || ""} onChange={(e) => updateField("donate_url", e.target.value)} className="rounded-lg" />
           <Input placeholder="Schedule Call / Demo Link (Premium only, e.g. Calendly)" value={form.scheduling_link || ""} onChange={(e) => updateField("scheduling_link", e.target.value)} className="rounded-lg" />
           <Input placeholder="Primary Location (City, State)" value={form.primary_location} onChange={(e) => updateField("primary_location", e.target.value)} className="rounded-lg" />
