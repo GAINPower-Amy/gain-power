@@ -604,6 +604,9 @@ export default function OrgProfile() {
           // Sector-based ordering: companies lead with Services and move Events later; nonprofits keep the default order (Programs comes with its data field).
           // Companies use the shared sector rules (sector field, or inferred from org_type / legal structure).
           const isCompany = getOrganizationSector(org) === "business";
+          // Parties, candidates and committees do not carry vendor-style Portfolio or Clients sections.
+          const isPoliticalOrg = getOrganizationSector(org) === "political";
+          const hiddenForSector = isPoliticalOrg ? ["case-studies", "testimonials"] : [];
           const leadTabs = isCompany ? ["about", "gigs"] : ["about"];
           const demotedTabs = isCompany ? ["events"] : [];
           const orderTabs = (list) => [
@@ -627,7 +630,7 @@ export default function OrgProfile() {
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
             { value: "pricing", label: "Pricing & Rates", icon: DollarSign, count: 0, isEmpty: !org.pricing_narrative && !org.rate_sheet_url },
             ...(org.social_twitter || org.social_bluesky || org.social_instagram ? [{ value: "social", label: "Social", icon: Globe }] : []),
-          ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !tab.isEmpty));
+          ].filter(tab => !(org.hidden_tabs || []).includes(tab.value) && !hiddenForSector.includes(tab.value) && !tab.isEmpty));
 
           const defaultTab = availableTabs[0]?.value || "about";
 
