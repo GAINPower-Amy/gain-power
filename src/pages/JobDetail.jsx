@@ -413,14 +413,14 @@ export default function JobDetail() {
       {job.description && (
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">Job Description</h2>
-          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.description) }} />
+          <div className="job-body max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.description) }} />
         </div>
       )}
 
       {job.job_requirements && (
         <div className="mt-8">
           <h2 className="text-xl font-bold mb-4">Job Requirements</h2>
-          <div className="prose prose-sm max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.job_requirements) }} />
+          <div className="job-body max-w-none" dangerouslySetInnerHTML={{ __html: sanitizeHtml(job.job_requirements) }} />
         </div>
       )}
 
@@ -439,7 +439,7 @@ export default function JobDetail() {
             </Button>
           </div>
           {aiFeedback ? (
-            <div className="prose prose-sm max-w-none mt-4 text-purple-900">
+            <div className="job-body max-w-none mt-4 text-purple-900">
               <ReactMarkdown>{aiFeedback}</ReactMarkdown>
             </div>
           ) : (

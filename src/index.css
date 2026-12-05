@@ -102,6 +102,78 @@
 }
 
 @layer components {
+  /* Job descriptions arrive as raw ATS HTML: give them real typographic rhythm
+     so paragraphs, duties and lists do not collapse into a dense block. */
+  .job-body {
+    font-size: 15px;
+    line-height: 1.8;
+    color: rgba(0, 0, 0, 0.8);
+  }
+  .job-body > * + * {
+    margin-top: 1.1em;
+  }
+  .job-body p {
+    margin: 0 0 1.1em;
+  }
+  .job-body p:last-child {
+    margin-bottom: 0;
+  }
+  .job-body strong,
+  .job-body b {
+    font-weight: 700;
+    color: #000;
+  }
+  .job-body ul,
+  .job-body ol {
+    margin: 0 0 1.1em;
+    padding-left: 1.5em;
+  }
+  .job-body ul {
+    list-style: disc;
+  }
+  .job-body ol {
+    list-style: decimal;
+  }
+  .job-body li {
+    margin-bottom: 0.55em;
+    padding-left: 0.15em;
+  }
+  .job-body li:last-child {
+    margin-bottom: 0;
+  }
+  .job-body h1,
+  .job-body h2,
+  .job-body h3,
+  .job-body h4 {
+    font-weight: 700;
+    color: #000;
+    line-height: 1.3;
+    margin: 1.6em 0 0.6em;
+  }
+  .job-body h1 {
+    font-size: 1.45em;
+  }
+  .job-body h2 {
+    font-size: 1.25em;
+  }
+  .job-body h3,
+  .job-body h4 {
+    font-size: 1.1em;
+  }
+  .job-body > :first-child {
+    margin-top: 0;
+  }
+  .job-body a {
+    color: #144fd9;
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .job-body blockquote {
+    border-left: 3px solid #12ccf7;
+    padding-left: 1em;
+    color: rgba(0, 0, 0, 0.65);
+  }
+
   .rich-text-content {
     @apply text-black/80 text-lg leading-relaxed tracking-wide;
   }
