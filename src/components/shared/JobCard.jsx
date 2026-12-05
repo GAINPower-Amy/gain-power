@@ -36,7 +36,7 @@ export default function JobCard({ job }) {
             <img
               src={job.share_image || job.org_logo}
               alt={job.org_name || "Company Logo"}
-              className="w-full h-full object-cover"
+              className="w-full h-full object-contain bg-white"
             />
           ) : (
             <span className="text-xl font-black text-[#144fd9] uppercase">

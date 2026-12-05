@@ -8,7 +8,6 @@ import {
   ArrowLeft, DollarSign, X, Upload, Check
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
@@ -117,6 +116,18 @@ export default function JobDetail() {
     enabled: !!(jobId || jobSlug),
   });
 
+  // Synced jobs carry the employer name but not always a logo, so the image comes
+  // from the linked organization record when the job itself has none.
+  const { data: employerOrg } = useQuery({
+    queryKey: ["job-employer-org", job?.org_id],
+    queryFn: async () => {
+      const rows = await publicList("Organization", { id: job.org_id });
+      return rows[0] || null;
+    },
+    enabled: !!job?.org_id,
+  });
+  const employerLogo = job?.org_logo || employerOrg?.logo || null;
+
   // Record a job view for analytics (fire-and-forget)
   useEffect(() => {
     if (job?.id) {
@@ -216,11 +227,11 @@ export default function JobDetail() {
   const applyUrl = jobApplyLink(job.external_url);
 
   return (
-    <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
+    <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <PageMeta
         title={`${job.title}${job.org_name ? ` — ${job.org_name}` : ""}`}
         description={job.description ? job.description.replace(/[#*>\-`]/g, "").slice(0, 200) : "Apply now on GAIN Power."}
-        image={job.share_image || job.org_logo}
+        image={job.share_image || employerLogo}
         imageAlt={job.share_image_alt || job.title}
       />
       <script type="application/ld+json">
@@ -249,7 +260,7 @@ export default function JobDetail() {
             "hiringOrganization": {
               "@type": "Organization",
               "name": job.use_different_company_name && job.custom_company_name ? job.custom_company_name : job.org_name,
-              "logo": job.org_logo
+              "logo": employerLogo
             },
             "directApply": !!(job.allow_online_applications || !job.external_url)
           };
@@ -286,6 +297,9 @@ export default function JobDetail() {
         <ArrowLeft className="w-4 h-4" /> Back to Jobs
       </Link>
 
+      <div className="lg:grid lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-10 lg:items-start">
+      <div className="min-w-0">
+
       {job.share_image ? (
         <div className="rounded-2xl overflow-hidden mb-8 max-h-80 bg-black/5">
           <img src={job.share_image} alt={job.title} className="w-full h-full object-cover" />
@@ -300,42 +314,21 @@ export default function JobDetail() {
       ) : null}
 
       <div className="flex items-start gap-5 mb-8">
-        <div className="w-16 h-16 rounded-xl bg-black/5 shrink-0 flex items-center justify-center overflow-hidden">
-          {job.org_logo ? <img src={job.org_logo} className="w-full h-full object-cover" /> : <Building2 className="w-6 h-6 text-black/20" />}
+        <div className="w-20 h-20 rounded-xl bg-black shrink-0 flex items-center justify-center overflow-hidden ring-1 ring-black/10">
+          {employerLogo ? <img src={employerLogo} alt={`${job.org_name || "Employer"} logo`} className="w-full h-full object-contain bg-white" /> : <Building2 className="w-8 h-8 text-white/40" />}
         </div>
-        <div className="flex-1">
-          <h1 className="text-2xl md:text-3xl font-bold">{job.title}</h1>
+        <div className="flex-1 min-w-0">
+          <h1 className="text-3xl md:text-4xl font-bold leading-tight">{job.title}</h1>
           {job.org_id ? (
             <Link
               to={`/org/${job.org_id}`}
-              className="text-sm text-black/50 hover:text-[#144fd9]"
+              className="text-base text-black/50 hover:text-[#144fd9] mt-1 inline-block"
             >
               {job.org_name}
             </Link>
           ) : (
-            <p className="text-sm text-black/50">{job.org_name}</p>
+            <p className="text-base text-black/50 mt-1">{job.org_name}</p>
           )}
-          <div className="flex items-center gap-3 mt-3 flex-wrap">
-            {job.employment_type && <Badge variant="outline" className="border-black/10 text-xs">{EMP_LABELS[job.employment_type]}</Badge>}
-            {job.location_type && <span className="flex items-center gap-1 text-xs text-black/40"><MapPin className="w-3 h-3" />{LOC_LABELS[job.location_type]}</span>}
-            {job.location_text && <span className="text-xs text-black/40">{job.location_text}</span>}
-            {job.locations?.length > 0 && job.locations.map((loc, i) => (
-              <span key={i} className="text-xs text-black/40 flex items-center gap-1">
-                <MapPin className="w-3 h-3" />
-                {[loc.city, loc.state, loc.country].filter(Boolean).join(', ')}
-              </span>
-            ))}
-            {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
-              <span className="flex items-center gap-1 text-xs text-black/40">
-                <DollarSign className="w-3 h-3" />
-                {job.salary_range_from && job.salary_range_to 
-                  ? `${job.salary_range_from} - ${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}` 
-                  : job.compensation_range}
-              </span>
-            )}
-            {job.job_function && <Badge variant="outline" className="border-black/10 text-xs">{job.job_function}</Badge>}
-            {job.organization_type && <Badge variant="outline" className="border-black/10 text-xs">{job.organization_type}</Badge>}
-          </div>
         </div>
       </div>
 
@@ -399,7 +392,7 @@ export default function JobDetail() {
         <ContentSocialShare 
           title={job.title} 
           subtitle={job.org_name} 
-          image={job.share_image || job.org_logo} 
+          image={job.share_image || employerLogo} 
           badgeText="HIRING NOW" 
           accentColor="#144fd9" 
           shareText={`Check out this job opportunity: ${job.title} at ${job.org_name} on GAIN Power.`} 
@@ -464,9 +457,71 @@ export default function JobDetail() {
         </div>
       )}
 
-      {job.published_at && (
-        <p className="text-xs text-black/30 mt-8">Posted {moment(job.published_at).fromNow()}</p>
-      )}
+      </div>
+
+      <aside className="mt-8 lg:mt-0 lg:sticky lg:top-24 space-y-4">
+        <div className="rounded-2xl border border-black/10 bg-white p-5">
+          <h2 className="text-xs font-bold uppercase tracking-wider text-black/40 mb-4">Job details</h2>
+          <dl className="space-y-4 text-sm">
+            {job.employment_type && (
+              <div className="flex items-start gap-2.5">
+                <Briefcase className="w-4 h-4 text-black/30 mt-0.5 shrink-0" />
+                <div>
+                  <dt className="text-xs text-black/40">Employment type</dt>
+                  <dd className="font-medium">{EMP_LABELS[job.employment_type]}</dd>
+                </div>
+              </div>
+            )}
+            {(job.location_type || job.location_text || job.locations?.length > 0) && (
+              <div className="flex items-start gap-2.5">
+                <MapPin className="w-4 h-4 text-black/30 mt-0.5 shrink-0" />
+                <div>
+                  <dt className="text-xs text-black/40">Location</dt>
+                  <dd className="font-medium">
+                    {[LOC_LABELS[job.location_type], job.location_text].filter(Boolean).join(" · ") || "Multiple locations"}
+                  </dd>
+                  {job.locations?.length > 0 && (
+                    <div className="text-xs text-black/50 mt-1 space-y-0.5">
+                      {job.locations.map((loc, i) => (
+                        <span key={i} className="block">{[loc.city, loc.state, loc.country].filter(Boolean).join(", ")}</span>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+            )}
+            {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
+              <div className="flex items-start gap-2.5">
+                <DollarSign className="w-4 h-4 text-black/30 mt-0.5 shrink-0" />
+                <div>
+                  <dt className="text-xs text-black/40">Compensation</dt>
+                  <dd className="font-medium">
+                    {job.salary_range_from && job.salary_range_to
+                      ? `${job.salary_range_from} - ${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}`
+                      : job.compensation_range}
+                  </dd>
+                </div>
+              </div>
+            )}
+            {(job.job_function || job.organization_type) && (
+              <div className="flex items-start gap-2.5">
+                <Building2 className="w-4 h-4 text-black/30 mt-0.5 shrink-0" />
+                <div>
+                  <dt className="text-xs text-black/40">Category</dt>
+                  <dd className="font-medium">{[job.job_function, job.organization_type].filter(Boolean).join(" · ")}</dd>
+                </div>
+              </div>
+            )}
+            {job.published_at && (
+              <div className="pt-3 border-t border-black/5">
+                <dt className="text-xs text-black/40">Posted</dt>
+                <dd className="font-medium">{moment(job.published_at).fromNow()}</dd>
+              </div>
+            )}
+          </dl>
+        </div>
+      </aside>
+      </div>
 
       {showApplyModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm p-4">

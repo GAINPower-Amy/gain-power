@@ -74,6 +74,10 @@ Deno.serve(async (req) => {
     // org for every employer name so each job's employer links to a real org page.
     const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
     const orgsByNormalizedName = buildOrgNameIndex(organizations);
+    const orgLogoById = new Map<string, string>();
+    for (const org of organizations) {
+      if ((org as any).logo) orgLogoById.set((org as any).id, (org as any).logo);
+    }
 
     const employerAccounts = await base44.asServiceRole.entities.CareerCenterEmployerAccount.list('-reviewed_at', 1000);
     const employerAccountByNormalizedName = new Map<string, any>();
@@ -134,6 +138,8 @@ Deno.serve(async (req) => {
       ) {
         record.org_id = employerAccount.default_org_id;
         record.org_match_method = "admin_reviewed";
+        const reviewedLogo = orgLogoById.get(employerAccount.default_org_id);
+        if (reviewedLogo) record.org_logo = reviewedLogo;
       } else if (company) {
         // Otherwise find-or-create a canonical org for this employer name so
         // every job links to a real org profile page. Ambiguous (2+) matches
@@ -142,6 +148,7 @@ Deno.serve(async (req) => {
         if (org) {
           record.org_id = org.id;
           record.org_match_method = created ? "created_from_employer" : "exact_auto";
+          if (org.logo) record.org_logo = org.logo;
         }
       }
       if (doc.expire_date) record.expires_at = doc.expire_date;
