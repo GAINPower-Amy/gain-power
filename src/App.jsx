@@ -31,6 +31,7 @@ import VideoHub from './pages/VideoHub';
 import PostDetail from './pages/PostDetail';
 import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
+import PostAJob from './pages/PostAJob';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
 
@@ -251,7 +252,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
-  '/jobs', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
+  '/jobs', '/post-a-job', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/testimonial', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/standard-solicitations', '/employer-services', '/programmpx',
@@ -412,6 +413,8 @@ const AuthenticatedApp = () => {
       // Employer Services is a public sales page: always open, never behind the gate.
       || path === '/employer-services'
       || path === '/programmpx'
+      // Employers arrive from a posted or emailed "Post a Job" link: never gated.
+      || path === '/post-a-job'
       // Legal pages always render, on every host, signed in or not.
       || LEGAL_PATHS.has(path)
       || (isEventPath && !isMicrositeHost());
@@ -502,6 +505,8 @@ const AuthenticatedApp = () => {
           see the activity-feed dashboard (the Home component branches on auth status). */}
       <Route path="/" element={<LayoutWrapper currentPageName={mainPageKey}><MainPage /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
+      {/* Employers choose between in-app posting and the long-standing Career Center. */}
+      <Route path="/post-a-job" element={<LayoutWrapper currentPageName="Post a Job"><PostAJob /></LayoutWrapper>} />
       <Route path="/democracydirectory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
       <Route path="/directory" element={<Navigate to="/democracydirectory" replace />} />
       <Route path="/directories" element={<Navigate to="/democracydirectory" replace />} />

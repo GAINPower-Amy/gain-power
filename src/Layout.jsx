@@ -98,7 +98,7 @@ export default function Layout({ children, currentPageName }) {
     "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
-    "Contact", "OurStory", "Pricing", "WhyListYourOrg",
+    "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
     "GetInvolved", "ProgramEvents", "SubmitSpotlight", "ProgramMPX", "SubmitStoryIdea",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).
@@ -544,11 +544,11 @@ export default function Layout({ children, currentPageName }) {
                   <span className="text-lg leading-none">🔥</span> Swipe Jobs
                 </Button>
               </Link>
-              <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="block">
+              <Link to="/post-a-job" onClick={() => setMobileOpen(false)} className="block">
                 <Button className="w-full bg-[#12ccf7] text-black hover:bg-[#12ccf7]/90 rounded-full h-10 text-sm font-bold uppercase tracking-wider">
                   Post a Job
                 </Button>
-              </a>
+              </Link>
             </div>
             <nav className="px-4 py-4 space-y-1">
               {NAV_ITEMS.map((item) =>
@@ -608,7 +608,7 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
                     <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Organizations</Link>
                     <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>
-                    <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Post a Job</a>
+                    <Link to="/post-a-job" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Post a Job</Link>
                     <Link to="/RateSheet" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Pricing &amp; Plans</Link>
                     <Link to="/WhyListYourOrg" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Why Join GAIN?</Link>
                     <Link to="/Apply?intent=org" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Create an Organization Page</Link>
@@ -704,7 +704,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Help" className="block text-sm text-white/50 hover:text-white">Help Center</Link>
                 <Link to="/Apply" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
-                <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 hover:text-white">Post a Job</a>
+                <Link to="/post-a-job" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
                 <Link to="/democracymarket" className="block text-sm text-white/50 hover:text-white">Democracy Market</Link>
                 <Link to="/people" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>

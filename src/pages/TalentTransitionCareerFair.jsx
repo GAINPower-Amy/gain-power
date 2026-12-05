@@ -11,7 +11,7 @@ import "./TalentTransitionCareerFair.css";
 const REGISTER_URL = "https://airtable.com/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
 // The same Airtable form, embedded so registrants stay on the microsite.
 const REGISTER_EMBED_URL = "https://airtable.com/embed/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
-const POST_JOBS_URL = "https://careercenter.gainpower.org/employer/login/?goto=%2Femployer%2Fpost%2F";
+const POST_JOBS_URL = "/post-a-job";
 const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
 const JOB_SEEKER_URL_DEC16 = "https://app.brazenconnect.com/events/QlKmW";
 const SURVEY_URL = "https://survey.gainpower.org/";

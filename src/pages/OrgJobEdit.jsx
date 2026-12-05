@@ -246,7 +246,7 @@ export default function OrgJobEdit() {
               <span className="text-sm text-black/60">Become a member to post jobs</span>
               <div className="flex items-center gap-2">
                 <Link to="/Pricing"><Button variant="outline" size="sm" className="rounded-full">View Plans</Button></Link>
-                <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button variant="outline" size="sm" className="rounded-full">Post à la carte — $149</Button></a>
+                <Link to="/post-a-job"><Button variant="outline" size="sm" className="rounded-full">Post à la carte — $149</Button></Link>
               </div>
             </>
           )}
@@ -579,7 +579,7 @@ export default function OrgJobEdit() {
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <Link to="/Pricing"><Button size="sm" variant="outline">View Plans</Button></Link>
-                        <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
+                        <Link to="/post-a-job"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></Link>
                       </div>
                     </div>
                   )}

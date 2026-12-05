@@ -238,14 +238,12 @@ export default function Apply() {
     <div className="min-h-screen bg-black text-white">
       {/* Employer + member entry — fixed top right */}
       <div className="fixed top-12 right-4 z-50 flex items-center gap-2">
-        <a
-          href="https://careercenter.gainpower.org/"
-          target="_blank"
-          rel="noopener noreferrer"
+        <Link
+          to="/post-a-job"
           className="px-4 py-2 rounded-full bg-[#bffa30] text-black text-xs font-bold hover:bg-[#bffa30]/90 transition-colors"
         >
           Employers: Post a Job
-        </a>
+        </Link>
         <Link
           to="/login"
           className="px-4 py-2 rounded-full bg-white/5 border border-white/15 text-white/70 text-xs font-semibold hover:bg-white/10 hover:text-white transition-colors backdrop-blur-sm"

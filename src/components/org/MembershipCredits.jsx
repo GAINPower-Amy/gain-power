@@ -23,7 +23,7 @@ export default function MembershipCredits({ org }) {
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <Link to="/Pricing"><Button size="sm" variant="outline">View Plans</Button></Link>
-            <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
+            <Link to="/post-a-job"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></Link>
           </div>
         </div>
       </div>
