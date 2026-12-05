@@ -78,7 +78,15 @@ Deno.serve(async (req) => {
       expires_at: new Date(Date.now() + Number(product.duration_days || 30) * 86400000).toISOString(),
     });
 
-    return Response.json({ success: true, order_id: order.id });
+    // Deliver what was paid for: the posting credits that unlock publishing.
+    const creditsToGrant = Math.max(0, Number(product.job_credits ?? 1));
+    if (creditsToGrant > 0) {
+      await base44.asServiceRole.entities.Organization.update(org.id, {
+        job_post_credits: Number(org.job_post_credits || 0) + creditsToGrant,
+      });
+    }
+
+    return Response.json({ success: true, order_id: order.id, credits_granted: creditsToGrant });
   } catch (error) {
     console.error('finalizePaidJobOrder error', error);
     return Response.json({ error: error?.message || 'Unable to finalize purchase' }, { status: 500 });

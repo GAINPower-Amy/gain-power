@@ -18,6 +18,11 @@
       "type": "number",
       "description": "How long the job posting lasts"
     },
+    "job_credits": {
+      "type": "number",
+      "default": 1,
+      "description": "Post credits granted to the organization when this product is paid for. 0 = not a posting purchase (upgrades and add-ons), so it is not offered as a buyable posting."
+    },
     "stripe_price_id": {
       "type": "string",
       "description": "Stripe price ID for checkout"
