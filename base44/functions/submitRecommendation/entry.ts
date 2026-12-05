@@ -1,4 +1,9 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { alertAdmins } from '../../shared/adminAlert.ts';
+
+// Multiple concerns on one provider are GAIN Power's call. Nothing is changed
+// automatically: staff are alerted and decide what happens next.
+const CONCERN_ALERT_THRESHOLD = 3;
 
 const RELATIONSHIPS = new Set(['paid_client','organization_hired','collaborator','partner','subcontractor','colleague','used_product','other']);
 const VISIBILITIES = new Set(['public','members_only','verified_anonymous']);
@@ -86,6 +91,29 @@ export default async function(req: Request) {
       evidence_type: 'none',
       verification_status: 'pending',
     });
+
+    if (sentiment === 'concern') {
+      try {
+        const concerns = await base44.asServiceRole.entities.Recommendation.filter(
+          { org_id: orgId, sentiment: 'concern', status: { $in: ['pending', 'published'] } },
+          null,
+          CONCERN_ALERT_THRESHOLD,
+        );
+        const concernCount = (concerns || []).length;
+        if (concernCount >= CONCERN_ALERT_THRESHOLD) {
+          await alertAdmins(base44, {
+            kind: 'org_concern_reviews',
+            title: `${org.org_name || 'A provider'} has ${concernCount} concerns on file`,
+            body: 'Multiple members have raised concerns about this provider. Review them and decide what happens next. Nothing has been changed automatically.',
+            path: `/OrgProfile?id=${orgId}`,
+            external_id: `org-concerns-${orgId}-${CONCERN_ALERT_THRESHOLD}`,
+            metadata: { org_id: orgId, org_name: org.org_name, concern_count: concernCount },
+          });
+        }
+      } catch (error: any) {
+        console.error('Concern alert failed:', error?.message);
+      }
+    }
 
     return Response.json({ success: true, recommendation_id: recommendation.id });
   } catch (error: any) {
