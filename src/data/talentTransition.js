@@ -334,8 +334,3 @@ export const TASK_FORCE_ROLES = [
  ["Session hosts and organizers", "Help organize accessible sessions, networking events, recordings, and written takeaways."],
  ["People navigating transition", "Tell us what is missing and help shape support around real experiences."]
 ];
-export const PROGRAM_PLAN = [
- ["Before campaigns end", "Prepare", "Distribute the transition checklist, invite participants and partners, and confirm initial support sessions."],
- ["First month after campaigns", "Stabilize and connect", "Prioritize benefits navigation, résumé support, peer check-ins, networking, and a career fair."],
- ["Following two to three months", "Advance", "Offer employer conversations, interview practice, mentorship, training, and follow-up on what people still need."]
-];
