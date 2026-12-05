@@ -246,7 +246,7 @@ export default function OrgJobEdit() {
               <span className="text-sm text-black/60">Become a member to post jobs</span>
               <div className="flex items-center gap-2">
                 <Link to="/Pricing"><Button variant="outline" size="sm" className="rounded-full">View Plans</Button></Link>
-                <Link to={`/OrgJobDashboard?org_id=${orgId}`}><Button variant="outline" size="sm" className="rounded-full">Buy a posting</Button></Link>
+                <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button variant="outline" size="sm" className="rounded-full">Post à la carte — $149</Button></a>
               </div>
             </>
           )}
@@ -575,11 +575,11 @@ export default function OrgJobEdit() {
                       <Lock className="w-5 h-5 text-amber-600 shrink-0" />
                       <div className="flex-1">
                         <p className="text-sm font-semibold text-amber-800">Become a member to publish jobs</p>
-                        <p className="text-xs text-amber-700 mt-0.5">Save as draft and start a membership, or buy a single posting from your employer dashboard.</p>
+                        <p className="text-xs text-amber-700 mt-0.5">Save as draft and start a membership, or post à la carte on the Career Center.</p>
                       </div>
                       <div className="flex items-center gap-2 shrink-0">
                         <Link to="/Pricing"><Button size="sm" variant="outline">View Plans</Button></Link>
-                        <Link to={`/OrgJobDashboard?org_id=${orgId}`}><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Buy a posting</Button></Link>
+                        <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
                       </div>
                     </div>
                   )}

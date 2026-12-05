@@ -10,7 +10,6 @@ import {
 import Walkthrough from '@/components/shared/Walkthrough';
 import KanbanBoard from '@/components/kanban/KanbanBoard';
 import { tierName } from "@/lib/orgTiers";
-import JobPostingPurchase from "@/components/org/JobPostingPurchase";
 
 const STATUS_CONFIG = {
   draft: { label: 'Draft', icon: Clock, color: 'bg-gray-50 text-gray-600 border-gray-200' },
@@ -230,17 +229,11 @@ export default function OrgJobDashboard() {
           <CreditCard className="w-5 h-5 text-amber-600 shrink-0" />
           <div className="flex-1">
             <p className="text-sm font-semibold text-amber-800">Become a member to post jobs</p>
-            <p className="text-xs text-amber-700 mt-0.5">Start an annual membership for unlimited posting, or buy a single posting below.</p>
+            <p className="text-xs text-amber-700 mt-0.5">Start an annual membership for unlimited posting, or post à la carte on the Career Center.</p>
           </div>
           <div className="flex items-center gap-2 shrink-0">
             <Button size="sm" variant="outline" onClick={() => navigate('/Pricing')}>View Plans</Button>
-            <Button
-              size="sm"
-              className="bg-amber-600 hover:bg-amber-700 text-white"
-              onClick={() => document.getElementById('buy-postings')?.scrollIntoView({ behavior: 'smooth', block: 'start' })}
-            >
-              Buy a posting
-            </Button>
+            <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer"><Button size="sm" className="bg-amber-600 hover:bg-amber-700 text-white">Post $149</Button></a>
           </div>
         </div>
       )}
@@ -257,8 +250,6 @@ export default function OrgJobDashboard() {
           </button>
         </div>
       )}
-
-      <JobPostingPurchase orgId={orgId} />
 
       {/* Filter Tabs */}
       <div className="flex gap-1 mb-5 border-b border-black/10">

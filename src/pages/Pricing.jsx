@@ -115,7 +115,7 @@ export default function Pricing() {
         {tab === "organizations" && (
           <div className="mt-10 space-y-4">
             <div className="rounded-2xl bg-slate-50 border p-6 text-sm text-black/65">
-              <strong>Just need one post?</strong> Buy a single $149 posting from your employer dashboard once your organization page is set up. Annual members post unlimited 30-day listings and renew anytime. Careers Page Sync requires approval, technical compatibility, and compliance with the active-job limit.
+              <strong>Just need one post?</strong> Post à la carte for $149 on the <a href="https://careercenter.gainpower.org" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] font-semibold underline">GAIN Power Career Center</a>. Annual members post unlimited 30-day listings and renew anytime. Careers Page Sync requires approval, technical compatibility, and compliance with the active-job limit.
             </div>
             <div className="rounded-2xl bg-amber-50 border border-amber-200 p-6 text-sm text-black/70">
               <strong className="text-amber-900">What does "fair use" mean?</strong> Paid tiers are generous allocations intended for legitimate hiring by your organization. Fair use prevents abuse — mass-duplicate postings, low-quality or fraudulent listings, automated spam, or reselling access. We never block a post; we'll reach out if usage goes well beyond the tier's norm, and repeated abuse may result in plan review.

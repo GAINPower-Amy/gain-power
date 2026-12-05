@@ -160,7 +160,7 @@ export default function OrgMembershipPanel({ user, orgId, tierParam, onSelectOrg
         </div>)}
       </div>
       <div className="mt-8 rounded-2xl bg-black text-white p-6 text-center"><h3 className="font-bold text-lg">Infrastructure Partner — $25,000+/year</h3><p className="text-white/70 text-sm mt-2">Everything in Job Spiders, custom/high-volume partnership, multi-Page support, and institution-level strategy. <Link to="/contact" className="underline">Contact GAIN Power</Link> for a tailored agreement.</p></div>
-      <p className="text-xs text-black/45 text-center mt-6">Just need one post? <a href="/OrgJobDashboard" className="text-[#144fd9] underline">Buy a single $149 posting from your employer dashboard</a>. Annual memberships include unlimited 30-day listings. Careers Page Sync requires an approved, technically compatible source and is subject to the active-job limit shown above.</p>
+      <p className="text-xs text-black/45 text-center mt-6">Just need one post? <a href="https://careercenter.gainpower.org" target="_blank" rel="noopener noreferrer" className="text-[#144fd9] underline">Post à la carte for $149 on the Career Center</a>. Annual memberships include unlimited 30-day listings. Careers Page Sync requires an approved, technically compatible source and is subject to the active-job limit shown above.</p>
     </div>
   );
 }
