@@ -778,7 +778,7 @@ export default function OrgProfile() {
                   </div>
                 )}
 
-                {(org.women_owned || org.bipoc_owned || org.unionized_workforce || org.is_verified || org.verification_status === 'verified') && (
+                {(org.women_owned || org.bipoc_owned || org.unionized_workforce === "yes" || org.is_verified || org.verification_status === 'verified') && (
                   <div>
                     <h3 className="text-sm font-semibold mb-3 text-black/60 uppercase tracking-wide">Identity</h3>
                     <div className="flex flex-col gap-2">
@@ -797,7 +797,7 @@ export default function OrgProfile() {
                           🏅 BIPOC-Owned
                         </Badge>
                       )}
-                      {org.unionized_workforce && (
+                      {org.unionized_workforce === "yes" && (
                         <Badge className="bg-purple-100 text-purple-700 border border-purple-200 text-xs font-medium px-3 py-1.5 w-fit">
                           🤝 Unionized Workforce
                         </Badge>
