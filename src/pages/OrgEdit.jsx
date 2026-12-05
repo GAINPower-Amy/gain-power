@@ -145,6 +145,7 @@ export default function OrgEdit() {
   const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
   const [selectedStates, setSelectedStates] = useState([]);
+  const allStatesSelected = US_STATES.every((s) => selectedStates.includes(s));
   const [selectedIssues, setSelectedIssues] = useState([]);
   const [selectedProgramTactics, setSelectedProgramTactics] = useState([]);
   const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
@@ -575,7 +576,18 @@ export default function OrgEdit() {
 
           <div>
             <Label>States Served (multi-select)</Label>
-            <p className="text-xs text-black/40 mt-0.5 mb-2">Select all states where your organization operates.</p>
+            <div className="flex items-start justify-between gap-3 mt-0.5 mb-2">
+              <p className="text-xs text-black/40">Select all states where your organization operates.</p>
+              <button
+                type="button"
+                onClick={() => setSelectedStates(allStatesSelected ? [] : [...US_STATES])}
+                className={`shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border transition-colors ${
+                  allStatesSelected ? "bg-black text-white border-black" : "bg-white text-black/70 border-black/15 hover:border-black"
+                }`}
+              >
+                {allStatesSelected ? "Clear all" : "Select all states"}
+              </button>
+            </div>
             <div className="flex flex-wrap gap-2 max-h-60 overflow-y-auto border border-black/10 rounded-xl p-3">
               {US_STATES.map((state) => {
                 const active = selectedStates.includes(state);
