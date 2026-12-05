@@ -23,13 +23,26 @@ export function websiteDomain(org) {
   }
 }
 
+// Clearbit's free logo service was shut down, so the URLs it produced in bulk
+// imports return nothing. They are skipped instead of rendering as broken.
+function isDeadLogoHost(url) {
+  try {
+    return /(^|\.)logo\.clearbit\.com$/i.test(new URL(url).hostname);
+  } catch {
+    return false;
+  }
+}
+
 // Ordered image sources to try for one organization's logo.
 export function orgLogoSources(org) {
   const sources = [];
-  if (isValidImageUrl(org?.logo)) sources.push(String(org.logo).trim());
+  const stored = String(org?.logo ?? "").trim();
+  if (isValidImageUrl(stored) && !isDeadLogoHost(stored)) sources.push(stored);
   const domain = websiteDomain(org);
   if (domain) {
-    sources.push(`https://www.google.com/s2/favicons?sz=128&domain=${encodeURIComponent(domain)}`);
+    // The site's own icon. Google's favicon service answers a failed lookup
+    // with a generic globe, which reads as a broken image on a card.
+    sources.push(`https://icons.duckduckgo.com/ip3/${encodeURIComponent(domain)}.ico`);
   }
   return sources;
 }

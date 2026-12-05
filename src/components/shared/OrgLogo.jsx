@@ -7,7 +7,7 @@ import { orgLogoSources } from "@/lib/orgLogo";
 export default function OrgLogo({
   org,
   className = "",
-  imgClassName = "w-full h-full object-cover",
+  imgClassName = "w-full h-full object-contain p-0.5",
   initialClassName = "text-2xl font-black text-slate-400 uppercase",
 }) {
   const sources = orgLogoSources(org);

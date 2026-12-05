@@ -32,6 +32,19 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
     base44.auth.me().then(setUser).catch(() => {});
   }, []);
 
+  // One shared lookup per page load: which organizations currently have a
+  // published job. Cards read the same cache entry, so the grid makes one call.
+  const { data: orgsWithJobs } = useQuery({
+    queryKey: ["orgs-with-published-jobs"],
+    queryFn: async () => {
+      const page = await base44.entities.Job.filter({ status: "published" }, { limit: 500 });
+      const items = Array.isArray(page) ? page : page.items;
+      return new Set(items.map((job) => job.org_id).filter(Boolean));
+    },
+    staleTime: 5 * 60 * 1000,
+  });
+  const hasJobs = !!orgsWithJobs?.has(org.id);
+
   const { data: recommendations = [] } = useQuery({
     queryKey: ["recommendations", org.id, user?.id],
     queryFn: async () => {
@@ -319,7 +332,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
             >
               Request Intro
             </button>
-          ) : (
+          ) : hasJobs ? (
             <Link
               to={createPageUrl("Jobs")}
               onClick={(e) => e.stopPropagation()}
@@ -327,7 +340,7 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
             >
               View Jobs
             </Link>
-          )}
+          ) : null}
         </div>
       </div>
       <RequestIntroDialog isOpen={isIntroOpen} onClose={() => setIsIntroOpen(false)} vendor={org} user={user} />
