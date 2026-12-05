@@ -12,10 +12,10 @@ const BROWSE_GROUPS = [
     ],
   },
   {
-    title: "Political Consultants, Freelancers, Technology, and Vendors",
-    description: "Political consulting firms, pollsters, digital agencies, and political and civic technology providers.",
+    title: "Democracy Market",
+    description: "Political consultants, freelancers, technology, and vendors: consulting firms, pollsters, digital agencies, and political and civic technology providers.",
     links: [
-      { label: "Browse Political Consultants, Freelancers, Technology, and Vendors", path: "/democracydirectory/marketplace" },
+      { label: "Enter the Democracy Market", path: "/democracymarket" },
     ],
   },
 ];

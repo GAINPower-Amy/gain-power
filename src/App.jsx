@@ -192,6 +192,8 @@ import ProgramEvents from './pages/ProgramEvents';
 import CareersHub from './pages/CareersHub';
 
 import CommunityHub from './pages/CommunityHub';
+import DemocracyMarket from './pages/DemocracyMarket';
+import DemocracyMarketShell from '@/components/democracymarket/DemocracyMarketShell';
 import Roadmap from './pages/Roadmap';
 import Diversity from './pages/Diversity';
 import VendorScoreDashboard from './pages/VendorScoreDashboard';
@@ -335,6 +337,14 @@ const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing']);
 const isMicrositeHost = () =>
   typeof window !== 'undefined' && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
+// democracymarket.org / .com serves the Democracy Market microsite from its root.
+const DEMOCRACY_MARKET_HOSTS = [
+  'democracymarket.org', 'www.democracymarket.org',
+  'democracymarket.com', 'www.democracymarket.com',
+];
+const isDemocracyMarketHost = () =>
+  typeof window !== 'undefined' && DEMOCRACY_MARKET_HOSTS.includes(window.location.hostname.toLowerCase());
+
 // The microsite is not a second address for the platform: a platform page asked
 // for there (jobs, résumé review, advisors, events…) continues on gainpower.org,
 // where that page's own access rules apply.
@@ -356,6 +366,11 @@ const AuthenticatedApp = () => {
   }
   if (isMicrositeHost() && MICROSITE_HANDOFF_PATHS.has(micrositePath)) {
     return <Navigate to={MICROSITE_HOME} replace />;
+  }
+
+  // The Democracy Market is its own microsite: its domains open on the market home.
+  if (isDemocracyMarketHost() && (micrositePath === '/' || micrositePath === '/landing')) {
+    return <Navigate to="/democracymarket" replace />;
   }
 
   // Public launch is closed. Every visitor goes to the existing waitlist;
@@ -563,10 +578,10 @@ const AuthenticatedApp = () => {
         {/* The marketplace hub duplicated the business & consultants directory. */}
         <Route path="/marketplace" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/marketplace/category/:slug" element={<Navigate to="/democracydirectory/marketplace" replace />} />
-        <Route path="/marketplace/compare" element={<LayoutWrapper currentPageName="MarketplaceCompare"><MarketplaceCompare /></LayoutWrapper>} />
-        <Route path="/marketplace/shortlist" element={<LayoutWrapper currentPageName="MarketplaceShortlist"><MarketplaceShortlist /></LayoutWrapper>} />
-        <Route path="/marketplace/manage" element={<LayoutWrapper currentPageName="MarketplaceListingManager"><MarketplaceListingManager /></LayoutWrapper>} />
-        <Route path="/TechnologyProductDetail" element={<LayoutWrapper currentPageName="TechnologyProductDetail"><TechnologyProductDetail /></LayoutWrapper>} />
+        <Route path="/marketplace/compare" element={<DemocracyMarketShell><MarketplaceCompare /></DemocracyMarketShell>} />
+        <Route path="/marketplace/shortlist" element={<DemocracyMarketShell><MarketplaceShortlist /></DemocracyMarketShell>} />
+        <Route path="/marketplace/manage" element={<DemocracyMarketShell><MarketplaceListingManager /></DemocracyMarketShell>} />
+        <Route path="/TechnologyProductDetail" element={<DemocracyMarketShell><TechnologyProductDetail /></DemocracyMarketShell>} />
         {/* Retired: the marketplace merged into the business & consultants directory. */}
         <Route path="/ServicesHub" element={<Navigate to="/democracydirectory/marketplace" replace />} />
         <Route path="/MarketplaceCompare" element={<Navigate to="/marketplace/compare" replace />} />
@@ -579,7 +594,8 @@ const AuthenticatedApp = () => {
         <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
 
         <Route path="/democracydirectory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
-        <Route path="/democracydirectory/marketplace" element={<LayoutWrapper currentPageName="DirectoryBusinesses"><DirectoryBusinesses /></LayoutWrapper>} />
+        <Route path="/democracydirectory/marketplace" element={<DemocracyMarketShell><DirectoryBusinesses /></DemocracyMarketShell>} />
+        <Route path="/democracymarket" element={<DemocracyMarketShell><DemocracyMarket /></DemocracyMarketShell>} />
         <Route path="/democracydirectory/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
         {/* Government sector hidden for now — direct visits land on the directory hub.
             To bring it back: render DirectoryGovernment here again and restore its tile. */}
