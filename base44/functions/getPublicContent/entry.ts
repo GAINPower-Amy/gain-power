@@ -26,7 +26,7 @@ const PUBLIC_ORG_FIELDS = new Set([
   'social_youtube','social_other','categories','tags','values_pro_democracy','values_reproductive_freedom','values_union_friendly',
   'values_climate_action','values_racial_justice','values_gender_equity','women_owned','black_owned','latino_owned','aapi_owned',
   'indigenous_owned','lgbtq_owned','veteran_owned','disability_owned','immigrant_owned','worker_owned','majority_minority_owned',
-  'unionized_workforce','progressive_clients_only','is_verified','verification_status','listing_status','organization_status','status','featured',
+  'unionized_workforce','progressive_clients_only','is_verified','verification_status','listing_status','organization_status','status','featured','membership_plan',
   'availability_status','pricing_narrative','pricing_models','pricing_transparent','pricing_summary','open_to_selling_online','join_marketplace',
   'election_date','target_constituencies','endorses_candidates','donates_to_candidates','makes_independent_expenditures','electoral_focus',
   'election_cycles','geography_regions','org_values','training_focus','offers_fellowships','offers_grants','is_membership_org','accepts_volunteers',
