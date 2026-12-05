@@ -1,8 +1,11 @@
 import React from "react";
 import { orgTypesForSector } from "@/lib/organizationTaxonomy";
 
-export default function NonprofitCategoryGrid({ sector = "nonprofit", onSelectCategory }) {
-  const categories = orgTypesForSector(sector).filter(type => type.value !== "other");
+export default function NonprofitCategoryGrid({ sector = "nonprofit", onSelectCategory, categories: providedCategories }) {
+  // Callers pass the types that actually exist in the loaded records, so no tile
+  // can lead to an empty result set.
+  const categories = providedCategories
+    || orgTypesForSector(sector).filter(type => type.value !== "other");
   return (
     <div>
       <div className="mb-8 text-center">

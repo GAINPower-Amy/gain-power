@@ -221,6 +221,11 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const availableTeamSizes = useMemo(() => getOptions("team_size", false), [orgs]);
   const availableOrgTypes = useMemo(() => getOptions("org_type", false), [orgs]);
 
+  // A category landing grid only helps when the loaded records actually split into
+  // more than one organization type. Otherwise every tile leads to an empty list,
+  // so the directory opens straight into the filtered results instead.
+  const browseByCategory = isLandingView && availableOrgTypes.length > 1;
+
   const toggleLocation = (loc) => {
     setSelectedLocations((prev) => prev.includes(loc) ? prev.filter((l) => l !== loc) : [...prev, loc]);
   };
@@ -482,17 +487,21 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       </div>
 
       {/* Category Landing Grid */}
-      {isLandingView && <NonprofitCategoryGrid sector={sector} onSelectCategory={handleSelectCategory} />}
+      {browseByCategory && (
+        <NonprofitCategoryGrid sector={sector} categories={availableOrgTypes} onSelectCategory={handleSelectCategory} />
+      )}
 
       {/* Back to categories + sort */}
-      {!isLandingView && (
+      {(!isLandingView || !browseByCategory) && (
         <div className="flex items-center justify-between mb-6">
-          <button
-            onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
-            className="flex items-center gap-1.5 text-sm text-black/50 hover:text-black transition-colors"
-          >
-            <ArrowLeft className="w-4 h-4" /> Back to categories
-          </button>
+          {browseByCategory ? (
+            <button
+              onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
+              className="flex items-center gap-1.5 text-sm text-black/50 hover:text-black transition-colors"
+            >
+              <ArrowLeft className="w-4 h-4" /> Back to categories
+            </button>
+          ) : <span />}
           <Select value={sortBy} onValueChange={setSortBy}>
             <SelectTrigger className="w-40 rounded-xl border-black/10">
               <SelectValue />
@@ -507,7 +516,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       )}
 
       {/* Main Content with Sidebar */}
-      <div className={`flex flex-col lg:flex-row gap-6 ${isLandingView ? "hidden" : ""}`}>
+      <div className={`flex flex-col lg:flex-row gap-6 ${browseByCategory ? "hidden" : ""}`}>
         <FilterSidebar
           showVendorFilters={sector === "business"}
           showPoliticalFilters={sector === "political" || sector === "nonprofit"}
