@@ -216,10 +216,10 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
             )}
 
             {/* Directory attribution and identity badges */}
-            {(org.hgl_portfolio || org.women_owned || org.bipoc_owned || org.unionized_workforce === 'yes' || org.hiring_status === 'actively_hiring') && (
+            {(org.hgl_portfolio || org.women_owned || org.bipoc_owned || org.unionized_workforce === 'yes' || hasJobs) && (
               <div className="flex flex-wrap gap-1 mt-2.5">
                 {org.hgl_portfolio && <span title="Listed in the Higher Ground Labs portfolio" className="px-2 py-0.5 bg-indigo-50 text-indigo-800 border border-indigo-200 text-[9px] font-bold rounded-sm uppercase tracking-wider">HGL Portfolio</span>}
-                {org.hiring_status === 'actively_hiring' && <span className="px-2 py-0.5 bg-[#bffa30]/30 text-green-900 text-[9px] font-bold rounded-sm uppercase tracking-wider">Actively Hiring</span>}
+                {hasJobs && <span className="px-2.5 py-0.5 bg-[#bffa30]/40 text-[#1a4320] text-[9px] font-bold rounded-full uppercase tracking-wider shadow-sm">We're Hiring</span>}
                 {org.women_owned && <span className="px-2 py-0.5 bg-purple-100 text-purple-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Women-Owned</span>}
                 {org.bipoc_owned && <span className="px-2 py-0.5 bg-orange-100 text-orange-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">BIPOC-Owned</span>}
                 {org.unionized_workforce === 'yes' && <span className="px-2 py-0.5 bg-blue-100 text-blue-700 text-[9px] font-bold rounded-sm uppercase tracking-wider">Unionized</span>}
