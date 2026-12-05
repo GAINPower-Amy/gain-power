@@ -11,6 +11,30 @@ import { normalizeOrgName, buildOrgNameIndex, findOrCreateOrgByEmployerName } fr
 const SITE_ID = "22759";
 const API_BASE = "https://api.careerwebsite.com/v1/gateway/job-search";
 
+// Career Center postings often carry very large HTML bodies (inline styles, base64
+// images), which the Job record rejects. Strip the heavy parts and cap the body so
+// the write always succeeds, keeping a link to the full posting.
+// Job records already store bodies up to ~17k characters, so 15k is a safe ceiling.
+const DESCRIPTION_LIMIT = 15000;
+function safeDescription(raw: any, canonicalUrl: string) {
+  const fallback = `To read the full job description and apply, please visit: ${canonicalUrl}`;
+  let html = String(raw || "").trim();
+  if (!html) return fallback;
+  html = html
+    .replace(/<(script|style|iframe)[^>]*>[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<img[^>]*>/gi, " ")
+    .replace(/data:[^"'\s)]{200,}/gi, " ")
+    .replace(/\s{3,}/g, " ")
+    .trim();
+  if (!html) return fallback;
+  if (html.length > DESCRIPTION_LIMIT) {
+    const cut = html.lastIndexOf(">", DESCRIPTION_LIMIT);
+    html = html.slice(0, cut > 0 ? cut + 1 : DESCRIPTION_LIMIT);
+    html += `<p><a href="${canonicalUrl}">Read the full job description and apply on the GAIN Power Career Center</a></p>`;
+  }
+  return html;
+}
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -96,7 +120,7 @@ Deno.serve(async (req) => {
         external_id: externalId,
         status: "published",
         published_at: doc.posted_date || new Date().toISOString(),
-        description: doc.description || `To read the full job description and apply, please visit: ${canonicalUrl}`,
+        description: safeDescription(doc.description, canonicalUrl),
       };
 
       const normalizedCompany = normalizeOrgName(company);
