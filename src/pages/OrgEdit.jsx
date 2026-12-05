@@ -84,7 +84,7 @@ export default function OrgEdit() {
     categories: [], tags: [], share_image: "", culture_video_url: "",
     values_pro_democracy: false, values_reproductive_freedom: false, values_union_friendly: false,
     values_climate_action: false, values_racial_justice: false, values_gender_equity: false,
-    women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, indigenous_owned: false, unionized_workforce: false, provider_market_position: "", progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
+    women_owned: false, veteran_owned: false, black_owned: false, latino_owned: false, lgbtq_owned: false, bipoc_owned: false, indigenous_owned: false, unionized_workforce: "not_answered", provider_market_position: "", progressive_clients_only: false, hidden_tabs: [], election_date: "", pricing_narrative: "", rate_sheet_url: "", open_to_selling_online: false, join_marketplace: false,
   });
   const [valuesAgreed, setValuesAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
@@ -570,7 +570,7 @@ export default function OrgEdit() {
             <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.lgbtq_owned} onCheckedChange={(v) => updateField("lgbtq_owned", v)} /> LGBTQ+-Owned</label>
             <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.bipoc_owned} onCheckedChange={(v) => updateField("bipoc_owned", v)} /> Other BIPOC-Owned</label>
             <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.indigenous_owned} onCheckedChange={(v) => updateField("indigenous_owned", v)} /> Native American-Owned</label>
-            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce} onCheckedChange={(v) => updateField("unionized_workforce", v)} /> Unionized Workforce</label>
+            <label className="flex items-center gap-2 text-sm"><Checkbox checked={form.unionized_workforce === "yes"} onCheckedChange={(v) => updateField("unionized_workforce", v ? "yes" : "no")} /> Unionized Workforce</label>
           </div>
         </div>
 
