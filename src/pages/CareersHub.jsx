@@ -1,8 +1,7 @@
 import { useEffect } from "react";
 
-// Career Center content now lives at the external GAIN Career Center.
-// Redirect any in-app link or bookmark to it.
-const CAREER_CENTER_URL = "https://careercenter.gainpower.org/";
+// Job listings live in the app now: this old route forwards to the jobs page.
+const CAREER_CENTER_URL = "/jobs";
 
 export default function CareersHub() {
   useEffect(() => {
