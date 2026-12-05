@@ -43,7 +43,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const [selectedTactics, setSelectedTactics] = useState([]);
   const [selectedLegalStructures, setSelectedLegalStructures] = useState([]);
   const [selectedIssueFocus, setSelectedIssueFocus] = useState([]);
-  const [sortBy, setSortBy] = useState("name");
+  const [sortBy, setSortBy] = useState("featured");
 
   const [selectedTargetConstituencies, setSelectedTargetConstituencies] = useState([]);
   const [selectedProgramTacticFocus, setSelectedProgramTacticFocus] = useState([]);
@@ -311,27 +311,30 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
     if (offersFellowships) result = result.filter((o) => o.offers_fellowships);
     if (offersGrants) result = result.filter((o) => o.offers_grants);
 
-    // Default browse order is plain alphabetical (name), so members can scan
-    // the directory A-Z. Membership-tier priority only applies when a visitor
-    // deliberately picks Featured First or Newest.
-    if (sortBy === "name") {
-      result.sort((a, b) => a.org_name?.localeCompare(b.org_name) || 0);
-    } else {
-      const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
-      result.sort((a, b) => {
-        const aTier = membershipOrder[a.membership_plan] || 0;
-        const bTier = membershipOrder[b.membership_plan] || 0;
-        if (aTier !== bTier) return bTier - aTier;
+    // Featured organizations are always pinned to the top, whichever sort is
+    // chosen. The sort then orders the featured group and the rest.
+    const membershipOrder = { large: 4, medium: 3, small: 2, none: 1 };
+    result.sort((a, b) => {
+      const aFeatured = a.featured ? 1 : 0;
+      const bFeatured = b.featured ? 1 : 0;
+      if (aFeatured !== bFeatured) return bFeatured - aFeatured;
 
-        // Within the same tier, more complete profiles rank higher than sparse ones
-        const aComplete = orgCompletenessScore(a);
-        const bComplete = orgCompletenessScore(b);
-        if (aComplete !== bComplete) return bComplete - aComplete;
+      if (sortBy === "newest") return new Date(b.created_date) - new Date(a.created_date);
+      if (sortBy === "updated") return new Date(b.updated_date) - new Date(a.updated_date);
+      if (sortBy === "name") return (a.org_name || "").localeCompare(b.org_name || "");
 
-        if (sortBy === "newest") return new Date(b.created_date) - new Date(a.created_date);
-        return (b.featured ? 1 : 0) - (a.featured ? 1 : 0);
-      });
-    }
+      // Featured (default): strongest listings first — membership tier, then
+      // how complete the profile is, then alphabetical.
+      const aTier = membershipOrder[a.membership_plan] || 0;
+      const bTier = membershipOrder[b.membership_plan] || 0;
+      if (aTier !== bTier) return bTier - aTier;
+
+      const aComplete = orgCompletenessScore(a);
+      const bComplete = orgCompletenessScore(b);
+      if (aComplete !== bComplete) return bComplete - aComplete;
+
+      return (a.org_name || "").localeCompare(b.org_name || "");
+    });
     return result;
   }, [orgs, search, selectedOrgTypeFilter, selectedLocations, selectedSpecialties, selectedGeographyScopes, selectedStates, selectedConstituencies, selectedTactics, selectedLegalStructures, selectedIssueFocus, selectedTargetConstituencies, selectedProgramTacticFocus, selectedGeographyRegions, selectedOrgValues, selectedTrainingFocus, selectedLanguagesServed, selectedHiringStatuses, selectedBudgetScales, selectedTeamSizes, selectedOrgTypes, endorsesCandidates, donatesToCandidates, makesIndependentExpenditures, offersFellowships, offersGrants, verifiedOnly, progressiveClientsOnly, womenOwned, bipocOwned, unionizedWorkforce, sortBy]);
 
@@ -503,12 +506,13 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
             </button>
           ) : <span />}
           <Select value={sortBy} onValueChange={setSortBy}>
-            <SelectTrigger className="w-40 rounded-xl border-black/10">
+            <SelectTrigger className="w-48 rounded-xl border-black/10">
               <SelectValue />
             </SelectTrigger>
             <SelectContent>
-              <SelectItem value="featured">Featured First</SelectItem>
+              <SelectItem value="featured">Featured first</SelectItem>
               <SelectItem value="newest">Newest</SelectItem>
+              <SelectItem value="updated">Recently updated</SelectItem>
               <SelectItem value="name">Name A-Z</SelectItem>
             </SelectContent>
           </Select>
