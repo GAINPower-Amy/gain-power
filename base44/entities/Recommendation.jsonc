@@ -6,6 +6,19 @@
       "type": "string",
       "description": "Organization/provider being recommended"
     },
+    "sentiment": {
+      "type": "string",
+      "enum": [
+        "positive",
+        "concern"
+      ],
+      "enumColors": [
+        "green",
+        "red"
+      ],
+      "default": "positive",
+      "description": "Reviewer's classification. positive = the provider approves it and publishes it. concern = it goes to GAIN Power review; the provider cannot remove it."
+    },
     "headline": {
       "type": "string",
       "maxLength": 180
@@ -159,7 +172,8 @@
         "self_attested",
         "gain_relationship",
         "evidence_review",
-        "admin_verified"
+        "admin_verified",
+        "provider_approved"
       ],
       "default": "self_attested",
       "rls": {
@@ -173,6 +187,51 @@
     "published_at": {
       "type": "string",
       "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "org_review_status": {
+      "type": "string",
+      "enum": [
+        "awaiting_provider",
+        "approved_by_provider",
+        "declined_by_provider",
+        "gain_review"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "gray",
+        "blue"
+      ],
+      "default": "awaiting_provider",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "description": "Server-only routing state. positive reviews wait on the provider; concerns are routed to GAIN Power and cannot be decided by the provider."
+    },
+    "org_decision_at": {
+      "type": "string",
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "org_decision_by": {
+      "type": "string",
       "rls": {
         "write": {
           "user_condition": {

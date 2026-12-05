@@ -168,6 +168,7 @@ import StandardRFP from './pages/StandardRFP';
 import RecruiterDashboard from './pages/RecruiterDashboard';
 import OrgEdit from './pages/OrgEdit';
 import OrgDashboard from './pages/OrgDashboard';
+import OrgRecommendations from './pages/OrgRecommendations';
 import OrgCompare from './pages/OrgCompare';
 import OrgPremiumEdit from './pages/OrgPremiumEdit';
 import Resources from './pages/Resources';
@@ -1130,6 +1131,11 @@ const AuthenticatedApp = () => {
         <Route path="/OrgDashboard" element={
           <LayoutWrapper currentPageName="OrgDashboard">
             <OrgDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/OrgRecommendations" element={
+          <LayoutWrapper currentPageName="OrgRecommendations">
+            <OrgRecommendations />
           </LayoutWrapper>
         } />
         <Route path="/OrgPremiumEdit" element={

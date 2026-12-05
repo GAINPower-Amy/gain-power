@@ -4,6 +4,7 @@ const RELATIONSHIPS = new Set(['paid_client','organization_hired','collaborator'
 const VISIBILITIES = new Set(['public','members_only','verified_anonymous']);
 const CLIENT_TYPES = new Set(['federal_candidate','statewide_candidate','state_legislative_candidate','local_candidate','ballot_measure','party_committee','pac_super_pac','independent_expenditure','nonprofit_501c3','nonprofit_501c4','labor_union','advocacy_organization','foundation_funder','government_office','coalition','membership_organization','other']);
 const ENGAGEMENT_SIZES = new Set(['under_10k','10k_50k','50k_250k','250k_1m','1m_plus','prefer_not_to_say']);
+const SENTIMENTS = new Set(['positive','concern']);
 const cleanText = (value: unknown, max: number) => String(value || '').trim().slice(0, max);
 const cleanStrings = (value: unknown, maxItems = 30, maxLen = 100) => Array.isArray(value) ? value.slice(0, maxItems).map((v) => cleanText(v, maxLen)).filter(Boolean) : [];
 
@@ -35,6 +36,7 @@ export default async function(req: Request) {
     if (!gainId) return Response.json({ error: 'A valid GAIN ID is required to submit a recommendation' }, { status: 403 });
 
     const attributedIdentity = visibility !== 'verified_anonymous';
+    const sentiment = SENTIMENTS.has(body.sentiment) ? body.sentiment : 'positive';
     const clientType = CLIENT_TYPES.has(body.client_type) ? body.client_type : null;
     const engagementSize = ENGAGEMENT_SIZES.has(body.engagement_size) ? body.engagement_size : null;
     const cycleYear = Number(body.cycle_year);
@@ -61,7 +63,11 @@ export default async function(req: Request) {
       public_recommender_name: attributedIdentity ? cleanText(user.full_name || user.name || '', 200) || null : null,
       public_recommender_org: attributedIdentity ? recommenderOrg || null : null,
       public_recommender_title: attributedIdentity ? recommenderTitle || null : null,
+      sentiment,
       status: 'pending',
+      // Positive reviews wait on the provider to approve; concerns go to GAIN Power
+      // and the provider never gets to decide them.
+      org_decision_at: null,
       verification_status: 'pending',
       verification_method: 'self_attested',
       dispute_status: 'none',

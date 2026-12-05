@@ -36,6 +36,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
     relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "",
     project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "",
     engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public",
+    sentiment: "positive",
     direct_experience_attested: false, verification_contact_allowed: true, service_category_slugs: [],
   });
 
@@ -77,14 +78,19 @@ export default function ReviewForm({ orgId, onSuccess }) {
         repeat_client: formData.repeat_client,
         would_serve_as_reference: formData.would_serve_as_reference,
         visibility: formData.visibility,
+        sentiment: formData.sentiment,
         direct_experience_attested: formData.direct_experience_attested,
         verification_contact_allowed: formData.verification_contact_allowed,
       });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["recommendations"] });
-      toast.success("Recommendation submitted to GAIN for review.");
-      setFormData({ relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "", project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "", engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public", direct_experience_attested: false, verification_contact_allowed: true, service_category_slugs: [] });
+      toast.success(
+        formData.sentiment === "concern"
+          ? "Concern submitted to GAIN Power for review."
+          : "Recommendation sent to the provider for approval."
+      );
+      setFormData({ relationship_type: "", headline: "", recommendation_text: "", recommender_org: "", recommender_title: "", project_name: "", project_type: "", client_type: "", cycle_year: "", region: "", strength_tags: "", engagement_size: "", repeat_client: false, would_serve_as_reference: false, visibility: "public", sentiment: "positive", direct_experience_attested: false, verification_contact_allowed: true, service_category_slugs: [] });
       onSuccess?.();
     },
     onError: (error) => toast.error(error.message),
@@ -97,6 +103,22 @@ export default function ReviewForm({ orgId, onSuccess }) {
         <p className="text-sm text-black/60">Share professional experience that can help another GAIN member make a better hiring decision. There are no scores or star ratings.</p>
       </CardHeader>
       <CardContent className="space-y-6">
+        <div>
+          <Label>Is this a positive recommendation or a concern? *</Label>
+          <div className="grid sm:grid-cols-2 gap-2 mt-2">
+            {[
+              ["positive", "Positive recommendation", "Goes to the provider to approve and publish."],
+              ["concern", "Concern / negative experience", "Goes to GAIN Power for review. The provider cannot remove it."],
+            ].map(([value, label, desc]) => (
+              <button key={value} type="button" onClick={() => setFormData({ ...formData, sentiment: value })}
+                className={`rounded-xl border-2 px-4 py-3 text-left transition-all ${formData.sentiment === value ? "border-black bg-black text-white" : "border-black/10 hover:border-black/30"}`}>
+                <p className="font-semibold text-sm">{label}</p>
+                <p className={`text-xs mt-0.5 ${formData.sentiment === value ? "text-white/70" : "text-black/45"}`}>{desc}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+
         <div>
           <Label>How did you work with them? *</Label>
           <div className="grid sm:grid-cols-2 gap-2 mt-2">
@@ -148,7 +170,7 @@ export default function ReviewForm({ orgId, onSuccess }) {
           <label className="flex items-start gap-3 text-sm"><input type="checkbox" className="mt-1" checked={formData.verification_contact_allowed} onChange={(e) => setFormData({ ...formData, verification_contact_allowed: e.target.checked })} /><span><strong>GAIN may contact me to verify the relationship or context.</strong><br/><span className="text-xs text-black/55">Verification information stays separate from the published recommendation.</span></span></label>
         </div>
 
-        <div className="bg-slate-50 border rounded-xl p-4 flex gap-3"><Users className="w-5 h-5 shrink-0 text-[#144fd9]"/><p className="text-sm text-black/65"><strong>GAIN moderates recommendations before publication.</strong> The provider does not approve or decline what you submit. It may respond publicly or privately dispute factual issues with GAIN. A verified label confirms relationship/context review, not a GAIN endorsement of the provider.</p></div>
+        <div className="bg-slate-50 border rounded-xl p-4 flex gap-3"><Users className="w-5 h-5 shrink-0 text-[#144fd9]"/><p className="text-sm text-black/65"><strong>Positive recommendations are published once the provider approves them.</strong> Concerns go to GAIN Power for review, and the provider cannot remove them. A verified label confirms relationship/context review, not a GAIN endorsement of the provider.</p></div>
         <Button onClick={() => submitRecommendation.mutate()} disabled={submitRecommendation.isPending || !formData.direct_experience_attested} className="w-full bg-black text-white hover:bg-black/80">{submitRecommendation.isPending ? "Submitting…" : "Submit Recommendation for Review"}</Button>
       </CardContent>
     </Card>
