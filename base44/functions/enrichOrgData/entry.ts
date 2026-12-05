@@ -16,7 +16,8 @@ Deno.serve(async (req) => {
         }
 
         const prompt = `Search the internet for the political/advocacy organization or consulting firm: "${query}". 
-        Extract the following information about them to build a directory profile:
+        Extract the following information about them to build a directory profile.
+        HARD RULE: report only facts you can read on a real page you actually found. Never infer, estimate or fill in a plausible value, and never carry a date or figure over from a related subject (a state, a parent body, an industry). If a field is not explicitly stated on a source, leave it empty.
         - Exact organization name
         - A short tagline (max 120 chars)
         - A detailed description (about section)
@@ -24,8 +25,7 @@ Deno.serve(async (req) => {
         - Primary location (City, State)
         - LinkedIn profile URL
         - Twitter/X profile URL
-        - Founding year
-        - Organization type (guess from: political_consulting, nonprofit_advocacy, pac_super_pac, labor_union, candidate_campaign, ballot_measure, other)
+        - Organization type (pick one from: political_consulting, nonprofit_advocacy, pac_super_pac, labor_union, candidate_campaign, ballot_measure, other)
         - Logo image URL (find a high quality logo URL from their website, LinkedIn, or social media pages)
         - Cover image URL (find a high quality header/cover image URL from their LinkedIn, Twitter, or Facebook page)
         
@@ -45,7 +45,6 @@ Deno.serve(async (req) => {
                     primary_location: { type: "string" },
                     social_linkedin: { type: "string" },
                     social_twitter: { type: "string" },
-                    founding_year: { type: "string" },
                     org_type: { type: "string" },
                     logo_url: { type: "string" },
                     cover_image_url: { type: "string" }

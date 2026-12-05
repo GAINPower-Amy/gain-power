@@ -39,7 +39,8 @@ Deno.serve(async (req) => {
     for (const org of stubs) {
       try {
         const prompt = `Search the internet for the political/advocacy organization, consulting firm, campaign, or employer: "${org.org_name}".
-        Extract information to build a directory profile:
+        Extract information to build a directory profile.
+        HARD RULE: report only facts you can read on a real page you actually found. Never infer, estimate or fill in a plausible value, and never carry a date or figure over from a related subject (a state, a parent body, an industry). If a field is not explicitly stated on a source, leave it empty.
         - Exact organization name (correct any minor spelling issues)
         - A short tagline (max 120 chars)
         - A detailed description (about section, 2-3 paragraphs)
@@ -47,7 +48,6 @@ Deno.serve(async (req) => {
         - Primary location (City, State)
         - LinkedIn profile URL
         - Twitter/X profile URL
-        - Founding year
         - Organization type (pick one: political_consulting, tech_data_vendor, creative_media_vendor, legal_compliance_accounting, fundraising_vendor, field_organizing_vendor, training_coaching, nonprofit_advocacy, party_committee, pac_super_pac, voter_education_registration, labor_union, candidate_campaign, ballot_measure, coalition_table, academic_institute, other)
         - Logo image URL (find a high quality logo URL from their website, LinkedIn, or social media)
         - Cover image URL (find a high quality header/cover image from LinkedIn, Twitter, or Facebook)
@@ -69,7 +69,6 @@ Deno.serve(async (req) => {
               primary_location: { type: 'string' },
               social_linkedin: { type: 'string' },
               social_twitter: { type: 'string' },
-              founding_year: { type: 'string' },
               org_type: { type: 'string' },
               logo_url: { type: 'string' },
               cover_image_url: { type: 'string' },
@@ -87,7 +86,6 @@ Deno.serve(async (req) => {
           primary_location: response.primary_location || '',
           social_linkedin: response.social_linkedin || '',
           social_twitter: response.social_twitter || '',
-          founding_year: response.founding_year || '',
           categories: Array.isArray(response.categories) ? response.categories : [],
           tags: Array.isArray(response.tags) ? response.tags : [],
           verification_source: 'manual'
