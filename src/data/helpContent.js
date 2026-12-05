@@ -77,7 +77,7 @@ export const HELP_TOPICS = [
       {
         id: "directories-menu",
         q: "What's in the Directories menu?",
-        a: "The Directories menu helps you browse the community by organization type: Directory Home (the entry point), Political Parties/Candidates & Committees, Nonprofits, and Consultants & Service Providers. Each directory is a separate listing with its own filters. Service providers and firms live in the consultants directory; nonprofits, campaigns, and committees have their own categories.",
+        a: "The Directories menu helps you browse the community by organization type: Directory Home (the entry point), Political Parties/Candidates & Committees, Nonprofits, and Political Consultants, Freelancers, Technology, and Vendors. Each directory is a separate listing with its own filters. Service providers and firms live in the consultants directory; nonprofits, campaigns, and committees have their own categories.",
       },
       {
         id: "community-menu",

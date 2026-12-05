@@ -46,7 +46,7 @@ const NAV_ITEMS = [
       { label: "All Organizations", path: "/democracydirectory?browse=all" },
       { label: "Nonprofits & Advocacy", path: "/democracydirectory/nonprofits" },
       { label: "Campaigns, Parties & Committees", path: "/democracydirectory/political" },
-      { label: "Companies & Service Providers", path: "/democracydirectory/marketplace" },
+      { label: "Political Consultants, Freelancers, Technology, and Vendors", path: "/democracydirectory/marketplace" },
       { label: "Media & Publishers", path: "/DirectoryMedia" },
     ]
   },
@@ -601,11 +601,11 @@ export default function Layout({ children, currentPageName }) {
                     <Link to="/MySessions" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Coaching</Link>
                     <Link to="/Jobs" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find a Campaign</Link>
                     {/* Temporarily hidden — training hub returns later. */}
-                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Browse Companies &amp; Service Providers</Link>
+                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Browse Political Consultants, Freelancers, Technology, and Vendors</Link>
                   </div>
                   <div>
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Organizations</p>
-                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Service Providers</Link>
+                    <Link to="/democracydirectory/marketplace" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Find Political Consultants, Freelancers, Technology, and Vendors</Link>
                     <Link to="/OrgJobDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">Employer Dashboard</Link>
                     <Link to="/OrgDashboard" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-black/70 hover:text-black hover:bg-black/5 rounded-lg pl-6">My Organizations</Link>
                     <Link to="/ProgramMPX" onClick={() => setMobileOpen(false)} className="block px-3 py-2 text-sm text-[#144fd9] font-semibold hover:text-black hover:bg-black/5 rounded-lg pl-6">MPX Employer Services</Link>
@@ -687,7 +687,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/jobs" className="block text-sm text-white/50 hover:text-white">Jobs</Link>
                 <Link to="/events" className="block text-sm text-white/50 hover:text-white">Events</Link>
                 <Link to="/posts" className="block text-sm text-white/50 hover:text-white">Posts</Link>
-                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Companies &amp; Service Providers</Link>
+                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Political Consultants, Freelancers, Technology, and Vendors</Link>
               </div>
             </div>
             <div>
@@ -706,7 +706,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/Apply" className="block text-sm text-white/50 hover:text-white">Create Your Profile</Link>
                 <Link to="/Apply?intent=org" className="block text-sm text-white/50 hover:text-white">Create an Organization</Link>
                 <a href="https://careercenter.gainpower.org/" target="_blank" rel="noopener noreferrer" className="block text-sm text-white/50 hover:text-white">Post a Job</a>
-                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Find Service Providers</Link>
+                <Link to="/democracydirectory/marketplace" className="block text-sm text-white/50 hover:text-white">Find Political Consultants, Freelancers, Technology, and Vendors</Link>
                 <Link to="/people" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
                 <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
