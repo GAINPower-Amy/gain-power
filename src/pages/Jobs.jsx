@@ -13,6 +13,7 @@ import JobAlertModal from "../components/jobs/JobAlertModal";
 import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
 import { Bell, X } from "lucide-react";
 import AdBanner from "@/components/shared/AdBanner";
+import JobLogo from "@/components/shared/JobLogo";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -47,17 +48,12 @@ function JobCard({ job }) {
     >
       <div className="flex items-start gap-3.5">
         <div className="w-12 h-12 rounded-xl border border-black/[0.07] shrink-0 bg-[#12ccf7]/[0.08] flex items-center justify-center overflow-hidden">
-          {job.org_logo || job.share_image ? (
-            <img
-              src={job.org_logo || job.share_image}
-              alt={job.org_name || "Company Logo"}
-              className="w-full h-full object-contain p-1.5"
-            />
-          ) : (
-            <span className="text-lg font-black text-[#144fd9] uppercase">
-              {(job.org_name || "C").charAt(0)}
-            </span>
-          )}
+          <JobLogo
+            src={job.org_logo || job.share_image}
+            name={job.org_name}
+            imgClassName="w-full h-full object-contain p-1.5"
+            letterClassName="text-lg font-black text-[#144fd9] uppercase"
+          />
         </div>
         <div className="flex-1 min-w-0">
           <h3 className="font-bold text-[15px] leading-snug line-clamp-2 group-hover:text-[#144fd9] transition-colors">

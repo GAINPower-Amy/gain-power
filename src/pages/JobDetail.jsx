@@ -10,6 +10,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import JobLogo from "@/components/shared/JobLogo";
 import { Label } from "@/components/ui/label";
 import { toast } from "sonner";
 import ReactMarkdown from "react-markdown";
@@ -317,7 +318,12 @@ export default function JobDetail() {
 
       <div className="flex items-start gap-5 mb-8">
         <div className="w-20 h-20 rounded-xl bg-black shrink-0 flex items-center justify-center overflow-hidden ring-1 ring-black/10">
-          {employerLogo ? <img src={employerLogo} alt={`${job.org_name || "Employer"} logo`} className="w-full h-full object-contain bg-white" /> : <Building2 className="w-8 h-8 text-white/40" />}
+          <JobLogo
+            src={employerLogo}
+            name={job.org_name}
+            imgClassName="w-full h-full object-contain bg-white"
+            letterClassName="text-3xl font-black text-white/60 uppercase"
+          />
         </div>
         <div className="flex-1 min-w-0">
           <h1 className="text-3xl md:text-4xl font-bold leading-tight">{job.title}</h1>
