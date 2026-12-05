@@ -337,10 +337,12 @@ const MICROSITE_HANDOFF_PATHS = new Set(['/', '/landing']);
 const isMicrositeHost = () =>
   typeof window !== 'undefined' && MICROSITE_HOSTS.includes(window.location.hostname.toLowerCase());
 
-// democracymarket.org / .com serves the Democracy Market microsite from its root.
+// Every Democracy Market domain serves the microsite from its root.
 const DEMOCRACY_MARKET_HOSTS = [
   'democracymarket.org', 'www.democracymarket.org',
   'democracymarket.com', 'www.democracymarket.com',
+  'democracymarketplace.org', 'www.democracymarketplace.org',
+  'democracymarketplace.com', 'www.democracymarketplace.com',
 ];
 const isDemocracyMarketHost = () =>
   typeof window !== 'undefined' && DEMOCRACY_MARKET_HOSTS.includes(window.location.hostname.toLowerCase());
