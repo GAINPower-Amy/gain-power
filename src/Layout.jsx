@@ -233,7 +233,7 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
             <Link to="/" aria-label="GAIN Power home" className="flex items-center shrink-0">
-              <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/99569205d5f035452da809c97bedcdf3_gainpower-pill-logo.png" alt="GAIN Power" className="h-9 w-auto" />
+              <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/99569205d5f035452da809c97bedcdf3_gainpower-pill-logo.png" alt="GAIN Power" className="h-10 lg:h-11 w-auto" />
             </Link>
 
             {/* Desktop Nav */}
