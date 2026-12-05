@@ -225,6 +225,8 @@ export default function JobDetail() {
   // jobApplyLink drops anything that isn't http(s), a safe relative path, or a
   // valid mailto address, so a javascript:/data: value can never be opened.
   const applyUrl = jobApplyLink(job.external_url);
+  // Career Center postings keep their application form on the Career Center itself.
+  const isCareerCenterApply = !!applyUrl && /careercenter\.gainpower\.org/i.test(applyUrl);
 
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
@@ -332,17 +334,17 @@ export default function JobDetail() {
         </div>
       </div>
 
-      <div className="flex gap-3 mb-8">
+      <div className="mb-8">
+      <div className="flex flex-wrap items-center gap-3">
         {applyUrl ? (
           <Button
             className="bg-black text-white hover:bg-black/80 rounded-full px-6"
             onClick={() => {
-              if (!user) return base44.auth.redirectToLogin(window.location.href);
               base44.functions.invoke('trackJobView', { job_id: job.id, org_id: job.org_id, event_type: 'job_apply_click' }).catch(() => {});
               window.open(applyUrl, "_blank", "noopener,noreferrer");
             }}
           >
-            <ExternalLink className="w-4 h-4 mr-2" /> Apply Now
+            <ExternalLink className="w-4 h-4 mr-2" /> {isCareerCenterApply ? "Apply on GAIN Career Center" : "Apply Now"}
           </Button>
         ) : (
           <div className="flex gap-2">
@@ -399,6 +401,12 @@ export default function JobDetail() {
           shareUrl={`${window.location.origin}/functions/socialShare?type=job&id=${job.id}&origin=${encodeURIComponent(window.location.origin)}`} 
           className="rounded-full" 
         />
+      </div>
+      {isCareerCenterApply && (
+        <p className="text-xs text-black/45 mt-3">
+          This posting lives on the GAIN Power Career Center. Apply there to send your application straight to {job.org_name || "the employer"}.
+        </p>
+      )}
       </div>
 
       {job.video_url && (
