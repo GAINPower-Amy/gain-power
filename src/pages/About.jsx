@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { Globe, Users, Award, Shield, Compass, Mail, Heart } from "lucide-react";
 import ContactForm from "@/components/shared/ContactForm";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
@@ -61,6 +62,10 @@ export default function About() {
         <h2 className="text-3xl font-bold">Made possible by our community</h2>
         <p className="text-lg text-black/70 leading-relaxed">
           Our work is made possible by a generous community of sponsors, members, donors, partners, volunteers, advisors, contributors, and users. Your funding, expertise, relationships, ideas, feedback, and participation help bring these tools to life and make them better. We are deeply grateful to everyone who invests in this community, shares what they know, and uses these resources to strengthen democracy.
+        </p>
+        <p className="text-lg text-black/70 leading-relaxed">
+          We are especially grateful to the elected officials and senior operatives who serve on our{" "}
+          <Link to="/honorary-council" className="text-[#144fd9] font-medium hover:underline">Honorary Advisory Council</Link>.
         </p>
       </section>
 

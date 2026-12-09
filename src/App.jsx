@@ -246,7 +246,7 @@ const PUBLIC_PAGE_KEYS = new Set([
   "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
   "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
   "Contact", "OurStory", "Pricing", "WhyListYourOrg", "CookiePolicy", "PrivacyPolicy", "TermsOfService", "RecommendationGuidelines",
-  "GetInvolved", "TalentTransition"
+  "GetInvolved", "TalentTransition", "HonoraryCouncil"
 ]);
 
 const PUBLIC_PATHS = new Set([
@@ -255,6 +255,7 @@ const PUBLIC_PATHS = new Set([
   '/jobs', '/post-a-job', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/testimonial', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
+  '/honorary-council',
   '/standard-solicitations', '/employer-services', '/programmpx',
   '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory', '/submit-story-idea',
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
@@ -543,6 +544,9 @@ const AuthenticatedApp = () => {
       <Route path="/ConsultantsHub" element={<Navigate to="/democracydirectory/marketplace" replace />} />
       <Route path="/ProgramIdea" element={<Navigate to="/" replace />} />
       <Route path="/about" element={<LayoutWrapper currentPageName="About"><Pages.About /></LayoutWrapper>} />
+      {/* Part of the About section: readable without an account, like About itself. */}
+      <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
+      <Route path="/HonoraryCouncil" element={<Navigate to="/honorary-council" replace />} />
       <Route path="/diversity" element={<LayoutWrapper currentPageName="Diversity"><Diversity /></LayoutWrapper>} />
       <Route path="/contact" element={<LayoutWrapper currentPageName="Contact"><Pages.Contact /></LayoutWrapper>} />
       <Route path="/our-story" element={<LayoutWrapper currentPageName="OurStory"><OurStory /></LayoutWrapper>} />
@@ -626,7 +630,6 @@ const AuthenticatedApp = () => {
         <Route path="/find-your-lane" element={<LayoutWrapper currentPageName="FindYourLane"><FindYourLane /></LayoutWrapper>} />
         <Route path="/directory/nonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
 
-        <Route path="/honorary-council" element={<LayoutWrapper currentPageName="HonoraryCouncil">{Pages.HonoraryCouncil ? <Pages.HonoraryCouncil /> : null}</LayoutWrapper>} />
         <Route path="/democracy-activists-news" element={<LayoutWrapper currentPageName="DemocracyActivistsNews"><AdminOnly><DemocracyActivistsNews /></AdminOnly></LayoutWrapper>} />
         <Route path="/ecosystem-map" element={<LayoutWrapper currentPageName="EcosystemMap"><EcosystemMap /></LayoutWrapper>} />
         <Route path="/networking-guide" element={<LayoutWrapper currentPageName="People">{Pages.People ? <Pages.People /> : <div>Loading...</div>}</LayoutWrapper>} />

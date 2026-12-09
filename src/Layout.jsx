@@ -76,6 +76,7 @@ const NAV_ITEMS = [
     label: "About",
     children: [
       { label: "About GAIN Power", path: "/about" },
+      { label: "Honorary Advisory Council", path: "/honorary-council" },
       { label: "Diversity & Anti-Racism", path: "/diversity" },
       { label: "Pricing & Plans", path: "/pricing" },
       { label: "Help Center", path: "/Help" },
@@ -98,7 +99,7 @@ export default function Layout({ children, currentPageName }) {
     "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
-    "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job",
+    "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job", "HonoraryCouncil",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
     "GetInvolved", "ProgramEvents", "SubmitSpotlight", "ProgramMPX", "SubmitStoryIdea",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).
@@ -714,6 +715,7 @@ export default function Layout({ children, currentPageName }) {
               <h4 className="font-semibold text-sm mb-3">Organization</h4>
               <div className="space-y-2">
                 <Link to="/about" className="block text-sm text-white/50 hover:text-white">About</Link>
+                <Link to="/honorary-council" className="block text-sm text-white/50 hover:text-white">Honorary Advisory Council</Link>
                 <Link to="/diversity" className="block text-sm text-[#bffa30] hover:text-white">Diversity & Anti-Racism</Link>
                 <Link to="/WhyListYourOrg" className="block text-sm text-white/50 hover:text-white">Why List Your Org</Link>
                 <Link to="/contact" className="block text-sm text-white/50 hover:text-white">Contact</Link>

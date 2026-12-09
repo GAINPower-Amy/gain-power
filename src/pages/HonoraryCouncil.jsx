@@ -35,20 +35,27 @@ export default function HonoraryCouncil() {
       {/* Hero */}
       <section className="bg-black text-white py-20 px-4 sm:px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-4">GAINPower</p>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#12ccf7] mb-4">GAIN Power</p>
           <h1 className="text-4xl md:text-6xl font-black uppercase tracking-tight leading-tight">
             Honorary Leadership<br />
             <span className="text-[#12ccf7]">&amp; Advisory Council</span>
           </h1>
           <p className="mt-6 text-white/50 text-base md:text-lg max-w-2xl mx-auto leading-relaxed">
-            GAINPower is honored to be supported by distinguished elected officials and senior operatives who share our commitment to building progressive power across America.
+            GAIN Power is honored to be supported by distinguished elected officials and senior operatives who share our commitment to building progressive power across America.
           </p>
         </div>
       </section>
 
       <div className="max-w-5xl mx-auto px-4 sm:px-6 py-16 space-y-20">
 
+        {honoraryLeadership.length === 0 && advisoryCouncil.length === 0 && (
+          <p className="text-sm text-black/50 italic">
+            Our Honorary Advisory Council is being convened. Members will be listed here as they are confirmed.
+          </p>
+        )}
+
         {/* Elected Officials */}
+        {honoraryLeadership.length > 0 && (
         <section>
           <div className="flex items-center gap-3 mb-2">
             <Star className="w-5 h-5 text-[#12ccf7]" />
@@ -69,13 +76,12 @@ export default function HonoraryCouncil() {
                 slug={m.slug || m.id}
               />
             ))}
-            {honoraryLeadership.length === 0 && (
-              <p className="text-sm text-black/40 italic col-span-full">No members have been tagged for Honorary Leadership yet.</p>
-            )}
           </div>
         </section>
+        )}
 
         {/* Senior Operatives */}
+        {advisoryCouncil.length > 0 && (
         <section>
           <div className="flex items-center gap-3 mb-2">
             <Briefcase className="w-5 h-5 text-[#12ccf7]" />
@@ -96,11 +102,9 @@ export default function HonoraryCouncil() {
                 slug={m.slug || m.id}
               />
             ))}
-            {advisoryCouncil.length === 0 && (
-              <p className="text-sm text-black/40 italic col-span-full">No members have been tagged for the Advisory Council yet.</p>
-            )}
           </div>
         </section>
+        )}
 
       </div>
     </div>
