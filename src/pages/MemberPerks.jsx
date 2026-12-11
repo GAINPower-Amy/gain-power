@@ -6,7 +6,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Badge } from "@/components/ui/badge";
 import {
   Gift, Zap, Briefcase, Users, Calendar, BookOpen, Award,
-  Crown, Copy, Check, ExternalLink, TrendingUp, Star
+  Crown, Copy, Check, ExternalLink, TrendingUp, Star, Sparkles
 } from "lucide-react";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
@@ -54,6 +54,9 @@ export default function MemberPerks() {
   const membershipStatus = profile?.status === 'approved' ? 'active' : 'pending';
   const isActive = membershipStatus === 'active';
 
+  // Personal Politics is included with the paid individual plans (Premium and Professional).
+  const isPaidIndividual = !!profile?.membership_plan && profile.membership_plan !== 'free';
+
   // Generate unique discount code based on user email
   const atsDiscountCode = user?.email ? `GAIN-ATS-${user.email.split('@')[0].toUpperCase().slice(0, 8)}` : '';
 
@@ -64,6 +67,16 @@ export default function MemberPerks() {
   };
 
   const perks = [
+    {
+      icon: Sparkles,
+      title: "Personal Politics",
+      description: "Free access to Personal Politics, our AI guide for your political career",
+      action: "Open Personal Politics",
+      url: "https://personalpolitics.org/",
+      premium: true,
+      available: isPaidIndividual,
+      lockedNote: "Included with the Premium and Professional plans"
+    },
     {
       icon: Briefcase,
       title: "ATS Platform Access",
@@ -293,6 +306,13 @@ export default function MemberPerks() {
                             {copiedCode === perk.code ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
                           </Button>
                         </div>
+                      ) : perk.url ? (
+                        <a href={perk.url} target="_blank" rel="noopener noreferrer">
+                          <Button variant="outline" className="w-full gap-2">
+                            {perk.action}
+                            <ExternalLink className="w-4 h-4" />
+                          </Button>
+                        </a>
                       ) : perk.link ? (
                         <Link to={perk.link}>
                           <Button variant="outline" className="w-full">
@@ -306,7 +326,7 @@ export default function MemberPerks() {
                       )
                     ) : (
                       <div className="text-sm text-black/40 italic">
-                        Available after membership approval
+                        {perk.lockedNote || "Available after membership approval"}
                       </div>
                     )}
                   </CardContent>

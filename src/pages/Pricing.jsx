@@ -7,8 +7,8 @@ import { Check, Building2, User } from "lucide-react";
 
 const INDIVIDUAL = [
   {name:"Free",price:"$0",period:" forever",description:"Build a profile, browse opportunities, and join the network.",features:["Public professional profile","Browse and apply for jobs","Job alerts and basic resources"],href:"/Apply"},
-  {name:"Premium",annualPrice:"$89.99",monthlyPrice:"$9.99",description:"More networking, career, and visibility tools.",features:["Everything in Free","Advanced search and messaging","Enhanced career tools"],href:"/MembershipManagement"},
-  {name:"Professional",annualPrice:"$249.99",monthlyPrice:"$24.99",description:"Maximum individual visibility and support.",features:["Everything in Premium","Priority visibility","Expanded events and professional benefits"],href:"/MembershipManagement"}
+  {name:"Premium",annualPrice:"$89.99",monthlyPrice:"$9.99",description:"More networking, career, and visibility tools.",features:["Everything in Free","Advanced search and messaging","Enhanced career tools","Free access to Personal Politics"],href:"/MembershipManagement"},
+  {name:"Professional",annualPrice:"$249.99",monthlyPrice:"$24.99",description:"Maximum individual visibility and support.",features:["Everything in Premium","Priority visibility","Expanded events and professional benefits","Free access to Personal Politics"],href:"/MembershipManagement"}
 ];
 
 // Organization tiers — annual only. Mirrors base44/shared/membershipTiers.ts.
