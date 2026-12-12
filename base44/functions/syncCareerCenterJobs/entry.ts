@@ -161,8 +161,26 @@ Deno.serve(async (req) => {
       if (salHi > 0) record.salary_range_to = String(salHi);
       const salType = Array.isArray(doc.salary_type) ? doc.salary_type[0] : doc.salary_type;
       if (salType) record.pay_type = /hour/i.test(salType) ? "hourly" : "yearly";
+      // The Career Center marks paid/premium postings with featured = true.
+      if (doc.featured === true) record.featured = true;
 
       jobsToInsert.push(record);
+    }
+
+    // --- 3b. Keep the premium flag in step on jobs we already have ---
+    // Existing jobs were skipped entirely, so a posting that becomes premium
+    // (or stops being premium) on the Career Center never changed here.
+    const featuredChanges: any[] = [];
+    for (const doc of docs) {
+      const existing = existingById.get(String(doc.id || "").trim());
+      if (!existing) continue;
+      const shouldFeature = doc.featured === true;
+      if (!!(existing as any).featured !== shouldFeature) {
+        featuredChanges.push({ id: (existing as any).id, featured: shouldFeature });
+      }
+    }
+    if (featuredChanges.length > 0) {
+      await base44.asServiceRole.entities.Job.bulkUpdate(featuredChanges);
     }
 
     let addedCount = 0;
@@ -186,7 +204,8 @@ Deno.serve(async (req) => {
       live_on_career_center: total || 0,
       added: addedCount,
       expired: expiredCount,
-      message: `Synced ${addedCount} new jobs; expired ${expiredCount} no-longer-live jobs.`,
+      featured_updated: featuredChanges.length,
+      message: `Synced ${addedCount} new jobs; expired ${expiredCount} no-longer-live jobs; updated ${featuredChanges.length} premium flags.`,
     });
   } catch (error) {
     console.error("Error in career center sync:", error);
