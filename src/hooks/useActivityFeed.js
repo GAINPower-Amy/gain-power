@@ -54,13 +54,20 @@ export function useActivityFeed(user) {
 
   const { data: jobs = [] } = useQuery({
     queryKey: ["activity-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-created_date", 20),
+    // Career-center imports all share one created_date, so recency has to come from published_at.
+    queryFn: () => base44.entities.Job.filter({ status: "published" }, "-published_at", 20),
     enabled: !!user,
   });
 
   const { data: events = [] } = useQuery({
     queryKey: ["activity-events"],
-    queryFn: () => base44.entities.Event.filter({ status: "published" }, "start_time", 20),
+    // Upcoming only: sorting every published event by start_time filled the first
+    // 20 rows with past events, which the upcoming filter below then discarded.
+    queryFn: () => base44.entities.Event.filter(
+      { status: "published", start_time: { $gte: new Date().toISOString() } },
+      "start_time",
+      20
+    ),
     enabled: !!user,
   });
 
@@ -105,7 +112,7 @@ export function useActivityFeed(user) {
     const items = [];
 
     jobs.forEach((j) => items.push({
-      ...j, _type: "job", _date: j.created_date,
+      ...j, _type: "job", _date: j.published_at || j.created_date,
       _title: j.title, _body: stripHtml(j.description)?.slice(0, 200),
       _org: j.org_name, _avatar: j.org_logo,
       _link: `/JobDetail?id=${j.id}`,

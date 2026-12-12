@@ -12,7 +12,16 @@ import { Briefcase, Building2, MapPin, ArrowRight } from "lucide-react";
 export default function FeedRightSidebar() {
   const { data: jobs = [] } = useQuery({
     queryKey: ["home-feed-jobs"],
-    queryFn: () => base44.entities.Job.filter({ status: "published", source: "career_center" }, "-created_date", 6),
+    // Imports share one created_date, so sort by published_at, and lead with the
+    // paid ones: a featured listing or an active boost comes first.
+    queryFn: async () => {
+      const published = await base44.entities.Job.filter({ status: "published" }, "-published_at", 40);
+      const now = Date.now();
+      const rank = (job) => (job.featured || (job.boosted_until && new Date(job.boosted_until) > now) ? 0 : 1);
+      return published
+        .sort((a, b) => rank(a) - rank(b) || new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date))
+        .slice(0, 6);
+    },
     staleTime: 60000,
   });
 
