@@ -417,8 +417,8 @@ export default function VendorDashboard() {
                               <div className="flex items-center gap-4 text-sm text-black/50 mb-3">
                                 <span className="flex items-center gap-1">
                                   <Mail className="w-4 h-4" />
-                                  {rfp.contact_name}
-                                  {rfp.organization_name && ` • ${rfp.organization_name}`}
+                                  {rfp.contact_name || rfp.organization_name || "Buyer"}
+                                  {rfp.contact_name && rfp.organization_name && ` • ${rfp.organization_name}`}
                                 </span>
                                 <span className="flex items-center gap-1">
                                   <Calendar className="w-4 h-4" />
@@ -477,12 +477,18 @@ export default function VendorDashboard() {
 
                             <div className="pt-3 border-t">
                               <h4 className="text-xs font-semibold text-black/50 mb-1">Contact Information</h4>
-                              <a
-                                href={`mailto:${rfp.contact_email}?subject=Re: ${rfp.title}`}
-                                className="text-sm text-[#144fd9] hover:underline"
-                              >
-                                {rfp.contact_email}
-                              </a>
+                              {rfp.contact_email ? (
+                                <a
+                                  href={`mailto:${rfp.contact_email}?subject=Re: ${rfp.title}`}
+                                  className="text-sm text-[#144fd9] hover:underline"
+                                >
+                                  {rfp.contact_email}
+                                </a>
+                              ) : (
+                                <p className="text-sm text-black/50">
+                                  The buyer has not shared contact details. Use Message to reach them through GAIN Power.
+                                </p>
+                              )}
                             </div>
                           </div>
 
