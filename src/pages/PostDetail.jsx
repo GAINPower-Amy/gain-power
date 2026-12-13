@@ -14,7 +14,8 @@ import PostReactions from "../components/posts/PostReactions";
 import LinkPreview from "../components/posts/LinkPreview";
 import PostEditDialog, { getMediaType } from "../components/posts/PostEditDialog";
 import { publicList } from "@/lib/publicContent";
-import { Pencil } from "lucide-react";
+import { Pencil, Zap } from "lucide-react";
+import { toast } from "sonner";
 
 export default function PostDetail() {
   const { id: paramId } = useParams();
@@ -26,6 +27,7 @@ export default function PostDetail() {
   const [currentUser, setCurrentUser] = useState(null);
   const [myProfile, setMyProfile] = useState(null);
   const [showEdit, setShowEdit] = useState(false);
+  const [boosting, setBoosting] = useState(false);
 
   const resolvedPostType = postType === "member" ? "member" : "org_post";
 
@@ -38,7 +40,7 @@ export default function PostDetail() {
     }).catch(() => {});
   }, []);
 
-  const { data: post, isLoading } = useQuery({
+  const { data: post, isLoading, refetch } = useQuery({
     queryKey: ["post", postId || postSlug, postType],
     queryFn: async () => {
       // Member posts are a separate entity (MemberPost) not in the public-content
@@ -72,6 +74,32 @@ export default function PostDetail() {
   if (!post) return <div className="max-w-3xl mx-auto px-4 py-20 text-center"><FileText className="w-12 h-12 text-black/10 mx-auto" /><p className="mt-4 text-black/40">Post not found.</p></div>;
 
   const canEdit = postType === "member" && (post.author_email === currentUser?.email || currentUser?.role === "admin");
+  const isBoosted = !!post.boosted_until && new Date(post.boosted_until) > new Date();
+
+  // Paid boost: one boost credit lifts the post to the top of the activity feed.
+  const handleBoost = async () => {
+    setBoosting(true);
+    try {
+      const res = await base44.functions.invoke("boostMemberPost", { post_id: post.id });
+      const d = res?.data || {};
+      if (d.ok) {
+        toast.success(`Boosted to the top of the feed until ${moment(d.boosted_until).format("MMM D")}`);
+        refetch();
+      } else if (d.reason === "no_credits") {
+        toast.error("You need a boost credit to boost this post.", {
+          action: { label: "Buy credits", onClick: () => navigate("/MyCredits") },
+        });
+      } else if (d.reason === "not_live") {
+        toast.error("Only published posts can be boosted.");
+      } else {
+        toast.error(d.error || "Could not boost this post");
+      }
+    } catch (e) {
+      toast.error("Could not boost this post");
+    } finally {
+      setBoosting(false);
+    }
+  };
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
@@ -131,6 +159,16 @@ export default function PostDetail() {
               className="flex items-center gap-1.5 text-sm text-black/40 hover:text-black px-3 py-1.5 rounded-full hover:bg-black/5 transition-colors"
             >
               <Pencil className="w-3.5 h-3.5" /> Edit
+            </button>
+          )}
+          {canEdit && (
+            <button
+              onClick={handleBoost}
+              disabled={boosting}
+              className={`flex items-center gap-1.5 text-sm px-3 py-1.5 rounded-full transition-colors disabled:opacity-50 ${isBoosted ? "text-amber-700 bg-amber-50" : "text-black/40 hover:text-black hover:bg-black/5"}`}
+            >
+              <Zap className="w-3.5 h-3.5" />
+              {boosting ? "Boosting…" : isBoosted ? `Boosted until ${moment(post.boosted_until).format("MMM D")}` : "Boost post"}
             </button>
           )}
           <ShareButton className="rounded-full" title={post.title} url={`${window.location.origin}/functions/socialShare?type=post&id=${post.id}`} />

@@ -34,6 +34,9 @@ export default function MemberPostCard({ post, currentUser }) {
         <div className="flex-1 min-w-0">
           <div className="flex items-baseline gap-2 flex-wrap">
             <span className="font-semibold text-sm">{post.author_name}</span>
+            {post.boosted_until && new Date(post.boosted_until) > new Date() && (
+              <span className="text-[9px] font-black uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-[#12ccf7] text-black">Boosted</span>
+            )}
             <span className="text-[10px] text-black/30">
               {post.published_at ? formatDistanceToNow(new Date(post.published_at), { addSuffix: true }) : ""}
             </span>

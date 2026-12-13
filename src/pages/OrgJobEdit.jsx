@@ -163,6 +163,7 @@ export default function OrgJobEdit() {
       }
       const msg = {
         not_entitled: "Placement boost isn't part of your plan.",
+        no_credits: "You need a boost credit to boost this job. Buy credits under My Credits.",
         boost_limit: `You can boost up to ${d.limit} jobs at a time.`,
         already_boosted_to_listing_end: "This job is already boosted until its listing ends.",
         listing_ending: "This listing ends too soon to boost.",
@@ -659,8 +660,14 @@ export default function OrgJobEdit() {
               {canDistribute && j.status === "published" && (
                 <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleDistribute(j)}>Promote</Button>
               )}
-              {canBoost && j.status === "published" && (
-                <Button variant="outline" size="sm" className="rounded-full" onClick={() => handleBoost(j)}>
+              {j.status === "published" && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="rounded-full"
+                  onClick={() => handleBoost(j)}
+                  title={canBoost ? "Included in your plan" : "Uses 1 boost credit"}
+                >
                   {j.boosted_until && new Date(j.boosted_until) > new Date() ? "Extend boost" : "Boost"}
                 </Button>
               )}

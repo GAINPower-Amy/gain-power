@@ -147,12 +147,19 @@ export function useActivityFeed(user) {
     // One entry per author, newest first. A member posting twice produced two
     // cards with the same photo and the same name, which read as duplicates.
     const seenAuthors = new Set();
+    // A paid boost lifts the post to the top of the feed and marks it as promoted.
+    const isBoosted = (p) => !!p.boosted_until && new Date(p.boosted_until) > now;
     [...memberPosts]
-      .sort((a, b) => new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date))
+      .sort((a, b) => {
+        const boostDiff = (isBoosted(b) ? 1 : 0) - (isBoosted(a) ? 1 : 0);
+        if (boostDiff) return boostDiff;
+        return new Date(b.published_at || b.created_date) - new Date(a.published_at || a.created_date);
+      })
       .forEach((p) => {
         const key = (p.author_email || p.author_name || "").trim().toLowerCase();
         if (!key || seenAuthors.has(key)) return;
         seenAuthors.add(key);
+        const boosted = isBoosted(p);
         items.push({
           ...p, _type: "post", _date: p.published_at || p.created_date,
           _title: p.author_name,
@@ -162,7 +169,8 @@ export function useActivityFeed(user) {
           _org: "",
           _avatar: p.author_headshot,
           _link: `/post/${p.id}?type=member`,
-          _priority: 1, _rich: !!p.author_headshot,
+          _priority: boosted ? 5 : 1, _rich: !!p.author_headshot,
+          _boosted: boosted,
         });
       });
 

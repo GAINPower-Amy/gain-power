@@ -42,10 +42,14 @@ export default async function (req: Request) {
 
     const org = job.org_id ? await svc.entities.Organization.get(job.org_id).catch(() => null) : null;
     const now = Date.now();
+    // Orgs with the placement_boost entitlement boost at no charge. Everyone else
+    // pays one boost credit from their own balance, charged only once the boost
+    // has passed every check below.
+    let chargeCredit = false;
 
     if (!isStaff) {
       const modules: string[] = Array.isArray(org?.modules) ? org.modules : [];
-      if (!modules.includes('placement_boost')) return Response.json({ ok: false, reason: 'not_entitled' });
+      chargeCredit = !modules.includes('placement_boost');
 
       const live = await svc.entities.Job.filter({ org_id: org.id, status: 'published' }, null, 500);
       const active = live.filter((j: any) => j.id !== job.id && j.boosted_until && new Date(j.boosted_until).getTime() > now).length;
@@ -64,8 +68,20 @@ export default async function (req: Request) {
       return Response.json({ ok: false, reason: 'already_boosted_to_listing_end', boosted_until: job.boosted_until });
     }
 
+    let profile: any = null;
+    if (chargeCredit) {
+      const profiles = await svc.entities.MemberProfile.filter({ user_email: user.email }, null, 1);
+      profile = profiles[0];
+      if (!profile || (profile.boost_credits || 0) < 1) {
+        return Response.json({ ok: false, reason: 'no_credits' });
+      }
+    }
+
     const boostedUntil = new Date(end).toISOString();
     await svc.entities.Job.update(job.id, { boosted_until: boostedUntil });
+    if (profile) {
+      await svc.entities.MemberProfile.update(profile.id, { boost_credits: (profile.boost_credits || 0) - 1 });
+    }
     return Response.json({ ok: true, boosted_until: boostedUntil });
   } catch (error) {
     console.error('boostJob error', (error as Error)?.message);

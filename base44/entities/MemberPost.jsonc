@@ -113,6 +113,18 @@
           ]
         }
       }
+    },
+    "boosted_until": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the paid feed boost ends. Written only by boostMemberPost after a boost credit is spent.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [

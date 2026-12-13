@@ -56,6 +56,9 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
             <span className="text-[10px] font-black tracking-[0.2em] mb-3" style={{ color: meta.accent }}>
               {meta.label}
             </span>
+            {item._boosted && (
+              <span className="self-start text-[9px] font-black uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-[#12ccf7] text-black mb-3">Boosted</span>
+            )}
             <h2 className="text-2xl sm:text-3xl font-bold text-white leading-tight mb-3 max-w-xl">{item._title}</h2>
             {item._body && <p className="text-white/70 text-sm leading-relaxed line-clamp-2 max-w-lg mb-4">{item._body}</p>}
             <div className="flex items-center gap-3">
@@ -67,6 +70,9 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
       ) : (
         <div className="p-8 sm:p-10" style={{ background: `linear-gradient(135deg, ${meta.accent}15, #fff)` }}>
           <span className="text-[10px] font-black tracking-[0.2em] mb-4 block" style={{ color: meta.accent }}>{meta.label}</span>
+          {item._boosted && (
+            <span className="inline-block text-[9px] font-black uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-[#12ccf7] text-black mb-3">Boosted</span>
+          )}
           <h2 className="text-2xl sm:text-3xl font-bold leading-tight mb-3 max-w-xl">{item._title}</h2>
           {item._body && <p className="text-black/50 text-sm leading-relaxed line-clamp-3 max-w-lg mb-4">{item._body}</p>}
           <div className="flex items-center gap-3">
@@ -123,6 +129,9 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
         <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent === "#bffa30" ? "#666" : meta.accent }}>
           {meta.label}
         </span>
+        {item._boosted && (
+          <span className="text-[9px] font-black uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-[#12ccf7] text-black">Boosted</span>
+        )}
         <span className="text-[10px] text-black/25 ml-auto shrink-0">{timeAgo(item._date)}</span>
       </div>
 
@@ -198,6 +207,9 @@ export function TickerItem({ item }) {
         >
           {meta.label}
         </span>
+        {item._boosted && (
+          <span className="text-[9px] font-black uppercase tracking-[0.12em] px-1.5 py-0.5 rounded-full bg-[#12ccf7] text-black shrink-0">Boosted</span>
+        )}
         <p className="text-sm font-semibold text-black/90 flex-1 truncate">{item._title}</p>
         <span className="text-[10px] text-black/30 shrink-0 hidden sm:block">{feedDate(item)}</span>
         {item._link && (
