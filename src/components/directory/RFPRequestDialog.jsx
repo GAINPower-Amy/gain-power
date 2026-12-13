@@ -30,6 +30,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
     timeline: "",
     deadline: "",
   });
+  const [shareContact, setShareContact] = useState(true);
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});
@@ -46,6 +47,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
         organization_name: data.requester_org,
         contact_name: user.full_name,
         contact_email: user.email,
+        share_contact_with_vendors: shareContact,
         invited_vendor_ids: selectedVendors.map((v) => v.id),
         rubric_criteria: DEFAULT_RUBRIC_CRITERIA.map((c) => ({ ...c })),
         rubric_visibility: "public",
@@ -241,6 +243,19 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
               onChange={(e) => setFormData({ ...formData, deadline: e.target.value })}
             />
           </div>
+
+          {/* Contact sharing */}
+          <label className="flex items-start gap-3 text-sm text-slate-700">
+            <input
+              type="checkbox"
+              className="mt-1"
+              checked={shareContact}
+              onChange={(e) => setShareContact(e.target.checked)}
+            />
+            <span>
+              Share my name and email with the vendors I invite and those who respond. Uncheck to keep your contact details private; vendors will message you through GAIN Power instead.
+            </span>
+          </label>
 
           {/* Actions */}
           <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-slate-100">
