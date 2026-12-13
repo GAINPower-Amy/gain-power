@@ -10,6 +10,7 @@ export const FILTERS = [
   { key: "job", label: "Jobs" },
   { key: "org_post", label: "Dispatches" },
   { key: "post", label: "Community" },
+  { key: "newsletter", label: "Newsletters" },
   { key: "member", label: "New Voices" },
 ];
 
@@ -100,6 +101,18 @@ export function useActivityFeed(user) {
     enabled: !!user,
   });
 
+  // GAIN Power's own six Substacks. Same query key and size as the rail widget,
+  // so the two read one cached response instead of hitting the feeds twice.
+  const { data: newsletterFeeds = [] } = useQuery({
+    queryKey: ["substack-feeds", 2],
+    queryFn: async () => {
+      const res = await base44.functions.invoke("fetchSubstackFeed", { limit: 2 });
+      return res.data?.feeds || [];
+    },
+    enabled: !!user,
+    staleTime: 1000 * 60 * 15,
+  });
+
   useEffect(() => {
     if (myRsvps.length) setRsvpedIds(new Set(myRsvps.map((r) => r.event_id)));
   }, [myRsvps]);
@@ -183,11 +196,27 @@ export function useActivityFeed(user) {
         });
       });
 
+    // One card per newsletter: the newest post from each publication, so six
+    // Substacks add six cards rather than burying everything else in them.
+    newsletterFeeds.forEach((feed) => {
+      const post = feed.items?.[0];
+      if (!post?.link || !post?.pubDate) return;
+      const published = new Date(post.pubDate);
+      if (Number.isNaN(published.getTime())) return;
+      items.push({
+        ...post, _type: "newsletter", _date: published.toISOString(),
+        _title: post.title, _body: post.excerpt,
+        _org: feed.name, _avatar: post.image,
+        _link: post.link, _external: true,
+        _priority: 1, _rich: !!post.image,
+      });
+    });
+
     return items.sort((a, b) => {
       if (b._priority !== a._priority) return b._priority - a._priority;
       return new Date(b._date) - new Date(a._date);
     });
-  }, [jobs, events, memberPosts, orgPosts, newMembers, followedOrgIds, user]);
+  }, [jobs, events, memberPosts, orgPosts, newMembers, newsletterFeeds, followedOrgIds, user]);
 
   const filtered = filter === "all" ? allItems : allItems.filter((i) => i._type === filter);
 

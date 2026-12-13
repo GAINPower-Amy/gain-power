@@ -7,6 +7,7 @@ import PromotedFeedCard from "@/components/feed/PromotedFeedCard";
 import { BiteCard, TickerItem } from "@/components/feed/FeedCards";
 import FeedLeftSidebar from "@/components/home/FeedLeftSidebar";
 import FeedRightSidebar from "@/components/home/FeedRightSidebar";
+import NewsletterWidget from "@/components/feed/NewsletterWidget";
 import MpxCard from "@/components/home/MpxCard";
 import MovementMomentStrip from "@/components/home/MovementMomentStrip";
 import TalentTransitionCard from "@/components/home/TalentTransitionCard";
@@ -163,6 +164,7 @@ export default function HomeDashboard() {
         {/* Right rail: MPX + Talent in Transition, then jobs and featured organizations */}
         <aside className="space-y-4">
           <FeedRightSidebar />
+          <NewsletterWidget />
           <TalentTransitionCard />
           <MpxCard />
         </aside>

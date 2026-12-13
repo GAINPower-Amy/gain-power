@@ -14,6 +14,7 @@ export const TYPE_META = {
   post: { label: "COMMUNITY", accent: "#bffa30" },
   org_post: { label: "DISPATCH", accent: "#48f1d0" },
   member: { label: "NEW VOICE", accent: "#000000" },
+  newsletter: { label: "NEWSLETTER", accent: "#ff6719" },
 };
 
 export function timeAgo(date) {
@@ -105,8 +106,14 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
 // Compact bite-size card
 export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
-  const Wrapper = item._link ? Link : "div";
-  const wrapperProps = item._link ? { to: item._link } : {};
+  // Newsletter cards point at Substack, so an external item opens in a new tab
+  // instead of routing through the app's router.
+  const Wrapper = item._link ? (item._external ? "a" : Link) : "div";
+  const wrapperProps = item._link
+    ? item._external
+      ? { href: item._link, target: "_blank", rel: "noopener noreferrer" }
+      : { to: item._link }
+    : {};
   return (
     <Wrapper
       {...wrapperProps}
@@ -168,8 +175,12 @@ export function TickerItem({ item }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
   const accent = meta.accent;
   const isLime = accent === "#bffa30";
-  const Wrapper = item._link ? Link : "div";
-  const wrapperProps = item._link ? { to: item._link } : {};
+  const Wrapper = item._link ? (item._external ? "a" : Link) : "div";
+  const wrapperProps = item._link
+    ? item._external
+      ? { href: item._link, target: "_blank", rel: "noopener noreferrer" }
+      : { to: item._link }
+    : {};
 
   return (
     <Wrapper
