@@ -2,6 +2,7 @@ import React from "react";
 import { Link } from "react-router-dom";
 import { Users, Bookmark, Calendar, BookOpen, Briefcase, Building2, Eye, FileText, ChevronRight } from "lucide-react";
 import MemberCover from "@/components/members/MemberCover";
+import LeftRailAd from "@/components/feed/LeftRailAd";
 
 /**
  * Left rail for the logged-in home dashboard.
@@ -84,6 +85,9 @@ export default function FeedLeftSidebar({ user, profile }) {
           <ChevronRight className="w-3.5 h-3.5 text-black/20" />
         </Link>
       </nav>
+
+      {/* Advertising space */}
+      <LeftRailAd />
     </aside>
   );
 }

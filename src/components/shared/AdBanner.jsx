@@ -3,7 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { safeUrl } from "@/lib/safeUrl";
 
-export default function AdBanner({ placement, className = "" }) {
+export default function AdBanner({ placement, className = "", fallback = null }) {
   const { data: ads = [] } = useQuery({
     queryKey: ["ads", placement],
     queryFn: () => base44.entities.Advertisement.filter({ is_active: true, status: "approved", placement }),
@@ -40,7 +40,8 @@ export default function AdBanner({ placement, className = "" }) {
     }
   }, [ad?.id]);
 
-  if (!ad) return null;
+  // A slot with no live ad shows its fallback (a house ad) instead of collapsing.
+  if (!ad) return fallback;
 
   const handleClick = () => {
     base44.entities.Advertisement.update(ad.id, { clicks: (ad.clicks || 0) + 1 }).catch(() => {});

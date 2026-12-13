@@ -14,6 +14,7 @@ const PLACEMENT_LABELS = {
   article_inline: "Article Inline",
   global_bottom: "Global Bottom",
   home_sidebar: "Home Sidebar",
+  home_feed_left: "Dashboard Left Rail",
   jobs_sidebar: "Jobs Sidebar",
   resources_sidebar: "Resources Sidebar"
 };
