@@ -253,7 +253,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
               onChange={(e) => setShareContact(e.target.checked)}
             />
             <span>
-              Share my name and email with the vendors I invite and those who respond. Uncheck to keep your contact details private; vendors will message you through GAIN Power instead.
+              Share my name and email with the vendors I invite and those who respond. Uncheck to keep them private. Vendors can still submit proposals, but cannot message you directly.
             </span>
           </label>
 
