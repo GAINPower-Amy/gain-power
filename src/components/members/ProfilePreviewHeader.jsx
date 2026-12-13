@@ -1,9 +1,5 @@
 import React from "react";
-
-// Same cover imagery used by the public member profile view, so the edit
-// preview visually matches what visitors will see.
-const COVER_IMG =
-  "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70";
+import MemberCover from "@/components/members/MemberCover";
 
 /**
  * Read-only profile header that mirrors MemberProfileView's intro card.
@@ -31,7 +27,7 @@ export default function ProfilePreviewHeader({ profile = {} }) {
     <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative mb-6 shadow-sm">
       {/* Cover */}
       <div className="h-28 sm:h-36 bg-black relative">
-        <img src={profile.cover_image || COVER_IMG} alt="" className="w-full h-full object-cover" />
+        <MemberCover src={profile.cover_image} />
         <div className="absolute inset-0 bg-black/10" />
         <div className="absolute top-3 right-3 bg-black/70 text-white text-[10px] font-bold uppercase tracking-widest px-2.5 py-1 rounded-full">
           Editing · Live Preview

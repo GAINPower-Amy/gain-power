@@ -19,6 +19,7 @@ import VideoInput from "../components/shared/VideoInput";
 import { toast } from "sonner";
 import { X, Send, Video } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
+import MemberCover from "../components/members/MemberCover";
 import PremiumUpsell from "@/components/shared/PremiumUpsell";
 
 const WEBSITE_TYPE_LABELS = {
@@ -299,7 +300,7 @@ export default function MemberProfileView() {
           <div className="bg-white rounded-xl border border-slate-200 overflow-hidden relative mb-6">
             {/* Cover Image */}
             <div className="h-32 sm:h-40 bg-black relative">
-              <img src={profile.cover_image || "https://images.unsplash.com/photo-1491438590914-bc09fcaaf77a?auto=format&fit=crop&w=1200&q=70"} alt="Cover" className="w-full h-full object-cover" />
+              <MemberCover src={profile.cover_image} alt="Cover" />
             </div>
             
             <div className="px-6 pb-6 relative">

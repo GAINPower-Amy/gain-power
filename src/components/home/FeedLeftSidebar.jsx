@@ -1,6 +1,7 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Users, Bookmark, Calendar, BookOpen, Briefcase, Building2, Eye, FileText, ChevronRight } from "lucide-react";
+import MemberCover from "@/components/members/MemberCover";
 
 /**
  * Left rail for the logged-in home dashboard.
@@ -32,11 +33,7 @@ export default function FeedLeftSidebar({ user, profile }) {
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
         {/* Cover — hard-capped slim banner; image can never exceed this box */}
         <div className="relative h-20 max-h-20 overflow-hidden bg-slate-900">
-          <img
-            src={profile?.cover_image || "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=1200&q=70"}
-            alt=""
-            className="block w-full h-full max-h-20 object-cover"
-          />
+          <MemberCover src={profile?.cover_image} className="block max-h-20" />
           <div className="absolute inset-0 bg-black/40" />
         </div>
         {/* Identity — sits below the cover; headshot straddles only its bottom edge */}
