@@ -56,10 +56,51 @@
       "type": "string"
     },
     "contact_email": {
-      "type": "string"
+      "type": "string",
+      "description": "Buyer contact email. Readable by others only when share_contact_with_vendors is true.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.share_contact_with_vendors": true
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "contact_name": {
-      "type": "string"
+      "type": "string",
+      "description": "Buyer contact name. Readable by others only when share_contact_with_vendors is true.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.share_contact_with_vendors": true
+            },
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "share_contact_with_vendors": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the poster lets invited and responding vendors see the buyer contact name and email. Chosen by the person who posts the RFP."
     },
     "deadline": {
       "description": "Proposal submission deadline",
