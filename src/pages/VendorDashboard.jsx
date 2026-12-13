@@ -428,14 +428,16 @@ export default function VendorDashboard() {
                             </div>
                             <div className="flex items-center gap-2">
                               <Badge variant="secondary">{rfp.status}</Badge>
-                              <Button
-                                variant="outline"
-                                size="sm"
-                                onClick={() => setMessagingRFP(messagingRFP?.id === rfp.id ? null : rfp)}
-                              >
-                                <Mail className="w-4 h-4 mr-1" />
-                                {messagingRFP?.id === rfp.id ? "Hide Chat" : "Message"}
-                              </Button>
+                              {rfp.contact_email && (
+                                <Button
+                                  variant="outline"
+                                  size="sm"
+                                  onClick={() => setMessagingRFP(messagingRFP?.id === rfp.id ? null : rfp)}
+                                >
+                                  <Mail className="w-4 h-4 mr-1" />
+                                  {messagingRFP?.id === rfp.id ? "Hide Chat" : "Message"}
+                                </Button>
+                              )}
                               <Button
                                 onClick={() => handleRespondToRFP(rfp)}
                                 className="bg-[#144fd9] hover:bg-[#144fd9]/90"
@@ -486,7 +488,7 @@ export default function VendorDashboard() {
                                 </a>
                               ) : (
                                 <p className="text-sm text-black/50">
-                                  The buyer has not shared contact details. Use Message to reach them through GAIN Power.
+The buyer has not shared contact details for this request.
                                 </p>
                               )}
                             </div>
