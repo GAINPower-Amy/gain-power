@@ -5,6 +5,8 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import MemberCover from "@/components/members/MemberCover";
 import LeftRailAd from "@/components/feed/LeftRailAd";
+import RailEventsCard from "@/components/home/RailEventsCard";
+import RailConnectionsCard from "@/components/home/RailConnectionsCard";
 
 /**
  * Left rail for the logged-in home dashboard.
@@ -104,6 +106,9 @@ export default function FeedLeftSidebar({ user, profile }) {
           <ChevronRight className="w-3.5 h-3.5 text-black/20" />
         </Link>
       </nav>
+
+      <RailEventsCard />
+      <RailConnectionsCard email={email} />
 
       {/* Advertising space */}
       <LeftRailAd />
