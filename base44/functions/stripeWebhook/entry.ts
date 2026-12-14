@@ -169,12 +169,6 @@ Deno.serve(async (req) => {
     } else if (event.type === 'checkout.session.completed') {
       const session = event.data.object;
       const base44 = createClientFromRequest(req);
-      waitUntil(alertAdmins(base44, {
-        kind: 'payment',
-        title: `Payment received: $${((session.amount_total || 0) / 100).toFixed(2)}`,
-        body: session.customer_details?.email || session.customer_email || '',
-        external_id: `stripe:${session.id}`,
-      }));
 
       const sendReceipt = async (email, subject, itemName, amountCents, transactionId, extraFields = [], intro = 'Thank you for your payment!') => {
         if (!email) { console.log('Receipt skipped — no email'); return; }
@@ -196,6 +190,67 @@ Deno.serve(async (req) => {
         await base44.asServiceRole.integrations.Core.SendEmail({ to: email, subject: safeSubject, body: emailBody, from_name: 'GAIN Power' });
       };
       const customerEmail = session.customer_details?.email || session.customer_email;
+      const sessionType = session.metadata?.type || 'unknown';
+
+      // A checkout session is fulfilled exactly once. Each paid flow below leaves a
+      // record carrying this session id, so finding one means the work is already done
+      // — checked before any side effect, including credit grants and counters.
+      const fulfillmentLookup: Record<string, () => Promise<any[]>> = {
+        individual_membership: () => base44.asServiceRole.entities.MembershipRecord.filter({ stripe_session_id: session.id }, null, 1),
+        digital_resource: () => base44.asServiceRole.entities.DigitalResourcePurchase.filter({ stripe_session_id: session.id }, null, 1),
+        event_ticket: () => base44.asServiceRole.entities.EventRSVP.filter({ stripe_session_id: session.id }, null, 1),
+        job_order: () => base44.asServiceRole.entities.JobOrder.filter({ stripe_session_id: session.id }, null, 1),
+        buy_credits: () => base44.asServiceRole.entities.CreditTransaction.filter({ stripe_session_id: session.id }, null, 1),
+        gig_order: () => base44.asServiceRole.entities.GigOrder.filter({ stripe_session_id: session.id }, null, 1),
+        ad_placement: () => base44.asServiceRole.entities.Advertisement.filter({ stripe_session_id: session.id }, null, 1),
+      };
+
+      const lookup = fulfillmentLookup[sessionType];
+      if (lookup) {
+        const already = await lookup();
+        if (already.length) {
+          console.log(`Session ${session.id} (${sessionType}) already fulfilled — ignoring redelivery`);
+          return Response.json({ received: true, duplicate: true });
+        }
+      }
+
+      // The ledger covers the flows that leave no record of their own (organization
+      // membership, featuring) and closes the window between two deliveries of the
+      // same event: a delivery still running is skipped, an abandoned one is retried.
+      const priorRows = await base44.asServiceRole.entities.StripeFulfillment.filter({ session_id: session.id }, '-created_date', 1);
+      const prior = priorRows[0];
+      if (prior) {
+        const ageMs = Date.now() - new Date(prior.updated_date || prior.created_date).getTime();
+        if (prior.status === 'completed' || ageMs < 5 * 60 * 1000) {
+          console.log(`Session ${session.id} already handled (${prior.status}) — ignoring redelivery`);
+          return Response.json({ received: true, duplicate: true });
+        }
+      }
+      const fulfillment = prior || await base44.asServiceRole.entities.StripeFulfillment.create({
+        session_id: session.id,
+        session_type: sessionType,
+        status: 'processing',
+        amount_total: session.amount_total || 0,
+        buyer_email: customerEmail || '',
+      });
+
+      // There is no unique index on this platform, so two deliveries arriving together
+      // can both miss the read above. Re-reading after the write makes the later of the
+      // two back off, leaving one fulfillment.
+      if (!prior) {
+        const claims = await base44.asServiceRole.entities.StripeFulfillment.filter({ session_id: session.id }, '-created_date', 5);
+        if (claims.length > 1 && claims[0].id !== fulfillment.id) {
+          console.log(`Session ${session.id} claimed by a concurrent delivery — ignoring this one`);
+          return Response.json({ received: true, duplicate: true });
+        }
+      }
+
+      waitUntil(alertAdmins(base44, {
+        kind: 'payment',
+        title: `Payment received: $${((session.amount_total || 0) / 100).toFixed(2)}`,
+        body: session.customer_details?.email || session.customer_email || '',
+        external_id: `stripe:${session.id}`,
+      }));
 
       // Individual membership: grant the plan ONLY after verified Stripe payment.
       // The client never writes membership_plan or a MembershipRecord with
@@ -457,6 +512,11 @@ Deno.serve(async (req) => {
           : `Thank you for your purchase! Your ad has been submitted for review. Once your organization is verified by GAIN Power staff, your ad (and any future ads you place) will go live automatically — you only need approval once.`;
         await sendReceipt(purchaser_email || customerEmail, `Payment Receipt: GAIN Power Ad — ${title}`, `Sponsored Ad: ${title}`, session.amount_total, session.id, [{ label: 'Placement', value: placement }, { label: 'Run Length', value: '30 days' }, { label: 'Status', value: orgApproved ? 'Live (verified org)' : 'Pending org verification' }], receiptIntro);
       }
+
+      await base44.asServiceRole.entities.StripeFulfillment.update(fulfillment.id, {
+        status: 'completed',
+        detail: sessionType,
+      });
     }
 
     return Response.json({ received: true });

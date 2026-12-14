@@ -48,6 +48,10 @@
     "notes": {
       "type": "string",
       "description": "Admin or system notes"
+    },
+    "stripe_session_id": {
+      "type": "string",
+      "description": "Stripe checkout session that paid for this membership. Written by the payment webhook and used as the idempotency key so one payment creates one record."
     }
   },
   "required": [

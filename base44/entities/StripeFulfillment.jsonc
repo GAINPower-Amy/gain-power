@@ -1,0 +1,64 @@
+{
+  "name": "StripeFulfillment",
+  "type": "object",
+  "properties": {
+    "session_id": {
+      "type": "string",
+      "description": "Stripe checkout session id. One ledger row per paid session, written before fulfillment starts."
+    },
+    "session_type": {
+      "type": "string",
+      "description": "What the session paid for (Stripe metadata type), e.g. job_order, buy_credits, event_ticket."
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "processing",
+        "completed",
+        "failed"
+      ],
+      "enumColors": [
+        "yellow",
+        "green",
+        "red"
+      ],
+      "default": "processing",
+      "description": "Fulfillment state. 'completed' means every side effect of this payment has run; a redelivery is ignored."
+    },
+    "amount_total": {
+      "type": "number",
+      "description": "Amount in cents as reported by Stripe"
+    },
+    "buyer_email": {
+      "type": "string"
+    },
+    "detail": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "session_id"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
