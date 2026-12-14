@@ -389,6 +389,21 @@
       "type": "array"
     },
     "contact_email": {
+      "description": "Organization contact address. Readable by admins and only shown to others when the organization has chosen to publish it.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.show_contact_email": true
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      },
       "type": "string"
     },
     "cover_image": {
@@ -1932,17 +1947,10 @@
         {
           "$and": [
             {
-              "data.status": {
-                "$ne": "archived"
-              }
+              "data.status": "approved"
             },
             {
-              "data.listing_status": {
-                "$nin": [
-                  "archived",
-                  "removed"
-                ]
-              }
+              "data.listing_status": "public"
             }
           ]
         },
