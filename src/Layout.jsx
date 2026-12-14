@@ -121,8 +121,10 @@ export default function Layout({ children, currentPageName }) {
       return;
     }
 
-    // Authenticated — admins and moderators skip the gate entirely.
-    if (user.role === 'admin' || user.role === 'moderator') {
+    // Authenticated — platform admins skip the gate entirely. The moderator role is
+    // a content-review seat: it holds no onboarding or account privileges, so it
+    // runs the same gate as any other member.
+    if (user.role === 'admin') {
       setIsCheckingProfile(false);
       return;
     }
