@@ -29,7 +29,7 @@ export default function FeedLeftSidebar({ user, profile }) {
   ];
 
   return (
-    <aside className="space-y-4">
+    <aside className="space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
       {/* Profile card */}
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
         {/* Cover — hard-capped slim banner; image can never exceed this box */}
