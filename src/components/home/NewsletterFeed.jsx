@@ -3,6 +3,7 @@ import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { ArrowRight, ExternalLink } from "lucide-react";
 import { format } from "date-fns";
+import { normalizeTitle } from "@/lib/newsletterTitles";
 
 const NEWSLETTER_META = {
   gainpower: { accent: "#144fd9", label: "GAIN Power" },
@@ -96,6 +97,21 @@ export default function NewsletterFeed() {
 
   if (!data?.feeds?.length) return null;
 
+  // Show each headline once, from the feed that appears first.
+  const seenTitles = new Set();
+  const feeds = [...data.feeds]
+    .sort((a, b) => feedRank(a.key) - feedRank(b.key))
+    .map((feed) => ({
+      ...feed,
+      items: (feed.items || []).filter((item) => {
+        const title = normalizeTitle(item?.title);
+        if (!title || seenTitles.has(title)) return false;
+        seenTitles.add(title);
+        return true;
+      }),
+    }))
+    .filter((feed) => feed.items.length > 0);
+
   return (
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
       <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
@@ -106,9 +122,8 @@ export default function NewsletterFeed() {
       </div>
 
       <div className="space-y-10">
-        {[...data.feeds].sort((a, b) => feedRank(a.key) - feedRank(b.key)).map((feed) => {
+        {feeds.map((feed) => {
           const meta = NEWSLETTER_META[feed.key] || { accent: "#12ccf7", label: feed.name };
-          if (!feed.items?.length) return null;
 
           return (
             <div key={feed.key}>

@@ -49,20 +49,41 @@ Available today:
 Not available:
 - **Views** — nothing tracks member profile views. Options:
   1. Add a counter to the member profile, incremented when a profile is opened.
-     One counter also fixes the public profile page (see below).
   2. Drop the Views stat and show two numbers.
   3. Replace Views with something already counted (endorsements, follows).
 
 **Decision required before any code: which of these three.**
 
-## Same root cause, second symptom
+## Views — and what it depends on
 
-The public profile page prints "0 connections" for everyone. It reuses the query
-that asks *"are you connected to this person?"* — which returns 0 or 1 — and
-displays that as the person's connection count.
+Views is the only number on the card that cannot be computed from records we
+already hold. It needs something new: a counter on the member profile, and an
+increment each time a profile is opened. Until that exists, the stat can only
+ever read zero.
 
-So a real connection count fixes both the rail and the public profile. These
-should be decided together.
+The other unbacked number on the list is **the public profile page's
+"0 connections."** It is a different number with a different fix, and the two
+must not be conflated:
+
+| Number | Where it is shown | Source | Needs new tracking? |
+|---|---|---|---|
+| Network | rail card | `Connection` records, `status: accepted`, either side | No |
+| Posts | rail card | `MemberPost`, author is the member, `status: published` | No |
+| Connections | public profile page | the same accepted `Connection` records, counted for that member | No |
+| Views | rail card | nothing records member profile views | **Yes** |
+
+The dependency is one of consistency, not shared data. The rail card and the
+profile page describe the same member to the same person, so their numbers have
+to agree, and whichever way Views is decided it should be decided once for both
+surfaces.
+
+Two consequences worth keeping straight:
+- Fixing the profile page's connection count does **not** require a view
+  counter, and can be done on its own.
+- Adding a view counter does **not** fix the connection count; the profile page
+  still derives it from a 0-or-1 relationship check until that is corrected.
+
+If Views is dropped from the card, nothing else on this list is blocked.
 
 ## Also outstanding in this area
 

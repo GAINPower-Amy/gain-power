@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Mail, ArrowRight } from "lucide-react";
+import { normalizeTitle } from "@/lib/newsletterTitles";
 
 function shortDate(value) {
   const when = new Date(value);
@@ -24,9 +25,17 @@ export default function NewsletterWidget() {
     staleTime: 1000 * 60 * 15,
   });
 
+  // One headline cross-posted to several newsletters would otherwise repeat here.
+  const seenTitles = new Set();
   const latest = feeds
     .map((feed) => ({ ...feed, post: feed.items?.[0] }))
-    .filter((feed) => feed.post?.link);
+    .filter((feed) => {
+      if (!feed.post?.link) return false;
+      const title = normalizeTitle(feed.post.title);
+      if (!title || seenTitles.has(title)) return false;
+      seenTitles.add(title);
+      return true;
+    });
 
   if (!isLoading && latest.length === 0) return null;
 
