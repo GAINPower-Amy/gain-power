@@ -1,6 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
-
-const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
+import { filterOwnMemberships, verifiedIdentityEmails } from '../../shared/orgAccess.ts';
 
 // These fields are GAIN-internal or payment-provider identifiers. They must never
 // be returned to organization managers merely because they manage the page.
@@ -28,24 +27,16 @@ Deno.serve(async (req) => {
 
     const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ gain_id: identity.gain_id });
     const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ auth_user_ids: user.id });
-    const verifiedEmails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
-    const identityEmails = Array.from(new Set([identity.user_email, user.email, ...verifiedEmails.map((v: any) => v.email)].map(normalize).filter(Boolean)));
+    const identityEmails = await verifiedIdentityEmails(base44, user, identity);
     const byEmailGroups = await Promise.all(identityEmails.map((email) => base44.asServiceRole.entities.OrgMembership.filter({ user_email: email })));
 
+    // A row bound to another GAIN identity grants nothing, is not returned and is not
+    // rewritten — a shared email is not proof of ownership. Unbound legacy rows are
+    // accepted as-is; this read never writes (binding lives in the admin backfill).
     const deduped = new Map<string, any>();
-    [...byGain, ...byAuth, ...byEmailGroups.flat()].forEach((m: any) => deduped.set(m.id, m));
+    filterOwnMemberships([...byGain, ...byAuth, ...byEmailGroups.flat()], identity.gain_id)
+      .forEach((m: any) => deduped.set(m.id, m));
     const memberships = Array.from(deduped.values());
-
-    // Backfill legacy membership rows to the canonical identity during normal use.
-    for (const membership of memberships) {
-      const patch: Record<string, unknown> = {};
-      if (membership.gain_id !== identity.gain_id) patch.gain_id = identity.gain_id;
-      const authIds = Array.from(new Set([...(membership.auth_user_ids || []), ...(identity.auth_user_ids || []), user.id].filter(Boolean)));
-      if (JSON.stringify(authIds) !== JSON.stringify(membership.auth_user_ids || [])) patch.auth_user_ids = authIds;
-      if (membership.org_role === 'owner') patch.org_role = 'primary_admin';
-      if (Object.keys(patch).length) await base44.asServiceRole.entities.OrgMembership.update(membership.id, patch);
-      Object.assign(membership, patch);
-    }
 
     const organizations = [];
     for (const membership of memberships) {

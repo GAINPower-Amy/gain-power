@@ -1,6 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { filterOwnMemberships, verifiedIdentityEmails } from '../../shared/orgAccess.ts';
 
-const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 const ADMIN_ROLES = new Set(['primary_admin', 'owner', 'admin']);
 const EDIT_ROLES = new Set(['primary_admin', 'owner', 'admin', 'editor']);
 
@@ -35,31 +35,17 @@ Deno.serve(async (req) => {
     const identity = identities[0];
     if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
 
-    const verifiedEmails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
-    const identityEmails = Array.from(new Set([
-      identity.user_email,
-      user.email,
-      ...verifiedEmails.map((v: any) => v.email),
-    ].map(normalize).filter(Boolean)));
+    const identityEmails = await verifiedIdentityEmails(base44, user, identity);
 
     const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id });
     const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id });
     const byEmailGroups = await Promise.all(identityEmails.map((email) => base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: email })));
 
-    const candidates = [...byGain, ...byAuth, ...byEmailGroups.flat()];
-    const membership = candidates[0] || null;
-
-    if (membership) {
-      const authUserIds = Array.from(new Set([...(identity.auth_user_ids || []), ...(membership.auth_user_ids || []), user.id].filter(Boolean)));
-      const patch: Record<string, unknown> = {};
-      if (membership.gain_id !== identity.gain_id) patch.gain_id = identity.gain_id;
-      if (JSON.stringify(membership.auth_user_ids || []) !== JSON.stringify(authUserIds)) patch.auth_user_ids = authUserIds;
-      if (membership.org_role === 'owner') patch.org_role = 'primary_admin';
-      if (Object.keys(patch).length) {
-        await base44.asServiceRole.entities.OrgMembership.update(membership.id, patch);
-        Object.assign(membership, patch);
-      }
-    }
+    // A row bound to another GAIN identity grants no access here, and this read never
+    // rewrites one. Legacy unbound rows still count.
+    const membership = filterOwnMemberships(
+      [...byGain, ...byAuth, ...byEmailGroups.flat()], identity.gain_id
+    )[0] || null;
 
     const role = membership?.org_role || null;
     return Response.json({

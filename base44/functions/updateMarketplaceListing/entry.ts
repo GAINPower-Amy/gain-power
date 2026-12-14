@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { filterOwnMemberships, resolveCallerIdentity, verifiedIdentityEmails } from '../../shared/orgAccess.ts';
 
 const EDIT_ROLES = new Set(['primary_admin', 'owner', 'admin', 'editor']);
 const PROFILE_FIELDS = new Set([
@@ -10,21 +11,17 @@ const SERVICE_FIELDS = new Set([
   'service_category_slug','capability_tag_slugs','marketplace_tag_slugs','title','description','pricing_model',
   'starting_price','price_unit','buy_now_enabled','request_quote_enabled','contact_enabled','availability_status','status'
 ]);
-const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 const cleanString = (value: unknown, max = 5000) => typeof value === 'string' ? value.trim().slice(0, max) : value;
 
 async function resolveAccess(base44: any, user: any, orgId: string) {
   if (user.role === 'admin') return { ok: true, gain_id: null, role: 'gain_admin' };
-  let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id }, '-updated_date', 5);
-  if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id }, '-updated_date', 5);
-  const identity = identities.find((item: any) => item?.gain_id && item?.status !== 'inactive' && item?.status !== 'archived') || identities[0];
+  const identity = await resolveCallerIdentity(base44, user);
   if (!identity?.gain_id) return { ok: false };
-  const verifiedEmails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' }, null, 50);
-  const emails = Array.from(new Set(verifiedEmails.map((v: any) => v.email).map(normalize).filter(Boolean)));
+  const emails = await verifiedIdentityEmails(base44, user, identity);
   const byGain = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id }, null, 20);
   const byAuth = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id }, null, 20);
   const byEmail = (await Promise.all(emails.map((email) => base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: email }, null, 20)))).flat();
-  const membership = [...byGain, ...byAuth, ...byEmail].find((m: any) => EDIT_ROLES.has(m.org_role));
+  const membership = filterOwnMemberships([...byGain, ...byAuth, ...byEmail], identity.gain_id).find((m: any) => EDIT_ROLES.has(m.org_role));
   return membership ? { ok: true, gain_id: identity.gain_id, role: membership.org_role } : { ok: false };
 }
 

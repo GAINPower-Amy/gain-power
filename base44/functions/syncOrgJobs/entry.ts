@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
 import * as cheerio from 'npm:cheerio';
 import { assertPublicUrlResolvable } from '../../shared/security.ts';
+import { filterOwnMemberships } from '../../shared/orgAccess.ts';
 
 const PAID_PLANS = ['small', 'medium', 'large', 'organization_member', 'talent_partner', 'leadership_partner', 'leadership_circle', 'infrastructure_partner'];
 
@@ -194,10 +195,12 @@ export default async function(req) {
             if (legacy.length) { memberships = legacy; break; }
           }
         }
-        const canManage = memberships.some((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+        const canManage = filterOwnMemberships(memberships, identity.gain_id)
+          .some((m) => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
         if (!canManage) return Response.json({ error: 'Forbidden' }, { status: 403 });
       }
-      const org = await base44.asServiceRole.entities.Organization.get(singleOrgId);
+      const org = await base44.asServiceRole.entities.Organization.get(singleOrgId).catch(() => null);
+      if (!org) return Response.json({ error: 'Organization not found' }, { status: 404 });
       orgs = [org];
     } else {
       // Platform-wide sync is privileged: require a GAIN admin or explicit system key.
@@ -221,6 +224,12 @@ export default async function(req) {
     for (const org of orgs) {
       if (!org.careers_feed_url || !org.careers_feed_type || org.careers_feed_type === 'none') {
         results.push({ org: org.org_name, skipped: true, reason: 'feed_not_configured' });
+        continue;
+      }
+      // Approval is required on every path, the manual single-organization sync
+      // included: a submitted or rejected feed never creates jobs.
+      if (org.careers_feed_status !== 'approved') {
+        results.push({ org: org.org_name, skipped: true, reason: 'feed_not_approved' });
         continue;
       }
       if (!hasActiveSync(org)) {
