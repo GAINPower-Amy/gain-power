@@ -6,8 +6,9 @@ const EDIT_ROLES = new Set(['primary_admin', 'owner', 'admin', 'editor']);
 
 // Allows a job's owner to unpublish/expire their own job, and republish ONLY if
 // the org has the job_posting module, a legacy job_post_credits balance, or the
-// job already carries a publish-credit marker. Admins and moderators can set any
-// status directly. Authorization is the job creator OR an OrgMembership manager
+// job already carries a publish-credit marker. Only platform admins can set any
+// status directly: the moderator role is a content-review seat and holds no job or
+// billing powers. Authorization is the job creator OR an OrgMembership manager
 // of the job's org — contact_email matching alone is no longer sufficient.
 export default async function (req) {
   try {
@@ -26,7 +27,7 @@ export default async function (req) {
     const job = await base44.asServiceRole.entities.Job.get(job_id).catch(() => null);
     if (!job) return Response.json({ error: 'Job not found' }, { status: 404 });
 
-    const isAdmin = user.role === 'admin' || user.role === 'moderator';
+    const isAdmin = user.role === 'admin';
     const isCreator = job.created_by_id === user.id;
 
     // Authorization: job creator OR an OrgMembership manager of the job's org.

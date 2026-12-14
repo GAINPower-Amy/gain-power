@@ -24,7 +24,7 @@ export default async function (req: Request) {
     const job = await svc.entities.Job.get(job_id).catch(() => null);
     if (!job) return Response.json({ error: 'Job not found' }, { status: 404 });
 
-    const isStaff = user.role === 'admin' || user.role === 'moderator';
+    const isStaff = user.role === 'admin';
 
     if (!isStaff) {
       if (!job.org_id) return Response.json({ ok: false, reason: 'no_org' });
