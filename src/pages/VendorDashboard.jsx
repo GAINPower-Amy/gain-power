@@ -798,7 +798,10 @@ The buyer has not shared contact details for this request.
                         key={opt.value}
                         onClick={async () => {
                           const newVal = selectedOrg.availability_status === opt.value ? null : opt.value;
-                          await base44.entities.Organization.update(selectedOrg.id, { availability_status: newVal });
+                          await base44.functions.invoke("saveOrganizationProfile", {
+                            org_id: selectedOrg.id,
+                            fields: { availability_status: newVal },
+                          });
                           setSelectedOrg({ ...selectedOrg, availability_status: newVal });
                         }}
                         className={`px-4 py-2 rounded-full text-xs font-semibold border-2 transition-all ${

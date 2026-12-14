@@ -52,7 +52,11 @@ export default function OrgJobDashboard() {
 
   const { data: applications = [] } = useQuery({
     queryKey: ['orgApplications-dash', orgId],
-    queryFn: () => base44.entities.JobApplication.filter({ org_id: orgId }),
+    queryFn: async () => {
+      // Applications come through the authorized manager path, not the entity.
+      const res = await base44.functions.invoke("manageOrgApplications", { action: "list", org_id: orgId });
+      return res?.data?.applications || [];
+    },
     enabled: !!orgId,
   });
 

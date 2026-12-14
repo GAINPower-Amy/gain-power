@@ -266,10 +266,14 @@ export default function JobApplications() {
 
   const { data: applications = [], refetch, isLoading } = useQuery({
     queryKey: ["applications", selectedOrg],
-    queryFn: () =>
-      selectedOrg
-        ? base44.entities.JobApplication.filter({ org_id: selectedOrg }, "-created_date", 100)
-        : Promise.resolve([]),
+    queryFn: async () => {
+      if (!selectedOrg) return [];
+      // Managers read their organization's applications through the authorized
+      // server path; the entity keeps candidate and admin read only.
+      const res = await base44.functions.invoke("manageOrgApplications", { action: "list", org_id: selectedOrg });
+      if (res?.data?.error) throw new Error(res.data.error);
+      return res?.data?.applications || [];
+    },
     enabled: !!selectedOrg,
   });
 
@@ -312,17 +316,23 @@ export default function JobApplications() {
   }, [applications]);
 
   const handleUpdateStatus = async (appId, newStatus) => {
-    await base44.entities.JobApplication.update(appId, { status: newStatus, last_status_update: new Date().toISOString() });
+    await base44.functions.invoke("manageOrgApplications", {
+      action: "update", org_id: selectedOrg, application_id: appId, status: newStatus,
+    });
     refetch();
   };
 
   const handleUpdateNotes = async (appId, notes) => {
-    await base44.entities.JobApplication.update(appId, { notes });
+    await base44.functions.invoke("manageOrgApplications", {
+      action: "update", org_id: selectedOrg, application_id: appId, notes,
+    });
     refetch();
   };
 
   const handleUpdateRating = async (appId, rating) => {
-    await base44.entities.JobApplication.update(appId, { rating });
+    await base44.functions.invoke("manageOrgApplications", {
+      action: "update", org_id: selectedOrg, application_id: appId, rating,
+    });
     refetch();
   };
 

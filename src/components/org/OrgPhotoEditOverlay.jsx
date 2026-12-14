@@ -37,7 +37,7 @@ export default function OrgPhotoEditOverlay({
     setBusy(true);
     try {
       const { file_url } = await base44.integrations.Core.UploadFile({ file });
-      await base44.entities.Organization.update(orgId, { [field]: file_url });
+      await base44.functions.invoke("saveOrganizationProfile", { org_id: orgId, fields: { [field]: file_url } });
       toast.success("Photo updated");
       onSaved?.(file_url);
     } catch (e) {
@@ -51,7 +51,7 @@ export default function OrgPhotoEditOverlay({
   const clear = async () => {
     setBusy(true);
     try {
-      await base44.entities.Organization.update(orgId, { [field]: "" });
+      await base44.functions.invoke("saveOrganizationProfile", { org_id: orgId, fields: { [field]: "" } });
       toast.success("Photo removed");
       onCleared?.();
     } catch (e) {

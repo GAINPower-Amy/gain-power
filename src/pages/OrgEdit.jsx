@@ -246,12 +246,23 @@ export default function OrgEdit() {
       // Never send an admin-managed publication status from an owner-facing form.
       if (user.role !== "admin") delete data.status;
 
+      let lockedNotice = false;
       if (orgId) {
-        await base44.entities.Organization.update(orgId, data);
+        if (user.role === "admin") {
+          await base44.entities.Organization.update(orgId, data);
+        } else {
+          // Managers save through the authorized server path, which writes only the
+          // fields a manager owns and reports anything GAIN Power staff controls.
+          const res = await base44.functions.invoke("saveOrganizationProfile", { org_id: orgId, fields: data });
+          if (res?.data?.error) throw new Error(res.data.error);
+          lockedNotice = !!res?.data?.locked?.length;
+        }
         if (getOrganizationSector(form) === "business") {
           await base44.functions.invoke("markMarketplaceListingFresh", { org_id: orgId, action: "updated" });
         }
-        toast.success("Organization updated");
+        toast.success(lockedNotice
+          ? "Organization updated — name, web address, and listing status are managed by GAIN Power staff"
+          : "Organization updated");
       } else {
         // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
         delete data.status;

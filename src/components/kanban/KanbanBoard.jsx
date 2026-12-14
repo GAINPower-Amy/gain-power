@@ -24,7 +24,9 @@ export default function KanbanBoard({ jobId, orgId }) {
   const loadData = async () => {
     setLoading(true);
     const [apps, tmpls] = await Promise.all([
-      base44.entities.JobApplication.filter({ job_id: jobId, org_id: orgId }),
+      base44.functions
+        .invoke("manageOrgApplications", { action: "list", org_id: orgId })
+        .then((res) => (res?.data?.applications || []).filter((a) => a.job_id === jobId)),
       base44.entities.EmailTemplate.list()
     ]);
     
@@ -68,9 +70,11 @@ export default function KanbanBoard({ jobId, orgId }) {
     setApplications(updated);
 
     // Persist
-    await base44.entities.JobApplication.update(app.id, { 
+    await base44.functions.invoke("manageOrgApplications", {
+      action: "update",
+      org_id: orgId,
+      application_id: app.id,
       status: newStatus,
-      last_status_update: new Date().toISOString()
     });
   };
 

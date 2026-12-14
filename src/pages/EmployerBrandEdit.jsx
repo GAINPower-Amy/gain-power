@@ -108,7 +108,9 @@ export default function EmployerBrandEdit() {
 
       if (org) {
         const hiring_status = form.actively_recruiting ? "actively_hiring" : org.hiring_status;
-        if (hiring_status !== org.hiring_status) await base44.entities.Organization.update(org.id, { hiring_status });
+        if (hiring_status !== org.hiring_status) {
+          await base44.functions.invoke("saveOrganizationProfile", { org_id: org.id, fields: { hiring_status } });
+        }
       }
       qc.invalidateQueries({ queryKey: ["employer-brand-edit", orgId] });
       qc.invalidateQueries({ queryKey: ["employer-brand", orgId] });
