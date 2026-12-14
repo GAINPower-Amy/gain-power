@@ -30,7 +30,8 @@ const PUBLIC_ORG_FIELDS = new Set([
   'availability_status','pricing_narrative','pricing_models','pricing_transparent','pricing_summary','open_to_selling_online','join_marketplace',
   'election_date','target_constituencies','endorses_candidates','donates_to_candidates','makes_independent_expenditures','electoral_focus',
   'election_cycles','geography_regions','org_values','training_focus','offers_fellowships','offers_grants','is_membership_org','accepts_volunteers',
-  'languages_served','hiring_status','annual_report_url','marketplace_last_confirmed_at','marketplace_last_updated_at'
+  'languages_served','hiring_status','annual_report_url','marketplace_last_confirmed_at','marketplace_last_updated_at',
+  'show_contact_email'
 ]);
 
 // Whitelist of entities this public function may serve, with the public-status filter
@@ -78,7 +79,14 @@ function sanitizeFilter(entity, filter) {
 function sanitizeRecord(entity, record) {
   if (!record || typeof record !== "object") return record;
   if (entity === 'Organization') {
-    return Object.fromEntries(Object.entries(record).filter(([key]) => PUBLIC_ORG_FIELDS.has(key)));
+    const visible = Object.fromEntries(Object.entries(record).filter(([key]) => PUBLIC_ORG_FIELDS.has(key)));
+    // The contact address is part of the public profile only when the organization
+    // has chosen to publish it. contact_email stays out of the filter allowlist, so
+    // it can never be used to probe for records.
+    if (record.show_contact_email === true && record.contact_email) {
+      visible.contact_email = record.contact_email;
+    }
+    return visible;
   }
   const clean = { ...record };
   for (const f of STRIP_ALWAYS) {
