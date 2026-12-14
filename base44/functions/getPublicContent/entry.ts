@@ -131,12 +131,13 @@ export default async function(req) {
     if (mode === "get") {
       if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
       const record = await svc.get(id);
-      // An organization card stays reachable by id for any approved organization —
-      // an unlisted page is reachable by link but never listed — while the public
-      // projection below keeps contact and internal fields out of the response.
-      // A pending or denied organization is not reachable at all.
+      // An organization's page is public only when its listing is public AND the
+      // record is approved — the same rule the directory queries use below. An
+      // unlisted, pending, denied, archived or removed organization is not
+      // reachable by link. The public projection keeps contact and internal
+      // fields out of the response.
       const isPublic = entity === "Organization"
-        ? record && record.status === "approved" && record.listing_status !== "archived" && record.listing_status !== "removed"
+        ? record && record.status === "approved" && record.listing_status === "public"
         : record && record[cfg.statusField] === cfg.publicValue;
       if (!isPublic) return Response.json({ error: "Not found" }, { status: 404 });
       return Response.json({ result: sanitizeRecord(entity, record) }, { headers: PUBLIC_DATA_HEADERS });
