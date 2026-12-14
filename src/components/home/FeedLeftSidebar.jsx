@@ -1,6 +1,8 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { Users, Bookmark, Calendar, BookOpen, Briefcase, Building2, Eye, FileText, ChevronRight } from "lucide-react";
+import { useQuery } from "@tanstack/react-query";
+import { base44 } from "@/api/base44Client";
 import MemberCover from "@/components/members/MemberCover";
 import LeftRailAd from "@/components/feed/LeftRailAd";
 
@@ -17,8 +19,25 @@ export default function FeedLeftSidebar({ user, profile }) {
   const location = profile?.location || profile?.city_state || "";
   const headshot = profile?.headshot;
   const views = profile?.view_count ?? profile?.profile_views ?? 0;
-  const posts = profile?.post_count ?? profile?.member_post_count ?? 0;
-  const connections = profile?.connection_count ?? profile?.connections_count ?? 0;
+  const email = profile?.user_email || user?.email;
+
+  // Posts and Network are counted from records the member can already read, so the
+  // card never shows a number with no source behind it. Views still has none —
+  // see src/DASHBOARD_LEFT_RAIL_DECISION.md.
+  const { data: posts = 0 } = useQuery({
+    queryKey: ["rail-post-count", email],
+    queryFn: () => base44.entities.MemberPost.count({ author_email: email, status: "published" }),
+    enabled: !!email,
+  });
+
+  const { data: connections = 0 } = useQuery({
+    queryKey: ["rail-connection-count", email],
+    queryFn: () => base44.entities.Connection.count({
+      status: "accepted",
+      $or: [{ requester_email: email }, { recipient_email: email }],
+    }),
+    enabled: !!email,
+  });
 
   const NAV = [
     { label: "My Network", icon: Users, to: "/MyConnections" },
