@@ -50,9 +50,8 @@ export default async function(req: Request): Promise<Response> {
       searchTypes.includes('orgs') && base44.asServiceRole.entities.Organization.filter(
         {
           $and: [
-            { status: { $nin: ['archived'] } },
-            { listing_status: { $nin: ['archived', 'removed'] } },
-            { $or: [{ listing_status: 'public' }, { status: 'approved' }] },
+            { status: 'approved' },
+            { listing_status: 'public' },
             { $or: [
               { org_name: { $regex: query, $options: 'i' } },
               { tagline: { $regex: query, $options: 'i' } },

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
+import { loadOrgForEditor } from "@/lib/orgLoad";
 import { createPageUrl } from "../utils";
 import { ArrowLeft, BriefcaseBusiness, Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -62,7 +63,7 @@ export default function EmployerBrandEdit() {
 
   const { data: org } = useQuery({
     queryKey: ["employer-brand-org", orgId],
-    queryFn: async () => (await base44.entities.Organization.filter({ id: orgId }))[0],
+    queryFn: () => loadOrgForEditor(orgId),
     enabled: !!orgId && !!canEditOrg,
   });
 

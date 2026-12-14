@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { loadManagedOrg } from "@/lib/orgLoad";
 // useQuery removed — using direct useEffect fetch instead
 import { useNavigate } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -172,11 +173,22 @@ export default function OrgEdit() {
       let r = [];
       if (looksLikeUuid) {
         r = await base44.entities.Organization.filter({ id: orgId });
+        // An unlisted or pending organization is only readable by its managers.
+        if (r.length === 0) {
+          const managed = await loadManagedOrg({ id: orgId });
+          if (managed) r = [managed];
+        }
       } else {
         // Slug-based: try slug, then org_name, then as UUID fallback
         r = await base44.entities.Organization.filter({ slug: orgId });
         if (r.length === 0) r = await base44.entities.Organization.filter({ org_name: { $regex: `^${orgId.replace(/-/g, ' ')}$`, $options: "i" } });
         if (r.length === 0) r = await base44.entities.Organization.filter({ id: orgId });
+        if (r.length === 0) {
+          const managed = await loadManagedOrg({ slug: orgId })
+            || await loadManagedOrg({ name: orgId.replace(/-/g, ' ') })
+            || await loadManagedOrg({ id: orgId });
+          if (managed) r = [managed];
+        }
         // If found by slug, redirect to UUID URL for reliable editing
         if (r.length > 0 && r[0].id !== orgId) {
           navigate(`/OrgEdit?id=${r[0].id}`, { replace: true });
