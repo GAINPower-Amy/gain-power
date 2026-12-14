@@ -3,6 +3,7 @@ import { useSearchParams, useNavigate } from 'react-router-dom';
 import { loadStripe } from '@stripe/stripe-js';
 import { Elements, CardElement, useStripe, useElements } from '@stripe/react-stripe-js';
 import { base44 } from '@/api/base44Client';
+import { loadOrgForEditor } from '@/lib/orgLoad';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { AlertCircle, Loader2 } from 'lucide-react';
@@ -263,10 +264,11 @@ export default function CheckoutPage() {
           return;
         }
 
-        const [products, orgs] = await Promise.all([
+        const [products, orgRecord] = await Promise.all([
           base44.entities.JobProduct.filter({ id: productId }),
-          base44.entities.Organization.filter({ id: orgId }),
+          loadOrgForEditor(orgId),
         ]);
+        const orgs = orgRecord ? [orgRecord] : [];
 
         if (!products[0] || !orgs[0]) {
           navigate('/post-a-job');

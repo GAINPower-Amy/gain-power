@@ -173,22 +173,20 @@ export default function OrgEdit() {
       let r = [];
       if (looksLikeUuid) {
         r = await base44.entities.Organization.filter({ id: orgId });
-        // An unlisted or pending organization is only readable by its managers.
-        if (r.length === 0) {
-          const managed = await loadManagedOrg({ id: orgId });
-          if (managed) r = [managed];
-        }
+        // Merge the manager's own record over whatever the entity returned: it carries
+        // the complete set of manager-editable fields (contact email included) even when
+        // the listing is unlisted, still pending, or the read hides those fields.
+        const managed = await loadManagedOrg({ id: orgId });
+        if (managed) r = [{ ...(r[0] || {}), ...managed }];
       } else {
         // Slug-based: try slug, then org_name, then as UUID fallback
         r = await base44.entities.Organization.filter({ slug: orgId });
         if (r.length === 0) r = await base44.entities.Organization.filter({ org_name: { $regex: `^${orgId.replace(/-/g, ' ')}$`, $options: "i" } });
         if (r.length === 0) r = await base44.entities.Organization.filter({ id: orgId });
-        if (r.length === 0) {
-          const managed = await loadManagedOrg({ slug: orgId })
-            || await loadManagedOrg({ name: orgId.replace(/-/g, ' ') })
-            || await loadManagedOrg({ id: orgId });
-          if (managed) r = [managed];
-        }
+        const managed = await loadManagedOrg({ slug: orgId })
+          || await loadManagedOrg({ name: orgId.replace(/-/g, ' ') })
+          || await loadManagedOrg({ id: orgId });
+        if (managed) r = [{ ...(r[0] || {}), ...managed }];
         // If found by slug, redirect to UUID URL for reliable editing
         if (r.length > 0 && r[0].id !== orgId) {
           navigate(`/OrgEdit?id=${r[0].id}`, { replace: true });

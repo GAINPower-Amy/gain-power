@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { loadOrgForEditor } from "@/lib/orgLoad";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -34,7 +35,7 @@ export default function OrgPostEdit() {
 
   const { data: org } = useQuery({
     queryKey: ["org-for-post", orgId],
-    queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
+    queryFn: () => loadOrgForEditor(orgId),
     enabled: !!orgId,
   });
 

@@ -29,7 +29,11 @@ export async function loadManagedOrg({ id, slug, name } = {}) {
 // (admin, or a published listing), otherwise the manager's own record.
 export async function loadOrgForEditor(orgId) {
   if (!orgId) return null;
+  // Managers load their own organization through the membership-checked path first:
+  // it returns the complete record — contact email and membership dates included —
+  // even when the listing is unlisted, still pending, or carries admin-only fields.
+  const managed = await loadManagedOrg({ id: orgId });
+  if (managed) return managed;
   const rows = await base44.entities.Organization.filter({ id: orgId });
-  if (rows.length) return rows[0];
-  return await loadManagedOrg({ id: orgId });
+  return rows[0] || null;
 }

@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { loadOrgForEditor } from "@/lib/orgLoad";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -54,7 +55,7 @@ export default function OrgRelationshipReview() {
 
   const { data: org } = useQuery({
     queryKey: ["relationship-review-org", orgId],
-    queryFn: async () => (await base44.entities.Organization.filter({ id: orgId }))[0],
+    queryFn: () => loadOrgForEditor(orgId),
     enabled: !!orgId && !!canManage,
   });
 

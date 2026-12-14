@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
+import { loadOrgForEditor } from "@/lib/orgLoad";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { createPageUrl } from "../utils";
@@ -22,7 +23,7 @@ export default function OrgAnalytics() {
 
   const { data: orgs } = useQuery({
     queryKey: ["org", orgId],
-    queryFn: () => base44.entities.Organization.filter({ id: orgId }),
+    queryFn: async () => { const o = await loadOrgForEditor(orgId); return o ? [o] : []; },
     enabled: !!orgId,
   });
   const org = orgs?.[0];

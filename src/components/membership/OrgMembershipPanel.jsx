@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { base44 } from "@/api/base44Client";
+import { loadOrgForEditor } from "@/lib/orgLoad";
 import { useQuery } from "@tanstack/react-query";
 import { Link } from "react-router-dom";
 import { Building2, Check, Star } from "lucide-react";
@@ -72,7 +73,7 @@ export default function OrgMembershipPanel({ user, orgId, tierParam, onSelectOrg
 
   const { data: org, isLoading: orgLoading } = useQuery({
     queryKey: ["org", orgId],
-    queryFn: async () => { const r = await base44.entities.Organization.filter({ id: orgId }); return r[0]; },
+    queryFn: () => loadOrgForEditor(orgId),
     enabled: !!orgId
   });
   const { data: orgAccess, isLoading: memLoading } = useQuery({

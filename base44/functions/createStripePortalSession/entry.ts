@@ -31,8 +31,10 @@ Deno.serve(async (req) => {
     }
     if (!canBill) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
-    const org = await base44.entities.Organization.get(orgId);
-    if (!org.stripe_customer_id) {
+    // Access is already proven above. The read itself runs with the service role so a
+    // manager of an unlisted or pending organization still reaches their billing portal.
+    const org = await base44.asServiceRole.entities.Organization.get(orgId);
+    if (!org?.stripe_customer_id) {
         return Response.json({ error: 'No active subscription found. Upgrade your plan to manage billing.' }, { status: 400 });
     }
 
