@@ -78,10 +78,12 @@ to agree, and whichever way Views is decided it should be decided once for both
 surfaces.
 
 Two consequences worth keeping straight:
-- Fixing the profile page's connection count does **not** require a view
-  counter, and can be done on its own.
-- Adding a view counter does **not** fix the connection count; the profile page
-  still derives it from a 0-or-1 relationship check until that is corrected.
+- Fixing the profile page's connection count did **not** require a view
+  counter, and was done on its own (2026-12-14). The page now counts accepted
+  connections for the profile's owner through `getMemberConnectionCount`; the
+  relationship check is still there, but only decides what the viewer may see.
+- Adding a view counter will **not** change that count. Views remains the only
+  open number on this list.
 
 If Views is dropped from the card, nothing else on this list is blocked.
 

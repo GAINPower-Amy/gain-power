@@ -148,6 +148,17 @@ export default function MemberProfileView() {
 
   const isConnection = connections.length > 0;
 
+  // The profile's own total. A viewer can only read the connection records they are
+  // part of, so the total is counted on the server, and it works when signed out too.
+  const { data: connectionCount = 0 } = useQuery({
+    queryKey: ["connection-count", profile?.user_email],
+    queryFn: async () => {
+      const res = await base44.functions.invoke("getMemberConnectionCount", { email: profile.user_email });
+      return res.data?.count ?? 0;
+    },
+    enabled: !!profile?.user_email,
+  });
+
   const { data: follows = [] } = useQuery({
     queryKey: ["member-follow", profileId, user?.email],
     queryFn: () => base44.entities.MemberFollow.filter({ follower_email: user.email, following_email: profile?.user_email }),
@@ -362,7 +373,7 @@ export default function MemberProfileView() {
                     )}
                     
                     <span>
-                      {connections.length > 500 ? '500+' : connections.length} connections
+                      {connectionCount > 500 ? '500+' : connectionCount} connections
                     </span>
 
                     {(() => {
