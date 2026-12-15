@@ -6,14 +6,13 @@ import TalentTransitionShell, { SPONSOR_PAGE, DONATE_PAGE, PROGRAM_URL } from "@
 import { SERIES_BLURB } from "@/lib/postElectionSeries";
 import "./TalentTransitionCareerFair.css";
 
-// Jobs, Advice & Coaching Fair (Dec. 7 and Dec. 16, 2026) for employers, career
+// Jobs, Advice & Coaching Fair (Dec. 16, 2026) for employers, career
 // coaches, and advisors. Lives inside the campaignprofessionals.org microsite.
 const REGISTER_URL = "https://airtable.com/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
 // The same Airtable form, embedded so registrants stay on the microsite.
 const REGISTER_EMBED_URL = "https://airtable.com/embed/appBxEqHTp5F1H5ZF/pagZQdwLwXqQQ2EdN/form";
 const POST_JOBS_URL = "/post-a-job";
-const JOB_SEEKER_URL = "https://app.brazenconnect.com/a/gain-power/e/28j0l";
-const JOB_SEEKER_URL_DEC16 = "https://app.brazenconnect.com/events/QlKmW";
+const JOB_SEEKER_URL = "https://app.brazenconnect.com/events/QlKmW";
 const SURVEY_URL = "https://survey.gainpower.org/";
 const SPONSOR_SIGNUP_URL = "https://gainplan.org/sponsor";
 const CONTACT_EMAIL = "events@gainpower.org";
@@ -86,8 +85,8 @@ export default function TalentTransitionCareerFair() {
   return (
     <>
       <PageMeta
-        title="Jobs, Advice & Coaching Fair · Dec. 7 & 16"
-        description="GAIN Power's virtual Jobs, Advice & Coaching Fair on December 7 and December 16, 2026. Employers, career coaches, and advisors: meet the talent behind the midterms."
+        title="Jobs, Advice & Coaching Fair · Dec. 16"
+        description="GAIN Power's virtual Jobs, Advice & Coaching Fair on December 16, 2026. Employers, career coaches, and advisors: meet the talent behind the midterms."
         image={SHARE_IMAGE}
         imageAlt="DNC, Arena and GAIN Power present the Jobs, Advice & Coaching Fair, Dec. 7 & Dec. 16: Hire the talent behind the midterms"
       />
@@ -95,7 +94,7 @@ export default function TalentTransitionCareerFair() {
         <section className="cf-hero">
           <div className="cf-hero-bg" style={{ backgroundImage: `url(${HERO_PHOTO})` }} aria-hidden="true" />
           <div className="cf-hero-copy">
-            <p className="cf-kicker">Jobs, Advice &amp; Coaching Fair · Dec. 7 &amp; Dec. 16</p>
+            <p className="cf-kicker">Jobs, Advice &amp; Coaching Fair · Dec. 16</p>
             <h1>
               <span className="cf-c-cyan">Hire</span> <span className="cf-c-white">the</span> <span className="cf-c-pink">talent</span>
               <br />
@@ -117,9 +116,9 @@ export default function TalentTransitionCareerFair() {
             loses their experience, their relationships, and everything they just learned.
           </p>
           <p>
-            GAIN Power's virtual Jobs, Advice &amp; Coaching Fair, on <strong>Monday, December 7</strong> and{" "}
-            <strong>Wednesday, December 16</strong>, is where progressive employers, career coaches, and advisors meet
-            them, whether you're hiring now, hiring later, or just have advice to share.
+            GAIN Power's virtual Jobs, Advice &amp; Coaching Fair, on <strong>Wednesday, December 16</strong>, is where
+            progressive employers, career coaches, and advisors meet them, whether you're hiring now, hiring later, or
+            just have advice to share.
           </p>
         </section>
 
@@ -143,7 +142,7 @@ export default function TalentTransitionCareerFair() {
               <span className="cf-c-cyan">Jobs,</span> <span className="cf-c-white">Advice &amp;</span> <span className="cf-c-lime">Coaching Fair</span>
             </h2>
             <dl className="cf-facts">
-              <div><dt><CalendarDays size={18} /> Dates</dt><dd>Monday, December 7, 2026<br />Wednesday, December 16, 2026<span>Join one or both. Not sure yet? Pick what you can commit to now and edit later.</span></dd></div>
+              <div><dt><CalendarDays size={18} /> Date</dt><dd>Wednesday, December 16, 2026<span>Not sure yet? Pick what you can commit to now and edit later.</span></dd></div>
               <div><dt><Clock size={18} /> Time</dt><dd>12:00–3:00 PM ET</dd></div>
               <div><dt><Monitor size={18} /> Format</dt><dd>Virtual, so you can take part from your desk and reach candidates across the country</dd></div>
             </dl>
@@ -158,8 +157,8 @@ export default function TalentTransitionCareerFair() {
         <section id="register" className="cf-register">
           <div className="tt-section-heading"><div><p className="tt-eyebrow">Employers, coaches &amp; advisors</p><h2>Register for the fair</h2></div></div>
           <p className="cf-register-lead">
-            Choose your date or dates, your booth type, and what you'll do in your booth. Not sure about a date?
-            Pick what you can commit to now and come back to edit later.
+            Choose your booth type and what you'll do in your booth. Not sure yet? Pick what you can commit to
+            now and come back to edit later.
           </p>
           <div className="cf-register-frame">
             <iframe
@@ -234,7 +233,7 @@ export default function TalentTransitionCareerFair() {
             some of it.
           </p>
           <p>
-            At the fair on Dec. 7 or Dec. 16, you could run career counseling, review résumés, host an Ask Me Anything,
+            At the fair on Dec. 16, you could run career counseling, review résumés, host an Ask Me Anything,
             lead a training session, or explain how your organization hires. Just pick those options on the
             registration form. Your time helps the next generation find its footing, and it puts your organization in
             front of the people who will staff the next campaigns.
@@ -254,8 +253,7 @@ export default function TalentTransitionCareerFair() {
             <h3>Know someone looking?</h3>
             <p>Your midterm staff, interns, and volunteers who are figuring out what's next can join the fair for free. Please send them the job seeker sign-up.</p>
             <div className="cf-actions" style={{ marginTop: 0 }}>
-              <ExternalButton href={JOB_SEEKER_URL} variant="black">Job seekers: Dec. 7</ExternalButton>
-              <ExternalButton href={JOB_SEEKER_URL_DEC16} variant="black">Job seekers: Dec. 16</ExternalButton>
+              <ExternalButton href={JOB_SEEKER_URL} variant="black">Job seekers: Dec. 16</ExternalButton>
             </div>
           </section>
           <section className="cf-box cf-box-dark">
