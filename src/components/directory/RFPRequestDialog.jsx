@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import { Send, Building2, Download } from "lucide-react";
 import { toast } from "sonner";
 import { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
+import { NEW_RFP_SHARE_CONTACT_DEFAULT } from "@/lib/rfpContact";
 
 // Creates a full RFP (rubric-enabled) from the marketplace "Request Proposals"
 // flow and notifies the selected vendors by email with a link to submit a
@@ -30,7 +31,8 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
     timeline: "",
     deadline: "",
   });
-  const [shareContact, setShareContact] = useState(true);
+  // Same starting value as RFPCreate, so both creation surfaces follow one policy.
+  const [shareContact, setShareContact] = useState(NEW_RFP_SHARE_CONTACT_DEFAULT);
 
   useEffect(() => {
     base44.auth.me().then(setUser).catch(() => {});

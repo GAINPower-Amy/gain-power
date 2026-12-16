@@ -14,6 +14,7 @@ import { toast } from "sonner";
 import RubricBuilder, { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
 import StandardSolicitationPicker from "@/components/rfp/StandardSolicitationPicker";
 import AwardTiersEditor from "@/components/rfp/AwardTiersEditor";
+import { NEW_RFP_SHARE_CONTACT_DEFAULT } from "@/lib/rfpContact";
 
 const ORG_TYPES = [
   { value: "political_consulting", label: "Political Consulting" },
@@ -47,6 +48,7 @@ export default function RFPCreate() {
     contact_name: "",
     contact_email: "",
     organization_name: "",
+    share_contact_with_vendors: NEW_RFP_SHARE_CONTACT_DEFAULT,
     target_org_types: [],
     target_services: [],
     standard_solicitation_name: "",
@@ -125,6 +127,9 @@ export default function RFPCreate() {
         contact_name: existingRFP.contact_name || "",
         contact_email: existingRFP.contact_email || "",
         organization_name: existingRFP.organization_name || "",
+        // Legacy records with no saved choice show what vendors would actually
+        // see, so saving an edit makes the current behaviour explicit.
+        share_contact_with_vendors: existingRFP.share_contact_with_vendors !== false,
         target_org_types: existingRFP.target_org_types || [],
         target_services: existingRFP.target_services || [],
         standard_solicitation_name: existingRFP.standard_solicitation_name || "",
@@ -389,6 +394,30 @@ export default function RFPCreate() {
                     value={formData.contact_email}
                     onChange={(e) => setFormData({ ...formData, contact_email: e.target.value })}
                   />
+                </div>
+              </div>
+
+              {/* The poster decides whether vendors may see the details above. */}
+              <div className="rounded-lg border border-black/10 bg-slate-50 p-4">
+                <div className="flex items-start gap-3">
+                  <Checkbox
+                    id="share_contact_with_vendors"
+                    checked={formData.share_contact_with_vendors}
+                    onCheckedChange={(checked) =>
+                      setFormData({ ...formData, share_contact_with_vendors: checked === true })
+                    }
+                    className="mt-0.5"
+                  />
+                  <div>
+                    <label htmlFor="share_contact_with_vendors" className="text-sm font-medium cursor-pointer">
+                      Share my name and email with vendors
+                    </label>
+                    <p className="text-xs text-black/60 mt-1 leading-relaxed">
+                      {formData.share_contact_with_vendors
+                        ? "Vendors you invite, and vendors who respond, can see these details and message you directly."
+                        : "Vendors see your organization name and the project, but not your name or email. They can still submit proposals."}
+                    </p>
+                  </div>
                 </div>
               </div>
             </CardContent>

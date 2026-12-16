@@ -2,6 +2,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { escapeHtml } from '../../shared/security.ts';
 import { creatorEmail } from '../../shared/creatorContact.ts';
+import { vendorVisibleContact } from '../../shared/rfpContact.ts';
 
 const APP_URL = 'https://gainpower.org';
 
@@ -81,7 +82,8 @@ export default async function (req) {
           title: `New ${rfp.standard_solicitation_name}`,
           message: `You already have ${keys.size} of ${questionKeys.length} answers for "${rfp.title}". Respond in minutes.`,
           link: `/RFPDetail?id=${rfp.id}`,
-          actor_name: rfp.organization_name || rfp.contact_name || 'GAIN Power',
+          // Shown to the vendor, so the poster's name appears only if shared.
+          actor_name: rfp.organization_name || vendorVisibleContact(rfp).name || 'GAIN Power',
         });
         notified += 1;
       } catch (error) {

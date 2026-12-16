@@ -3,6 +3,7 @@ import { createClientFromRequest } from 'npm:@base44/sdk@0.8.26';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 import { escapeHtml } from '../../shared/security.ts';
 import { creatorEmail } from '../../shared/creatorContact.ts';
+import { vendorVisibleContact } from '../../shared/rfpContact.ts';
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -88,7 +89,8 @@ Deno.serve(async (req) => {
           title: 'New RFP Opportunity',
           message: `A new RFP "${rfp.title}" matches your organization's services.`,
           link: `/RFPDetail?id=${rfp.id}`,
-          actor_name: rfp.organization_name || rfp.contact_name || 'System',
+          // Shown to the vendor, so the poster's name appears only if shared.
+          actor_name: rfp.organization_name || vendorVisibleContact(rfp).name || 'GAIN Power',
           actor_avatar: null
         });
 

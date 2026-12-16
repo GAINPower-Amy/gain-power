@@ -19,6 +19,7 @@ import ProposalReviewCard from "@/components/rfp/ProposalReviewCard";
 import MyScoreCard from "@/components/rfp/MyScoreCard";
 import StandardQuestionFields from "@/components/rfp/StandardQuestionFields";
 import { questionList, answerMap, questionKey } from "@/lib/standardQuestions";
+import { shareContactWithVendors } from "@/lib/rfpContact";
 
 export default function RFPDetail() {
   const navigate = useNavigate();
@@ -283,23 +284,32 @@ export default function RFPDetail() {
               </div>
             )}
 
-            <div className="border-t pt-4">
-              <h3 className="font-semibold mb-2">Contact</h3>
-              <div className="space-y-1 text-sm">
-                {rfp.contact_name && (
-                  <div className="flex items-center gap-2 text-black/70">
-                    <User className="w-4 h-4" />
-                    {rfp.contact_name}
-                  </div>
-                )}
-                {rfp.contact_email && (
-                  <div className="flex items-center gap-2 text-black/70">
-                    <Mail className="w-4 h-4" />
-                    {rfp.contact_email}
-                  </div>
-                )}
+            {/* The poster's name and email render only when they chose to share
+                them. Non-owners already receive no value for these fields, so
+                the block is driven by the choice, not by what arrived. */}
+            {(isOwner || shareContactWithVendors(rfp)) && (rfp.contact_name || rfp.contact_email) ? (
+              <div className="border-t pt-4">
+                <h3 className="font-semibold mb-2">Contact</h3>
+                <div className="space-y-1 text-sm">
+                  {rfp.contact_name && (
+                    <div className="flex items-center gap-2 text-black/70">
+                      <User className="w-4 h-4" />
+                      {rfp.contact_name}
+                    </div>
+                  )}
+                  {rfp.contact_email && (
+                    <div className="flex items-center gap-2 text-black/70">
+                      <Mail className="w-4 h-4" />
+                      {rfp.contact_email}
+                    </div>
+                  )}
+                </div>
               </div>
-            </div>
+            ) : !isOwner ? (
+              <p className="border-t pt-4 text-sm text-black/60">
+                The posting organization has chosen not to share contact details. Submit a proposal and they will follow up.
+              </p>
+            ) : null}
           </CardContent>
         </Card>
 

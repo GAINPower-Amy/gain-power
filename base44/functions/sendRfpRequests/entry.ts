@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { escapeHtml } from '../../shared/security.ts';
+import { vendorVisibleContact } from '../../shared/rfpContact.ts';
 
 // Notifies the vendors invited to an RFP by email with a link to submit a
 // scored proposal. Recipient emails are sourced from trusted Organization
@@ -37,9 +38,17 @@ export default async function (req) {
       return Response.json({ error: 'RFP is missing a title' }, { status: 400 });
     }
 
-    const requester_name = rfp.contact_name || user.full_name || user.email;
-    const requester_email = rfp.contact_email || user.email;
+    // The poster's name and email reach vendors only when the poster chose to
+    // share them. The project still goes out either way, so a poster who keeps
+    // their details private is not cut off from receiving proposals.
+    const contact = vendorVisibleContact(rfp);
     const requester_org = String(rfp.organization_name || '').trim();
+    const requester_label = contact.name
+      ? `${contact.name}${requester_org ? ` at ${requester_org}` : ''}`
+      : requester_org || 'a GAIN Power member organization';
+    const contact_block = contact.email
+      ? `**Contact Information:**\n${escapeHtml(contact.name || requester_org)}\n${escapeHtml(contact.email)}\n\n`
+      : '';
     const budget_range = String(rfp.budget_range || 'Not specified');
     const timeline = String(rfp.timeline || 'Not specified');
     const deadline = rfp.deadline ? new Date(rfp.deadline).toLocaleDateString() : 'Not specified';
@@ -60,7 +69,7 @@ export default async function (req) {
 
       const body_text = `Hello ${escapeHtml(vendor.org_name || 'there')} team,
 
-You've been invited to submit a proposal for a project from ${escapeHtml(requester_name)}${requester_org ? ` at ${escapeHtml(requester_org)}` : ''}.
+You've been invited to submit a proposal for a project from ${escapeHtml(requester_label)}.
 
 **Project:** ${escapeHtml(project_title)}
 
@@ -71,11 +80,7 @@ ${escapeHtml(project_description)}
 **Timeline:** ${escapeHtml(timeline)}
 **Proposal Deadline:** ${escapeHtml(deadline)}
 
-**Contact Information:**
-${escapeHtml(requester_name)}
-${escapeHtml(requester_email)}
-
-Submit your proposal and review the scoring rubric on GAIN:
+${contact_block}Submit your proposal and review the scoring rubric on GAIN:
 ${proposal_url}
 
 ---
