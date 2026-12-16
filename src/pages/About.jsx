@@ -19,7 +19,7 @@ export default function About() {
       {/* This platform (GAINPower.app) — placed above the shared About GAIN Power section */}
       <section className="mb-16 space-y-6">
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#144fd9]">This Platform</p>
-        <h1 className="text-3xl font-bold">GAINPower.app</h1>
+        <h1 className="text-3xl font-bold">GAINPower.org</h1>
         <p className="text-lg text-black/70 leading-relaxed">
           GAINPower.org is our career platform, professional community, and marketplace for Democratic and progressive democracy work. People can explore jobs and career opportunities, employers can find talent, and candidates, campaigns, and organizations can discover the consultants, services, products, tools, and technology they need. Our directories also help people understand the organizations in our community and find opportunities to connect and collaborate.
         </p>
