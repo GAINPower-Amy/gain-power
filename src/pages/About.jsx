@@ -21,7 +21,7 @@ export default function About() {
         <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#144fd9]">This Platform</p>
         <h1 className="text-3xl font-bold">GAINPower.app</h1>
         <p className="text-lg text-black/70 leading-relaxed">
-          GAINPower.app is our career platform, professional community, and marketplace for Democratic and progressive democracy work. People can explore jobs and career opportunities, employers can find talent, and candidates, campaigns, and organizations can discover the consultants, services, products, tools, and technology they need. Our directories also help people understand the organizations in our community and find opportunities to connect and collaborate.
+          GAINPower.org is our career platform, professional community, and marketplace for Democratic and progressive democracy work. People can explore jobs and career opportunities, employers can find talent, and candidates, campaigns, and organizations can discover the consultants, services, products, tools, and technology they need. Our directories also help people understand the organizations in our community and find opportunities to connect and collaborate.
         </p>
         <div className="bg-black/5 p-6 rounded-2xl space-y-3 text-sm text-black/70">
           <p className="font-semibold text-black">Our directories are organized so you can find each kind of organization:</p>
