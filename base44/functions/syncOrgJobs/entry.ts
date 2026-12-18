@@ -116,6 +116,28 @@ function parseHtml(text, feedUrl) {
   return out;
 }
 
+// Rippling renders its board with JavaScript and answers a plain server fetch
+// with 403, but publishes the same listings as JSON on its public board API.
+// A stored board link (ats.rippling.com/<company>/jobs) maps to that API, so
+// every Rippling employer works without a special case per company.
+function ripplingApiUrl(feedUrl) {
+  const m = String(feedUrl || '').match(/^https:\/\/ats\.rippling\.com\/([^/?#]+)\/jobs\/?/i);
+  return m ? `https://api.rippling.com/platform/api/ats/v1/board/${m[1]}/jobs` : null;
+}
+
+function parseRippling(text) {
+  const data = JSON.parse(text);
+  const list = Array.isArray(data) ? data : (data.jobs || data.items || []);
+  return list.map(j => ({
+    title: j.name || 'Untitled',
+    external_url: j.url,
+    external_id: String(j.uuid || j.url),
+    location_text: j.workLocation?.label || '',
+    description: `${j.department?.label ? `Department: ${j.department.label}\n\n` : ''}Apply: ${j.url || ''}`,
+    employment_type: 'full_time'
+  })).filter(j => j.external_url && j.title);
+}
+
 function parseFeed(type, text, url) {
   const trimmed = text.trim();
   const looksXml = /^<\?xml/i.test(trimmed) || /^<(rss|feed)\b/i.test(trimmed);
@@ -123,7 +145,7 @@ function parseFeed(type, text, url) {
   switch (type) {
     case 'greenhouse': return parseGreenhouse(text);
     case 'lever': return parseLever(text);
-    case 'rippling':
+    case 'rippling': return parseRippling(text);
     case 'ym_careers':
     case 'workable':
     case 'custom_html':
@@ -147,7 +169,9 @@ async function fetchFeed(rawUrl) {
   const timeout = setTimeout(() => controller.abort(), 15000);
   try {
     const res = await fetch(url, {
-      redirect: 'error',
+      // A redirect is refused rather than followed, so a feed cannot bounce the
+      // fetch somewhere the URL guard never checked.
+      redirect: 'manual',
       signal: controller.signal,
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; GainPowerJobSync/1.0)',
@@ -237,46 +261,69 @@ export default async function(req) {
         continue;
       }
       try {
-        const text = await fetchFeed(org.careers_feed_url);
+        const feedUrl = (org.careers_feed_type === 'rippling' && ripplingApiUrl(org.careers_feed_url)) || org.careers_feed_url;
+        const text = await fetchFeed(feedUrl);
         const parsed = parseFeed(org.careers_feed_type, text, org.careers_feed_url);
 
         const existing = await base44.asServiceRole.entities.Job.filter(
           { org_id: org.id, source: 'career_center' }, null, 500
         );
-        const existingIds = new Set(existing.map(j => j.external_id));
+        const existingById = new Map(existing.map(j => [j.external_id, j]));
         const activeLimit = Math.max(0, Number(org.careers_sync_active_job_limit || 0));
         const remainingCapacity = Math.max(0, activeLimit - existing.length);
-        const toInsert = parsed
-          .filter(j => j.external_id && !existingIds.has(j.external_id))
-          .slice(0, remainingCapacity)
-          .map(j => ({
-            title: j.title,
-            org_id: org.id,
-            org_name: org.org_name,
-            org_logo: org.logo || undefined,
-            external_url: j.external_url,
-            external_id: j.external_id,
-            location_text: j.location_text || undefined,
-            location_type: (j.location_text || '').toLowerCase().includes('remote') ? 'remote' : 'on_site',
-            employment_type: j.employment_type || 'full_time',
-            description: j.description,
-            source: 'career_center',
-            status: 'published',
-            published_at: new Date().toISOString(),
-            expires_at: new Date(Date.now() + 60 * 86400000).toISOString()
-          }));
+        const jobFields = (j) => ({
+          title: j.title,
+          org_id: org.id,
+          org_name: org.org_name,
+          org_logo: org.logo || undefined,
+          external_url: j.external_url,
+          external_id: j.external_id,
+          location_text: j.location_text || undefined,
+          location_type: (j.location_text || '').toLowerCase().includes('remote') ? 'remote' : 'on_site',
+          employment_type: j.employment_type || 'full_time',
+          description: j.description,
+          source: 'career_center',
+          status: 'published',
+          published_at: new Date().toISOString(),
+          expires_at: new Date(Date.now() + 60 * 86400000).toISOString()
+        });
+
+        const toInsert = [];
+        for (const j of parsed) {
+          if (!j.external_id || !j.external_url) continue;
+          if (existingById.has(j.external_id)) continue;
+          if (toInsert.length >= remainingCapacity) break;
+          toInsert.push(jobFields(j));
+        }
 
         let added = 0;
         if (toInsert.length) {
           await base44.asServiceRole.entities.Job.bulkCreate(toInsert);
           added = toInsert.length;
         }
+
+        // Publish every role from this feed that is not live yet: newly created
+        // ones (bulkCreate keeps the entity's draft default) and ones our 60-day
+        // expiry retired while the employer still lists them.
+        const listedIds = parsed.map(j => j.external_id).filter(Boolean);
+        const stale = listedIds.length
+          ? await base44.asServiceRole.entities.Job.filter(
+              { org_id: org.id, source: 'career_center', external_id: { $in: listedIds }, status: { $ne: 'published' } },
+              null, 500
+            )
+          : [];
+        if (stale.length) {
+          const expiresAt = new Date(Date.now() + 60 * 86400000).toISOString();
+          await base44.asServiceRole.entities.Job.bulkUpdate(
+            stale.map(j => ({ id: j.id, status: 'published', expires_at: expiresAt }))
+          );
+        }
         await base44.asServiceRole.entities.Organization.update(org.id, {
           careers_feed_last_sync_at: new Date().toISOString(),
           careers_feed_last_error: '',
           careers_feed_job_count: existing.length + added
         });
-        results.push({ org: org.org_name, found: parsed.length, added });
+        results.push({ org: org.org_name, found: parsed.length, added, published: stale.length });
       } catch (e) {
         await base44.asServiceRole.entities.Organization.update(org.id, {
           careers_feed_last_sync_at: new Date().toISOString(),
