@@ -33,12 +33,30 @@ function isDeadLogoHost(url) {
   }
 }
 
+// A job carries the employer's logo but no website, so the logo's own host is
+// the next best source for a site icon. Clearbit URLs keep the domain in the
+// path, because that host itself is gone.
+function domainFromLogo(url) {
+  if (!isValidImageUrl(url)) return "";
+  try {
+    const parsed = new URL(url);
+    if (isDeadLogoHost(url)) {
+      const segment = parsed.pathname.split("/").filter(Boolean)[0] || "";
+      return segment.includes(".") ? segment.toLowerCase() : "";
+    }
+    const host = parsed.hostname.replace(/^www\./i, "").toLowerCase();
+    return host.includes(".") ? host : "";
+  } catch {
+    return "";
+  }
+}
+
 // Ordered image sources to try for one organization's logo.
 export function orgLogoSources(org) {
   const sources = [];
   const stored = String(org?.logo ?? "").trim();
   if (isValidImageUrl(stored) && !isDeadLogoHost(stored)) sources.push(stored);
-  const domain = websiteDomain(org);
+  const domain = websiteDomain(org) || domainFromLogo(stored);
   if (domain) {
     // The site's own icon. Google's favicon service answers a failed lookup
     // with a generic globe, which reads as a broken image on a card.

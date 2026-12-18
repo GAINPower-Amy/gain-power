@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { base44 } from "@/api/base44Client";
 import { Briefcase, Building2, MapPin, ArrowRight } from "lucide-react";
+import OrgLogo from "@/components/shared/OrgLogo";
 
 /**
  * Right rail for the logged-in home dashboard.
@@ -62,7 +63,12 @@ export default function FeedRightSidebar() {
               <Link to={`/job/${job.slug || job.id}`} className="flex gap-3 px-4 py-3 hover:bg-black/5 transition-colors">
                 <div className="w-9 h-9 rounded-lg bg-black/5 shrink-0 overflow-hidden flex items-center justify-center">
                   {job.org_logo ? (
-                    <img src={job.org_logo} alt={job.org_name} className="w-full h-full object-cover" />
+                    <OrgLogo
+                      org={{ org_name: job.org_name, logo: job.org_logo }}
+                      className="w-full h-full flex items-center justify-center"
+                      imgClassName="w-full h-full object-contain p-1 text-[0px]"
+                      initialClassName="text-xs font-black text-black/40 uppercase"
+                    />
                   ) : (
                     <Briefcase className="w-4 h-4 text-black/30" />
                   )}
