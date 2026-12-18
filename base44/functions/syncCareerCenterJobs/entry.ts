@@ -35,6 +35,36 @@ function safeDescription(raw: any, canonicalUrl: string) {
   return html;
 }
 
+// Short employer-sector labels stored on Job.organization_type. Keep in step with
+// EMPLOYER_SECTOR_LABELS in src/lib/jobPay.js and getOrganizationSector in
+// src/lib/organizationTaxonomy.js. Returns "" when the sector cannot be told.
+const EMPLOYER_SECTOR_LABELS: Record<string, string> = {
+  political: "Political / Campaign",
+  nonprofit: "Nonprofit / Advocacy",
+  business: "Business / Consultant",
+  media: "Media",
+  government: "Government",
+};
+const SINGLE_SECTOR_TYPES: Record<string, string> = {
+  nonprofit: "nonprofit", political: "political", company: "business",
+  government_office: "government", government_agency: "government", election_authority: "government",
+  legislative_body: "government", government_caucus: "government", court: "government", public_institution: "government",
+  party_committee: "political", legislative_campaign_caucus: "political", candidate_campaign: "political",
+  ballot_measure: "political", pac_super_pac: "political", electoral_organization: "political",
+  nonprofit_advocacy: "nonprofit", labor_union: "nonprofit", foundation: "nonprofit", donor_network: "nonprofit",
+  community_organization: "nonprofit", faith_organization: "nonprofit", professional_association: "nonprofit",
+  ngo: "nonprofit", coalition_table: "nonprofit", voter_education_registration: "nonprofit",
+  political_consulting: "business", freelancer: "business", tech_data_vendor: "business",
+  creative_media_vendor: "business", legal_compliance_accounting: "business", fundraising_vendor: "business",
+  field_organizing_vendor: "business", service_vendor: "business", other_business: "business",
+  news_outlet: "media", broadcaster: "media", publisher: "media", independent_media: "media", creator_enterprise: "media",
+};
+function employerSectorLabel(org: any): string {
+  if (!org) return "";
+  const sector = EMPLOYER_SECTOR_LABELS[org.sector] ? org.sector : (SINGLE_SECTOR_TYPES[org.org_type] || "");
+  return EMPLOYER_SECTOR_LABELS[sector] || "";
+}
+
 Deno.serve(async (req) => {
   try {
     const base44 = createClientFromRequest(req);
@@ -75,8 +105,10 @@ Deno.serve(async (req) => {
     const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
     const orgsByNormalizedName = buildOrgNameIndex(organizations);
     const orgLogoById = new Map<string, string>();
+    const orgById = new Map<string, any>();
     for (const org of organizations) {
       if ((org as any).logo) orgLogoById.set((org as any).id, (org as any).logo);
+      orgById.set((org as any).id, org);
     }
 
     const employerAccounts = await base44.asServiceRole.entities.CareerCenterEmployerAccount.list('-reviewed_at', 1000);
@@ -153,6 +185,9 @@ Deno.serve(async (req) => {
           if (org.logo) record.org_logo = org.logo;
         }
       }
+      // Employer sector drives the job board's "Organization Type" filter.
+      const employerType = employerSectorLabel(orgById.get(record.org_id));
+      if (employerType) record.organization_type = employerType;
       if (doc.expire_date) record.expires_at = doc.expire_date;
       if (fn) record.job_function = fn;
       const salLo = Number(String(doc.salary_low ?? "").replace(/[^0-9.]/g, ""));
