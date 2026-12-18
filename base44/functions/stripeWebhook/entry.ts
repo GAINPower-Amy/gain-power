@@ -339,7 +339,7 @@ Deno.serve(async (req) => {
           status: 'completed',
           stripe_session_id: session.id
         });
-        console.log(`Digital resource ${resource_id} purchased by ${buyer_email}`);
+        console.log(`Digital resource ${resource_id} purchased`);
         await sendReceipt(buyer_email, `Payment Receipt: ${resource.title}`, resource.title, session.amount_total, session.id, [{ label: 'Creator', value: creator_email }], `Thank you for your purchase! Your digital resource is now available.`);
       } else if (session.metadata?.type === 'event_ticket') {
         const { event_id, ticket_type_id, ticket_type_name, ticket_price, buyer_email, buyer_name } = session.metadata;
@@ -383,7 +383,7 @@ Deno.serve(async (req) => {
             tickets_sold: (ticketType.tickets_sold || 0) + 1
           });
         }
-        console.log(`Ticket for event ${event_id} purchased by ${buyer_email}`);
+        console.log(`Ticket for event ${event_id} purchased`);
         const eventForReceipt = await base44.asServiceRole.entities.Event.get(event_id);
         await sendReceipt(buyer_email, `Payment Receipt: Event Ticket`, `Ticket: ${ticket_type_name} - ${eventForReceipt?.title || 'Event'}`, session.amount_total, session.id, [{ label: 'Event', value: eventForReceipt?.title || 'Event' }, { label: 'Ticket Type', value: ticket_type_name }, { label: 'Confirmation Code', value: confCode }], `Thank you for your purchase! Your event ticket is confirmed.`);
       } else if (session.metadata?.type === 'feature_job') {
@@ -437,7 +437,7 @@ Deno.serve(async (req) => {
             description: `Purchased ${creditsNum} Boost Credits`,
             stripe_session_id: session.id
           });
-          console.log(`Added ${creditsNum} credits to ${user_email}`);
+          console.log(`Added ${creditsNum} credits`);
           await sendReceipt(user_email, `Payment Receipt: ${creditsNum} Boost Credits`, `${creditsNum} Boost Credits`, session.amount_total, session.id, [], `Thank you for your purchase! Your boost credits are now available.`);
         }
       } else if (session.metadata?.type === 'gig_order') {
@@ -464,7 +464,7 @@ Deno.serve(async (req) => {
           });
         }
 
-        console.log(`Gig order created: ${gig_title} for ${buyer_email} from ${seller_email}`);
+        console.log(`Gig order created: ${gig_title}`);
         await sendReceipt(buyer_email, `Payment Receipt: ${gig_title}`, gig_title, session.amount_total, session.id, [{ label: 'Seller', value: seller_name }, { label: 'Package', value: package_name }], `Thank you for your order! Your gig is now in progress. The seller has been notified.`);
       } else if (session.metadata?.type === 'ad_placement') {
         const { placement, purchaser_email, title, partner_name, image_url, link_url, purchaser_org_id } = session.metadata;
@@ -506,7 +506,7 @@ Deno.serve(async (req) => {
           impressions: 0,
           clicks: 0
         });
-        console.log(`Ad placement (${placement}) purchased by ${purchaser_email} — ${orgApproved ? 'auto-approved (verified org)' : 'pending approval'}`);
+        console.log(`Ad placement (${placement}) purchased — ${orgApproved ? 'auto-approved (verified org)' : 'pending approval'}`);
         const receiptIntro = orgApproved
           ? `Thank you for your purchase! Your organization is verified on GAIN Power, so your ad is now live and will run for 30 days.`
           : `Thank you for your purchase! Your ad has been submitted for review. Once your organization is verified by GAIN Power staff, your ad (and any future ads you place) will go live automatically — you only need approval once.`;
