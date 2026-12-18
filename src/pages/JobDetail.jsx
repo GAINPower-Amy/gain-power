@@ -20,6 +20,7 @@ import VideoInput from "../components/shared/VideoInput";
 import { publicList } from "@/lib/publicContent";
 import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import { jobApplyLink } from "@/lib/jobApplyLink";
+import { formatJobPay, jobPay } from "@/lib/jobPay";
 
 const EMP_LABELS = { full_time: "Full-Time", part_time: "Part-Time", contract: "Contract", fellowship: "Fellowship", intern: "Internship" };
 const LOC_LABELS = { remote: "Remote", hybrid: "Hybrid", on_site: "On-Site" };
@@ -268,7 +269,8 @@ export default function JobDetail() {
             "directApply": !!(job.allow_online_applications || !job.external_url)
           };
           if (EMP_MAP[job.employment_type]) ld.employmentType = EMP_MAP[job.employment_type];
-          if (salMin || salMax) {
+          // Don't tell search engines a figure is yearly when the feed's unit is unclear.
+          if ((salMin || salMax) && jobPay(job)?.unit !== "unclear") {
             ld.baseSalary = {
               "@type": "MonetaryAmount",
               "currency": "USD",
@@ -504,15 +506,13 @@ export default function JobDetail() {
                 </div>
               </div>
             )}
-            {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
+            {formatJobPay(job) && (
               <div className="flex items-start gap-2.5">
                 <DollarSign className="w-4 h-4 text-black/30 mt-0.5 shrink-0" />
                 <div>
                   <dt className="text-xs text-black/40">Compensation</dt>
                   <dd className="font-medium">
-                    {job.salary_range_from && job.salary_range_to
-                      ? `${job.salary_range_from} - ${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}`
-                      : job.compensation_range}
+                    {formatJobPay(job)}
                   </dd>
                 </div>
               </div>
