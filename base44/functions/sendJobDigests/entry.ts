@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
 import { escapeHtml } from '../../shared/security.ts';
+import { matchesSalaryBucket } from '../../shared/jobPay.ts';
 
 function matchesFilters(job, alert) {
   if (alert.location_type && job.location_type !== alert.location_type) return false;
@@ -7,13 +8,8 @@ function matchesFilters(job, alert) {
   if (alert.job_function && job.job_function !== alert.job_function) return false;
   if (alert.organization_type && job.organization_type !== alert.organization_type) return false;
   
-  if (alert.salary_filter) {
-    const from = parseFloat(job.salary_range_from) || 0;
-    if (alert.salary_filter === "under_50k" && (from === 0 || from >= 50000)) return false;
-    if (alert.salary_filter === "50k_100k" && (from < 50000 || from > 100000)) return false;
-    if (alert.salary_filter === "100k_150k" && (from < 100000 || from > 150000)) return false;
-    if (alert.salary_filter === "over_150k" && from <= 150000) return false;
-  }
+  // Same yearly-equivalent pay rule as the job board's salary filter.
+  if (alert.salary_filter && !matchesSalaryBucket(job, alert.salary_filter)) return false;
 
   if (alert.keyword) {
     const q = alert.keyword.toLowerCase();
