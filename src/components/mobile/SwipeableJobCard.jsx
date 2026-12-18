@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { motion, useMotionValue, useTransform } from 'framer-motion';
 import { MapPin, Briefcase, DollarSign, X, Heart } from 'lucide-react';
+import { formatJobPay } from '@/lib/jobPay';
 
 export default function SwipeableJobCard({ job, onSwipe, index, isTop }) {
   const x = useMotionValue(0);
@@ -87,11 +88,11 @@ export default function SwipeableJobCard({ job, onSwipe, index, isTop }) {
                </span>
              </div>
            )}
-           {job.compensation_range && (
+           {formatJobPay(job) && (
              <div className="flex items-center">
                <span className="px-4 py-2 bg-white text-[#22b370] rounded-full text-xs font-bold flex items-center gap-2 shadow-sm w-max">
                  <DollarSign className="w-3.5 h-3.5" />
-                 <span className="tracking-wide">{job.compensation_range}</span>
+                 <span className="tracking-wide">{formatJobPay(job)}</span>
                </span>
              </div>
            )}
