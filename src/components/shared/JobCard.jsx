@@ -6,6 +6,7 @@ import { Badge } from "@/components/ui/badge";
 import ContentSocialShare from "./ContentSocialShare";
 import ReportModal from "./ReportModal";
 import JobLogo from "./JobLogo";
+import { formatJobPay } from "@/lib/jobPay";
 
 const EMPLOYMENT_LABELS = {
   full_time: "Full-Time",
@@ -61,12 +62,8 @@ export default function JobCard({ job }) {
               <span className="text-[10px] text-black/40">{job.location_text}</span>
             )}
           </div>
-          {(job.compensation_range || (job.salary_range_from && job.salary_range_to)) && (
-            <p className="text-xs text-black/40 mt-1.5">
-              {job.salary_range_from && job.salary_range_to 
-                ? `$${job.salary_range_from} - $${job.salary_range_to}${job.pay_type === 'hourly' ? '/hr' : '/yr'}` 
-                : job.compensation_range}
-            </p>
+          {formatJobPay(job) && (
+            <p className="text-xs text-black/40 mt-1.5">{formatJobPay(job)}</p>
           )}
           <div className="flex items-center gap-3 mt-4 pt-3 border-t border-slate-100 flex-wrap">
             <span className="text-xs text-slate-500 font-medium hover:text-[#144fd9] transition-colors">
