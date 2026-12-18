@@ -40,16 +40,37 @@
     "is_banned": {
       "type": "boolean",
       "default": false,
-      "description": "When true, the user is blocked from accessing the app"
+      "description": "When true, the user is blocked from accessing the app",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "ban_reason": {
       "type": "string",
-      "description": "Admin-provided reason for the ban"
+      "description": "Admin-provided reason for the ban",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "banned_at": {
       "type": "string",
       "format": "date-time",
-      "description": "When the ban was applied"
+      "description": "When the ban was applied",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
