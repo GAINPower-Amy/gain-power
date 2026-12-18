@@ -57,7 +57,7 @@ export default async function (req) {
         vars: { org_name: org.org_name, sender: senderLine, message: messageBody, dashboard_link: dashboardLink },
         fallbackSubject: 'New Service Inquiry for {{org_name}}',
         fallbackBody: 'Hello,\n\nYour organization {{org_name}} received a new service inquiry via the GAIN Power directory.\n\nFrom: {{sender}}\n\nMessage:\n{{message}}\n\nView and reply in your Vendor Dashboard:\n{{dashboard_link}}\n\n— GAIN Power',
-      }).catch((e) => console.error('SendEmail failed for', admin.user_email, e?.message));
+      }).catch((e) => console.error('SendEmail failed for admin alert', e?.message));
     }
 
     await base44.asServiceRole.entities.ServiceInquiry.update(inquiryId, {
