@@ -14,6 +14,7 @@ import JobFilterSidebar from "../components/jobs/JobFilterSidebar";
 import { Bell, X } from "lucide-react";
 import AdBanner from "@/components/shared/AdBanner";
 import JobLogo from "@/components/shared/JobLogo";
+import { formatJobPay, annualPay, SALARY_BUCKETS } from "@/lib/jobPay";
 
 const LOCATION_COLORS = {
   remote: "bg-green-50 text-green-700 border-green-200",
@@ -95,7 +96,7 @@ function JobCard({ job }) {
         </div>
       )}
 
-      {job.compensation_range && <p className="text-xs font-semibold text-black/70">{job.compensation_range}</p>}
+      {formatJobPay(job) && <p className="text-xs font-semibold text-black/70">{formatJobPay(job)}</p>}
       {job.description && <p className="text-xs text-black/50 line-clamp-2 leading-relaxed">{job.description.replace(/<[^>]+>/g, ' ').replace(/&nbsp;/g, ' ').replace(/\s+/g, ' ').trim()}</p>}
 
       <div className="flex items-center justify-between mt-auto pt-2 border-t border-black/[0.05]">
@@ -179,61 +180,56 @@ export default function Jobs() {
     return Array.from(tags).sort().map(t => ({ value: t, label: t }));
   }, [internalJobs]);
 
-  // Governed vocabulary from the GAIN Power Career Taxonomy 2026.2 (MarketplaceTag families).
-  // Filter options come from the taxonomy first; values found on posted jobs that aren't in the
-  // taxonomy yet are appended so legacy posts stay filterable.
-  const { data: careerTags = [] } = useQuery({
-    queryKey: ["career-taxonomy-tags"],
-    queryFn: () => publicList("MarketplaceTag", { taxonomy_version: "2026.2", status: "active" }, "sort_order", 200),
-    staleTime: 300000,
-  });
-
-  const tagsByFamily = useMemo(() => {
-    const fam = {};
-    careerTags.forEach(t => {
-      if (!fam[t.tag_family]) fam[t.tag_family] = [];
-      fam[t.tag_family].push(t);
+  // Filter options are built from the jobs actually on the board, each with a count,
+  // so no option can ever lead to an empty list. Values come straight from the job
+  // records (job_function from the Career Center feed, organization_type from the
+  // employer's directory sector).
+  const countBy = (getValue) => {
+    const counts = new Map();
+    internalJobs.forEach(j => {
+      const v = getValue(j);
+      if (v) counts.set(v, (counts.get(v) || 0) + 1);
     });
-    Object.values(fam).forEach(list => list.sort((a, b) => (a.sort_order || 0) - (b.sort_order || 0)));
-    return fam;
-  }, [careerTags]);
+    return counts;
+  };
+  const withCounts = (options, counts) => options
+    .filter(o => counts.get(o.value))
+    .map(o => ({ value: o.value, label: `${o.label} (${counts.get(o.value)})` }));
 
   const allJobFunctions = useMemo(() => {
-    const canonical = (tagsByFamily.job_function || []).map(t => ({ value: t.name, label: t.name }));
-    const known = new Set(canonical.map(o => o.value));
-    const legacy = new Set();
-    internalJobs.forEach(j => j.job_function && !known.has(j.job_function) && legacy.add(j.job_function));
-    return [...canonical, ...Array.from(legacy).sort().map(f => ({ value: f, label: f }))];
-  }, [tagsByFamily, internalJobs]);
+    const counts = countBy(j => j.job_function);
+    return Array.from(counts.keys())
+      .sort((a, b) => (a === "Other") - (b === "Other") || counts.get(b) - counts.get(a) || a.localeCompare(b))
+      .map(v => ({ value: v, label: `${v} (${counts.get(v)})` }));
+  }, [internalJobs]);
 
   const allOrgTypes = useMemo(() => {
-    const canonical = (tagsByFamily.employer_type || []).map(t => ({ value: t.name, label: t.name }));
-    const known = new Set(canonical.map(o => o.value));
-    const legacy = new Set();
-    internalJobs.forEach(j => j.organization_type && !known.has(j.organization_type) && legacy.add(j.organization_type));
-    return [...canonical, ...Array.from(legacy).sort().map(o => ({ value: o, label: o }))];
-  }, [tagsByFamily, internalJobs]);
+    const counts = countBy(j => j.organization_type);
+    return Array.from(counts.keys())
+      .sort((a, b) => counts.get(b) - counts.get(a) || a.localeCompare(b))
+      .map(v => ({ value: v, label: `${v} (${counts.get(v)})` }));
+  }, [internalJobs]);
 
-  const locationOptions = [
+  const locationOptions = useMemo(() => withCounts([
     { value: "remote", label: "Remote" },
     { value: "hybrid", label: "Hybrid" },
     { value: "on_site", label: "On-Site" }
-  ];
+  ], countBy(j => j.location_type)), [internalJobs]);
 
-  const employmentTypeOptions = [
+  const employmentTypeOptions = useMemo(() => withCounts([
     { value: "full_time", label: "Full-Time" },
     { value: "part_time", label: "Part-Time" },
     { value: "contract", label: "Contract" },
     { value: "fellowship", label: "Fellowship" },
     { value: "intern", label: "Internship" }
-  ];
+  ], countBy(j => j.employment_type)), [internalJobs]);
 
-  const salaryOptions = [
-    { value: "under_50k", label: "Under $50k" },
-    { value: "50k_100k", label: "$50k - $100k" },
-    { value: "100k_150k", label: "$100k - $150k" },
-    { value: "over_150k", label: "Over $150k" }
-  ];
+  // Salary buckets compare yearly-equivalent pay (hourly x 2080). Jobs whose pay is
+  // missing or unclear are not counted in any bucket.
+  const salaryOptions = useMemo(() => withCounts(SALARY_BUCKETS, countBy(j => {
+    const a = annualPay(j);
+    return a === null ? null : SALARY_BUCKETS.find(b => b.test(a))?.value;
+  })), [internalJobs]);
 
   const filtered = useMemo(() => {
     return internalJobs.filter(j => {
@@ -244,14 +240,9 @@ export default function Jobs() {
       if (selectedOrgTypes.length > 0 && !selectedOrgTypes.includes(j.organization_type)) return false;
       
       if (selectedSalaries.length > 0) {
-        const from = parseFloat(j.salary_range_from) || 0;
-        const matchesSalary = selectedSalaries.some(s => {
-          if (s === "under_50k" && from > 0 && from < 50000) return true;
-          if (s === "50k_100k" && from >= 50000 && from <= 100000) return true;
-          if (s === "100k_150k" && from >= 100000 && from <= 150000) return true;
-          if (s === "over_150k" && from > 150000) return true;
-          return false;
-        });
+        const yearly = annualPay(j);
+        if (yearly === null) return false;
+        const matchesSalary = SALARY_BUCKETS.some(b => selectedSalaries.includes(b.value) && b.test(yearly));
         if (!matchesSalary) return false;
       }
 
@@ -276,14 +267,9 @@ export default function Jobs() {
         const time = job.expires_at ? new Date(job.expires_at).getTime() : Number.POSITIVE_INFINITY;
         return Number.isFinite(time) ? time : Number.POSITIVE_INFINITY;
       };
-      const salaryLow = (job) => {
-        const value = parseFloat(job.salary_range_from || job.salary_range_to);
-        return Number.isFinite(value) ? value : null;
-      };
-      const salaryHigh = (job) => {
-        const value = parseFloat(job.salary_range_to || job.salary_range_from);
-        return Number.isFinite(value) ? value : null;
-      };
+      // Yearly-equivalent pay, so hourly and yearly jobs sort together correctly.
+      const salaryLow = (job) => annualPay(job, "low");
+      const salaryHigh = (job) => annualPay(job, "high");
 
       if (sortBy === "featured") {
         const aBoosted = a.boosted_until && new Date(a.boosted_until) > new Date() ? 1 : 0;
