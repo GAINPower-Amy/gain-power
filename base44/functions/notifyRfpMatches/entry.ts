@@ -67,7 +67,12 @@ Deno.serve(async (req) => {
 
     let totalNotified = 0;
 
-    for (const org of matchedOrgs) {
+    // Cap the automatic match broadcast so a single RFP can't email the whole directory.
+    // Until RFPs are reviewed before going live, this bounds how far one posting reaches.
+    const MAX_MATCH_BROADCAST = 50;
+    const recipients = matchedOrgs.slice(0, MAX_MATCH_BROADCAST);
+
+    for (const org of recipients) {
       const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id });
       const admins = memberships.filter(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
       
@@ -113,7 +118,8 @@ Deno.serve(async (req) => {
     return Response.json({ 
       message: 'Successfully notified matched organizations', 
       matchedCount: matchedOrgs.length, 
-      notifiedCount: totalNotified 
+      notifiedCount: totalNotified,
+      capped: matchedOrgs.length > MAX_MATCH_BROADCAST 
     });
   } catch (error) {
     console.error('Error notifying RFP matches:', error);
