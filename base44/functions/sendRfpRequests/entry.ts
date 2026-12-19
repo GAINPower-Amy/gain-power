@@ -28,9 +28,47 @@ export default async function (req) {
     // invitations in its name, so no user can impersonate another org's RFP
     // owner and spam the vendor directory. Mirrors reviewProposal's check.
     const isOwner = rfp.created_by_id === user.id;
-    if (!isOwner && user.role !== 'admin') {
+    const isAdmin = user.role === 'admin';
+    if (!isOwner && !isAdmin) {
       return Response.json({ error: 'You do not have permission to send invitations for this RFP' }, { status: 403 });
     }
+
+    // Abuse limits, so one account can't use RFP invitations to mass-email the directory:
+    //  - at most MAX_VENDORS_PER_SEND distinct vendors per send
+    //  - only vendors listed on the RFP itself
+    //  - invitations go out once per RFP (admins may resend)
+    //  - at most MAX_INVITES_PER_DAY invitation emails per poster in 24 hours
+    const MAX_VENDORS_PER_SEND = 25;
+    const MAX_INVITES_PER_DAY = 75;
+    let targetIds = Array.from(new Set(vendor_ids.map((v) => v.trim()).filter(Boolean)));
+    if (targetIds.length > MAX_VENDORS_PER_SEND) {
+      return Response.json({ error: `You can invite up to ${MAX_VENDORS_PER_SEND} vendors to one RFP.` }, { status: 400 });
+    }
+    if (Array.isArray(rfp.invited_vendor_ids) && rfp.invited_vendor_ids.length > 0) {
+      const listed = new Set(rfp.invited_vendor_ids.map(String));
+      targetIds = targetIds.filter((id) => listed.has(id));
+    }
+    if (targetIds.length === 0) {
+      return Response.json({ error: 'None of these vendors are invited on this RFP' }, { status: 400 });
+    }
+    if (!isAdmin && rfp.vendor_invites_sent_at) {
+      return Response.json({ error: 'Invitations for this RFP were already sent.' }, { status: 409 });
+    }
+    if (!isAdmin) {
+      const since = Date.now() - 24 * 60 * 60 * 1000;
+      const mine = await base44.asServiceRole.entities.RFP.filter({ created_by_id: user.id }, '-created_date', 200);
+      const sentToday = mine
+        .filter((r: any) => r.vendor_invites_sent_at && new Date(r.vendor_invites_sent_at).getTime() > since)
+        .reduce((sum: number, r: any) => sum + (Number(r.vendor_invite_count) || 0), 0);
+      if (sentToday + targetIds.length > MAX_INVITES_PER_DAY) {
+        return Response.json({ error: 'Daily invitation limit reached. Please try again tomorrow or contact GAIN Power.' }, { status: 429 });
+      }
+    }
+    // Claim the send before emailing so a repeated or parallel call can't send twice.
+    await base44.asServiceRole.entities.RFP.update(rfp_id, {
+      vendor_invites_sent_at: new Date().toISOString(),
+      vendor_invite_count: targetIds.length,
+    });
 
     const project_title = String(rfp.title || '').trim();
     const project_description = String(rfp.description || '').trim();
@@ -56,12 +94,12 @@ export default async function (req) {
 
     // Fetch vendor organizations from the database by trusted IDs only.
     const orgs = await base44.asServiceRole.entities.Organization.filter({
-      id: { $in: vendor_ids },
+      id: { $in: targetIds },
     });
     const orgById = new Map((orgs || []).map((o) => [o.id, o]));
 
     let sent = 0;
-    for (const id of vendor_ids) {
+    for (const id of targetIds) {
       const vendor = orgById.get(id);
       if (!vendor) continue;
       const to = String(vendor.contact_email || '').trim();
@@ -97,6 +135,7 @@ This invitation was sent via GAIN Power Marketplace`.trim();
     // Record the broadcast so the RFP portal shows how many vendors were notified.
     await base44.asServiceRole.entities.RFP.update(rfp_id, {
       broadcast_count: sent,
+      vendor_invite_count: sent,
     }).catch(() => {});
 
     return Response.json({ success: true, sent });
