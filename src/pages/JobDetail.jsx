@@ -336,6 +336,18 @@ export default function JobDetail() {
             >
               {job.org_name}
             </Link>
+          ) : (job.source_url || (job.source === "career_center" && job.external_id)) ? (
+            // Employer not identified (e.g. a recruiter or confidential posting): send
+            // people back to the original posting on the GAIN Career Center.
+            <a
+              href={job.source_url || `https://careercenter.gainpower.org/jobseeker/job/${encodeURIComponent(job.external_id)}/`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-base text-black/50 hover:text-[#144fd9] mt-1 inline-flex items-center gap-1"
+              title="View the original posting on the GAIN Career Center"
+            >
+              {job.org_name} <ExternalLink className="w-3.5 h-3.5" />
+            </a>
           ) : (
             <p className="text-base text-black/50 mt-1">{job.org_name}</p>
           )}
