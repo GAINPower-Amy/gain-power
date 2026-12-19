@@ -99,7 +99,7 @@ export default function Layout({ children, currentPageName }) {
     "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
-    "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job", "HonoraryCouncil",
+    "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job", "EmployerAccess", "HonoraryCouncil",
     "Waitlist", "Login", "Register", "ForgotPassword", "ResetPassword",
     "GetInvolved", "ProgramEvents", "SubmitSpotlight", "ProgramMPX", "SubmitStoryIdea",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).

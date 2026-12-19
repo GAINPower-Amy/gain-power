@@ -45,7 +45,7 @@ export default function PostAJob() {
             ))}
           </ul>
           <Link
-            to="/OrgDashboard"
+            to="/employer-access?intent=job_posting"
             onClick={() => track("in_app")}
             className="mt-6 inline-flex items-center justify-center gap-2 bg-black text-white rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-black/80 transition-colors"
           >

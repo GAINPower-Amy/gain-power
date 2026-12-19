@@ -13,7 +13,7 @@ const INDIVIDUAL = [
 
 // Organization tiers — annual only. Mirrors base44/shared/membershipTiers.ts.
 const ORGANIZATIONS = [
-  { name:"Basic Page", price:"Free", period:"", description:"Participate in the directory.", features:["Claim and update an organization Page","Connect approved team members","Purchase jobs à la carte on the Career Center"], href:"/Apply?intent=org", buttonLabel:"Get Started" },
+  { name:"Basic Page", price:"Free", period:"", description:"Participate in the directory.", features:["Claim and update an organization Page","Connect approved team members","Purchase jobs à la carte on the Career Center"], href:"/employer-access?plan=basic_page", buttonLabel:"Get Started" },
   { name:"Essentials", tierId:"essentials", annualPrice:"$495", description:"Start hiring with the basics.", features:["Unlimited job posting (30-day listings, renew anytime)","GAIN Talent ATS","Enhanced Page and member analytics"], fairUse:4 },
   { name:"Organization Member", tierId:"organization_member", annualPrice:"$1,000", description:"An entry point for occasional hiring.", features:["Unlimited job posting (30-day listings, renew anytime)","GAIN Talent ATS","Careers Page Sync (up to 5 active jobs)","1 award nomination · 10% off nominations","Up to 3 Page administrators"], fairUse:8 },
   { name:"Talent Partner", tierId:"talent_partner", annualPrice:"$2,500", description:"Recruit throughout the year.", features:["Unlimited job posting (30-day listings, renew anytime)","GAIN Talent ATS","Careers Page Sync (up to 10 active jobs)","Career Center distribution to Substack & socials","2 nominations · 15% off boosts"], fairUse:20, popular:true },
@@ -46,7 +46,9 @@ export default function Pricing() {
     setCheckoutTier(tierId);
     try {
       const authd = await base44.auth.isAuthenticated();
-      if (!authd) { navigate(`/OrgMembershipUpgrade?tier=${tierId}`); return; }
+      // A signed-out employer goes to the employer sign-up that names this plan, then
+      // back here for checkout. The member waitlist is for people asking to join.
+      if (!authd) { navigate(`/employer-access?plan=${tierId}`); return; }
       const res = await base44.functions.invoke("getMyOrganizations", {});
       const orgs = res?.data?.organizations || [];
       if (orgs.length === 1) {

@@ -51,6 +51,39 @@
       },
       "type": "string"
     },
+    "vendor_invites_sent_at": {
+      "description": "Internal: when sendRfpRequests emailed this RFP's invited vendors. Invitations go out once per RFP; set only by the server.",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "string"
+    },
+    "vendor_invite_count": {
+      "description": "Internal: how many vendor invitation emails sendRfpRequests sent for this RFP. Used for the per-poster daily limit; set only by the server.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      },
+      "type": "number"
+    },
     "budget_range": {
       "description": "Budget range for the project",
       "type": "string"

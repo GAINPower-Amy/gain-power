@@ -32,6 +32,7 @@ import PostDetail from './pages/PostDetail';
 import LearningDashboard from './pages/LearningDashboard';
 import Directory from './pages/Directory';
 import PostAJob from './pages/PostAJob';
+import EmployerAccess from './pages/EmployerAccess';
 import DirectoryCampaigns from './pages/DirectoryCampaigns';
 import DirectoryNonprofits from './pages/DirectoryNonprofits';
 
@@ -261,6 +262,25 @@ const PUBLIC_PATHS = new Set([
   '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
 ]);
 
+// Employer path: a signed-out employer picks a plan or "Post in GAIN Power", signs up
+// or signs in, and finishes at a plan or job-posting checkout. These routes sit
+// outside the beta waitlist gate, and each one sends a signed-out visitor to login
+// rather than to the member waitlist. Member pages stay behind the beta gate.
+const EMPLOYER_PATHS = new Set([
+  '/employer-access',
+  '/membershipmanagement',
+  '/orgmembershipupgrade',
+  '/orgdashboard',
+  '/orgedit',
+  '/orgjobdashboard',
+  '/orgjobedit',
+  '/orginvoices',
+  '/checkoutpage',
+  '/checkoutsuccess',
+  '/memberprofileedit',
+  '/gettingstarted',
+]);
+
 const isPublicRoute = (pathname) => {
   const path = pathname.toLowerCase();
   return PUBLIC_PATHS.has(path)
@@ -366,7 +386,11 @@ const AuthenticatedApp = () => {
   // both launch modes, for signed-in visitors included.
   const micrositePath = location.pathname.toLowerCase().replace(/\/+$/, '') || '/';
   if (isMicrositeHost() && MICROSITE_SIGNUP_PATHS.has(micrositePath)) {
-    return <Navigate to={MICROSITE_REGISTER} replace />;
+    // An employer account is a real GAIN Power account, not a microsite registration,
+    // so the employer path keeps the normal sign-up form.
+    const employerSignup =
+      micrositePath === '/register' && new URLSearchParams(location.search).get('employer') === '1';
+    if (!employerSignup) return <Navigate to={MICROSITE_REGISTER} replace />;
   }
   if (isMicrositeHost() && MICROSITE_HANDOFF_PATHS.has(micrositePath)) {
     return <Navigate to={MICROSITE_HOME} replace />;
@@ -416,6 +440,11 @@ const AuthenticatedApp = () => {
       || path === '/programmpx'
       // Employers arrive from a posted or emailed "Post a Job" link: never gated.
       || path === '/post-a-job'
+      // Employers must be able to read pricing and the job board, and to finish the
+      // employer path through sign-in to a checkout.
+      || path === '/pricing'
+      || path === '/jobs'
+      || EMPLOYER_PATHS.has(path)
       // Legal pages always render, on every host, signed in or not.
       || LEGAL_PATHS.has(path)
       || (isEventPath && !isMicrositeHost());
@@ -508,6 +537,8 @@ const AuthenticatedApp = () => {
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       {/* Employers choose between in-app posting and the long-standing Career Center. */}
       <Route path="/post-a-job" element={<LayoutWrapper currentPageName="Post a Job"><PostAJob /></LayoutWrapper>} />
+      {/* Employer path: names the chosen plan, then continues to sign-in and checkout. */}
+      <Route path="/employer-access" element={<LayoutWrapper currentPageName="EmployerAccess"><EmployerAccess /></LayoutWrapper>} />
       <Route path="/democracydirectory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
       <Route path="/directory" element={<Navigate to="/democracydirectory" replace />} />
       <Route path="/directories" element={<Navigate to="/democracydirectory" replace />} />
