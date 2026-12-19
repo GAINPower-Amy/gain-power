@@ -172,6 +172,10 @@ Deno.serve(async (req) => {
         record.org_match_method = "admin_reviewed";
         const reviewedLogo = orgLogoById.get(employerAccount.default_org_id);
         if (reviewedLogo) record.org_logo = reviewedLogo;
+      } else if (employerAccount?.account_type === "recruiter" || employerAccount?.account_type === "confidential") {
+        // Recruiter and confidential postings don't say who the real employer is.
+        // Leave them unlinked so the job's employer points back to its Career Center
+        // posting; an admin can attach the real employer in Job → Org Matching.
       } else if (company) {
         // Otherwise find-or-create a canonical org for this employer name so
         // every job links to a real org profile page. Ambiguous (2+) matches
