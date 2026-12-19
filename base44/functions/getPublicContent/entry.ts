@@ -100,6 +100,11 @@ function sanitizeRecord(entity, record) {
     return visible;
   }
   const clean = { ...record };
+  // Where a mirrored job came from: its posting on the GAIN Career Center. Used as the
+  // employer link when the employer isn't known (recruiter or confidential postings).
+  if (entity === 'Job' && record.source === 'career_center' && /^\d{1,15}$/.test(String(record.external_id || ''))) {
+    clean.source_url = `https://careercenter.gainpower.org/jobseeker/job/${record.external_id}/`;
+  }
   for (const f of STRIP_ALWAYS) {
     if (f in clean) delete clean[f];
   }
