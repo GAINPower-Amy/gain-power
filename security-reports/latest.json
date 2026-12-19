@@ -1,27 +1,90 @@
 {
-  "generated_at": "2026-12-19T05:27:38.345Z",
+  "generated_at": "2026-12-19T05:29:53.682Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 11,
     "MEDIUM": 0,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "base44/functions/getPublicContent/entry.ts",
-      "line": 1,
-      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
-      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+      "file": "src/pages/JobDetail.jsx",
+      "line": 85,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/getPublicContent/entry.ts",
-      "line": 140,
-      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
-      "rule": "SERVICE_ROLE_REVIEW"
+      "file": "src/pages/JobDetail.jsx",
+      "line": 142,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 151,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 154,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 154,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 209,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 214,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 377,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 382,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 444,
+      "message": "Potential XSS surface. Confirm sanitization and trusted source.",
+      "rule": "DANGEROUS_HTML"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/JobDetail.jsx",
+      "line": 451,
+      "message": "Potential XSS surface. Confirm sanitization and trusted source.",
+      "rule": "DANGEROUS_HTML"
     }
   ]
 }
