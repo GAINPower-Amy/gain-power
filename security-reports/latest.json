@@ -1,90 +1,69 @@
 {
-  "generated_at": "2026-12-19T05:29:53.682Z",
+  "generated_at": "2026-12-19T05:33:18.220Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 11,
+    "HIGH": 8,
     "MEDIUM": 0,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 85,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 13,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 142,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 33,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 151,
-      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
-      "rule": "DELETE_REVIEW"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 76,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 154,
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 91,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 91,
       "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
       "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 154,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 103,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 209,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 113,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 214,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 377,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 382,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 444,
-      "message": "Potential XSS surface. Confirm sanitization and trusted source.",
-      "rule": "DANGEROUS_HTML"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/pages/JobDetail.jsx",
-      "line": 451,
-      "message": "Potential XSS surface. Confirm sanitization and trusted source.",
-      "rule": "DANGEROUS_HTML"
+      "file": "base44/functions/notifyRfpMatches/entry.ts",
+      "line": 113,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
     }
   ]
 }

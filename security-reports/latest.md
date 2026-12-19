@@ -1,24 +1,21 @@
 # GAIN Security Sentinel
 
-Generated: 2026-12-19T05:29:53.682Z
+Generated: 2026-12-19T05:33:18.220Z
 
 Mode: changed
 
 Scanned files: 1
 
 - CRITICAL: 0
-- HIGH: 11
+- HIGH: 8
 - MEDIUM: 0
 - LOW: 0
 
-- **HIGH** `src/pages/JobDetail.jsx:85` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/JobDetail.jsx:142` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/JobDetail.jsx:151` `DELETE_REVIEW` — Delete operation: verify authorization and canonical-record deletion policy.
-- **HIGH** `src/pages/JobDetail.jsx:154` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/pages/JobDetail.jsx:154` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/JobDetail.jsx:209` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/pages/JobDetail.jsx:214` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/JobDetail.jsx:377` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
-- **HIGH** `src/pages/JobDetail.jsx:382` `EMAIL_IDENTITY_REVIEW` — Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.
-- **HIGH** `src/pages/JobDetail.jsx:444` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
-- **HIGH** `src/pages/JobDetail.jsx:451` `DANGEROUS_HTML` — Potential XSS surface. Confirm sanitization and trusted source.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:13` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:33` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:76` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:91` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:91` `CREATE_REVIEW` — Create operation: verify ownership, identity, org scope, status, and RLS.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:103` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:113` `SERVICE_ROLE_REVIEW` — Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.
+- **HIGH** `base44/functions/notifyRfpMatches/entry.ts:113` `UPDATE_REVIEW` — Update operation: verify ownership/org authorization and protected fields.
