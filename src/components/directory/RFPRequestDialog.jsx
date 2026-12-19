@@ -40,6 +40,10 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
 
   const createRFPMutation = useMutation({
     mutationFn: async (data) => {
+      // Matches the server limit in sendRfpRequests; checked before the RFP is posted.
+      if (selectedVendors.length > 25) {
+        throw new Error("You can invite up to 25 vendors to one RFP. Remove some and try again.");
+      }
       const rfp = await base44.entities.RFP.create({
         title: data.project_title,
         description: data.project_description,
