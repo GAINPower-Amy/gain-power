@@ -76,6 +76,17 @@ function sanitizeFilter(entity, filter) {
   return clean;
 }
 
+// "Unlisted" organizations have a page that opens by direct link (for example the
+// employer link on a job) but never appear in directory, search or marketplace lists.
+// A single-record lookup is a filter that is exactly { id: "..." } or { slug: "..." }.
+const ORG_PAGE_LISTING_STATUSES = ["public", "unlisted"];
+function isSingleOrgLookup(filter) {
+  if (!filter || typeof filter !== "object") return false;
+  const keys = Object.keys(filter);
+  return keys.length === 1 && (keys[0] === "id" || keys[0] === "slug") &&
+    typeof filter[keys[0]] === "string" && filter[keys[0]].length > 0 && filter[keys[0]].length <= 200;
+}
+
 function sanitizeRecord(entity, record) {
   if (!record || typeof record !== "object") return record;
   if (entity === 'Organization') {
@@ -137,7 +148,7 @@ export default async function(req) {
       // reachable by link. The public projection keeps contact and internal
       // fields out of the response.
       const isPublic = entity === "Organization"
-        ? record && record.status === "approved" && record.listing_status === "public"
+        ? record && record.status === "approved" && ORG_PAGE_LISTING_STATUSES.includes(record.listing_status)
         : record && record[cfg.statusField] === cfg.publicValue;
       if (!isPublic) return Response.json({ error: "Not found" }, { status: 404 });
       return Response.json({ result: sanitizeRecord(entity, record) }, { headers: PUBLIC_DATA_HEADERS });
@@ -149,13 +160,15 @@ export default async function(req) {
 
     if (entity === "Organization") {
       // Directory, search and marketplace listings show published organizations only.
+      // A lookup of one organization by id or slug (its page) also opens unlisted ones.
+      const singleLookup = isSingleOrgLookup(safeFilter);
       const results = await svc.filter({
         $and: [
           safeFilter,
-          { listing_status: "public" },
+          singleLookup ? { listing_status: { $in: ORG_PAGE_LISTING_STATUSES } } : { listing_status: "public" },
           { status: "approved" },
         ],
-      }, sort, safeLimit, safeSkip);
+      }, sort, singleLookup ? 1 : safeLimit, singleLookup ? 0 : safeSkip);
       return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
     }
 
