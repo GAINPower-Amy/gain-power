@@ -19,6 +19,8 @@ import MarkdownWithMentions from "../components/shared/MarkdownWithMentions";
 import JobCard from "../components/shared/JobCard";
 import VideoPlayer from "../components/shared/VideoPlayer";
 import EventCard from "../components/shared/EventCard";
+import CalendarView from "@/components/events/CalendarView";
+import ViewModeToggle from "@/components/events/ViewModeToggle";
 import PostCard from "../components/shared/PostCard";
 import MemberPostCard from "../components/feed/MemberPostCard";
 import PremiumLock from "../components/shared/PremiumLock";
@@ -91,6 +93,7 @@ export default function OrgProfile() {
   const [isBookmarked, setIsBookmarked] = useState(false);
   const [isOrgMember, setIsOrgMember] = useState(false);
   const [isIntroOpen, setIsIntroOpen] = useState(false);
+  const [eventsView, setEventsView] = useState("list");
 
   useEffect(() => {
     (async () => {
@@ -969,9 +972,20 @@ export default function OrgProfile() {
             {events.length === 0 ? (
               <p className="text-center py-12 text-black/30">No upcoming events.</p>
             ) : (
-              <div className="space-y-3">
-                {events.map((e) => <EventCard key={e.id} event={e} />)}
-              </div>
+              <>
+                <div className="flex justify-end mb-4">
+                  <ViewModeToggle value={eventsView} onChange={setEventsView} />
+                </div>
+                {eventsView === "calendar" ? (
+                  <div className="border border-black/10 rounded-2xl p-4">
+                    <CalendarView events={events} />
+                  </div>
+                ) : (
+                  <div className="space-y-3">
+                    {events.map((e) => <EventCard key={e.id} event={e} />)}
+                  </div>
+                )}
+              </>
             )}
           </TabsContent>
 

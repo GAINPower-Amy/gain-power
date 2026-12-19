@@ -1,10 +1,12 @@
-import React, { useMemo } from "react";
+import React, { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Layers } from "lucide-react";
 import { publicList } from "@/lib/publicContent";
 import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
+import CalendarView from "@/components/events/CalendarView";
+import ViewModeToggle from "@/components/events/ViewModeToggle";
 import PageMeta from "@/components/shared/PageMeta";
 import TalentTransitionShell from "@/components/talent/TalentTransitionShell";
 import PostElectionProgramHeader, { PARTNER_LOGOS } from "@/components/talent/PostElectionProgramHeader";
@@ -13,6 +15,7 @@ import { CAMPAIGN_PHOTOS, SERIES_BLURB, SERIES_HERO_PHOTO, SERIES_SLUG, SERIES_T
 export default function ProgramEvents() {
   const { slug: slugParam } = useParams();
   const { pathname } = useLocation();
+  const [viewMode, setViewMode] = useState("list");
   // The series has its own route without a :slug param, so fall back to the URL.
   const slug = slugParam || pathname.replace(/^\/program\//, "").split("/")[0];
   const inSeries = slug === SERIES_SLUG;
@@ -145,6 +148,12 @@ export default function ProgramEvents() {
         </div>
       )}
 
+      {!isLoading && events.length > 0 && (
+        <div className="flex justify-end mb-4">
+          <ViewModeToggle value={viewMode} onChange={setViewMode} />
+        </div>
+      )}
+
       {isLoading ? (
         <div className="space-y-3">
           {[0, 1, 2].map((i) => (
@@ -160,6 +169,10 @@ export default function ProgramEvents() {
           <p className={`text-sm mt-1 ${tone.muted}`}>
             Events appear here once they're published with “{programName}” as their program.
           </p>
+        </div>
+      ) : viewMode === "calendar" ? (
+        <div className={`border rounded-2xl p-4 ${tone.dash}`}>
+          <CalendarView events={events} />
         </div>
       ) : (
         <div className="space-y-10">
