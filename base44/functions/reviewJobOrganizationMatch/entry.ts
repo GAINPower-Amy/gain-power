@@ -51,7 +51,24 @@ Deno.serve(async (req) => {
         default_org_id: '',
         notes: String(body.notes || '').trim()
       });
-      return Response.json({ success: true, account: row, linked: 0 });
+      // Undo automatic name-based links for this account's jobs: a recruiter or
+      // confidential poster is not the employer. Links an admin made are kept.
+      const autoLinked = await base44.asServiceRole.entities.Job.filter(
+        { source: 'career_center', org_name: employerName, org_match_method: { $in: ['exact_auto', 'created_from_employer'] } },
+        '-created_date',
+        1000
+      );
+      let unlinked = 0;
+      for (const job of autoLinked) {
+        await base44.asServiceRole.entities.Job.update(job.id, {
+          org_id: null,
+          org_logo: null,
+          organization_type: null,
+          org_match_method: null
+        });
+        unlinked++;
+      }
+      return Response.json({ success: true, account: row, linked: 0, unlinked });
     }
 
     const findOrCreateOrg = async () => {
