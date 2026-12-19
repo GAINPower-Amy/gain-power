@@ -1,12 +1,27 @@
 {
-  "generated_at": "2026-12-18T13:18:46.849Z",
+  "generated_at": "2026-12-19T05:27:38.345Z",
   "mode": "changed",
   "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/getPublicContent/entry.ts",
+      "line": 1,
+      "message": "Service-role function has no obvious authenticated-user, signed-caller, or public-abuse trust gate.",
+      "rule": "SERVICE_ROLE_NO_TRUST_GATE"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/getPublicContent/entry.ts",
+      "line": 140,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    }
+  ]
 }
