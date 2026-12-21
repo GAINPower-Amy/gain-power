@@ -162,7 +162,7 @@ export default function RFPDetail() {
       const selectedOrg = myOrgs.find((o) => o.id === proposalData.vendor_org_id);
       await base44.entities.Proposal.create({
         rfp_id: rfpId,
-        rfp_owner_email: rfp?.contact_email || "",
+        // rfp_owner_email is filled in by the server (notifyProposal) from the RFP's creator.
         vendor_org_id: proposalData.vendor_org_id,
         question_answers: questions.map((q) => ({ question: q.question, answer: answerFor(q.key) })),
         vendor_org_name: selectedOrg?.org_name || "",
@@ -171,10 +171,7 @@ export default function RFPDetail() {
         ...proposalData,
       });
 
-      // Update proposal count
-      await base44.entities.RFP.update(rfpId, {
-        proposal_count: (rfp?.proposal_count || 0) + 1,
-      });
+      // The proposal count is recomputed on the server (notifyProposal); vendors can't edit the RFP.
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["my-proposal"] });
