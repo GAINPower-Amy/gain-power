@@ -41,7 +41,21 @@
         "declined",
         "withdrawn"
       ],
-      "default": "pending"
+      "default": "pending",
+      "rls": {
+        "write": {
+          "$or": [
+            {
+              "data.recipient_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
     },
     "message": {
       "type": "string",

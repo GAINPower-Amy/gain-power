@@ -78,8 +78,27 @@
       "type": "string"
     },
     "rfp_owner_email": {
-      "description": "Organization that posted the RFP; grants the posting organization review access to this proposal",
-      "type": "string"
+      "description": "Email of the person who posted the RFP. Set by the server from the RFP's creator; readable only by that person and admins so vendors never see a contact the poster chose not to share.",
+      "type": "string",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.rfp_owner_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "score_count": {
       "description": "How many reviewers have scored this proposal. Written only when the RFP shares scores.",
@@ -110,7 +129,14 @@
         "declined",
         "awarded"
       ],
-      "type": "string"
+      "type": "string",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "team_description": {
       "description": "Team members and qualifications",

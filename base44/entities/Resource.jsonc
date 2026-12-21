@@ -13,11 +13,11 @@
       "type": "string"
     },
     "description": {
-      "description": "Short description (max 300 chars) \u2014 user-written only, never auto-generated. If empty, display nothing.",
+      "description": "Short description (max 300 chars) — user-written only, never auto-generated. If empty, display nothing.",
       "type": "string"
     },
     "external_url": {
-      "description": "Required external link \u2014 always opens in new tab. We link out, never embed or host content.",
+      "description": "Required external link — always opens in new tab. We link out, never embed or host content.",
       "type": "string"
     },
     "featured": {
@@ -26,7 +26,7 @@
       "type": "boolean"
     },
     "issue_tags": {
-      "description": "Issue area tags \u2014 canonical issue vocabulary shared with Organization.issue_focus. Extended 2026-09-11 to match the full org list; crosswalk to MarketplaceTag issue_expertise family via aliases. See src/UNIFIED_TAXONOMY_CROSSWALK.md.",
+      "description": "Issue area tags — canonical issue vocabulary shared with Organization.issue_focus. Extended 2026-09-11 to match the full org list; crosswalk to MarketplaceTag issue_expertise family via aliases. See src/UNIFIED_TAXONOMY_CROSSWALK.md.",
       "items": {
         "enum": [
           "multi_issue",
@@ -57,7 +57,7 @@
       "type": "array"
     },
     "org_id": {
-      "description": "ID of the associated Organization \u2014 required",
+      "description": "ID of the associated Organization — required",
       "type": "string"
     },
     "org_logo": {
@@ -92,7 +92,7 @@
       "type": "string"
     },
     "title": {
-      "description": "Resource title \u2014 user-provided, never generated",
+      "description": "Resource title — user-provided, never generated",
       "type": "string"
     },
     "type": {
@@ -116,16 +116,9 @@
   "type": "object",
   "rls": {
     "create": {
-      "$or": [
-        {
-          "created_by_id": "{{user.id}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "read": {
       "$or": [
