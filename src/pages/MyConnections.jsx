@@ -29,8 +29,11 @@ export default function MyConnections() {
     enabled: !!user,
   });
 
+  // Recipients accept or decline by setting status; a sender withdraws by deleting the request.
   const updateStatus = useMutation({
-    mutationFn: ({ id, status }) => base44.entities.Connection.update(id, { status }),
+    mutationFn: ({ id, status }) => status === "withdrawn"
+      ? base44.entities.Connection.delete(id)
+      : base44.entities.Connection.update(id, { status }),
     onSuccess: () => queryClient.invalidateQueries({ queryKey: ["my-connections", user?.email] }),
   });
 
