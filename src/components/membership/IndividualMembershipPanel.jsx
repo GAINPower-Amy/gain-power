@@ -195,7 +195,7 @@ export default function IndividualMembershipPanel({ user }) {
               You're switching to <strong>{PLAN_LABELS[confirmPlan]}</strong>.
             </p>
             {confirmPlan === "free" ? (
-              <p className="text-sm text-black/50 mb-6">Your current benefits will remain active until the end of your billing period.</p>
+              <p className="text-sm text-black/50 mb-6">Your paid benefits end right away and your account moves to the Free plan.</p>
             ) : (
               <p className="text-sm text-black/50 mb-6">
                 You'll be redirected to secure checkout to complete your upgrade. Your membership activates automatically once payment is confirmed.
