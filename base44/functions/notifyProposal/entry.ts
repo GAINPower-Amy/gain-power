@@ -53,7 +53,10 @@ Deno.serve(async (req) => {
       });
     }
 
+    // Record who posted the RFP on the proposal so the poster can read it, whatever the
+    // vendor's client sent. The field is readable only by the poster and admins.
     await base44.asServiceRole.entities.Proposal.update(proposal.id, {
+      rfp_owner_email: creatorAddress || null,
       automation_notified_at: new Date().toISOString()
     });
 
