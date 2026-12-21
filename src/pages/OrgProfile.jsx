@@ -830,17 +830,6 @@ export default function OrgProfile() {
                   </div>
                 )}
 
-                {/* Upsell for non-members viewing a premium org */}
-                {!isOrgMember && isPaidOrg(org) && (
-                  <div className="mt-6">
-                    <PremiumUpsell
-                      trigger="Premium organization"
-                      title="Unlock full contact and portfolio access"
-                      description="Upgrade to see detailed contact info, full portfolio, and request introductions to this org."
-                      cta="Upgrade to Premium"
-                    />
-                  </div>
-                )}
                 
                 {/* Also hiring link */}
                 {jobs.length > 0 && (
