@@ -3,7 +3,7 @@ import Stripe from 'npm:stripe@17.4.0';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const PRODUCTS = {
-  'prod_UE3Zp9fABFCoPX': { amount: 15000, name: '30-Day Standard Job Posting' },
+  'prod_UE3Zp9fABFCoPX': { amount: 14900, name: '30-Day Standard Job Posting' }, // $149, matches the 2026 rate sheet and every on-site price label
   'prod_UE3Z0iALdza4XM': { amount: 44900, name: 'Featured Job Posting' }
 };
 
