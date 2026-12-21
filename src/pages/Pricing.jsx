@@ -7,8 +7,8 @@ import { Check, Building2, User } from "lucide-react";
 
 const INDIVIDUAL = [
   {name:"Free",price:"$0",period:" forever",description:"Build a profile, browse opportunities, and join the network.",features:["Public professional profile","Browse and apply for jobs","Job alerts and basic resources","Direct messaging and connections","AI Career Matchmaker","RSVP to virtual events and trainings","Skill endorsements"],href:"/Apply"},
-  {name:"Premium",annualPrice:"$89.99",monthlyPrice:"$9.99",description:"More networking, career, and visibility tools.",features:["Everything in Free","Advanced search","Enhanced career tools","Free access to Personal Politics"],href:"/MembershipManagement"},
-  {name:"Professional",annualPrice:"$249.99",monthlyPrice:"$24.99",description:"Maximum individual visibility and support.",features:["Everything in Premium","Priority visibility","Expanded events and professional benefits","Free access to Personal Politics"],href:"/MembershipManagement"}
+  {name:"Premium",annualPrice:"$89.99",description:"More networking, career, and visibility tools.",features:["Everything in Free","Advanced search","Enhanced career tools","Free access to Personal Politics"],href:"/MembershipManagement"},
+  {name:"Professional",annualPrice:"$249.99",description:"Maximum individual visibility and support.",features:["Everything in Premium","Priority visibility","Expanded events and professional benefits","Free access to Personal Politics"],href:"/MembershipManagement"}
 ];
 
 // Organization tiers — annual only. Mirrors base44/shared/membershipTiers.ts.
@@ -25,7 +25,8 @@ const ORGANIZATIONS = [
 
 export default function Pricing() {
   const [tab, setTab] = useState("organizations");
-  const [cycle, setCycle] = useState("annual");
+  // Individual plans are annual only (2026 rate sheet); no monthly billing is offered.
+  const cycle = "annual";
   const [checkoutTier, setCheckoutTier] = useState(null);
   const navigate = useNavigate();
 
@@ -76,13 +77,7 @@ export default function Pricing() {
               <button onClick={() => setTab("individuals")} className={`px-5 py-2.5 rounded-full text-sm font-bold flex gap-2 ${tab === "individuals" ? "bg-[#12ccf7] text-black" : "text-white"}`}><User className="w-4 h-4" />Individuals</button>
               <button onClick={() => setTab("organizations")} className={`px-5 py-2.5 rounded-full text-sm font-bold flex gap-2 ${tab === "organizations" ? "bg-[#12ccf7] text-black" : "text-white"}`}><Building2 className="w-4 h-4" />Organizations</button>
             </div>
-            {/* Annual/monthly toggle applies to individual plans only; org tiers are annual-only. */}
-            {tab === "individuals" && (
-              <div className="inline-flex bg-white/10 rounded-full p-1">
-                <button onClick={() => setCycle("annual")} className={`px-5 py-2 rounded-full text-xs font-bold ${cycle === "annual" ? "bg-[#bffa30] text-black" : "text-white"}`}>Annual <span className="opacity-70">save ~17%</span></button>
-                <button onClick={() => setCycle("monthly")} className={`px-5 py-2 rounded-full text-xs font-bold ${cycle === "monthly" ? "bg-[#bffa30] text-black" : "text-white"}`}>Monthly</button>
-              </div>
-            )}
+            <p className="text-white/50 text-xs">All memberships are billed annually.</p>
           </div>
         </div>
       </section>
