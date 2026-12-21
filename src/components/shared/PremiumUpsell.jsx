@@ -53,8 +53,8 @@ export function ProfileViewLimitUpsell({ count }) {
   return (
     <PremiumUpsell
       trigger={`${count}+ profiles viewed`}
-      title="Upgrade to Premium to contact members directly"
-      description="Get unlimited direct messages, see who viewed your profile, and access advanced career tools."
+      title="Upgrade to Premium"
+      description="Get free access to Personal Politics and more career tools."
       cta="View Plans"
     />
   );
