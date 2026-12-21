@@ -666,14 +666,7 @@ export default function MemberProfileView() {
         {/* Right Column (Sidebar) */}
         <div className="space-y-4">
           {/* Upgrade to Premium — only if not own profile and user is free */}
-          {!isOwnProfile && (myProfile?.membership_plan === 'free' || !myProfile?.membership_plan) && (
-            <PremiumUpsell
-              trigger="Viewing profiles"
-              title="Upgrade to connect and message directly"
-              description="Premium members can send unlimited messages, see who's viewed their profile, and get priority introductions."
-              cta="View Plans"
-            />
-          )}
+          {/* Messaging and connections are free for all members — no upsell here. */}
 
           {/* Social Links Card */}
           <div className="bg-white rounded-xl border border-slate-200 p-6">
