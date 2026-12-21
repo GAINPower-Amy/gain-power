@@ -42,15 +42,18 @@ export default function ConnectionButton({ currentUser, currentUserProfile, targ
       recipient_name: targetProfile.full_name,
       recipient_headshot: targetProfile.headshot || null,
       recipient_title: targetProfile.current_title || null,
-      status: "pending",
+      // status defaults to "pending"; only the recipient can change it (database rule).
       message: note.trim() || null,
     }),
     onSuccess: () => { invalidate(); setShowNote(false); setNote(""); toast.success("Connection request sent!"); },
     onError: () => { toast.error("Failed to send connection request. Please try again."); },
   });
 
+  // Recipients accept or decline by setting status; a sender withdraws by deleting the request.
   const updateStatus = useMutation({
-    mutationFn: ({ id, status }) => base44.entities.Connection.update(id, { status }),
+    mutationFn: ({ id, status }) => status === "withdrawn"
+      ? base44.entities.Connection.delete(id)
+      : base44.entities.Connection.update(id, { status }),
     onSuccess: invalidate,
     onError: () => { toast.error("Failed to update connection. Please try again."); },
   });
