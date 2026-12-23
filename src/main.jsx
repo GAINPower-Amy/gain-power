@@ -1,3 +1,4 @@
+import GainGaps from "./GainGaps.jsx";
 import React from 'react'
 import ReactDOM from 'react-dom/client'
 import App from '@/App.jsx'
@@ -8,5 +9,5 @@ import { captureSignupSource } from '@/lib/signupSource'
 captureSignupSource()
 
 ReactDOM.createRoot(document.getElementById('root')).render(
-  <App />
+  <GainGaps><App /></GainGaps>
 )
