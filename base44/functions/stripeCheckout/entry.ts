@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import Stripe from 'npm:stripe@17.4.0';
+import { resolveCallerIdentity, resolveOrgRole, canAdminOrg } from '../../shared/orgAccess.ts';
 
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY'));
 const PRODUCTS = {
@@ -20,20 +21,12 @@ Deno.serve(async (req) => {
     let canPurchase = user.role === 'admin';
     let identity = null;
     if (!canPurchase) {
-      let identities = await base44.asServiceRole.entities.GAINIdentity.filter({ auth_user_ids: user.id });
-      if (!identities.length) identities = await base44.asServiceRole.entities.GAINIdentity.filter({ primary_user_id: user.id });
-      identity = identities[0] || null;
-      if (!identity?.gain_id) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
-      let memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, gain_id: identity.gain_id });
-      if (!memberships.length) memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, auth_user_ids: user.id });
-      if (!memberships.length) {
-        const emails = await base44.asServiceRole.entities.VerifiedEmail.filter({ gain_id: identity.gain_id, status: 'verified' });
-        for (const item of emails) {
-          const legacy = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: orgId, user_email: item.email });
-          if (legacy.length) { memberships = legacy; break; }
-        }
-      }
-      canPurchase = memberships.some(m => ['primary_admin', 'owner', 'admin'].includes(m.org_role));
+      // Identity is resolved first so a caller without one keeps the 409 contract below.
+      // resolveOrgRole then applies the canonical check: a membership row bound to a
+      // different GAIN identity never grants, even when it carries the caller's email.
+      identity = await resolveCallerIdentity(base44, user);
+      if (!identity) return Response.json({ error: 'GAIN identity not initialized' }, { status: 409 });
+      canPurchase = canAdminOrg(await resolveOrgRole(base44, user, orgId));
     }
     if (!canPurchase) return Response.json({ error: 'Unauthorized' }, { status: 403 });
 
