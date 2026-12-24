@@ -111,7 +111,7 @@ export default function GlobalSearch() {
   return (
     <div ref={containerRef} className="relative">
       {/* Search Input */}
-      <button
+      <button aria-label="Search"
         onClick={() => { setOpen(true); setTimeout(() => inputRef.current?.focus(), 50); }}
         className="p-2 rounded-full hover:bg-black/5 transition-colors"
       >
