@@ -347,6 +347,14 @@ const isComingSoonAllowed = (pathname) => {
     || p.startsWith('/embed');
 };
 
+// One-account exception to the coming-soon gate (approved 2026-12-24).
+// These authenticated App User IDs reach member pages while the gate stays on for
+// everyone else. They are NOT admins: no admin routes, data or records change.
+// To revoke, delete the ID from this set.
+const GATE_EXCEPTION_USER_IDS = new Set([
+  '6b2d401b28dc0e4a16d043d7', // Isabelle Gardner (regular member, free plan)
+]);
+
 // campaignprofessionals.org serves the post-election microsite at its root.
 // Waitlist visits are handled separately by WaitlistDomainGuard and go to gainpower.org.
 const MICROSITE_HOSTS = ['campaignprofessionals.org', 'www.campaignprofessionals.org'];
@@ -457,11 +465,13 @@ const AuthenticatedApp = () => {
         );
       }
       const isAdmin = isAuthenticated && user?.role === 'admin';
+      const hasGateException = isAuthenticated && !!user?.id && GATE_EXCEPTION_USER_IDS.has(user.id);
+      const canBypassGate = isAdmin || hasGateException;
       const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
       if (isMicrositeHost() && !isAdmin && path !== '/waitlist') {
         return <PlatformHandoff to={location.pathname + (location.search || '')} />;
       }
-      if (signupPath || (!accountPath && !isAdmin && path !== '/waitlist')) return <Navigate to={landing} replace />;
+      if (signupPath || (!accountPath && !canBypassGate && path !== '/waitlist')) return <Navigate to={landing} replace />;
     }
   }
 
