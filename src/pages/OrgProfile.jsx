@@ -695,7 +695,7 @@ export default function OrgProfile() {
                 )}
                 {org.about && (
                   <div>
-                    <MarkdownWithMentions text={org.about} className="prose prose-sm max-w-none text-black/70 leading-relaxed" />
+                    <MarkdownWithMentions text={org.about} allowHtml className="prose prose-sm max-w-none text-black/70 leading-relaxed" />
                   </div>
                 )}
                 
