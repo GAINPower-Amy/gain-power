@@ -89,7 +89,7 @@ export default function ProgramCareerFairs() {
       <FairSection
         eyebrow="How a fair works"
         title="Three steps, all online"
-        intro="Every fair runs the same way. Registration opens when the next date is announced."
+        intro="Every fair runs the same way. A future fair's registration will be announced once its date is set."
       >
         <div className="grid sm:grid-cols-3 gap-4">
           {STEPS.map(([title, body], i) => (
@@ -226,8 +226,9 @@ export default function ProgramCareerFairs() {
           </div>
           <h2 className="font-display uppercase text-3xl sm:text-4xl leading-none mt-2">Hiring now? Start today.</h2>
           <p className="text-white/65 text-sm mt-3 max-w-2xl leading-relaxed">
-            Post your openings on our job board, sponsor the programs that keep people in the work, or tell us what
-            your team needs. A fair is one moment; the hiring happens all year.
+            The December 16, 2026 fair is past. For hiring today, post your openings on the Career Center. You can
+            also sponsor the programs that keep people in the work, or tell us what your team needs. A fair is one
+            moment; the hiring happens all year.
           </p>
           <div className="mt-6 flex flex-wrap gap-3">
             <Link to={POST_JOBS_URL} className={`${BTN} border-black bg-[#12ccf7] text-black`}>

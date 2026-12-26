@@ -5,12 +5,6 @@ import { ArrowRight, ExternalLink, Check, Clock } from "lucide-react";
 
 const CAREER_CENTER_URL = "https://careercenter.gainpower.org/";
 
-const IN_APP_POINTS = [
-  "Post, edit, and renew listings yourself",
-  "Applications land in your employer dashboard",
-  "Your posting shows on your organization page too",
-];
-
 const CAREER_CENTER_POINTS = [
   "The same board and login you have used for years",
   "À la carte posting at $149 per listing",
@@ -67,16 +61,8 @@ export default function PostAJob() {
         </span>
         <h2 className="font-display uppercase text-2xl mt-4">Post inside GAIN Power</h2>
         <p className="mt-2 text-sm text-black/60 max-w-2xl">
-          In-app posting opens when paid organization plans reopen. There is nothing to sign up for yet.
+          In-app posting is not available yet. For job postings today, use the Career Center above.
         </p>
-        <ul className="mt-4 space-y-2.5 text-sm text-black/55">
-          {IN_APP_POINTS.map((point) => (
-            <li key={point} className="flex gap-2">
-              <Check className="w-4 h-4 text-black/25 shrink-0 mt-0.5" />
-              <span>{point}</span>
-            </li>
-          ))}
-        </ul>
         <p className="mt-5 text-sm text-black/60">
           Want to hear when it opens?{" "}
           <Link to="/contact" className="font-bold underline hover:text-black">
