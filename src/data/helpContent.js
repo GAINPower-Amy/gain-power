@@ -377,7 +377,7 @@ export const HELP_TOPICS = [
       {
         id: "send-rfp",
         q: "How do I send an RFP to vendors?",
-        a: "In the Directory, select vendors you're interested in using the checkboxes, then click 'Request Proposals' in the comparison bar that appears at the bottom. Fill in your project details and it will be sent to all selected vendors.",
+        a: "In the Directory, select vendors you're interested in using the checkboxes, then click 'Request Proposals' in the comparison bar that appears at the bottom. Fill in your project details and submit it. GAIN Power reviews every RFP first; once yours is approved, it is sent to all selected vendors. You can follow its status in the RFP Portal.",
       },
       {
         id: "vendors-find-clients",
