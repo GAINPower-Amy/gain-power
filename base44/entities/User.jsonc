@@ -71,6 +71,18 @@
           }
         }
       }
+    },
+    "member_approved": {
+      "type": "boolean",
+      "default": false,
+      "description": "Mirrors MemberProfile approval. Set only by syncMemberApproval; entity create rules rely on it.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [

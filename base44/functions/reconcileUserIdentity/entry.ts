@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { syncUserApproval } from '../../shared/memberApproval.ts';
 
 const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 const unique = (values: unknown[]) => Array.from(new Set(values.filter(Boolean).map(String)));
@@ -164,6 +165,10 @@ Deno.serve(async (req) => {
       await base44.asServiceRole.entities.MemberProfile.update(profile.id, patch);
       profile = { ...profile, ...patch };
     }
+
+    // Someone approved before they registered gets their approval flag on first login.
+    // A failure here must not block sign-in; the account simply stays unapproved.
+    await syncUserApproval(base44.asServiceRole, user).catch((e: any) => console.error('approval sync failed', e?.message));
 
     return Response.json({
       success: true,

@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.40';
+import { approvalRequired, isApprovedMember } from '../../shared/memberApproval.ts';
 import { alertAdmins } from '../../shared/adminAlert.ts';
 
 // Multiple concerns on one provider are GAIN Power's call. Nothing is changed
@@ -18,6 +19,7 @@ export default async function(req: Request) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user?.id || !user?.email) return Response.json({ error: 'Authentication required' }, { status: 401 });
+    if (!isApprovedMember(user)) return approvalRequired();
     const body = await req.json().catch(() => ({}));
 
     const orgId = cleanText(body.org_id, 100);

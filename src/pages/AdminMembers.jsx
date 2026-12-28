@@ -45,6 +45,7 @@ export default function AdminMembers() {
     mutationFn: async ({ userId, reason }) => {
       await base44.entities.User.update(userId, {
         is_banned: true,
+        member_approved: false,
         ban_reason: reason,
         banned_at: new Date().toISOString(),
       });
@@ -64,6 +65,7 @@ export default function AdminMembers() {
         ban_reason: "",
         banned_at: "",
       });
+      await base44.functions.invoke("syncMemberApproval", { user_id: userId });
     },
     onSuccess: () => {
       queryClient.invalidateQueries(["admin-users"]);

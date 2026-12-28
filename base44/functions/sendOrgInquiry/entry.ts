@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { approvalRequired, isApprovedMember } from '../../shared/memberApproval.ts';
 import { escapeHtml } from '../../shared/security.ts';
 
 // Sends a contact inquiry from a member to an organization's listed contact email.
@@ -7,6 +8,7 @@ export default async function (req) {
     const base44 = createClientFromRequest(req);
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
+    if (!isApprovedMember(user)) return approvalRequired();
 
     const body = await req.json().catch(() => ({}));
     const org_id = String(body?.org_id || '').trim();
