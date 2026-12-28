@@ -5,10 +5,11 @@ import { Shield, Flag, CheckCircle2, XCircle, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
+import RfpReviewQueue, { RFP_REVIEW_KEY } from "@/components/admin/RfpReviewQueue";
 
 export default function AdminModeration() {
   const qc = useQueryClient();
-  const [tab, setTab] = useState("recommendations");
+  const [tab, setTab] = useState(() => new URLSearchParams(window.location.search).get("tab") === "rfps" ? "rfps" : "recommendations");
   const [user, setUser] = useState(null);
 
   useEffect(() => {
@@ -37,6 +38,14 @@ export default function AdminModeration() {
     queryKey: ["mod-recommendations"],
     queryFn: () => base44.entities.Recommendation.filter({ status: "pending" }, "-created_date", 100),
     enabled: !!user,
+  });
+
+  // RFPs in review are readable and decidable by admins only, not moderators.
+  const isAdmin = user?.role === "admin";
+  const rfpsQ = useQuery({
+    queryKey: RFP_REVIEW_KEY,
+    queryFn: () => base44.entities.RFP.filter({ status: "pending_review" }, "submitted_at", 100),
+    enabled: isAdmin,
   });
 
   const recommendationIds = (recommendationsQ.data || []).map((r) => r.id);
@@ -100,7 +109,7 @@ export default function AdminModeration() {
         </div>
         <div>
           <h1 className="text-2xl font-bold">Moderation Queue</h1>
-          <p className="text-sm text-black/40">AI-flagged posts and member reports awaiting review</p>
+          <p className="text-sm text-black/40">Recommendations, RFPs, flagged posts and member reports awaiting review</p>
         </div>
       </div>
 
@@ -108,9 +117,12 @@ export default function AdminModeration() {
         <button onClick={() => setTab("recommendations")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "recommendations" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>Recommendations ({recommendations.length})</button>
         <button onClick={() => setTab("flagged")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "flagged" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>AI-Flagged ({flagged.length})</button>
         <button onClick={() => setTab("reports")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "reports" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>Member Reports ({reports.length})</button>
+        {isAdmin && <button onClick={() => setTab("rfps")} className={`px-4 py-2 rounded-full text-xs font-bold border transition-colors ${tab === "rfps" ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"}`}>RFPs ({(rfpsQ.data || []).length})</button>}
       </div>
 
-      {tab === "recommendations" ? (
+      {tab === "rfps" && isAdmin ? (
+        <RfpReviewQueue query={rfpsQ} />
+      ) : tab === "recommendations" ? (
         recommendationsQ.isLoading ? <div className="text-black/30 py-10">Loading…</div> : recommendations.length === 0 ? <div className="text-center py-20 text-black/30">No recommendations awaiting review.</div> : (
           <div className="space-y-4">
             {recommendations.map((r) => {

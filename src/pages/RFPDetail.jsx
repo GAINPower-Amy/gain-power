@@ -20,6 +20,7 @@ import MyScoreCard from "@/components/rfp/MyScoreCard";
 import StandardQuestionFields from "@/components/rfp/StandardQuestionFields";
 import { questionList, answerMap, questionKey } from "@/lib/standardQuestions";
 import { shareContactWithVendors } from "@/lib/rfpContact";
+import { rfpStatus } from "@/lib/rfpStatus";
 
 export default function RFPDetail() {
   const navigate = useNavigate();
@@ -213,13 +214,8 @@ export default function RFPDetail() {
                   </p>
                 )}
               </div>
-              <Badge className={
-                rfp.status === "active" ? "bg-green-100 text-green-700" :
-                rfp.status === "closed" ? "bg-red-100 text-red-700" :
-                rfp.status === "awarded" ? "bg-blue-100 text-blue-700" :
-                "bg-gray-100 text-gray-700"
-              }>
-                {rfp.status}
+              <Badge className={rfpStatus(rfp.status).color}>
+                {rfpStatus(rfp.status).label}
               </Badge>
             </div>
           </CardHeader>

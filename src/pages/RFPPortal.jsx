@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 import { base44 } from "@/api/base44Client";
-import { useQuery } from "@tanstack/react-query";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Link, useNavigate } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
@@ -10,13 +10,9 @@ import {
   FileText, Plus, Clock, CheckCircle2, Users, Send, Eye, Calendar
 } from "lucide-react";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { toast } from "sonner";
+import { isRfpEditable, rfpStatus } from "@/lib/rfpStatus";
 
-const STATUS_CONFIG = {
-  draft: { label: "Draft", color: "bg-gray-100 text-gray-700" },
-  active: { label: "Active", color: "bg-green-100 text-green-700" },
-  closed: { label: "Closed", color: "bg-red-100 text-red-700" },
-  awarded: { label: "Awarded", color: "bg-blue-100 text-blue-700" },
-};
 
 export default function RFPPortal() {
   const [user, setUser] = useState(null);
@@ -35,10 +31,25 @@ export default function RFPPortal() {
   }, []);
 
   const { data: myRFPs = [] } = useQuery({
-    queryKey: ["my-rfps", user?.email],
-    queryFn: () => base44.entities.RFP.filter({ created_by: user?.email }, "-created_date"),
+    // Records identify their creator by id; the creator's email is no longer exposed.
+    queryKey: ["my-rfps", user?.id],
+    queryFn: () => base44.entities.RFP.filter({ created_by_id: user.id }, "-created_date"),
     enabled: !!user,
   });
+
+  const queryClient = useQueryClient();
+  const withdraw = useMutation({
+    mutationFn: (id) => base44.functions.invoke("submitRfp", { rfp_id: id, action: "withdraw" }),
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["my-rfps"] });
+      toast.success("RFP moved back to drafts");
+    },
+    onError: (error) => toast.error(error?.response?.data?.error || error.message),
+  });
+  const handleWithdraw = (rfp) => {
+    if (rfp.status === "active" && !confirm("Take this RFP down? Vendors will no longer see it, and it will need approval again before it goes back up.")) return;
+    withdraw.mutate(rfp.id);
+  };
 
   const { data: myOrgs = [] } = useQuery({
     queryKey: ["my-orgs", user?.id],
@@ -120,8 +131,8 @@ export default function RFPPortal() {
                         <div className="flex-1">
                           <div className="flex items-center gap-2 mb-2">
                             <CardTitle className="text-lg">{rfp.title}</CardTitle>
-                            <Badge className={STATUS_CONFIG[rfp.status].color}>
-                              {STATUS_CONFIG[rfp.status].label}
+                            <Badge className={rfpStatus(rfp.status).color}>
+                              {rfpStatus(rfp.status).label}
                             </Badge>
                           </div>
                           <p className="text-sm text-black/60 line-clamp-2">
@@ -131,6 +142,12 @@ export default function RFPPortal() {
                       </div>
                     </CardHeader>
                     <CardContent>
+                      {rfp.status === "pending_review" && (
+                        <p className="text-sm text-black/70 mb-4">GAIN Power is reviewing this RFP. Vendors are notified once it's approved.</p>
+                      )}
+                      {rfp.status === "changes_requested" && rfp.review_note && (
+                        <p className="text-sm text-orange-900 bg-orange-50 rounded-lg p-3 mb-4 whitespace-pre-wrap">{rfp.review_note}</p>
+                      )}
                       <div className="flex flex-wrap gap-4 text-sm text-black/60 mb-4">
                         {rfp.deadline && (
                           <div className="flex items-center gap-1.5">
@@ -154,7 +171,12 @@ export default function RFPPortal() {
                             View Details
                           </Button>
                         </Link>
-                        {rfp.status === "draft" && (
+                        {(rfp.status === "pending_review" || rfp.status === "active") && (
+                          <Button variant="outline" size="sm" disabled={withdraw.isPending} onClick={() => handleWithdraw(rfp)}>
+                            {rfp.status === "active" ? "Take Down" : "Withdraw to Edit"}
+                          </Button>
+                        )}
+                        {isRfpEditable(rfp.status) && (
                           <Link to={createPageUrl("RFPCreate") + `?id=${rfp.id}`}>
                             <Button size="sm" className="gap-2">
                               Continue Editing
