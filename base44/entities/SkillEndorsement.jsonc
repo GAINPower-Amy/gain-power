@@ -67,6 +67,20 @@
         },
         {
           "data.endorser_email": "{{user.email}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
         }
       ]
     },

@@ -43,7 +43,25 @@
   ],
   "rls": {
     "create": {
-      "data.participant_emails": "{{user.email}}"
+      "$and": [
+        {
+          "data.participant_emails": "{{user.email}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "read": {
       "$or": [

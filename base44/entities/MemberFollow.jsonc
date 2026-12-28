@@ -20,7 +20,25 @@
   ],
   "rls": {
     "create": {
-      "data.follower_email": "{{user.email}}"
+      "$and": [
+        {
+          "data.follower_email": "{{user.email}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "read": {
       "data.follower_email": "{{user.email}}"

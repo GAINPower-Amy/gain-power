@@ -149,7 +149,7 @@
         "suspended"
       ],
       "default": "pending_approval",
-      "description": "Admin approval status \u2014 public submissions default to pending_approval",
+      "description": "Admin approval status — public submissions default to pending_approval",
       "rls": {
         "write": {
           "user_condition": {
@@ -239,7 +239,25 @@
   ],
   "rls": {
     "create": {
-      "created_by_id": "{{user.id}}"
+      "$and": [
+        {
+          "created_by_id": "{{user.id}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "read": {
       "$or": [

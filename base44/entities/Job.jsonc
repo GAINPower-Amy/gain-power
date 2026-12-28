@@ -139,7 +139,7 @@
       "type": "string"
     },
     "job_type": {
-      "description": "Single-value board type. Exactly one per job; decides which GAIN Power boards list it. Set only by server/admin flows. Left empty when the type cannot be determined (see job_type_status = needs_review) \u2014 never guessed.",
+      "description": "Single-value board type. Exactly one per job; decides which GAIN Power boards list it. Set only by server/admin flows. Left empty when the type cannot be determined (see job_type_status = needs_review) — never guessed.",
       "enum": [
         "partisan_party",
         "nonpartisan_democracy",
@@ -412,17 +412,35 @@
   "type": "object",
   "rls": {
     "create": {
-      "$or": [
+      "$and": [
         {
-          "created_by_id": "{{user.id}}"
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.contact_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
         },
         {
-          "data.contact_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
         }
       ]
     },

@@ -61,7 +61,25 @@
   ],
   "rls": {
     "create": {
-      "data.advisor_email": "{{user.email}}"
+      "$and": [
+        {
+          "data.advisor_email": "{{user.email}}"
+        },
+        {
+          "$or": [
+            {
+              "user_condition": {
+                "data.member_approved": true
+              }
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      ]
     },
     "read": {
       "$or": [
