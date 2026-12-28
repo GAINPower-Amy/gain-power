@@ -23,8 +23,10 @@ import {
 } from "@/components/ui/dropdown-menu";
 
 
-// Require an approved, completed member profile before the rest of the app unlocks.
-// Turned off for now so members can browse right after logging in.
+// Require a completed member profile before the rest of the app unlocks.
+// Turned off for now so approved members can browse right after logging in.
+// Approval itself is always required: see the gate below, and the matching
+// member_approved rules on the entities, which are the real enforcement.
 const REQUIRE_PROFILE_COMPLETION = false;
 
 const NAV_ITEMS = [
@@ -141,9 +143,8 @@ export default function Layout({ children, currentPageName }) {
       return;
     }
 
-    // Profile completion is temporarily optional — a member who has just logged in
-    // can browse without finishing their profile.
-    if (!REQUIRE_PROFILE_COMPLETION) {
+    // During the temporary open house, pages are open to everyone.
+    if (isLaunchWindowOpen()) {
       setIsCheckingProfile(false);
       return;
     }
@@ -160,7 +161,7 @@ export default function Layout({ children, currentPageName }) {
           const hasRequiredIdentity =
             profile.phone_number && profile.user_email &&
             profile.location && profile.current_employer;
-          if (!hasRequiredIdentity) {
+          if (REQUIRE_PROFILE_COMPLETION && !hasRequiredIdentity) {
             navigate("/MemberProfileEdit");
             return;
           }
