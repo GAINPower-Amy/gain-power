@@ -2,7 +2,7 @@
   "name": "Sync Member Approval",
   "description": "Keeps the locked member_approved flag on login accounts in step with MemberProfile approval.",
   "trigger": {
-    "condition": "${ ((((.trigger.changed_fields // []) | length) == 0) or (((.trigger.changed_fields // []) | index(\"status\")) != null)) }",
+    "condition": "${ (.trigger.event_type != \"update\") or (.trigger.changed_fields | index(\"status\") != null) }",
     "config": {
       "trigger_type": "entity",
       "events": [
