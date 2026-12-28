@@ -1,6 +1,7 @@
 import React, { createContext, useState, useContext, useEffect } from 'react';
 import { base44 } from '@/api/base44Client';
 import { appParams } from '@/lib/app-params';
+import { setPreviewViewer } from '@/lib/publicPreview';
 import { createAxiosClient } from '@base44/sdk/dist/utils/axios-client';
 
 const AuthContext = createContext();
@@ -141,6 +142,10 @@ export const AuthProvider = ({ children }) => {
     // Use the SDK's redirectToLogin method
     base44.auth.redirectToLogin(window.location.href);
   };
+
+  // The public-preview tool (?preview=public) is admin-only and reads the signed-in
+  // role from here, so it stays synchronous at render time for every page.
+  setPreviewViewer(user);
 
   return (
     <AuthContext.Provider value={{ 
