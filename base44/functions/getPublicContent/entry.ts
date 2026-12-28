@@ -87,6 +87,30 @@ function isSingleOrgLookup(filter) {
     typeof filter[keys[0]] === "string" && filter[keys[0]].length > 0 && filter[keys[0]].length <= 200;
 }
 
+const RECORD_ID = /^[a-f0-9]{24}$/i;
+function isRecordId(value: unknown): boolean {
+  return typeof value === "string" && RECORD_ID.test(value);
+}
+
+// A caller-shaped query that names an id the database cannot parse finds nothing.
+// It is a lookup miss, not a server fault, so it must never become a 500.
+function isInvalidQuery(error: any): boolean {
+  return /invalid query/i.test(String(error?.message || ""));
+}
+
+function emptyPublicList() {
+  return Response.json({ results: [] }, { headers: PUBLIC_DATA_HEADERS });
+}
+
+async function queryPublic(svc: any, query: any, sort?: any, limit?: any, skip?: any) {
+  try {
+    return await svc.filter(query, sort, limit, skip);
+  } catch (error) {
+    if (isInvalidQuery(error)) return [];
+    throw error;
+  }
+}
+
 function sanitizeRecord(entity, record) {
   if (!record || typeof record !== "object") return record;
   if (entity === 'Organization') {
@@ -146,7 +170,13 @@ export default async function(req) {
 
     if (mode === "get") {
       if (!id) return Response.json({ error: "Missing id" }, { status: 400 });
-      const record = await svc.get(id);
+      // An identifier that is not a record id (a slug, a truncated link) cannot name
+      // a record, so it is a not-found page rather than an error.
+      if (!isRecordId(id)) return Response.json({ error: "Not found" }, { status: 404 });
+      const record = await svc.get(id).catch((error) => {
+        if (error?.status === 404 || isInvalidQuery(error)) return null;
+        return Promise.reject(error);
+      });
       // An organization's page is public only when its listing is public AND the
       // record is approved — the same rule the directory queries use below. An
       // unlisted, pending, denied, archived or removed organization is not
@@ -163,11 +193,21 @@ export default async function(req) {
     // fields, and drop any filter key that names a private/internal field.
     const safeFilter = sanitizeFilter(entity, filter);
 
+    // An id-shaped filter carrying a slug can never match a record, and the database
+    // rejects the entire query because of it. Answer "nothing found" so the page
+    // still loads; the caller's own slug lookup is what finds the record.
+    if (typeof safeFilter.id === "string" && !isRecordId(safeFilter.id)) return emptyPublicList();
+    if (safeFilter.id && typeof safeFilter.id === "object" && Array.isArray(safeFilter.id.$in)) {
+      const usableIds = safeFilter.id.$in.filter(isRecordId);
+      if (usableIds.length === 0) return emptyPublicList();
+      safeFilter.id = { ...safeFilter.id, $in: usableIds };
+    }
+
     if (entity === "Organization") {
       // Directory, search and marketplace listings show published organizations only.
       // A lookup of one organization by id or slug (its page) also opens unlisted ones.
       const singleLookup = isSingleOrgLookup(safeFilter);
-      const results = await svc.filter({
+      const results = await queryPublic(svc, {
         $and: [
           safeFilter,
           singleLookup ? { listing_status: { $in: ORG_PAGE_LISTING_STATUSES } } : { listing_status: "public" },
@@ -178,7 +218,7 @@ export default async function(req) {
     }
 
     safeFilter[cfg.statusField] = cfg.publicValue;
-    const results = await svc.filter(safeFilter, sort, safeLimit);
+    const results = await queryPublic(svc, safeFilter, sort, safeLimit);
     return Response.json({ results: results.map((r) => sanitizeRecord(entity, r)) }, { headers: PUBLIC_DATA_HEADERS });
   } catch (error) {
     // Keep the reason in the function log so a failed directory load is diagnosable.

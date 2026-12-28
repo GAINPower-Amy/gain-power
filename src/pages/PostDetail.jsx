@@ -13,7 +13,7 @@ import ShareButton from "../components/shared/ShareButton";
 import PostReactions from "../components/posts/PostReactions";
 import LinkPreview from "../components/posts/LinkPreview";
 import PostEditDialog, { getMediaType } from "../components/posts/PostEditDialog";
-import { publicList } from "@/lib/publicContent";
+import { publicList, isRecordId } from "@/lib/publicContent";
 import { Pencil, Zap } from "lucide-react";
 import { toast } from "sonner";
 
@@ -45,7 +45,7 @@ export default function PostDetail() {
     queryFn: async () => {
       // Member posts are a separate entity (MemberPost) not in the public-content
       // whitelist, so we go through the authenticated SDK (home feed requires login).
-      if (postType === "member" && postId) {
+      if (postType === "member" && isRecordId(postId)) {
         const r = await base44.entities.MemberPost.filter({ id: postId });
         return r[0];
       }
@@ -54,14 +54,14 @@ export default function PostDetail() {
       let r = filter ? await publicList("Post", filter) : [];
       if (!r.length && postId) {
         r = await publicList("Post", { slug: postId });
-        if (!r.length) r = await publicList("Post", { id: postId });
+        if (!r.length && isRecordId(postId)) r = await publicList("Post", { id: postId });
       }
       // Fallback for owners/admins previewing drafts (RLS allows their own records)
       if (!r.length) {
         let d = filter ? await base44.entities.Post.filter(filter) : [];
         if (!d.length && postId) {
           d = await base44.entities.Post.filter({ slug: postId });
-          if (!d.length) d = await base44.entities.Post.filter({ id: postId });
+          if (!d.length && isRecordId(postId)) d = await base44.entities.Post.filter({ id: postId });
         }
         r = d;
       }

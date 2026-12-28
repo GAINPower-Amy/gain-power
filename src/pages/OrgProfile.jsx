@@ -40,7 +40,7 @@ import PremiumUpsell from "../components/shared/PremiumUpsell";
 import { Sparkles, MessageSquare } from "lucide-react";
 import QuickAccessBar from "@/components/shared/QuickAccessBar";
 import OrgPhotoEditOverlay from "@/components/org/OrgPhotoEditOverlay";
-import { publicList } from "@/lib/publicContent";
+import { publicList, isRecordId } from "@/lib/publicContent";
 import { TARGET_CONSTITUENCIES_LABELS, labelFor } from "@/lib/orgFieldLabels";
 
 
@@ -110,21 +110,21 @@ export default function OrgProfile() {
       let orgs = [];
       if (slug && slug !== "OrgProfile") {
         orgs = await publicList("Organization", { slug }).catch(() => []) || [];
-        if (orgs.length === 0) {
+        if (orgs.length === 0 && isRecordId(slug)) {
           orgs = await publicList("Organization", { id: slug }).catch(() => []) || [];
         }
       }
-      if (orgs.length === 0 && orgId) {
+      if (orgs.length === 0 && isRecordId(orgId)) {
         orgs = await publicList("Organization", { id: orgId }).catch(() => []) || [];
       }
       // Fallback for owners/admins previewing non-approved orgs (RLS allows their own records)
       if (orgs.length === 0) {
         if (slug && slug !== "OrgProfile") {
           let d = await base44.entities.Organization.filter({ slug });
-          if (!d.length) d = await base44.entities.Organization.filter({ id: slug });
+          if (!d.length && isRecordId(slug)) d = await base44.entities.Organization.filter({ id: slug });
           if (d.length) orgs = d;
         }
-        if (orgs.length === 0 && orgId) {
+        if (orgs.length === 0 && isRecordId(orgId)) {
           const d = await base44.entities.Organization.filter({ id: orgId });
           if (d.length) orgs = d;
         }

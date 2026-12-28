@@ -1,5 +1,16 @@
 import { base44 } from "@/api/base44Client";
 
+const RECORD_ID = /^[a-f0-9]{24}$/i;
+
+/**
+ * True for a database record id, false for a slug or anything else. A query on
+ * `id` rejects a value that is not a record id, so callers check before asking by
+ * id and fall back to the slug lookup instead.
+ */
+export function isRecordId(value) {
+  return typeof value === "string" && RECORD_ID.test(value);
+}
+
 /**
  * Fetch a list of public-facing entity records through the authenticated
  * `getPublicContent` backend function (service-role), which forces the public

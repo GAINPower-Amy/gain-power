@@ -2,7 +2,7 @@ import React, { useMemo, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowLeft, Layers } from "lucide-react";
-import { publicList } from "@/lib/publicContent";
+import { publicList, isRecordId } from "@/lib/publicContent";
 import { programFromSlug } from "@/lib/program";
 import EventCard from "@/components/shared/EventCard";
 import CalendarView from "@/components/events/CalendarView";
@@ -52,7 +52,7 @@ export default function ProgramEvents() {
 
   // Resolve hosting organizations so cards show the real host.
   const orgIds = useMemo(
-    () => Array.from(new Set(events.map((e) => e.org_id).filter(Boolean))),
+    () => Array.from(new Set(events.map((e) => e.org_id).filter(isRecordId))),
     [events]
   );
 

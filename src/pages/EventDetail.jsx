@@ -18,7 +18,7 @@ import AttendeeList from "../components/events/AttendeeList";
 import TimeZoneLabel from "../components/shared/TimeZoneLabel";
 import EventEditDialog from "../components/events/EventEditDialog";
 import { toast } from "sonner";
-import { publicList } from "@/lib/publicContent";
+import { publicList, isRecordId } from "@/lib/publicContent";
 import { eventImage } from "@/lib/eventImage";
 
 export default function EventDetail() {
@@ -52,11 +52,11 @@ export default function EventDetail() {
     queryFn: async () => { 
       if (!eventIdParam) return null;
       let r = await publicList("Event", { slug: eventIdParam });
-      if (!r.length) r = await publicList("Event", { id: eventIdParam });
+      if (!r.length && isRecordId(eventIdParam)) r = await publicList("Event", { id: eventIdParam });
       // Fallback for owners/admins previewing drafts (RLS allows their own records)
       if (!r.length) {
         let d = await base44.entities.Event.filter({ slug: eventIdParam });
-        if (!d.length) d = await base44.entities.Event.filter({ id: eventIdParam });
+        if (!d.length && isRecordId(eventIdParam)) d = await base44.entities.Event.filter({ id: eventIdParam });
         r = d;
       }
       return r[0];
@@ -73,7 +73,7 @@ export default function EventDetail() {
       const r = await publicList("Organization", { id: event.org_id }, null, 1);
       return r[0] || null;
     },
-    enabled: !!event?.org_id,
+    enabled: isRecordId(event?.org_id),
   });
 
   const { data: rsvps = [] } = useQuery({

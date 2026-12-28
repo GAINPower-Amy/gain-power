@@ -17,7 +17,7 @@ import ReactMarkdown from "react-markdown";
 import moment from "moment";
 import ContentSocialShare from "../components/shared/ContentSocialShare";
 import VideoInput from "../components/shared/VideoInput";
-import { publicList } from "@/lib/publicContent";
+import { publicList, isRecordId } from "@/lib/publicContent";
 import { sanitizeHtml } from "@/lib/sanitizeHtml";
 import { jobApplyLink } from "@/lib/jobApplyLink";
 import { formatJobPay, jobPay } from "@/lib/jobPay";
@@ -105,13 +105,17 @@ export default function JobDetail() {
         // Public pipe first — works for logged-out visitors (published jobs only)
         const bySlug = await publicList("Job", { slug: identifier });
         if (bySlug[0]) return bySlug[0];
-        const byId = await publicList("Job", { id: identifier });
-        if (byId[0]) return byId[0];
+        if (isRecordId(identifier)) {
+          const byId = await publicList("Job", { id: identifier });
+          if (byId[0]) return byId[0];
+        }
         // Fallback for owners/admins previewing drafts (RLS allows their own records)
         const dSlug = await base44.entities.Job.filter({ slug: identifier });
         if (dSlug[0]) return dSlug[0];
-        const dId = await base44.entities.Job.filter({ id: identifier });
-        if (dId[0]) return dId[0];
+        if (isRecordId(identifier)) {
+          const dId = await base44.entities.Job.filter({ id: identifier });
+          if (dId[0]) return dId[0];
+        }
       }
       return null;
     },
@@ -126,7 +130,7 @@ export default function JobDetail() {
       const rows = await publicList("Organization", { id: job.org_id });
       return rows[0] || null;
     },
-    enabled: !!job?.org_id,
+    enabled: isRecordId(job?.org_id),
   });
   const employerLogo = job?.org_logo || employerOrg?.logo || null;
 
