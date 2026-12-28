@@ -136,6 +136,7 @@ import SubmitStoryIdea from './pages/SubmitStoryIdea';
 
 import LinkedInAgent from './pages/LinkedInAgent';
 import AdminDashboard from './pages/AdminDashboard';
+import AdminTasks from './pages/AdminTasks';
 import AdminDirectoryAnalytics from './pages/AdminDirectoryAnalytics';
 import AdminJobOrders from './pages/AdminJobOrders';
 import ResumeReview from './pages/ResumeReview';
@@ -1065,6 +1066,11 @@ const AuthenticatedApp = () => {
         <Route path="/AdminDirectoryAnalytics" element={
           <LayoutWrapper currentPageName="AdminDirectoryAnalytics">
             <AdminOnly><AdminDirectoryAnalytics /></AdminOnly>
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminTasks" element={
+          <LayoutWrapper currentPageName="AdminTasks">
+            <AdminOnly><AdminTasks /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/AdminJobOrders" element={

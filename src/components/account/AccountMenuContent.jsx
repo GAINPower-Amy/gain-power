@@ -34,6 +34,7 @@ const SETTINGS_LINKS = [
 
 const ADMIN_TOP = [
   { to: "/AdminDashboard", label: "Admin Dashboard" },
+  { to: "/AdminTasks", label: "Admin Tasks" },
   { to: "/AdminRevenue", label: "Revenue Dashboard" },
   { to: "/SecurityPublishGate", label: "Security Publish Gate", icon: Lock },
 ];

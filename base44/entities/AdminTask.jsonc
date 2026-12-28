@@ -1,0 +1,112 @@
+{
+  "name": "AdminTask",
+  "type": "object",
+  "description": "Internal admin to-do list. Each task is mirrored to the CRM task list by pushAdminTasks.",
+  "properties": {
+    "title": {
+      "type": "string",
+      "maxLength": 200
+    },
+    "notes": {
+      "type": "string",
+      "maxLength": 4000,
+      "description": "Context, links or the next step"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "open",
+        "in_progress",
+        "done"
+      ],
+      "enumColors": [
+        "yellow",
+        "blue",
+        "green"
+      ],
+      "default": "open"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "low",
+        "normal",
+        "high"
+      ],
+      "enumColors": [
+        "gray",
+        "blue",
+        "red"
+      ],
+      "default": "normal"
+    },
+    "due_date": {
+      "type": "string",
+      "format": "date"
+    },
+    "assigned_to": {
+      "type": "string",
+      "maxLength": 200,
+      "description": "Who owns the task, usually a name or an email"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "manual",
+        "suggestion"
+      ],
+      "enumColors": [
+        "gray",
+        "purple"
+      ],
+      "default": "manual",
+      "description": "Where the task came from: written by an admin, or promoted from an app suggestion."
+    },
+    "source_ref": {
+      "type": "string",
+      "description": "SiteFeedback id this task was promoted from, so one suggestion is only promoted once."
+    },
+    "sync_dirty": {
+      "type": "boolean",
+      "default": true,
+      "description": "True while the task still has changes the CRM has not received. Set back to false only after a successful push."
+    },
+    "crm_task_id": {
+      "type": "string",
+      "description": "Task id in the CRM once it has accepted the task"
+    },
+    "crm_synced_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "crm_error": {
+      "type": "string",
+      "description": "Last CRM refusal or transport error for this task"
+    }
+  },
+  "required": [
+    "title"
+  ],
+  "rls": {
+    "create": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
