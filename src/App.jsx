@@ -452,6 +452,10 @@ const AuthenticatedApp = () => {
       // employer path through sign-in to a checkout.
       || path === '/pricing'
       || path === '/jobs'
+      // The People directory is members-only, not public. It passes the visitor gate
+      // here so an approved member can reach it, and the member gate in Layout sends
+      // a visitor to the waitlist and a pending member to PendingApproval.
+      || path === '/people'
       || EMPLOYER_PATHS.has(path)
       // Legal pages always render, on every host, signed in or not.
       || LEGAL_PATHS.has(path)

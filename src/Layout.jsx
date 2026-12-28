@@ -94,7 +94,9 @@ export default function Layout({ children, currentPageName }) {
   const searchRef = useRef(null);
 
   const PUBLIC_PAGES = [
-    "Home", "Jobs", "Directory", "People", "Resources", "ThoughtLeadership",
+    // People is deliberately absent: the member directory is behind the beta gate,
+    // so a visitor is sent to the waitlist and a pending member to PendingApproval.
+    "Home", "Jobs", "Directory", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job", "EmployerAccess", "HonoraryCouncil",
