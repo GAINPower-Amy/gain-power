@@ -124,11 +124,13 @@
     },
     "impressions": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Views counted on the server by trackAdEvent, one per visitor per ad per day."
     },
     "clicks": {
       "type": "number",
-      "default": 0
+      "default": 0,
+      "description": "Clicks counted on the server by trackAdEvent, one per visitor per ad per day."
     },
     "description": {
       "type": "string",
@@ -160,16 +162,9 @@
       ]
     },
     "update": {
-      "$or": [
-        {
-          "data.purchaser_email": "{{user.email}}"
-        },
-        {
-          "user_condition": {
-            "role": "admin"
-          }
-        }
-      ]
+      "user_condition": {
+        "role": "admin"
+      }
     },
     "delete": {
       "user_condition": {

@@ -2,6 +2,7 @@ import React, { useEffect, useMemo } from "react";
 import { base44 } from "@/api/base44Client";
 import { useQuery } from "@tanstack/react-query";
 import { safeUrl } from "@/lib/safeUrl";
+import { trackAdEvent } from "@/lib/adTracking";
 import { ArrowRight, Megaphone } from "lucide-react";
 
 /**
@@ -31,15 +32,13 @@ export default function PromotedFeedCard({ placement = "activity_feed", index = 
   }, [ads, index]);
 
   useEffect(() => {
-    if (ad?.id) {
-      base44.entities.Advertisement.update(ad.id, { impressions: (ad.impressions || 0) + 1 }).catch(() => {});
-    }
+    if (ad?.id) trackAdEvent(ad.id, "view");
   }, [ad?.id]);
 
   if (!ad) return null;
 
   const handleClick = () => {
-    base44.entities.Advertisement.update(ad.id, { clicks: (ad.clicks || 0) + 1 }).catch(() => {});
+    trackAdEvent(ad.id, "click");
     const url = safeUrl(ad.link_url);
     if (url) window.open(url, "_blank", "noopener,noreferrer");
   };

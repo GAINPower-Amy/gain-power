@@ -1,0 +1,54 @@
+{
+  "name": "AdEventKey",
+  "type": "object",
+  "properties": {
+    "dedupe_key": {
+      "type": "string",
+      "description": "One-way hash of the ad, the random browser token, the event type and the UTC day. Counts one view or click per visitor per ad per day. Never holds a raw visitor value."
+    },
+    "visitor_hash": {
+      "type": "string",
+      "description": "One-way hash of the random browser token, used only to apply the hourly rate limit. Carries no personal detail."
+    },
+    "ad_id": {
+      "type": "string",
+      "description": "Advertisement record the event belongs to"
+    },
+    "event": {
+      "type": "string",
+      "enum": [
+        "view",
+        "click"
+      ],
+      "enumColors": [
+        "blue",
+        "green"
+      ],
+      "description": "Which counter the event incremented"
+    }
+  },
+  "required": [
+    "dedupe_key",
+    "visitor_hash",
+    "ad_id",
+    "event"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}
