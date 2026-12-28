@@ -254,11 +254,21 @@
       "default": "draft",
       "enum": [
         "draft",
+        "pending_review",
+        "changes_requested",
         "active",
         "closed",
         "awarded"
       ],
-      "type": "string"
+      "type": "string",
+      "description": "Set only by the server: submitRfp sends an RFP to review, reviewRfp makes it live.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     },
     "target_org_types": {
       "description": "Organization types to target",
@@ -281,6 +291,69 @@
     "title": {
       "description": "Project title",
       "type": "string"
+    },
+    "submitted_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When the poster last sent this RFP to review.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "reviewed_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When GAIN last approved or returned this RFP.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "reviewed_by_email": {
+      "type": "string",
+      "description": "Internal: staff member who made the last review decision.",
+      "rls": {
+        "read": {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "review_note": {
+      "type": "string",
+      "description": "Note from GAIN to the poster when an RFP is returned for changes.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
@@ -332,7 +405,19 @@
     "update": {
       "$or": [
         {
-          "created_by_id": "{{user.id}}"
+          "$and": [
+            {
+              "created_by_id": "{{user.id}}"
+            },
+            {
+              "data.status": {
+                "$in": [
+                  "draft",
+                  "changes_requested"
+                ]
+              }
+            }
+          ]
         },
         {
           "user_condition": {

@@ -13,8 +13,8 @@ import { DEFAULT_RUBRIC_CRITERIA } from "@/components/rfp/RubricBuilder";
 import { NEW_RFP_SHARE_CONTACT_DEFAULT } from "@/lib/rfpContact";
 
 // Creates a full RFP (rubric-enabled) from the marketplace "Request Proposals"
-// flow and notifies the selected vendors by email with a link to submit a
-// scored proposal. Replaces the legacy lightweight RFPRequest pipeline so the
+// flow and sends it to GAIN for review. The selected vendors are emailed a link
+// to submit a scored proposal once it is approved. Replaces the legacy lightweight RFPRequest pipeline so the
 // marketplace request flow uses the same scoring rubric, proposal, and review
 // system as RFPCreate/RFPDetail.
 export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = [] }) {
@@ -57,28 +57,23 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
         invited_vendor_ids: selectedVendors.map((v) => v.id),
         rubric_criteria: DEFAULT_RUBRIC_CRITERIA.map((c) => ({ ...c })),
         rubric_visibility: "public",
-        status: "active",
       });
 
-      // Notify the invited vendors by email (server looks up contact emails by
-      // org ID and reads project details from the trusted RFP record).
-      await base44.functions.invoke("sendRfpRequests", {
-        rfp_id: rfp.id,
-        vendor_ids: selectedVendors.map((v) => v.id),
-      });
+      // GAIN reviews every RFP; the vendors are emailed when it is approved.
+      await base44.functions.invoke("submitRfp", { rfp_id: rfp.id, action: "submit" });
 
       return rfp;
     },
     onSuccess: (rfp) => {
       queryClient.invalidateQueries({ queryKey: ["my-rfps"] });
       queryClient.invalidateQueries({ queryKey: ["invited-rfps"] });
-      toast.success(`RFP sent to ${selectedVendors.length} vendor${selectedVendors.length !== 1 ? "s" : ""}`);
+      toast.success("RFP submitted for review. We'll email your vendors once it's approved.");
       onClose();
       resetForm();
       if (rfp?.id) navigate(`/RFPDetail?id=${rfp.id}`);
     },
     onError: (error) => {
-      toast.error("Failed to send RFP: " + error.message);
+      toast.error("Failed to submit RFP: " + (error?.response?.data?.error || error.message));
     },
   });
 
@@ -164,7 +159,7 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
               ))}
             </div>
             <p className="text-xs text-slate-400 mt-3">
-              Each vendor is emailed a link to submit a proposal, which your team scores against a standard rubric.
+              GAIN Power reviews each RFP first. Once approved, each vendor is emailed a link to submit a proposal, which your team scores against a standard rubric.
             </p>
           </div>
 
@@ -284,11 +279,11 @@ export default function RFPRequestDialog({ isOpen, onClose, selectedVendors = []
                 className="bg-[#144fd9] hover:bg-[#144fd9]/90 text-white font-semibold shadow-md shadow-[#144fd9]/20 px-8"
               >
                 {createRFPMutation.isPending ? (
-                  "Sending..."
+                  "Submitting..."
                 ) : (
                   <>
                     <Send className="w-4 h-4 mr-2" />
-                    Submit Request
+                    Submit for Review
                   </>
                 )}
               </Button>

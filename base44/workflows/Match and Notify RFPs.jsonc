@@ -42,7 +42,7 @@
     ]
   },
   "trigger": {
-    "condition": "${ (.trigger.data.status == \"active\") }",
+    "condition": "${ (.trigger.data.status == \"active\") and ((.trigger.event_type == \"create\") or (.trigger.changed_fields | index(\"status\") != null)) }",
     "config": {
       "trigger_type": "entity",
       "events": [

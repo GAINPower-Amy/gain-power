@@ -37,6 +37,8 @@ export default function RFPCreate() {
   const urlParams = new URLSearchParams(window.location.search);
   const editId = urlParams.get("id");
 
+  // Set after a first save, so retrying a failed submit doesn't create a second RFP.
+  const [savedId, setSavedId] = useState(editId);
   const [user, setUser] = useState(null);
   const [formData, setFormData] = useState({
     title: "",
@@ -147,10 +149,9 @@ export default function RFPCreate() {
   }, [existingRFP]);
 
   const saveMutation = useMutation({
-    mutationFn: async (status) => {
+    mutationFn: async (submit) => {
       const data = {
         ...formData,
-        status,
         deadline: formData.deadline ? new Date(formData.deadline).toISOString() : null,
         rubric_criteria: rubric.criteria
           .filter((c) => (c.criterion || "").trim())
@@ -173,25 +174,33 @@ export default function RFPCreate() {
           })),
       };
 
-      if (editId) {
-        await base44.entities.RFP.update(editId, data);
+      // Status is server-controlled: a saved RFP is a draft until it is submitted,
+      // and goes live only when GAIN approves it.
+      let id = savedId;
+      if (id) {
+        await base44.entities.RFP.update(id, data);
       } else {
-        await base44.entities.RFP.create(data);
+        id = (await base44.entities.RFP.create(data)).id;
+        setSavedId(id);
       }
+      if (submit) await base44.functions.invoke("submitRfp", { rfp_id: id, action: "submit" });
     },
-    onSuccess: (_, status) => {
+    onSuccess: (_, submit) => {
       queryClient.invalidateQueries({ queryKey: ["my-rfps"] });
-      toast.success(status === "draft" ? "RFP saved as draft" : "RFP published successfully!");
+      toast.success(submit ? "RFP submitted for review. We'll email you when it's approved." : "RFP saved as draft");
       navigate(createPageUrl("RFPPortal"));
+    },
+    onError: (error) => {
+      toast.error(error?.response?.data?.error || error.message || "Could not save this RFP");
     },
   });
 
-  const handleSave = (status) => {
+  const handleSave = (submit) => {
     if (!formData.title || !formData.description) {
       toast.error("Title and description are required");
       return;
     }
-    saveMutation.mutate(status);
+    saveMutation.mutate(submit);
   };
 
   const toggleOrgType = (value) => {
@@ -233,6 +242,13 @@ export default function RFPCreate() {
             Describe your project and target the right vendors
           </p>
         </div>
+
+        {existingRFP?.status === "changes_requested" && existingRFP.review_note && (
+          <div role="status" className="mb-6 rounded-lg border border-amber-300 bg-amber-50 p-4">
+            <p className="font-semibold text-amber-900">Changes requested by GAIN Power</p>
+            <p className="mt-1 whitespace-pre-wrap text-sm text-amber-900">{existingRFP.review_note}</p>
+          </div>
+        )}
 
         <div className="space-y-6">
           {/* Basic Info */}
@@ -427,7 +443,7 @@ export default function RFPCreate() {
           <div className="flex gap-3">
             <Button
               variant="outline"
-              onClick={() => handleSave("draft")}
+              onClick={() => handleSave(false)}
               disabled={saveMutation.isPending}
               className="gap-2"
             >
@@ -435,14 +451,17 @@ export default function RFPCreate() {
               Save as Draft
             </Button>
             <Button
-              onClick={() => handleSave("active")}
+              onClick={() => handleSave(true)}
               disabled={saveMutation.isPending}
               className="bg-black text-white hover:bg-black/80 gap-2"
             >
               <Send className="w-4 h-4" />
-              Publish & Broadcast
+              Submit for Review
             </Button>
           </div>
+          <p className="text-sm text-black/60">
+            GAIN Power reviews every RFP before it goes live. Vendors are notified once yours is approved.
+          </p>
         </div>
       </div>
     </div>

@@ -39,7 +39,10 @@ Deno.serve(async (req) => {
     });
     
     // Find matches
+    // Vendors invited by name already got their own invitation.
+    const invited = new Set((rfp.invited_vendor_ids || []).map(String));
     const matchedOrgs = orgs.filter(org => {
+      if (invited.has(org.id)) return false;
       // 1. Match by org_type
       if (targetOrgTypes.length > 0 && org.org_type && targetOrgTypes.includes(org.org_type)) {
         return true;
@@ -68,9 +71,11 @@ Deno.serve(async (req) => {
     let totalNotified = 0;
 
     // Cap the automatic match broadcast so a single RFP can't email the whole directory.
-    // Until RFPs are reviewed before going live, this bounds how far one posting reaches.
     const MAX_MATCH_BROADCAST = 50;
     const recipients = matchedOrgs.slice(0, MAX_MATCH_BROADCAST);
+
+    // Claim the broadcast before emailing, so a second trigger can't send it twice.
+    await base44.asServiceRole.entities.RFP.update(rfp.id, { broadcast_notified_at: new Date().toISOString() });
 
     for (const org of recipients) {
       const memberships = await base44.asServiceRole.entities.OrgMembership.filter({ org_id: org.id });
@@ -109,10 +114,8 @@ Deno.serve(async (req) => {
       totalNotified++;
     }
 
-    // Mark the canonical RFP as processed so replayed triggers cannot re-email providers.
     await base44.asServiceRole.entities.RFP.update(rfp.id, {
-      broadcast_count: totalNotified,
-      broadcast_notified_at: new Date().toISOString()
+      broadcast_count: totalNotified + (Number(rfp.vendor_invite_count) || 0)
     });
 
     return Response.json({ 
