@@ -16,6 +16,7 @@ import LaunchWindowOutlet from '@/components/LaunchWindowOutlet';
 import { AuthProvider, useAuth } from '@/lib/AuthContext';
 import { ThemeProvider } from "next-themes";
 import ProtectedRoute from '@/components/ProtectedRoute';
+import BannedScreen from '@/pages/BannedScreen';
 import DisclaimerBanners from '@/components/shared/DisclaimerBanners';
 import MemberGate from '@/components/shared/MemberGate';
 import Login from '@/pages/Login';
@@ -254,7 +255,8 @@ const PUBLIC_PAGE_KEYS = new Set([
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
-  '/jobs', '/post-a-job', '/directory', '/democracydirectory', '/people', '/resources', '/thoughtleadership',
+  '/jobs', '/post-a-job', '/directory', '/democracydirectory',
+  '/democracydirectory/nonprofits', '/democracydirectory/political', '/directorymedia', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/testimonial', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
   '/honorary-council',
@@ -389,6 +391,12 @@ const PlatformHandoff = ({ to }) => {
 const AuthenticatedApp = () => {
   const { user, isLoadingAuth, isLoadingPublicSettings, isAuthenticated } = useAuth();
   const location = useLocation();
+
+  // A blocked account sees only the blocked screen, on public pages too. Legal pages
+  // stay readable for everyone.
+  if (isAuthenticated && user?.is_banned && !LEGAL_PATHS.has(location.pathname.toLowerCase().replace(/\/+$/, ''))) {
+    return <BannedScreen />;
+  }
 
   // campaignprofessionals.org must never show the GAIN Power home page: its root and
   // every membership page land on the post-election microsite instead. This holds in
@@ -555,6 +563,10 @@ const AuthenticatedApp = () => {
       {/* Employer path: names the chosen plan, then continues to sign-in and checkout. */}
       <Route path="/employer-access" element={<LayoutWrapper currentPageName="EmployerAccess"><EmployerAccess /></LayoutWrapper>} />
       <Route path="/democracydirectory" element={<LayoutWrapper currentPageName="Directory"><Pages.Directory /></LayoutWrapper>} />
+      {/* The sector lists are as public as the directory home that links to them. */}
+      <Route path="/democracydirectory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
+      <Route path="/democracydirectory/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
+      <Route path="/DirectoryMedia" element={<LayoutWrapper currentPageName="DirectoryMedia"><DirectoryMedia /></LayoutWrapper>} />
       <Route path="/directory" element={<Navigate to="/democracydirectory" replace />} />
       <Route path="/directories" element={<Navigate to="/democracydirectory" replace />} />
       {/* The old plural path forwards to /democracydirectory, keeping any filters */}
@@ -650,14 +662,11 @@ const AuthenticatedApp = () => {
         <Route path="/Roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
         <Route path="/roadmap" element={<LayoutWrapper currentPageName="Roadmap"><Roadmap /></LayoutWrapper>} />
 
-        <Route path="/democracydirectory/nonprofits" element={<LayoutWrapper currentPageName="DirectoryNonprofits"><DirectoryNonprofits /></LayoutWrapper>} />
         <Route path="/democracydirectory/marketplace" element={<DemocracyMarketShell><DirectoryBusinesses /></DemocracyMarketShell>} />
         <Route path="/democracymarket" element={<DemocracyMarketShell><DemocracyMarket /></DemocracyMarketShell>} />
-        <Route path="/democracydirectory/political" element={<LayoutWrapper currentPageName="DirectoryPolitical"><DirectoryPolitical /></LayoutWrapper>} />
         {/* Government sector hidden for now — direct visits land on the directory hub.
             To bring it back: render DirectoryGovernment here again and restore its tile. */}
         <Route path="/democracydirectory/government" element={<Navigate to="/democracydirectory" replace />} />
-        <Route path="/DirectoryMedia" element={<LayoutWrapper currentPageName="DirectoryMedia"><DirectoryMedia /></LayoutWrapper>} />
         {/* Retired sector URLs forward to their new home under /democracydirectory */}
         <Route path="/DirectoryNonprofits" element={<DirectoryRedirect to="/democracydirectory/nonprofits" />} />
         <Route path="/DirectoryBusinesses" element={<DirectoryRedirect to="/democracydirectory/marketplace" />} />

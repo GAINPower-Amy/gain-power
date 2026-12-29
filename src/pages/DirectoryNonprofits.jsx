@@ -18,9 +18,6 @@ import { LEGAL_STRUCTURE_LABELS } from "@/lib/orgFieldLabels";
 
 export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   const sectorLabel = SECTOR_LABELS[sector];
-  useEffect(() => {
-    base44.auth.isAuthenticated().then((auth) => { if (!auth) base44.auth.redirectToLogin(); });
-  }, []);
 
   const urlParams = new URLSearchParams(window.location.search);
   const [search, setSearch] = useState(urlParams.get("q") || "");

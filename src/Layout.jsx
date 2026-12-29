@@ -96,7 +96,7 @@ export default function Layout({ children, currentPageName }) {
   const PUBLIC_PAGES = [
     // People is deliberately absent: the member directory is behind the beta gate,
     // so a visitor is sent to the waitlist and a pending member to PendingApproval.
-    "Home", "Jobs", "Directory", "Resources", "ThoughtLeadership",
+    "Home", "Jobs", "Directory", "DirectoryNonprofits", "DirectoryPolitical", "DirectoryMedia", "Resources", "ThoughtLeadership",
     "ThoughtLeadershipDetail", "Posts", "PostDetail", "OrgProfile",
     "MemberProfileView", "JobDetail", "Events", "EventDetail", "About", "Diversity",
     "Contact", "OurStory", "Pricing", "WhyListYourOrg", "Post a Job", "EmployerAccess", "HonoraryCouncil",

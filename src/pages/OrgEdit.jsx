@@ -143,6 +143,9 @@ export default function OrgEdit() {
   };
 
   const [valuesAgreed, setValuesAgreed] = useState(false);
+  // Required by the server when an organization is first submitted.
+  const [ndaAgreed, setNdaAgreed] = useState(false);
+  const [conductAgreed, setConductAgreed] = useState(false);
   const [selectedServices, setSelectedServices] = useState([]);
   const [catsInput, setCatsInput] = useState("");
   const [selectedStates, setSelectedStates] = useState([]);
@@ -226,6 +229,7 @@ export default function OrgEdit() {
     if (!isValidSectorType(form.sector, form.org_type)) { toast.error("Choose an organization type within the selected sector"); return; }
     if ((form.org_type === "candidate_campaign" || form.org_type === "ballot_measure") && !form.election_date) { toast.error("Election Date is required for campaigns"); return; }
     if (!valuesAgreed) { toast.error("Please agree to the values statement"); return; }
+    if (!orgId && (!ndaAgreed || !conductAgreed)) { toast.error("Please agree to the NDA and the Code of Conduct"); return; }
     setSaving(true);
     try {
       if (form.website) {
@@ -276,7 +280,9 @@ export default function OrgEdit() {
       } else {
         // Create the canonical GAIN-owned organization and grant this GAIN identity management access.
         delete data.status;
-        const response = await base44.functions.invoke("createManagedOrganization", { organization: data });
+        const response = await base44.functions.invoke("createManagedOrganization", {
+          organization: { ...data, agreed_to_nda: ndaAgreed, agreed_to_code_of_conduct: conductAgreed },
+        });
         if (!response?.data?.success) {
           const code = response?.data?.code;
           if (code === "PERSON_PROFILE_REQUIRED") {
@@ -853,6 +859,18 @@ export default function OrgEdit() {
               I agree that this platform is values-based and pro-democracy. Organizations promoting Trump/MAGA/right-wing partisan efforts are not permitted. My organization aligns with these principles.
             </span>
           </label>
+          {!orgId && (
+            <>
+              <label className="mt-4 flex items-start gap-3 text-sm">
+                <Checkbox checked={ndaAgreed} onCheckedChange={(v) => setNdaAgreed(v === true)} className="mt-0.5" />
+                <span>I agree to the <a href="/nda" target="_blank" rel="noopener noreferrer" className="underline">Non-Disclosure Agreement (NDA)</a>.</span>
+              </label>
+              <label className="mt-4 flex items-start gap-3 text-sm">
+                <Checkbox checked={conductAgreed} onCheckedChange={(v) => setConductAgreed(v === true)} className="mt-0.5" />
+                <span>I have read and agree to the <a href="/code-of-conduct" target="_blank" rel="noopener noreferrer" className="underline">Code of Conduct</a>.</span>
+              </label>
+            </>
+          )}
         </div>
 
         <Button onClick={handleSave} disabled={saving} className="bg-black text-white hover:bg-black/80 rounded-full px-8">
