@@ -465,6 +465,8 @@ const AuthenticatedApp = () => {
       // employer path through sign-in to a checkout.
       || path === '/pricing'
       || path === '/jobs'
+      // Someone who cannot sign in, or is still waiting, can report a problem.
+      || path === '/submitfeedback'
       // The People directory is members-only, not public. It passes the visitor gate
       // here so an approved member can reach it, and the member gate in Layout sends
       // a visitor to the waitlist and a pending member to PendingApproval.
@@ -562,6 +564,7 @@ const AuthenticatedApp = () => {
           "/" is public: signed-out visitors see the marketing hero page; signed-in members
           see the activity-feed dashboard (the Home component branches on auth status). */}
       <Route path="/" element={<LayoutWrapper currentPageName={mainPageKey}><MainPage /></LayoutWrapper>} />
+      <Route path="/SubmitFeedback" element={<LayoutWrapper currentPageName="SubmitFeedback"><SubmitFeedback /></LayoutWrapper>} />
       <Route path="/jobs" element={<LayoutWrapper currentPageName="Jobs"><Pages.Jobs /></LayoutWrapper>} />
       {/* Employers choose between in-app posting and the long-standing Career Center. */}
       <Route path="/post-a-job" element={<LayoutWrapper currentPageName="Post a Job"><PostAJob /></LayoutWrapper>} />
@@ -1155,11 +1158,6 @@ const AuthenticatedApp = () => {
         <Route path="/AdminCRM" element={
           <LayoutWrapper currentPageName="AdminCRM">
             <AdminOnly><AdminCRM /></AdminOnly>
-          </LayoutWrapper>
-        } />
-        <Route path="/SubmitFeedback" element={
-          <LayoutWrapper currentPageName="SubmitFeedback">
-            <SubmitFeedback />
           </LayoutWrapper>
         } />
         <Route path="/ProjectDashboard" element={
