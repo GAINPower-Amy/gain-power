@@ -1,5 +1,4 @@
-import React, { useState, useMemo, useEffect } from "react";
-import { base44 } from "@/api/base44Client";
+import React, { useState, useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Search, X, Building2, ArrowLeft, Landmark, Scale, Send } from "lucide-react";
 import { Link } from "react-router-dom";
