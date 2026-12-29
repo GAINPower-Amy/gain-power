@@ -6,6 +6,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+import ScreenshotField from "@/components/shared/ScreenshotField";
+import { uploadScreenshot } from "@/lib/screenshot";
 import PageMeta from "../components/shared/PageMeta";
 
 const TYPES = [
@@ -19,8 +21,6 @@ const COPY = {
   suggestion: { title: "What would you like?", titleHint: "Filter jobs by salary", detail: "How would it help you?" },
   general: { title: "What is this about?", titleHint: "A short subject", detail: "Tell us more" },
 };
-
-const MAX_FILE = 10 * 1024 * 1024;
 
 export default function SubmitFeedback() {
   const { state } = useLocation();
@@ -43,14 +43,6 @@ export default function SubmitFeedback() {
   const copy = COPY[form.feedback_type];
   const isBug = form.feedback_type === "bug";
 
-  const pickFile = (e) => {
-    const next = e.target.files?.[0] || null;
-    const ok = !next || (/^image\/(png|jpeg|webp|gif)$/.test(next.type) && next.size <= MAX_FILE);
-    setError(ok ? "" : "Use a PNG, JPG, WebP or GIF under 10 MB.");
-    if (!ok) e.target.value = "";
-    setFile(ok ? next : null);
-  };
-
   const submit = async (e) => {
     e.preventDefault();
     setSaving(true);
@@ -58,9 +50,7 @@ export default function SubmitFeedback() {
     try {
       let screenshot_uri = "";
       if (user && isBug && file) {
-        const upload = await base44.integrations.Core.UploadPrivateFile({ file });
-        screenshot_uri = upload.file_uri;
-        await base44.functions.invoke("registerPrivateUpload", { file_uri: screenshot_uri });
+        screenshot_uri = await uploadScreenshot(file);
       }
       await base44.functions.invoke("submitFeedback", {
         ...form,
@@ -129,11 +119,7 @@ export default function SubmitFeedback() {
               </div>
 
               {user && isBug && (
-                <div>
-                  <Label htmlFor="fb-shot" className="font-semibold">Screenshot (optional)</Label>
-                  <Input id="fb-shot" type="file" accept="image/png,image/jpeg,image/webp,image/gif" onChange={pickFile} className="mt-1 h-11" />
-                  <p className="mt-1 text-sm text-black/70">Only GAIN Power admins can open it.</p>
-                </div>
+                <ScreenshotField id="fb-shot" file={file} onChange={setFile} />
               )}
 
               {!user && (

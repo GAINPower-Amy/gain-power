@@ -1,12 +1,27 @@
 {
-  "generated_at": "2026-12-29T12:33:01.510Z",
+  "generated_at": "2026-12-29T12:36:57.375Z",
   "mode": "changed",
-  "scanned_files": 2,
+  "scanned_files": 5,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 2,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/components/admin/feedback/NewBugForm.jsx",
+      "line": 27,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/components/admin/feedback/NewBugForm.jsx",
+      "line": 34,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    }
+  ]
 }

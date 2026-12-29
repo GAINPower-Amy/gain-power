@@ -5,6 +5,8 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
+import ScreenshotField from "@/components/shared/ScreenshotField";
+import { uploadScreenshot } from "@/lib/screenshot";
 import { PRIORITIES, SITES } from "@/lib/feedbackStatus";
 
 const SELECT = "mt-1 w-full h-11 rounded-lg border border-black/40 bg-white px-3 text-sm";
@@ -12,6 +14,7 @@ const SELECT = "mt-1 w-full h-11 rounded-lg border border-black/40 bg-white px-3
 export default function NewBugForm({ testId, onDone, onCancel }) {
   const { user } = useAuth();
   const [form, setForm] = useState({ title: "", description: "", page_url: "", test_case_id: testId || "", site: "gain_power", priority: "" });
+  const [file, setFile] = useState(null);
   const [saving, setSaving] = useState(false);
   const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
 
@@ -20,9 +23,11 @@ export default function NewBugForm({ testId, onDone, onCancel }) {
     setSaving(true);
     try {
       const { priority, ...rest } = form;
+      const screenshot_uri = file ? await uploadScreenshot(file) : "";
       await base44.entities.SiteFeedback.create({
         ...rest,
         ...(priority ? { priority } : {}),
+        ...(screenshot_uri ? { screenshot_uri } : {}),
         feedback_type: "bug",
         status: "new",
         source: "manual",
@@ -50,6 +55,7 @@ export default function NewBugForm({ testId, onDone, onCancel }) {
         <label htmlFor="nb-detail" className="text-xs font-semibold">What happened, and what should have happened?</label>
         <Textarea id="nb-detail" required maxLength={5000} value={form.description} onChange={set("description")} className="mt-1" />
       </div>
+      <ScreenshotField id="nb-shot" file={file} onChange={setFile} />
       <div className="grid gap-4 sm:grid-cols-2">
         <div>
           <label htmlFor="nb-page" className="text-xs font-semibold">Page</label>
