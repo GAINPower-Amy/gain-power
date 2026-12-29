@@ -12,7 +12,7 @@ import { toast } from "sonner";
 
 export default function AdminOrgs() {
   const [user, setUser] = useState(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const [searchQuery, setSearchQuery] = useState(() => new URLSearchParams(window.location.search).get("q") || "");
   const [statusFilter, setStatusFilter] = useState("all");
   const [crmStatusFilter, setCrmStatusFilter] = useState("all");
   const [sortOrder, setSortOrder] = useState("-created_date");

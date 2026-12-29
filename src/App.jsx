@@ -54,6 +54,7 @@ import AdminPolls from './pages/AdminPolls';
 import Help from './pages/Help';
 import HelpTopic from './pages/HelpTopic';
 import AdminFeedback from './pages/AdminFeedback';
+import AdminToday from './pages/AdminToday';
 import AdminModeration from './pages/AdminModeration';
 import ActivityFeed from './pages/ActivityFeed';
 import SkillMarketplace from './pages/SkillMarketplace';
@@ -767,6 +768,11 @@ const AuthenticatedApp = () => {
         } />
 
         <Route path="/MyTickets" element={<Navigate to="/events" replace />} />
+        <Route path="/AdminToday" element={
+          <LayoutWrapper currentPageName="AdminToday">
+            <AdminOnly><AdminToday /></AdminOnly>
+          </LayoutWrapper>
+        } />
         <Route path="/AdminFeedback" element={
           <LayoutWrapper currentPageName="AdminFeedback">
             <AdminOnly><AdminFeedback /></AdminOnly>

@@ -33,6 +33,7 @@ const SETTINGS_LINKS = [
 ];
 
 const ADMIN_TOP = [
+  { to: "/AdminToday", label: "Today" },
   { to: "/AdminDashboard", label: "Admin Dashboard" },
   { to: "/AdminTasks", label: "Admin Tasks" },
   { to: "/AdminRevenue", label: "Revenue Dashboard" },

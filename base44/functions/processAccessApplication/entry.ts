@@ -10,15 +10,24 @@ Deno.serve(async (req) => {
             return Response.json({ error: 'Forbidden: Admin access required' }, { status: 403 });
         }
 
-        const { applicationId, action } = await req.json();
+        const { applicationId, action } = await req.json().catch(() => ({}));
+        if (!applicationId || !['approve', 'deny'].includes(action)) {
+            return Response.json({ error: 'applicationId and a valid action are required' }, { status: 400 });
+        }
 
-        // Update application status
         const status = action === 'approve' ? 'approved' : 'denied';
-        const application = await base44.asServiceRole.entities.AccessApplication.update(applicationId, { status });
+        const application = await base44.asServiceRole.entities.AccessApplication.get(applicationId).catch(() => null);
+        if (!application) return Response.json({ error: 'Application not found' }, { status: 404 });
+        // Two admins can have the same person open. The second decision must not email them again.
+        if (application.status !== 'pending') {
+            return Response.json({ error: 'Someone already decided on this application. Refresh to see the latest.' }, { status: 409 });
+        }
+
+        const emails = [...new Set([application.email, String(application.email || '').trim().toLowerCase()])].filter(Boolean);
+        const existingMembers = await base44.asServiceRole.entities.MemberProfile.filter({ user_email: { $in: emails } });
 
         // Create MemberProfile when admin approves
         if (action === 'approve') {
-            const existingMembers = await base44.asServiceRole.entities.MemberProfile.filter({ user_email: application.email });
             const profileData = {
                 full_name: application.full_name,
                 phone_number: application.phone_number,
@@ -45,7 +54,13 @@ Deno.serve(async (req) => {
             } else {
                 // A real authenticated User may already have a profile shell. Approval must upgrade it,
                 // not leave the User stuck in pending_approval merely because the profile exists.
-                await base44.asServiceRole.entities.MemberProfile.update(existingMembers[0].id, profileData);
+                // Their own profile wins: the application only fills in what they left blank.
+                const current = existingMembers[0];
+                const blank = (v) => v === undefined || v === null || v === '' || (Array.isArray(v) && v.length === 0);
+                const patch = Object.fromEntries(Object.entries(profileData).filter(([key, value]) => !blank(value) && blank(current[key])));
+                patch.crm_tags = [...new Set([...(current.crm_tags || []), ...profileData.crm_tags])];
+                patch.status = 'approved';
+                await base44.asServiceRole.entities.MemberProfile.update(current.id, patch);
             }
 
             await base44.asServiceRole.entities.Badge.create({
@@ -55,6 +70,19 @@ Deno.serve(async (req) => {
                 description: "Joined GAIN Power network",
                 earned_at: new Date().toISOString()
             });
+        }
+
+        // A denied applicant can also have a profile still waiting. An approved member keeps theirs.
+        if (action === 'deny') {
+            for (const member of existingMembers.filter((m) => m.status === 'pending_approval')) {
+                await base44.asServiceRole.entities.MemberProfile.update(member.id, { status: 'denied' });
+            }
+        }
+
+        // Close this application and any repeats from the same person.
+        const repeats = await base44.asServiceRole.entities.AccessApplication.filter({ email: { $in: emails }, status: 'pending' });
+        for (const id of new Set([application.id, ...repeats.map((a) => a.id)])) {
+            await base44.asServiceRole.entities.AccessApplication.update(id, { status });
         }
 
         // Process referral if approved

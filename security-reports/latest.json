@@ -1,62 +1,237 @@
 {
-  "generated_at": "2026-12-29T04:28:55.811Z",
+  "generated_at": "2026-12-29T04:50:52.956Z",
   "mode": "changed",
-  "scanned_files": 11,
+  "scanned_files": 8,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 6,
-    "MEDIUM": 1,
+    "HIGH": 32,
+    "MEDIUM": 0,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "base44/functions/postToSlack/entry.ts",
-      "line": 14,
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 19,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/postToSlack/entry.ts",
-      "line": 16,
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 27,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "base44/functions/postToSlack/entry.ts",
-      "line": 70,
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 48,
       "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
       "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/components/admin/signups/useSignupRoster.js",
-      "line": 60,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 48,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/Layout.jsx",
-      "line": 180,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 63,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/AdminFeedback.jsx",
-      "line": 66,
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 63,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
-      "severity": "MEDIUM",
-      "file": "src/Layout.jsx",
-      "line": 119,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 66,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 66,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 78,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 78,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 83,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 85,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 85,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 90,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 93,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 97,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 97,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 108,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 108,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 116,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 116,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 128,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 128,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 138,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/processAccessApplication/entry.ts",
+      "line": 138,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMembers.jsx",
+      "line": 46,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMembers.jsx",
+      "line": 63,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMembers.jsx",
+      "line": 81,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMembers.jsx",
+      "line": 89,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminMembers.jsx",
+      "line": 110,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminOrgs.jsx",
+      "line": 52,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminOrgs.jsx",
+      "line": 61,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
     }
   ]
 }
