@@ -353,12 +353,13 @@ const isComingSoonAllowed = (pathname) => {
     || p.startsWith('/embed');
 };
 
-// One-account exception to the coming-soon gate (approved 2026-12-24).
+// Named-account exceptions to the coming-soon gate (approved 2026-12-24).
 // These authenticated App User IDs reach member pages while the gate stays on for
 // everyone else. They are NOT admins: no admin routes, data or records change.
 // To revoke, delete the ID from this set.
 const GATE_EXCEPTION_USER_IDS = new Set([
   '6b2d401b28dc0e4a16d043d7', // Isabelle Gardner (regular member, free plan)
+  '6b1dcfd5af6c861648006bfb', // team@flahertyforcambridge.com: Amy's regular-member test account (added 2026-12-29)
 ]);
 
 // campaignprofessionals.org serves the post-election microsite at its root.
