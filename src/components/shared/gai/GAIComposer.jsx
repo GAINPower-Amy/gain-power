@@ -1,7 +1,13 @@
 import React from "react";
 import { ArrowUp } from "lucide-react";
 
-export default function GAIComposer({ value, onChange, onSend, busy, signedIn, onSignIn }) {
+export default function GAIComposer({ value, onChange, onSend, busy, signedIn, onSignIn, onReport }) {
+  const reportLink = (
+    <button type="button" onClick={onReport} className="mx-auto block min-h-9 px-3 text-xs font-semibold text-[#144fd9] underline">
+      Report a bug on this page
+    </button>
+  );
+
   if (!signedIn) {
     return (
       <div className="relative z-10 px-3 pb-3">
@@ -11,6 +17,7 @@ export default function GAIComposer({ value, onChange, onSend, busy, signedIn, o
           </button>{" "}
           to chat with G'AI
         </p>
+        {reportLink}
       </div>
     );
   }
@@ -23,7 +30,8 @@ export default function GAIComposer({ value, onChange, onSend, busy, signedIn, o
   };
 
   return (
-    <div className="relative z-10 flex items-end gap-2 px-3 pb-3">
+    <div className="relative z-10 px-3 pb-1">
+    <div className="flex items-end gap-2">
       <label className="sr-only" htmlFor="gai-input">
         Message G'AI
       </label>
@@ -46,6 +54,8 @@ export default function GAIComposer({ value, onChange, onSend, busy, signedIn, o
       >
         <ArrowUp className="h-5 w-5" />
       </button>
+    </div>
+    {reportLink}
     </div>
   );
 }

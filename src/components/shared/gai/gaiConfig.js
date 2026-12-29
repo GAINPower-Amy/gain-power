@@ -9,7 +9,8 @@ export function gaiGreeting(firstName) {
 }
 
 // Chips that name a page or an action carry `to` and open that page.
-// Question chips carry `send` and are sent to GAI as a message.
+// Question chips carry `send` and are sent to GAI as a message. `report` opens the
+// bug report form in the chat.
 export const GAI_CHIP_SETS = [
   [
     { label: "Find jobs", to: "/jobs" },
@@ -19,7 +20,7 @@ export const GAI_CHIP_SETS = [
   [
     { label: "My sessions", to: "/MySessions" },
     { label: "Talent in Transition", to: "/talent-in-transition" },
-    { label: "Something is broken", send: "Something on the site is broken and I want to report it." },
+    { label: "Something is broken", report: true },
   ],
   [
     { label: "Edit my profile", to: "/MemberProfileEdit" },
