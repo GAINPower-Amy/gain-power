@@ -12,7 +12,7 @@ const Pick = ({ id, label, value, options, empty, onChange }) => (
   <div>
     <label htmlFor={id} className="text-xs font-semibold">{label}</label>
     <select id={id} value={value || ""} onChange={(e) => onChange(e.target.value)} className={FIELD}>
-      {empty && <option value="">{empty}</option>}
+      {empty && !value && <option value="">{empty}</option>}
       {options.map(([key, text]) => <option key={key} value={key}>{text}</option>)}
     </select>
   </div>
@@ -85,8 +85,8 @@ export default function ReportCard({ report, admins, open, onToggle, onSave }) {
 
           <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
             <Pick id={`s-${report.id}`} label="Status" value={status} options={Object.entries(statuses[status] ? statuses : { [status]: status, ...statuses })} onChange={(v) => onSave({ status: v })} />
-            {isBug && <Pick id={`p-${report.id}`} label="Priority" value={report.priority} empty="Not set" options={Object.entries(PRIORITIES)} onChange={(v) => onSave({ priority: v || null })} />}
-            {isBug && <Pick id={`o-${report.id}`} label="Who is fixing it" value={report.assigned_to} empty="No one yet" options={admins.map((a) => [a.email, a.full_name || a.email])} onChange={(v) => onSave({ assigned_to: v })} />}
+            {isBug && <Pick id={`p-${report.id}`} label="Priority" value={report.priority} empty="Not set" options={Object.entries(PRIORITIES)} onChange={(v) => onSave({ priority: v })} />}
+            {isBug && <Pick id={`o-${report.id}`} label="Who is fixing it" value={report.assigned_to} empty="No one yet" options={[...admins.map((a) => [a.email, a.full_name || a.email]), ...(report.assigned_to && !owner ? [[report.assigned_to, report.assigned_to]] : [])]} onChange={(v) => onSave({ assigned_to: v })} />}
             <Pick id={`w-${report.id}`} label="Site" value={report.site || "gain_power"} options={Object.entries(SITES)} onChange={(v) => onSave({ site: v })} />
           </div>
 
