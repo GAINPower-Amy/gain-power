@@ -86,7 +86,7 @@ export default function useSignupRoster() {
         stamp(entry, app.created_date);
       });
 
-      asArray(inquiries).forEach((item) => {
+      asArray(inquiries).filter((item) => item.feedback_type !== "bug").forEach((item) => {
         const entry = entryFor(item.user_email, item.user_name);
         if (!entry) return;
         entry.inquiries += 1;

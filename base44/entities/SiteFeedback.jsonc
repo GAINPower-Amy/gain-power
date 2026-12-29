@@ -65,12 +65,17 @@
       "type": "string",
       "enum": [
         "new",
+        "confirmed",
+        "fixing",
+        "retest",
+        "closed",
         "reviewed",
         "planned",
         "implemented",
         "declined"
       ],
-      "default": "new"
+      "default": "new",
+      "description": "Bugs move new, confirmed, fixing, retest, closed. Suggestions and comments use new, reviewed, planned, implemented, declined."
     },
     "admin_notes": {
       "type": "string"
@@ -92,6 +97,80 @@
     "member_profile_slug": {
       "type": "string",
       "description": "MemberProfile slug for a one-click link from the admin review queue to the submitter's public profile."
+    },
+    "site": {
+      "type": "string",
+      "enum": [
+        "gain_power",
+        "gainiverse_crm",
+        "democracy_university",
+        "rootscamp",
+        "gainsite",
+        "other"
+      ],
+      "default": "gain_power",
+      "description": "Which GAINiverse site the report is about"
+    },
+    "priority": {
+      "type": "string",
+      "enum": [
+        "P0",
+        "P1",
+        "P2",
+        "P3"
+      ],
+      "description": "P0 security or data, P1 core function broken, P2 major usability problem, P3 improvement. Set by admins.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "assigned_to": {
+      "type": "string",
+      "description": "Email of the admin who owns the fix",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "test_case_id": {
+      "type": "string",
+      "maxLength": 40,
+      "description": "Number of the launch test that failed, if any",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "screenshot_uri": {
+      "type": "string",
+      "description": "Private file URI. Opened by admins through getFeedbackScreenshot."
+    },
+    "device_info": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Browser and screen size sent with the report"
+    },
+    "reporter_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "True when the reporter was signed in. Otherwise the email is self-reported.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [

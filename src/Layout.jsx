@@ -104,7 +104,9 @@ export default function Layout({ children, currentPageName }) {
     "GetInvolved", "ProgramEvents", "SubmitSpotlight", "ProgramMPX", "SubmitStoryIdea",
     // Legal pages must be readable without an account (SMS carriers and visitors check them).
     "PrivacyPolicy", "TermsOfService", "CookiePolicy", "RecommendationGuidelines",
-    "CodeOfConduct", "NDA"
+    "CodeOfConduct", "NDA",
+    // Someone who cannot sign in still needs a way to say so.
+    "SubmitFeedback"
   ];
 
   useEffect(() => {
@@ -481,7 +483,7 @@ export default function Layout({ children, currentPageName }) {
                 <Link to="/post-a-job" className="block text-sm text-white/50 hover:text-white">Post a Job</Link>
                 <Link to="/democracymarket" className="block text-sm text-white/50 hover:text-white">Democracy Market</Link>
                 <Link to="/people" className="block text-sm text-white/50 hover:text-white">Networking Guide</Link>
-                <Link to="/SubmitFeedback" className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
+                <Link to="/SubmitFeedback" state={{ from: window.location.pathname, type: "bug" }} className="block text-sm text-[#bffa30] hover:text-white mt-2">Report a Bug / Feedback</Link>
               </div>
             </div>
             <div>

@@ -262,7 +262,9 @@ const PUBLIC_PATHS = new Set([
   '/honorary-council',
   '/standard-solicitations', '/employer-services', '/programmpx',
   '/code-of-conduct', '/nda', '/getinvolved', '/shareyourstory', '/submit-story-idea',
-  '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword'
+  '/forgot-password', '/reset-password', '/forgotpassword', '/resetpassword',
+  // Someone who cannot sign in still needs a way to say so.
+  '/submitfeedback'
 ]);
 
 // Employer path: a signed-out employer picks a plan or "Post in GAIN Power", signs up

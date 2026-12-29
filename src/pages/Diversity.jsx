@@ -188,7 +188,7 @@ export default function Diversity() {
             <div className="space-y-4 text-black/70 leading-relaxed text-base md:text-lg">
               <p>GAIN Power is an equal opportunity employer. We do not discriminate against employees, applicants, contractors, vendors, partners, or community members on the basis of race, color, religion, national origin, ancestry, sex, gender identity or expression, sexual orientation, age, disability, veteran status, marital status, pregnancy, genetic information, or any other characteristic protected by federal, state, or local law.</p>
               <p>We are committed to providing equal access to employment, volunteer opportunities, contracts, mentorship, programs, and services. We actively work to build a workforce, membership, and supplier base that reflects the diversity of the communities our democracy serves, and to ensure that people historically excluded from political and civic professional life have real pathways to participate and lead.</p>
-              <p className="font-bold text-black">If you believe you have been discriminated against or denied equal access, please <Link to="/SubmitFeedback" className="text-[#144fd9] underline underline-offset-4">let us know</Link> or <Link to="/contact" className="text-[#144fd9] underline underline-offset-4">contact us</Link>.</p>
+              <p className="font-bold text-black">If you believe you have been discriminated against or denied equal access, please <Link to="/SubmitFeedback" state={{ from: "/diversity", type: "general" }} className="text-[#144fd9] underline underline-offset-4">let us know</Link> or <Link to="/contact" className="text-[#144fd9] underline underline-offset-4">contact us</Link>.</p>
             </div>
           </div>
         </div>
@@ -200,7 +200,7 @@ export default function Diversity() {
           <h2 className="text-3xl md:text-5xl font-black uppercase tracking-tight mb-6 max-w-4xl">A Statement Is Not the Finish Line.</h2>
           <p className="text-black/70 leading-relaxed max-w-4xl mb-8">We will keep asking who is participating, who is missing, where barriers remain, whose expertise is recognized, and whether the systems we build are actually expanding opportunity. We welcome feedback when our actions fall short of our values.</p>
           <div className="flex flex-wrap gap-4">
-            <Link to="/SubmitFeedback" className="bg-black text-white rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-black/80">Share Feedback</Link>
+            <Link to="/SubmitFeedback" state={{ from: "/diversity", type: "general" }} className="bg-black text-white rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-black/80">Share Feedback</Link>
             <Link to="/contact" className="bg-white text-black border-2 border-black rounded-full px-6 py-3 font-bold uppercase tracking-wider text-xs hover:bg-[#bffa30]">Contact GAIN Power</Link>
           </div>
         </div>

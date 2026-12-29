@@ -91,7 +91,7 @@ const ADMIN_GROUPS = [
       { to: "/AdminSpamLog", label: "Spam Log" },
       { to: "/AdminHubSync", label: "Hub Sync" },
       { to: "/AdminShareImages", label: "Share Images" },
-      { to: "/AdminFeedback", label: "Feedback & Reports" },
+      { to: "/AdminFeedback", label: "Bug Tracker & Feedback" },
       { to: "/AdminModeration", label: "Moderation Queue" },
     ],
   },

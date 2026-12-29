@@ -1,172 +1,138 @@
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { base44 } from "@/api/base44Client";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
-import { Star, MessageSquarePlus, CheckCircle2, Clock, Lightbulb, XCircle } from "lucide-react";
-import { Badge } from "@/components/ui/badge";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { toast } from "sonner";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import NewBugForm from "@/components/admin/feedback/NewBugForm";
+import ReportCard from "@/components/admin/feedback/ReportCard";
+import { BUG_STATUS, COMMENT_STATUS, SITES } from "@/lib/feedbackStatus";
 
-const STATUS_CONFIG = {
-  new: { label: "New", color: "bg-blue-50 text-blue-700", icon: Clock },
-  reviewed: { label: "Reviewed", color: "bg-yellow-50 text-yellow-700", icon: CheckCircle2 },
-  planned: { label: "Planned", color: "bg-purple-50 text-purple-700", icon: Lightbulb },
-  implemented: { label: "Implemented", color: "bg-green-50 text-green-700", icon: CheckCircle2 },
-  declined: { label: "Declined", color: "bg-red-50 text-red-600", icon: XCircle },
-};
+const KEY = ["site-feedback"];
+const isDone = (r) => ["closed", "implemented", "declined"].includes(r.status);
 
-function StarDisplay({ rating }) {
-  return (
-    <div className="flex gap-0.5">
-      {[1,2,3,4,5].map((n) => (
-        <Star key={n} className={`w-3.5 h-3.5 ${n <= rating ? "fill-[#bffa30] text-[#bffa30]" : "text-black/10"}`} />
-      ))}
-    </div>
-  );
-}
+const Pill = ({ on, onClick, children }) => (
+  <button type="button" aria-pressed={on} onClick={onClick} className={`min-h-[44px] px-4 rounded-full border border-black text-sm font-medium ${on ? "bg-black text-white" : "bg-white text-black hover:bg-black/5"}`}>
+    {children}
+  </button>
+);
 
 export default function AdminFeedback() {
   const qc = useQueryClient();
-  const [filter, setFilter] = useState("all");
+  const [params] = useSearchParams();
+  const testId = params.get("test") || "";
+  const [view, setView] = useState("");
+  const [filter, setFilter] = useState("open");
+  const [site, setSite] = useState("");
+  const [search, setSearch] = useState("");
+  const [adding, setAdding] = useState(Boolean(testId));
+  const [openId, setOpenId] = useState(params.get("id") || "");
 
-  const { data: feedback = [], isLoading } = useQuery({
-    queryKey: ["site-feedback"],
-    queryFn: () => base44.entities.SiteFeedback.list("-created_date", 200),
+  const { data: reports = [], isLoading, isError } = useQuery({
+    queryKey: KEY,
+    queryFn: () => base44.entities.SiteFeedback.list("-created_date", 500),
+  });
+  const { data: admins = [] } = useQuery({
+    queryKey: ["feedback-admins"],
+    queryFn: () => base44.entities.User.filter({ role: "admin" }, "full_name", 100),
   });
 
-  const handleStatusChange = async (id, status) => {
-    await base44.entities.SiteFeedback.update(id, { status });
-    qc.invalidateQueries({ queryKey: ["site-feedback"] });
-    toast.success("Status updated");
-  };
-
-  const filtered = filter === "all" ? feedback : feedback.filter((f) => f.status === filter);
-
-  const avgRating = feedback.filter((f) => f.overall_rating).reduce((sum, f, _, arr) =>
-    sum + f.overall_rating / arr.length, 0
-  ).toFixed(1);
-
-  const counts = Object.fromEntries(
-    Object.keys(STATUS_CONFIG).map((s) => [s, feedback.filter((f) => f.status === s).length])
+  // A link from an alert opens the list its report is in, even if it is closed.
+  const linked = reports.find((r) => r.id === params.get("id"));
+  const current = view || (linked && linked.feedback_type !== "bug" ? "comments" : "bugs");
+  const statuses = current === "bugs" ? BUG_STATUS : COMMENT_STATUS;
+  const inView = useMemo(
+    () => reports.filter((r) => (r.feedback_type === "bug") === (current === "bugs")),
+    [reports, current],
   );
 
+  const term = search.trim().toLowerCase();
+  const shown = inView
+    .filter((r) => r.id === linked?.id || (
+      (filter === "all" || (filter === "open" ? !isDone(r) : (r.status || "new") === filter))
+      && (!site || (r.site || "gain_power") === site)
+      && (!term || [r.title, r.description, r.improve, r.liked, r.page_url, r.user_email, r.user_name, r.test_case_id].join(" ").toLowerCase().includes(term))
+    ))
+    // Reports nobody has ranked yet come first, then P0 to P3. Newest first within each.
+    .sort((a, b) => (current === "bugs" ? (a.priority || "").localeCompare(b.priority || "") : 0) || b.created_date.localeCompare(a.created_date));
+
+  const count = (test) => inView.filter(test).length;
+  const openBugs = reports.filter((r) => r.feedback_type === "bug" && !isDone(r)).length;
+  const openComments = reports.filter((r) => r.feedback_type !== "bug" && !isDone(r)).length;
+
+  const save = async (id, patch) => {
+    try {
+      await base44.entities.SiteFeedback.update(id, patch);
+      await qc.invalidateQueries({ queryKey: KEY });
+      toast.success("Saved");
+    } catch (error) {
+      toast.error(error?.message || "Could not save");
+    }
+  };
+
+  const show = (next) => { setView(next); setFilter("open"); };
+
   return (
-    <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
-      <div className="flex items-center gap-3 mb-8">
-        <div className="w-10 h-10 bg-[#bffa30] rounded-xl flex items-center justify-center">
-          <MessageSquarePlus className="w-5 h-5 text-black" />
+    <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
+      <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+        <h1 className="font-display text-4xl uppercase leading-tight">Bug tracker</h1>
+        {!adding && <Button type="button" onClick={() => setAdding(true)} className="rounded-full h-11 px-6 bg-[#12ccf7] text-black hover:bg-[#12ccf7]/80 font-semibold">Add a bug</Button>}
+      </div>
+
+      {adding && (
+        <NewBugForm
+          testId={testId}
+          onCancel={() => setAdding(false)}
+          onDone={() => { setAdding(false); show("bugs"); qc.invalidateQueries({ queryKey: KEY }); }}
+        />
+      )}
+
+      <div className="flex gap-6 border-b border-black/15 mb-6">
+        {[["bugs", `Bugs (${openBugs} open)`], ["comments", `Suggestions and comments (${openComments} open)`]].map(([key, label]) => (
+          <button key={key} type="button" aria-pressed={current === key} onClick={() => show(key)} className={`min-h-[44px] pb-2 text-left font-semibold border-b-4 ${current === key ? "border-[#12ccf7]" : "border-transparent text-black/70"}`}>{label}</button>
+        ))}
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-[1fr_220px] mb-4">
+        <div>
+          <label htmlFor="fb-search" className="text-xs font-semibold">Search</label>
+          <Input id="fb-search" type="search" value={search} onChange={(e) => setSearch(e.target.value)} className="mt-1 h-11" />
         </div>
         <div>
-          <h1 className="text-2xl font-bold">Site Feedback</h1>
-          <p className="text-sm text-black/40">What members are saying and requesting</p>
+          <label htmlFor="fb-site" className="text-xs font-semibold">Site</label>
+          <select id="fb-site" value={site} onChange={(e) => setSite(e.target.value)} className="mt-1 w-full h-11 rounded-lg border border-black/40 bg-white px-3 text-sm">
+            <option value="">All sites</option>
+            {Object.entries(SITES).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
+          </select>
         </div>
       </div>
 
-      {/* Stats */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
-        <div className="border border-black/8 rounded-2xl p-4 text-center">
-          <p className="text-2xl font-bold">{feedback.length}</p>
-          <p className="text-xs text-black/40 mt-1">Total Responses</p>
-        </div>
-        <div className="border border-black/8 rounded-2xl p-4 text-center">
-          <p className="text-2xl font-bold text-[#bffa30] drop-shadow-sm" style={{textShadow:"0 0 0 black", WebkitTextStroke:"1px black"}}>{avgRating}</p>
-          <p className="text-xs text-black/40 mt-1">Avg Rating</p>
-        </div>
-        <div className="border border-black/8 rounded-2xl p-4 text-center">
-          <p className="text-2xl font-bold text-blue-600">{counts.new || 0}</p>
-          <p className="text-xs text-black/40 mt-1">Needs Review</p>
-        </div>
-        <div className="border border-black/8 rounded-2xl p-4 text-center">
-          <p className="text-2xl font-bold text-purple-600">{counts.planned || 0}</p>
-          <p className="text-xs text-black/40 mt-1">In Planning</p>
-        </div>
+      <div role="group" aria-label="Status" className="flex flex-wrap gap-2 mb-6">
+        <Pill on={filter === "open"} onClick={() => setFilter("open")}>All open</Pill>
+        {Object.entries(statuses).map(([key, label]) => (
+          <Pill key={key} on={filter === key} onClick={() => setFilter(key)}>{label} ({count((r) => (r.status || "new") === key)})</Pill>
+        ))}
+        <Pill on={filter === "all"} onClick={() => setFilter("all")}>Everything</Pill>
       </div>
 
-      {/* Filter */}
-      <div className="flex items-center gap-3 mb-5">
-        <div className="flex gap-2 flex-wrap">
-          {[["all", "All"], ...Object.entries(STATUS_CONFIG).map(([k, v]) => [k, v.label])].map(([val, label]) => (
-            <button
-              key={val}
-              onClick={() => setFilter(val)}
-              className={`px-3 py-1.5 rounded-full text-xs font-medium border transition-all ${
-                filter === val ? "bg-black text-white border-black" : "border-black/15 text-black/50 hover:border-black/30"
-              }`}
-            >
-              {label} {val !== "all" && counts[val] > 0 && `(${counts[val]})`}
-            </button>
-          ))}
-        </div>
-      </div>
-
-      {isLoading ? (
-        <div className="space-y-3">
-          {[1,2,3].map(i => <div key={i} className="h-28 rounded-2xl border border-black/8 animate-pulse bg-black/[0.02]" />)}
-        </div>
-      ) : filtered.length === 0 ? (
-        <div className="text-center py-20 text-black/30">No feedback yet.</div>
-      ) : (
-        <div className="space-y-3">
-          {filtered.map((item) => {
-            const StatusIcon = STATUS_CONFIG[item.status]?.icon || Clock;
-            return (
-              <div key={item.id} className="border border-black/8 rounded-2xl p-5">
-                <div className="flex items-start justify-between gap-4 mb-3">
-                  <div>
-                    <p className="text-sm font-semibold">{item.user_name || item.user_email}</p>
-                    <p className="text-xs text-black/40">{item.user_email} · {new Date(item.created_date).toLocaleDateString()}</p>
-                    {item.overall_rating && <div className="mt-1"><StarDisplay rating={item.overall_rating} /></div>}
-                    {item.feedback_type && (
-                      <Badge className={`mt-2 ${item.feedback_type === 'bug' ? 'bg-red-50 text-red-700' : item.feedback_type === 'suggestion' ? 'bg-amber-50 text-amber-700' : 'bg-blue-50 text-blue-700'}`} variant="outline">
-                        {item.feedback_type.toUpperCase()}
-                      </Badge>
-                    )}
-                  </div>
-                  <Select value={item.status || "new"} onValueChange={(v) => handleStatusChange(item.id, v)}>
-                    <SelectTrigger className="w-36 h-8 text-xs rounded-full border-black/15">
-                      <SelectValue />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {Object.entries(STATUS_CONFIG).map(([val, cfg]) => (
-                        <SelectItem key={val} value={val}>{cfg.label}</SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                </div>
-                {item.title && (
-                  <div className="mb-3">
-                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Title</p>
-                    <p className="text-sm font-semibold text-black">{item.title}</p>
-                  </div>
-                )}
-                {item.description && (
-                  <div className="mb-3">
-                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Details</p>
-                    <p className="text-sm text-black/70 whitespace-pre-line">{item.description}</p>
-                  </div>
-                )}
-                {item.page_url && (
-                  <div className="mb-3">
-                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">Page URL</p>
-                    <a href={item.page_url} target="_blank" className="text-sm text-[#144fd9] hover:underline break-all">{item.page_url}</a>
-                  </div>
-                )}
-                {item.liked && (
-                  <div className="mb-2">
-                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">👍 Liked</p>
-                    <p className="text-sm text-black/70">{item.liked}</p>
-                  </div>
-                )}
-                {item.improve && (
-                  <div>
-                    <p className="text-[10px] font-semibold text-black/40 uppercase tracking-wider mb-1">💡 Would Change / Add</p>
-                    <p className="text-sm text-black/70">{item.improve}</p>
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
+      {isLoading && <p className="py-10 text-black/70">Loading...</p>}
+      {isError && <p role="alert" className="py-10">Reports could not load. Refresh to try again.</p>}
+      {!isLoading && !isError && !shown.length && (
+        <p className="py-10 text-black/70">{inView.length ? "Nothing matches these filters." : current === "bugs" ? "No bugs reported yet." : "No suggestions or comments yet."}</p>
       )}
+      <div className="space-y-3">
+        {shown.map((report) => (
+          <ReportCard
+            key={report.id}
+            report={report}
+            admins={admins}
+            open={openId === report.id}
+            onToggle={() => setOpenId(openId === report.id ? "" : report.id)}
+            onSave={(patch) => save(report.id, patch)}
+          />
+        ))}
+      </div>
     </div>
   );
 }

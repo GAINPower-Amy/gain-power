@@ -1,32 +1,60 @@
 {
-  "generated_at": "2026-12-29T04:15:18.549Z",
+  "generated_at": "2026-12-29T04:28:55.811Z",
   "mode": "changed",
-  "scanned_files": 4,
+  "scanned_files": 11,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 2,
+    "HIGH": 6,
     "MEDIUM": 1,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "src/Layout.jsx",
-      "line": 178,
+      "file": "base44/functions/postToSlack/entry.ts",
+      "line": 14,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/postToSlack/entry.ts",
+      "line": 16,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "base44/functions/postToSlack/entry.ts",
+      "line": 70,
+      "message": "Service-role usage requires explicit trust/auth verification, canonical reload, authorization, and allowlisted writes.",
+      "rule": "SERVICE_ROLE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/components/admin/signups/useSignupRoster.js",
+      "line": 60,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
     },
     {
       "severity": "HIGH",
-      "file": "src/pages/OrgEdit.jsx",
-      "line": 266,
+      "file": "src/Layout.jsx",
+      "line": 180,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminFeedback.jsx",
+      "line": 66,
       "message": "Update operation: verify ownership/org authorization and protected fields.",
       "rule": "UPDATE_REVIEW"
     },
     {
       "severity": "MEDIUM",
       "file": "src/Layout.jsx",
-      "line": 117,
+      "line": 119,
       "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
       "rule": "REDIRECT_REVIEW"
     }

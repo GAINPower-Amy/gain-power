@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 
+import { alertAdmins } from '../../shared/adminAlert.ts';
 import { requireAdminAutomation } from '../../shared/automationAuth.ts';
 Deno.serve(async (req) => {
   try {
@@ -69,63 +70,16 @@ Deno.serve(async (req) => {
       const feedback = feedbackId ? await base44.asServiceRole.entities.SiteFeedback.get(feedbackId).catch(() => null) : null;
       if (!feedback) return Response.json({ success: true, skipped: true, reason: 'feedback not found' });
 
-      // Find the org associated with this feedback (feedback creator's email -> their org membership)
-      const memberships = await base44.asServiceRole.entities.OrgMembership.filter({
-        user_email: feedback.user_email,
+      // Reports go to platform admins only, never to the reporter's own organization.
+      // Comments can hold sensitive accounts (the Diversity page sends people here),
+      // so the alert names bugs only and leaves every other report to be read in the queue.
+      const isBug = feedback.feedback_type === 'bug';
+      await alertAdmins(base44, {
+        kind: isBug ? 'bug_report' : 'site_feedback',
+        title: isBug ? `Bug reported: ${String(feedback.title || 'Untitled').slice(0, 150)}` : 'New feedback to read',
+        path: `/AdminFeedback?id=${feedback.id}`,
+        external_id: `feedback:${feedback.id}`,
       });
-
-      for (const membership of memberships) {
-        const slackWorkspaces = await base44.asServiceRole.entities.SlackWorkspace.filter({
-          org_id: membership.org_id,
-          workspace_type: "community",
-          is_active: true,
-        });
-
-        if (!slackWorkspaces.length || !slackWorkspaces[0].feedback_channel_name) continue;
-
-        const slack = slackWorkspaces[0];
-        const ratingStars = '⭐'.repeat(feedback.overall_rating || 0);
-
-        const message = {
-          channel: slack.feedback_channel_name,
-          text: `New feedback from ${feedback.user_name}`,
-          blocks: [
-            {
-              type: 'section',
-              text: {
-                type: 'mrkdwn',
-                text: `*Feedback* ${ratingStars}\n*Category:* ${feedback.category || 'general'}\n*From:* ${feedback.user_name}`,
-              },
-            },
-            {
-              type: 'section',
-              text: {
-                type: 'mrkdwn',
-                text: `_${feedback.liked || feedback.improve || 'No additional details'}_`,
-              },
-            },
-            {
-              type: 'actions',
-              elements: [
-                {
-                  type: 'button',
-                  text: { type: 'plain_text', text: 'View Feedback' },
-                  url: `https://gainpower.org/AdminFeedback`,
-                },
-              ],
-            },
-          ],
-        };
-
-        await fetch('https://slack.com/api/chat.postMessage', {
-          method: 'POST',
-          headers: {
-            'Authorization': `Bearer ${slack.bot_token}`,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify(message),
-        });
-      }
 
       return Response.json({ success: true });
     }
