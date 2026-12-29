@@ -482,7 +482,8 @@ const AuthenticatedApp = () => {
         );
       }
       const isAdmin = isAuthenticated && user?.role === 'admin';
-      const hasGateException = isAuthenticated && !!user?.id && GATE_EXCEPTION_USER_IDS.has(user.id);
+      // early_access is set per account by an admin, so a new tester needs no code change.
+      const hasGateException = isAuthenticated && !!user?.id && (user.early_access === true || GATE_EXCEPTION_USER_IDS.has(user.id));
       const canBypassGate = isAdmin || hasGateException;
       const landing = isMicrositeHost() ? MICROSITE_HOME : '/waitlist';
       if (isMicrositeHost() && !isAdmin && path !== '/waitlist') {

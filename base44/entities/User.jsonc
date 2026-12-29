@@ -83,6 +83,18 @@
           }
         }
       }
+    },
+    "early_access": {
+      "type": "boolean",
+      "default": false,
+      "description": "Lets this account past the pre-launch waitlist, for testers. Gives no admin access and does not approve a pending member.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
