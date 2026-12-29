@@ -20,7 +20,7 @@ export default function AdminToday() {
   const [message, setMessage] = useState("");
 
   // Open on the first queue that has something in it.
-  const active = queues.find((q) => q.key === picked) || queues.find((q) => q.query.data?.length) || queues[0];
+  const active = queues.find((q) => q.key === picked) || queues.find((q) => q.query.isLoading || q.query.data?.length) || queues[0];
   const items = active.query.data || [];
   const at = items.length ? position % items.length : 0;
   const item = items[at];
