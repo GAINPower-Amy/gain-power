@@ -61,7 +61,7 @@ export default async function (req) {
       const role = [p.current_title, p.current_employer].filter(Boolean).join(' at ');
       if (mode === 'name') {
         viewers.push({ mode, name: p.full_name || 'GAIN Power member', headline: role || null, headshot: p.headshot || null,
-          profile_path: p.slug ? `/members/${p.slug}` : `/MemberProfileView?id=${p.id}`, verified: !!p.is_verified,
+          profile_path: `/profile/${p.slug || p.id}`, verified: !!p.is_verified,
           last_viewed_at: v.last_viewed_at, days: v.days });
       } else if (mode === 'limited') {
         viewers.push({ mode, name: null, headline: role || 'A GAIN Power member', last_viewed_at: v.last_viewed_at, days: v.days });
