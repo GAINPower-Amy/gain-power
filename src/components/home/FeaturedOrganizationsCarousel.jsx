@@ -28,8 +28,9 @@ export default function FeaturedOrganizationsCarousel() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 mt-20">
       <div className="flex items-end justify-between mb-8 border-b-2 border-black pb-4">
         <div>
-          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Trusted Partners</p>
-          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">Featured Organizations</h2>
+          <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/50 mb-1">Partners</p>
+          <h2 className="text-3xl md:text-4xl font-black uppercase tracking-tight">GAIN Power Partners</h2>
+          <p className="text-xs text-black/60 mt-1">Organizations that support GAIN Power through partnership. Not an endorsement.</p>
         </div>
         <Link
           to="/democracydirectory"
