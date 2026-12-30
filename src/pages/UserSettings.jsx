@@ -7,6 +7,7 @@ import { Switch } from "@/components/ui/switch";
 import { toast } from "sonner";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { CheckCircle2, Clock, Mail } from "lucide-react";
+import ProfilePrivacyVerificationCard from "@/components/account/ProfilePrivacyVerificationCard";
 
 const normalize = (value) => String(value || "").trim().toLowerCase();
 
@@ -122,5 +123,6 @@ export default function UserSettings() {
       </Card>
       <div className="flex justify-end"><Button type="submit" disabled={saving}>{saving ? "Saving..." : "Save Settings"}</Button></div>
     </form>
+    <div className="mt-6"><ProfilePrivacyVerificationCard email={user?.email} /></div>
   </div>;
 }
