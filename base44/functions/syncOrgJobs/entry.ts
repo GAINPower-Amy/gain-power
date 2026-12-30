@@ -3,10 +3,11 @@ import * as cheerio from 'npm:cheerio';
 import { assertPublicUrlResolvable } from '../../shared/security.ts';
 import { filterOwnMemberships } from '../../shared/orgAccess.ts';
 
-const PAID_PLANS = ['small', 'medium', 'large', 'organization_member', 'talent_partner', 'leadership_partner', 'leadership_circle', 'infrastructure_partner'];
-
+// Careers Page Sync follows the org's plan features (shared/membershipTiers.ts),
+// not a hard-coded plan list, so every tier that includes it gets it.
 function hasActiveSync(org) {
-  if (!PAID_PLANS.includes(org.membership_plan) || !org.spider_included) return false;
+  const hasModule = Array.isArray(org.modules) && org.modules.includes('careers_page_sync');
+  if ((!hasModule && org.membership_plan !== 'large') || !org.spider_included) return false;
   if (!org.careers_sync_expires_at) return ['large'].includes(org.membership_plan);
   return new Date(org.careers_sync_expires_at).getTime() > Date.now();
 }
