@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import MemberCover from "@/components/members/MemberCover";
 import ConnectionButton from "@/components/members/ConnectionButton";
 import ShareButton from "@/components/shared/ShareButton";
+import VerifiedBadge from "@/components/members/VerifiedBadge";
 
 // Shared button shape so every action in the hero reads at the same weight.
 const ACTION =
@@ -107,6 +108,7 @@ export default function ProfileHero({
           <div className="min-w-0 flex-1 sm:pb-1">
             <h1 className="flex flex-wrap items-baseline gap-2 text-2xl font-bold leading-tight text-slate-900 sm:text-3xl">
               {profile.full_name}
+              {profile.is_verified && <VerifiedBadge className="self-center" />}
               {profile.pronouns && (
                 <span className="text-base font-normal text-slate-600 sm:text-lg">({profile.pronouns})</span>
               )}
