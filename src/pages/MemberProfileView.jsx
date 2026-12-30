@@ -22,6 +22,7 @@ import ProfileExperience from "@/components/members/profile/ProfileExperience";
 import ProfileSkills from "@/components/members/profile/ProfileSkills";
 import ProfileExchange from "@/components/members/profile/ProfileExchange";
 import ProfileSidebar from "@/components/members/profile/ProfileSidebar";
+import ProfileViewersCard from "@/components/members/ProfileViewersCard";
 
 export default function MemberProfileView() {
   const navigate = useNavigate();
@@ -102,6 +103,13 @@ export default function MemberProfileView() {
     },
     enabled: (!!slug && !isEmailSlug) || !!profileId,
   });
+
+  // Record a profile view for "who viewed your profile". The server skips
+  // self-views, admins and unapproved accounts, and keeps one per day.
+  useEffect(() => {
+    if (!profile?.id || !user?.email || user.email === profile.user_email) return;
+    base44.functions.invoke("recordProfileView", { profile_id: profile.id }).catch(() => {});
+  }, [profile?.id, user?.email]);
 
   const { data: connections = [] } = useQuery({
     queryKey: ["connection-accepted", user?.email, profile?.user_email],
@@ -363,6 +371,7 @@ export default function MemberProfileView() {
 
           {/* Rail — links and recognition */}
           <aside aria-label="Links and badges" className="space-y-4 sm:space-y-5">
+            {isOwnProfile && <ProfileViewersCard />}
             <ProfileSidebar profile={profile} badges={badges} />
           </aside>
         </div>
