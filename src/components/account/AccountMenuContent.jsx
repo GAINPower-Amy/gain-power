@@ -47,6 +47,7 @@ const ADMIN_GROUPS = [
       { to: "/AdminCRM", label: "Unified CRM (New)", highlight: "text-[#144fd9] font-bold bg-blue-50" },
       { to: "/AdminOrgEnricher", label: "AI Org Builder", highlight: "text-purple-600 font-bold bg-purple-50" },
       { to: "/AdminMembers", label: "Member CRM" },
+      { to: "/AdminVerifications", label: "Verification Requests" },
       { to: "/AdminOrgs", label: "Org CRM" },
       { to: "/AdminTaxonomyReview", label: "Taxonomy Review" },
       { to: "/AdminOrgStatus", label: "Org Status Dashboard" },

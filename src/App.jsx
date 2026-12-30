@@ -157,6 +157,8 @@ import AdminEcosystemGaps from './pages/AdminEcosystemGaps';
 import AdminProfileCompleteness from './pages/AdminProfileCompleteness';
 import AdminHomepage from './pages/AdminHomepage';
 import UserSettings from './pages/UserSettings';
+import ProfileViewers from './pages/ProfileViewers';
+import AdminVerifications from './pages/AdminVerifications';
 import MyCredits from './pages/MyCredits';
 import CandidateProfile from './pages/CandidateProfile';
 import OfficeHours from './pages/OfficeHours';
@@ -1163,6 +1165,16 @@ const AuthenticatedApp = () => {
         <Route path="/ProjectDashboard" element={
           <LayoutWrapper currentPageName="ProjectDashboard">
             <ProjectDashboard />
+          </LayoutWrapper>
+        } />
+        <Route path="/ProfileViewers" element={
+          <LayoutWrapper currentPageName="ProfileViewers">
+            <ProfileViewers />
+          </LayoutWrapper>
+        } />
+        <Route path="/AdminVerifications" element={
+          <LayoutWrapper currentPageName="AdminVerifications">
+            <AdminOnly><AdminVerifications /></AdminOnly>
           </LayoutWrapper>
         } />
         <Route path="/UserSettings" element={
