@@ -1,0 +1,53 @@
+{
+  "name": "ProfileView",
+  "type": "object",
+  "properties": {
+    "viewed_profile_id": {
+      "type": "string",
+      "description": "MemberProfile id that was viewed"
+    },
+    "viewed_email": {
+      "type": "string"
+    },
+    "viewer_profile_id": {
+      "type": "string"
+    },
+    "viewer_email": {
+      "type": "string"
+    },
+    "viewer_user_id": {
+      "type": "string"
+    },
+    "view_day": {
+      "type": "string",
+      "description": "YYYY-MM-DD (UTC); one record per viewer per profile per day"
+    },
+    "viewed_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "viewed_profile_id",
+    "viewer_user_id",
+    "view_day"
+  ],
+  "rls": {
+    "create": false,
+    "read": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "update": {
+      "user_condition": {
+        "role": "admin"
+      }
+    },
+    "delete": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

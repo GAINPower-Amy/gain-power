@@ -1313,6 +1313,152 @@
           ]
         }
       }
+    },
+    "profile_view_privacy": {
+      "type": "string",
+      "enum": [
+        "name",
+        "limited",
+        "private"
+      ],
+      "default": "limited",
+      "description": "How this member appears in other members' 'who viewed your profile' lists. name = name and headline; limited = role and organization only; private = anonymous (and they cannot see their own viewers' names).",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        }
+      }
+    },
+    "is_verified": {
+      "type": "boolean",
+      "default": false,
+      "description": "Public Verified Professional badge. Set only by an admin after reviewing a verification request.",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verified_at": {
+      "type": "string",
+      "format": "date-time",
+      "rls": {
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "none",
+        "requested",
+        "verified",
+        "rejected"
+      ],
+      "default": "none",
+      "description": "Verification workflow state. Private to the member and admins.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verification_requested_at": {
+      "type": "string",
+      "format": "date-time",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verification_evidence": {
+      "type": "string",
+      "description": "What the member gave to verify identity and current role (work email, LinkedIn, note). Set by requestProfileVerification.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
+    },
+    "verification_review_note": {
+      "type": "string",
+      "description": "Admin note shown to the member on rejection.",
+      "rls": {
+        "read": {
+          "$or": [
+            {
+              "data.user_email": "{{user.email}}"
+            },
+            {
+              "user_condition": {
+                "role": "admin"
+              }
+            }
+          ]
+        },
+        "write": {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      }
     }
   },
   "required": [
