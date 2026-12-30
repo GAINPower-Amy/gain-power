@@ -625,9 +625,12 @@ export default function OrgProfile() {
             { value: "gigs", label: "Services", icon: Sparkles, count: providerServices.length, isEmpty: providerServices.length === 0 && !isOrgMember },
             { value: "impact", label: "Impact", icon: TrendingUp, count: impactMetrics.length, isEmpty: impactMetrics.length === 0 && !isOrgMember },
             { value: "reviews", label: "Recommendations", icon: ThumbsUp, count: recommendations.length, isEmpty: recommendations.length === 0 && !user },
-            { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid && caseStudies.length === 0 },
-            { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid && testimonials.length === 0 },
-            { value: "contact", label: "Contact", icon: Phone, premium: true },
+            // Portfolio and Clients are paid features. On free pages only the page's own
+            // managers see them (with an upgrade prompt); visitors never see a locked tab.
+            { value: "case-studies", label: "Portfolio", icon: BookOpen, premium: true, count: paid ? caseStudies.length : 0, isEmpty: paid ? caseStudies.length === 0 : !isOrgMember },
+            { value: "testimonials", label: "Clients", icon: Building2, premium: true, count: paid ? testimonials.length : 0, isEmpty: paid ? testimonials.length === 0 : !isOrgMember },
+            // Basic contact is free on every page.
+            { value: "contact", label: "Contact", icon: Phone },
             { value: "posts", label: "Posts", icon: FileText, count: posts.length, isEmpty: posts.length === 0 },
             { value: "events", label: "Events", icon: Calendar, count: events.length, isEmpty: events.length === 0 },
             { value: "mentions", label: "Mentions", icon: AtSign, count: mentions.length, isEmpty: mentions.length === 0 },
@@ -863,9 +866,7 @@ export default function OrgProfile() {
 
           {/* Contact — premium */}
           <TabsContent value="contact" className="py-8">
-            <PremiumLock isPaid={paid} isOwner={isOrgMember} label="Direct Contact is a Premium Feature">
-              <ContactTab org={org} user={user} />
-            </PremiumLock>
+            <ContactTab org={org} user={user} />
           </TabsContent>
 
           {/* Team */}
