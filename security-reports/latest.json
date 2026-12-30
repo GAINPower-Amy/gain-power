@@ -1,27 +1,34 @@
 {
-  "generated_at": "2026-12-29T12:38:11.139Z",
+  "generated_at": "2026-12-30T20:56:33.018Z",
   "mode": "changed",
-  "scanned_files": 9,
+  "scanned_files": 5,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 2,
-    "MEDIUM": 0,
+    "HIGH": 1,
+    "MEDIUM": 2,
     "LOW": 0
   },
   "findings": [
     {
       "severity": "HIGH",
-      "file": "src/components/admin/feedback/NewBugForm.jsx",
-      "line": 27,
-      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
-      "rule": "CREATE_REVIEW"
-    },
-    {
-      "severity": "HIGH",
-      "file": "src/components/admin/feedback/NewBugForm.jsx",
-      "line": 34,
+      "file": "src/components/membership/IndividualMembershipPanel.jsx",
+      "line": 84,
       "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
       "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/components/membership/IndividualMembershipPanel.jsx",
+      "line": 96,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/pages/Pricing.jsx",
+      "line": 57,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
     }
   ]
 }
