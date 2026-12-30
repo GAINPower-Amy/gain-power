@@ -184,8 +184,8 @@ export default function OrgCard({ org, showDonate = false, onTagClick, selectedF
               </span>
             )}
             {org.featured && !isBoosted && (
-              <span className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
-                Featured Partner
+              <span title="Supports GAIN Power through partnership. Not an endorsement." className="text-[10px] font-semibold bg-[#12ccf7] text-black px-2 py-0.5 rounded-full uppercase tracking-wider">
+                Partner
               </span>
             )}
             {isBoosted && (
