@@ -1,34 +1,12 @@
 {
-  "generated_at": "2026-12-30T20:56:33.018Z",
+  "generated_at": "2026-12-30T20:59:54.894Z",
   "mode": "changed",
-  "scanned_files": 5,
+  "scanned_files": 1,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 1,
-    "MEDIUM": 2,
+    "HIGH": 0,
+    "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": [
-    {
-      "severity": "HIGH",
-      "file": "src/components/membership/IndividualMembershipPanel.jsx",
-      "line": 84,
-      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
-      "rule": "EMAIL_IDENTITY_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "src/components/membership/IndividualMembershipPanel.jsx",
-      "line": 96,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
-    },
-    {
-      "severity": "MEDIUM",
-      "file": "src/pages/Pricing.jsx",
-      "line": 57,
-      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
-      "rule": "REDIRECT_REVIEW"
-    }
-  ]
+  "findings": []
 }
