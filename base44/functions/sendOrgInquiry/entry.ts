@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
 import { approvalRequired, isApprovedMember } from '../../shared/memberApproval.ts';
 import { escapeHtml } from '../../shared/security.ts';
+import { enforcePublicAccess } from '../../shared/abuseGuard.ts';
 
 // Sends a contact inquiry from a member to an organization's listed contact email.
 export default async function (req) {
@@ -9,6 +10,14 @@ export default async function (req) {
     const user = await base44.auth.me();
     if (!user) return Response.json({ error: 'Unauthorized' }, { status: 401 });
     if (!isApprovedMember(user)) return approvalRequired();
+
+    // Contact is free on every org page, so cap how many inquiries one caller can send.
+    const guard = await enforcePublicAccess(base44, {
+      req, requestType: 'org_inquiry', maxRequests: 10, windowMs: 60 * 60 * 1000, restrictedMaxRequests: 3,
+    });
+    if (!guard.allowed) {
+      return Response.json({ error: 'You have sent several messages recently. Please try again later.' }, { status: guard.status || 429 });
+    }
 
     const body = await req.json().catch(() => ({}));
     const org_id = String(body?.org_id || '').trim();
