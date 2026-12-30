@@ -8,7 +8,7 @@ const PRIORITY = {
   low: "border-black/10 bg-black/5 text-black/50",
 };
 
-export default function TaskRow({ task, synced, onToggle, onEdit, onDelete }) {
+export default function TaskRow({ task, synced, configured = true, onToggle, onEdit, onDelete }) {
   const done = task.status === "done";
   const overdue = task.due_date && !done && task.due_date < new Date().toISOString().slice(0, 10);
 
@@ -47,7 +47,12 @@ export default function TaskRow({ task, synced, onToggle, onEdit, onDelete }) {
           {task.assigned_to && (
             <span className="rounded-full border border-black/10 bg-black/5 px-2 py-0.5 text-black/50">{task.assigned_to}</span>
           )}
-          {task.crm_error && !synced ? (
+          {!configured ? (
+            // No CRM task endpoint is connected, so there is nothing to send yet.
+            <span className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-black/5 px-2 py-0.5 text-black/40">
+              <CloudOff className="h-3 w-3" /> Saved here
+            </span>
+          ) : task.crm_error && !synced ? (
             <span title={task.crm_error} className="inline-flex items-center gap-1 rounded-full border border-red-200 bg-red-50 px-2 py-0.5 text-red-700">
               <CloudOff className="h-3 w-3" /> CRM error
             </span>

@@ -1,4 +1,4 @@
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, RefreshCw, Loader2 } from "lucide-react";
 import { toast } from "sonner";
@@ -32,6 +32,9 @@ export default function AdminTasks() {
   const [editing, setEditing] = useState(null);
   const [dialogOpen, setDialogOpen] = useState(false);
   const [syncing, setSyncing] = useState(false);
+  // null = not checked yet. false = the CRM task endpoint has no credentials, so
+  // tasks stay here. The page says so instead of implying a sync that cannot run.
+  const [configured, setConfigured] = useState(null);
 
   const { data, isLoading } = useQuery({
     queryKey: ["admin-tasks", filter],
@@ -61,6 +64,7 @@ export default function AdminTasks() {
     setSyncing(true);
     try {
       const { data: result } = await base44.functions.invoke("pushAdminTasks", {});
+      setConfigured(!!result?.configured);
       if (!result?.configured) {
         if (!silent) toast.message("Saved. The CRM task endpoint is not connected yet, so nothing was sent.");
         return;
@@ -75,6 +79,10 @@ export default function AdminTasks() {
       setSyncing(false);
     }
   };
+
+  // Opening the list drains anything still waiting, and learns whether the CRM
+  // task endpoint is connected at all.
+  useEffect(() => { syncNow(true); }, []);
 
   const saveTask = async (values) => {
     const payload = { ...values, sync_dirty: true };
@@ -124,19 +132,28 @@ export default function AdminTasks() {
         <div>
           <h1 className="font-display text-3xl uppercase tracking-tight text-black sm:text-4xl">Admin Tasks</h1>
           <p className="mt-2 max-w-xl text-sm leading-relaxed text-black/60">
-            The internal to-do list. Anything added or changed here is sent to your CRM's task list.
+            The internal to-do list. Once your CRM connection is set up, anything added or changed here is also sent to its task list.
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" onClick={() => syncNow(false)} disabled={syncing} className="rounded-full border-2 border-black/15">
-            {syncing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
-            {syncing ? "Syncing" : "Sync to CRM"}
-          </Button>
+          {configured !== false && (
+            <Button variant="outline" onClick={() => syncNow(false)} disabled={syncing} className="rounded-full border-2 border-black/15">
+              {syncing ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <RefreshCw className="mr-2 h-4 w-4" />}
+              {syncing ? "Syncing" : "Sync to CRM"}
+            </Button>
+          )}
           <Button onClick={openNew} className="rounded-full bg-black text-white hover:bg-black/80">
             <Plus className="mr-1.5 h-4 w-4" /> New task
           </Button>
         </div>
       </header>
+
+      {configured === false && (
+        <p className="mb-5 rounded-xl border-2 border-amber-200 bg-amber-50 px-4 py-3 text-xs leading-relaxed text-amber-900">
+          CRM sync is not connected yet, so tasks are saved here only. To send them to your CRM's task list, add
+          {" "}<strong>CRM_TASK_URL</strong> and <strong>CRM_TASK_SECRET</strong> on the dashboard's Secrets page.
+        </p>
+      )}
 
       <form onSubmit={addQuick} className="mb-5 flex gap-2">
         <Input
@@ -186,6 +203,7 @@ export default function AdminTasks() {
                 key={task.id}
                 task={task}
                 synced={isSynced(task)}
+                configured={configured !== false}
                 onToggle={() => toggle(task)}
                 onEdit={() => openEdit(task)}
                 onDelete={() => remove(task)}

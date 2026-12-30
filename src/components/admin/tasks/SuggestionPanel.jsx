@@ -49,7 +49,7 @@ export default function SuggestionPanel({ onConvert }) {
         <Lightbulb className="h-4 w-4" /> Suggestions from the app
       </h2>
       <p className="mb-4 text-xs leading-relaxed text-black/50">
-        What people asked for in the app. Promote one to put it on the list above, where it syncs to the CRM.
+        What people asked for in the app. Promote one to put it on the list above, which reaches your CRM once that connection is set up.
       </p>
       <div className="divide-y divide-black/5 overflow-hidden rounded-2xl border-2 border-black/10 bg-white">
         {pending.map((item) => (
