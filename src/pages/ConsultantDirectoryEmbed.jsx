@@ -98,8 +98,9 @@ export default function ConsultantDirectoryEmbed() {
     }
     if (stateFilter) result = result.filter((o) => Array.isArray(o.states_served) && o.states_served.includes(stateFilter));
     if (typeFilter) result = result.filter((o) => o.org_type === typeFilter);
-    const tier = { large: 4, medium: 3, small: 2, none: 1 };
-    result.sort((a, b) => (tier[b.membership_plan] || 0) - (tier[a.membership_plan] || 0) || (b.featured ? 1 : 0) - (a.featured ? 1 : 0));
+    // Neutral order: paid plans never change rank in the embeddable directory,
+    // so it can't read as GAIN Power ranking or endorsing providers.
+    result.sort((a, b) => (a.org_name || "").localeCompare(b.org_name || ""));
     return result.slice(0, limit);
   }, [orgs, search, stateFilter, typeFilter, limit]);
 
