@@ -10,10 +10,6 @@ import { Rss, RefreshCw, CheckCircle2, Clock, XCircle, Sparkles } from "lucide-r
 import { toast } from "sonner";
 import { createPageUrl } from "@/utils";
 
-const PAID_PLANS = [
-  "small", "medium", "large", "organization_member", "talent_partner",
-  "leadership_partner", "leadership_circle", "infrastructure_partner"
-];
 
 const FEED_TYPES = [
   { value: "greenhouse", label: "Greenhouse (JSON board API)" },
@@ -33,7 +29,8 @@ const STATUS_META = {
 
 export default function OrgCareersFeedCard({ org }) {
   const qc = useQueryClient();
-  const isPaid = PAID_PLANS.includes(org.membership_plan);
+  // Plan features decide this (Organization Member and up, including Job Spiders).
+  const isPaid = (Array.isArray(org.modules) && org.modules.includes("careers_page_sync")) || org.membership_plan === "large";
   const [url, setUrl] = useState(org.careers_feed_url || "");
   const [type, setType] = useState(
     org.careers_feed_type && org.careers_feed_type !== "none" ? org.careers_feed_type : ""
