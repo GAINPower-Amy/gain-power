@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 import { normalizeOrgName, buildOrgNameIndex, findOrCreateOrgByEmployerName } from '../../shared/jobOrgMatching.ts';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 // Career Center → Job Board sync, rebuilt on the YM Careers Job Search API
 // (replaces the old HTML-feed scraper that broke when the RSS/distrib feed changed).
@@ -102,7 +103,7 @@ Deno.serve(async (req) => {
 
     // Canonical organizations power employer → org linking. We find-or-create an
     // org for every employer name so each job's employer links to a real org page.
-    const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+    const organizations = await listAllRecords(base44.asServiceRole.entities.Organization);
     const orgsByNormalizedName = buildOrgNameIndex(organizations);
     const orgLogoById = new Map<string, string>();
     const orgById = new Map<string, any>();

@@ -1,6 +1,7 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.23';
 import * as cheerio from 'npm:cheerio';
 import { buildOrgNameIndex, findOrCreateOrgByEmployerName } from '../../shared/jobOrgMatching.ts';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 Deno.serve(async (req) => {
     try {
@@ -24,7 +25,7 @@ Deno.serve(async (req) => {
         const existingExternalIds = new Set(existingJobs.map(j => j.external_id));
 
         // Resolve the DNC employer org once so every spidered job links to it.
-        const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+        const organizations = await listAllRecords(base44.asServiceRole.entities.Organization);
         const orgsByNormalizedName = buildOrgNameIndex(organizations);
         const dncEmployer = "Democratic National Committee";
         const { org: dncOrg } = await findOrCreateOrgByEmployerName(base44, dncEmployer, orgsByNormalizedName, 'https://www.democrats.org/');

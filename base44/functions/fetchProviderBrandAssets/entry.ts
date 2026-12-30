@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.44';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 // Reads a firm's own website and returns the branding an admin listing needs:
 // cover image (social/OG image), logo (touch icon, schema.org logo, or icon),
@@ -202,7 +203,7 @@ export default async function (req) {
     const targets = incoming.slice(0, MAX_TARGETS);
     if (!targets.length) return Response.json({ error: 'No websites provided' }, { status: 400 });
 
-    const existingOrgs = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+    const existingOrgs = await listAllRecords(base44.asServiceRole.entities.Organization);
     const orgByDomain = {};
     for (const org of existingOrgs) {
       const domain = hostOf(org.website || '');

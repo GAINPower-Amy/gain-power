@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.25';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 const normalize = (value: unknown) => String(value || '').trim().toLowerCase();
 
@@ -56,7 +57,7 @@ Deno.serve(async (req) => {
     if (data.website) {
       domain = normalizeDomain(data.website);
       if (domain) {
-        const existing = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+        const existing = await listAllRecords(base44.asServiceRole.entities.Organization);
         const dup = existing.find(o => normalizeDomain(o.website) === domain);
         if (dup) return Response.json({ error: 'An organization with this website domain already exists', existing_org_id: dup.id, existing_org_name: dup.org_name }, { status: 409 });
       }

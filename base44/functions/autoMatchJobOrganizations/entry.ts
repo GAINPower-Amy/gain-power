@@ -1,5 +1,6 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
 import { normalizeOrgName, buildOrgNameIndex, findOrCreateOrgByEmployerName } from '../../shared/jobOrgMatching.ts';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 // Backfills org_id on every job whose employer name isn't yet linked to a
 // canonical Organization. For each unique employer name: link to an existing
@@ -44,7 +45,7 @@ Deno.serve(async (req) => {
       groups.get(key)!.jobs.push(job);
     }
 
-    const organizations = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+    const organizations = await listAllRecords(base44.asServiceRole.entities.Organization);
     const orgsByNormalizedName = buildOrgNameIndex(organizations);
 
     const reviewedAt = new Date().toISOString();

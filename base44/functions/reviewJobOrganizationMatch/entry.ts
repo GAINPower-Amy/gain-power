@@ -1,4 +1,5 @@
 import { createClientFromRequest } from 'npm:@base44/sdk@0.8.31';
+import { listAllRecords } from '../../shared/listAll.ts';
 
 const normalizeName = (value: unknown) =>
   String(value || '')
@@ -79,7 +80,7 @@ Deno.serve(async (req) => {
       }
 
       const displayName = String(body.org_name || employerName).trim();
-      const allOrgs = await base44.asServiceRole.entities.Organization.list('-created_date', 1000);
+      const allOrgs = await listAllRecords(base44.asServiceRole.entities.Organization);
       const exact = allOrgs.filter((o: any) => normalizeName(o.org_name) === normalizeName(displayName));
       if (exact.length > 1) throw new Error('Multiple canonical Organizations share this normalized name; review manually.');
       if (exact.length === 1) return { org: exact[0], created: false };
