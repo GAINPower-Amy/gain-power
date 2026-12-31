@@ -26,8 +26,14 @@ export default function HomeDashboard() {
 
   useEffect(() => {
     (async () => {
-      const me = await base44.auth.me();
+      let me = null;
+      try {
+        me = await base44.auth.me();
+      } catch {
+        /* a failed session lookup keeps the page up; it shows the loader instead */
+      }
       setUser(me);
+      if (!me) return;
       try {
         const r = await base44.functions.invoke("getMyMemberProfile", {});
         setProfile((r?.data || r)?.profile || null);

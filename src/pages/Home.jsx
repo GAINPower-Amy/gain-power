@@ -95,23 +95,29 @@ export default function Home() {
   useEffect(() => {
     (async () => {
       if (forcePublicView) return;
-      const authCheck = await base44.auth.isAuthenticated();
-      if (!authCheck) return;
+      try {
+        const authCheck = await base44.auth.isAuthenticated();
+        if (!authCheck) return;
 
-      const user = await base44.auth.me();
-      if (!user) return;
+        const user = await base44.auth.me();
+        if (!user) return;
 
-      const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
-      const payload = reconciled?.data || reconciled;
-      const profile = payload?.profile || null;
+        const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
+        const payload = reconciled?.data || reconciled;
+        const profile = payload?.profile || null;
 
-      // Server-backed onboarding state is authoritative. localStorage is only a convenience cache.
-      if (!profile?.onboarding_complete) {
-        setOnboardingUser(user);
-        setOnboardingProfile(profile);
-        setShowOnboarding(true);
-      } else {
-        localStorage.setItem('gainpower_onboarding_complete', 'true');
+        // Server-backed onboarding state is authoritative. localStorage is only a convenience cache.
+        if (!profile?.onboarding_complete) {
+          setOnboardingUser(user);
+          setOnboardingProfile(profile);
+          setShowOnboarding(true);
+        } else {
+          localStorage.setItem('gainpower_onboarding_complete', 'true');
+        }
+      } catch (e) {
+        // A failed identity check (for example while the account is being throttled)
+        // must never take the page down: the visitor simply skips onboarding here.
+        console.warn('onboarding check skipped', e?.message);
       }
     })();
   }, []);
@@ -127,7 +133,7 @@ export default function Home() {
 
   const { data: events = [] } = useQuery({
     queryKey: ['home_events'],
-    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_time', 4),
+    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4),
   });
 
   const handleSearch = (e) => {
