@@ -127,7 +127,7 @@ export default function Home() {
 
   const { data: events = [] } = useQuery({
     queryKey: ['home_events'],
-    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4),
+    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_time', 4),
   });
 
   const handleSearch = (e) => {
