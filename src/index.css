@@ -226,6 +226,35 @@
   100% { transform: scale(1.12) translate(-1.5%, -1.5%); }
 }
 
+/* Page open: the new page rises into place, so tapping a listing opens it as one
+   continuous shot instead of a hard cut. No fill mode, so the transform is gone
+   once it finishes and fixed-position UI inside a page keeps working. */
+@keyframes page-open {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 18px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes page-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.page-open {
+  animation: page-open 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .page-open {
+    animation: page-fade 0.3s ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   [class*="animate-\\[kenburns"] {
     animation: none !important;
