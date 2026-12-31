@@ -238,14 +238,14 @@ export default function Layout({ children, currentPageName }) {
       {/* Top Bar */}
       <header className="sticky top-0 z-50 bg-white border-b border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
-          <div className="flex items-center justify-between h-16">
+          <div className="flex items-center justify-between h-16 md:max-xl:h-auto md:max-xl:min-h-16 md:max-xl:flex-wrap md:max-xl:pt-3">
             {/* Logo */}
             <Link to="/" aria-label="GAIN Power home" className="flex items-center shrink-0">
               <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/99569205d5f035452da809c97bedcdf3_gainpower-pill-logo.png" alt="GAIN Power" className="h-10 lg:h-11 w-auto" />
             </Link>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-0">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center gap-0 md:max-xl:order-last md:max-xl:basis-full md:max-xl:justify-center md:max-xl:gap-3 md:max-xl:mt-2 md:max-xl:border-t md:max-xl:border-black/10">
               {NAV_ITEMS.map((item) =>
                 item.children ? (
                   <DropdownMenu key={item.label}>
@@ -290,7 +290,7 @@ export default function Layout({ children, currentPageName }) {
             {/* Right Side */}
             <div className="flex items-center gap-1.5">
               <ThemeToggle />
-              <Link to="/Pricing" className="hidden lg:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
+              <Link to="/Pricing" className="hidden md:flex items-center justify-center px-3 py-1.5 bg-[#12ccf7] text-black text-xs font-bold uppercase tracking-wide rounded-full hover:bg-[#12ccf7]/90 transition-colors shrink-0">
                 Join
               </Link>
               <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center px-3.5 py-1.5 bg-black text-[#bffa30] text-xs font-extrabold uppercase tracking-wide rounded-full hover:bg-black/80 ring-1 ring-black transition-colors shrink-0 shadow-sm">
@@ -302,7 +302,7 @@ export default function Layout({ children, currentPageName }) {
               <GlobalSearch />
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
-                className="lg:hidden p-2 rounded-full hover:bg-black/5 transition-colors"
+                aria-label="Toggle navigation" aria-expanded={mobileOpen} className="md:hidden p-2 rounded-full hover:bg-black/5 transition-colors"
               >
                 {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
               </button>
@@ -312,7 +312,7 @@ export default function Layout({ children, currentPageName }) {
 
         {/* Mobile Menu */}
         {mobileOpen && (
-          <div className="lg:hidden border-t border-black/10 bg-white">
+          <div className="md:hidden border-t border-black/10 bg-white">
             <div className="p-4 border-b border-black/10 space-y-3">
               <Link to="/AddToHomeScreen" onClick={() => setMobileOpen(false)} className="block">
                 <Button variant="outline" className="w-full border-slate-200 text-black hover:bg-slate-50 rounded-full h-10 text-sm font-bold uppercase tracking-wider flex items-center justify-center gap-2">
