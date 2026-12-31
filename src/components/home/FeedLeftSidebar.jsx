@@ -12,7 +12,7 @@ import RailConnectionsCard from "@/components/home/RailConnectionsCard";
  * Left rail for the logged-in home dashboard.
  * Profile card + lightweight analytics + quick navigation.
  */
-export default function FeedLeftSidebar({ user, profile }) {
+export default function FeedLeftSidebar({ user, profile, singleScroll = false }) {
   const name = profile?.full_name || user?.full_name || "Member";
   const headline =
     profile?.current_title && profile?.current_employer
@@ -50,7 +50,7 @@ export default function FeedLeftSidebar({ user, profile }) {
   ];
 
   return (
-    <aside className="space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto">
+    <aside className={singleScroll ? "space-y-4" : "space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"}>
       {/* Profile card */}
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
         {/* Cover — hard-capped slim banner; image can never exceed this box */}

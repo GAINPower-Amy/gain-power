@@ -20,7 +20,7 @@ import { Zap, ArrowRight } from "lucide-react";
  * LinkedIn-style shell. Center = composer + prompts + filterable stream;
  * right rail = featured picks + jobs/orgs; left rail = profile.
  */
-export default function HomeDashboard() {
+export default function HomeDashboard({ singleScroll = false }) {
   const [user, setUser] = useState(null);
   const [profile, setProfile] = useState(null);
 
@@ -72,7 +72,7 @@ export default function HomeDashboard() {
       <MovementMomentStrip />
       <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_300px] gap-6 items-start">
         {/* Left rail */}
-        <FeedLeftSidebar user={user} profile={profile} />
+        <FeedLeftSidebar user={user} profile={profile} singleScroll={singleScroll} />
 
         {/* Center feed */}
         <main className="space-y-4 min-w-0">

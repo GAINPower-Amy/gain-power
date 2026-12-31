@@ -56,7 +56,8 @@ export default function Home() {
   const [showOnboarding, setShowOnboarding] = useState(false);
   const [onboardingUser, setOnboardingUser] = useState(null);
   const [onboardingProfile, setOnboardingProfile] = useState(null);
-  const [isAuth, setIsAuth] = useState(false);
+  const [isAuth, setIsAuth] = useState(null);
+  const classic = new URLSearchParams(window.location.search).get('layout') === 'classic';
   // ?preview=public renders the public page even for a signed-in admin.
   const forcePublicView = isPublicPreview();
 
@@ -86,7 +87,7 @@ export default function Home() {
   // Check auth status
   useEffect(() => {
     (async () => {
-      const auth = await base44.auth.isAuthenticated();
+      const auth = await base44.auth.isAuthenticated().catch(() => false);
       setIsAuth(auth);
     })();
   }, []);
@@ -139,6 +140,11 @@ export default function Home() {
     }
   };
 
+  // Keep the same cover mounted while resolving the feed below it.
+  if (isAuth === null && !classic && !forcePublicView) {
+    return <div className="bg-[#e9e7e7] min-h-screen"><MonthlyCover key="issue" /></div>;
+  }
+
   // Signed-in members land on the activity-feed dashboard.
   if (isAuth && !forcePublicView) {
     return (
@@ -153,15 +159,15 @@ export default function Home() {
         )}
         {new URLSearchParams(window.location.search).get('layout') === 'classic' ? (
           <a href="?layout=cover" className="fixed bottom-6 left-4 z-50 bg-black text-white p-3 rounded">View POWERFUL cover</a>
-        ) : <MonthlyCover />}
-        <HomeDashboard />
+        ) : <MonthlyCover key="issue" />}
+        <HomeDashboard singleScroll={!classic} />
       </div>
     );
   }
 
   return (
     <div className="bg-[#e9e7e7] min-h-screen">
-      <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />
+      {classic && <Walkthrough steps={homeTourSteps} tourId="home_page_tour_v1" />}
       <PageMeta title="Leadership Network for Democracy Professionals" description="GAIN Power connects progressive campaign staff, organizers, nonprofit leaders and activists to find jobs, share knowledge and build the movement." />
 
       {/* Onboarding Wizard */}
@@ -173,7 +179,7 @@ export default function Home() {
         />
       )}
 
-      {new URLSearchParams(window.location.search).get('layout') !== 'classic' ? <MonthlyCover /> : <>
+      {new URLSearchParams(window.location.search).get('layout') !== 'classic' ? <MonthlyCover key="issue" /> : <>
       <a href="?layout=cover" className="fixed bottom-6 left-4 z-50 bg-black text-white p-3 rounded">View POWERFUL cover</a>
       <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Background Video */}
