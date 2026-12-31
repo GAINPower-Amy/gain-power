@@ -95,29 +95,23 @@ export default function Home() {
   useEffect(() => {
     (async () => {
       if (forcePublicView) return;
-      try {
-        const authCheck = await base44.auth.isAuthenticated();
-        if (!authCheck) return;
+      const authCheck = await base44.auth.isAuthenticated();
+      if (!authCheck) return;
 
-        const user = await base44.auth.me();
-        if (!user) return;
+      const user = await base44.auth.me();
+      if (!user) return;
 
-        const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
-        const payload = reconciled?.data || reconciled;
-        const profile = payload?.profile || null;
+      const reconciled = await base44.functions.invoke('reconcileUserIdentity', {});
+      const payload = reconciled?.data || reconciled;
+      const profile = payload?.profile || null;
 
-        // Server-backed onboarding state is authoritative. localStorage is only a convenience cache.
-        if (!profile?.onboarding_complete) {
-          setOnboardingUser(user);
-          setOnboardingProfile(profile);
-          setShowOnboarding(true);
-        } else {
-          localStorage.setItem('gainpower_onboarding_complete', 'true');
-        }
-      } catch (e) {
-        // A failed identity check (for example while the account is being throttled)
-        // must never take the page down: the visitor simply skips onboarding here.
-        console.warn('onboarding check skipped', e?.message);
+      // Server-backed onboarding state is authoritative. localStorage is only a convenience cache.
+      if (!profile?.onboarding_complete) {
+        setOnboardingUser(user);
+        setOnboardingProfile(profile);
+        setShowOnboarding(true);
+      } else {
+        localStorage.setItem('gainpower_onboarding_complete', 'true');
       }
     })();
   }, []);
@@ -133,7 +127,7 @@ export default function Home() {
 
   const { data: events = [] } = useQuery({
     queryKey: ['home_events'],
-    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_datetime', 4),
+    queryFn: () => base44.entities.Event.filter({ status: 'published' }, 'start_time', 4),
   });
 
   const handleSearch = (e) => {
@@ -421,16 +415,16 @@ export default function Home() {
                 <Link key={event.id} to={`/event/${event.slug || event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#bffa30]/20 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
                   <div className="w-14 h-14 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
                     <span className="text-[10px] font-bold uppercase text-black bg-black border-b-2 border-black w-full py-0.5">
-                      {moment(event.start_datetime).format('MMM')}
+                      {moment(event.start_time).format('MMM')}
                     </span>
                     <span className="text-lg font-black text-slate-900 mt-0.5">
-                      {moment(event.start_datetime).format('D')}
+                      {moment(event.start_time).format('D')}
                     </span>
                   </div>
                   <div className="flex-1">
                     <h3 className="font-bold text-base text-slate-900 line-clamp-2">{event.title}</h3>
                     <p className="text-xs text-slate-700 font-medium mt-1 flex items-center gap-1">
-                      <Calendar className="w-3 h-3" /> {moment(event.start_datetime).format('h:mm A')}
+                      <Calendar className="w-3 h-3" /> {moment(event.start_time).format('h:mm A')}
                     </p>
                   </div>
                 </Link>

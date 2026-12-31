@@ -88,7 +88,7 @@ function EventCard({ event }) {
           Event
         </span>
         <p className="text-black text-xs font-semibold mb-1">
-          {moment(event.start_datetime).format("MMM D, YYYY")}
+          {moment(event.start_time).format("MMM D, YYYY")}
         </p>
         <h3 className="text-white font-bold text-base leading-snug mb-3 line-clamp-2">{event.title}</h3>
         <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-black">
@@ -109,7 +109,7 @@ export default function FeaturedStrip() {
 
   const { data: events = [] } = useQuery({
     queryKey: ["featured-events"],
-    queryFn: () => base44.entities.Event.filter({ status: "published", featured: true }, "start_datetime", 4),
+    queryFn: () => base44.entities.Event.filter({ status: "published", promoted: true }, "start_time", 4),
   });
 
   const scroll = (dir) => {
