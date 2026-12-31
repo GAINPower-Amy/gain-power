@@ -1,6 +1,7 @@
 import React,{useState} from 'react';
 import {Link} from 'react-router-dom';
-import {Power,ArrowUpRight} from 'lucide-react';
+import {ArrowUpRight} from 'lucide-react';
+import PowerfulLogo from './PowerfulLogo';
 
 // Branch-only editorial samples. Add one entry per month in chronological order.
 const issues=[
@@ -24,7 +25,7 @@ export default function MonthlyCover(){
  <img key={id} src={'https://images.unsplash.com/photo-'+photo+'?auto=format&fit=crop&w=1600&q=85'} alt="" className="absolute right-0 top-0 h-[65%] sm:h-full w-full sm:w-[72%] object-cover object-[50%_30%] -z-20"/>
  <div className="absolute inset-0 -z-10 bg-gradient-to-t from-black via-black/30 to-black/40 sm:bg-gradient-to-r sm:from-black sm:via-black/45 sm:to-transparent"/>
  <div className="flex items-center justify-between bg-black/40 px-[4%] pt-3 pb-2 font-bold uppercase tracking-widest text-[10px] md:text-sm"><span>GAIN Power</span><span>{date}</span></div>
- <div aria-label="POWERFUL" className="flex items-center justify-center font-black leading-none tracking-[-.06em] text-white" style={{fontSize:'min(15vw,180px)',textShadow:'0 2px 20px #0006'}}>P<Power aria-hidden size="0.81em" strokeWidth={3.6} color={color}/>WERFUL</div>
+ <div className="px-[4%] py-4"><PowerfulLogo symbolColor={color} className="mx-auto block w-full max-w-[min(90%,820px)] text-white"/></div>
  <div className="px-[5%] pb-8 pt-48 sm:pt-16 sm:max-w-[58%]">
  <div className="uppercase text-xs font-bold tracking-[.18em] mb-3" style={{color}}>No. 0{issues.findIndex(i=>i[0]===id)+1} / Cover story</div>
  <h1 className="font-black uppercase leading-[.93] tracking-[-.045em]" style={{fontSize:'clamp(36px,6.4vw,82px)',textWrap:'balance'}}>{title}</h1>
