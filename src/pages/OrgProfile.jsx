@@ -93,7 +93,7 @@ export default function OrgProfile() {
 // The profile itself. The /org/:slug page renders it full width; the directory's
 // zoom panel renders this same component inside its panel, so visibility rules,
 // premium locks and the claim button behave identically in both places.
-export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = false, initialOrg = null, deferHeavy = false }) {
+export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = false, initialOrg = null, deferHeavy = false, intro = null }) {
   const urlParams = new URLSearchParams(window.location.search);
   const slug = slugProp || decodeURIComponent(window.location.pathname.split("/").pop());
   const orgId = orgIdProp ?? urlParams.get("id"); // Fallback for old links
@@ -413,6 +413,10 @@ export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = fa
     );
   }
 
+  // The zoom panel passes its own header and overview; the /org/:slug page keeps
+  // its existing cover and header untouched.
+  const introNode = typeof intro === "function" ? intro(org, { user, isOrgMember }) : intro;
+
   const paid = isPaidOrg(org);
   const values = Object.entries(VALUES_LABELS).filter(([key]) => org[key]);
 
@@ -434,8 +438,10 @@ export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = fa
         image={org.share_image || org.cover_image || org.logo}
         imageAlt={org.share_image_alt || org.org_name}
       />
-      {/* Cover */}
-      <div className={`bg-black relative group/cover ${embedded ? "h-36 md:h-44" : "h-48 md:h-64"}`}>
+      {introNode}
+
+      {/* Cover — the page's own; the panel brings its artwork header instead */}
+      {!introNode && <div className={`bg-black relative group/cover ${embedded ? "h-36 md:h-44" : "h-48 md:h-64"}`}>
         {org.cover_image && <img src={org.cover_image} alt="" className="w-full h-full object-cover" />}
         {(user?.role === "admin" || isOrgMember) && (
           <div className="absolute inset-0 opacity-0 group-hover/cover:opacity-100 transition-opacity">
@@ -458,11 +464,11 @@ export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = fa
             {AVAILABILITY_CONFIG[org.availability_status].label}
           </div>
         )}
-      </div>
+      </div>}
 
       <div className={embedded ? "px-4 sm:px-6" : "max-w-5xl mx-auto px-4 sm:px-6"}>
         {/* Header */}
-        <div className="relative -mt-16 mb-6">
+        {!introNode && <div className="relative -mt-16 mb-6">
           <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mb-4 group/logo">
             {org.logo ? (
               <img src={org.logo} alt={org.org_name} className="w-full h-full object-cover" />
@@ -613,7 +619,7 @@ export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = fa
               </div>
             </div>
           </div>
-        </div>
+        </div>}
 
         {/* Tabs */}
         {deferHeavy ? (

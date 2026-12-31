@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import { Link } from "react-router-dom";
 import { ArrowLeft, ExternalLink, X } from "lucide-react";
 import { OrgProfileView } from "@/pages/OrgProfile";
+import OrgPanelIntro from "@/components/directory/OrgPanelIntro";
 
 const FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
@@ -113,6 +114,7 @@ export default function OrgZoomPanel({ zoom, open, ready, onClose, transitions }
             initialOrg={zoom.org}
             embedded
             deferHeavy={!ready}
+            intro={(org, ctx) => <OrgPanelIntro org={org} user={ctx.user} />}
           />
         </div>
       </motion.div>

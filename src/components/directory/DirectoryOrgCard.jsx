@@ -1,35 +1,74 @@
 import React from "react";
 import { Link } from "react-router-dom";
-import { CheckCircle2 } from "lucide-react";
-import OrgLogo from "@/components/shared/OrgLogo";
+import { ArrowRight, Briefcase, MapPin } from "lucide-react";
+import OrgCardArtwork from "@/components/directory/OrgCardArtwork";
+import { ORG_TYPE_LABELS, SECTOR_LABELS, getOrganizationSector } from "@/lib/organizationTaxonomy";
+
+const labelFor = (value) =>
+  value ? value.replace(/_/g, " ").replace(/^./, (letter) => letter.toUpperCase()) : "";
 
 // Compact organization card used across the Democracy Directory landing page.
-export default function DirectoryOrgCard({ org }) {
+// Bright colour lives only in the artwork band; black, white and grey do the rest,
+// with blue for the small label and cyan reserved for buttons.
+export default function DirectoryOrgCard({ org, hiring = false }) {
+  const sector = getOrganizationSector(org);
+  const topLabel =
+    (org.issue_focus?.[0] && labelFor(org.issue_focus[0])) ||
+    SECTOR_LABELS[sector] ||
+    ORG_TYPE_LABELS[org.org_type] ||
+    "";
+
   return (
     <Link
       to={`/org/${org.slug || org.id}`}
-      className="group block p-5 bg-white border border-black/10 rounded-2xl hover:border-black hover:shadow-md transition-all"
+      className="group flex flex-col h-full bg-white border border-black/10 rounded-[14px] overflow-hidden transition-colors hover:border-[#144FD9]"
     >
-      <div className="flex items-start gap-3 mb-3">
-        <OrgLogo
-          org={org}
-          className="w-12 h-12 rounded-xl overflow-hidden shrink-0 flex items-center justify-center"
-          initialClassName="text-base font-black text-black/40 uppercase"
-        />
-        <div className="flex-1 min-w-0">
-          <h3 className="font-bold text-sm text-black line-clamp-1">{org.org_name}</h3>
-          {org.tagline && <p className="text-xs text-black/50 line-clamp-2 mt-0.5">{org.tagline}</p>}
+      <OrgCardArtwork org={org} className="h-24 shrink-0" />
+
+      <div className="px-5 pb-5 flex flex-col flex-1 min-w-0">
+        <div className="-mt-7 mb-3 w-14 h-14 rounded-xl border-2 border-white bg-white overflow-hidden shrink-0 flex items-center justify-center">
+          {org.logo ? (
+            <img src={org.logo} alt="" className="w-full h-full object-cover" />
+          ) : (
+            <span className="font-heading text-lg text-black/30">{org.org_name?.[0]}</span>
+          )}
         </div>
-      </div>
-      <div className="flex flex-wrap gap-2 text-xs text-black/50">
-        {org.primary_location && (
-          <span className="px-2 py-0.5 bg-black/5 rounded-full">{org.primary_location}</span>
+
+        {topLabel && (
+          <p className="text-[11px] font-semibold text-[#144FD9] leading-none">{topLabel}</p>
         )}
-        {org.is_verified && (
-          <span className="px-2 py-0.5 bg-[#22b370]/10 text-[#22b370] rounded-full font-semibold flex items-center gap-1">
-            <CheckCircle2 className="w-3 h-3" />Verified
-          </span>
+
+        <h3 className="font-heading text-xl font-bold text-black leading-snug mt-1.5 line-clamp-2">
+          {org.org_name}
+        </h3>
+
+        {org.tagline && (
+          <p className="text-sm text-black/60 leading-snug mt-1 line-clamp-2">{org.tagline}</p>
         )}
+
+        {(org.primary_location || hiring) && (
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mt-3 text-xs text-black/55">
+            {org.primary_location && (
+              <span className="inline-flex items-center gap-1 min-w-0">
+                <MapPin className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                <span className="truncate">{org.primary_location}</span>
+              </span>
+            )}
+            {hiring && (
+              <span className="inline-flex items-center gap-1 font-semibold text-black/70">
+                <Briefcase className="w-3.5 h-3.5" aria-hidden="true" /> We&rsquo;re Hiring
+              </span>
+            )}
+          </div>
+        )}
+
+        <span className="mt-auto pt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-black">
+          View profile
+          <ArrowRight
+            className="w-4 h-4 transition-transform group-hover:translate-x-1"
+            aria-hidden="true"
+          />
+        </span>
       </div>
     </Link>
   );

@@ -1,10 +1,10 @@
 # GAIN Security Sentinel
 
-Generated: 2026-12-31T06:29:52.971Z
+Generated: 2026-12-31T06:33:09.862Z
 
 Mode: changed
 
-Scanned files: 5
+Scanned files: 9
 
 - CRITICAL: 0
 - HIGH: 11

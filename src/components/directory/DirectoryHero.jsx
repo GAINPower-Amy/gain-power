@@ -2,7 +2,8 @@ import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import { Search } from "lucide-react";
 
-// Full-bleed hero for the Democracy Directory microsite landing.
+// Full-bleed hero for the Democracy Directory microsite landing: a black band,
+// an Anton headline in white, and the search field.
 export default function DirectoryHero({ initialQuery = "", onSearch }) {
   const [query, setQuery] = useState(initialQuery);
 
@@ -12,30 +13,13 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
   };
 
   return (
-    <section className="relative bg-black text-white overflow-hidden">
-      {/* Real crowd photography under a heavy scrim */}
-      <div
-        className="absolute inset-0 bg-cover bg-center opacity-40"
-        style={{ backgroundImage: "url('https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?q=80&w=2400&auto=format&fit=crop')" }}
-        aria-hidden="true"
-      />
-      <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/80 to-black" aria-hidden="true" />
-
-      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 pt-20 sm:pt-28 pb-16 sm:pb-24">
-        <div className="flex items-center gap-3 mb-6">
-          <span className="w-2.5 h-2.5 bg-[#12ccf7] shrink-0" aria-hidden="true" />
-          <p className="text-[11px] sm:text-xs font-bold uppercase tracking-[0.3em] text-white/80">
-            A GAIN Power directory
-          </p>
-        </div>
-
-        <h1 className="font-display text-6xl sm:text-8xl lg:text-9xl uppercase leading-[0.92] max-w-5xl">
-          The Democracy
-          <br />
-          <span className="text-[#12ccf7]">Directory</span>
+    <section className="bg-black text-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 pt-16 sm:pt-24 pb-14 sm:pb-20">
+        <h1 className="font-display text-5xl sm:text-7xl lg:text-8xl leading-[0.95] max-w-4xl">
+          The Democracy Directory
         </h1>
 
-        <p className="mt-8 text-base sm:text-xl text-white/70 max-w-2xl leading-relaxed">
+        <p className="mt-6 text-base sm:text-lg text-white/70 max-w-2xl leading-relaxed">
           Explore employers across the pro-democracy community, from nonprofits and campaigns to consulting firms, service providers, and media organizations.
         </p>
 
@@ -49,12 +33,12 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search all organizations by name, type, or location…"
-              className="w-full h-14 pl-14 pr-5 rounded-full bg-white text-black placeholder:text-black/40 text-base font-medium outline-none focus:ring-4 focus:ring-[#12ccf7]/50"
+              className="w-full h-14 pl-14 pr-5 rounded-full bg-white text-black placeholder:text-black/40 text-base outline-none focus:ring-4 focus:ring-[#12CCF7]/50"
             />
           </div>
           <button
             type="submit"
-            className="h-14 px-8 rounded-full bg-[#12ccf7] text-black font-black uppercase tracking-wide text-sm hover:bg-[#12ccf7]/90 transition-colors"
+            className="h-14 px-8 rounded-full bg-[#12CCF7] text-black font-semibold hover:bg-[#12CCF7]/90 transition-colors"
           >
             Search
           </button>
@@ -62,7 +46,7 @@ export default function DirectoryHero({ initialQuery = "", onSearch }) {
 
         <Link
           to="/democracydirectory?browse=all"
-          className="mt-5 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-[#12ccf7]"
+          className="mt-5 inline-block text-sm font-semibold text-white underline underline-offset-4 hover:text-[#12CCF7]"
         >
           Browse all organizations
         </Link>

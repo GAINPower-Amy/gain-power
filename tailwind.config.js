@@ -6,6 +6,7 @@ module.exports = {
   	extend: {
   		fontFamily: {
   			display: ['Anton', 'Impact', '"Arial Narrow"', 'sans-serif'],
+  			heading: ['"Bricolage Grotesque"', 'Poppins', 'system-ui', 'sans-serif'],
   			body: ['"Work Sans"', 'system-ui', 'sans-serif']
   		},
   		borderRadius: {
