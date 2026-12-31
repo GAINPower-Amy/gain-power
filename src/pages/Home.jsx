@@ -151,6 +151,9 @@ export default function Home() {
             onComplete={() => setShowOnboarding(false)}
           />
         )}
+        {new URLSearchParams(window.location.search).get('layout') === 'classic' ? (
+          <a href="?layout=cover" className="fixed bottom-6 left-4 z-50 bg-black text-white p-3 rounded">View POWERFUL cover</a>
+        ) : <MonthlyCover />}
         <HomeDashboard />
       </div>
     );
