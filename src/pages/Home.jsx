@@ -1,3 +1,4 @@
+import { useAuth } from "@/lib/AuthContext";
 import MonthlyCover from '@/components/home/MonthlyCover';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
@@ -59,7 +60,8 @@ export default function Home() {
   const [isAuth, setIsAuth] = useState(null);
   const classic = new URLSearchParams(window.location.search).get('layout') === 'classic';
   // ?preview=public renders the public page even for a signed-in admin.
-  const forcePublicView = isPublicPreview();
+  const { user: viewer } = useAuth();
+  const forcePublicView = isPublicPreview() || (!classic && viewer?.role === "admin" && new URLSearchParams(window.location.search).get("homeView") === "visitor");
 
   // Initialize with a random video on load
   useEffect(() => {
@@ -342,6 +344,7 @@ export default function Home() {
       {/* CONTRIBUTE ACTION BAR (logged-in users only) */}
       {isAuth && !forcePublicView && <ContributeActionBar />}
 
+{classic && <>
       {/* PLATFORM STATS */}
       <PlatformStats />
 
@@ -349,8 +352,9 @@ export default function Home() {
         <AdBanner placement="home_sidebar" className="aspect-[3/2]" />
       </div>
 
+</>}
       {/* JOBS & EVENTS — Tier 1, kept high on the page */}
-      <section className="max-w-6xl mx-auto px-4 sm:px-6 py-20">
+      <section className={classic ? "max-w-6xl mx-auto px-4 sm:px-6 py-20" : "max-w-7xl mx-auto px-4 sm:px-6 py-6"}>
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
           
           {/* JOBS */}
@@ -445,6 +449,16 @@ export default function Home() {
           
         </div>
       </section>
+{!classic && <>
+      {/* PLATFORM STATS */}
+      <PlatformStats />
+
+      <div className="max-w-3xl mx-auto px-4 sm:px-6 py-6">
+        <AdBanner placement="home_sidebar" className="aspect-[3/2]" />
+      </div>
+
+</>}
+
 
       {/* PERSONALIZED SECTIONS (visible only to logged-in members with profiles) */}
       <ForYouSection />

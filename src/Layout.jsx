@@ -212,6 +212,9 @@ export default function Layout({ children, currentPageName }) {
   };
 
   const isAdmin = user?.role === "admin";
+  const compareHome = isAdmin && currentPageName === "Home" && new URLSearchParams(window.location.search).get("layout") !== "classic";
+  const visitorHome = compareHome && new URLSearchParams(window.location.search).get("homeView") === "visitor";
+  const showMemberControls = isAuth && !visitorHome;
 
   return (
     <div className="w-full min-w-0 min-h-screen bg-white text-black font-sans">
@@ -292,9 +295,9 @@ export default function Layout({ children, currentPageName }) {
               <a href="https://secure.actblue.com/donate/politicalpower" target="_blank" rel="noopener noreferrer" className="flex items-center justify-center px-3.5 py-1.5 bg-black text-[#bffa30] text-xs font-extrabold uppercase tracking-wide rounded-full hover:bg-black/80 ring-1 ring-black transition-colors shrink-0 shadow-sm">
                 Donate
               </a>
-              {isAuth && <NotificationBell user={user} />}
-              {isAuth && <MessageNotificationBell user={user} />}
-              {isAuth && <AccountMenu user={user} isAdmin={isAdmin} />}
+              {showMemberControls && <NotificationBell user={user} />}
+              {showMemberControls && <MessageNotificationBell user={user} />}
+              {showMemberControls && <AccountMenu user={user} isAdmin={isAdmin} />}
               <GlobalSearch />
               <button
                 onClick={() => setMobileOpen(!mobileOpen)}
@@ -367,7 +370,7 @@ export default function Layout({ children, currentPageName }) {
                 )
               )}
 
-              {isAuth && (
+              {showMemberControls && (
                 <>
                   <div className="pt-3 border-t border-black/5">
                     <p className="px-3 py-2 text-xs font-semibold text-black/40 uppercase tracking-wider">For Individuals</p>
@@ -419,6 +422,16 @@ export default function Layout({ children, currentPageName }) {
         )}
       </header>
 
+      {compareHome && <nav aria-label="Homepage preview" className="flex items-center justify-center flex-wrap gap-2 bg-black text-white py-2 text-xs">
+        <span className="hidden sm:inline mr-2 text-neutral-300">Admin preview</span>
+        {[[false,"Home · Logged in"],[true,"Home · Logged out"]].map(([visitor,title])=>{
+          const params = new URLSearchParams(window.location.search);
+          params.set("homeView",visitor?"visitor":"member");
+          if(!visitor) params.set("preview","off");
+          const active=visitor===visitorHome;
+          return <a key={title} href={"?"+params.toString()} aria-current={active?"page":undefined} className={"rounded-full px-3 py-2 font-bold "+(active?"bg-[#bffa30] text-black":"bg-neutral-800 text-white hover:bg-neutral-700")}>{title}</a>
+        })}
+      </nav>}
       {/* Main Content */}
       <main className="pb-14 lg:pb-0">
         {isCheckingProfile && (currentPageName !== "Home" || isAuth) ? (
@@ -436,7 +449,7 @@ export default function Layout({ children, currentPageName }) {
 
       {/* The AI assistant stays off the signed-in home dashboard, where the
           feed itself is the focus. It is still available on every other page. */}
-      {!(isAuth && currentPageName === "Home") && <GAIWidget />}
+      {!(showMemberControls && currentPageName === "Home") && <GAIWidget />}
       <WelcomeVideoModal />
       <MobileBottomNav />
 
