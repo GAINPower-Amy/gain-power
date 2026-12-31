@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useRef } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
+import { motion, useReducedMotion } from "framer-motion";
 
 import { base44 } from "@/api/base44Client";
 import { useAuth } from "@/lib/AuthContext";
@@ -91,6 +92,8 @@ export default function Layout({ children, currentPageName }) {
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
   const navigate = useNavigate();
+  const location = useLocation();
+  const reduceMotion = useReducedMotion();
   const searchRef = useRef(null);
 
   const PUBLIC_PAGES = [
@@ -425,8 +428,20 @@ export default function Layout({ children, currentPageName }) {
           <div className="flex items-center justify-center min-h-[50vh]">
             <div className="w-8 h-8 border-4 border-black/20 border-t-black rounded-full animate-spin"></div>
           </div>
-        ) : (
+        ) : reduceMotion ? (
           children
+        ) : (
+          // Every page opens with movement: it rises slightly and settles into
+          // place, so going from the directory into a listing reads as one
+          // continuous shot instead of a hard cut.
+          <motion.div
+            key={location.pathname}
+            initial={{ opacity: 0, y: 24, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+          >
+            {children}
+          </motion.div>
         )}
       </main>
 
