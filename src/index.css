@@ -252,3 +252,26 @@
     animation: none !important;
   }
 }
+
+/* Route-change wipe: covers the swap, then lifts up and off the top, so moving
+   from one page to another reads as a shot change rather than a hard cut. */
+@keyframes page-curtain {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  38% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, -100%, 0);
+  }
+}
+
+.page-curtain {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  background: #12ccf7;
+  animation: page-curtain 0.56s cubic-bezier(0.65, 0, 0.35, 1) forwards;
+}

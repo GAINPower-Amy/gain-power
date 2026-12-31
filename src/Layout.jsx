@@ -15,6 +15,7 @@ import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
 import PageTransition from "@/components/shared/PageTransition";
+import PageCurtain from "@/components/shared/PageCurtain";
 import { GAINIVERSE_LINKS, FOOTER_CREDIT, GAIN_POWER_SOCIAL } from "@/lib/gainiverseLinks";
 import { Menu, X, ChevronDown } from "lucide-react";
 import AccountMenu from "@/components/account/AccountMenu";
@@ -419,6 +420,8 @@ export default function Layout({ children, currentPageName }) {
           </div>
         )}
       </header>
+
+      <PageCurtain />
 
       {/* Main Content */}
       <main className="pb-14 lg:pb-0">
