@@ -1,12 +1,55 @@
 {
-  "generated_at": "2026-12-30T20:59:54.894Z",
+  "generated_at": "2026-12-31T03:36:22.606Z",
   "mode": "changed",
-  "scanned_files": 1,
+  "scanned_files": 5,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
+    "HIGH": 6,
     "MEDIUM": 0,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/components/admin/tasks/SuggestionPanel.jsx",
+      "line": 41,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminTasks.jsx",
+      "line": 89,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminTasks.jsx",
+      "line": 90,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminTasks.jsx",
+      "line": 100,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminTasks.jsx",
+      "line": 106,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/AdminTasks.jsx",
+      "line": 113,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    }
+  ]
 }

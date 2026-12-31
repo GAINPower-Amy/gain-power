@@ -1,3 +1,4 @@
+import MonthlyCover from '@/components/home/MonthlyCover';
 import React, { useState, useEffect, useRef } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useQuery } from '@tanstack/react-query';
@@ -169,7 +170,8 @@ export default function Home() {
         />
       )}
 
-      {/* HERO SECTION */}
+      {new URLSearchParams(window.location.search).get('layout') !== 'classic' ? <MonthlyCover /> : <>
+      <a href="?layout=cover" className="fixed bottom-6 left-4 z-50 bg-black text-white p-3 rounded">View POWERFUL cover</a>
       <section className="relative bg-black pt-32 pb-24 lg:pt-40 lg:pb-32 overflow-hidden">
         {/* Background Video */}
         <div className="absolute inset-0 opacity-60">
@@ -327,6 +329,7 @@ export default function Home() {
         </div>
       </section>
 
+      </>}
       {/* CONTRIBUTE ACTION BAR (logged-in users only) */}
       {isAuth && !forcePublicView && <ContributeActionBar />}
 
