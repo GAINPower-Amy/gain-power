@@ -15,7 +15,6 @@ import GlobalSearch from "@/components/search/GlobalSearch";
 import MobileBottomNav from "@/components/shared/MobileBottomNav";
 import PageMeta from "@/components/shared/PageMeta";
 import PageTransition from "@/components/shared/PageTransition";
-import PageCurtain from "@/components/shared/PageCurtain";
 import { GAINIVERSE_LINKS, FOOTER_CREDIT, GAIN_POWER_SOCIAL } from "@/lib/gainiverseLinks";
 import { Menu, X, ChevronDown } from "lucide-react";
 import AccountMenu from "@/components/account/AccountMenu";
@@ -234,7 +233,7 @@ export default function Layout({ children, currentPageName }) {
       `}</style>
 
       {/* Top Bar */}
-      <header className="sticky top-0 z-50 bg-white border-b border-black/10">
+      <header className="site-chrome sticky top-0 z-50 bg-white border-b border-black/10">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="flex items-center justify-between h-16">
             {/* Logo */}
@@ -421,8 +420,6 @@ export default function Layout({ children, currentPageName }) {
         )}
       </header>
 
-      <PageCurtain />
-
       {/* Main Content */}
       <main className="pb-14 lg:pb-0">
         {isCheckingProfile && (currentPageName !== "Home" || isAuth) ? (
@@ -445,7 +442,7 @@ export default function Layout({ children, currentPageName }) {
       <MobileBottomNav />
 
       {/* Footer */}
-      <footer className="border-t border-black/10 bg-black text-white mt-20">
+      <footer className="site-chrome border-t border-black/10 bg-black text-white mt-20">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-16">
           <div className="grid grid-cols-2 md:grid-cols-5 gap-8">
             <div>

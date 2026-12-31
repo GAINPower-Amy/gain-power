@@ -87,7 +87,16 @@ export default function OrgProfile() {
   const { slug: routeSlug } = useParams();
   const urlParams = new URLSearchParams(window.location.search);
   const slug = routeSlug || decodeURIComponent(window.location.pathname.split("/").pop());
-  const orgId = urlParams.get("id"); // Fallback for old links
+  return <OrgProfileView slug={slug} orgId={urlParams.get("id")} />;
+}
+
+// The profile itself. The /org/:slug page renders it full width; the directory's
+// zoom panel renders this same component inside its panel, so visibility rules,
+// premium locks and the claim button behave identically in both places.
+export function OrgProfileView({ slug: slugProp, orgId: orgIdProp, embedded = false, initialOrg = null, deferHeavy = false }) {
+  const urlParams = new URLSearchParams(window.location.search);
+  const slug = slugProp || decodeURIComponent(window.location.pathname.split("/").pop());
+  const orgId = orgIdProp ?? urlParams.get("id"); // Fallback for old links
   const [user, setUser] = useState(null);
   const [isFollowed, setIsFollowed] = useState(false);
   const [isBookmarked, setIsBookmarked] = useState(false);
@@ -102,7 +111,7 @@ export default function OrgProfile() {
     })();
   }, []);
 
-  const { data: org, isLoading } = useQuery({
+  const { data: queryOrg, isLoading } = useQuery({
     queryKey: ["org", slug, orgId],
     queryFn: async () => {
       // Try slug first, fallback to id — via the public pipe (works for logged-out visitors).
@@ -133,6 +142,10 @@ export default function OrgProfile() {
     },
     enabled: !!slug || !!orgId,
   });
+
+  // The card that opened the panel already knows the name, logo and tagline, so
+  // the profile paints immediately and fills in the rest when the record lands.
+  const org = queryOrg || initialOrg;
 
   const resolvedOrgId = org?.id || orgId;
 
@@ -353,7 +366,7 @@ export default function OrgProfile() {
     queryClient.invalidateQueries({ queryKey: ["saved-org-lists", user.email] });
   };
 
-  if (isLoading) {
+  if (!org && isLoading) {
     return (
       <div>
         {/* Cover skeleton */}
@@ -422,7 +435,7 @@ export default function OrgProfile() {
         imageAlt={org.share_image_alt || org.org_name}
       />
       {/* Cover */}
-      <div className="h-48 md:h-64 bg-black relative group/cover">
+      <div className={`bg-black relative group/cover ${embedded ? "h-36 md:h-44" : "h-48 md:h-64"}`}>
         {org.cover_image && <img src={org.cover_image} alt="" className="w-full h-full object-cover" />}
         {(user?.role === "admin" || isOrgMember) && (
           <div className="absolute inset-0 opacity-0 group-hover/cover:opacity-100 transition-opacity">
@@ -447,7 +460,7 @@ export default function OrgProfile() {
         )}
       </div>
 
-      <div className="max-w-5xl mx-auto px-4 sm:px-6">
+      <div className={embedded ? "px-4 sm:px-6" : "max-w-5xl mx-auto px-4 sm:px-6"}>
         {/* Header */}
         <div className="relative -mt-16 mb-6">
           <div className="w-28 h-28 rounded-2xl border-4 border-white bg-white shadow-lg overflow-hidden flex items-center justify-center relative z-10 mb-4 group/logo">
@@ -603,7 +616,16 @@ export default function OrgProfile() {
         </div>
 
         {/* Tabs */}
-        {(() => {
+        {deferHeavy ? (
+          // The zoom panel mounts the tabs once the camera move has landed, so the
+          // opening never waits on the heavier sections.
+          <div className="mt-8 space-y-3" aria-hidden="true">
+            <div className="h-10 bg-black/[0.04] rounded-lg w-full animate-pulse" />
+            <div className="h-4 bg-black/[0.04] rounded w-3/4 animate-pulse" />
+            <div className="h-4 bg-black/[0.04] rounded w-2/3 animate-pulse" />
+            <div className="h-4 bg-black/[0.04] rounded w-1/2 animate-pulse" />
+          </div>
+        ) : (() => {
           // Sector-based ordering: companies lead with Services and move Events later; nonprofits keep the default order (Programs comes with its data field).
           // Companies use the shared sector rules (sector field, or inferred from org_type / legal structure).
           const isCompany = getOrganizationSector(org) === "business";
@@ -1078,10 +1100,11 @@ export default function OrgProfile() {
           </TabsContent>
         </Tabs>
           );
-        })()}
+        })()
+        }
       </div>
       <RequestIntroDialog isOpen={isIntroOpen} onClose={() => setIsIntroOpen(false)} vendor={org} user={user} />
-      <QuickAccessBar />
+      {!embedded && <QuickAccessBar />}
     </div>
   );
 }

@@ -1,12 +1,97 @@
 {
-  "generated_at": "2026-12-30T20:59:54.894Z",
+  "generated_at": "2026-12-31T06:29:52.971Z",
   "mode": "changed",
-  "scanned_files": 1,
+  "scanned_files": 5,
   "counts": {
     "CRITICAL": 0,
-    "HIGH": 0,
-    "MEDIUM": 0,
+    "HIGH": 11,
+    "MEDIUM": 1,
     "LOW": 0
   },
-  "findings": []
+  "findings": [
+    {
+      "severity": "HIGH",
+      "file": "src/Layout.jsx",
+      "line": 181,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 263,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 313,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 338,
+      "message": "Delete operation: verify authorization and canonical-record deletion policy.",
+      "rule": "DELETE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 341,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 341,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 344,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 351,
+      "message": "Create operation: verify ownership, identity, org scope, status, and RLS.",
+      "rule": "CREATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 352,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 363,
+      "message": "Update operation: verify ownership/org authorization and protected fields.",
+      "rule": "UPDATE_REVIEW"
+    },
+    {
+      "severity": "HIGH",
+      "file": "src/pages/OrgProfile.jsx",
+      "line": 366,
+      "message": "Email is referenced. Confirm it is contact/credential evidence, not permanent identity or ownership.",
+      "rule": "EMAIL_IDENTITY_REVIEW"
+    },
+    {
+      "severity": "MEDIUM",
+      "file": "src/Layout.jsx",
+      "line": 120,
+      "message": "Redirect assignment. Confirm destination cannot be attacker-controlled.",
+      "rule": "REDIRECT_REVIEW"
+    }
+  ]
 }
