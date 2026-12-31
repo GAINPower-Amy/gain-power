@@ -370,6 +370,26 @@ export default function JobDetail() {
           >
             <ExternalLink className="w-4 h-4 mr-2" /> {isCareerCenterApply ? "Apply on GAIN Career Center" : "Apply Now"}
           </Button>
+        ) : !user ? (
+          // Signed out: the posting is fully readable, but an application is a
+          // member action tied to an account, so offer a clear way in rather than
+          // bouncing the click straight to the sign-in wall.
+          <div className="flex flex-col gap-2 max-w-md">
+            <div className="flex flex-wrap items-center gap-3">
+              <Button
+                className="bg-[#144fd9] text-white hover:bg-[#144fd9]/90 rounded-full px-6"
+                onClick={() => base44.auth.redirectToLogin(window.location.href)}
+              >
+                Sign in to apply
+              </Button>
+              <Link to="/waitlist" className="text-sm font-semibold text-[#144fd9] hover:underline">
+                Join to apply
+              </Link>
+            </div>
+            <p className="text-xs text-black/50">
+              {job.org_name || "This employer"} takes applications on GAIN Power. Sign in as a member to apply and share your profile and resume.
+            </p>
+          </div>
         ) : (
           <div className="flex gap-2">
             {user && memberProfile?.resume_url ? (

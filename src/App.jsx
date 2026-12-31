@@ -258,7 +258,7 @@ const PUBLIC_PAGE_KEYS = new Set([
 const PUBLIC_PATHS = new Set([
   '/', '/waitlist', '/apply', '/login', '/register', '/landing',
   '/embed/consultants',
-  '/jobs', '/post-a-job', '/directory', '/democracydirectory',
+  '/jobs', '/jobdetail', '/post-a-job', '/directory', '/democracydirectory',
   '/democracydirectory/nonprofits', '/democracydirectory/political', '/directorymedia', '/people', '/resources', '/thoughtleadership',
   '/thought-leadership', '/posts', '/events', '/about', '/contact',
   '/our-story', '/pricing', '/why-list-your-org', '/testimonials', '/testimonial', '/cookie-policy', '/privacy', '/terms', '/recommendation-guidelines',
@@ -467,6 +467,10 @@ const AuthenticatedApp = () => {
       // employer path through sign-in to a checkout.
       || path === '/pricing'
       || path === '/jobs'
+      // A job posting is public: a signed-out visitor reads it and reaches the
+      // employer's application link. Applying in-app stays a member action.
+      || path === '/jobdetail'
+      || path.startsWith('/job/')
       // Someone who cannot sign in, or is still waiting, can report a problem.
       || path === '/submitfeedback'
       // The People directory is members-only, not public. It passes the visitor gate
