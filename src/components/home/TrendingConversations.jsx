@@ -74,7 +74,7 @@ export default function TrendingConversations() {
             className="bg-white rounded-xl border border-black/10 p-5 hover:border-black/30 hover:shadow-md transition-all flex flex-col"
           >
             <div className="flex items-center gap-3 mb-3">
-              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#bffa30] flex items-center justify-center text-white font-bold text-xs shrink-0 overflow-hidden">
+              <div className="w-9 h-9 rounded-full bg-gradient-to-br from-[#12ccf7] to-[#12ccf7] flex items-center justify-center text-white font-bold text-xs shrink-0 overflow-hidden">
                 {post.author_headshot ? (
                   <img src={post.author_headshot} alt="" className="w-full h-full object-cover" />
                 ) : (

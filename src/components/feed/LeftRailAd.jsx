@@ -12,7 +12,7 @@ export default function LeftRailAd() {
   const houseAd = (
     <div className="rounded-xl border border-black/10 bg-black text-white overflow-hidden">
       <div className="px-4 pt-4 pb-3">
-        <span className="text-[9px] font-black tracking-[0.2em] text-[#bffa30]">ADVERTISE HERE</span>
+        <span className="text-[9px] font-black tracking-[0.2em] text-[#12ccf7]">ADVERTISE HERE</span>
         <p className="mt-2 text-sm font-bold leading-snug">Reach the people who power democracy.</p>
         <p className="mt-1 text-[11px] text-white/55 leading-relaxed">
           Put your organization in front of GAIN Power members on every dashboard visit.

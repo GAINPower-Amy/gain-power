@@ -126,7 +126,7 @@ export default function HomeDashboard({ singleScroll = false }) {
                 <div className="rounded-xl border border-black/10 bg-white overflow-hidden">
                   <div className="bg-gradient-to-r from-black to-zinc-900 px-5 py-3.5 flex items-center justify-between">
                     <div className="flex items-center gap-2.5">
-                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#bffa30]">
+                      <span className="inline-flex items-center justify-center w-5 h-5 rounded-md bg-[#12ccf7]">
                         <Zap className="w-3 h-3 text-black" />
                       </span>
                       <div className="flex items-baseline gap-2">

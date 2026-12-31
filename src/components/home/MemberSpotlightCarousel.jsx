@@ -117,7 +117,7 @@ export default function MemberSpotlightCarousel() {
       <div className="bg-white rounded-2xl border-2 border-black shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] overflow-hidden">
         <div className="grid md:grid-cols-5">
           {/* Left: Profile Card */}
-          <div className="md:col-span-2 bg-gradient-to-br from-[#12ccf7] via-[#bffa30] to-black p-0.5">
+          <div className="md:col-span-2 bg-gradient-to-br from-[#12ccf7] via-[#12ccf7] to-black p-0.5">
             <div className="bg-white rounded-l-2xl md:rounded-r-none h-full p-6 sm:p-8 flex flex-col">
               <Link
                 to={`/member/${member.user_email}`}
@@ -157,7 +157,7 @@ export default function MemberSpotlightCarousel() {
 
                 {member.last_active_date && (
                   <div className="flex items-center gap-1.5 text-xs font-semibold text-black/50 bg-black/5 rounded-full px-3 py-1.5">
-                    <Clock className="w-3 h-3 text-[#bffa30]" />
+                    <Clock className="w-3 h-3 text-[#12ccf7]" />
                     {timeSince(member.last_active_date)}
                   </div>
                 )}

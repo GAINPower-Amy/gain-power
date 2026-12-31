@@ -28,7 +28,7 @@ export default function FeaturedRail({ hero, features, user, onRsvp, rsvpedIds }
             <img src={hero._avatar} alt="" className="w-full h-32 object-cover" />
           )}
           <div className="p-4">
-            <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent === "#bffa30" ? "#666" : meta.accent }}>
+            <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent }}>
               {meta.label}
             </span>
             <p className="font-bold text-sm leading-snug mt-1.5">{hero._title}</p>
@@ -45,7 +45,7 @@ export default function FeaturedRail({ hero, features, user, onRsvp, rsvpedIds }
               <div className="mt-2">
                 {rsvpedIds.has(hero.id)
                   ? <span className="text-[11px] text-green-600 font-semibold">✓ Going</span>
-                  : <button onClick={() => onRsvp(hero)} className="text-[11px] font-bold px-3 py-1 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP</button>}
+                  : <button onClick={() => onRsvp(hero)} className="text-[11px] font-bold px-3 py-1 rounded-full text-white" style={{ background: meta.accent }}>RSVP</button>}
               </div>
             )}
           </div>
@@ -61,7 +61,7 @@ export default function FeaturedRail({ hero, features, user, onRsvp, rsvpedIds }
             className="block rounded-xl border border-black/8 bg-white p-3 hover:border-black/20 transition-colors"
           >
             <div className="flex items-center gap-2 mb-1">
-              <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: m.accent === "#bffa30" ? "#666" : m.accent }}>
+              <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: m.accent }}>
                 {m.label}
               </span>
               <span className="text-[10px] text-black/25 ml-auto">{timeAgo(item._date)}</span>

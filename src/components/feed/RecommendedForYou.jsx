@@ -33,7 +33,7 @@ export default function RecommendedForYou({ user }) {
     return (
       <div className="border border-black/8 rounded-2xl overflow-hidden mb-10">
         <div className="bg-black px-6 py-4 flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-[#bffa30]" />
+          <Sparkles className="w-4 h-4 text-[#12ccf7]" />
           <span className="text-[10px] font-black tracking-[0.25em] text-white/70">RECOMMENDED FOR YOU</span>
           <span className="ml-auto text-[10px] text-white/30 animate-pulse">Analyzing your profile…</span>
         </div>
@@ -58,7 +58,7 @@ export default function RecommendedForYou({ user }) {
     <div className="border border-black/8 rounded-2xl overflow-hidden mb-10">
       {/* Header */}
       <div className="bg-black px-6 py-4 flex items-center gap-2">
-        <Sparkles className="w-4 h-4 text-[#bffa30]" />
+        <Sparkles className="w-4 h-4 text-[#12ccf7]" />
         <span className="text-[10px] font-black tracking-[0.25em] text-white/70">RECOMMENDED FOR YOU</span>
         <span className="ml-auto text-[10px] text-white/40">Based on your profile & skills</span>
       </div>

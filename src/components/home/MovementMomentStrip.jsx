@@ -18,7 +18,7 @@ const SLIDES = [
   {
     title: "Find Jobs",
     cta: { label: "Browse Jobs", to: "/jobs" },
-    accent: "#bffa30",
+    accent: "#12ccf7",
     img: "https://images.unsplash.com/photo-1517048676732-d65bc937f952?auto=format&fit=crop&w=1200&q=70",
   },
   {

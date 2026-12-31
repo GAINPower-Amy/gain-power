@@ -11,7 +11,7 @@ import MemberAvatar from "@/components/feed/MemberAvatar";
 export const TYPE_META = {
   job: { label: "HIRING", accent: "#12ccf7" },
   event: { label: "EVENT", accent: "#000000" },
-  post: { label: "COMMUNITY", accent: "#bffa30" },
+  post: { label: "COMMUNITY", accent: "#12ccf7" },
   org_post: { label: "DISPATCH", accent: "#48f1d0" },
   member: { label: "NEW VOICE", accent: "#000000" },
   newsletter: { label: "NEWSLETTER", accent: "#ff6719" },
@@ -96,7 +96,7 @@ export function HeroCard({ item, user, onRsvp, rsvpedIds }) {
           {item._type === "event" && (
             rsvpedIds.has(item.id)
               ? <span className="text-xs text-green-600 font-semibold">✓ Going</span>
-              : <button onClick={() => onRsvp(item)} className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}>RSVP →</button>
+              : <button onClick={() => onRsvp(item)} className="text-xs font-bold px-4 py-1.5 rounded-full text-white" style={{ background: meta.accent }}>RSVP →</button>
           )}
           {item._link && (
             <Link to={item._link}>
@@ -126,7 +126,7 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
       className="border border-black/8 rounded-2xl p-5 hover:border-black/25 transition-all bg-white flex flex-col h-full"
     >
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent === "#bffa30" ? "#666" : meta.accent }}>
+        <span className="text-[9px] font-black tracking-[0.2em]" style={{ color: meta.accent }}>
           {meta.label}
         </span>
         {item._boosted && (
@@ -166,7 +166,7 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
             : <button
                 onClick={(e) => { e.preventDefault(); e.stopPropagation(); onRsvp(item); }}
                 className="text-[11px] font-bold px-3 py-1 rounded-full text-white"
-                style={{ background: meta.accent === "#bffa30" ? "#000" : meta.accent }}
+                style={{ background: meta.accent }}
               >RSVP</button>
         )}
         {item._link && (
@@ -183,7 +183,7 @@ export function BiteCard({ item, user, onRsvp, rsvpedIds }) {
 export function TickerItem({ item }) {
   const meta = TYPE_META[item._type] || TYPE_META.post;
   const accent = meta.accent;
-  const isLime = accent === "#bffa30";
+
   const Wrapper = item._link ? (item._external ? "a" : Link) : "div";
   const wrapperProps = item._link
     ? item._external
@@ -203,7 +203,7 @@ export function TickerItem({ item }) {
       <div className="flex items-center gap-3">
         <span
           className="inline-flex items-center px-2 py-0.5 rounded-full text-[9px] font-black tracking-[0.12em] uppercase shrink-0"
-          style={{ color: isLime ? "#5a6b00" : accent, background: `${accent}1F` }}
+          style={{ color: accent, background: `${accent}1F` }}
         >
           {meta.label}
         </span>

@@ -60,7 +60,7 @@ export default function TrendingSection() {
           )}
           {newJobsThisWeek.length > 0 && (
             <div className="text-right hidden sm:block">
-              <p className="text-2xl font-black text-[#bffa30]">{newJobsThisWeek.length}</p>
+              <p className="text-2xl font-black text-[#12ccf7]">{newJobsThisWeek.length}</p>
               <p className="text-[10px] text-black/30 uppercase tracking-wider">New Jobs</p>
             </div>
           )}

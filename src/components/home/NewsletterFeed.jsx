@@ -10,7 +10,7 @@ const NEWSLETTER_META = {
   jobs: { accent: "#12ccf7", label: "Jobs That Are Left" },
   democracyuniversity: { accent: "#22b370", label: "Democracy University" },
   consultantclass: { accent: "#000000", label: "Consultant Class" },
-  rootscamp: { accent: "#bffa30", label: "RootsCamp" },
+  rootscamp: { accent: "#12ccf7", label: "RootsCamp" },
   amypritchard: { accent: "#8b5cf6", label: "Amy Pritchard" },
 };
 

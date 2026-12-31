@@ -224,7 +224,7 @@ export default function Home() {
               </p>
 
               <div className="flex flex-wrap gap-4 mb-10">
-                <Link to="/Apply" className="bg-[#bffa30] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#bffa30]/90 transition-colors">
+                <Link to="/Apply" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
                   Join GAIN Power
                 </Link>
                 <Link to="/post-a-job" className="bg-[#12ccf7] text-black px-6 py-3 rounded-full font-bold uppercase tracking-wider text-[10px] hover:bg-[#12ccf7]/90 transition-colors">
@@ -280,17 +280,17 @@ export default function Home() {
               <div id="tour-jobs" className="bg-white rounded-2xl border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-1 transition-transform flex flex-col text-center items-center overflow-hidden">
                 <div className="w-full h-24 relative overflow-hidden shrink-0">
                   <img src="https://base44.app/api/apps/698df6f8e4033c78a98bc691/files/mp/public/698df6f8e4033c78a98bc691/4a4f39eea_gainpower-find-jobs.png" alt="Job seekers meeting an employer at a GAIN Power career fair" className="w-full h-full object-cover object-center" />
-                  <div className="absolute inset-0 bg-gradient-to-t from-[#bffa30]/40 to-transparent" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#12ccf7]/40 to-transparent" />
                 </div>
                 <div className="p-6 w-full flex flex-col items-center flex-1">
-                <div className="w-12 h-12 rounded-xl bg-[#bffa30] border-2 border-black text-black flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#12ccf7] border-2 border-black text-black flex items-center justify-center mb-4">
                   <Briefcase className="w-6 h-6 text-black" />
                 </div>
                 <h3 className="text-xl font-black uppercase tracking-tight text-[#1a1a1a] mb-2">Find Jobs</h3>
                 <p className="text-xs text-gray-600 mb-6 flex-1 font-medium px-1">
                   Explore roles across campaigns.
                 </p>
-                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#bffa30] transition-colors">
+                <Link to="/Jobs" className="w-full py-2.5 px-3 rounded-lg bg-white border-2 border-black text-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] font-bold text-[10px] uppercase tracking-wider hover:bg-[#12ccf7] transition-colors">
                   Browse Jobs
                 </Link>
                 </div>
@@ -422,7 +422,7 @@ export default function Home() {
             </div>
             <div className="space-y-4">
               {events.map(event => (
-                <Link key={event.id} to={`/event/${event.slug || event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#bffa30]/20 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
+                <Link key={event.id} to={`/event/${event.slug || event.id}`} className="flex items-start gap-4 p-4 rounded-xl hover:bg-[#12ccf7]/20 transition-colors border-2 border-black shadow-[4px_4px_0px_0px_rgba(0,0,0,1)] hover:shadow-[6px_6px_0px_0px_rgba(0,0,0,1)] hover:-translate-y-0.5 bg-white mb-2">
                   <div className="w-14 h-14 rounded-xl bg-white border-2 border-black shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] flex flex-col items-center justify-center shrink-0 overflow-hidden text-center">
                     <span className="text-[10px] font-bold uppercase text-black bg-black border-b-2 border-black w-full py-0.5">
                       {moment(event.start_time).format('MMM')}
@@ -515,7 +515,7 @@ export default function Home() {
       </section>
 
       {/* DIVERSITY & ANTI-RACISM COMMITMENT — kept low on the page, compact */}
-      <section className="bg-[#bffa30] py-7 border-y-4 border-black">
+      <section className="bg-[#12ccf7] py-7 border-y-4 border-black">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">
           <div className="grid grid-cols-1 lg:grid-cols-[1.6fr_0.4fr] gap-5 items-center">
             <div>

@@ -25,9 +25,9 @@ export default function ContributeActionBar() {
           </Link>
           <Link
             to="/SubmitDigitalResource"
-            className="flex items-center gap-3 p-4 rounded-xl bg-[#bffa30]/10 border border-[#bffa30]/20 hover:bg-[#bffa30]/20 hover:border-[#bffa30]/40 transition-all group"
+            className="flex items-center gap-3 p-4 rounded-xl bg-[#12ccf7]/10 border border-[#12ccf7]/20 hover:bg-[#12ccf7]/20 hover:border-[#12ccf7]/40 transition-all group"
           >
-            <div className="w-10 h-10 rounded-lg bg-[#bffa30] flex items-center justify-center shrink-0">
+            <div className="w-10 h-10 rounded-lg bg-[#12ccf7] flex items-center justify-center shrink-0">
               <Upload className="w-5 h-5 text-black" />
             </div>
             <div>

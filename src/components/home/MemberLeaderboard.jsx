@@ -61,7 +61,7 @@ export default function MemberLeaderboard() {
     <section className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
       <div className="flex items-end justify-between mb-8 border-b-4 border-black pb-4">
         <div className="flex items-center gap-2">
-          <TrendingUp className="w-5 h-5 text-[#bffa30]" />
+          <TrendingUp className="w-5 h-5 text-[#12ccf7]" />
           <div>
             <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-black/30 mb-1">Top Contributors</p>
             <h2 className="text-2xl md:text-3xl font-black uppercase tracking-tight">Leaderboard</h2>

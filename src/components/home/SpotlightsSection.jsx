@@ -6,7 +6,7 @@ import { Star, ArrowRight, Quote } from "lucide-react";
 
 const TYPE_LABELS = {
   found_a_job: { label: "Found a Job", color: "#12ccf7" },
-  won_a_campaign: { label: "Won a Campaign", color: "#bffa30" },
+  won_a_campaign: { label: "Won a Campaign", color: "#12ccf7" },
   used_a_resource: { label: "Used a Resource", color: "#48f1d0" },
   used_a_training: { label: "Used a Training", color: "#000000" },
   other: { label: "Success Story", color: "#000000" },
@@ -94,7 +94,7 @@ export default function SpotlightsSection() {
         <div className="flex flex-col gap-4">
           {rest.map((s) => (
             <div key={s.id} className="border border-black/8 rounded-xl p-5 hover:border-black/15 transition-colors flex-1">
-              <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3" style={{ backgroundColor: typeInfo(s.story_type).color + "25", color: typeInfo(s.story_type).color === "#bffa30" ? "#4a5a00" : typeInfo(s.story_type).color }}>
+              <span className="inline-block text-[10px] font-black uppercase tracking-wider px-2.5 py-0.5 rounded-full mb-3" style={{ backgroundColor: typeInfo(s.story_type).color + "25", color: typeInfo(s.story_type).color }}>
                 {typeInfo(s.story_type).label}
               </span>
               <p className="text-sm font-bold leading-snug mb-2">{s.headline}</p>
