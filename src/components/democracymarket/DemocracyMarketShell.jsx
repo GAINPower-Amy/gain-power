@@ -29,7 +29,7 @@ function MarketNavItem({ item }) {
 export default function DemocracyMarketShell({ children }) {
   return (
     <div className="min-h-screen bg-white text-black font-body flex flex-col">
-      <header className="sticky top-0 z-50 bg-black text-white border-b-2 border-[#bffa30]">
+      <header className="site-chrome sticky top-0 z-50 bg-black text-white border-b-2 border-[#bffa30]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6">
           <div className="h-16 flex items-center justify-between gap-3">
             <Link to="/democracymarket" className="flex items-center gap-3 shrink-0" aria-label="Democracy Market home">
@@ -89,7 +89,7 @@ export default function DemocracyMarketShell({ children }) {
 
       <main className="flex-1">{children}</main>
 
-      <footer className="bg-black text-white mt-20 border-t-2 border-[#bffa30]">
+      <footer className="site-chrome bg-black text-white mt-20 border-t-2 border-[#bffa30]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14">
           <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
             <div>

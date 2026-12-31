@@ -433,7 +433,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-10">
       {/* Hero Section */}
-      <div className="relative bg-slate-900 rounded-3xl overflow-hidden mb-12 p-8 md:p-12 lg:p-16 shadow-2xl">
+      <div className="zoom-fade relative bg-slate-900 rounded-3xl overflow-hidden mb-12 p-8 md:p-12 lg:p-16 shadow-2xl">
         <div className="absolute inset-0">
           <img src="https://images.unsplash.com/photo-1559027615-cd4628902d4a?q=80&w=2070&auto=format&fit=crop" alt="Background" className="w-full h-full object-cover opacity-20 mix-blend-overlay" />
           <div className="absolute inset-0 bg-gradient-to-r from-slate-900 via-slate-900/90 to-transparent" />
@@ -467,7 +467,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
       </div>
 
       {/* Search */}
-      <div className="flex flex-col sm:flex-row gap-3 mb-8">
+      <div className="zoom-fade flex flex-col sm:flex-row gap-3 mb-8">
         <div className="relative flex-1">
           <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-black/30" />
           <input
@@ -492,7 +492,7 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
 
       {/* Back to categories + sort */}
       {(!isLandingView || !browseByCategory) && (
-        <div className="flex items-center justify-between mb-6">
+        <div className="zoom-fade flex items-center justify-between mb-6">
           {browseByCategory ? (
             <button
               onClick={() => { resetFilters(); setShowResults(false); setSearch(""); }}
