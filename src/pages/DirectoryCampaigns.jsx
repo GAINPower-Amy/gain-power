@@ -6,7 +6,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import OrgCard from "../components/shared/OrgCard";
+import OrgZoomGrid from "@/components/directory/OrgZoomGrid";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import CampaignCategoryGrid from "../components/directory/CampaignCategoryGrid";
 import { orgCompletenessScore } from "@/utils/orgCompletion";
@@ -479,18 +479,15 @@ export default function DirectoryCampaigns() {
               <p className="mt-4 text-black/40">No campaigns found matching your criteria.</p>
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filtered.map((org) => (
-                <OrgCard
-                  key={org.id}
-                  org={org}
-                  showDonate={true}
-                  selectedForCompare={compareList.includes(org.id)}
-                  compareListLength={compareList.length}
-                  onToggleCompare={() => toggleCompare(org.id)}
-                />
-              ))}
-            </div>
+            <OrgZoomGrid
+              orgs={filtered}
+              gridId="campaigns"
+              getCardProps={(org) => ({
+                selectedForCompare: compareList.includes(org.id),
+                compareListLength: compareList.length,
+                onToggleCompare: () => toggleCompare(org.id),
+              })}
+            />
           )}
         </div>
       </div>

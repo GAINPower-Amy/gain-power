@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { createPageUrl } from "@/utils";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import OrgCard from "../components/shared/OrgCard";
+import OrgZoomGrid from "@/components/directory/OrgZoomGrid";
 import FilterSidebar from "../components/directory/FilterSidebar";
 import NonprofitCategoryGrid from "../components/directory/NonprofitCategoryGrid";
 import RFPRequestDialog from "../components/directory/RFPRequestDialog";
@@ -629,18 +629,15 @@ export default function DirectoryNonprofits({ sector = "nonprofit" }) {
               )}
             </div>
           ) : (
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-              {filtered.map((org) => (
-                <OrgCard
-                  key={org.id}
-                  org={org}
-                  showDonate={true}
-                  selectedForCompare={compareList.includes(org.id)}
-                  compareListLength={compareList.length}
-                  onToggleCompare={() => toggleCompare(org.id)}
-                />
-              ))}
-            </div>
+            <OrgZoomGrid
+              orgs={filtered}
+              gridId={`sector-${sector}`}
+              getCardProps={(org) => ({
+                selectedForCompare: compareList.includes(org.id),
+                compareListLength: compareList.length,
+                onToggleCompare: () => toggleCompare(org.id),
+              })}
+            />
           )}
         </div>
       </div>
