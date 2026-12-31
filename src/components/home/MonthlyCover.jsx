@@ -5,9 +5,9 @@ import PowerfulLogo from './PowerfulLogo';
 
 // Branch-only editorial samples. Add one entry per month in chronological order.
 const issues=[
- ['2026-12','December 2026','After the win','Where does a campaign team go when the campaign ends?','The final paycheck arrives. The group chat goes quiet. For campaign staff, the first week after Election Day can feel like starting over. Start with the people you trained, the volunteers you kept coming back and the systems you built. Those are the stories your next employer needs to hear.','1521737604893-d14cc237f11d','#12ccf7','Explore jobs','/Jobs'],
+ ['2026-12','December 2026','After the win','Where does a campaign team go when the campaign ends?','The final paycheck arrives. The group chat goes quiet. For campaign staff, the first week after Election Day can feel like starting over. Start with the people you trained, the volunteers you kept coming back and the systems you built. Those are the stories your next employer needs to hear.','1521737604893-d14cc237f11d','#bffa30','Explore jobs','/Jobs'],
  ['2027-01','January 2027','She called the shots','What if we knew the campaign manager as well as the candidate?','A championship coach gets a press conference. A winning campaign manager often gets a few seconds in a thank-you speech. Imagine asking her about the call she nearly got wrong, the staffer who changed her mind and the person she would hire first next time. That is where POWERFUL begins.','1573496359142-b8d87734a5a2','#ffc342','Find your next campaign','/Jobs'],
- ['2027-02','February 2027','Who made that ad?','Meet the creative team behind the message.','Watch a campaign spot with the sound off. Who chose that opening shot? Now listen without looking. Who found that voice? A campaign ad has credits even when nobody sees them. Our guide starts with the people who bring a brief to life.','1522071820081-009f0129c71c','#12ccf7','Find a creative firm','/democracydirectory/marketplace']
+ ['2027-02','February 2027','Who made that ad?','Meet the creative team behind the message.','Watch a campaign spot with the sound off. Who chose that opening shot? Now listen without looking. Who found that voice? A campaign ad has credits even when nobody sees them. Our guide starts with the people who bring a brief to life.','1522071820081-009f0129c71c','#ff709b','Find a creative firm','/democracydirectory/marketplace']
 ];
 export default function MonthlyCover(){
  const [pick,setPick]=useState('');
@@ -16,6 +16,17 @@ export default function MonthlyCover(){
  const current=issues.filter(i=>i[0]<=month).pop()||issues[0];
  const [id,date,title,deck,story,photo,color,label,url]=issues.find(i=>i[0]===pick)||current;
  return <section aria-label="POWERFUL magazine" className="bg-black text-white pt-0 px-4 sm:px-6">
+ <style>{`
+ .disclaimer-banners a {background:#142441;color:white}
+ .disclaimer-banners a:hover {background:#101010}
+ header a[href="/Pricing"],header button[class*="bg-[#12ccf7]"] {background:#101010;color:white}
+ header a[href*="actblue"] {background:white;color:#101010;border:1px solid #101010}
+ nav[aria-label="Homepage preview"] a[aria-current] {background:white;color:#101010}
+ main [class~="bg-[#e9e7e7]"] {background:#f7f5f0}
+ main [class~="bg-[#12ccf7]"] {background-color:#f7f5f0}
+ main [class~="text-[#12ccf7]"] {color:inherit}
+ footer a:hover {color:white;text-decoration:underline}
+ `}</style>
  <div className="max-w-[1232px] mx-auto">
  <div className="relative overflow-hidden bg-slate-900 isolate" aria-live="polite">
  <img key={id} src={'https://images.unsplash.com/photo-'+photo+'?auto=format&fit=crop&w=1600&q=85'} alt="" className="absolute right-0 top-0 h-[65%] sm:h-full w-full sm:w-[72%] object-cover object-[50%_30%] -z-20"/>

@@ -51,7 +51,21 @@ export default function FeedLeftSidebar({ user, profile, singleScroll = false })
 
   return (
     <aside className={singleScroll ? "space-y-4" : "space-y-4 lg:sticky lg:top-20 lg:max-h-[calc(100vh-6rem)] lg:overflow-y-auto"}>
-      {/* Profile card */}
+      {singleScroll ? (
+        <section className="rounded-xl bg-white border border-black/10 p-4">
+          <div className="flex items-center gap-3 mb-4">
+            {headshot ? <img src={headshot} alt="" className="w-11 h-11 shrink-0 rounded-full object-cover"/> : <span className="grid place-items-center w-11 h-11 rounded-full bg-[#142441] text-white">{name?.[0]}</span>}
+            <div className="min-w-0">
+              <Link to="/CandidateProfile" className="block text-sm font-bold break-words hover:underline">{name}</Link>
+              <Link to="/MemberProfileEdit" className="text-xs text-slate-600 underline underline-offset-2">Edit profile</Link>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-2 text-center text-xs font-bold">
+            <Link to="/Jobs" className="bg-[#142441] text-white rounded-md py-3 hover:bg-black">Find jobs</Link>
+            <Link to="/post-a-job" className="border border-slate-300 rounded-md py-3 hover:bg-slate-100">Post a job</Link>
+          </div>
+        </section>
+      ) : (
       <div className="rounded-xl border border-black/10 bg-white overflow-hidden shadow-sm">
         {/* Cover — hard-capped slim banner; image can never exceed this box */}
         <div className="relative h-20 max-h-20 overflow-hidden bg-slate-900">
@@ -87,10 +101,11 @@ export default function FeedLeftSidebar({ user, profile, singleScroll = false })
         </Link>
       </div>
 
+       )}
       {/* Nav shortcuts */}
       <nav className="rounded-xl border border-black/10 bg-white overflow-hidden">
         <ul>
-          {NAV.map(({ label, icon: Icon, to }) => (
+          {NAV.filter(item => !singleScroll || item.label !== "Jobs").map(({ label, icon: Icon, to }) => (
             <li key={to}>
               <Link to={to} className="flex items-center gap-3 px-4 py-2.5 text-sm text-black/70 hover:bg-black/5 hover:text-black transition-colors">
                 <Icon className="w-4 h-4 text-black/40" />
