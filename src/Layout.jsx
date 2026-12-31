@@ -1,3 +1,4 @@
+import { isPublicPreview } from "@/lib/publicPreview";
 import React, { useState, useEffect, useRef } from "react";
 import { Link, useNavigate } from "react-router-dom";
 
@@ -213,7 +214,7 @@ export default function Layout({ children, currentPageName }) {
 
   const isAdmin = user?.role === "admin";
   const compareHome = isAdmin && currentPageName === "Home" && new URLSearchParams(window.location.search).get("layout") !== "classic";
-  const visitorHome = compareHome && new URLSearchParams(window.location.search).get("homeView") === "visitor";
+  const visitorHome = compareHome && (isPublicPreview() || new URLSearchParams(window.location.search).get("homeView") === "visitor");
   const showMemberControls = isAuth && !visitorHome;
 
   return (
