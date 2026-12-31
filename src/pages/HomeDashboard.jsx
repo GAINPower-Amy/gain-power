@@ -68,8 +68,8 @@ export default function HomeDashboard({ singleScroll = false }) {
   }
 
   return (
-    <div className="max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6">
-      <MovementMomentStrip />
+    <div className={singleScroll ? "max-w-7xl mx-auto px-4 sm:px-6 py-4" : "max-w-7xl mx-auto px-4 sm:px-6 py-6 space-y-6"}>
+      {!singleScroll && <MovementMomentStrip />}
       <div className="grid grid-cols-1 lg:grid-cols-[260px_minmax(0,1fr)_300px] gap-6 items-start">
         {/* Left rail */}
         <FeedLeftSidebar user={user} profile={profile} singleScroll={singleScroll} />
