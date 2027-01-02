@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Search, ArrowUpDown } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Link } from "react-router-dom";
+import { CRM_SORTS } from "@/lib/crmTabs";
 
 const STATUS_STYLES = {
   prospect: "bg-blue-50 text-blue-700 border-blue-200",
@@ -10,9 +11,8 @@ const STATUS_STYLES = {
   churned: "bg-red-50 text-red-700 border-red-200",
 };
 
-export default function CRMListView({ records, onSelect, kind }) {
+export default function CRMListView({ records, onSelect, kind, sort = "name", onSortChange }) {
   const [q, setQ] = useState("");
-  const [sort, setSort] = useState("name");
 
   const rows = records
     .filter((r) => {
@@ -44,16 +44,19 @@ export default function CRMListView({ records, onSelect, kind }) {
             onChange={(e) => setQ(e.target.value)}
           />
         </div>
-        <div className="flex items-center gap-2">
+        <span className="text-xs text-black/40 whitespace-nowrap">{rows.length} records</span>
+        {/* Sort lives in the views sidebar on wide screens; this keeps it reachable below lg. */}
+        <div className="flex items-center gap-2 lg:hidden">
           <ArrowUpDown className="w-4 h-4 text-black/40" />
           <select
             value={sort}
-            onChange={(e) => setSort(e.target.value)}
+            onChange={(e) => onSortChange?.(e.target.value)}
+            aria-label="Sort records"
             className="border border-input rounded-md px-3 py-2 text-sm bg-white"
           >
-            <option value="name">Name A–Z</option>
-            <option value="engagement">Engagement</option>
-            <option value="ltv">Lifetime Value</option>
+            {CRM_SORTS.map((option) => (
+              <option key={option.key} value={option.key}>{option.label}</option>
+            ))}
           </select>
         </div>
       </div>

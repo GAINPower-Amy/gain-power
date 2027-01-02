@@ -4,16 +4,21 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { toast } from "sonner";
 import { Plus, ClipboardList, ArrowRight, Eye, MousePointerClick } from "lucide-react";
 import { Link } from "react-router-dom";
-import CRMSidebar from "@/components/crm/CRMSidebar";
+import CrmNavSidebar from "@/components/crm/CrmNavSidebar";
+import CrmMobileNav from "@/components/crm/CrmMobileNav";
+import CrmViewsSidebar from "@/components/crm/CrmViewsSidebar";
 import CRMDashboard from "@/components/crm/CRMDashboard";
 import PipelineBoard from "@/components/crm/PipelineBoard";
 import CRMListView from "@/components/crm/CRMListView";
 import RecordDrawer from "@/components/crm/RecordDrawer";
 import TrackingEventsTable from "@/components/crm/TrackingEventsTable";
+import { tabLabel } from "@/lib/crmTabs";
 
 export default function AdminCRM() {
   const queryClient = useQueryClient();
-  const [activeTab, setActiveTab] = useState("pipeline");
+  // People and Organizations are the pinned views, so the CRM opens on People.
+  const [activeTab, setActiveTab] = useState("people");
+  const [sort, setSort] = useState("name");
   const [selected, setSelected] = useState(null);
 
   const { data: members = [], isLoading: loadingMembers } = useQuery({
@@ -117,6 +122,7 @@ export default function AdminCRM() {
 
   const saving = updateMember.isPending || updateOrg.isPending;
   const isLoading = loadingMembers || loadingOrgs;
+  const isListView = activeTab === "people" || activeTab === "orgs";
 
   if (isLoading)
     return (
@@ -127,14 +133,16 @@ export default function AdminCRM() {
 
   return (
     <div className="flex h-[calc(100vh-4rem)] bg-slate-50">
-      <CRMSidebar activeTab={activeTab} setActiveTab={setActiveTab} counts={counts} />
+      <CrmNavSidebar activeTab={activeTab} setActiveTab={setActiveTab} counts={counts} />
 
       <div className="flex-1 flex flex-col min-w-0">
+        <CrmMobileNav activeTab={activeTab} setActiveTab={setActiveTab} />
+
         {/* Top bar */}
         <div className="bg-white border-b border-black/10 px-6 py-3 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3">
-            <h1 className="font-bold text-lg capitalize">
-              {activeTab === "pipeline" ? "Pipeline Board" : activeTab}
+            <h1 className="font-bold text-lg">
+              {activeTab === "pipeline" ? "Pipeline Board" : tabLabel(activeTab)}
             </h1>
             <span className="text-xs text-black/40">{records.length} total records</span>
           </div>
@@ -146,55 +154,67 @@ export default function AdminCRM() {
         </div>
 
         {/* Content */}
-        <div className="flex-1 overflow-hidden p-6">
-          {activeTab === "pipeline" && (
-            <PipelineBoard records={records} onSelect={setSelected} />
+        <div className="flex-1 flex overflow-hidden">
+          {isListView && (
+            <CrmViewsSidebar
+              activeTab={activeTab}
+              setActiveTab={setActiveTab}
+              sort={sort}
+              setSort={setSort}
+              counts={counts}
+            />
           )}
-          {activeTab === "dashboard" && (
-            <CRMDashboard members={members} orgs={orgs} applications={applications} records={records} />
-          )}
-          {activeTab === "people" && (
-            <CRMListView records={records} kind="person" onSelect={setSelected} />
-          )}
-          {activeTab === "orgs" && (
-            <CRMListView records={records} kind="org" onSelect={setSelected} />
-          )}
-          {activeTab === "job_views" && (
-            <div className="h-full">
-              <TrackingEventsTable
-                rows={jobViews}
-                title="Who viewed a job"
-                subtitle="Logged when a member opens a published job posting."
-                emptyTitle="No job views recorded yet"
-                emptyText="Every view of a published job is logged here with the member's name."
-                timeLabel="Viewed"
-                icon={Eye}
-              />
-            </div>
-          )}
-          {activeTab === "apply_clicks" && (
-            <div className="h-full">
-              <TrackingEventsTable
-                rows={applyClicks}
-                title="Who clicked Apply"
-                subtitle="Logged the moment someone clicks apply on a job — before the application is completed."
-                emptyTitle="No apply clicks recorded yet"
-                emptyText="Every click on a job's apply button is logged here with the member's name."
-                timeLabel="Clicked"
-                icon={MousePointerClick}
-              />
-            </div>
-          )}
-          {activeTab === "applications" && (
-            <div className="bg-white border border-black/8 rounded-xl p-8 text-center">
-              <ClipboardList className="w-10 h-10 mx-auto text-black/30 mb-3" />
-              <h3 className="font-bold mb-1">{applications.length} Pending Applications</h3>
-              <p className="text-sm text-black/50 mb-4">Review and approve access requests.</p>
-              <Link to="/AdminApplications" className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9] hover:underline">
-                Open Applications queue <ArrowRight className="w-4 h-4" />
-              </Link>
-            </div>
-          )}
+
+          <div className="flex-1 overflow-auto p-6">
+            {activeTab === "pipeline" && (
+              <PipelineBoard records={records} onSelect={setSelected} />
+            )}
+            {activeTab === "dashboard" && (
+              <CRMDashboard members={members} orgs={orgs} applications={applications} records={records} />
+            )}
+            {activeTab === "people" && (
+              <CRMListView records={records} kind="person" onSelect={setSelected} sort={sort} onSortChange={setSort} />
+            )}
+            {activeTab === "orgs" && (
+              <CRMListView records={records} kind="org" onSelect={setSelected} sort={sort} onSortChange={setSort} />
+            )}
+            {activeTab === "job_views" && (
+              <div className="h-full">
+                <TrackingEventsTable
+                  rows={jobViews}
+                  title="Who viewed a job"
+                  subtitle="Logged when a member opens a published job posting."
+                  emptyTitle="No job views recorded yet"
+                  emptyText="Every view of a published job is logged here with the member's name."
+                  timeLabel="Viewed"
+                  icon={Eye}
+                />
+              </div>
+            )}
+            {activeTab === "apply_clicks" && (
+              <div className="h-full">
+                <TrackingEventsTable
+                  rows={applyClicks}
+                  title="Who clicked Apply"
+                  subtitle="Logged the moment someone clicks apply on a job — before the application is completed."
+                  emptyTitle="No apply clicks recorded yet"
+                  emptyText="Every click on a job's apply button is logged here with the member's name."
+                  timeLabel="Clicked"
+                  icon={MousePointerClick}
+                />
+              </div>
+            )}
+            {activeTab === "applications" && (
+              <div className="bg-white border border-black/8 rounded-xl p-8 text-center">
+                <ClipboardList className="w-10 h-10 mx-auto text-black/30 mb-3" />
+                <h3 className="font-bold mb-1">{applications.length} Pending Applications</h3>
+                <p className="text-sm text-black/50 mb-4">Review and approve access requests.</p>
+                <Link to="/AdminApplications" className="inline-flex items-center gap-1 text-sm font-semibold text-[#144fd9] hover:underline">
+                  Open Applications queue <ArrowRight className="w-4 h-4" />
+                </Link>
+              </div>
+            )}
+          </div>
         </div>
       </div>
 
