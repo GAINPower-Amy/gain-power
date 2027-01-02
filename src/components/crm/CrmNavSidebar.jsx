@@ -44,7 +44,7 @@ export default function CrmNavSidebar({ activeTab, setActiveTab, counts }) {
     ));
 
   return (
-    <aside className="hidden md:flex w-60 shrink-0 flex-col bg-[#0b0c0f] text-white">
+    <aside className="hidden md:flex w-60 shrink-0 flex-col bg-[#0b0c0f] text-white border-r border-white/10">
       <div className="px-4 py-5 border-b border-white/10">
         <Link to="/AdminDashboard" className="flex items-center gap-2.5">
           <span className="grid place-items-center w-8 h-8 rounded-lg bg-[#12ccf7] text-black font-display text-sm">G</span>

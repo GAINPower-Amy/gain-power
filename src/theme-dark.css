@@ -1,0 +1,138 @@
+/* Dark appearance for GAIN Power.
+   The app is built from literal light utilities (bg-white, text-black/60,
+   border-black/10), so switching appearance means re-pointing those utilities,
+   not only swapping the shadcn tokens. Everything here is scoped to .dark,
+   which next-themes sets on <html>; the light look is untouched. */
+
+.dark {
+  color-scheme: dark;
+  --gp-page: #0f1216;
+  --gp-surface: #14171d;
+  --gp-surface-2: #1a1f26;
+  --gp-ink: #f2f4f7;
+  --gp-line: rgba(255, 255, 255, 0.12);
+}
+
+.dark body {
+  background-color: var(--gp-page);
+  color: var(--gp-ink);
+}
+
+/* ---- Page and card surfaces ---- */
+.dark .bg-white { background-color: var(--gp-surface); }
+.dark .bg-white\/60 { background-color: rgba(20, 23, 29, 0.66); }
+.dark .bg-white\/70 { background-color: rgba(20, 23, 29, 0.76); }
+.dark .bg-white\/80 { background-color: rgba(20, 23, 29, 0.86); }
+.dark .bg-white\/90 { background-color: rgba(20, 23, 29, 0.92); }
+.dark .bg-white\/95 { background-color: rgba(20, 23, 29, 0.96); }
+
+.dark .bg-slate-50,
+.dark .bg-gray-50 { background-color: var(--gp-page); }
+.dark .bg-slate-100,
+.dark .bg-gray-100 { background-color: var(--gp-surface-2); }
+.dark .bg-slate-200 { background-color: #232932; }
+
+.dark .bg-\[\#fafafa\],
+.dark .bg-\[\#f4f4f4\],
+.dark .bg-\[\#f7f6f2\],
+.dark .bg-\[\#f7f7f4\],
+.dark .bg-\[\#fbf7f1\],
+.dark .bg-\[\#f7f9ff\],
+.dark .bg-\[\#e9e7e7\] { background-color: var(--gp-surface); }
+
+.dark .bg-\[\#eef3ff\] { background-color: rgba(92, 134, 255, 0.14); }
+.dark .bg-\[\#f4fbf3\] { background-color: rgba(72, 200, 140, 0.12); }
+.dark .bg-\[\#eef7d5\] { background-color: rgba(190, 220, 90, 0.14); }
+.dark .bg-\[\#ffe6f7\] { background-color: rgba(255, 105, 210, 0.14); }
+
+/* Solid black blocks (footer, dark bands, primary buttons) lift off the page. */
+.dark .bg-black { background-color: #1b2028; }
+
+/* ---- Black tints read as white tints on a dark page ---- */
+.dark .bg-black\/5 { background-color: rgba(255, 255, 255, 0.06); }
+.dark .bg-black\/10 { background-color: rgba(255, 255, 255, 0.10); }
+.dark .bg-black\/20 { background-color: rgba(255, 255, 255, 0.16); }
+.dark .bg-black\/\[0\.02\] { background-color: rgba(255, 255, 255, 0.03); }
+.dark .bg-black\/\[0\.03\] { background-color: rgba(255, 255, 255, 0.04); }
+.dark .bg-black\/\[0\.04\] { background-color: rgba(255, 255, 255, 0.05); }
+.dark .bg-black\/\[0\.05\] { background-color: rgba(255, 255, 255, 0.06); }
+.dark .bg-black\/\[0\.06\] { background-color: rgba(255, 255, 255, 0.07); }
+
+/* ---- Text ---- */
+.dark .text-black { color: var(--gp-ink); }
+.dark .text-black\/90 { color: rgba(242, 244, 247, 0.92); }
+.dark .text-black\/80 { color: rgba(242, 244, 247, 0.86); }
+.dark .text-black\/70 { color: rgba(242, 244, 247, 0.80); }
+.dark .text-black\/60 { color: rgba(242, 244, 247, 0.72); }
+.dark .text-black\/50 { color: rgba(242, 244, 247, 0.64); }
+.dark .text-black\/40 { color: rgba(242, 244, 247, 0.56); }
+.dark .text-black\/35 { color: rgba(242, 244, 247, 0.52); }
+.dark .text-black\/30 { color: rgba(242, 244, 247, 0.46); }
+.dark .text-black\/20 { color: rgba(242, 244, 247, 0.36); }
+.dark .text-black\/10 { color: rgba(242, 244, 247, 0.22); }
+
+.dark .text-slate-900,
+.dark .text-gray-900,
+.dark .text-zinc-900 { color: #f5f7fa; }
+.dark .text-slate-800,
+.dark .text-gray-800 { color: #e7eaef; }
+.dark .text-slate-700,
+.dark .text-gray-700 { color: #cfd5dd; }
+.dark .text-slate-600,
+.dark .text-gray-600 { color: #b3bac4; }
+.dark .text-slate-500,
+.dark .text-gray-500 { color: #98a1ad; }
+
+/* Link blue needs to be lighter on a dark page. */
+.dark .text-\[\#144fd9\] { color: #8fb4ff; }
+.dark .hover\:text-\[\#144fd9\]:hover { color: #a9c6ff; }
+
+/* ---- Lines ---- */
+.dark .border-black { border-color: rgba(255, 255, 255, 0.32); }
+.dark .border-black\/5 { border-color: rgba(255, 255, 255, 0.08); }
+.dark .border-black\/8 { border-color: rgba(255, 255, 255, 0.10); }
+.dark .border-black\/10 { border-color: var(--gp-line); }
+.dark .border-black\/20 { border-color: rgba(255, 255, 255, 0.20); }
+.dark .border-black\/30 { border-color: rgba(255, 255, 255, 0.26); }
+.dark .border-slate-100 { border-color: rgba(255, 255, 255, 0.08); }
+.dark .border-slate-200 { border-color: rgba(255, 255, 255, 0.14); }
+.dark .border-slate-300 { border-color: rgba(255, 255, 255, 0.18); }
+
+.dark .divide-black\/5 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.08); }
+.dark .divide-black\/10 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.12); }
+.dark .divide-slate-200 > :not([hidden]) ~ :not([hidden]) { border-color: rgba(255, 255, 255, 0.12); }
+
+/* ---- Hover states ---- */
+.dark .hover\:bg-black\/5:hover { background-color: rgba(255, 255, 255, 0.07); }
+.dark .hover\:bg-black\/10:hover { background-color: rgba(255, 255, 255, 0.11); }
+.dark .hover\:bg-black\/\[0\.02\]:hover { background-color: rgba(255, 255, 255, 0.04); }
+.dark .hover\:bg-black\/\[0\.03\]:hover { background-color: rgba(255, 255, 255, 0.05); }
+.dark .hover\:bg-slate-50:hover,
+.dark .hover\:bg-gray-50:hover { background-color: rgba(255, 255, 255, 0.05); }
+.dark .hover\:bg-slate-100:hover { background-color: rgba(255, 255, 255, 0.08); }
+.dark .hover\:bg-white:hover { background-color: var(--gp-surface-2); }
+.dark .hover\:text-black:hover { color: #ffffff; }
+
+/* ---- Placeholders and rings ---- */
+.dark .placeholder\:text-black\/40::placeholder { color: rgba(242, 244, 247, 0.45); }
+.dark .placeholder\:text-black\/50::placeholder { color: rgba(242, 244, 247, 0.50); }
+.dark .ring-black { --tw-ring-color: rgba(255, 255, 255, 0.30); }
+
+/* ---- Bright brand fills keep dark ink, not the light body ink ---- */
+.dark .bg-\[\#12ccf7\].text-black,
+.dark .bg-\[\#12ccf7\] .text-black,
+.dark .bg-\[\#bffa30\].text-black,
+.dark .bg-\[\#bffa30\] .text-black,
+.dark .bg-\[\#48f1d0\].text-black,
+.dark .bg-\[\#48f1d0\] .text-black,
+.dark .bg-\[\#d3ff62\].text-black,
+.dark .bg-\[\#d3ff62\] .text-black,
+.dark .bg-\[\#f8e468\].text-black,
+.dark .bg-\[\#f8e468\] .text-black,
+.dark .bg-\[\#eb00b0\].text-black,
+.dark .bg-\[\#eb00b0\] .text-black,
+.dark .bg-\[\#ff00d4\].text-black,
+.dark .bg-\[\#ff00d4\] .text-black { color: #08090b; }
+
+.dark .bg-\[\#12ccf7\] .text-black\/70,
+.dark .bg-\[\#bffa30\] .text-black\/70 { color: rgba(8, 9, 11, 0.72); }
